@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/conf/ifliwebsite" mode="merge"/>
+    <filter root="/content/ifliwebsite" mode="merge"/>
+    <filter root="/content/dam/ifliwebsite" mode="merge">
+        <exclude pattern="/content/dam/ifliwebsite(/.*)?"/>
+        <include pattern="/content/dam/ifliwebsite/jcr:content(/.*)?"/>
+    </filter>
+    <filter root="/content/dam/ifliwebsite/asset.jpg" mode="merge"/>
+    <filter root="/content/experience-fragments/ifliwebsite" mode="merge"/>
+</workspaceFilter>
