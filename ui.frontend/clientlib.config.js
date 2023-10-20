@@ -14,80 +14,57 @@
  ~ limitations under the License.
  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-const path = require('path');
-
-const BUILD_DIR = path.join(__dirname, 'dist');
-const CLIENTLIB_DIR = path.join(
-  __dirname,
-  '..',
-  'ui.apps',
-  'src',
-  'main',
-  'content',
-  'jcr_root',
-  'apps',
-  'ifliwebsite',
-  'clientlibs'
-);
-
-const libsBaseConfig = {
-  allowProxy: true,
-  serializationFormat: 'xml',
-  cssProcessor: ['default:none', 'min:none'],
-  jsProcessor: ['default:none', 'min:none']
-};
-
-// Config for `aem-clientlib-generator`
-module.exports = {
-  context: BUILD_DIR,
-  clientLibRoot: CLIENTLIB_DIR,
-  libs: [
-    {
-      ...libsBaseConfig,
-      name: 'clientlib-dependencies',
-      categories: ['ifliwebsite.dependencies'],
-      assets: {
-        // Copy entrypoint scripts and stylesheets into the respective ClientLib
-        // directories
-        js: {
-          cwd: 'clientlib-dependencies',
-          files: ['**/*.js'],
-          flatten: false
-        },
-        css: {
-          cwd: 'clientlib-dependencies',
-          files: ['**/*.css'],
-          flatten: false
-        }
-      }
-    },
-    {
-      ...libsBaseConfig,
-      name: 'clientlib-site',
-      categories: ['ifliwebsite.site'],
-      dependencies: ['ifliwebsite.dependencies'],
-      assets: {
-        // Copy entrypoint scripts and stylesheets into the respective ClientLib
-        // directories
-        js: {
-          cwd: 'clientlib-site',
-          files: ['**/*.js'],
-          flatten: false
-        },
-        css: {
-          cwd: 'clientlib-site',
-          files: ['**/*.css'],
-          flatten: false
-        },
-
-        // Copy all other files into the `resources` ClientLib directory
-        resources: {
-          cwd: 'clientlib-site',
-          files: ['**/*.*'],
-          flatten: false,
-          ignore: ['**/*.js', '**/*.css']
-        }
-      }
-    }
-  ]
-};
+ const path = require('path');
+ const { generateClibs } = require('./clib-generator.js')
+ const BUILD_DIR = path.join(__dirname, 'dist');
+ const CLIENTLIB_DIR = path.join(
+   __dirname,
+   '..',
+   'ui.apps',
+   'src',
+   'main',
+   'content',
+   'jcr_root',
+   'apps',
+   'ifliwebsite',
+   'clientlibs'
+ );
+ 
+ const libsBaseConfig = {
+   allowProxy: true,
+   serializationFormat: 'xml',
+   cssProcessor: ['default:none', 'min:none'],
+   jsProcessor: ['default:none', 'min:none']
+ };
+ 
+ const defaulResources = {
+   cwd: 'clientlib-<clib-name>', 
+   files: ['**/*.*'], 
+   flatten: false, 
+   ignore: ['**/*.js', '**/*.css']
+ }
+ 
+ const libsBaseMin = {
+   allowProxy: true,
+   serializationFormat: 'xml',
+ };
+ 
+ const cliArray = [
+   { name: 'dependencies' },
+   { name: 'site', dependencies: ['ifliwebsite.dependencies'], resources: defaulResources },
+ 
+   { name: 'base', embed: ['core.wcm.components.accordion.v1', 'core.wcm.components.tabs.v1', 'core.wcm.components.carousel.v1', 'core.wcm.components.image.v2', 'core.wcm.components.breadcrumb.v2', 'core.wcm.components.search.v1', 'core.wcm.components.form.text.v2', 'core.wcm.components.pdfviewer.v1', 'core.wcm.components.commons.datalayer.v1', 'ifliwebsite.grid'], resources: defaulResources, libsBaseConfig: libsBaseMin },
+ 
+   { name: 'accordion',module:'components'}, 
+   { name: 'banner',module:'homepage'},
+ ]
+ 
+ const libsArr = []
+ generateClibs(libsArr, libsBaseConfig, ...cliArray)
+ 
+ // Config for `aem-clientlib-generator`
+ module.exports = {
+   context: BUILD_DIR,
+   clientLibRoot: CLIENTLIB_DIR,
+   libs: libsArr
+ };

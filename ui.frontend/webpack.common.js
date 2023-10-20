@@ -9,6 +9,8 @@ const ESLintPlugin = require('eslint-webpack-plugin');
 
 const SOURCE_ROOT = __dirname + '/src/main/webpack';
 
+const { templateEntries } = require('./clib-entries')
+
 const resolve = {
     extensions: ['.js', '.ts'],
     plugins: [new TSConfigPathsPlugin({
@@ -18,12 +20,10 @@ const resolve = {
 
 module.exports = {
     resolve: resolve,
-    entry: {
-        site: SOURCE_ROOT + '/site/main.ts'
-    },
+    entry: templateEntries,
     output: {
         filename: (chunkData) => {
-            return chunkData.chunk.name === 'dependencies' ? 'clientlib-dependencies/[name].js' : 'clientlib-site/[name].js';
+            return `clientlib-${chunkData.chunk.name}/[name].js`
         },
         path: path.resolve(__dirname, 'dist')
     },
