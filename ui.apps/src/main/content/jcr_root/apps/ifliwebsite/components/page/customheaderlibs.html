@@ -13,8 +13,61 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 */-->
+
+<link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Black.woff2" rel="preload"
+    type="font/woff2">
+<link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Bold.woff2" rel="preload"
+    type="font/woff2">
+<link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Light.woff2" rel="preload"
+    type="font/woff2">
+<link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Medium.woff2" rel="preload"
+    type="font/woff2">
+<link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-regular.woff2" rel="preload"
+    type="font/woff2">
+
+<style>
+    @font-face {
+        font-family: 'Gotham Pro';
+        src: url('/content/ifliwebsite/resource/fonts/GothamPro-Light.woff2') format('woff2');
+        font-weight: 300;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Gotham Pro';
+        src: url('/content/ifliwebsite/resource/fonts/GothamPro-regular.woff2') format('woff2');
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Gotham Pro';
+        src: url('/content/ifliwebsite/resource/fonts/GothamPro-Medium.woff2') format('woff2');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Gotham Pro';
+        src: url('/content/ifliwebsite/resource/fonts/GothamPro-Bold.woff2') format('woff2');
+        font-weight: bold;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Gotham Pro';
+        src: url('/content/ifliwebsite/resource/fonts/GothamPro-Black.woff2') format('woff2');
+        font-weight: 900;
+        font-style: normal;
+        font-display: swap;
+    }
+</style>
 <sly data-sly-use.clientlib="core/wcm/components/commons/v1/templates/clientlib.html">
-    <sly data-sly-call="${clientlib.css @ categories='ifliwebsite.base'}"/>
+    <sly data-sly-call="${clientlib.css @ categories='ifliwebsite.base'}" />
 </sly>
 
-<sly data-sly-resource="${'contexthub' @ resourceType='granite/contexthub/components/contexthub'}"/>
+<sly data-sly-resource="${'contexthub' @ resourceType='granite/contexthub/components/contexthub'}" />

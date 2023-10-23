@@ -1,0 +1,10 @@
+@import '../../common-style/css/responsive';
+.ifl-container{
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+    @include mobile{
+        padding: 0 25px;
+    }
+    
+}
