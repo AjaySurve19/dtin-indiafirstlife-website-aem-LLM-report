@@ -3,6 +3,7 @@ const SOURCE_ROOT = __dirname + '/src/main/webpack';
 const commonComponents = {
   accordion: SOURCE_ROOT + '/clientlibs/common/components/accordion/main.ts',
   banner: SOURCE_ROOT + '/clientlibs/homepage/banner/main.ts',
+  commonstyle: SOURCE_ROOT + '/clientlibs/common/common-style/main.ts',
 }
 
 const templateEntries = {

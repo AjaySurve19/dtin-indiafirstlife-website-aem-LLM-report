@@ -57,6 +57,7 @@
  
    { name: 'accordion',module:'components'}, 
    { name: 'banner',module:'homepage'},
+   { name: 'commonstyle',module:'common'},
  ]
  
  const libsArr = []
