@@ -57,6 +57,8 @@
  
    { name: 'accordion',module:'components'}, 
    { name: 'banner',module:'homepage'},
+   { name: 'compassionateclaim',module:'homepage'},
+
    { name: 'commonstyle',module:'common'},
  ]
  
