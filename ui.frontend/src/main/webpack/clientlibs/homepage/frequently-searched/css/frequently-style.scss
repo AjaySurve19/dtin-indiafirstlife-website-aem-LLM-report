@@ -1,0 +1,51 @@
+@import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/common';
+
+.frequently-searched-main {
+    margin-bottom: 71px;
+    @include mobile{
+        margin-bottom: 50px;
+    }
+    .fs-title {
+        color: $black-6;
+        font-family: $gotham-pro;
+        font-size: rem(12px);
+        font-weight:map-get($font-weights, regular);
+        line-height: 19.2px;
+        margin-bottom: 18px;
+
+        @include mobile {
+            margin-bottom: 21px;
+        }
+    }
+
+    .fs-main {
+        .cmp-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            @include mobile{
+                gap: 8px;
+            }
+
+            .fs-links {
+                padding: 8px 0;
+
+                a {
+                    padding: 8px 16px;
+                    border-radius: 45px;
+                    background: $light-alice-blue;
+                    color: $dark-blue;
+                    font-family:$gotham-pro;
+                    font-size: rem(12px);
+                    font-weight:map-get($font-weights, medium);
+                    line-height: normal;
+                }
+            }
+        }
+
+    }
+
+}
