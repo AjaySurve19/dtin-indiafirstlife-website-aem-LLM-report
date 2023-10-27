@@ -5,6 +5,7 @@ const commonComponents = {
   banner: SOURCE_ROOT + '/clientlibs/homepage/banner/main.ts',
   compassionateclaim: SOURCE_ROOT + '/clientlibs/homepage/compassionateclaim/main.ts',
   frequentlysearched: SOURCE_ROOT + '/clientlibs/homepage/frequently-searched/main.ts',
+  whyindiasfirst: SOURCE_ROOT + '/clientlibs/homepage/why-india-first/main.ts',
   commonstyle: SOURCE_ROOT + '/clientlibs/common/common-style/main.ts',
 }
 
