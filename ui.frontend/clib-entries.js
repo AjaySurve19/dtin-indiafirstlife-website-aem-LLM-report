@@ -7,6 +7,7 @@ const commonComponents = {
   frequentlysearched: SOURCE_ROOT + '/clientlibs/homepage/frequently-searched/main.ts',
   whyindiasfirst: SOURCE_ROOT + '/clientlibs/homepage/why-india-first/main.ts',
   commonstyle: SOURCE_ROOT + '/clientlibs/common/common-style/main.ts',
+  calcicard: SOURCE_ROOT + '/clientlibs/homepage/calcicard/main.ts',
 }
 
 const templateEntries = {

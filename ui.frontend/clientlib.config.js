@@ -60,7 +60,7 @@
    { name: 'compassionateclaim',module:'homepage'},
    { name: 'whyindiasfirst',module:'homepage'},
    { name: 'frequentlysearched',module:'homepage'},
-
+   { name: 'calcicard',module:'homepage'},
    { name: 'commonstyle',module:'common'},
  ]
  
