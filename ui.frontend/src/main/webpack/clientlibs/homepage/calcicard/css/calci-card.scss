@@ -10,6 +10,15 @@
     @include mobile{
         margin-bottom: 40px;
     }
+    .ifl-title{
+        width: 85%;
+        @include tab{
+            width: 75%;
+        }
+        @include mobile{
+            width: 100%;
+        }
+    }
     >.cmp-container{
         display: flex;
         flex-direction: column;
@@ -26,7 +35,11 @@
                     display: block;
                     height: 64px;
                     width: 64px;
-                }   
+                    opacity: 1;
+                }
+                &.slick-disabled::before{
+                    opacity: 0.25;
+                }
             }
             .slick-prev{
                 position: absolute;
@@ -38,6 +51,10 @@
                     display: block;
                     height: 64px;
                     width: 64px;
+                    opacity: 1;
+                }
+                &.slick-disabled::before{
+                    opacity: 0.25;
                 }
             }
             
