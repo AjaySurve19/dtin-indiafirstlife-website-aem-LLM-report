@@ -30,6 +30,7 @@
                 top: -40px;
                 left: unset;
                 right: 80px;
+                z-index: 1;
                 &::before{
                     content: url('/content/dam/ifliwebsite/calci-cards/next.png');
                     display: block;
@@ -46,6 +47,7 @@
                 top: -40px;
                 left: unset;
                 right: 144px;
+                z-index: 1;
                 &::before{
                     content: url('/content/dam/ifliwebsite/calci-cards/prev.png');
                     display: block;
