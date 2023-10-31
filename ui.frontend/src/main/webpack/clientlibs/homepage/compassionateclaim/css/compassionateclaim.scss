@@ -7,11 +7,12 @@
 
 
 .compassionate-claim-main-container {
+    margin-bottom: 32px;     
     .cmp-teaser {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 32px;
+    
 
 
         @include mobile {
