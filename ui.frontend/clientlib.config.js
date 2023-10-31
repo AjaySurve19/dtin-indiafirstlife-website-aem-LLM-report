@@ -62,6 +62,9 @@
    { name: 'frequentlysearched',module:'homepage'},
    { name: 'calcicard',module:'homepage'},
    { name: 'commonstyle',module:'common'},
+   { name: 'reallifestories',module:'homepage'},
+
+
  ]
  
  const libsArr = []
