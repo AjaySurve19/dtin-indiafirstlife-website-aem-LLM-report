@@ -78,7 +78,7 @@
 
             .cmp-teaser__pretitle {
                
-                color: $primary-charcoal;
+                color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(42px);
                 font-style: normal;
@@ -140,6 +140,7 @@
                     
 
                     @include mobile {
+                        color: $Aubergine;
                         font-size: 12px;
                         line-height: 14.4px;
                     }
