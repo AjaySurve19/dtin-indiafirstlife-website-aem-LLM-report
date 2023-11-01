@@ -173,11 +173,11 @@
                     width: 100%;
 
                     @include mobile {
-                        min-width: 342px;
                         width: 100%;
                         margin-top: 18px;
                         min-height: 275px;
                         height: 100%;
+                        
                     }
                 }
             }
