@@ -1,20 +1,24 @@
-@import "./../../../common/common-style/css/responsive";
-@import "./../../../common/common-style/css/fonts";
-@import "./../../../common/common-style/css/color";
+@import "../../../common/common-style/css/reset";
+@import "../../../common/common-style/css/color";
+@import "../../../common/common-style/css/fonts";
+@import "../../../common/common-style/css/responsive";
 
+// Banner scss start here
 .banner_container {
   .cmp-container {
+    position: relative;
     .teaser {
       > .cmp-teaser {
         position: relative;
-        width: 100%;
 
         > .cmp-teaser__content {
           position: absolute;
-          left: 50%;
-          bottom: 0;
-          transform: translate(-50%, -50%);
           width: max-content;
+          bottom: 80px;
+          left: 0;
+          right: 0;
+          margin: 0 auto;
+          padding-bottom: 44px;
 
           .cmp-teaser__pretitle {
             color: $white-1;
@@ -66,3 +70,141 @@
     }
   }
 }
+// Banner scss end here
+
+// Search Section scss start here
+.search__section-wrapper {
+  display: flex;
+  padding: 24px 32px 32px 32px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0px 4px 56px 0px rgba(0, 96, 239, 0.1);
+  width: max-content;
+  position: absolute;
+  margin: 0 auto;
+  bottom: -85px;
+  left: 0;
+  right: 0;
+
+  .upper_layer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+
+    > .search_with-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      > .search_left-icon {
+        width: 24px;
+        height: 24px;
+        position: absolute;
+        left: 10px;
+      }
+      > .search_input {
+        display: flex;
+        padding: 10px 12px;
+        align-items: center;
+        gap: 8px;
+        flex: 1 0 0;
+        align-self: stretch;
+        border-radius: 8px;
+        border: 1px solid #dedcdd;
+        background: #fff;
+        max-width: 672px;
+        width: 672px;
+        padding-left: 40px;
+        height: 44px;
+
+        &::placeholder {
+          color: #b3b0b1;
+          font-family: $gotham-pro;
+          font-size: rem(14px);
+          font-style: normal;
+          font-weight: map-get($font-weights, regular);
+          line-height: 16.24px;
+          letter-spacing: -0.2px;
+        }
+      }
+    }
+    > .search_button {
+      .search_button-btn {
+        display: flex;
+        width: 270px;
+        padding: 16px 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        border-radius: 40px;
+        background: $primary-orange;
+        border: none;
+        cursor: pointer;
+
+        .search_button-text {
+          color: #fff;
+          font-family: $gotham-pro;
+          font-size: rem(12px);
+          font-style: normal;
+          font-weight: map-get($font-weights, regular);
+          line-height: 13.92px;
+        }
+      }
+    }
+  }
+  .search_tag_layer {
+    display: flex;
+    // padding: 8px 16px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+
+    > .search_tag {
+      width: max-content;
+      display: flex;
+      padding: 8px 16px;
+      align-items: center;
+      gap: 8px;
+      border-radius: 24px;
+      background: #edf4fd;
+
+      &.blue-filled {
+        background: #324a7c;
+
+        .search_tag-text {
+          color: #fff;
+          font-family: $gotham-pro;
+          font-size: rem(14px);
+          font-style: normal;
+          font-weight: map-get($font-weights, bold);
+          line-height: 16.24px;
+          letter-spacing: -0.2px;
+        }
+      }
+
+      .icon {
+        img {
+          width: 20px;
+          height: 20px;
+        }
+      }
+
+      .search_tag-text {
+        color: #19417a;
+        font-family: $gotham-pro;
+        font-size: rem(14px);
+        font-style: normal;
+        font-weight: map-get($font-weights, regular);
+        line-height: 16.24px;
+        letter-spacing: -0.2px;
+      }
+    }
+  }
+}
+// Search Section scss end here
