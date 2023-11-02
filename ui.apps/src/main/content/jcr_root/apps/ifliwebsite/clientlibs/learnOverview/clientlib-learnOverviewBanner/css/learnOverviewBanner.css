@@ -23,6 +23,17 @@
   font-weight: 400;
   line-height: 24px;
 }
+@media (max-width: 767px) {
+  .banner_container .cmp-container .teaser > .cmp-teaser > .cmp-teaser__content .cmp-teaser__pretitle {
+    color: #19417a;
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16.24px;
+    letter-spacing: -0.2px;
+  }
+}
 .banner_container .cmp-container .teaser > .cmp-teaser > .cmp-teaser__content .cmp-teaser__title {
   color: #FFFFFF;
   font-family: "Gotham Pro", sans-serif;
@@ -31,6 +42,16 @@
   font-weight: 400;
   line-height: 64px;
   letter-spacing: -1.12px;
+}
+@media (max-width: 767px) {
+  .banner_container .cmp-container .teaser > .cmp-teaser > .cmp-teaser__content .cmp-teaser__title {
+    color: #19417a;
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 1.5rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 25.92px;
+  }
 }
 .banner_container .cmp-container .teaser > .cmp-teaser > .cmp-teaser__image .cmp-image .cmp-image__image {
   max-height: 372px;

@@ -23,6 +23,16 @@
             font-style: normal;
             font-weight: map-get($font-weights, regular);
             line-height: 24px;
+
+            @include mobile() {
+              color: #19417a;
+              font-family: $gotham-pro;
+              font-size: rem(14px);
+              font-style: normal;
+              font-weight: map-get($font-weights, regular);
+              line-height: 16.24px;
+              letter-spacing: -0.2px;
+            }
           }
           .cmp-teaser__title {
             color: $white-1;
@@ -32,6 +42,15 @@
             font-weight: map-get($font-weights, regular);
             line-height: 64px;
             letter-spacing: -1.12px;
+
+            @include mobile() {
+              color: #19417a;
+              font-family: $gotham-pro;
+              font-size: rem(24px);
+              font-style: normal;
+              font-weight: map-get($font-weights, regular);
+              line-height: 25.92px;
+            }
           }
         }
         > .cmp-teaser__image {
