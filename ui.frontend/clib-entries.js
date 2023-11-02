@@ -11,9 +11,14 @@ const commonComponents = {
   contactcard: SOURCE_ROOT + '/clientlibs/homepage/contact-card/main.ts',
 }
 
+const learnOverviewComponents = {
+  learnOverview: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverviewBanner/main.ts',
+}
+
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
-   ...commonComponents,
+  ...commonComponents,
+  ...learnOverviewComponents,
 }
 
 module.exports = { templateEntries };
