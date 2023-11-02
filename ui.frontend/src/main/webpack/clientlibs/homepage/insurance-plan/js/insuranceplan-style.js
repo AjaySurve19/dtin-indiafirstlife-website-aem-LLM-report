@@ -1,0 +1,30 @@
+$(document).ready(function () {
+    if (window.innerWidth <= 1024) {
+        $('.insurance-container .cmp-contentfragmentlist').slick({
+            responsive: [
+                {
+                    breakpoint: 1024,
+                    settings: {
+                        dots: true,
+                        infinite: false,
+                        speed: 300,
+                        slidesToShow: 2,
+                        arrows: false,
+                        slidesToScroll: 1
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        dots: true,
+                        infinite: false,
+                        speed: 300,
+                        slidesToShow: 1.02,
+                        arrows: false,
+                        slidesToScroll: 1
+                    }
+                }
+            ]
+        });
+    }
+});

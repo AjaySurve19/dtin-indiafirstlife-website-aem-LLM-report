@@ -1,131 +1,83 @@
 @import '../../../common/common-style/css/color';
 @import '../../../common/common-style/css/reset';
 @import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
 
 .why-ifl-container {
-    .why-india-fl {
+    margin-bottom: 94px;
+    @include mobile {
+        margin-bottom: 52px;
+        
+    }
+    .cmp-container {
         display: flex;
-        padding: 20px 16px;
-        border-radius: 8px;
-        background: #F8F7F8;
-        width: 24%;
-
-        @include mobile {
-            width: 46%;
-            padding: 16px;
+        flex-wrap: wrap;
+        gap: 16px;
+        @include mobile{
+            gap: 8px;
         }
 
-        .cmp-teaser {
-            display: flex;
-            
 
-            .cmp-teaser__image:nth-child(2) {
-                display: none;
+        .why-ifl-teaser {
+            padding: 40px 16PX;
+            background: #f8f7f8;
+            width: 24%;
+            @include mobile {
+                width: 48.6%;
+                padding: 16px;
+            }
 
-        
+            .cmp-teaser {
+                display: flex;
+                flex-direction: row-reverse;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 16px;
+
                 @include mobile {
-                    display: block;
+                    flex-direction: column-reverse;
+                    align-items: unset;
+                }
 
-                    .cmp-image__image {
-                        width: 33px;
-                        height: auto;
+                .cmp-teaser__content {
+                    gap: 4px;
+                    display: flex;
+                    flex-direction: column;
+
+                    .cmp-teaser__title {
+                        color: var(--grays-black, #221F20);
+                        font-family: $gotham-pro;
+                        font-size: rem(32px);
+                        font-style: normal;
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 34.56px;
+
+                        @include mobile {
+                            font-size: rem(25px);
+                            font-weight: map-get($font-weights, bold);
+                            line-height: 38.5px;
+                        }
+
+                    }
+
+                    .cmp-teaser__description {
+                        p {
+                            color: $primary-charcoal;
+                            font-family: $gotham-pro;
+                            font-size: rem(14px);
+                            font-style: normal;
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 16.24px;
+                            letter-spacing: -0.2px;
+
+                            @include mobile {
+                                font-size: rem(12px);
+                                line-height: 18.48px;
+                            }
+                        }
                     }
                 }
             }
         }
     }
-
-    .why-ifl-teaser {
-        margin-bottom: 50px;
-        @include mobile {
-            margin-bottom: 56px;
-        }
-        .cmp-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-
-            @include mobile {
-                flex-wrap: wrap;
-            }
-        }
-    }
-
-    .why-ifl-desktop {
-        .cmp-image__image {
-            width: 48px;
-            height: auto;
-
-            @include mobile {
-                display: none;
-            }
-        }
-
-
-    }
-
-    .cmp-teaser__title {
-        grid-area: cmp-teaser__title;
-    }
-
-    .cmp-teaser__description {
-        grid-area: cmp-teaser__description;
-    }
-
-    .cmp-teaser__content {
-        display: grid;
-        grid-template-areas:
-            'cmp-teaser__title cmp-teaser__title cmp-teaser__title'
-            'why-ifl-desktop cmp-teaser__description cmp-teaser__description';
-
-        @include mobile {
-            grid-template-areas: "cmp-teaser__title cmp-teaser__title cmp-teaser__title"
-                "cmp-teaser__description cmp-teaser__description cmp-teaser__description";
-        }
-
-        .cmp-teaser__title {
-            color: $primary-charcoal;
-            font-family: $gotham-pro;
-            font-size: rem(18px);
-            font-weight: map-get($font-weights, regular);
-            line-height: 32px;
-
-            @include mobile {
-                line-height: 14px;
-                font-size: rem(12px);
-            }
-
-        }
-
-        h2 {
-            color: $primary-charcoal;
-            font-family: $gotham-pro;
-            font-size: rem(24px);
-            font-weight: map-get($font-weights, bold);
-            line-height: 36.96px;
-
-            @include mobile {
-                font-size: rem(17px);
-                line-height: 27.72px;
-            }
-        }
-
-        p {
-            color: $primary-charcoal;
-            font-family: $gotham-pro;
-            font-size: 14px;
-            font-weight: map-get($font-weights, regular);
-            line-height: 21.56px;
-
-            @include mobile {
-                font-size: rem(12px);
-                line-height: 18.48px;
-
-            }
-
-        }
-
-
-    }
-
-}
+} 
