@@ -1,3 +1,49 @@
-@import './../../../common/common-style/css/responsive';
-@import './../../../common/common-style/css/fonts';
-@import './../../../common/common-style/css/color';
+@import "./../../../common/common-style/css/responsive";
+@import "./../../../common/common-style/css/fonts";
+@import "./../../../common/common-style/css/color";
+
+.banner_container {
+  .cmp-container {
+    .teaser {
+      > .cmp-teaser {
+        position: relative;
+        width: 100%;
+
+        > .cmp-teaser__content {
+          position: absolute;
+          left: 50%;
+          bottom: 0;
+          transform: translate(-50%, -50%);
+          width: max-content;
+
+          .cmp-teaser__pretitle {
+            color: $white-1;
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            font-style: normal;
+            font-weight: map-get($font-weights, regular);
+            line-height: 24px;
+          }
+          .cmp-teaser__title {
+            color: $white-1;
+            font-family: $gotham-pro;
+            font-size: rem(56px);
+            font-style: normal;
+            font-weight: map-get($font-weights, regular);
+            line-height: 64px;
+            letter-spacing: -1.12px;
+          }
+        }
+        > .cmp-teaser__image {
+          .cmp-image {
+            .cmp-image__image {
+              max-height: 372px;
+              height: 100%;
+              object-fit: cover;
+            }
+          }
+        }
+      }
+    }
+  }
+}
