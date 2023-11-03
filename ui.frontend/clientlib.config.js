@@ -64,6 +64,7 @@
    { name: 'contactcard',module:'homepage'},
    { name: 'commonstyle',module:'common'},
    { name: 'learnOverviewBanner',module:'learnOverview'},
+   { name: 'learnOverviewCards',module:'learnOverview'},
  ]
  
  const libsArr = []

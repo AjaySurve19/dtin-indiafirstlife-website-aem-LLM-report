@@ -13,6 +13,7 @@ const commonComponents = {
 
 const learnOverviewComponents = {
   learnOverviewBanner: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverviewBanner/main.ts',
+  learnOverviewCards: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverviewCards/main.ts',
 }
 
 const templateEntries = {
