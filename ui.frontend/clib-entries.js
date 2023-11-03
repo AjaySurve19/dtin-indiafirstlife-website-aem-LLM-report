@@ -10,6 +10,7 @@ const commonComponents = {
   calcicard: SOURCE_ROOT + '/clientlibs/homepage/calcicard/main.ts',
   reallifestories:SOURCE_ROOT + '/clientlibs/homepage/real-life-stories/main.ts',
   contactcard: SOURCE_ROOT + '/clientlibs/homepage/contact-card/main.ts',
+  insurancekitab: SOURCE_ROOT + '/clientlibs/homepage/insurance-kitab/main.ts',
   insuranceplan: SOURCE_ROOT + '/clientlibs/homepage/insurance-plan/main.ts',
   faqcomponent: SOURCE_ROOT + '/clientlibs/homepage/faqs/main.ts',
 }
