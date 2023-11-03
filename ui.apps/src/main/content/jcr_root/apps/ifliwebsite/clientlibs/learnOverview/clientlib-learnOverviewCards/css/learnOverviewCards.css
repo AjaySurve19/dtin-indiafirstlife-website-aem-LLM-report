@@ -197,8 +197,16 @@ html {
   width: 42px;
   height: 42px;
 }
+.learnOverview__cards_section .cards_wrapper {
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 24px;
+}
 .learnOverview__cards_section .cards_wrapper .card {
-  max-width: 411px;
+  max-width: 31.33%;
   width: 100%;
   display: -webkit-box;
   display: -ms-flexbox;
