@@ -1,63 +1,35 @@
 <div class="search__section-wrapper">
     <div class="upper_layer">
         <div class="search_with-icon">
-            <span class="search_left-icon">
-                <img src="/content/dam/ifliwebsite/icons/search-left-icon.svg" alt="search icon">
+            <span class="search_left-icon" data-sly-test="${properties.searchIcon}">
+                <img src="${properties.searchIcon}" alt="search icon">
             </span>
             <input placeholder="Type in a topic you need" name="searchInput" class="search_input">
         </div>
-        <div class="search_button">
-            <button class="search_button-btn"><span class="search_button-text">Search</span></button>
+        <div class="search_button" data-sly-test="${properties.searchbuttonTxt}">
+            <button class="search_button-btn"><span
+                    class="search_button-text">${properties.searchbuttonTxt}</span></button>
         </div>
     </div>
     <div class="search_tag_layer">
-        <div class="search_tag blue-filled">
-            <div class="icon">
-                <img src="/content/dam/ifliwebsite/icons/history.svg" alt="history">
-            </div>
-            <span class="search_tag-text">Recent</span>
-        </div>
-        <div class="search_tag">
-            <div class="icon">
-                <img src="/content/dam/ifliwebsite/icons/history.svg" alt="history">
-            </div>
-            <span class="search_tag-text">Recent</span>
-        </div>
-        <div class="search_tag">
-            <div class="icon">
-                <img src="/content/dam/ifliwebsite/icons/history.svg" alt="history">
-            </div>
-            <span class="search_tag-text">Recent</span>
-        </div>
-        <div class="search_tag">
-            <div class="icon">
-                <img src="/content/dam/ifliwebsite/icons/history.svg" alt="history">
-            </div>
-            <span class="search_tag-text">Recent</span>
-        </div>
-        <div class="search_tag">
-            <div class="icon">
-                <img src="/content/dam/ifliwebsite/icons/history.svg" alt="history">
-            </div>
-            <span class="search_tag-text">Recent</span>
-        </div>
-        <div class="search_tag">
-            <div class="icon">
-                <img src="/content/dam/ifliwebsite/icons/history.svg" alt="history">
-            </div>
-            <span class="search_tag-text">Recent</span>
-        </div>
-        <div class="search_tag">
-            <div class="icon">
-                <img src="/content/dam/ifliwebsite/icons/history.svg" alt="history">
-            </div>
-            <span class="search_tag-text">Recent</span>
-        </div>
+        <sly data-sly-list.searchList="${resource.children}">
+            <sly data-sly-test="${searchList.name == 'tagMul'}">
+                <sly data-sly-list.searchData="${searchList.children}">
+                    <div class="search_tag ${searchData.isActive ? 'blue-filled' : ''}">
+                        <div class="icon">
+                            <img src="${searchData.tagIcon}" alt="history">
+                        </div>
+                        <span class="search_tag-text">${searchData.tagTxt}</span>
+                    </div>
+                </sly>
+            </sly>
+        </sly>
     </div>
 </div>
 <div class="subscribe_section">
-    <span class="subscribe_text">Subscribe to our newsletter</span>
+    <span class="subscribe_text">${properties.subscribeText}</span>
     <div class="search_button">
-        <button class="search_button-btn"><span class="search_button-text">Search</span></button>
+        <button class="search_button-btn"><span
+                class="search_button-text">${properties.subscribeButtonTxt}</span></button>
     </div>
 </div>
