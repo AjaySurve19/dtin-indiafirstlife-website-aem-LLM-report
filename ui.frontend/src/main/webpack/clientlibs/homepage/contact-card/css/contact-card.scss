@@ -1,0 +1,127 @@
+@import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
+@import '../../../common/common-style/css/color';
+
+
+
+.layoutCont {
+    .cmp-container {
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        row-gap: 16px;
+        justify-content: space-between;
+        margin-bottom: 51px;
+        &::before {
+            display: none;
+        }
+        @include mobile{
+            margin-bottom: 40px; 
+        }
+
+    }
+    .conCard {
+        max-width: 416px;
+        min-height: 207px;
+        color: $primary-black;
+        padding: 24px;
+        border: 1px solid rgba(0, 66, 126, 0.16);
+        border-radius: 5px;
+        box-sizing: border-box;
+        width: 100%;
+    
+        @include mobile{
+            width: 100%;
+            min-height: unset;
+            padding: 16px;
+        }
+        .cmp-teaser {
+            max-width: 370px;
+            display: flex;
+            flex-direction: column-reverse;
+    
+            @include mobile{
+                max-width: 310px;
+                min-height: 52px;
+                flex-direction: row-reverse;
+                justify-content: flex-end;
+                gap: 24px;
+                align-items: center;
+            }
+        }
+        .cmp-teaser__content {
+            display: flex;
+            flex-direction: column-reverse;
+            position: relative;
+            .cmp-teaser__title {
+                margin: 2px 0px 0px 0px;
+                color: $dark-blue;
+                font-family: $gotham-pro;
+                font-size: rem(24px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 32px;
+    
+                @include mobile{
+                    font-size: rem(18px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 32px;
+                    color:$dark-blue !important;
+                pointer-events: none;
+                text-decoration: none;
+                }
+            }
+            .cmp-teaser__description {
+                p {
+                    color: $primary-grey;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 20px;
+                    margin: 0;
+    
+                    @include mobile{
+                        font-size:rem(12px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 20px;
+                    }
+                }
+            }
+            .cmp-teaser__action-container {
+                max-width: 36px;
+                min-height: 36px;
+                background-image: url('/content/dam/ifliwebsite/ifl-img/arrow-right-circle.png');
+                position: absolute;
+                right: 0;
+                bottom: 0;
+                z-index: 5;
+                width: 36px;
+    
+                @include mobile{
+                    display: none;
+                }
+            }
+        }
+        .cmp-teaser__image {
+            background-color: $dark-blue;
+            padding: 10px;
+            border-radius: 50%;
+            max-width: 60px;
+            max-height: 60px;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 24px;
+    
+            @include mobile{
+                margin-bottom: 0;
+                max-width: 42px;
+                max-height: 42px;
+            }
+
+            img{
+                height: 100%;
+                width: 100%;
+                object-fit: contain;
+            }
+        }
+    }
+}

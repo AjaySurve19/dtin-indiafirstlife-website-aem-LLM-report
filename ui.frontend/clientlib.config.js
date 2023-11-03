@@ -58,9 +58,12 @@
    { name: 'accordion',module:'components'}, 
    { name: 'banner',module:'homepage'},
    { name: 'compassionateclaim',module:'homepage'},
+   { name: 'whyindiasfirst',module:'homepage'},
    { name: 'frequentlysearched',module:'homepage'},
-
+   { name: 'calcicard',module:'homepage'},
+   { name: 'contactcard',module:'homepage'},
    { name: 'commonstyle',module:'common'},
+   { name: 'insuranceplan',module:'homepage'},
  ]
  
  const libsArr = []
