@@ -11,11 +11,18 @@ const commonComponents = {
   reallifestories:SOURCE_ROOT + '/clientlibs/homepage/real-life-stories/main.ts',
   contactcard: SOURCE_ROOT + '/clientlibs/homepage/contact-card/main.ts',
   insuranceplan: SOURCE_ROOT + '/clientlibs/homepage/insurance-plan/main.ts',
+  faqcomponent: SOURCE_ROOT + '/clientlibs/homepage/faqs/main.ts',
+}
+
+const learnOverviewComponents = {
+  learnOverviewBanner: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverviewBanner/main.ts',
+  learnOverviewCards: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverviewCards/main.ts',
 }
 
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
-   ...commonComponents,
+  ...commonComponents,
+  ...learnOverviewComponents,
 }
 
 module.exports = { templateEntries };

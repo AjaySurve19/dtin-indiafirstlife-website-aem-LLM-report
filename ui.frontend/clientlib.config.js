@@ -63,7 +63,10 @@
    { name: 'calcicard',module:'homepage'},
    { name: 'contactcard',module:'homepage'},
    { name: 'commonstyle',module:'common'},
+   { name: 'learnOverviewBanner',module:'learnOverview'},
+   { name: 'learnOverviewCards',module:'learnOverview'},
    { name: 'insuranceplan',module:'homepage'},
+   { name: 'faqcomponent',module:'homepage'},
  ]
  
  const libsArr = []
