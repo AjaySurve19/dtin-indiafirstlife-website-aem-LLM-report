@@ -64,6 +64,7 @@
    { name: 'contactcard',module:'homepage'},
    { name: 'commonstyle',module:'common'},
    { name: 'insuranceplan',module:'homepage'},
+   { name: 'faqcomponent',module:'homepage'},
  ]
  
  const libsArr = []
