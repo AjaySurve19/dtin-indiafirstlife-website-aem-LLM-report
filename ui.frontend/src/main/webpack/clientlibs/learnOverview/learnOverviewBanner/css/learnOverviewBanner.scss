@@ -165,7 +165,6 @@
       }
     }
     > .search_button {
-
       @include mobile() {
         width: 100%;
       }
@@ -252,6 +251,49 @@
         font-weight: map-get($font-weights, regular);
         line-height: 16.24px;
         letter-spacing: -0.2px;
+      }
+    }
+  }
+}
+.subscribe_section {
+  display: none;
+  @include mobile() {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 12px 0;
+    padding: 0 24px;
+
+    .subscribe_text {
+      color: #19417a;
+      font-family: $gotham-pro;
+      font-size: rem(14px);
+      font-style: normal;
+      font-weight: map-get($font-weights, regular);
+      line-height: 16.24px;
+      letter-spacing: -0.2px;
+    }
+    .search_button {
+      .search_button-btn {
+        display: flex;
+        width: 159px;
+        padding: 8px 24px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 100px;
+        background: #19417a;
+        border: none;
+        height: 40px;
+
+        .search_button-text {
+          color: #fff;
+          font-family: $gotham-pro;
+          font-size: rem(16px);
+          font-style: normal;
+          font-weight: map-get($font-weights, regular);
+          line-height: 24px;
+        }
       }
     }
   }
