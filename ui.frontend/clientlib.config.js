@@ -63,6 +63,7 @@
    { name: 'calcicard',module:'homepage'},
    { name: 'contactcard',module:'homepage'},
    { name: 'commonstyle',module:'common'},
+   { name: 'insurancekitab',module:'homepage'},
    { name: 'learnOverviewBanner',module:'learnOverview'},
    { name: 'learnOverviewCards',module:'learnOverview'},
    { name: 'insuranceplan',module:'homepage'},
