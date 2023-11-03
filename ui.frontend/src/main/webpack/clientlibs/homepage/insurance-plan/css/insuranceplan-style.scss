@@ -1,0 +1,349 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/reset';
+@import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
+
+.ifl-insurance-plans {
+    background: #FFEFE4;
+    padding-bottom: 24px;
+    margin-bottom: 64px;
+
+    @include tab {
+        background: none;
+        margin-bottom: 70px;
+    }
+
+    @include mobile {
+        background: none;
+        margin-bottom: 70px;
+    }
+
+
+    .contentfragmentlist.insurance-container {
+        .cmp-contentfragmentlist {
+            .slick-list.draggable {
+                margin-right: -16px;
+            }
+
+            .cmp-contentfragment--protection-plus-plan {
+                .cmp-contentfragment__elements {
+                    border: none;
+
+                    .cmp-contentfragment__element--dropdownField {
+                        .cmp-contentfragment__element-value {
+                            color: #F26522;
+                        }
+                    }
+                }
+            }
+
+            .cmp-contentfragment--radiance-smart--invest-plan {
+                .cmp-contentfragment__elements {
+                    .cmp-contentfragment__element--dropdownField {
+                        .cmp-contentfragment__element-value {
+                            color: #F26522;
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+
+    dt.cmp-contentfragment__element-title {
+        display: none;
+    }
+
+    h3.cmp-contentfragment__title {
+        display: none;
+    }
+
+    dl.cmp-contentfragment__elements {
+        display: grid;
+        column-gap: 2%;
+        display: grid;
+        grid-template-areas:
+            "a b c e f"
+            "a d d e g";
+        padding: 16px 0px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.10);
+        align-items: center;
+        grid-template-columns: 19% 24% 14% 21% 15%;
+
+        @include tab {
+            grid-template-areas:
+                "a a"
+                "c c"
+                "b b"
+                "d d"
+                "e e"
+                "g f";
+            grid-template-rows:12rem 2rem 5rem 4rem 10rem 6rem;
+            border-bottom: 0px solid;
+            padding: 0px;
+            padding: 24px 16px;
+            background: #FFEFE4;
+            border-radius: 8px;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            padding: 16px;
+            margin-right: 8px;
+        }
+
+        @include mobile {
+            grid-template-areas:
+                "a a"
+                "c c"
+                "b b"
+                "d d"
+                "e e"
+                "g f";
+            grid-template-rows: 12rem 2rem 3rem 4rem 10rem 6rem;
+            border-bottom: 0px solid;
+            padding: 0px;
+            padding: 24px 16px;
+            background: #FFEFE4;
+            border-radius: 8px;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            padding: 16px;
+            margin-right: 8px;
+
+        }
+
+        //griding 
+        .cmp-contentfragment__element--productImage {
+            grid-area: a;
+            width: 100%;
+            height: 100%;
+
+            @include tab { 
+                display: flex;
+                justify-content: center;
+            }
+
+            @include mobile {
+                display: flex;
+                justify-content: center;
+            }
+
+            .cmp-contentfragment__element-value {
+                p {
+                    img {
+                        width: 237px;
+
+                        @include mobile {
+                            width: 309px;
+                            height: 171px;
+                        }
+
+                    }
+                }
+            }
+        }
+
+        .cmp-contentfragment__element--productName {
+            grid-area: b;
+
+            .cmp-contentfragment__element-value {
+                color: $primary-charcoal;
+                font-family: $gotham-pro;
+                font-size: rem(32px);
+                font-style: normal;
+                font-weight: map-get($font-weights, medium);
+                line-height: 32px;
+                letter-spacing: -0.48px;
+
+                @include mobile {
+                    font-size: rem(18px);
+                    line-height: 24px;
+                }
+            }
+        }
+
+        .cmp-contentfragment__element--dropdownField {
+            grid-area: c;
+            display: flex;
+            justify-content: end;
+
+            @include tab {
+                justify-content: unset;
+            }
+
+            @include mobile {
+                justify-content: unset;
+            }
+
+            .cmp-contentfragment__element-value {
+                text-align: center;
+                border-radius: 16px;
+                color: $dark-blue;
+                background: #FCDACF;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-style: normal;
+                font-weight: map-get($font-weights, regular);
+                line-height: normal;
+                padding: 7px 15px;
+                width: max-content;
+            }
+        }
+
+        .cmp-contentfragment__element--productDescription {
+            grid-area: d;
+
+
+            @include mobile {
+                border-bottom: 1px solid rgba(38, 9, 0, .2);
+                padding-bottom: 16px;
+            }
+
+            .cmp-contentfragment__element-value {
+                p {
+                    color: $primary-charcoal;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-style: normal;
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 18.76px;
+                }
+            }
+        }
+
+        .cmp-contentfragment__element--productBenefits {
+            grid-area: e;
+
+            .cmp-contentfragment__element-value {
+
+                ul {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 12px;
+
+                    @include mobile {
+                        gap: 16px;
+                    }
+
+                    li::before {
+                        content: url(/content/dam/ifliwebsite/homepage/Vector.svg);
+                        background: #F26E10;
+                        border-radius: 50%;
+                        width: 21px;
+                        height: 21px;
+                        display: flex;
+                        justify-content: center;
+                        align-items: self-end;
+                    }
+
+                    li {
+                        display: flex;
+                        align-items: center;
+                        gap: 16px;
+                        color: $primary-charcoal;
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-style: normal;
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 24px;
+                    }
+                }
+            }
+
+        }
+
+        .cmp-contentfragment__element--porductDetailPageUrl {
+            grid-area: f;
+
+
+            .cmp-contentfragment__element-value {
+
+
+                p {
+
+                    a {
+                        color: $primary-white;
+                        padding: 16px 23px;
+                        border-radius: 120px;
+                        background: $dark-blue;
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-style: normal;
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 16px;
+                        display: flex;
+                        text-align: center;
+                        justify-content: center;
+
+                        @include mobile {
+                            padding: 12px 23px;
+                            font-size: rem(14px);
+
+                        }
+                    }
+
+
+                }
+            }
+
+        }
+
+        .cmp-contentfragment__element--productBuyNowUrlAndCtaText {
+            grid-area: g;
+
+            .cmp-contentfragment__element-value {
+
+
+                p {
+
+                    a {
+                        color: #00427E;
+                        padding: 16px 23px;
+                        border-radius: 120px;
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-style: normal;
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 16px;
+                        border: 1px solid;
+                        display: flex;
+                        justify-content: center;
+                        text-align: center;
+
+
+                        @include mobile {
+                            padding: 12px 23px;
+                            font-size: rem(14px);
+
+                        }
+
+                    }
+
+                }
+            }
+
+
+        }
+
+    }
+
+
+    .slick-dots {
+        bottom: -41px;
+
+        li.slick-active button:before {
+            background: #F26522;
+            content: "";
+
+        }
+
+        li button:before {
+            background: #D0D0D0;
+            border-radius: 50%;
+            content: "";
+            width: 12px;
+            height: 12px;
+
+
+        }
+    }
+
+}

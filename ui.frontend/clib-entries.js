@@ -9,6 +9,8 @@ const commonComponents = {
   commonstyle: SOURCE_ROOT + '/clientlibs/common/common-style/main.ts',
   calcicard: SOURCE_ROOT + '/clientlibs/homepage/calcicard/main.ts',
   contactcard: SOURCE_ROOT + '/clientlibs/homepage/contact-card/main.ts',
+  insuranceplan: SOURCE_ROOT + '/clientlibs/homepage/insurance-plan/main.ts',
+  faqcomponent: SOURCE_ROOT + '/clientlibs/homepage/faqs/main.ts',
 }
 
 const learnOverviewComponents = {
