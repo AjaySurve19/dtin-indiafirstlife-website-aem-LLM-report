@@ -8,6 +8,7 @@ const commonComponents = {
   whyindiasfirst: SOURCE_ROOT + '/clientlibs/homepage/why-india-first/main.ts',
   commonstyle: SOURCE_ROOT + '/clientlibs/common/common-style/main.ts',
   calcicard: SOURCE_ROOT + '/clientlibs/homepage/calcicard/main.ts',
+  reallifestories:SOURCE_ROOT + '/clientlibs/homepage/real-life-stories/main.ts',
   contactcard: SOURCE_ROOT + '/clientlibs/homepage/contact-card/main.ts',
   insuranceplan: SOURCE_ROOT + '/clientlibs/homepage/insurance-plan/main.ts',
   faqcomponent: SOURCE_ROOT + '/clientlibs/homepage/faqs/main.ts',

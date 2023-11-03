@@ -67,6 +67,7 @@
    { name: 'learnOverviewCards',module:'learnOverview'},
    { name: 'insuranceplan',module:'homepage'},
    { name: 'faqcomponent',module:'homepage'},
+   { name: 'reallifestories',module:'homepage'},
  ]
  
  const libsArr = []
