@@ -4,5 +4,76 @@
 @import "../../../common/common-style/css/responsive";
 
 .about_us_container {
-    
+  .cmp-container {
+    .tabs {
+      &.about_tabs_wrapper {
+        .cmp-tabs {
+          //   max-width: max-content;
+          //   width: 100%;
+          //   margin: 0 auto;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+
+          .cmp-tabs__tablist {
+            display: inline-flex;
+            padding: 24px 24px 16px 24px;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            border-radius: 32px 32px 0px 0px;
+            background: rgba(255, 255, 255, 0.4);
+
+            .cmp-tabs__tab {
+              display: flex;
+              padding: 12px 16px;
+              justify-content: center;
+              align-items: center;
+              gap: 10px;
+              border-radius: 45px;
+              border: 1px solid #c7e0f8;
+              background: #f1f3fc;
+              color: #00517f;
+              font-family: $gotham-pro;
+              font-size: rem(14px);
+              font-weight: map-get($font-weights, bold);
+              line-height: 16.24px;
+              letter-spacing: -0.2px;
+
+              &.cmp-tabs__tab--active {
+                border: none;
+                display: flex;
+                padding: 12px 16px;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                border-radius: 45px;
+                background: #324a7c;
+                color: #edf4fd;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights, bold);
+                line-height: 16.24px;
+                letter-spacing: -0.2px;
+              }
+            }
+          }
+
+          .cmp-tabs__tabpanel {
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+            float: unset !important;
+
+            .text_img_wrapper {
+                .cmp-container {
+                    
+                }
+            }
+          }
+        }
+      }
+    }
+  }
 }
