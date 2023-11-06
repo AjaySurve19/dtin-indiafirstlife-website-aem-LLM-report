@@ -68,61 +68,55 @@
 
             .text_img_wrapper {
               .cmp-container {
-                .aem-Grid {
-                  display: grid;
-                  grid-template-areas:
-                    "heading heading"
-                    "leftDetails rightDetails"
-                    "imageSection imageSection";
-                  column-gap: 24px;
+                display: grid;
+                grid-template-areas:
+                  "heading heading"
+                  "leftDetails rightDetails"
+                  "imageSection imageSection";
+                column-gap: 24px;
 
-                  &::before {
-                    display: none;
-                  }
+                .title {
+                  grid-area: heading;
+                  margin-bottom: 55px;
+                  margin-top: 65px;
+                  .cmp-title {
+                    text-align: center;
+                    max-width: 845px;
+                    margin: 0 auto;
+                    width: 100%;
 
-                  .title {
-                    grid-area: heading;
-                    margin-bottom: 55px;
-                    margin-top: 65px;
-                    .cmp-title {
+                    .cmp-title__text {
+                      color: #000;
                       text-align: center;
-                      max-width: 845px;
-                      margin: 0 auto;
-                      width: 100%;
-
-                      .cmp-title__text {
-                        color: #000;
-                        text-align: center;
-                        font-family: $gotham-pro;
-                        font-size: rem(56px);
-                        font-weight: map-get($font-weights, medium);
-                        line-height: 64.96px;
-                      }
+                      font-family: $gotham-pro;
+                      font-size: rem(56px);
+                      font-weight: map-get($font-weights, medium);
+                      line-height: 64.96px;
                     }
                   }
+                }
 
-                  .text {
-                    &:nth-child(2) {
-                      grid-area: leftDetails;
-                    }
-                    &:nth-child(3) {
-                      grid-area: rightDetails;
-                    }
+                .text {
+                  &:nth-child(2) {
+                    grid-area: leftDetails;
                   }
+                  &:nth-child(3) {
+                    grid-area: rightDetails;
+                  }
+                }
 
-                  .image {
-                    grid-area: imageSection;
+                .image {
+                  grid-area: imageSection;
 
-                    .cmp-image {
-                      display: flex;
-                      align-items: center;
-                      justify-content: flex-end;
+                  .cmp-image {
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-end;
 
-                      img {
-                        width: 916.496px;
-                        height: 668px;
-                        object-fit: cover;
-                      }
+                    img {
+                      width: 916.496px;
+                      height: 668px;
+                      object-fit: cover;
                     }
                   }
                 }
