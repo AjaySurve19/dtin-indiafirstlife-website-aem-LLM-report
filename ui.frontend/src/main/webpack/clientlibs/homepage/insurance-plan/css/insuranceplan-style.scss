@@ -5,7 +5,7 @@
 
 .ifl-insurance-plans {
     background: #FFEFE4;
-    padding-bottom: 24px;
+    padding: 111px 0px 24px 0px;
     margin-bottom: 64px;
 
     @include tab {
@@ -68,7 +68,7 @@
         padding: 16px 0px;
         border-bottom: 1px solid rgba(0, 0, 0, 0.10);
         align-items: center;
-        grid-template-columns: 19% 24% 14% 21% 15%;
+        grid-template-columns: 17% 19% 17% 23% 15%;
 
         @include tab {
             grid-template-areas:
@@ -162,7 +162,7 @@
         .cmp-contentfragment__element--dropdownField {
             grid-area: c;
             display: flex;
-            justify-content: end;
+            justify-content: flex-start;
 
             @include tab {
                 justify-content: unset;
@@ -204,6 +204,7 @@
                     font-style: normal;
                     font-weight: map-get($font-weights, regular);
                     line-height: 18.76px;
+                    width: 75%;
                 }
             }
         }
