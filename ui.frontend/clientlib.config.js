@@ -69,6 +69,7 @@
    { name: 'insuranceplan',module:'homepage'},
    { name: 'faqcomponent',module:'homepage'},
    { name: 'reallifestories',module:'homepage'},
+   { name: 'aboutUsTabs',module:'aboutUs'},
  ]
  
  const libsArr = []
