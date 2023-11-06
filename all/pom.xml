@@ -65,12 +65,12 @@
                             <artifactId>ifliwebsite.core</artifactId>
                             <target>/apps/ifliwebsite-packages/application/install</target>
                         </embedded>
-                        <embedded>
+                        <!-- <embedded>
                             <groupId>com.ifli.website</groupId>
                             <artifactId>ifliwebsite.ui.content</artifactId>
                             <type>zip</type>
                             <target>/apps/ifliwebsite-packages/content/install</target>
-                        </embedded>
+                        </embedded> -->
                         <embedded>
                             <groupId>com.ifli.website</groupId>
                             <artifactId>ifliwebsite.ui.config</artifactId>
@@ -184,12 +184,12 @@
             <version>${project.version}</version>
             <type>zip</type>
         </dependency>
-        <dependency>
+        <!-- <dependency>
             <groupId>com.ifli.website</groupId>
             <artifactId>ifliwebsite.ui.content</artifactId>
             <version>${project.version}</version>
             <type>zip</type>
-        </dependency>
+        </dependency> -->
         <dependency>
             <groupId>com.ifli.website</groupId>
             <artifactId>ifliwebsite.ui.config</artifactId>
