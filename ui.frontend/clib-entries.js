@@ -13,6 +13,7 @@ const commonComponents = {
   insurancekitab: SOURCE_ROOT + '/clientlibs/homepage/insurance-kitab/main.ts',
   insuranceplan: SOURCE_ROOT + '/clientlibs/homepage/insurance-plan/main.ts',
   faqcomponent: SOURCE_ROOT + '/clientlibs/homepage/faqs/main.ts',
+  knowledgecenter: SOURCE_ROOT + '/clientlibs/homepage/knowledgecenter/main.ts'
 }
 
 const learnOverviewComponents = {

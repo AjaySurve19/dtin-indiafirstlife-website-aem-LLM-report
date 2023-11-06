@@ -1,0 +1,205 @@
+@import "../../../common/common-style/css/responsive";
+@import "../../../common/common-style/css/fonts";
+@import "../../../common/common-style/css/color";
+@import "../../../common/common-style/css/reset";
+
+.knowledgecenter-main {
+  margin-bottom: 79px;
+  margin-top: 79px;
+  .knowledgecenter-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 57px;
+
+    @include mobile{
+      flex-direction: column;
+      margin-bottom: 24px;
+    }
+  }
+  .kldc-lhs {
+    display: flex;
+    align-items: center;
+
+    p {
+      color: $Aubergine;
+      font-family: $gotham-pro;
+      font-size: rem(32px);
+      font-weight: map-get($font-weights, medium);
+      line-height: 34px;
+
+      @include mobile{
+        font-size: rem(24px);
+        font-weight: map-get($font-weights, medium);
+        line-height: 24px;
+      }
+    }
+
+    @include mobile{
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+  }
+  .kldc-rhs {
+    display: flex;
+    @include mobile{
+    width: 100%;
+    justify-content: center;
+    }
+    .kldc-type {
+      display: flex;
+      gap: 16px;
+      span {
+        border-radius: 40px;
+        border: 1px solid #00427e29;
+        color: $dark-blue;
+        font-family: $gotham-pro;
+        font-size: rem(16px);
+        font-weight: map-get($font-weights, regular);
+        line-height: 24px;
+        padding: 8px 32px;
+        cursor: pointer;
+
+        @include mobile{
+          padding: 6px 16px;
+          font-size: rem(14px);
+          line-height: 19.6px ;
+          letter-spacing: -0.2px;
+        }
+      }
+      .active {
+        background-color: $dark-blue;
+        color: $primary-white !important;
+      }
+    }
+    .view-all {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: 24px;
+      text-decoration: none;
+      color: $primary-black;
+      @include mobile{
+        display: none;
+      }
+    }
+    p {
+      font-family: Gotham Pro;
+      font-size: rem(16px);
+      font-weight: map-get($font-weights, regular);
+      line-height: 32px;
+      letter-spacing: -0.32px;
+    }
+    img {
+      max-width: 42px;
+      max-height: 42px;
+    }
+  }
+  .kldc-body {
+    max-width: 416px;
+    max-height: 446px;
+    display: flex;
+    column-gap: 16px;
+    margin-bottom: 24px;
+
+  }
+  .slick-list.draggable{
+    @include mobile{
+
+      margin: 0 -16px;
+
+    }
+      
+  }
+  .kldc-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 416px;
+    @include mobile{
+      min-width: unset;
+    margin: unset;
+    // margin-left: unset;
+    margin-left: 16px;
+    }
+    
+    .kldc-card-head {
+      margin-bottom: 23px;
+    
+      img {
+        max-width: 411px;
+        max-height: 270px;
+        border-radius: 8px;
+
+        @include mobile{
+          max-height: 106px;
+          width: 100%;
+          object-fit: cover;
+      }
+
+      }
+    }
+    .kldc-card-body {
+      display: flex;
+      flex-direction: column;
+      .kldc-card-title {
+        color: $primary-black;
+        font-family: $gotham-pro;
+        font-size: rem(14px);
+        font-weight: map-get($font-weights, medium);
+        line-height: 16.94px;
+        margin-bottom: 8px;
+        @include mobile{
+          font-size: rem(16px);
+        }
+      }
+      .kldc-card-desc {
+        color: $black-2;
+        font-family: $gotham-pro;
+        font-size: rem(12px);
+        font-weight: map-get($font-weights, regular);
+        line-height: 18px;
+        margin-bottom: 24px;
+        @include mobile{
+         margin-bottom: 8px;
+        }
+      }
+      .kldc-rdm-btn {
+        text-decoration: none;
+        color: #19417a;
+        padding: 12px 24px;
+        border-radius: 100px;
+        border: 2px solid #19417a;
+        width: fit-content;
+        margin-bottom: 15px;
+
+        @include mobile{
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+  .adp-view{
+    display: none;
+    @include mobile{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+    }
+    .adp-view-body{
+      @include mobile{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      }
+      p{
+        font-size: rem(16px);
+        font-weight: map-get($font-weights, medium);
+        line-height: 32px;
+        letter-spacing: -0.32px;
+        text-decoration: none;
+        color:$Aubergine;
+        margin-right: 10px;
+      }
+    }
+  }
+}
