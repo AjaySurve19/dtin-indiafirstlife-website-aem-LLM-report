@@ -71,8 +71,8 @@
    { name: 'reallifestories',module:'homepage'},
    { name: 'knowledgecenter',module:'homepage'},
    { name: 'whatisincometax',module:'homepage'},
-
-
+   { name: 'aboutusbanner',module:'aboutus'},
+   { name: 'textwithbg',module:'blogdetails'},
  ]
  
  const libsArr = []
