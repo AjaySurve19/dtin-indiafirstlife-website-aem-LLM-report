@@ -12,6 +12,7 @@
     }
     .ifl-title{
         width: 85%;
+        margin-bottom: 0px;
         @include tab{
             width: 75%;
         }
@@ -39,6 +40,7 @@
                     opacity: 1;
                 }
                 &.slick-disabled::before{
+                    cursor: auto;
                     opacity: 0.25;
                 }
             }
@@ -55,8 +57,11 @@
                     width: 64px;
                     opacity: 1;
                 }
-                &.slick-disabled::before{
-                    opacity: 0.25;
+                &.slick-disabled{
+                    cursor: auto;
+                    &::before{
+                        opacity: 0.25;
+                    }
                 }
             }
             
