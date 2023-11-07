@@ -61,12 +61,56 @@
           }
 
           .cmp-tabs__tabpanel {
-            max-width: 1280px;
-            margin: 0 auto;
-            width: 100%;
-            float: unset !important;
-
             .text_img_wrapper {
+              &.text_img_right_image {
+                .cmp-container {
+                  display: grid;
+                  grid-template-areas:
+                    "heading heading"
+                    "leftDetails imageSection"
+                    "leftDetails imageSection";
+
+                  .title {
+                    .cmp-title {
+                      text-align: center;
+                      max-width: 100%;
+                      margin: 0;
+                      width: 100%;
+
+                      .cmp-title__text {
+                        color: #000;
+                        text-align: left;
+                        font-family: $gotham-pro;
+                        font-size: rem(56px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 64.96px;
+                      }
+                    }
+                  }
+
+                  .text {
+                    &:nth-child(2) {
+                      grid-area: leftDetails;
+                    }
+                  }
+
+                  .image {
+                    grid-area: imageSection;
+
+                    .cmp-image {
+                      display: flex;
+                      align-items: center;
+                      justify-content: flex-end;
+
+                      img {
+                        width: 750px;
+                        height: 550px;
+                        object-fit: cover;
+                      }
+                    }
+                  }
+                }
+              }
               .cmp-container {
                 display: grid;
                 grid-template-areas:
@@ -102,6 +146,17 @@
                   }
                   &:nth-child(3) {
                     grid-area: rightDetails;
+                  }
+
+                  .cmp-text {
+                    p {
+                      color: #000;
+                      font-family: $gotham-pro;
+                      font-size: rem(16px);
+                      font-weight: map-get($font-weights, regular);
+                      line-height: 18.56px;
+                      letter-spacing: -0.3px;
+                    }
                   }
                 }
 
