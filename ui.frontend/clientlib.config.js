@@ -72,6 +72,7 @@
    { name: 'knowledgecenter',module:'homepage'},
    { name: 'whatisincometax',module:'homepage'},
    { name: 'contactinfo',module:'homepage'},
+   { name: 'detailedunderstanding',module:'aboutus'}
 
 
  ]
