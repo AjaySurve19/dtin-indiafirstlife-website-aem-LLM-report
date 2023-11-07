@@ -15,6 +15,8 @@ const commonComponents = {
   faqcomponent: SOURCE_ROOT + '/clientlibs/homepage/faqs/main.ts',
   knowledgecenter: SOURCE_ROOT + '/clientlibs/homepage/knowledgecenter/main.ts',
   whatisincometax: SOURCE_ROOT + '/clientlibs/homepage/what-is-incometax/main.ts',
+  aboutusbanner: SOURCE_ROOT + '/clientlibs/about-us/banner/main.ts',
+  textwithbg: SOURCE_ROOT + '/clientlibs/blog-details/text-with-bg-color/main.ts'
   contactinfo: SOURCE_ROOT + '/clientlibs/homepage/contact-info/main.ts',
   detailedunderstanding: SOURCE_ROOT + '/clientlibs/about-us/detailed-understanding/main.ts'
 
