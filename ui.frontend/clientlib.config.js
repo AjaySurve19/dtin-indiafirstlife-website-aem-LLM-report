@@ -71,6 +71,7 @@
    { name: 'reallifestories',module:'homepage'},
    { name: 'knowledgecenter',module:'homepage'},
    { name: 'whatisincometax',module:'homepage'},
+   { name: 'detailedunderstanding',module:'aboutus'}
 
 
  ]
