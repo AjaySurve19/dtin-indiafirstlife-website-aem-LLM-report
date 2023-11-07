@@ -70,6 +70,7 @@
    { name: 'faqcomponent',module:'homepage'},
    { name: 'reallifestories',module:'homepage'},
    { name: 'aboutUsTabs',module:'aboutUs'},
+   { name: 'downloadperiod',module:'aboutUs'},
  ]
  
  const libsArr = []

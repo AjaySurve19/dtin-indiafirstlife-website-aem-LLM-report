@@ -22,6 +22,7 @@ const learnOverviewComponents = {
 
 const aboutUsComponent = {
   aboutUsTabs: SOURCE_ROOT + '/clientlibs/aboutUs/aboutUsTabs/main.ts',
+  downloadperiod: SOURCE_ROOT + '/clientlibs/aboutUs/downloadperiod/main.ts',
 }
 
 const templateEntries = {
