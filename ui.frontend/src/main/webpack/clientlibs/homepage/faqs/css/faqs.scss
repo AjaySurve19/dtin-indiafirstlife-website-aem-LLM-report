@@ -92,7 +92,7 @@
                 color:$primary-nero;
                 font-family: $gotham-pro;
                 font-size: rem(18px);
-                font-weight: map-get($font-weights, regular);//given: regular(400)
+                font-weight: map-get($font-weights, medium);//given: regular(400)
                 line-height: 20.26px; //112%
                 border-left: 2px solid $black-8;
                 min-width: max-content;
@@ -169,7 +169,7 @@
                         }
                         &::before {
                             content: " ";
-                            background: url(/content/dam/ifliwebsite/faqimages/add-blue.svg);
+                            background: url('/content/dam/ifliwebsite/icons/add-blue.svg');
                             position: absolute;
                             right: 0px;
                             width: 28px;
@@ -177,7 +177,7 @@
                             background-position: center;
                             background-repeat: no-repeat;
                             @include mobile{
-                                background: url(/content/dam/ifliwebsite/faqimages/add-black.svg);
+                                background: url('/content/dam/ifliwebsite/icons/add-black.svg');
                                 right: 0px;
                                 width:24px;
                                 height: 24px;
@@ -187,7 +187,7 @@
                         &.negative{
                             &::before {
                                 content: " ";
-                                background: url(/content/dam/ifliwebsite/faqimages/negative-blue.svg);
+                                background: url('/content/dam/ifliwebsite/icons/negative-blue.svg');
                                 position: absolute;
                                 right: 0px;
                                 // top: 25px;
@@ -196,7 +196,7 @@
                                 background-position: center;
                                 background-repeat: no-repeat;
                                 @include mobile{
-                                    background: url(/content/dam/ifliwebsite/faqimages/negative-black.svg);
+                                    background: url('/content/dam/ifliwebsite/icons/negative-black.svg');
                                     width: 24px;
                                     height: 24px;
                                 }
@@ -255,7 +255,7 @@
                 letter-spacing: -0.2px; 
                 &::after{
                     content: "";
-                    background: url(/content/dam/ifliwebsite/faqimages/arrow-button-right-mobile.png);
+                    background: url('/content/dam/ifliwebsite/icons/arrow-button-right-mobile.png');
                     // position: absolute;
                     display: block;
                     width: 32px;
