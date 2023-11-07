@@ -43,11 +43,16 @@
     display: flex;
     @include mobile{
     width: 100%;
-    justify-content: center;
+    justify-content: start;
     }
     .kldc-type {
       display: flex;
       gap: 16px;
+      @include mobile{
+        width: 100%;
+        overflow-x:scroll
+      }
+
       span {
         border-radius: 40px;
         border: 1px solid #00427e29;
@@ -64,6 +69,8 @@
           font-size: rem(14px);
           line-height: 19.6px ;
           letter-spacing: -0.2px;
+          width: 100%;
+          text-align: center;
         }
       }
       .active {
@@ -71,6 +78,11 @@
         color: $primary-white !important;
       }
     }
+    .kldc-type::-webkit-scrollbar { 
+      @include mobile{
+      display: none;  /* Safari and Chrome */
+      }
+  }
     .view-all {
       display: flex;
       align-items: center;
