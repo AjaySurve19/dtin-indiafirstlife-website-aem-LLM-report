@@ -1,0 +1,147 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.detailed-understanding {
+    padding-bottom:112px;
+    position: relative;
+    .cmp-container {
+        &.slick-slider{
+            position: unset;
+            .slick-arrow{
+                color: black;
+                position: absolute;
+                font-size: rem(13px);
+                top: unset;
+                bottom: 40px;
+                &.slick-disabled{
+                    cursor: auto;
+                }
+                &.slick-prev{
+                    left:45%;
+                    display: flex;
+                    align-items: flex-end;
+                    color: #19417A;
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 13.92px; /*116%*/
+                    @include tab{
+                        left: 40%;
+                    }
+                    @include mobile{
+                        left: 35%;
+                    }
+                    &::before{
+                        content: url("/content/dam/ifliwebsite/icons/prev-arrow.svg");
+                        position: absolute;
+                        top: 0px;
+                        left: -32px;
+                    }
+                }
+                &.slick-next{
+                    right:45%;
+                    color: #19417A;
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 13.92px; /*116%*/
+                    display: flex;
+                    align-items: flex-end;
+                    @include tab{
+                        right: 40%;
+                    }
+                    @include mobile{
+                        right: 35%;
+                    }
+                    &::before{
+                        content: url("/content/dam/ifliwebsite/icons/next-arrow.svg");
+                        position: absolute;
+                        top: 0px;
+                        left: 40px;
+                    }
+                }
+                &::before{
+                    font-size: 21px;
+                    color: black;
+                }
+            } 
+            .slick-list{
+                transform: none;
+                margin: 0 -10px;
+            }
+            .slick-slide{
+                margin: 0 10px;                
+            }
+        }    
+        .text{
+            .cmp-text{
+                width: 964px;
+                margin: 0 auto;
+                padding: 48px 59px;
+                border-radius: 40px;
+                background: #19417A;
+                @include tab{
+                    width:100%;
+                }
+                @include mobile{
+                    width: 100%;
+                    padding: 48px 24px;
+                    border-radius: 16px;
+                }
+                
+            }
+            .let-us-undertstand{
+                color: var(--brand-dark-blue-dark-blue-50, #F1F3FC);
+                font-family: $gotham-pro;
+                font-size: rem(24px);
+                font-weight: map-get($font-weights, regular);
+                line-height: 25.92px; /* 108% */
+                margin-bottom: 24px;
+            }
+            .income-tax-definition{
+                color: #FFF;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights, regular);
+                line-height: 20px; /* 142.857% */
+                margin-bottom: 24px;
+            }
+            .card-heading{
+                color: #FFF;
+                font-family: $gotham-pro;;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights, bold);
+                line-height: 16.24px; /* 116% */
+                letter-spacing: -0.2px;
+            }
+            .card-sub-heading{
+                color: #FFF;
+                font-family: $gotham-pro;;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights,regular);
+                line-height: 16.24px; /* 116% */
+                letter-spacing: -0.2px;
+                margin-bottom: 24px;
+            }
+            .card-list-of-points{
+                .point-heading{
+                    color: #C7E0F8;
+                    font-family: $gotham-pro;
+                    font-size: rem(20px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 28px; /* 140% */
+                    margin-bottom: 8px;
+                    .point-description {
+                        color:  #FFF;
+                        font-family: $gotham-pro;;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 20px; /* 142.857% */
+                        margin-bottom: 24px;
+                    }
+                }
+            }
+        }
+    } 
+}

@@ -33,10 +33,15 @@ font-size: rem(40px);
 font-weight: 400;
 line-height: 44.8px;
 letter-spacing: -0.8px;
+margin-bottom: 24px;
 @include mobile{
 font-size: rem(24px);
 font-weight: 400;
 line-height: 40px; 
 letter-spacing: -0.48px;
+
 }
+}
+.aem-Grid.aem-Grid--default--12>.aem-GridColumn.aem-GridColumn--default--12{
+    float: unset !important;
 }

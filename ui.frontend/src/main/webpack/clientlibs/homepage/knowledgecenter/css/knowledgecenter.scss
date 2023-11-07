@@ -41,13 +41,20 @@
   }
   .kldc-rhs {
     display: flex;
+    align-items: center;
     @include mobile{
     width: 100%;
-    justify-content: center;
+    justify-content: start;
     }
     .kldc-type {
       display: flex;
       gap: 16px;
+      align-items: center;
+      @include mobile{
+        width: 100%;
+        overflow-x:scroll
+      }
+
       span {
         border-radius: 40px;
         border: 1px solid #00427e29;
@@ -64,6 +71,8 @@
           font-size: rem(14px);
           line-height: 19.6px ;
           letter-spacing: -0.2px;
+          width: 100%;
+          text-align: center;
         }
       }
       .active {
@@ -71,6 +80,11 @@
         color: $primary-white !important;
       }
     }
+    .kldc-type::-webkit-scrollbar { 
+      @include mobile{
+      display: none;  /* Safari and Chrome */
+      }
+  }
     .view-all {
       display: flex;
       align-items: center;
@@ -95,8 +109,8 @@
     }
   }
   .kldc-body {
-    max-width: 416px;
-    max-height: 446px;
+    // max-width: 416px;
+    // max-height: 446px;
     display: flex;
     column-gap: 16px;
     margin-bottom: 24px;
@@ -113,7 +127,7 @@
   .kldc-card {
     display: flex;
     flex-direction: column;
-    min-width: 416px;
+    max-width: 416px;
     @include mobile{
       min-width: unset;
     margin: unset;
@@ -125,9 +139,10 @@
       margin-bottom: 23px;
     
       img {
-        max-width: 411px;
+        // max-width: 411px;
         max-height: 270px;
         border-radius: 8px;
+        width: 100%;
 
         @include mobile{
           max-height: 106px;

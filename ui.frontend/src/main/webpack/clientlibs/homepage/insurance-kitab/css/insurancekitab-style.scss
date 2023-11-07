@@ -6,11 +6,13 @@
 
 .insurance-kitab {
     .cmp-container {
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
         gap: 15px;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr;
 
         @include mobile {
+            display: flex;
             flex-direction: column;
         }
 
@@ -55,18 +57,16 @@
 
         // 1 card
         .cream-card {
-        //    width: 49%;
-        flex: 0.5;
-           @include mobile {
-            width: unset;
-           }
+            // flex: 0.5;
 
             .cmp-teaser {
                 display: flex;
                 align-items: flex-start;
                 background: #FFEFE4;
                 border-radius: 24px;
-               
+                height: 100%;
+                min-height: 359px;
+
 
                 @include mobile {
                     flex-direction: column;
@@ -75,25 +75,25 @@
                 .cmp-teaser__content {
                     display: flex;
                     flex-direction: column-reverse;
-                    padding: 48px 0 29px 48px;
+                    padding: 48px 0px 29px 62px;
+                    width: 50%;
+
                     @include mobile {
                         padding: 26px 16px 0px 16px;
+                        width: 100%;
                     }
 
                     .cmp-teaser__pretitle {
                         color: var(--ifl-dark-blue, #00427E);
                         line-height: 18.48px;
-                        width: 129.9%;
 
-                        @include mobile {
-                            width: unset;
-                        }
                     }
 
                     .cmp-teaser__description {
                         @include mobile {
                             display: flex;
                         }
+
                         h2 {
                             color: var(--ifl-dark-blue, #00427E);
                             font-family: $gotham-pro;
@@ -109,14 +109,47 @@
                                 letter-spacing: -0.6px;
                             }
 
+
+
+                        }
+
+                        p {
+                            img {
+                                @include mobile {
+                                    width: 120px;
+                                    height: 40px;
+                                }
+                            }
                         }
                     }
 
+
                     .cmp-teaser__action-container {
-                        margin-top: 32px;
+                        margin-top: 16px;
+
                         @include mobile {
                             margin-top: 16px;
                         }
+                    }
+                }
+            }
+
+            .cmp-teaser__image {
+                width: 50%;
+
+                @include mobile {
+                    width: 100%;
+                    justify-content: center;
+                    display: flex;
+                }
+
+                .cmp-image {
+                    max-width: 324px;
+                    max-height: 340px;
+
+                    img {
+                        width: 100%;
+                        height: 100%;
                     }
                 }
             }
@@ -124,18 +157,15 @@
 
         // 2 card
         .blue-card {
-            // width: 49%;
-            flex: 0.5;
-            @include mobile {
-                width: unset;
-               }
+            // flex: 0.5;
 
             .cmp-teaser {
                 display: flex;
                 align-items: center;
                 background: linear-gradient(90deg, #00ADEF 47.33%, rgba(0, 173, 239, 0.00) 100%);
                 border-radius: 24px;
-               
+                justify-content: center;
+                align-items: center;
 
                 @include mobile {
                     flex-direction: column;
@@ -146,18 +176,14 @@
                     display: flex;
                     flex-direction: column-reverse;
                     padding: 48px 0px 29px 62px;
+
                     @include mobile {
                         padding: 32PX 16px 0px 16px
                     }
-                   
+
 
                     .cmp-teaser__pretitle {
                         color: var(--flowkit-white, #FFF);
-                        width: 155.9%;
-                        @include mobile{
-                            width: unset;
-                        }
-                     
 
                     }
 
@@ -180,21 +206,35 @@
                     }
 
                     .cmp-teaser__action-container {
-                        margin-top: 85px;
+                        margin-top: 18px;
+
                         @include mobile {
                             margin-top: 16px;
                         }
-
                     }
 
                 }
 
                 .cmp-teaser__image {
                     z-index: -1;
+                    width: 50%;
+                    height: 100%;
+
+                    @include mobile {
+                        width: 100%;
+                        justify-content: center;
+                        display: flex;
+
+                    }
 
                     .cmp-image {
+                        height: 340px;
+                        width: 324px;
+
                         img {
-                            border-radius: 24px;
+                            width: 100%;
+                            height: 100%;
+
                         }
                     }
                 }
