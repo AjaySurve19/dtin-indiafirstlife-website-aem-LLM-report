@@ -6,6 +6,7 @@
 
 
 .what-is-incometax-main {
+    margin-bottom: 48px;
    
 
     .cmp-container {
@@ -118,10 +119,11 @@
                     }
                 }
 
-                .image{
+                .img-incometax{
                     .cmp-image{
                         .cmp-image__image{
                             @include mobile{
+                                display: none;
                                
                             }
                         }
