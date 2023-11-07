@@ -31,7 +31,10 @@
 
                     .cmp-contentfragment__element--dropdownField {
                         .cmp-contentfragment__element-value {
-                            color: #F26522;
+                            color: #ED1C24;
+                            background: rgba(237, 28, 36, 0.10);
+
+;
                         }
                     }
                 }
@@ -42,6 +45,7 @@
                     .cmp-contentfragment__element--dropdownField {
                         .cmp-contentfragment__element-value {
                             color: #F26522;
+                            background: #FEE5CB;
                         }
                     }
                 }
@@ -68,7 +72,7 @@
         padding: 16px 0px;
         border-bottom: 1px solid rgba(0, 0, 0, 0.10);
         align-items: center;
-        grid-template-columns: 17% 19% 17% 23% 15%;
+        grid-template-columns: 20% 25% 11% 20% 16%;
 
         @include tab {
             grid-template-areas:
@@ -176,7 +180,7 @@
                 text-align: center;
                 border-radius: 16px;
                 color: $dark-blue;
-                background: #FCDACF;
+                background: rgba(102, 169, 228, 0.20);
                 font-family: $gotham-pro;
                 font-size: rem(14px);
                 font-style: normal;
@@ -225,14 +229,9 @@
                     }
 
                     li::before {
-                        content: url(/content/dam/ifliwebsite/homepage/Vector.svg);
-                        background: #F26E10;
-                        border-radius: 50%;
+                        content: url(/content/dam/ifliwebsite/icons/orange-fright.svg);       
                         width: 21px;
                         height: 21px;
-                        display: flex;
-                        justify-content: center;
-                        align-items: self-end;
                     }
 
                     li {
