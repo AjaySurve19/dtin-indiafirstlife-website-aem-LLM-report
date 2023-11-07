@@ -73,6 +73,10 @@
    { name: 'whatisincometax',module:'homepage'},
    { name: 'aboutusbanner',module:'aboutus'},
    { name: 'textwithbg',module:'blogdetails'},
+   { name: 'contactinfo',module:'homepage'},
+   { name: 'detailedunderstanding',module:'aboutus'}
+
+
  ]
  
  const libsArr = []
