@@ -92,7 +92,7 @@
                 color:$primary-nero;
                 font-family: $gotham-pro;
                 font-size: rem(18px);
-                font-weight: map-get($font-weights, regular);//given: regular(400)
+                font-weight: map-get($font-weights, medium);//given: regular(400)
                 line-height: 20.26px; //112%
                 border-left: 2px solid $black-8;
                 min-width: max-content;
@@ -115,157 +115,157 @@
                 } 
             }
         }
-        .contentfragmentlist{
-            @include mobile{
-                padding-right: 0px;
-                padding-right: 16px;
-            }
-            .cmp-contentfragment {
-                position: relative;
-                border-bottom: 1.5px solid  #C4C4C4;
-                width: 98%;
-                // @include tab {
-                //     width: 98%;
-                // }
-                // @include mobile{
-                //     width: 98%;
-                // }
-                &:last-child {
-                    border-bottom: none;
+        .cmp-tabs__tabpanel{
+            width: 100%;
+            .contentfragmentlist{
+                @include mobile{
+                    padding-right: 0px;
+                    padding-right: 16px;
                 }
-                .cmp-contentfragment__element--question {
-                    .cmp-contentfragment__element-title{
-                        display: none;
+                .cmp-contentfragment {
+                    position: relative;
+                    border-bottom: 1.5px solid  #C4C4C4;
+                    &:last-child {
+                        border-bottom: none;
                     }
-                    .cmp-contentfragment__element-value{
-                        display: none;
-                    }
-                }
-                .cmp-contentfragment__element--answer{
-                    .cmp-contentfragment__element-title{
-                        display: none;
-                    }
-                    .cmp-contentfragment__element-value{
-                        width: 94%;
-                        margin-bottom: 24px;
-                    } 
-                }
-                .cmp-contentfragment__element--tags {
-                    .cmp-contentfragment__element-title{
-                        display: none;
-                    }
-                }
-                .cmp-contentfragment__title {
-                    width: 93%;
-                    display: flex;
-                    padding: 16px 0px;
-                    justify-content: space-between;
-                    align-items: center;
-                    color: $dark-blue;
-                    font-family: $gotham-pro;
-                    font-size: rem(20px);
-                    font-weight: map-get($font-weights, medium); //given: regular(400)
-                    line-height: 32px;
-                    cursor: pointer;
-                    @include mobile{
-                        color: #221F20;
-                        font-size: rem(14px); 
-                        line-height: 16.24px; //116%
-                    }
-                    &::before {
-                        content: " ";
-                        background: url(/content/dam/ifliwebsite/faqimages/add-blue.svg);
-                        position: absolute;
-                        right: 0px;
-                        width: 28px;
-                        height: 28px;
-                        background-position: center;
-                        background-repeat: no-repeat;
-                        @include mobile{
-                            background: url(/content/dam/ifliwebsite/faqimages/add-black.svg);
-                            right: 0px;
-                            width:24px;
-                            height: 24px;
+                    .cmp-contentfragment__element--question {
+                        .cmp-contentfragment__element-title{
+                            display: none;
+                        }
+                        .cmp-contentfragment__element-value{
+                            display: none;
                         }
                     }
-                    
-                    &.negative{
+                    .cmp-contentfragment__element--answer{
+                        .cmp-contentfragment__element-title{
+                            display: none;
+                        }
+                        .cmp-contentfragment__element-value{
+                            width: 94%;
+                            margin-bottom: 24px;
+                        } 
+                    }
+                    .cmp-contentfragment__element--tags {
+                        .cmp-contentfragment__element-title{
+                            display: none;
+                        }
+                    }
+                    .cmp-contentfragment__title {
+                        width: 93%;
+                        display: flex;
+                        padding: 16px 0px;
+                        justify-content: space-between;
+                        align-items: center;
+                        color: $dark-blue;
+                        font-family: $gotham-pro;
+                        font-size: rem(20px);
+                        font-weight: map-get($font-weights, medium); //given: regular(400)
+                        line-height: 32px;
+                        cursor: pointer;
+                        @include mobile{
+                            color: #221F20;
+                            font-size: rem(14px); 
+                            line-height: 16.24px; //116%
+                        }
                         &::before {
                             content: " ";
-                            background: url(/content/dam/ifliwebsite/faqimages/negative-blue.svg);
+                            background: url('/content/dam/ifliwebsite/icons/add-blue.svg');
                             position: absolute;
                             right: 0px;
-                            // top: 25px;
                             width: 28px;
                             height: 28px;
                             background-position: center;
                             background-repeat: no-repeat;
                             @include mobile{
-                                background: url(/content/dam/ifliwebsite/faqimages/negative-black.svg);
-                                width: 24px;
+                                background: url('/content/dam/ifliwebsite/icons/add-black.svg');
+                                right: 0px;
+                                width:24px;
                                 height: 24px;
                             }
                         }
-                    }
-                    
-                }
-                .cmp-contentfragment__elements{
-                    color: $black-2;
-                    font-family: $gotham-pro;
-                    font-size: rem(16px);
-                    font-style: normal;
-                    font-weight:map-get($font-weights, regular);
-                    line-height: 24px; //150%
-                    @include mobile{
-                        font-size: rem(14px);
-                        line-height: 20.72px; //148%
-                    }
-                    .cmp-contentfragment__element{
-                        .cmp-contentfragment__element-value{
-                            &.accordion-close {
-                                display: none;
+                        
+                        &.negative{
+                            &::before {
+                                content: " ";
+                                background: url('/content/dam/ifliwebsite/icons/negative-blue.svg');
+                                position: absolute;
+                                right: 0px;
+                                // top: 25px;
+                                width: 28px;
+                                height: 28px;
+                                background-position: center;
+                                background-repeat: no-repeat;
+                                @include mobile{
+                                    background: url('/content/dam/ifliwebsite/icons/negative-black.svg');
+                                    width: 24px;
+                                    height: 24px;
+                                }
                             }
-                        }  
+                        }
+                        
+                    }
+                    .cmp-contentfragment__elements{
+                        color: $black-2;
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-style: normal;
+                        font-weight:map-get($font-weights, regular);
+                        line-height: 24px; //150%
+                        @include mobile{
+                            font-size: rem(14px);
+                            line-height: 20.72px; //148%
+                        }
+                        .cmp-contentfragment__element{
+                            .cmp-contentfragment__element-value{
+                                &.accordion-close {
+                                    display: none;
+                                }
+                            }  
+                        }
                     }
                 }
             }
         }
+        
     }
     .button{
         display: none;
         @include mobile{
             display: flex;
             justify-content: center;
-            margin-top: 24px;
+            margin-top: 31px;
         }
         .cmp-button{
             display: flex;
             align-items: center;
-            flex-direction: row-reverse;
             justify-content: center;
-            gap: 10px;
-            text-align: center;
             @include mobile{
                 background: none;
                 border: none;
                 cursor: pointer;
             }
             .cmp-button__text{
+                display: flex;
                 color: $primary-black;
                 font-family: $gotham-pro;
                 font-size: rem(16px);
                 font-style: normal;
                 font-weight: map-get($font-weights, medium); //given: regular(400)
                 line-height: 32px; /* 200% */
-                letter-spacing: -0.2px;  
-            }
-            .cmp-button__icon {
-                width: 32px;
-                height: 32px;
-            }
-               
-        }
-        
+                letter-spacing: -0.2px; 
+                &::after{
+                    content: "";
+                    background: url('/content/dam/ifliwebsite/icons/arrow-button-right-mobile.png');
+                    // position: absolute;
+                    display: block;
+                    width: 32px;
+                    height: 32px;
+                    background-position: center;
+                    background-repeat: no-repeat;
+                    margin-left: 10px;
+                } 
+            }  
+        }   
     }    
 }
 

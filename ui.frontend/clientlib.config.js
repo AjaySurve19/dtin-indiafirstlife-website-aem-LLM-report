@@ -69,6 +69,12 @@
    { name: 'insuranceplan',module:'homepage'},
    { name: 'faqcomponent',module:'homepage'},
    { name: 'reallifestories',module:'homepage'},
+   { name: 'knowledgecenter',module:'homepage'},
+   { name: 'whatisincometax',module:'homepage'},
+   { name: 'contactinfo',module:'homepage'},
+   { name: 'detailedunderstanding',module:'aboutus'}
+
+
  ]
  
  const libsArr = []
