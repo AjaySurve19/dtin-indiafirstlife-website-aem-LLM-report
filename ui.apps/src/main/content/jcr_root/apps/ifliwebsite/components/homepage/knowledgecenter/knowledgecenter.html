@@ -1,0 +1,74 @@
+<div class="knowledgecenter-main">
+
+    <div class="knowledgecenter-heading">
+        <div class="kldc-lhs">
+            <p class="kldc-title">${properties.text}</p>
+        </div>
+        <div class="kldc-rhs">
+            <div class="kldc-type">
+
+                <sly data-sly-list.blogtype="${resource.children}">
+
+                    <sly data-sly-test="${blogtype.name == 'blogtypeMultifield'}">
+
+                        <sly data-sly-list.blog="${blogtype.children}">
+
+                            <span class="${blogList.index == 0 ? 'active' : ''}">${blog.blogtext}</span>
+
+                        </sly>
+
+                    </sly>
+
+                </sly>
+
+            </div>
+            <a class="adv-click" href="#">
+            <div class="view-all">
+                <p>View All</p>
+                <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="left-arrow">
+            </div>
+        </a>
+        </div>
+    </div>
+    <div class="kldc-body">
+        <div class="kldc-card">
+            <div class="kldc-card-head">
+               <img src="/content/dam/ifliwebsite/blogs-assest/Blog1.jpg" alt="blog-one">
+            </div>
+            <div class="kldc-card-body">
+               <p class="kldc-card-title">Stay Protected When Life Takes an Unexpected Turn</p>
+               <p class="kldc-card-desc">Term life insurance offers coverage for a specified period (term), providing a death benefit if the insured passes away during the term.</p>
+               <a href="#" class="kldc-rdm-btn">Read more</a>
+            </div>
+        </div>
+        <div class="kldc-card">
+            <div class="kldc-card-head">
+               <img src="/content/dam/ifliwebsite/blogs-assest/Blog2.jpg" alt="blog-one">
+            </div>
+            <div class="kldc-card-body">
+               <p class="kldc-card-title">Stay Protected When Life Takes an Unexpected Turn</p>
+               <p class="kldc-card-desc">Term life insurance offers coverage for a specified period (term), providing a death benefit if the insured passes away during the term.</p>
+               <a href="#" class="kldc-rdm-btn">Read more</a>
+            </div>
+        </div>
+        <div class="kldc-card">
+            <div class="kldc-card-head">
+               <img src="/content/dam/ifliwebsite/blogs-assest/Blog3.jpg" alt="blog-one">
+            </div>
+            <div class="kldc-card-body">
+               <p class="kldc-card-title">Stay Protected When Life Takes an Unexpected Turn</p>
+               <p class="kldc-card-desc">Term life insurance offers coverage for a specified period (term), providing a death benefit if the insured passes away during the term.</p>
+               <a href="#" class="kldc-rdm-btn">Read more</a>
+            </div>
+        </div>
+       
+    </div>
+    <div class="adp-view">
+      <a class="#" class="adv-click" href="#">
+        <div class="adp-view-body">
+            <p>View All</p>
+            <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="left-arrow">
+        </div>
+    </a>
+</div>
+</div>

@@ -62,9 +62,9 @@
   .cards_wrapper {
     flex-wrap: wrap;
     display: flex;
-    gap: 24px;
+    gap: 23px;
     .card {
-      max-width: 31.33%;
+      max-width: 32.11%;
       width: 100%;
       display: flex;
       flex-direction: column;
@@ -81,6 +81,18 @@
         width: 411px;
         height: 316px;
         border-radius: 4px;
+
+        @include mobile() {
+          width: 100px;
+          height: 90px;
+        }
+      }
+
+      video {
+        width: 411px;
+        height: 316px;
+        border-radius: 4px;
+        display: none;
 
         @include mobile() {
           width: 100px;
