@@ -71,6 +71,7 @@
    { name: 'reallifestories',module:'homepage'},
    { name: 'aboutUsTabs',module:'aboutUs'},
    { name: 'downloadperiod',module:'aboutUs'},
+   { name: 'downloadPeriodTabs',module:'aboutUs'},
  ]
  
  const libsArr = []

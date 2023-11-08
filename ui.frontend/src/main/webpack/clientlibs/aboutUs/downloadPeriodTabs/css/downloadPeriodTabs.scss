@@ -1,0 +1,50 @@
+@import "../../../common/common-style/css/reset";
+@import "../../../common/common-style/css/color";
+@import "../../../common/common-style/css/fonts";
+@import "../../../common/common-style/css/responsive";
+
+// .download_period_tabs-container {
+//   .cmp-container {
+//   }
+// }
+.tabs {
+  &.download_period-tabs {
+    .cmp-tabs {
+      .cmp-tabs__tablist {
+        display: flex;
+        padding: 24px 0px;
+        align-items: flex-start;
+        gap: 24px;
+        align-self: stretch;
+        justify-content: flex-start;
+        border-bottom: 2px solid #F26522;
+
+        .cmp-tabs__tab {
+          display: flex;
+          padding: 8px 0px;
+          justify-content: center;
+          align-items: center;
+          gap: 8px;
+          background: none;
+          color: #3b3939;
+          font-family: $gotham-pro;
+          font-size: rem(14px);
+          font-weight: map-get($font-weights, regular);
+          line-height: 16.24px;
+          letter-spacing: -0.2px;
+          border: none;
+
+          &.cmp-tabs__tab--active {
+            color: #f26522;
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-weight: map-get($font-weights, bold);
+            line-height: 16.24px;
+            letter-spacing: -0.2px;
+            background: none;
+          }
+        }
+      }
+    }
+  }
+}
