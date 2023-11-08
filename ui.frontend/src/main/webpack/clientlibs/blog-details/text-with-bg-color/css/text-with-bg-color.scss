@@ -1,0 +1,69 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.bg-peach{
+    background-color: #FFEEEA;
+    @include mobile{
+        background-color: unset;
+    }
+}
+.mx-w846{
+    max-width: 846px;
+    width: 100%;
+    margin: 0 auto;
+    float: unset !important;
+    @include tab{
+        padding: 0 24px;
+    }
+    @include mobile{
+        padding: 0 16px;
+    }
+    .cmp-text{
+        border-radius: 40px;
+        margin: 40px auto;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        @include mobile{
+            border-radius: 16px;
+            background: #EDF4FD;
+            padding: 56px 16px;
+        }
+        h3{
+            color: #19417A;
+            font-family: $gotham-pro;
+            font-size: rem(24px);
+            font-weight: 500; //figma value: 400
+            line-height: 25.92px;
+        }
+        p{
+            color: #19417A;
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            font-weight: 700;
+            line-height: 18.56px;
+            letter-spacing: -0.2px;
+        }
+        ol{
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 24px;
+            margin-left: 16px;
+            li{
+                color: $primary-black;
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: 400;
+                line-height: 18.56px;
+                letter-spacing: -0.3px;
+                list-style: unset;
+                b{
+                    font-weight: 700;
+                }
+            }
+        }
+    }
+}

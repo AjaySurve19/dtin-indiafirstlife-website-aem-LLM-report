@@ -1,0 +1,71 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.aboutus-banner{
+    background:  #FFEEEA; // add in common
+    .cmp-container{
+        max-width: 1440px;
+        width: 100%;
+        margin: 0 auto;
+        float: unset !important;
+    }
+    &__main{
+        @include mobile{
+            margin-bottom: 160px;
+        }
+        .cmp-teaser{
+            display: flex;
+            @include mobile{
+                flex-direction: column-reverse;
+            }
+            @include tab{
+                flex-direction: column-reverse;
+            }
+            &__content{
+                margin: 124px auto auto 80px;
+                display: flex;
+                flex-direction: column;
+                gap: 48px;
+                align-items: flex-start;
+                @include mobile{
+                    margin: 24px 24px auto;
+                    gap: 24px;
+                }
+            }
+            &__title{
+                width: 120%;
+                color: #1C2945;     // add in common
+                font-family: $gotham-pro;
+                font-size: rem(56px);
+                font-weight: 500;   // figma value 400
+                line-height: 64.96px;
+                @include mobile{
+                    width: auto;
+                    font-size: rem(28px);
+                    line-height: 30.24px;
+                }
+            }
+            &__description{
+                width: 68%;
+                p{
+                    color: #1C2945;
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: 400;
+                    line-height: 24px;
+                }
+                @include mobile{
+                    width: 100%;
+                }
+            }
+            &__picture{
+                img{
+                    @include mobile{
+                        width: 100%;
+                    }
+                }
+            }
+        }
+    }
+}

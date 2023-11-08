@@ -54,7 +54,7 @@
                     position: relative;
 
                     &::after {
-                        content: url('/content/dam/ifliwebsite/compassionate-claim-cmp/arrow-right-circle.svg');
+                        content: url('/content/dam/ifliwebsite/icons/arrow-right-circle.svg');
                         width: 42px;
                         height: 42px;
                         background-size: cover;
@@ -141,7 +141,7 @@
 
                     @include mobile {
                         color: $Aubergine;
-                        font-size: 12px;
+                        font-size: rem(12px);
                         line-height: 14.4px;
                     }
 
