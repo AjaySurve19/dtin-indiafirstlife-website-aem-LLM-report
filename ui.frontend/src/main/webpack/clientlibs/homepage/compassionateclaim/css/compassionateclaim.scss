@@ -141,7 +141,7 @@
 
                     @include mobile {
                         color: $Aubergine;
-                        font-size: 12px;
+                        font-size: rem(12px);
                         line-height: 14.4px;
                     }
 

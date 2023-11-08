@@ -14,6 +14,8 @@
      .buy-online-container {
          display: flex;
          gap: 16px;
+         max-width: 309px;
+         width: 100%;
 
          .icon-container {
              width: 44px;
@@ -70,6 +72,8 @@
      .talk-to-container {
         display: flex;
         gap: 16px;
+        max-width: 309px;
+        width: 100%;
          .icon-container {
              width: 44px;
              height: 44px;
@@ -92,7 +96,7 @@
                 color: #F0F4F7;
 
                  font-family: $gotham-pro;
-                 font-size: 12px;
+                 font-size: rem(12px);
                  font-style: normal;
                  font-weight: map-get($font-weights, regular);
                  line-height: 20px;
@@ -124,6 +128,8 @@
      .connect-us-container {
         display: flex;
         gap: 16px;
+        max-width: 309px;
+        width: 100%;
          .icon-container {
              width: 44px;
              height: 44px;
@@ -146,7 +152,7 @@
                 color: #F0F4F7;
 
                  font-family: $gotham-pro;
-                 font-size: 12px;
+                 font-size: rem(12px);
                  font-style: normal;
                  font-weight: map-get($font-weights, regular);
                  line-height: 20px;
