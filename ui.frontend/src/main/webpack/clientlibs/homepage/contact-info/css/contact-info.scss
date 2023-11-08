@@ -5,17 +5,21 @@
 
 
  .contact-info-main {
-     margin-bottom: 64px;
-     padding: 40px 62px;
+     margin-bottom: -56px;
+     padding: 31px 62px;
      border-radius: 8px;
      background-color: $dark-blue;
      display: flex;
+     position: relative;
+     z-index: 1;
+     align-items: center;
 
      .buy-online-container {
          display: flex;
          gap: 16px;
          max-width: 309px;
          width: 100%;
+         align-items: center;
 
          .icon-container {
              width: 44px;
@@ -74,6 +78,7 @@
         gap: 16px;
         max-width: 309px;
         width: 100%;
+        align-items: center;
          .icon-container {
              width: 44px;
              height: 44px;
@@ -130,6 +135,7 @@
         gap: 16px;
         max-width: 309px;
         width: 100%;
+        align-items: center;
          .icon-container {
              width: 44px;
              height: 44px;
