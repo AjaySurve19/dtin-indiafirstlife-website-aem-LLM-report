@@ -74,7 +74,10 @@
    { name: 'aboutusbanner',module:'aboutus'},
    { name: 'textwithbg',module:'blogdetails'},
    { name: 'contactinfo',module:'homepage'},
-   { name: 'detailedunderstanding',module:'aboutus'}
+   { name: 'detailedunderstanding',module:'aboutus'},
+   { name: 'awardnrecognision',module:'aboutus'}
+
+   
 
 
  ]

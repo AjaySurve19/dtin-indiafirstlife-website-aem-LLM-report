@@ -18,7 +18,8 @@ const commonComponents = {
   aboutusbanner: SOURCE_ROOT + '/clientlibs/about-us/banner/main.ts',
   textwithbg: SOURCE_ROOT + '/clientlibs/blog-details/text-with-bg-color/main.ts',
   contactinfo: SOURCE_ROOT + '/clientlibs/homepage/contact-info/main.ts',
-  detailedunderstanding: SOURCE_ROOT + '/clientlibs/about-us/detailed-understanding/main.ts'
+  detailedunderstanding: SOURCE_ROOT + '/clientlibs/about-us/detailed-understanding/main.ts',
+  awardnrecognision: SOURCE_ROOT + '/clientlibs/about-us/awardsnrecognision/main.ts',
 
 }
 
