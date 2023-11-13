@@ -18,69 +18,104 @@
                     line-height: 64.96px;
                     margin-bottom: 57px;
 
+                    @include mobile {
+                        font-size: rem(26px);
+                        line-height: 30.24px;
+                        text-align: left;
+                        margin-bottom: 24px;
+                    }
+
                 }
             }
         }
 
         .text {
             .cmp-text {
-                color: $primary-black;
-                font-family: $primary-black;
-                font-size: rem(16px);
-                font-style: normal;
-                font-weight: map-get($font-weights, regular);
+                p {
+                    color: $primary-black;
+                    font-family: $primary-black;
+                    font-size: rem(16px);
+                    font-style: normal;
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 18.56px;
+                    letter-spacing: -0.3px;
+                    @include mobile {
+                        text-align: left;
 
-                line-height: 18.56px;
-                letter-spacing: -0.3px;
+                    }
+                }
             }
 
         }
-
         .award-card-container {
             width: 100%;
+            margin-top: 80px;
+            @include mobile {
+                margin-top: 40px;
+            }
 
             .cmp-container {
                 .text {
                     .cmp-text {
-                        .p {}
+                        p {
+                            color: $primary-black;
+                            font-family: $gotham-pro;
+                            font-size: rem(32px);
+                            font-style: normal;
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 34.56px;
+                            margin-bottom: 40px;
+
+                            @include mobile {}
+                        }
                     }
                 }
-
                 .award-teaser-container {
+
+                    .slick-slider {
+                        .slick-list {
+                            .slick-track {
+                                .slick-slide {
+                                    @include mobile {}
+                                }
+                                .teaser-card-award{
+                                    margin: 0 12px;
+                                }
+                            }
+                        }
+                    }
                     .cmp-container {
 
+                        display: flex;
+                        gap: 24px;
+                        margin: 0 -12px;
+                        @include mobile {
+                            margin-right: -16px;
+                        }
                         .teaser-card-award {
-                            border: 1px solid red;
                             width: 302px;
-
-
-                            height: 400px;
-
-
+                            width: 100%;
                             .cmp-teaser {
-                                background-color: #EDF4FD;
-                                width: 302px;
-
-                                height: 400px;
+                                background-color: $kodama-white;
+                                width: 100%;
                                 position: relative;
+                                height: 400px;
+                                @include mobile {
+                                    height: 437px;
 
+                                }
                                 .cmp-teaser__content {
                                     position: absolute;
-                                    top: 258px;
+                                    top: 238px;
                                     margin: 16px;
-
                                     .cmp-teaser__pretitle {
                                         margin-bottom: 8px;
                                         color: $primary-black;
-
                                         font-family: $gotham-pro;
                                         font-size: rem(16px);
                                         font-style: normal;
                                         font-weight: map-get($font-weights, regular);
-
                                         line-height: 24px;
-
-
                                     }
 
                                     .cmp-teaser__title {
@@ -91,9 +126,7 @@
                                         font-style: normal;
                                         font-weight: map-get($font-weights, regular);
                                         line-height: 20.88px;
-
                                     }
-
                                     .cmp-teaser__description {
 
                                         p {
@@ -101,8 +134,8 @@
                                             font-family: $gotham-pro;
                                             font-size: rem(14px);
                                             font-style: normal;
-                                            font-weight: map-get($font-weights, regular);
-                                            line-height:16.24px;
+                                            font-weight: map-get($font-weights, medium);
+                                            line-height: 16.24px;
                                             letter-spacing: -0.2px;
                                         }
                                     }
@@ -111,7 +144,7 @@
                                 .cmp-teaser__image {
                                     .cmp-image {
                                         .cmp-image__image {
-                                            color: red;
+                                            object-fit: cover;
                                         }
                                     }
                                 }
