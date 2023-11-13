@@ -8,25 +8,63 @@
 
 .realstories-bg {
     width: 100%;
-    // background: url("/content/dam/ifliwebsite/real-life-stories-cmp/orange-bg.png");
-    background-repeat: no-repeat;
+    // background: url("/content/dam/ifliwebsite/banner/home-page/orange-bg.png");
+    // background-repeat: no-repeat;
+    position: relative;
+
+    // &::before {
+    //     content: url("/content/dam/ifliwebsite/banner/home-page/orange-bg.png");
+    //     background-repeat: no-repeat;
+    //     width: 519px;
+    //     height: 516px;
+    //     z-index: -1px;
+    //     position: absolute;
+
+      
+    // }
 
     @include mobile {
-        background: none;
-
-
+        // &::before {
+        //     // content: url("content/dam/ifliwebsite/banner/home-page/orange-bg-mobile.png");
+        //     // background-repeat: no-repeat;
+        //     width: 284px;
+        //     height: 308px;
+        // }
     }
 
 
+
+
+
+   .orange-bg-abslte{
+    width: 519px;
+    height: 516px;
+    position: absolute;
+
+    @include mobile{
+
+        width: 284px;
+        height: 308px;
+    }
+   }
+
     .realstories-slick {
         width: 100%;
+        // .slick-disabled{
+        //     &::before{
+        //         content: url("/content/dam/ifliwebsite/icons/white-prev-arrow.svg");
+        //     }
+        // }
 
         .slick-prev {
             z-index: 2;
-            left: 57px;
-            top: 235px;
+            right: 0px;
+            top: 0px;
+            left: 100%;
+            bottom: 100%;
+            margin-left: -146px;
 
-            @include mobile{
+            @include mobile {
                 left: -2px;
                 top: 184px;
             }
@@ -34,12 +72,11 @@
 
             &::before {
                 content: url("/content/dam/ifliwebsite/icons/left-arrow-btn.png");
-                height: 20px;
-                width: 20px;
+                height: 40px;
+                width: 40px;
                 position: absolute;
-
-                opacity: 1;
                 left: 45px;
+                opacity: 1;
 
                 @include mobile {
                     left: 46px;
@@ -47,18 +84,20 @@
                 }
             }
 
+            &.slick-disabled::before {
+                content: url("/content/dam/ifliwebsite/icons/left-arrow-btn.png");
+            }
+
         }
 
         .slick-next {
-
-            right: 0px;
-            right: 0px;
-            left: 422px;
-            top: 232px;
+            margin: 0px;
+            margin-right: 44px;
+            top: 0px;
 
 
 
-            @include mobile{
+            @include mobile {
                 right: 0;
                 left: 290px;
                 top: 134px;
@@ -69,14 +108,12 @@
                 left: 0px;
                 height: 20px;
                 width: 20px;
-                opacity: 1;
                 z-index: 1;
                 position: absolute;
-               
+                opacity: 1;
 
-                @include mobile {
-                   
-                }
+
+                @include mobile {}
 
             }
 
@@ -106,35 +143,35 @@
 
                 .cutomer-img {
                     margin-left: 122px;
-                    margin-top: 86px;
-                    max-height: 323px;
-                    max-width: 323px;
-                    margin-bottom: 101px;
+                    margin-top: 66px;
+                    height: 384px;
+                    max-width: 384px;
+                    margin-bottom: 66px;
                     z-index: -1;
                     position: relative;
 
 
 
                     @include mobile {
-                        width: 250px;
-                        height: 250px;
-                        margin: 0px;
-                        margin-top: 24px;
-                        margin-left: 46px;
+                        width: 208px;
+                        height: 208px;
+                        margin: 64px 48px;
                     }
 
                 }
 
                 .video-play-btn {
-                    height: 53px;
-                    width: 53px;
+                    height: 55px;
+                    width: 55px;
                     position: absolute;
-                    top: 223px;
-                    left: 260px;
+                    top: 228px;
+                    left: 289px;
 
                     @include mobile {
                         top: 103px;
                         left: 148px;
+                        height: 32px;
+                        width: 32px;
                     }
 
                 }
@@ -142,14 +179,13 @@
 
             .cutomer-details {
                 .reallife-title {
-                    color: $black-2;
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
                     font-style: normal;
                     font-weight: map-get($font-weights, regular);
                     line-height: 18.56px;
                     letter-spacing: -0.3px;
-                    text-decoration-line: underline;
                     margin-bottom: 24px;
                     margin-top: 119px;
 
@@ -173,7 +209,7 @@
                     font-weight: map-get($font-weights, medium);
                     line-height: 34.56px;
                     max-width: 687px;
-                    margin-bottom: 9px;
+                    margin-bottom: 8px;
 
                     @include mobile {
                         text-align: center;
@@ -193,7 +229,7 @@
                     font-weight: map-get($font-weights, regular);
                     line-height: 18.56px;
                     letter-spacing: -0.3px;
-                    margin-bottom: 25px;
+                    margin-bottom: 24px;
 
                     @include mobile {
                         text-align: center;
