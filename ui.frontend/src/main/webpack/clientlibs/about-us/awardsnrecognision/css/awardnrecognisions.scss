@@ -37,10 +37,8 @@
                     font-size: rem(16px);
                     font-style: normal;
                     font-weight: map-get($font-weights, regular);
-
                     line-height: 18.56px;
                     letter-spacing: -0.3px;
-
                     @include mobile {
                         text-align: left;
 
@@ -49,12 +47,9 @@
             }
 
         }
-
         .award-card-container {
             width: 100%;
             margin-top: 80px;
-
-
             @include mobile {
                 margin-top: 40px;
             }
@@ -75,61 +70,44 @@
                         }
                     }
                 }
-
                 .award-teaser-container {
 
                     .slick-slider {
                         .slick-list {
                             .slick-track {
-                               
-
-                                // padding: 40px 0 25px 0;
                                 .slick-slide {
-                                    
-                                
-                                   
-
                                     @include mobile {}
                                 }
                                 .teaser-card-award{
                                     margin: 0 12px;
-                                    
                                 }
                             }
                         }
                     }
-
                     .cmp-container {
 
                         display: flex;
                         gap: 24px;
                         margin: 0 -12px;
-
-                        @include mobile {}
-
-
+                        @include mobile {
+                            margin-right: -16px;
+                        }
                         .teaser-card-award {
                             width: 302px;
-
                             width: 100%;
                             .cmp-teaser {
                                 background-color: #EDF4FD;
                                 width: 100%;
                                 position: relative;
                                 height: 400px;
-
                                 @include mobile {
-                                  
                                     height: 437px;
 
                                 }
-
-
                                 .cmp-teaser__content {
                                     position: absolute;
                                     top: 238px;
                                     margin: 16px;
-
                                     .cmp-teaser__pretitle {
                                         margin-bottom: 8px;
                                         color: $primary-black;
@@ -148,9 +126,7 @@
                                         font-style: normal;
                                         font-weight: map-get($font-weights, regular);
                                         line-height: 20.88px;
-
                                     }
-
                                     .cmp-teaser__description {
 
                                         p {
@@ -168,7 +144,7 @@
                                 .cmp-teaser__image {
                                     .cmp-image {
                                         .cmp-image__image {
-                                            color: red;
+                                            object-fit: cover;
                                         }
                                     }
                                 }
