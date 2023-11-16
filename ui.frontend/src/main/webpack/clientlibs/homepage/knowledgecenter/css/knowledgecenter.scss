@@ -6,19 +6,27 @@
 .knowledgecenter-main {
   margin-bottom: 79px;
   margin-top: 79px;
+
   .knowledgecenter-heading {
     display: flex;
     justify-content: space-between;
     margin-bottom: 57px;
+    align-items: flex-start;
 
-    @include mobile{
+    @include mobile {
       flex-direction: column;
+      gap: 24px;
       margin-bottom: 24px;
     }
   }
+
   .kldc-lhs {
     display: flex;
     align-items: center;
+
+    @include mobile {
+      justify-content: center;
+    }
 
     p {
       color: $Aubergine;
@@ -27,32 +35,34 @@
       font-weight: map-get($font-weights, medium);
       line-height: 34px;
 
-      @include mobile{
+      @include mobile {
         font-size: rem(24px);
         font-weight: map-get($font-weights, medium);
         line-height: 24px;
       }
     }
 
-    @include mobile{
-      justify-content: center;
-      margin-bottom: 24px;
-    }
+
   }
+
   .kldc-rhs {
     display: flex;
     align-items: center;
-    @include mobile{
-    width: 100%;
-    justify-content: start;
+    gap: 40px;
+
+    @include mobile {
+      width: 100%;
+      justify-content: start;
     }
+
     .kldc-type {
       display: flex;
       gap: 16px;
       align-items: center;
-      @include mobile{
+
+      @include mobile {
         width: 100%;
-        overflow-x:scroll
+        overflow-x: scroll
       }
 
       span {
@@ -60,159 +70,232 @@
         border: 1px solid #00427e29;
         color: $dark-blue;
         font-family: $gotham-pro;
-        font-size: rem(16px);
-        font-weight: map-get($font-weights, regular);
-        line-height: 24px;
-        padding: 8px 32px;
+        font-size: rem(14px);
+        font-weight: map-get($font-weights, medium);
+        line-height: 16px;
+        text-align: center;
+        padding: 12px 16px;
         cursor: pointer;
 
-        @include mobile{
-          padding: 6px 16px;
-          font-size: rem(14px);
-          line-height: 19.6px ;
+        @include mobile {
           letter-spacing: -0.2px;
           width: 100%;
-          text-align: center;
         }
       }
+
       .active {
         background-color: $dark-blue;
         color: $primary-white !important;
       }
     }
-    .kldc-type::-webkit-scrollbar { 
-      @include mobile{
-      display: none;  /* Safari and Chrome */
+
+    .kldc-type::-webkit-scrollbar {
+      @include mobile {
+        display: none;
+        /* Safari and Chrome */
       }
-  }
+    }
+
     .view-all {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-left: 24px;
       text-decoration: none;
       color: $primary-black;
-      @include mobile{
+
+      @include mobile {
         display: none;
       }
     }
+
     p {
       font-family: Gotham Pro;
       font-size: rem(16px);
-      font-weight: map-get($font-weights, regular);
-      line-height: 32px;
+      font-weight: map-get($font-weights, medium);
+      line-height: 18px;
       letter-spacing: -0.32px;
     }
+
     img {
       max-width: 42px;
       max-height: 42px;
     }
   }
+
   .kldc-body {
     // max-width: 416px;
     // max-height: 446px;
     display: flex;
-    column-gap: 16px;
+    column-gap: 24px;
     margin-bottom: 24px;
-
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
   }
-  .slick-list.draggable{
-    @include mobile{
+
+  .slick-list.draggable {
+    @include mobile {
 
       margin: 0 -16px;
 
     }
-      
+
   }
+
   .kldc-card {
     display: flex;
     flex-direction: column;
-    max-width: 416px;
-    @include mobile{
+    max-width: 410px;
+
+    @include mobile {
       min-width: unset;
-    margin: unset;
-    // margin-left: unset;
-    margin-left: 16px;
+      margin: unset;
+      // margin-left: unset;
+      margin-left: 16px;
     }
-    
+
     .kldc-card-head {
       margin-bottom: 23px;
-    
+
       img {
         // max-width: 411px;
         max-height: 270px;
         border-radius: 8px;
         width: 100%;
 
-        @include mobile{
-          max-height: 106px;
+        @include mobile {
+          max-height: 125px;
           width: 100%;
           object-fit: cover;
-      }
+        }
 
       }
     }
+
     .kldc-card-body {
       display: flex;
       flex-direction: column;
+      gap: 8px;
+
       .kldc-card-title {
-        color: $primary-black;
+        color: #221F20;
+        font-family: $gotham-pro;
+        font-size: rem(16px);
+        font-weight: map-get($font-weights, medium);
+        line-height: 18px;
+
+        @include mobile {
+          font-size: rem(14px);
+          line-height: 16px;
+        }
+      }
+
+      .views {
+        color: #757172;
+        font-family: $gotham-pro;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 16px;
+        letter-spacing: -0.1px;
+        @include mobile {
+          display: none;
+        }
+      }
+
+      .kldc-card-desc {
+        color: #3B3939;
         font-family: $gotham-pro;
         font-size: rem(14px);
-        font-weight: map-get($font-weights, medium);
-        line-height: 16.94px;
-        margin-bottom: 8px;
-        @include mobile{
-          font-size: rem(16px);
-        }
-      }
-      .kldc-card-desc {
-        color: $black-2;
-        font-family: $gotham-pro;
-        font-size: rem(12px);
         font-weight: map-get($font-weights, regular);
-        line-height: 18px;
-        margin-bottom: 24px;
-        @include mobile{
-         margin-bottom: 8px;
+        line-height: 20px;
+        margin-bottom: 16px;
+
+        @include mobile {
+          margin-bottom: 8px;
         }
       }
+
       .kldc-rdm-btn {
         text-decoration: none;
-        color: #19417a;
-        padding: 12px 24px;
+        color: #1C2945;
+        padding: 14px 24px;
         border-radius: 100px;
         border: 2px solid #19417a;
         width: fit-content;
-        margin-bottom: 15px;
+        border: 0.4px solid #B3B0B1;
+        font-weight: 500;
+        font-size: 16px;
 
-        @include mobile{
+        @include mobile {
           margin-bottom: 0;
         }
       }
     }
-  }
-  .adp-view{
-    display: none;
-    @include mobile{
+
+    .dot-text {
       display: flex;
-      justify-content: center;
       align-items: center;
-      
-    }
-    .adp-view-body{
-      @include mobile{
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      gap: 8px;
+      color: #F26E10;
+      font-family: Gotham Pro;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 16px;
+      letter-spacing: -0.1px;
+
+      span {
+        font-size: 12px;
+        color: #F26E10;
       }
-      p{
+
+    }
+
+    .blue-dot-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #4DABE9;
+      font-family: Gotham Pro;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 16px;
+      letter-spacing: -0.1px;
+
+      span {
+        font-size: 12px;
+        color: #4DABE9;
+      }
+
+    }
+
+  }
+
+  .adp-view {
+    display: none;
+
+    @include mobile {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+    }
+
+    .adp-view-body {
+      @include mobile {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      p {
         font-size: rem(16px);
         font-weight: map-get($font-weights, medium);
         line-height: 32px;
         letter-spacing: -0.32px;
         text-decoration: none;
-        color:$Aubergine;
+        color: $Aubergine;
         margin-right: 10px;
       }
     }
