@@ -79,6 +79,7 @@
    { name: 'taxtypebox',module:'blogdetails'},
    { name: 'blogbanner',module:'blogdetails'},
    { name: 'sharelink',module:'blogdetails'},
+   { name: 'calcbanner',module:'toolsandcalculators'},
    
 
 
