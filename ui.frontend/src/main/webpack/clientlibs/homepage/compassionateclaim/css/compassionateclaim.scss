@@ -11,32 +11,25 @@
     .cmp-teaser {
         display: flex;
         justify-content: space-between;
-        align-items: center;
-    
-
-
+        // align-items: center;
+        position: relative;
         @include mobile {
             display: block;
         }
         @include tab{
             gap: 20px;
         }
-
-
         .cmp-teaser__content {
-            
             @include mobile{
                 display: flex;
-            flex-direction: column;
-            align-items: center;
+                flex-direction: column;
+                align-items: center;
             }
-           
-
-
             .cmp-teaser__action-container {
-
                 margin: 0px;
                 margin-top: 64px;
+                position: absolute;
+                bottom: 32px;
 
                 @include mobile {
                     margin-top: 14px;
@@ -46,17 +39,14 @@
                     color: $primary-black;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
-                    font-style: normal;
                     font-weight: map-get($font-weights, medium);
-                    line-height: 32px;
-                    /* 200% */
-                    letter-spacing: -0.32px;
+                    line-height: 18.56px;
                     position: relative;
 
                     &::after {
                         content: url('/content/dam/ifliwebsite/icons/arrow-right-circle.svg');
-                        width: 42px;
-                        height: 42px;
+                        width: 32px;
+                        height: 32px;
                         background-size: cover;
                         display: inline-block;
                         position: absolute;
@@ -64,32 +54,20 @@
                         margin-left: 10px;
                         @include mobile{
                             position: relative;
-                            top: 15px;
-                            
+                            top: 15px;    
                         }
-
-
-                    }
-                  
-                }
-               
+                    }  
+                }  
             }
-
-
             .cmp-teaser__pretitle {
-               
                 color: $Aubergine;
                 font-family: $gotham-pro;
-                font-size: rem(42px);
-                font-style: normal;
+                font-size: rem(32px);
                 font-weight: map-get($font-weights, medium);
-                ;
-                line-height: 47.04px;
-                letter-spacing: -0.84px;
+                line-height: 34.56px;
                 margin: 0px;
-               
-
-                margin-bottom: 24px;
+                margin-bottom: 40px;
+                max-width: 80%;
 
                 @include mobile {
                     font-size: rem(24px);
@@ -102,18 +80,13 @@
             }
 
             .cmp-teaser__title {
-               
-                
                 color: $dark-blue;
                 font-family: $gotham-pro;
-                font-size: rem(80px);
-                font-style: normal;
+                font-size: rem(72px);
                 font-weight: map-get($font-weights, medium);
-                line-height: 80px;
+                line-height: 77.76px;
                 margin: 0px;
                 margin-bottom: 7px;
-            
-
                 @include mobile {
                     font-size: rem(48px);
                     margin: 0px;
@@ -133,15 +106,13 @@
                     color: $primary-black;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
-                    font-style: normal;
                     font-weight: map-get($font-weights, regular);
-                    ;
-                    line-height: 19.2px;
+                    line-height: 25.6px;
                     
 
                     @include mobile {
                         color: $Aubergine;
-                        font-size: 12px;
+                        font-size: rem(12px);
                         line-height: 14.4px;
                     }
 

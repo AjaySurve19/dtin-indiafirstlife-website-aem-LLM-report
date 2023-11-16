@@ -5,15 +5,27 @@
 
 
  .contact-info-main {
-     margin-bottom: 64px;
-     padding: 40px 62px;
-     border-radius: 8px;
+     margin-bottom: -56px;
+     padding: 31px 62px;
+     border-radius: 24px;
      background-color: $dark-blue;
      display: flex;
+     position: relative;
+     z-index: 1;
+     align-items: center;
+     @include tab {
+        display: none;
+     }
+     @include mobile {
+        display: none;
+     }
 
      .buy-online-container {
          display: flex;
          gap: 16px;
+         max-width: 309px;
+         width: 100%;
+         align-items: center;
 
          .icon-container {
              width: 44px;
@@ -31,16 +43,17 @@
          }
 
          .text-num-wrapper {
-            
+
              .buy-online-txt {
 
-                color: #F0F4F7;
+                 color: #F0F4F7;
                  font-family: $gotham-pro;
                  font-size: rem(12px);
                  font-style: normal;
                  font-weight: map-get($font-weights, regular);
-                 line-height: 20px;
+                 line-height: 14px;
                  margin-bottom: 4px;
+                
 
              }
 
@@ -49,8 +62,9 @@
                  font-family: $gotham-pro;
                  font-size: rem(20px);
                  font-style: normal;
-                 font-weight: map-get($font-weights, regular);
-                 line-height: 32px;
+                 font-weight: map-get($font-weights, medium);
+                 line-height: 24px;
+                 width: max-content;
 
              }
 
@@ -60,16 +74,19 @@
      }
 
      .verticle-line {
-        height:40px;
-        width: 1px;
-        background: rgba(255, 255, 255, 0.22);
-        margin-left: 57px;
-        margin-right: 57px;
+         height:40px;
+         width: 1px;
+         background: rgba(255, 255, 255, 0.22);
+         margin-left: 57px;
+         margin-right: 57px;
      }
 
      .talk-to-container {
-        display: flex;
-        gap: 16px;
+         display: flex;
+         gap: 16px;
+         max-width: 309px;
+         width: 100%;
+         align-items: center;
          .icon-container {
              width: 44px;
              height: 44px;
@@ -86,26 +103,25 @@
          }
 
          .text-num-wrapper {
-            min-width: 249px;
+            //  min-width: 249px;
 
              .buy-online-txt {
-                color: #F0F4F7;
-
+                 color: #F0F4F7;
                  font-family: $gotham-pro;
-                 font-size: 12px;
+                 font-size: rem(12px);
                  font-style: normal;
                  font-weight: map-get($font-weights, regular);
-                 line-height: 20px;
+                 line-height: 14px;
                  margin-bottom: 4px;
              }
 
              .buy-number-txt {
-                color: $primary-white;
-                font-family: $gotham-pro;
-                font-size: rem(20px);
-                font-style: normal;
-                font-weight: map-get($font-weights, regular);
-                line-height: 32px;
+                 color: $primary-white;
+                 font-family: $gotham-pro;
+                 font-size: rem(20px);
+                 font-style: normal;
+                 font-weight: map-get($font-weights, medium);
+                 line-height: 24px;
              }
 
          }
@@ -114,16 +130,20 @@
      }
 
      .verticle-line {
-        height:40px;
-        width: 1px;
-        background: rgba(255, 255, 255, 0.22);
-        margin-left: 57px;
-        margin-right: 57px;
+         height: 40px;
+         width: 1px;
+         background: rgba(255, 255, 255, 0.22);
+         margin-left: 57px;
+         margin-right: 57px;
      }
 
      .connect-us-container {
-        display: flex;
-        gap: 16px;
+         display: flex;
+         gap: 16px;
+         max-width: 309px;
+         width: 100%;
+         align-items: center;
+
          .icon-container {
              width: 44px;
              height: 44px;
@@ -140,26 +160,25 @@
          }
 
          .text-num-wrapper {
-            min-width: 249px;
+            //  min-width: 249px;
 
              .buy-online-txt {
-                color: #F0F4F7;
-
+                 color: #F0F4F7;
                  font-family: $gotham-pro;
-                 font-size: 12px;
+                 font-size: rem(12px);
                  font-style: normal;
                  font-weight: map-get($font-weights, regular);
-                 line-height: 20px;
+                 line-height: 14px;
                  margin-bottom: 4px;
              }
 
              .buy-number-txt {
-                color: $primary-white;
-                font-family: $gotham-pro;
-                font-size: rem(20px);
-                font-style: normal;
-                font-weight: map-get($font-weights, regular);
-                line-height: 32px;
+                 color: $primary-white;
+                 font-family: $gotham-pro;
+                 font-size: rem(20px);
+                 font-style: normal;
+                 font-weight: map-get($font-weights, medium);
+                 line-height: 24px;
              }
 
          }

@@ -18,7 +18,12 @@ const commonComponents = {
   aboutusbanner: SOURCE_ROOT + '/clientlibs/about-us/banner/main.ts',
   textwithbg: SOURCE_ROOT + '/clientlibs/blog-details/text-with-bg-color/main.ts',
   contactinfo: SOURCE_ROOT + '/clientlibs/homepage/contact-info/main.ts',
-  detailedunderstanding: SOURCE_ROOT + '/clientlibs/about-us/detailed-understanding/main.ts'
+  detailedunderstanding: SOURCE_ROOT + '/clientlibs/about-us/detailed-understanding/main.ts',
+  awardnrecognision: SOURCE_ROOT + '/clientlibs/about-us/awardsnrecognision/main.ts',
+  taxtypebox: SOURCE_ROOT + '/clientlibs/blog-details/tax-type-box/main.ts',
+  blogbanner: SOURCE_ROOT + '/clientlibs/blog-details/blog-banner/main.ts',
+  sharelink: SOURCE_ROOT + '/clientlibs/blog-details/share-link-button/main.ts',
+  calcbanner: SOURCE_ROOT + '/clientlibs/tools-and-calculators/calc-banner/main.ts',
 
 }
 
