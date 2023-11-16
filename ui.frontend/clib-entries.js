@@ -23,6 +23,7 @@ const commonComponents = {
   taxtypebox: SOURCE_ROOT + '/clientlibs/blog-details/tax-type-box/main.ts',
   blogbanner: SOURCE_ROOT + '/clientlibs/blog-details/blog-banner/main.ts',
   sharelink: SOURCE_ROOT + '/clientlibs/blog-details/share-link-button/main.ts',
+  calcbanner: SOURCE_ROOT + '/clientlibs/tools-and-calculators/calc-banner/main.ts',
 
 }
 
