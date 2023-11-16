@@ -55,7 +55,7 @@
             display: flex;
             gap: 4px;
             li{
-                color: #3B3939; // add in common
+                color: $eclipse;
                 font-family: $gotham-pro;
                 font-size: rem(14px);
                 font-weight: 400;
@@ -74,7 +74,7 @@
     }
     &__details{
         h5{
-            color: #3B3939;
+            color: $eclipse;
             font-family: $gotham-pro;
             font-size: rem(16px);
             font-weight: 700;
@@ -82,14 +82,14 @@
             letter-spacing: -0.3px;
             margin-bottom: 32px;
             @include mobile{
-                color: $Aubergine; ///////////////////////////////////////
+                color: $Aubergine; //different in mobile
                 font-size: rem(14px);
                 line-height: 16.24px;
                 margin-bottom: 24px;
             }
         }
         p{
-            color: #3B3939;
+            color: $eclipse;
             font-family: $gotham-pro;
             font-size: rem(16px);
             font-weight: 400;

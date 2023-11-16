@@ -13,7 +13,7 @@
         justify-content: center;
         align-items: center;
         border-radius: 100px;
-        border: 3px solid  #107ED3; //add in common
+        border: 3px solid  $atlantis;
         background: $honorable-blue;
         color: $white-1;
         font-family: $gotham-pro;
@@ -55,7 +55,7 @@
                 bottom: 8px;
             }
             &.copylink{
-                border-bottom: 0.4px solid #C8C6C7; // add in common
+                border-bottom: 0.4px solid $twilightC8C6C7;
                 &::before{
                     content: url('/content/dam/ifliwebsite/icons/share-link.svg');
                 }
