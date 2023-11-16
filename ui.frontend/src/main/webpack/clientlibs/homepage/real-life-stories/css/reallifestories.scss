@@ -8,31 +8,29 @@
 
 .realstories-bg {
     width: 100%;
-   
+
     position: relative;
     margin-bottom: 32px;
 
-   
 
-    @include mobile {
-       
+
+    @include mobile {}
+
+    .orange-bg-abslte {
+        width: 504px;
+        height: 516px;
+        position: absolute;
+
+        @include mobile {
+
+            width: 275px;
+            height: 305px;
+        }
     }
-
-   .orange-bg-abslte{
-    width: 519px;
-    height: 516px;
-    position: absolute;
-
-    @include mobile{
-
-        width: 275px;
-        height: 305px;
-    }
-   }
 
     .realstories-slick {
         width: 100%;
-       
+
 
         .slick-prev {
             z-index: 2;
@@ -41,14 +39,10 @@
             left: 100%;
             bottom: 100%;
             margin-left: -146px;
-
-            @include mobile {
-                left: 0;
-                margin-left: 17px;
-                top: 184px;
-
+            @include mobile{
+                left: 201px;
+                margin-top: -37px;
             }
-
 
             &::before {
                 content: url("/content/dam/ifliwebsite/icons/left-arrow-btn.png");
@@ -57,16 +51,30 @@
                 position: absolute;
                 left: 45px;
                 opacity: 1;
+                margin-top: 40px;
 
-                @include mobile {
-                    left: 46px;
-                    top: -40px;
+                @include mobile{
+                    margin-left: 17px;
+                    top: 185px;
+
                 }
+
+
             }
 
-            &.slick-disabled::before {
-                content: url("/content/dam/ifliwebsite/icons/left-arrow-btn.png");
+            @include mobile {
+                &::before {
+                    content: url("/content/dam/ifliwebsite/icons/arrow-left-mobile.png");
+                    left: 0;
+                    margin-left: 17px;
+                    top: 184px;
+                    height: 32px;
+                    width: 32px;
+                }
+
+
             }
+
 
         }
 
@@ -77,11 +85,7 @@
 
 
 
-            @include mobile {
-                right: 0;
-                left: 290px;
-                top: 134px;
-            }
+           
 
             &::before {
                 content: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png");
@@ -91,15 +95,31 @@
                 z-index: 1;
                 position: absolute;
                 opacity: 1;
+                margin-top: 40px;
 
 
                 @include mobile {
                     left: -18px;
                     height: 32px;
                     width: 32px;
+                    top: 13px;
+                   
+
                 }
 
             }
+            @include mobile {
+                right: 0;
+                left: 290px;
+                top: 134px;
+                &::before {
+                    content: url("/content/dam/ifliwebsite/icons/arrow-right-mobile.png");
+                
+                }
+
+               
+            }
+
 
         }
 
@@ -123,7 +143,8 @@
 
             .cutomer-img-wrapper {
                 position: relative;
-                @include mobile{
+
+                @include mobile {
                     margin-bottom: 72px;
                 }
 
@@ -165,17 +186,16 @@
             }
 
             .cutomer-details {
-              
+
                 .reallife-title {
                     color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
-                    font-style: normal;
                     font-weight: map-get($font-weights, regular);
                     line-height: 18.56px;
                     letter-spacing: -0.3px;
                     margin-bottom: 24px;
-                    margin-top: 119px;
+                    margin-top: 120px;
 
                     @include mobile {
                         color: $Aubergine;
@@ -189,11 +209,10 @@
                 }
 
                 .realife-pretitle {
-                    color: var(--grays-black, #221F20);
+                    color: $Aubergine;
 
                     font-family: $gotham-pro;
                     font-size: rem(32px);
-                    font-style: normal;
                     font-weight: map-get($font-weights, medium);
                     line-height: 34.56px;
                     max-width: 687px;
@@ -208,12 +227,9 @@
                 }
 
                 .reallife-description {
-                    color: $primary-grey;
-
-
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
-                    font-style: normal;
                     font-weight: map-get($font-weights, regular);
                     line-height: 18.56px;
                     letter-spacing: -0.3px;
@@ -228,12 +244,10 @@
                 }
 
                 .customer-name {
-                    color: $primary-nero;
+                    color: $pumpkin;
                     font-family: $gotham-pro;
                     font-size: rem(24px);
-                    font-style: normal;
                     font-weight: map-get($font-weights, medium);
-
                     line-height: 26.88px;
                     margin-bottom: 6px;
 
@@ -249,12 +263,8 @@
                     color: $light-grey;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
-                    font-style: normal;
                     font-weight: map-get($font-weights, regular);
                     line-height: 15.68px;
-                    text-transform: uppercase;
-
-
                     @include mobile {
                         font-size: rem(14px);
                         line-height: 16.24px;
@@ -269,8 +279,7 @@
                     @include mobile {}
 
                     .reverse-colon-img {
-                        margin-top: -20px;
-
+                        margin-top: -10px;
                         @include mobile {
                             width: 49px;
                             height: 31px;
