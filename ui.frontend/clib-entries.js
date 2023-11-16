@@ -21,6 +21,8 @@ const commonComponents = {
   detailedunderstanding: SOURCE_ROOT + '/clientlibs/about-us/detailed-understanding/main.ts',
   awardnrecognision: SOURCE_ROOT + '/clientlibs/about-us/awardsnrecognision/main.ts',
   taxtypebox: SOURCE_ROOT + '/clientlibs/blog-details/tax-type-box/main.ts',
+  blogbanner: SOURCE_ROOT + '/clientlibs/blog-details/blog-banner/main.ts',
+  sharelink: SOURCE_ROOT + '/clientlibs/blog-details/share-link-button/main.ts',
 
 }
 

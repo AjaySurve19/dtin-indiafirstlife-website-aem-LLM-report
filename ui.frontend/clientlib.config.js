@@ -77,7 +77,8 @@
    { name: 'detailedunderstanding',module:'aboutus'},
    { name: 'awardnrecognision',module:'aboutus'},
    { name: 'taxtypebox',module:'blogdetails'},
-
+   { name: 'blogbanner',module:'blogdetails'},
+   { name: 'sharelink',module:'blogdetails'},
    
 
 
