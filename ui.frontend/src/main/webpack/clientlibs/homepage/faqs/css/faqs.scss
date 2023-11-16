@@ -94,7 +94,7 @@
                 font-size: rem(18px);
                 font-weight: map-get($font-weights, medium);//given: regular(400)
                 line-height: 20.26px; //112%
-                border-left: 2px solid $black-8;
+                border-left: 4px solid $black-8;
                 min-width: max-content;
                 @include mobile{
                     color: #19417A;
@@ -106,7 +106,7 @@
                 }
             }
             .cmp-tabs__tab--active{
-                border-left: 2px solid $primary-orange;
+                border-left: 4px solid $primary-orange;
                 border-bottom: none;
                 @include mobile{
                     color: $white-1;    
@@ -158,12 +158,12 @@
                         align-items: center;
                         color: $dark-blue;
                         font-family: $gotham-pro;
-                        font-size: rem(20px);
+                        font-size: rem(18px);
                         font-weight: map-get($font-weights, medium); //given: regular(400)
-                        line-height: 32px;
+                        line-height: 24px;
                         cursor: pointer;
                         @include mobile{
-                            color: #221F20;
+                            color: $dark-blue;
                             font-size: rem(14px); 
                             line-height: 16.24px; //116%
                         }
