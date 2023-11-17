@@ -75,11 +75,8 @@
    { name: 'textwithbg',module:'blogdetails'},
    { name: 'contactinfo',module:'homepage'},
    { name: 'detailedunderstanding',module:'aboutus'},
-   { name: 'awardnrecognision',module:'aboutus'},
-   { name: 'taxtypebox',module:'blogdetails'},
-   { name: 'blogbanner',module:'blogdetails'},
-   { name: 'sharelink',module:'blogdetails'},
-   { name: 'calcbanner',module:'toolsandcalculators'},
+   { name: 'awardnrecognision',module:'aboutus'}
+
    
 
 
