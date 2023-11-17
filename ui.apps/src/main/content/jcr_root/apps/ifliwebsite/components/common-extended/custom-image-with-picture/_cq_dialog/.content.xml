@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:granite="http://www.adobe.com/jcr/granite/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
     jcr:primaryType="nt:unstructured"
-    jcr:title="Teaser"
+    jcr:title="Extended Image"
     sling:resourceType="cq/gui/components/authoring/dialog"
-    extraClientlibs="[core.wcm.components.teaser.v2.editor,core.wcm.components.image.v3.editor]"
-    helpPath="https://www.adobe.com/go/aem_cmp_teaser_v2"
-    trackingFeature="core-components:teaser:v2">
+    extraClientlibs="[core.wcm.components.image.v3.editor,core.wcm.components.commons.editor.dialog.pageimagethumbnail.v1]"
+    helpPath="https://www.adobe.com/go/aem_cmp_image_v3"
+    trackingFeature="core-components:image:v3">
     <content
-        granite:class="cmp-teaser__editor cmp-image__editor"
+        granite:class="cmp-image__editor"
         jcr:primaryType="nt:unstructured"
         sling:resourceType="granite/ui/components/coral/foundation/container">
         <items jcr:primaryType="nt:unstructured">
             <tabs
                 jcr:primaryType="nt:unstructured"
-                sling:resourceType="granite/ui/components/coral/foundation/tabs">
+                sling:resourceType="granite/ui/components/coral/foundation/tabs"
+                maximized="{Boolean}true">
                 <items jcr:primaryType="nt:unstructured">
                     <tab-image
                         jcr:primaryType="nt:unstructured"
@@ -30,6 +31,13 @@
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="granite/ui/components/coral/foundation/container">
                                         <items jcr:primaryType="nt:unstructured">
+                                            <picture-tag
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                composite="{Boolean}true"
+                                                name="./renderPicture"
+                                                text="Use Picture Tag"
+                                                value="{Boolean}true"/>
                                             <mobile-set
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/well"
@@ -42,17 +50,12 @@
                                                         name="./mobileImage"/>
                                                 </items>
                                             </mobile-set>
-                                            <tab-set
+                                            <video-link
                                                 jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/well">
-                                                <items jcr:primaryType="nt:unstructured">
-                                                    <tab-image
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                        fieldLabel="Tab Image"
-                                                        name="./tabImage"/>
-                                                </items>
-                                            </tab-set>
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                fielDescription="Video Link in Data Attribute"
+                                                fieldLabel="Video Link"
+                                                name="./videoLink"/>
                                         </items>
                                     </column>
                                 </items>

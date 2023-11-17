@@ -13,11 +13,6 @@
     .ifl-title{
         width: 85%;
         margin-bottom: 0px;
-        color: #221F20;
-        font-family: Gotham Pro;
-        font-size: rem(24px);
-        font-weight: map-get($font-weights, medium);
-        line-height: 25.92px; /* 25.92px */
         @include tab{
             width: 75%;
         }
@@ -93,34 +88,34 @@
                 }
             }
             .calci-card{
+                // width: calc((100% - 48px) / 4);
                 min-height: 100%;
                 flex-shrink: 0;
-                border-radius: 24px;
-                border: 1px solid #B3B0B1;
+                border-radius: 8px;
                 background: $white-1;
-                padding: 32px;
+                box-shadow: 0px 4px 40px 0px $black-10;
+                padding: 30px 28px;
                 @include mobile{
-                    padding: 16px;
+                    padding: 20px;
                     width: 100%;
-                    border: 0.4px solid #B3B0B1;
+                    border-radius: 5.298px;
+                    box-shadow: 0px 2.64901px 26.49007px 0px $black-10;
                 }
                 .cmp-teaser{
                     display: flex;
                     flex-direction: column-reverse;
                     height: 100%;
-                    // gap:27px;
+                    gap:24px;
                     @include mobile{
-                        // gap:17px;
+                        gap:13px;
                     }
                     &__image{
                         width: 56px;
                         height: 56px;
-                        margin-bottom: 27px;
                         // fill: #FFF;
                         @include mobile{
                             width: 40px;
                             height: 40px;
-                            margin-bottom: 17px;
                         }
                     }
                     &__content{
@@ -130,37 +125,38 @@
                         // justify-content: space-between;
                         align-items: flex-start;
                         // flex-shrink: 0;
+                        gap: 15px;
+                        @include mobile{
+                            gap: 8px;
+                        }
                     }
                     &__title{
                         color: $primary-charcoal;
                         font-family: $gotham-pro;
                         font-size: rem(24px);
-                        font-weight: map-get($font-weights, medium);
-                        line-height: 25.92px;
-                        margin-bottom: 12px;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 24px;
+                        letter-spacing: -0.36px;
                         @include mobile{
-                            font-size: rem(16px);
-                            margin-bottom: 16px;
+                            font-size: rem(12px);
+                            line-height: 21.192px;
+                            letter-spacing: -0.24px;
                         }
                     }
                     &__description{
                         p{
                             color: $primary-grey;
                             font-family: $gotham-pro;
-                            font-size: rem(14px);
-                            font-weight: map-get($font-weights, regular);
-                            line-height: 19.6px;
-                            margin-bottom: 20px;
-                            @include mobile{
-                                font-size: rem(12px);
-                                line-height: 16px;
-                                margin-bottom: 9px;
-                            }
+                            font-size: rem(12px);
+                            font-style: normal;
+                            font-weight: 400;
+                            line-height: 18.18px;
                         }
                     }
-                    // &__description p,&__title{
-                    //     margin: 0px;
-                    // }
+                    &__description p,&__title{
+                        margin: 0px;
+                    }
                     &__action-container{
                         display: flex;
                         justify-content: center;
@@ -169,20 +165,21 @@
                         height: 100%;
                         a{
                             text-decoration: none;
-                            padding: 14.5px 24px;
+                            padding: 16px 23px;
                             width: 100%;
-                            border-radius: 100px;
+                            border-radius: 24.934px;
                             text-align: center;
-                            background: #C7E0F8;
-                            color: #1C2945;
+                            background: $blue-chalk;
+                            color: $dark-blue;
                             font-size: rem(16px);
                             font-family: $gotham-pro;
-                            font-weight: map-get($font-weights, medium);
-                            line-height: 18.56px;
+                            font-style: normal;
+                            font-weight: 400;
+                            line-height: 16px;
                             @include mobile{
-                                font-size: rem(14px);
-                                padding: 12px 24px;
-                                line-height: 16.24px;
+                                font-size: rem(11px);
+                                padding: 10px 15px;
+                                line-height: 10.596px;
                             }
                         }
                     }
