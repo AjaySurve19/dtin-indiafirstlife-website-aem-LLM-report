@@ -81,6 +81,7 @@
    { name: 'awardnrecognision',module:'aboutus'},
    { name: 'leftRightComponent',module:'aboutus'},
    { name: 'commonButton',module:'aboutus'},
+   { name: 'commonText',module:'aboutus'},
 
    
 

@@ -4,9 +4,21 @@
 @import "../../../common/common-style/css/responsive";
 
 .left_right_section {
+  &.pd-80 {
+    .cmp-container {
+      padding: 80px;
+    }
+  }
+
+  &.pd-48 {
+    .cmp-container {
+      padding: 48px;
+    }
+  }
+
   .cmp-container {
     display: flex;
-    padding: 80px;
+    // padding: 80px;
     justify-content: center;
     align-items: flex-start;
     gap: 32px;
@@ -29,9 +41,6 @@
             }
           }
         }
-        .button {
-          margin-top: 24px;
-        }
       }
     }
     .right_container {
@@ -41,6 +50,7 @@
         padding: 0;
 
         .text {
+            margin-bottom: 24px;
           .cmp-text {
             p {
               //   overflow: hidden;
@@ -53,9 +63,6 @@
               line-height: 24px;
             }
           }
-        }
-        .button {
-          margin-top: 24px;
         }
       }
     }
