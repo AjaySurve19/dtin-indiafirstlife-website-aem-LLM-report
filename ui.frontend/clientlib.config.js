@@ -78,7 +78,9 @@
    { name: 'textwithbg',module:'blogdetails'},
    { name: 'contactinfo',module:'homepage'},
    { name: 'detailedunderstanding',module:'aboutus'},
-   { name: 'awardnrecognision',module:'aboutus'}
+   { name: 'awardnrecognision',module:'aboutus'},
+   { name: 'leftRightComponent',module:'aboutus'},
+   { name: 'commonButton',module:'aboutus'},
 
    
 

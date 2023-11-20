@@ -3,11 +3,7 @@
 @import "../../../common/common-style/css/fonts";
 @import "../../../common/common-style/css/responsive";
 
-// .about_us_container {
-//   .cmp-container {
 
-//   }
-// }
 .tabs {
   &.about_tabs_wrapper {
     .cmp-tabs {
@@ -76,6 +72,7 @@
       }
 
       .cmp-tabs__tabpanel {
+        width: 100%;
         .text_img_wrapper {
           &.text_img_right_image {
             .cmp-container {

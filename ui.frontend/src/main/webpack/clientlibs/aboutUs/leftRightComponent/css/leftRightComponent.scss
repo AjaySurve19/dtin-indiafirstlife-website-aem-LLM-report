@@ -1,0 +1,63 @@
+@import "../../../common/common-style/css/reset";
+@import "../../../common/common-style/css/color";
+@import "../../../common/common-style/css/fonts";
+@import "../../../common/common-style/css/responsive";
+
+.left_right_section {
+  .cmp-container {
+    display: flex;
+    padding: 80px;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 32px;
+    width: 100%;
+
+    .left_container {
+      flex-basis: 50%;
+      .cmp-container {
+        display: unset;
+        padding: 0;
+
+        .title {
+          .cmp-title {
+            .cmp-title__text {
+              color: $Aubergine;
+              font-family: $gotham-pro;
+              font-size: rem(40px);
+              font-weight: map-get($font-weights, medium);
+              line-height: 46.4px;
+            }
+          }
+        }
+        .button {
+          margin-top: 24px;
+        }
+      }
+    }
+    .right_container {
+      flex-basis: 50%;
+      .cmp-container {
+        display: unset;
+        padding: 0;
+
+        .text {
+          .cmp-text {
+            p {
+              //   overflow: hidden;
+              color: #3b3939;
+              //   text-overflow: ellipsis;
+              //   white-space: nowrap;
+              font-family: $gotham-pro;
+              font-size: rem(18px);
+              font-weight: map-get($font-weights, regular);
+              line-height: 24px;
+            }
+          }
+        }
+        .button {
+          margin-top: 24px;
+        }
+      }
+    }
+  }
+}

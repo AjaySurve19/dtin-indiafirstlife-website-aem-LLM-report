@@ -1,0 +1,48 @@
+@import "../../../common/common-style/css/reset";
+@import "../../../common/common-style/css/color";
+@import "../../../common/common-style/css/fonts";
+@import "../../../common/common-style/css/responsive";
+
+.button_noBg {
+  max-width: max-content;
+  .cmp-button {
+    display: flex;
+    height: 48px;
+    padding: 0px 24px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100px;
+    border: 0.4px solid #b3b0b1;
+    max-width: max-content;
+
+    .cmp-button__text {
+      color: $yankees-blue;
+      font-family: $gotham-pro;
+      font-size: rem(16px);
+      font-weight: map-get($font-weights, regular);
+      line-height: 18.56px;
+    }
+  }
+}
+
+.button_withBg {
+  max-width: max-content;
+  .cmp-button {
+    display: flex;
+    height: 48px;
+    padding: 0px 24px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100px;
+    background: $honorable-blue;
+    max-width: max-content;
+
+    .cmp-button__text {
+      color: #fff;
+      font-family: $gotham-pro;
+      font-size: rem(16px);
+      font-weight: map-get($font-weights, regular);
+      line-height: 18.56px;
+    }
+  }
+}
