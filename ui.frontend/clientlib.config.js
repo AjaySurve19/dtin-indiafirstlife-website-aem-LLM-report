@@ -77,6 +77,7 @@
    { name: 'detailedunderstanding',module:'aboutus'},
    { name: 'awardnrecognision',module:'aboutus'},
    { name: 'categorybanner',module:'product'},
+   { name: 'companyinfo',module:'blogdetails'},
 
  ]
  

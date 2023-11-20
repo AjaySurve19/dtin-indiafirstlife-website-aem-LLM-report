@@ -21,7 +21,7 @@ const commonComponents = {
   detailedunderstanding: SOURCE_ROOT + '/clientlibs/about-us/detailed-understanding/main.ts',
   awardnrecognision: SOURCE_ROOT + '/clientlibs/about-us/awardsnrecognision/main.ts',
   categorybanner: SOURCE_ROOT + '/clientlibs/product/category/category-banner/main.ts',
-
+  companyinfo: SOURCE_ROOT + '/clientlibs/blog-details/company-info/main.ts',
 }
 
 const learnOverviewComponents = {
