@@ -8,134 +8,171 @@
 
 .realstories-bg {
     width: 100%;
-    // background: url("/content/dam/ifliwebsite/real-life-stories-cmp/orange-bg.png");
-    background-repeat: no-repeat;
-
-    @include mobile {
-        background: none;
-
-
-    }
-
+    position: relative;
+    margin-bottom: 32px;
 
     .realstories-slick {
         width: 100%;
-
-        .slick-prev{
+        .slick-prev {
             z-index: 2;
+            right: 0px;
+            top: 0px;
+            left: 100%;
+            bottom: 100%;
+            margin-left: -146px;
 
-
-            &::before{
-                content: url("/content/dam/ifliwebsite/icons/left-arrow.png");
-                height: 20px;
-                width: 20px;
+            @include mobile {
+                display: none;
+            }
+            &::before {
+                content: url("/content/dam/ifliwebsite/icons/left-arrow-btn.png");
+                height: 40px;
+                width: 40px;
                 position: absolute;
-                left: 117px;
-                top: -21px;
+                left: 43px;
                 opacity: 1;
+                margin-top: 40px;
+                @include mobile {
+                    display: none;
+                }
             }
         }
-        .slick-next{
+        .slick-next {
+            margin: 0px;
+            margin-right: 44px;
+            top: 0px;
 
-            &::before{
-                content: url("/content/dam/ifliwebsite/icons/left-arrow.png");
+            &::before {
+                content: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png");
                 height: 20px;
                 width: 20px;
-                opacity: 1;
                 z-index: 1;
                 position: absolute;
+                opacity: 1;
+                margin-top: 40px;
+                left: -3px;
 
+                @include mobile {
+                    display: none;
+                }
             }
-
         }
+        .slick-dots{
 
+          @include mobile{
+            bottom: 0px;
+          }
+            li {
+                button{
+                    background: #FFEFE4;
+                    height: 10px;
+                    width: 10px;
+                    border-radius: 50%;
+                    opacity: 0.25px;
+                }
+            }
+            .slick-active{
+                button{
+                    background: $pumpkin;
+                        height: 10px;
+                        width: 10px;
+                        border-radius: 50%;
+                }
+            }
+        }
         .realbg-img {
             position: absolute;
         }
-
-
-
         .realstories-main-container {
 
             width: 100%;
             display: flex;
             gap: 92px;
-
-            @include tab {}
-
             @include mobile {
                 display: block;
             }
 
             .cutomer-img-wrapper {
+                border: none;
                 position: relative;
-
-                .cutomer-img {
-                    margin-left: 122px;
-                    margin-top: 86px;
-                    max-height: 323px;
-                    max-width: 323px;
-                    margin-bottom: 101px;
-                    z-index: -1;
+              
+                @include mobile {
+                    height: 305px;
+                }
+                .orange-bg-abslte {
+                    width: 504px;
+                    height: 516px;
                     position: relative;
-
+                    z-index: -1;
                     @include mobile {
-                        width: 250px;
-                        height: 250px;
-                        margin: auto;
-                        margin-top: 24px;
+                        width: 275px;
+                        height: 305px;
                     }
-
                 }
 
-                .video-play-btn {
-                    height: 53px;
-                    width: 53px;
+                .cutomer-img {
+                    top: 66px;
+                    left: 122px;
+                    width: 384px;
+                    height: 384px;
+                    display: block;
                     position: absolute;
-                    top: 223px;
-                    left: 260px;
+                    z-index: -1;
 
                     @include mobile {
-                        top: 91px;
-                        left: 46%;
+                        width: 208px;
+                        height: 208px;
+                        left: 64px;
+                        top: 49px;
                     }
+                }
+                .video-play-btn {
+                    height: 55px;
+                    width: 55px;
+                    position: absolute;
+                    top: 228px;
+                    left: 288px;
 
+                    @include mobile {
+                        top: 136px;
+                        left: 154px;
+                        height: 32px;
+                        width: 32px;
+                    }
                 }
             }
 
             .cutomer-details {
+
                 .reallife-title {
-                    color: $black-2;
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
-                    font-style: normal;
                     font-weight: map-get($font-weights, regular);
-                    line-height: 18.56px;
+                    line-height: 18px;
                     letter-spacing: -0.3px;
-                    text-decoration-line: underline;
                     margin-bottom: 24px;
-                    margin-top: 119px;
+                    margin-top: 120px;
 
                     @include mobile {
+                        color: $Aubergine;
                         text-align: center;
                         font-size: rem(12px);
                         margin-bottom: 16px;
                         line-height: 16px;
-                        margin-top: 43px;
+                        margin-top: 24px;
                         text-decoration: none;
                     }
                 }
 
                 .realife-pretitle {
-                    color: var(--grays-black, #221F20);
-
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(32px);
-                    font-style: normal;
                     font-weight: map-get($font-weights, medium);
                     line-height: 34.56px;
                     max-width: 687px;
-                    margin-bottom: 9px;
+                    margin-bottom: 8px;
 
                     @include mobile {
                         text-align: center;
@@ -144,35 +181,27 @@
                         line-height: 25.92px;
                     }
                 }
-
                 .reallife-description {
-                    color: $primary-grey;
-
-
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
-                    font-style: normal;
                     font-weight: map-get($font-weights, regular);
-                    line-height: 18.56px;
+                    line-height: 26px;
                     letter-spacing: -0.3px;
-                    max-width: 588px;
-                    margin-bottom: 25px;
+                    margin-bottom: 24px;
 
                     @include mobile {
                         text-align: center;
                         font-size: rem(14px);
-                        line-height: 16.24px;
-                        margin-bottom: 32px;
+                        line-height: 20.72px;
+                        margin-bottom: 24px;
                     }
                 }
-
                 .customer-name {
-                    color: $primary-nero;
+                    color: $pumpkin;
                     font-family: $gotham-pro;
                     font-size: rem(24px);
-                    font-style: normal;
                     font-weight: map-get($font-weights, medium);
-
                     line-height: 26.88px;
                     margin-bottom: 6px;
 
@@ -185,20 +214,16 @@
                 }
 
                 .customer-profession {
-                    color: $light-grey;
+                    color: $Edward;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
-                    font-style: normal;
                     font-weight: map-get($font-weights, regular);
                     line-height: 15.68px;
-                    text-transform: uppercase;
-
 
                     @include mobile {
-                        font-size: 14px;
+                        font-size: rem(14px);
                         line-height: 16.24px;
                         text-align: center;
-                        margin-bottom: 25px;
                     }
                 }
 
@@ -206,21 +231,18 @@
                     display: flex;
                     justify-content: flex-end;
 
-                    @include mobile {}
-
                     .reverse-colon-img {
-                        margin-top: -20px;
-
+                        margin-top: -10px;
+                        margin-right: 2px;
                         @include mobile {
                             width: 49px;
                             height: 31px;
+                            margin-top: 24px;
                         }
-
                     }
                 }
 
             }
-
         }
     }
 }

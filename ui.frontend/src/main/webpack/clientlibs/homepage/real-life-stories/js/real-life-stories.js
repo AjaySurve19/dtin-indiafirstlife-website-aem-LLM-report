@@ -4,5 +4,13 @@ $(".realstories-slick").slick({
     infinite: false,
     dots: false,
     arrows: true,
+    responsive: [
+        {
+          breakpoint: 767,
+          settings: {
+            arrows:false,
+            dots: true
+          }
+        }]
 
 });
