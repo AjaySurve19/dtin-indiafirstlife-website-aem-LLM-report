@@ -75,10 +75,9 @@
    { name: 'textwithbg',module:'blogdetails'},
    { name: 'contactinfo',module:'homepage'},
    { name: 'detailedunderstanding',module:'aboutus'},
-   { name: 'awardnrecognision',module:'aboutus'}
-
-   
-
+   { name: 'awardnrecognision',module:'aboutus'},
+   { name: 'categorybanner',module:'product'},
+   { name: 'companyinfo',module:'blogdetails'},
 
  ]
  
