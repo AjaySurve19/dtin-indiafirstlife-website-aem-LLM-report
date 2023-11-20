@@ -6,21 +6,21 @@
     margin-bottom: 78px;
     @include mobile{
         padding: 0;
-    } 
-    .teaser{
+    }
+    .teaser {
         padding-top: 78px;
         margin-bottom:42px;
         @include mobile{
             padding: 24px 0 0 16px;
             margin-bottom: 24px;
         }
-        .cmp-teaser__content{    
+        .cmp-teaser__content {    
             display: flex;
             justify-content: space-between;
-            @include mobile{
+            @include mobile {
                 flex-direction: column;
             }
-            .cmp-teaser__title{
+            .cmp-teaser__title {
                 color:  #221F20;
                 font-family: $gotham-pro;
                 font-size: rem(32px);
@@ -33,7 +33,7 @@
                 }
             }
             .cmp-teaser__description{
-                @include mobile{
+                @include mobile {
                     display: none;
                 }
                 p{
@@ -47,7 +47,7 @@
                     align-items: center;
                     gap: 10px;
                     cursor: pointer;
-                    @include mobile{
+                    @include mobile {
                         color: #221F20;
                         line-height: 18.56px; //116%
                         letter-spacing: -0.2px;
@@ -56,7 +56,7 @@
                 img{
                     width: 42px;
                     height: 42px;
-                    @include mobile{
+                    @include mobile {
                         width: 32px;
                         height: 32px;
                     }
@@ -67,7 +67,7 @@
     .cmp-tabs{
         display: flex;
         gap:147px;
-        @include mobile{
+        @include mobile {
             padding-left:16px;
             flex-direction: column;
             gap:24px;
@@ -112,7 +112,7 @@
                     color: $white-1;    
                     background: #19417A;
                     border-left:none;
-                } 
+                }
             }
         }
         .cmp-tabs__tabpanel{
@@ -143,7 +143,7 @@
                         .cmp-contentfragment__element-value{
                             width: 94%;
                             margin-bottom: 24px;
-                        } 
+                        }
                     }
                     .cmp-contentfragment__element--tags {
                         .cmp-contentfragment__element-title{
@@ -164,7 +164,7 @@
                         cursor: pointer;
                         @include mobile{
                             color: #221F20;
-                            font-size: rem(14px); 
+                            font-size: rem(14px);
                             line-height: 16.24px; //116%
                         }
                         &::before {
@@ -183,7 +183,7 @@
                                 height: 24px;
                             }
                         }
-                        
+                       
                         &.negative{
                             &::before {
                                 content: " ";
@@ -202,7 +202,7 @@
                                 }
                             }
                         }
-                        
+                       
                     }
                     .cmp-contentfragment__elements{
                         color: $black-2;
@@ -226,7 +226,7 @@
                 }
             }
         }
-        
+       
     }
     .button{
         display: none;
@@ -252,7 +252,7 @@
                 font-style: normal;
                 font-weight: map-get($font-weights, medium); //given: regular(400)
                 line-height: 32px; /* 200% */
-                letter-spacing: -0.2px; 
+                letter-spacing: -0.2px;
                 &::after{
                     content: "";
                     background: url('/content/dam/ifliwebsite/icons/arrow-button-right-mobile.png');
@@ -263,11 +263,8 @@
                     background-position: center;
                     background-repeat: no-repeat;
                     margin-left: 10px;
-                } 
+                }
             }  
-        }   
+        }  
     }    
 }
-
-
-
