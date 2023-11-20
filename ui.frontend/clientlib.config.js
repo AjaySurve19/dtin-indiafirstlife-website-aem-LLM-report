@@ -76,10 +76,7 @@
    { name: 'contactinfo',module:'homepage'},
    { name: 'detailedunderstanding',module:'aboutus'},
    { name: 'awardnrecognision',module:'aboutus'},
-   { name: 'companyinfo',module:'blogdetails'}
-
-   
-
+   { name: 'categorybanner',module:'product'},
 
  ]
  
