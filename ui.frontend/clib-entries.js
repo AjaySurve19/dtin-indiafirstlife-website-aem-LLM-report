@@ -22,12 +22,20 @@ const commonComponents = {
   awardnrecognision: SOURCE_ROOT + '/clientlibs/about-us/awardsnrecognision/main.ts',
   categorybanner: SOURCE_ROOT + '/clientlibs/product/category/category-banner/main.ts',
   companyinfo: SOURCE_ROOT + '/clientlibs/blog-details/company-info/main.ts',
+<<<<<<< HEAD
   cardsdescribingpoints: SOURCE_ROOT + '/clientlibs/product/category/cards-describing-points/main.ts',
+=======
+  categorybenefit: SOURCE_ROOT + '/clientlibs/product/category/category-benefit/main.ts',
+>>>>>>> f0ad0467e4c38d149d4e7c65f736000caed9ac90
 }
 
 const learnOverviewComponents = {
   learnOverviewBanner: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverviewBanner/main.ts',
   learnOverviewCards: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverviewCards/main.ts',
+  learnoviewbanner: SOURCE_ROOT + '/clientlibs/learnOverview/learnoviewbanner/main.ts',
+  learnoviewbannerfilter: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverViewFilter/main.ts',
+
+
 }
 
 const templateEntries = {

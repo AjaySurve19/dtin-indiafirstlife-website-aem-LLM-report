@@ -78,7 +78,14 @@
    { name: 'awardnrecognision',module:'aboutus'},
    { name: 'categorybanner',module:'product'},
    { name: 'companyinfo',module:'blogdetails'},
+<<<<<<< HEAD
    { name: 'cardsdescribingpoints',module:'product'},
+=======
+   { name: 'categorybenefit',module:'product'},
+   { name: 'learnoviewbanner',module:'learnOverview'},
+   { name: 'learnoviewbannerfilter',module:'learnOverview'},
+
+>>>>>>> f0ad0467e4c38d149d4e7c65f736000caed9ac90
 
 
  ]
