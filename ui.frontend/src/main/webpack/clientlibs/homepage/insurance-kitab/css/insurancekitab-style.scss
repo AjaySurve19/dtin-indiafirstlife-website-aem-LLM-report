@@ -12,6 +12,7 @@
 
         @include mobile {
             flex-direction: column;
+            gap: 16px;
         }
 
         .cream-card {
@@ -161,7 +162,8 @@
                         @include mobile {
                             border-bottom-left-radius: 24px;
                             border-top-left-radius: 0;
-                            min-width: 216px;
+                            width: 231px;
+                            height: 100%;
 
                         }
 
