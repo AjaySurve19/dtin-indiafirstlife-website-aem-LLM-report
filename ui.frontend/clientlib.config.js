@@ -78,6 +78,10 @@
    { name: 'awardnrecognision',module:'aboutus'},
    { name: 'categorybanner',module:'product'},
    { name: 'companyinfo',module:'blogdetails'},
+   { name: 'learnoviewbanner',module:'learnOverview'},
+   { name: 'learnoviewbannerfilter',module:'learnOverview'},
+
+
 
  ]
  
