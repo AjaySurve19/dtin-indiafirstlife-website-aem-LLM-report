@@ -81,6 +81,8 @@
    { name: 'categorybenefit',module:'product'},
    { name: 'learnoviewbanner',module:'learnOverview'},
    { name: 'learnoviewbannerfilter',module:'learnOverview'},
+   { name: 'keyfeatures',module:'product'},
+
 
 
 
