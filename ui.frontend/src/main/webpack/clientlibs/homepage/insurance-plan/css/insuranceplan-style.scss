@@ -46,7 +46,7 @@
                             color: #ED1C24;
                             background: rgba(237, 28, 36, 0.10);
 
-;
+                            ;
                         }
                     }
                 }
@@ -76,15 +76,12 @@
 
     dl.cmp-contentfragment__elements {
         display: grid;
-        column-gap: 2%;
-        display: grid;
         grid-template-areas:
             "a b c e f"
             "a d d e g";
         padding: 16px 0px;
         border-bottom: 1px solid rgba(0, 0, 0, 0.10);
         align-items: center;
-        grid-template-columns: 20% 25% 11% 20% 16%;
 
         @include tab {
             grid-template-areas:
@@ -94,7 +91,7 @@
                 "d d"
                 "e e"
                 "g f";
-            grid-template-rows:12rem 2rem 5rem 4rem 10rem 6rem;
+            grid-template-rows: 12rem 2rem 5rem 4rem 10rem 6rem;
             border-bottom: 0px solid;
             padding: 0px;
             padding: 24px 16px;
@@ -131,7 +128,7 @@
             width: 100%;
             height: 100%;
 
-            @include tab { 
+            @include tab {
                 display: flex;
                 justify-content: center;
             }
@@ -145,6 +142,7 @@
                 p {
                     img {
                         width: 237px;
+                        margin-right: 16px;
 
                         @include mobile {
                             width: 309px;
@@ -158,19 +156,20 @@
 
         .cmp-contentfragment__element--productName {
             grid-area: b;
+            max-width: 233px;
 
             .cmp-contentfragment__element-value {
-                color: $primary-charcoal;
+                color: #260900;
                 font-family: $gotham-pro;
-                font-size: rem(32px);
+                font-size: rem(24px);
                 font-style: normal;
                 font-weight: map-get($font-weights, medium);
-                line-height: 32px;
+                line-height: 26px;
                 letter-spacing: -0.48px;
 
                 @include mobile {
-                    font-size: rem(18px);
-                    line-height: 24px;
+                    font-size: rem(20px);
+                    line-height: 20px;
                 }
             }
         }
@@ -196,38 +195,41 @@
                 font-family: $gotham-pro;
                 font-size: rem(14px);
                 font-style: normal;
-                font-weight: map-get($font-weights, regular);
+                font-weight: map-get($font-weights, medium);
                 line-height: normal;
                 padding: 7px 15px;
-                width: max-content;
             }
         }
 
         .cmp-contentfragment__element--productDescription {
             grid-area: d;
+            width: 70%;
 
 
             @include mobile {
                 border-bottom: 1px solid rgba(38, 9, 0, .2);
                 padding-bottom: 16px;
+                width: unset;
             }
 
             .cmp-contentfragment__element-value {
                 p {
-                    color: $primary-charcoal;
+                    color: #260900;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-style: normal;
                     font-weight: map-get($font-weights, regular);
-                    line-height: 18.76px;
-                    width: 75%;
+                    line-height: 22px;
+                    @include mobile {
+                        line-height: 20px;
+                    }
                 }
             }
         }
 
         .cmp-contentfragment__element--productBenefits {
             grid-area: e;
-
+            width: 300px;
             .cmp-contentfragment__element-value {
 
                 ul {
@@ -241,7 +243,7 @@
                     }
 
                     li::before {
-                        content: url(/content/dam/ifliwebsite/icons/orange-fright.svg);       
+                        content: url(/content/dam/ifliwebsite/icons/orange-fright.svg);
                         width: 21px;
                         height: 21px;
                     }
@@ -252,10 +254,10 @@
                         gap: 16px;
                         color: $primary-charcoal;
                         font-family: $gotham-pro;
-                        font-size: rem(16px);
+                        font-size: rem(14px);
                         font-style: normal;
                         font-weight: map-get($font-weights, regular);
-                        line-height: 24px;
+                        line-height: 20px;
                     }
                 }
             }
@@ -279,8 +281,8 @@
                         font-family: $gotham-pro;
                         font-size: rem(16px);
                         font-style: normal;
-                        font-weight: map-get($font-weights, regular);
-                        line-height: 16px;
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 18px;
                         display: flex;
                         text-align: center;
                         justify-content: center;
@@ -288,6 +290,8 @@
                         @include mobile {
                             padding: 12px 23px;
                             font-size: rem(14px);
+                            line-height: 16px;
+                            
 
                         }
                     }
@@ -313,8 +317,8 @@
                         font-family: $gotham-pro;
                         font-size: rem(16px);
                         font-style: normal;
-                        font-weight: map-get($font-weights, regular);
-                        line-height: 16px;
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 18px;
                         border: 1px solid;
                         display: flex;
                         justify-content: center;
@@ -324,6 +328,7 @@
                         @include mobile {
                             padding: 12px 23px;
                             font-size: rem(14px);
+                            line-height: 16px;
 
                         }
 

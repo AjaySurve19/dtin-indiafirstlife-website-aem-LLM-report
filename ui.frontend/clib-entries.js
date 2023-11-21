@@ -25,11 +25,17 @@ const commonComponents = {
   blogbanner: SOURCE_ROOT + '/clientlibs/blog-details/company-info/main.ts',
   sharelink: SOURCE_ROOT + '/clientlibs/blog-details/company-info/main.ts',
   taxtypetext: SOURCE_ROOT + '/clientlibs/blog-details/company-info/main.ts',
+  cardsdescribingpoints: SOURCE_ROOT + '/clientlibs/product/category/cards-describing-points/main.ts',
+  categorybenefit: SOURCE_ROOT + '/clientlibs/product/category/category-benefit/main.ts',
 }
 
 const learnOverviewComponents = {
   learnOverviewBanner: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverviewBanner/main.ts',
   learnOverviewCards: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverviewCards/main.ts',
+  learnoviewbanner: SOURCE_ROOT + '/clientlibs/learnOverview/learnoviewbanner/main.ts',
+  learnoviewbannerfilter: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverViewFilter/main.ts',
+
+
 }
 
 const templateEntries = {
