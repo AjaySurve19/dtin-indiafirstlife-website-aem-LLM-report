@@ -1,0 +1,97 @@
+@import '../../../../common/common-style/css/color';
+@import '../../../../common/common-style/css/fonts';
+@import '../../../../common/common-style/css/responsive';
+
+
+
+
+.key-features-main{
+    .cmp-container{
+
+        .title{
+            .cmp-title{
+                .cmp-title__text{
+                color:$Aubergine;
+                font-family: $gotham-pro;
+                font-size: rem(32px);
+                font-weight: map-get($font-weights, regular);
+                line-height:34.56px;
+                margin-bottom: 24px;
+                }
+            }
+        }
+        .key-features-mainteaser{
+            .cmp-container{
+                display: flex;
+                gap: 24px;
+                @include mobile{
+                    flex-wrap: wrap;
+                    gap: 8px;
+                }
+
+                .teaser{
+                    @include mobile{
+                        width: calc((100% / 2) - 8px);
+                    }
+
+                    
+                    .cmp-teaser{
+                        display: flex;
+                        flex-direction: column-reverse;
+                        padding: 32px;
+                        max-width: 302px;
+                        width: 100%;
+                        border-radius: 24px;
+                        border: 0.4px solid var(--grays-gray-300, #B3B0B1);
+
+                        @include mobile{
+                            padding: 16px;
+                        }
+                        .cmp-teaser__content{
+                            .cmp-teaser__pretitle{
+                                color: $Aubergine;
+                                font-family: $gotham-pro;
+                                font-size: rem(20px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height:23.2px;
+                                margin-bottom: 16px;
+                                @include mobile{
+                                    font-size: rem(16px);
+                                    line-height: 22px;
+                                    margin-bottom: 4px;
+                                }
+                            }
+                            .cmp-teaser__title{
+                                color: var(--grays-gray-800, #4D4B4C);
+
+                                    font-family: $gotham-pro;
+                                    font-size: rem(14px);
+                                    font-weight: map-get($font-weights, regular);
+                                    line-height:19.6px;
+                                    letter-spacing: -0.2px;
+                                    @include mobile{
+                                        font-size: rem(12px);
+                                        line-height: 16px;
+                                    }
+                            }
+                        }
+                        .cmp-teaser__image{
+                            .cmp-image{
+                                .cmp-image__image{
+                                    width: 40px;
+                                    height: 40px;
+                                    margin-bottom: 16px;
+                                    @include mobile{
+                                        width: 32px;
+                                        height: 32px;
+                                    }
+
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

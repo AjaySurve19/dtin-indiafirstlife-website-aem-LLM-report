@@ -80,6 +80,8 @@
    { name: 'companyinfo',module:'blogdetails'},
    { name: 'learnoviewbanner',module:'learnOverview'},
    { name: 'learnoviewbannerfilter',module:'learnOverview'},
+   { name: 'keyfeatures',module:'product'},
+
 
 
 
