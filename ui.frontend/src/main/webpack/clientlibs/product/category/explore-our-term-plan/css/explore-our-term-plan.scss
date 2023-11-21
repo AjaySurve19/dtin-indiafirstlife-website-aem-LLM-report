@@ -1,0 +1,153 @@
+@import '../../../../../clientlibs/common/common-style/css/responsive';
+@import '../../../../../clientlibs/common/common-style/css/fonts';
+@import './../../../../../clientlibs/common/common-style/css/color';
+
+.explore-our-term-plan-container {
+    >.cmp-container {
+        .product-term-content-fragment {
+            .cmp-contentfragment__elements {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: 50% 50%;
+                gap: 10px;
+
+                .cmp-contentfragment__element--productImage {
+                    grid-column: 1 / 1;
+                    grid-row: 1 / 7;
+                }
+
+                .cmp-contentfragment__element--productName {
+                    grid-column: 2 / 4;
+                    grid-row: 1 / 2;
+                    padding-bottom: 16px;
+
+                    .cmp-contentfragment__element-value {
+                        width: 100%;
+                        max-width: 518px;
+                        color: var(--grays-black, #221F20);
+                        font-family: Gotham Pro;
+                        font-size: 32px;
+                        font-weight: 400;
+                        line-height: 34.56px;
+                    }
+                }
+
+                .cmp-contentfragment__element--dropdownField {
+                    grid-column: 2 / 4;
+                    grid-row: 2 / 3;
+                    display: flex;
+                    width: 120px;
+                    padding: 8px 16px;
+                    justify-content: center;
+                    align-items: flex-start;
+                    gap: 10px;
+                    border-radius: 16px;
+                    border: 1px solid var(--semantics-green-500, #55D768);
+                    background: var(--semantics-green-100, #DDF7E1);
+                    padding-bottom: 24px;
+
+                    .cmp-contentfragment__element-value {
+                        color: var(--semantics-green-600, #44AC53);
+                        font-family: Gotham Pro;
+                        font-size: rem(14px);
+                        font-weight: 400;
+                        line-height: 16px;
+                        letter-spacing: -0.2px;
+                    }
+                }
+
+                .cmp-contentfragment__element--productDescription {
+                    grid-column: 2 / 4;
+                    grid-row: 3 / 3;
+
+                    .cmp-contentfragment__element-value p {
+                        color: var(--grays-gray-900, #3B3939);
+                        font-family: Gotham Pro;
+                        font-size: 16px;
+                        font-weight: 400;
+                        line-height: 25px;
+                        letter-spacing: -0.3px;
+                    }
+                }
+
+                .cmp-contentfragment__element--productBenefits {
+                    grid-column: 2 / 4;
+                    grid-row: 5 / 4;
+
+                    .cmp-contentfragment__element-value ul li {
+                        color: var(--grays-black, #221F20);
+                        font-family: Gotham Pro;
+                        font-size: 14px;
+                        font-weight: 400;
+                        line-height: 21px;
+                    }
+                }
+
+                .cmp-contentfragment__element--porductDetailPageUrl {
+                    // grid-column: 2 / 4;
+                    // grid-row: 5 / 5;
+                    grid-column: 2;
+
+                    .cmp-contentfragment__element-value {
+                        display: flex;
+                        width: 303px;
+                        height: 48px;
+                        padding: 0px 24px;
+                        justify-content: center;
+                        align-items: center;
+                        border-radius: 100px;
+                        background: var(--brand-dark-blue-true-dark-blue, #19417A);
+
+                        p {
+                            color: var(--flowkit-white, #FFF);
+                            font-family: Gotham Pro;
+                            font-size: 16px;
+                            font-weight: 400;
+                            line-height: 18.56px;
+                        }
+                    }
+                }
+
+                .cmp-contentfragment__element--productBuyNowUrlAndCtaText {
+                    // grid-column: 2 / 4;
+                    // grid-row: 6 / 6;
+                    grid-column: 3;
+
+                    .cmp-contentfragment__element-value {
+                        display: flex;
+                        width: 302px;
+                        height: 48px;
+                        padding: 0px 24px;
+                        justify-content: center;
+                        align-items: center;
+                        border-radius: 100px;
+                        border: 0.4px solid var(--grays-gray-600, #757172);
+
+                        p {
+                            color: var(--brand-dark-blue-dark-blue-1000, #1C2945);
+                            font-family: Gotham Pro;
+                            font-size: 16px;
+                            font-weight: 400;
+                            line-height: 18.56px;
+                        }
+                    }
+                }
+            }
+
+            .cmp-contentfragment__title {
+                display: none;
+            }
+            .cmp-contentfragment__element-title{
+                display: none;
+            }
+        }
+    }
+}
+
+// .dt.cmp-contentfragment__element-title {
+//     display: none;
+// }
+
+// .h3.cmp-contentfragment__title {
+//     display: none;
+// }

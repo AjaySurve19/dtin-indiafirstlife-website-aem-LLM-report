@@ -82,7 +82,8 @@
    { name: 'learnoviewbanner',module:'learnOverview'},
    { name: 'learnoviewbannerfilter',module:'learnOverview'},
    { name: 'keyfeatures',module:'product'},
-
+    { name: "eligibilitycriteria", module: "product" },
+    { name: "exploreourtermplan", module: "product" },
 
 
 

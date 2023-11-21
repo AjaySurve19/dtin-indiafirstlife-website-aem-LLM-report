@@ -1,0 +1,112 @@
+@import '../../../../../clientlibs/common/common-style/css/responsive';
+@import '../../../../../clientlibs/common/common-style/css/fonts';
+@import './../../../../../clientlibs/common/common-style/css/color';
+
+
+.eligibility-criteria-container {
+    >.cmp-container {
+        width: 100%;
+        display: flex;
+        padding: 48px 0;
+        align-items: flex-start;
+        gap: 242px;
+
+        .eligibility-criteria-teaser {
+            width: 100%;
+            max-width: 519px;
+
+            .cmp-teaser__content {
+                .cmp-teaser__pretitle {
+                    color: #4D4D4D;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 20px;
+                    text-transform: uppercase;
+                    padding-bottom: 24px;
+
+                    @include mobile {
+                        display: none;
+                    }
+                }
+
+                .cmp-teaser__title {
+                    color: var(--grays-black, #221F20);
+                    font-family: $gotham-pro;
+                    font-size: rem(32px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 34.56px;
+                    padding-bottom: 24px;
+
+                    @include mobile {
+                        font-size: rem(24px);
+                        line-height: 25.92px;
+                    }
+                }
+
+                .cmp-teaser__description {
+                    width: 100%;
+                    display: flex;
+                    gap: 242px;
+                    justify-content: space-between;
+
+                    p {
+                        width: 100%;
+                        color: $Aubergine;
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 26px;
+                        letter-spacing: -0.3px;
+                        @include mobile{
+                            font-size: rem(14px);
+                            line-height: 21px;
+                        }
+                    }
+                }
+            }
+
+        }
+
+        .eligibility-criteria-text {
+            width: 100%;
+            max-width: 519px;
+
+            ul {
+                width: 100%;
+                // max-width: 519px;
+                display: flex;
+                padding: 44px 0px 48px 0px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 24px;
+                flex: 1 0 0;
+
+                li {
+                    width: 100%;
+                    color: $Aubergine;
+                    font-family: $gotham-pro;
+                    font-size: rem(18px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 24px;
+                    border-bottom: 1.5px solid #C4C4C4;
+                    padding-bottom: 24px;
+                    @include mobile{
+                        padding-bottom: 16px;
+                        font-size: rem(16px);
+                        line-height: 22px;
+                    }
+                }
+                @include mobile{
+                    gap: 16px;
+                }
+            }
+        }
+
+        @include mobile {
+            flex-wrap: wrap;
+            gap: inherit;
+            padding: 24px 0;
+        }
+    }
+}

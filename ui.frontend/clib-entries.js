@@ -23,6 +23,8 @@ const commonComponents = {
   categorybanner: SOURCE_ROOT + '/clientlibs/product/category/category-banner/main.ts',
   companyinfo: SOURCE_ROOT + '/clientlibs/blog-details/company-info/main.ts',
   categorybenefit: SOURCE_ROOT + '/clientlibs/product/category/category-benefit/main.ts',
+  eligibilitycriteria: SOURCE_ROOT + '/clientlibs/product/category/eligibility-criteria/main.ts',
+  exploreourtermplan: SOURCE_ROOT + '/clientlibs/product/category/explore-our-term-plan/main.ts',
 }
 
 const learnOverviewComponents = {
