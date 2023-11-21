@@ -1,0 +1,74 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.share-link{
+    &__wrapper{
+        position: relative;
+    }
+    &__button{
+        cursor: pointer;
+        display: flex;
+        padding: 8px 24px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 100px;
+        border: 3px solid  $atlantis;
+        background: $honorable-blue;
+        color: $white-1;
+        font-family: $gotham-pro;
+        font-size: rem(14px);
+        font-weight: 400;
+        line-height: 16.24px;
+    }
+    &__popup{
+        position: absolute;
+        top: 0px;
+        left: 100px;
+        display: inline-flex;
+        padding: 8px 0px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 8px;
+        background: $white-1;
+        box-shadow: 0px 0px 12px 0px rgba(0, 0, 0, 0.15);
+        &.d-none-popup{
+            display: none;
+        }
+        &-links{
+            padding: 12px 16px 12px 48px;
+            width: 100%;
+            align-items: center;
+            position: relative;
+            color: $Aubergine;
+            font-variant-numeric: lining-nums tabular-nums;
+            font-feature-settings: 'clig' off, 'liga' off;
+            
+            /* Links/Link 3 */
+            font-family: $gotham-pro;
+            font-size: rem(12px);
+            font-weight: 500; //figma 400
+            line-height: 13.92px;
+            &::before{
+                position: absolute;
+                left: 16px;
+                bottom: 8px;
+            }
+            &.copylink{
+                border-bottom: 0.4px solid $twilightC8C6C7;
+                &::before{
+                    content: url('/content/dam/ifliwebsite/icons/share-link.svg');
+                }
+            }
+            &.facebook::before{
+                content: url('/content/dam/ifliwebsite/icons/share-facebook.svg');
+            }
+            &.twitter::before{
+                content: url('/content/dam/ifliwebsite/icons/share-twitter.svg');
+            }
+            &.linkedin::before{
+                content: url('/content/dam/ifliwebsite/icons/share-linkedin.svg');
+            }
+        }
+    }
+}
