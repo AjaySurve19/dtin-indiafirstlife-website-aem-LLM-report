@@ -79,6 +79,10 @@
    { name: 'categorybanner',module:'product'},
    { name: 'companyinfo',module:'blogdetails'},
    { name: 'categorybenefit',module:'product'},
+   { name: 'learnoviewbanner',module:'learnOverview'},
+   { name: 'learnoviewbannerfilter',module:'learnOverview'},
+
+
 
  ]
  

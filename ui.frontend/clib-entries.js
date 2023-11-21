@@ -28,6 +28,10 @@ const commonComponents = {
 const learnOverviewComponents = {
   learnOverviewBanner: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverviewBanner/main.ts',
   learnOverviewCards: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverviewCards/main.ts',
+  learnoviewbanner: SOURCE_ROOT + '/clientlibs/learnOverview/learnoviewbanner/main.ts',
+  learnoviewbannerfilter: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverViewFilter/main.ts',
+
+
 }
 
 const templateEntries = {
