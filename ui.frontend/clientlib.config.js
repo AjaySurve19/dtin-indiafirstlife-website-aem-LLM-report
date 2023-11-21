@@ -78,6 +78,9 @@
    { name: 'awardnrecognision',module:'aboutus'},
    { name: 'categorybanner',module:'product'},
    { name: 'companyinfo',module:'blogdetails'},
+   { name: 'blogbanner',module:'blogdetails'},
+   { name: 'sharelink',module:'blogdetails'},
+   { name: 'taxtypetext',module:'blogdetails'},
 
  ]
  

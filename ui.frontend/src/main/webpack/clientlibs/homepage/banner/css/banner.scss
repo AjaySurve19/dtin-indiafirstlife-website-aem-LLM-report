@@ -31,7 +31,7 @@
                 text-align: center;
             }
             h2{                
-                color: #221F20;
+                color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(40px);
                 font-style: normal;
@@ -48,7 +48,7 @@
                 }
             }
             p{
-                color: var(--grays-black, #221F20);
+                color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(28px);
                 font-style: normal;
@@ -81,7 +81,7 @@
                 position: relative;
                 // border-radius: 8px;
                 // border: 0.4px solid rgba(0, 0, 0, 0.09);
-                // background: #FFEAE1;
+                // background: #FFEAE1; //
                 // box-shadow: 6px 8px 17px 0px rgba(229, 229, 229, 0.70);
                 // padding: 12px 16px;
                 // &::after{
@@ -110,14 +110,14 @@
                         padding: 2px 12px;
                         position: absolute;
                         border-radius: 100px;
-                        color: var(--brand-orange-orange-50, #FFEFE4);
+                        color: var(--brand-orange-orange-50, #FFEFE4); //
                         text-align: center;
                         font-family: $gotham-pro;
                         font-size: rem(12px);
                         font-weight: 700;
                         line-height: 16px;
                         letter-spacing: -0.1px;
-                        background: var(--brand-gradient-orange, linear-gradient(126deg, #E16E38 -5.23%, #DA3832 117.52%));
+                        background: var(--brand-gradient-orange, linear-gradient(126deg, #E16E38 -5.23%, #DA3832 117.52%)); //
                         z-index: 1;
                         @include mobile{
                             max-width: 59px;
@@ -140,7 +140,7 @@
                         gap: 10px;
                         border-radius: 8px;
                         border: 0.4px solid rgba(0, 0, 0, 0.09);
-                        background: #FFEAE1;
+                        background: $Chablis;
                         box-shadow: 6px 8px 17px 0px rgba(229, 229, 229, 0.70);
                         padding: 12px 16px;
                         &::after{
@@ -210,7 +210,7 @@
         .banner-desclaimer{
             padding: 20px 24px;
             border-radius: 12px;
-            background: #BADAF8;
+            background: $PaleCornflower-Blue;
             @include mobile{
                 display: none;
             }
@@ -306,7 +306,7 @@
                 &.slick-active{
                     button{
                         &::before{
-                            color: #F26E10;
+                            color: $pumpkin;
                         }
                     }
                 }
@@ -349,7 +349,7 @@
                 // position: absolute;
                 // bottom: -4px;
                 // left: 0;
-                // background: #F3F6FD;
+                // background: #F3F6FD; //
                 // background: url('/content/dam/ifliwebsite/icons/banner-gray-bg.png');
                 // background-size: 100% 100%;
                 // background-repeat: no-repeat;
@@ -385,15 +385,15 @@
                         padding: 40px 160px;
                         padding-right: 108px;
                         @include mobile{
-                            background: #F3F6FD;
+                            background: #F3F6FD; //
                             padding: 16px 32px 40px 32px;
                             border-radius: 0px 0px 16px 56px;
-                            background: var(--brand-light-blue-light-blue-50, #EDF4FD);
+                            background: $kodama-white;
                         }
                     }
                     &__pretitle{
                         grid-area: 4;
-                        color: var(--grays-black, #221F20);
+                        color: $Aubergine;
                         font-family: $gotham-pro;
                         font-size: rem(8px);
                         font-style: normal;
@@ -409,7 +409,7 @@
                     }
                     &__title{
                         grid-area: 2;
-                        color: #221F20;
+                        color: $Aubergine;
                         font-family: $gotham-pro;
                         font-size: rem(14px);
                         font-style: normal;
@@ -426,14 +426,14 @@
                         margin-bottom: 8px;
                         p{
                             margin: 0px;
-                            color: #2F2F1C;
+                            color: #2F2F1C; //
                             font-family: $gotham-pro;
                             font-size: rem(32px);
                             font-style: normal;
                             font-weight: 500; //figma : 400
                             line-height: 34.56px;
                             @include mobile{
-                                color: var(--grays-black, #221F20);
+                                color: $Aubergine;
                                 font-size: rem(20px);
                                 line-height: 21.6px;
                             }
@@ -443,7 +443,7 @@
                         display: flex;
                         gap: 16px;
                         padding: 16px 0;
-                        border-bottom: 1px solid #D3D3D3;
+                        border-bottom: 1px solid #D3D3D3; //
                         @include mobile{
                             gap: 10px;
                         }
@@ -455,20 +455,20 @@
                         justify-content: center;
                         align-items: center;
                         border-radius: 24px;
-                        border: 1px solid #000;
+                        border: 1px solid $primary-black;
                         font-family: $gotham-pro;
                         font-size: rem(14px);
                         font-style: normal;
                         font-weight: 400;
                         line-height: 16px;
-                        color: #000;
+                        color: $primary-black;
                         @include mobile{
                             padding: 12px 16px;
                             min-width: 130px;
                         }
                         &:first-child{
                             color: $primary-white;
-                            background: var(--ifl-dark-blue, #00427E);
+                            background: $dark-blue;
                             border: none;
                         }
                     }

@@ -5,15 +5,22 @@
 
 .ifl-insurance-plans {
     background: #FFEFE4;
-    padding: 111px 0px 24px 0px;
+    padding: 40px 0px 24px 0px;
     margin-bottom: 64px;
-
+    &.pd-t70{
+        padding-top: 110px;
+        @include mobile{
+            padding-top: 0px;
+        }
+    }
+    
     @include tab {
         background: none;
         margin-bottom: 70px;
     }
-
+    
     @include mobile {
+        padding: 24px 0px 24px 0px;
         background: none;
         margin-bottom: 70px;
     }
@@ -25,9 +32,14 @@
                 margin-right: -16px;
             }
 
+            .cmp-contentfragment:last-child{
+                .cmp-contentfragment__elements{
+                    border: none;
+                }
+            }
             .cmp-contentfragment--protection-plus-plan {
                 .cmp-contentfragment__elements {
-                    border: none;
+                    // border: none;
 
                     .cmp-contentfragment__element--dropdownField {
                         .cmp-contentfragment__element-value {
