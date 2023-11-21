@@ -6,237 +6,340 @@
 
 .insurance-kitab {
     .cmp-container {
-        display: grid;
-        gap: 15px;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: 1fr;
+        display: flex;
+        gap: 24px;
+        margin-bottom: 70px;
 
         @include mobile {
-            display: flex;
             flex-direction: column;
         }
 
-        //common css start
-        .cmp-teaser__content {
-            .cmp-teaser__pretitle {
-                order: 1;
-                font-family: $gotham-pro;
-                font-size: rem(14px);
-                font-style: normal;
-                font-weight: 400;
-                line-height: 20px;
-            }
-
-            .cmp-teaser__description {
-                order: 1;
-            }
-
-            .cmp-teaser__action-container {
-                order: 0;
-
-                a {
-                    display: flex;
-                    height: 48px;
-                    padding: 0px 24px;
-                    justify-content: center;
-                    align-items: center;
-                    flex-shrink: 0;
-                    color: var(--flowkit-white, #FFF);
-                    font-family: $gotham-pro;
-                    font-size: rem(16px);
-                    font-style: normal;
-                    font-weight: 400;
-                    line-height: 18.56px;
-                    border-radius: 100px;
-                    background: var(--brand-dark-blue-true-dark-blue, #19417A);
-                }
-            }
-        }
-
-        //common css end
-
-        // 1 card
         .cream-card {
-            // flex: 0.5;
+            background: #FFEFE4;
+            width: 49%;
+            height: 100%;
+            border-radius: 24px;
+
+            @include mobile {
+                width: 100%;
+            }
 
             .cmp-teaser {
                 display: flex;
-                align-items: flex-start;
-                background: #FFEFE4;
-                border-radius: 24px;
-                height: 100%;
-                min-height: 359px;
-
 
                 @include mobile {
                     flex-direction: column;
                 }
 
                 .cmp-teaser__content {
-                    display: flex;
-                    flex-direction: column-reverse;
-                    padding: 48px 0px 29px 62px;
                     width: 50%;
+                    display: flex;
+                    padding: 32px 0px 32px 40px;
+                    flex-direction: column;
+                    justify-content: space-between;
 
                     @include mobile {
-                        padding: 26px 16px 0px 16px;
                         width: 100%;
+                        padding: 32px 16px 0px 16px;
+                        gap: 16px;
                     }
 
                     .cmp-teaser__pretitle {
-                        color: var(--ifl-dark-blue, #00427E);
-                        line-height: 18.48px;
+                        order: 2;
+                        color: #00427E;
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 22px;
+                        // margin-bottom: 16px;
 
+                        @include mobile {
+                            // margin-bottom: 0px;
+                            line-height: 20px;
+                        }
                     }
 
                     .cmp-teaser__description {
+                        order: 1;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        // margin-bottom: 12px;
+
                         @include mobile {
-                            display: flex;
+                            flex-direction: row;
+                            // margin-bottom: 0px;
+                        }
+
+                        @include mobile {
+                            align-items: none;
+
                         }
 
                         h2 {
-                            color: var(--ifl-dark-blue, #00427E);
+                            color: #00427E;
                             font-family: $gotham-pro;
-                            font-size: rem(56px);
-                            font-style: normal;
-                            font-weight: 500;
-                            line-height: 64px;
-                            letter-spacing: -1.12px;
+                            font-size: rem(48px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 55.68px;
 
-                            @include mobile {
-                                font-size: rem(30px);
-                                line-height: 38px;
-                                letter-spacing: -0.6px;
+                            @include tab {
+                                font-size: rem(32px);
+                                line-height: 34px;
+                                // margin-bottom: 0px;
                             }
-
-
-
                         }
 
                         p {
+                            @include mobile {
+                                display: flex;
+                                align-items: center;
+                            }
+
                             img {
+                                height: 61px;
+                                width: 100%;
+
                                 @include mobile {
-                                    width: 120px;
-                                    height: 40px;
+                                    height: 33px;
                                 }
                             }
                         }
                     }
 
-
                     .cmp-teaser__action-container {
-                        margin-top: 16px;
+                        order: 3;
 
-                        @include mobile {
-                            margin-top: 16px;
+                        a {
+                            display: flex;
+                            height: 48px;
+                            padding: 0px 24px;
+                            background: #19417A;
+                            justify-content: center;
+                            align-items: center;
+                            color: #FFF;
+                            font-family: $gotham-pro;
+                            font-size: rem(16px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 18.56px;
+                            border-radius: 24px;
+                            max-width: 178px;
+
+                            @include mobile {
+                                line-height: 16px;
+                                font-size: rem(14px);
+                                height: 40px;
+                                max-width: 100%;
+
+                            }
                         }
                     }
                 }
-            }
 
-            .cmp-teaser__image {
-                width: 50%;
+                // .cmp-teaser__image,
+                .cmp-teaser__picture {
+                    width: 50%;
 
-                @include mobile {
-                    width: 100%;
-                    justify-content: center;
-                    display: flex;
-                }
-
-                .cmp-image {
-                    max-width: 324px;
-                    max-height: 340px;
+                    @include mobile {
+                        width: 100%;
+                        display: flex;
+                        justify-content: center;
+                    }
 
                     img {
                         width: 100%;
                         height: 100%;
+                        object-fit: cover;
+                        border-top-right-radius: 24px;
+                        border-bottom-right-radius: 24px;
+                        height: 340px;
+                        min-height: 100%;
+                        width: 100%;
+                        object-fit: cover;
+
+
+                        @include mobile {
+                            border-bottom-left-radius: 24px;
+                            border-top-left-radius: 0;
+                            min-width: 216px;
+
+                        }
+
                     }
+
+                    // .cmp-image {
+                    //     width: 100%;
+                    //     height: 100%;
+
+                    //     .cmp-image__image {
+                    //         border-top-right-radius: 24px;
+                    //         border-bottom-right-radius: 24px;
+                    //         height: 340px;
+                    //         min-height: 100%;
+                    //         width: 100%;
+                    //         object-fit: cover;
+
+                    //     }
+                    // }
                 }
             }
         }
 
-        // 2 card
         .blue-card {
-            // flex: 0.5;
+            background: linear-gradient(90deg, #01AEF0 52.42%, rgba(0, 0, 0, 0.00) 108.03%);
+            width: 49%;
+            height: 100%;
+            border-radius: 24px;
+
+            @include mobile {
+                background: linear-gradient(180deg, #01AEF0 42.46%, rgba(0, 0, 0, 0.00) 113.68%);
+                width: 100%;
+            }
 
             .cmp-teaser {
                 display: flex;
-                align-items: center;
-                background: linear-gradient(90deg, #00ADEF 47.33%, rgba(0, 173, 239, 0.00) 100%);
-                border-radius: 24px;
-                justify-content: center;
-                align-items: center;
 
                 @include mobile {
                     flex-direction: column;
-                    background: linear-gradient(180deg, #00ADEF 47.33%, rgba(0, 173, 239, 0.00) 100%);
                 }
 
                 .cmp-teaser__content {
-                    display: flex;
-                    flex-direction: column-reverse;
-                    padding: 48px 0px 29px 62px;
-
-                    @include mobile {
-                        padding: 32PX 16px 0px 16px
-                    }
-
-
-                    .cmp-teaser__pretitle {
-                        color: var(--flowkit-white, #FFF);
-
-                    }
-
-                    .cmp-teaser__description {
-                        h2 {
-                            color: var(--flowkit-white, #FFF);
-                            font-family: $gotham-pro;
-                            font-size: rem(34px);
-                            font-style: normal;
-                            font-weight: 500;
-                            line-height: 48px;
-                            letter-spacing: -0.68px;
-
-                            @include mobile {
-                                font-size: rem(24px);
-                                line-height: 38px;
-                                letter-spacing: -0.48px;
-                            }
-                        }
-                    }
-
-                    .cmp-teaser__action-container {
-                        margin-top: 18px;
-
-                        @include mobile {
-                            margin-top: 16px;
-                        }
-                    }
-
-                }
-
-                .cmp-teaser__image {
-                    z-index: -1;
                     width: 50%;
-                    height: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    padding: 2pc 0 2pc 40px;
+                    justify-content: space-between;
 
                     @include mobile {
                         width: 100%;
-                        justify-content: center;
-                        display: flex;
-
+                        padding: 32px 16px 0px 16px;
+                        gap: 15px;
                     }
 
-                    .cmp-image {
-                        height: 340px;
-                        width: 324px;
+                    .cmp-teaser__description {
+                        // order: 2;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 4px;
 
-                        img {
-                            width: 100%;
-                            height: 100%;
+                        @include mobile {
+                            gap: 14px;
+                        }
+
+                        h2 {
+                            color: #FFF;
+                            font-family: $gotham-pro;
+                            font-size: rem(40px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 46.4px;
+                            // margin-bottom: 8px;
+
+                            @include mobile {
+                                font-size: rem(32px);
+                                line-height: 34px;
+                                // margin-bottom: 12px;
+                            }
 
                         }
+
+                        p {
+                            color: #fff;
+                            font-family: $gotham-pro;
+                            font-size: rem(14px);
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 22.4px;
+
+                            // margin-bottom: 75px;
+                            @include mobile {
+                                // margin-bottom: 0px;
+                                line-height: 20px;
+                                // margin-bottom: 16px;
+                            }
+                        }
+
                     }
+
+                    // .cmp-teaser__description {
+                    // order: 1;
+                    // h2 {
+
+                    .cmp-teaser__action-container {
+                        // order: 3;
+
+                        a {
+                            display: flex;
+                            height: 48px;
+                            padding: 0px 24px;
+                            background: #19417A;
+                            justify-content: center;
+                            align-items: center;
+                            color: #FFF;
+                            font-family: $gotham-pro;
+                            font-size: rem(16px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 18.56px;
+                            border-radius: 24px;
+                            max-width: 178px;
+
+                            @include mobile {
+                                line-height: 16px;
+                                font-size: 14px;
+                                height: 40px;
+                                max-width: 100%;
+                            }
+                        }
+                    }
+                }
+
+                // .cmp-teaser__image, 
+                .cmp-teaser__picture {
+                    width: 50%;
+                    z-index: -1;
+
+                    @include mobile {
+                        width: 100%;
+                    }
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        border-radius: 24px;
+                        border-bottom-right-radius: 24px;
+                        border-top-right-radius: 24px;
+                        object-fit: cover;
+                        height: 340px;
+                        min-height: 100%;
+
+                        @include mobile {
+                            border-top-left-radius: 0px;
+                            border-bottom-left-radius: 24px;
+                            height: 245px;
+                        }
+                    }
+
+                    // .cmp-image {
+                    //     width: 100%;
+                    //     height: 100%;
+
+                    //     @include mobile {
+                    //         width: 100%;
+                    //     }
+
+                    //     .cmp-image__image {
+                    //         border-bottom-right-radius: 24px;
+                    //         border-top-right-radius: 24px;
+                    //         object-fit: cover;
+                    //         height: 340px;
+                    //         min-height: 100%;
+
+                    //         @include mobile {
+                    //             border-top-right-radius: 0px;
+                    //             border-bottom-left-radius: 24px;
+
+                    //         }
+                    //     }
+                    // }
                 }
             }
         }
