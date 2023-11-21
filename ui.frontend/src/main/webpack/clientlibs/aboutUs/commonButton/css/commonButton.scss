@@ -15,12 +15,30 @@
     border: 0.4px solid #b3b0b1;
     max-width: max-content;
 
+    @include mobile() {
+      display: flex;
+      height: 40px;
+      padding: 0px 24px;
+      justify-content: center;
+      align-items: center;
+      border-radius: 100px;
+      border: 0.4px solid #757172;
+    }
+
     .cmp-button__text {
       color: $yankees-blue;
       font-family: $gotham-pro;
       font-size: rem(16px);
       font-weight: map-get($font-weights, regular);
       line-height: 18.56px;
+
+      @include mobile() {
+        color: $yankees-blue;
+        font-family: $gotham-pro;
+        font-size: rem(14px);
+        font-weight: map-get($font-weights, regular);
+        line-height: 16.24px;
+      }
     }
   }
 }
@@ -37,12 +55,30 @@
     background: $honorable-blue;
     max-width: max-content;
 
+    @include mobile() {
+      display: flex;
+      height: 40px;
+      padding: 0px 24px;
+      justify-content: center;
+      align-items: center;
+      border-radius: 100px;
+      border: 0.4px solid #757172;
+    }
+
     .cmp-button__text {
       color: #fff;
       font-family: $gotham-pro;
       font-size: rem(16px);
       font-weight: map-get($font-weights, regular);
       line-height: 18.56px;
+
+      @include mobile() {
+        color: $yankees-blue;
+        font-family: $gotham-pro;
+        font-size: rem(14px);
+        font-weight: map-get($font-weights, regular);
+        line-height: 16.24px;
+      }
     }
   }
 }

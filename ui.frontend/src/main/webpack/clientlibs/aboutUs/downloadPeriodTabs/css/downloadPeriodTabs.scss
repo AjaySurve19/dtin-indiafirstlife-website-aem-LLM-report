@@ -17,7 +17,7 @@
         gap: 24px;
         align-self: stretch;
         justify-content: flex-start;
-        border-bottom: 2px solid #F26522;
+        border-bottom: 2px solid #f26522;
 
         .cmp-tabs__tab {
           display: flex;
@@ -42,6 +42,61 @@
             line-height: 16.24px;
             letter-spacing: -0.2px;
             background: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+.download_section_bg {
+  .cmp-container {
+    background: $kodama-white;
+
+    .tabs {
+      .cmp-tabs {
+        row-gap: 32px;
+
+        @include mobile() {
+          row-gap: 24px;
+        }
+
+        .cmp-tabs__tablist {
+          background: none;
+
+          .cmp-tabs__tab {
+            display: flex;
+            padding: 8px 0px;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border-radius: 0;
+            color: #3b3939;
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            font-weight: map-get($font-weights, regular);
+            line-height: 18.56px;
+
+            &.cmp-tabs__tab--active {
+              display: flex;
+              padding: 8px 0px;
+              justify-content: center;
+              align-items: center;
+              gap: 8px;
+              border-bottom: 2px solid $honorable-blue;
+              background: none;
+              border-radius: 0;
+              color: $honorable-blue;
+              font-family: $gotham-pro;
+              font-size: rem(16px);
+              font-weight: map-get($font-weights, medium);
+              line-height: 18.56px;
+
+              &::before {
+                display: none;
+              }
+            }
           }
         }
       }
