@@ -144,6 +144,39 @@
                         .cmp-contentfragment__element-value{
                             width: 94%;
                             margin-bottom: 24px;
+                            opacity: 1;
+                            transition: opacity 0.3s ease-in-out,  height 0.3s ease-in-out;
+                            height: auto;
+                            overflow: hidden;
+                            h3{
+                                color: $Aubergine;
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: 700;
+                                line-height: 16.24px;
+                                letter-spacing: -0.2px;
+                                margin-top: 16px;
+                                @include mobile{
+                                    margin-top: 8px;
+                                }
+                            }
+                            ul{
+                                li{
+                                    color: $Aubergine;
+                                    font-family: $gotham-pro;
+                                    font-size: rem(16px);
+                                    font-weight: 400;
+                                    line-height: 25.6px;
+                                    letter-spacing: -0.3px;
+                                    margin-top: 8px;
+                                    margin-left: 24px;
+                                    list-style: disc;
+                                    @include mobile{
+                                        line-height: 20.72px;
+                                        font-size: rem(14px);
+                                    }
+                                }
+                            }
                         }
                     }
                     .cmp-contentfragment__element--tags {
@@ -219,10 +252,26 @@
                         .cmp-contentfragment__element{
                             .cmp-contentfragment__element-value{
                                 &.accordion-close {
-                                    display: none;
+                                    // display: none;
+                                    opacity: 0;
+                                    height: 0;
                                 }
                             }  
                         }
+                    }
+                }
+            }
+            .faq-content-text{
+                p{
+                    color: $Eclipse;
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: 400;
+                    line-height: 25.6px;
+                    letter-spacing: -0.3px;
+                    margin-bottom: 24px;
+                    &:last-child{
+                        margin-bottom: 0px;
                     }
                 }
             }
