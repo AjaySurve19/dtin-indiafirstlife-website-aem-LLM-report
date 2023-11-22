@@ -1,0 +1,104 @@
+@import '../../../../../clientlibs/common/common-style/css/responsive';
+@import '../../../../../clientlibs/common/common-style/css/fonts';
+@import './../../../../../clientlibs/common/common-style/css/color';
+
+
+.benefit-light-orange-container {
+    margin: 0;
+    padding: 0;
+    background-color: #FFEFE4;
+    padding: 48px 80px;
+    /* height: 500px; */
+
+    @include mobile {
+        padding: 24px 16px;
+    }
+
+    .cmp-teaser {
+        display: flex;
+        justify-content: space-between;
+
+        @include mobile {
+            display: block;
+        }
+
+        .cmp-teaser__content {
+            width: 519px;
+            height: auto;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            margin-right: 25px;
+
+            @include mobile {
+                width: 100%;
+                display: block;
+                margin-right: 0;
+            }
+
+            .cmp-teaser__pretitle {
+                color: $Aubergine;
+                font-family: $gotham-pro;
+                font-size: rem(48px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 55.68px;
+                margin: 0px;
+                /* 
+                margin-bottom: 40px;
+                max-width: 80%; */
+
+
+                @include mobile {
+                    font-size: rem(24px);
+                    line-height: 25.92px;
+                }
+            }
+
+            .cmp-teaser__title {
+                color: $Aubergine;
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: map-get($font-weights, regular);
+                line-height: 25.6px;
+                letter-spacing: -0.3px;
+                margin-top: 32px;
+
+                @include mobile {
+                    font-size: rem(14px);
+                    line-height: 20.72px;
+                    margin-top: 16px;
+                }
+            }
+        }
+
+        .cmp-teaser__picture {
+            /* max-width: 632px;
+            width: 737px;
+            height: 512px;
+            direction: rtl; */
+
+            @include mobile {
+                width: 100%;
+                margin-top: 25px;
+            }
+
+            img {
+                width: 737px;
+
+                @include mobile {
+                    width: 100%;
+                    margin-top: 18px;
+                    min-height: 275px;
+                    height: 100%;
+
+                }
+            }
+
+
+
+        }
+
+    }
+
+
+}

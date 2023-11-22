@@ -1,0 +1,108 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.blog-banner{
+    margin-bottom: 48px;
+    @include mobile{
+        margin-bottom: 24px;
+    }
+    >.cmp-container{
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 68px;
+    }
+    &__left{
+        width: 50%;
+        @include mobile{
+            width: 100%;
+        }
+        >.cmp-container{
+            display: flex;
+            flex-direction: column;
+            @include mobile{
+                gap: 24px;
+            }
+            .ifl-title{
+                margin-bottom: 32px;
+                @include mobile{
+                    margin-bottom: auto;
+                }
+            }
+        }
+        .share-link{
+            margin-bottom: 24px;
+            @include mobile{
+                margin-bottom: auto;
+            }
+        }
+    }
+    &__right{
+        width: 46%;
+        @include mobile{
+            display: none;
+        }
+    }
+    &__view-count{
+        margin-bottom: 32px;
+        margin-top: 40px;
+        @include mobile{
+            margin-top: 24px;
+            margin-bottom: auto;
+        }
+        ul{
+            display: flex;
+            gap: 4px;
+            li{
+                color: $Eclipse;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: 400;
+                line-height: 20px;
+                &::before{
+                    content: "•";
+                    margin-right: 4px;
+                }
+                &:first-child{
+                    &::before{
+                        content: none;
+                    }
+                }
+            }
+        }
+    }
+    &__details{
+        h5{
+            color: $Eclipse;
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            font-weight: 700;
+            line-height: 25.6px;
+            letter-spacing: -0.3px;
+            margin-bottom: 32px;
+            @include mobile{
+                color: $Aubergine; //different in mobile
+                font-size: rem(14px);
+                line-height: 16.24px;
+                margin-bottom: 24px;
+            }
+        }
+        p{
+            color: $Eclipse;
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            font-weight: 400;
+            line-height: 25.6px;
+            letter-spacing: -0.3px;
+            margin-bottom: 24px;
+            @include mobile{
+                font-size: rem(14px);
+                line-height: 20.72px;
+            }
+            &:last-child{
+                margin-bottom: 0px;
+            }
+        }
+    }
+}

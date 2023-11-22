@@ -1,0 +1,53 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/fonts';
+@import '../../../common/common-style/css/responsive';
+
+
+
+
+.learno-filter-main-container {
+    width: 100%;
+    border-radius: 32px;
+    background: #EDF4FD;
+    padding: 16px;
+    display: flex;
+    gap: 16px;
+    margin-top: -69px;
+    position: relative;
+
+    @include mobile {
+        padding: 10px 16px;
+        overflow: auto;
+        height: 56px;
+        margin-top: 26px;
+    }
+
+    .learno-tabs {
+        border-radius: 40px;
+
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: $gotham-pro;
+        font-size: rem(16px);
+        font-weight: map-get($font-weights, regular);
+        line-height: 18.56px;
+
+        &.active {
+            background: var(--brand-light-blue-light-blue-100, #C7E0F8);
+
+            &::before {
+                content: url("/content/dam/ifliwebsite/icons/right-tab-arrow.png");
+                height: 24px;
+                width: 24px;
+                background: var(--brand-light-blue-light-blue-100, #C7E0F8);
+            }
+
+        }
+
+        @include mobile {
+            padding: 6px 12px;
+        }
+    }
+}

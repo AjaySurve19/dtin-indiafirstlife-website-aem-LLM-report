@@ -1,0 +1,182 @@
+@import '../../../../../clientlibs/common/common-style/css/responsive';
+@import '../../../../../clientlibs/common/common-style/css/fonts';
+@import './../../../../../clientlibs/common/common-style/css/color';
+
+
+.category-banner-container {
+    width: 100%;
+
+    >.cmp-container {
+        padding: 16px 0;
+
+        @include mobile {
+            padding: 24px 0;
+        }
+
+    }
+}
+
+.category-banner-teaser {
+    width: 100%;
+
+    >.cmp-teaser {
+        display: flex;
+        gap: 24px;
+        width: 100%;
+
+        .cmp-teaser__content {
+            width: 41%;
+
+            .cmp-teaser__pretitle {
+                color: #3B3939;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights, regular);
+                line-height: 22px;
+                padding-bottom: 16px;
+
+                @include mobile {
+                    font-size: 12px;
+                    line-height: 16px;
+                    letter-spacing: -0.1px;
+                    text-transform: uppercase;
+                    padding-bottom: 16px;
+                }
+            }
+
+            .cmp-teaser__title {
+                color: $Aubergine;
+                font-family: $gotham-pro;
+                font-size: rem(48px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 56px;
+                padding-bottom: 32px;
+
+                @include mobile {
+                    font-size: 28px;
+                    line-height: 30px;
+                    padding-bottom: 24px;
+                }
+            }
+
+            .cmp-teaser__description {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+
+                p {
+                    color: $Aubergine;
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 26px;
+                    letter-spacing: -0.3px;
+                    padding-bottom: 8px;
+
+                    @include mobile {
+                        font-size: 14px;
+                        line-height: 20.72px;
+                        padding-bottom: 0;
+                    }
+                }
+
+                ul {
+                    padding: 32px 0;
+                    display: flex;
+                    column-gap: 26%;
+                    flex-wrap: wrap;
+                    justify-content: space-between;
+                    gap: 16px;
+
+                    li::before {
+                        content: '';
+                        position: absolute;
+                        background: url('/content/dam/ifliwebsite/icons/orange-fright%20(1).svg') center center no-repeat;
+                        width: 20px;
+                        height: 20px;
+                        left: 0px;
+                        background-position: center;
+                        background-size: cover;
+                    }
+
+                    li {
+                        color: $Aubergine;
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 21px;
+                        width: 41%;
+                        padding-left: 32px;
+                        position: relative;
+
+                        @include mobile {
+                            width: 100%;
+                            padding-left: 28px;
+                        }
+                    }
+
+                    @include mobile {
+                        width: 100%;
+                        flex-direction: column;
+                        padding: 16px 0;
+                    }
+                }
+            }
+
+            .cmp-teaser__action-container {
+                display: flex;
+                width: 303px;
+                height: 48px;
+                padding: 0px 24px;
+                justify-content: center;
+                align-items: center;
+                border-radius: 100px;
+                background: $honorable-blue;
+
+                .cmp-teaser__action-link {
+                    color: $primary-white;
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 19px;
+
+                    @include mobile {
+                        font-size: 14px;
+                        line-height: 16px;
+                    }
+                }
+
+                @include mobile {
+                    width: 100%;
+                    height: 40px;
+                }
+            }
+
+            // @include tab {
+            //     line-height: 24px;
+            // }
+            @include mobile {
+                width: 100%;
+            }
+
+        }
+
+        .cmp-teaser__image {
+            width: 58%;
+
+            @include tab {
+                line-height: 24px;
+            }
+
+            @include mobile {
+                display: none;
+            }
+        }
+
+        @include mobile {
+            display: flex;
+            flex-wrap: wrap;
+            gap: initial;
+        }
+    }
+}

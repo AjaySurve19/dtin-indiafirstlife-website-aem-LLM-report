@@ -86,8 +86,21 @@
    { name: 'awardsCardComponent',module:'aboutus'},
    { name: 'whyChooseComponent',module:'aboutus'},
    { name: 'iconWithText',module:'aboutus'},
+   { name: 'categorybanner',module:'product'},
+   { name: 'companyinfo',module:'blogdetails'},
+   { name: 'blogbanner',module:'blogdetails'},
+   { name: 'sharelink',module:'blogdetails'},
+   { name: 'taxtypetext',module:'blogdetails'},
+   { name: 'cardsdescribingpoints',module:'product'},
+   { name: 'categorybenefit',module:'product'},
+   { name: 'learnoviewbanner',module:'learnOverview'},
+   { name: 'learnoviewbannerfilter',module:'learnOverview'},
+   { name: 'termpolicywork',module:'product'},   
+   { name: 'keyfeatures',module:'product'},
+    { name: "eligibilitycriteria", module: "product" },
+    { name: "exploreourtermplan", module: "product" },
+    { name: "featuresterminsurance", module: "product" },
 
-   
 
 
  ]

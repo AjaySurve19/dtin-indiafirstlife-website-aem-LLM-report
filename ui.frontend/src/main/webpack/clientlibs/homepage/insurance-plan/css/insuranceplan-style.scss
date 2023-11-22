@@ -5,8 +5,16 @@
 
 .ifl-insurance-plans {
     background: #FFEFE4;
-    padding: 111px 0px 24px 0px;
+    padding: 40px 0px 24px 0px;
     margin-bottom: 64px;
+
+    &.pd-t70 {
+        padding-top: 110px;
+
+        @include mobile {
+            padding-top: 0px;
+        }
+    }
 
     @include tab {
         background: none;
@@ -14,6 +22,7 @@
     }
 
     @include mobile {
+        padding: 24px 0px 24px 0px;
         background: none;
         margin-bottom: 70px;
     }
@@ -25,16 +34,22 @@
                 margin-right: -16px;
             }
 
-            .cmp-contentfragment--protection-plus-plan {
+            .cmp-contentfragment:last-child {
                 .cmp-contentfragment__elements {
                     border: none;
+                }
+            }
+
+            .cmp-contentfragment--protection-plus-plan {
+                .cmp-contentfragment__elements {
+                    // border: none;
 
                     .cmp-contentfragment__element--dropdownField {
                         .cmp-contentfragment__element-value {
                             color: #ED1C24;
                             background: rgba(237, 28, 36, 0.10);
 
-;
+                            ;
                         }
                     }
                 }
@@ -64,15 +79,13 @@
 
     dl.cmp-contentfragment__elements {
         display: grid;
-        column-gap: 2%;
-        display: grid;
         grid-template-areas:
-            "a b c e f"
-            "a d d e g";
+            "a c e f"
+            "a b e f"
+            "a d e g";
         padding: 16px 0px;
         border-bottom: 1px solid rgba(0, 0, 0, 0.10);
         align-items: center;
-        grid-template-columns: 20% 25% 11% 20% 16%;
 
         @include tab {
             grid-template-areas:
@@ -81,8 +94,8 @@
                 "b b"
                 "d d"
                 "e e"
-                "g f";
-            grid-template-rows:12rem 2rem 5rem 4rem 10rem 6rem;
+                "f g";
+            grid-template-rows: 12rem 2rem 5rem 4rem 10rem 6rem;
             border-bottom: 0px solid;
             padding: 0px;
             padding: 24px 16px;
@@ -100,7 +113,7 @@
                 "b b"
                 "d d"
                 "e e"
-                "g f";
+                "f g";
             grid-template-rows: 12rem 2rem 3rem 4rem 10rem 6rem;
             border-bottom: 0px solid;
             padding: 0px;
@@ -119,20 +132,26 @@
             width: 100%;
             height: 100%;
 
-            @include tab { 
+            @include tab {
                 display: flex;
-                justify-content: center;
+                justify-content: left;
             }
 
             @include mobile {
                 display: flex;
-                justify-content: center;
+                justify-content: left;
             }
 
             .cmp-contentfragment__element-value {
                 p {
+                    br {
+                        display: none;
+                    }
+
                     img {
-                        width: 237px;
+                        // width: 237px;
+                        max-width: 257px;
+                        margin-right: 16px;
 
                         @include mobile {
                             width: 309px;
@@ -146,19 +165,21 @@
 
         .cmp-contentfragment__element--productName {
             grid-area: b;
+            margin-bottom: 16px;
+            // max-width: 233px;
 
             .cmp-contentfragment__element-value {
-                color: $primary-charcoal;
+                color: #260900;
                 font-family: $gotham-pro;
-                font-size: rem(32px);
+                font-size: rem(24px);
                 font-style: normal;
                 font-weight: map-get($font-weights, medium);
-                line-height: 32px;
+                line-height: 26px;
                 letter-spacing: -0.48px;
 
                 @include mobile {
-                    font-size: rem(18px);
-                    line-height: 24px;
+                    font-size: rem(20px);
+                    line-height: 20px;
                 }
             }
         }
@@ -167,6 +188,7 @@
             grid-area: c;
             display: flex;
             justify-content: flex-start;
+            margin-bottom: 8px;
 
             @include tab {
                 justify-content: unset;
@@ -184,37 +206,44 @@
                 font-family: $gotham-pro;
                 font-size: rem(14px);
                 font-style: normal;
-                font-weight: map-get($font-weights, regular);
+                font-weight: map-get($font-weights, medium);
                 line-height: normal;
                 padding: 7px 15px;
-                width: max-content;
             }
         }
 
         .cmp-contentfragment__element--productDescription {
             grid-area: d;
+            // width: 70%;
+            width: 75%;
+            margin-bottom: 16px;
 
 
             @include mobile {
                 border-bottom: 1px solid rgba(38, 9, 0, .2);
                 padding-bottom: 16px;
+                width: unset;
             }
 
             .cmp-contentfragment__element-value {
                 p {
-                    color: $primary-charcoal;
+                    color: #260900;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-style: normal;
                     font-weight: map-get($font-weights, regular);
-                    line-height: 18.76px;
-                    width: 75%;
+                    line-height: 22px;
+
+                    @include mobile {
+                        line-height: 20px;
+                    }
                 }
             }
         }
 
         .cmp-contentfragment__element--productBenefits {
             grid-area: e;
+            width: 300px;
 
             .cmp-contentfragment__element-value {
 
@@ -229,7 +258,7 @@
                     }
 
                     li::before {
-                        content: url(/content/dam/ifliwebsite/icons/orange-fright.svg);       
+                        content: url(/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg);
                         width: 21px;
                         height: 21px;
                     }
@@ -240,10 +269,10 @@
                         gap: 16px;
                         color: $primary-charcoal;
                         font-family: $gotham-pro;
-                        font-size: rem(16px);
+                        font-size: rem(14px);
                         font-style: normal;
                         font-weight: map-get($font-weights, regular);
-                        line-height: 24px;
+                        line-height: 20px;
                     }
                 }
             }
@@ -252,30 +281,44 @@
 
         .cmp-contentfragment__element--porductDetailPageUrl {
             grid-area: f;
+            display: flex;
+            align-items: flex-end;
+            height: 100%;
+            margin-bottom: 16px;
+
+            @include mobile {
+                align-items: unset;
+                height: unset;
+                margin-bottom: unset;
+            }
+
 
 
             .cmp-contentfragment__element-value {
-
+                width: 100%;
 
                 p {
 
                     a {
                         color: $primary-white;
-                        padding: 16px 23px;
+                        padding: 16px 20px;
                         border-radius: 120px;
                         background: $dark-blue;
                         font-family: $gotham-pro;
                         font-size: rem(16px);
                         font-style: normal;
-                        font-weight: map-get($font-weights, regular);
-                        line-height: 16px;
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 18px;
                         display: flex;
                         text-align: center;
                         justify-content: center;
+                        width: 100%;
 
                         @include mobile {
                             padding: 12px 23px;
                             font-size: rem(14px);
+                            line-height: 16px;
+
 
                         }
                     }
@@ -288,30 +331,42 @@
 
         .cmp-contentfragment__element--productBuyNowUrlAndCtaText {
             grid-area: g;
+            display: flex;
+            align-items: flex-start;
+            height: 100%;
+
+            @include mobile {
+                align-items: unset;
+                height: unset;
+                margin-bottom: unset;
+            }
 
             .cmp-contentfragment__element-value {
 
+                width: 100%;
 
                 p {
 
                     a {
                         color: #00427E;
-                        padding: 16px 23px;
+                        padding: 16px 20px;
                         border-radius: 120px;
                         font-family: $gotham-pro;
                         font-size: rem(16px);
                         font-style: normal;
-                        font-weight: map-get($font-weights, regular);
-                        line-height: 16px;
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 18px;
                         border: 1px solid;
                         display: flex;
                         justify-content: center;
                         text-align: center;
+                        width: 100%;
 
 
                         @include mobile {
                             padding: 12px 23px;
                             font-size: rem(14px);
+                            line-height: 16px;
 
                         }
 

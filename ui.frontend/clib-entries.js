@@ -19,13 +19,27 @@ const commonComponents = {
   textwithbg: SOURCE_ROOT + '/clientlibs/blog-details/text-with-bg-color/main.ts',
   contactinfo: SOURCE_ROOT + '/clientlibs/homepage/contact-info/main.ts',
   detailedunderstanding: SOURCE_ROOT + '/clientlibs/about-us/detailed-understanding/main.ts',
-  awardnrecognision: SOURCE_ROOT + '/clientlibs/about-us/awardsnrecognision/main.ts'
-
+  awardnrecognision: SOURCE_ROOT + '/clientlibs/about-us/awardsnrecognision/main.ts',
+  categorybanner: SOURCE_ROOT + '/clientlibs/product/category/category-banner/main.ts',
+  companyinfo: SOURCE_ROOT + '/clientlibs/blog-details/company-info/main.ts',
+  blogbanner: SOURCE_ROOT + '/clientlibs/blog-details/blog-banner/main.ts',
+  sharelink: SOURCE_ROOT + '/clientlibs/blog-details/share-link-button/main.ts',
+  taxtypetext: SOURCE_ROOT + '/clientlibs/blog-details/tax-type-box/main.ts',
+  cardsdescribingpoints: SOURCE_ROOT + '/clientlibs/product/category/cards-describing-points/main.ts',
+  categorybenefit: SOURCE_ROOT + '/clientlibs/product/category/category-benefit/main.ts',
+  eligibilitycriteria: SOURCE_ROOT + '/clientlibs/product/category/eligibility-criteria/main.ts',
+  exploreourtermplan: SOURCE_ROOT + '/clientlibs/product/category/explore-our-term-plan/main.ts',
+  featuresterminsurance: SOURCE_ROOT + '/clientlibs/product/category/features-term-insurance/main.ts',
+  termpolicywork: SOURCE_ROOT + '/clientlibs/product/category/term-policy-work/main.ts',  
 }
 
 const learnOverviewComponents = {
   learnOverviewBanner: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverviewBanner/main.ts',
   learnOverviewCards: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverviewCards/main.ts',
+  learnoviewbanner: SOURCE_ROOT + '/clientlibs/learnOverview/learnoviewbanner/main.ts',
+  learnoviewbannerfilter: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverViewFilter/main.ts',
+
+
 }
 
 const aboutUsComponent = {

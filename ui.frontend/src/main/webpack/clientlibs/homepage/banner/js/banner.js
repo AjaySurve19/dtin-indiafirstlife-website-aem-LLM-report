@@ -1,4 +1,4 @@
-$('.banner #jsBannerSlider').slick({
+$('.banner .jsBannerSlider > .cmp-container').slick({
     slidesToShow: 1,
     slidesToScroll: 1,
     infinite: false,
