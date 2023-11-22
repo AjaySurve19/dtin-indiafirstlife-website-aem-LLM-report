@@ -23,6 +23,7 @@ const commonComponents = {
   categorybanner: SOURCE_ROOT + '/clientlibs/product/category/category-banner/main.ts',
   companyinfo: SOURCE_ROOT + '/clientlibs/blog-details/company-info/main.ts',
   categorybenefit: SOURCE_ROOT + '/clientlibs/product/category/category-benefit/main.ts',
+  termpolicywork: SOURCE_ROOT + '/clientlibs/product/category/term-policy-work/main.ts',  
 }
 
 const learnOverviewComponents = {
