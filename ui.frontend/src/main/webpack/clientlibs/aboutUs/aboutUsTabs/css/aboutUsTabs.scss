@@ -3,7 +3,6 @@
 @import "../../../common/common-style/css/fonts";
 @import "../../../common/common-style/css/responsive";
 
-
 .tabs {
   &.about_tabs_wrapper {
     .cmp-tabs {
@@ -36,6 +35,18 @@
         border-radius: 48px;
         background: #edf4fd;
 
+        @include mobile() {
+          display: flex;
+          padding: 10px 16px 10px 11px;
+          justify-content: center;
+          align-items: flex-start;
+          gap: 24px;
+          align-self: stretch;
+          border-radius: 32px;
+          background: #edf4fd;
+          flex-wrap: nowrap;
+        }
+
         .cmp-tabs__tab {
           display: flex;
           padding: 8px 12px;
@@ -46,6 +57,15 @@
           font-size: rem(16px);
           font-weight: map-get($font-weights, regular);
           line-height: 18.56px;
+
+          @include mobile() {
+            padding: 6px 12px;
+            color: $yankees-blue;
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            font-weight: map-get($font-weights, regular);
+            line-height: 18.56px;
+          }
 
           &.cmp-tabs__tab--active {
             border: none;
@@ -60,6 +80,14 @@
             font-size: rem(16px);
             font-weight: map-get($font-weights, medium);
             line-height: 18.56px;
+
+            @include mobile() {
+              color: $yankees-blue;
+              font-family: $gotham-pro;
+              font-size: rem(16px);
+              font-weight: map-get($font-weights, medium);
+              line-height: 18.56px;
+            }
 
             &::before {
               content: "";
@@ -192,7 +220,6 @@
         }
 
         .border-bottom {
-          
         }
       }
     }
