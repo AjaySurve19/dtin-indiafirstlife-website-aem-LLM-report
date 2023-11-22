@@ -33,15 +33,15 @@
         >.cmp-container{
             .slick-next{
                 position: absolute;
-                top: -40px;
+                top: -28px;
                 left: unset;
                 right: 80px;
                 z-index: 1;
                 &::before{
-                    content: url('/content/dam/ifliwebsite/calci-cards/next.png');
+                    content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
                     display: block;
-                    height: 64px;
-                    width: 64px;
+                    height: 40px;
+                    width: 40px;
                     opacity: 1;
                 }
                 &.slick-disabled::before{
@@ -51,15 +51,15 @@
             }
             .slick-prev{
                 position: absolute;
-                top: -40px;
+                top: -28px;
                 left: unset;
                 right: 144px;
                 z-index: 1;
                 &::before{
-                    content: url('/content/dam/ifliwebsite/calci-cards/prev.png');
+                    content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
                     display: block;
-                    height: 64px;
-                    width: 64px;
+                    height: 40px;
+                    width: 40px;
                     opacity: 1;
                 }
                 &.slick-disabled{
