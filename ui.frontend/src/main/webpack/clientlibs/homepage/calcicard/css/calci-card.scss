@@ -13,11 +13,11 @@
     .ifl-title{
         width: 85%;
         margin-bottom: 0px;
-        color: #221F20;
-        font-family: Gotham Pro;
-        font-size: rem(24px);
+        color: $Aubergine;
+        font-family: $gotham-pro;
+        font-size: rem(32px);
         font-weight: map-get($font-weights, medium);
-        line-height: 25.92px; /* 25.92px */
+        line-height: 34.56px; /* 25.92px */
         @include tab{
             width: 75%;
         }
@@ -96,13 +96,13 @@
                 min-height: 100%;
                 flex-shrink: 0;
                 border-radius: 24px;
-                border: 1px solid #B3B0B1;
+                border: 1px solid #B3B0B1; //
                 background: $white-1;
                 padding: 32px;
                 @include mobile{
                     padding: 16px;
                     width: 100%;
-                    border: 0.4px solid #B3B0B1;
+                    border: 0.4px solid #B3B0B1; //
                 }
                 .cmp-teaser{
                     display: flex;
@@ -173,8 +173,8 @@
                             width: 100%;
                             border-radius: 100px;
                             text-align: center;
-                            background: #C7E0F8;
-                            color: #1C2945;
+                            background: #C7E0F8;//
+                            color: $yankees-blue;
                             font-size: rem(16px);
                             font-family: $gotham-pro;
                             font-weight: map-get($font-weights, medium);
