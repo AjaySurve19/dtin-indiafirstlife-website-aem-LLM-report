@@ -28,26 +28,27 @@
             display: flex;
             flex-wrap: wrap;
             gap: 24px;
-            @include mobile{
-                // gap: 8px;
-            }
             .card-data{
-                max-width: 32%;
-                max-height: 206px;
+                width: 32%;
                 @include mobile{
-                    
-                    max-width: 60%;
+                    width: 60%;
                 }
                 .cmp-teaser{
                     margin-right: 8px;
                     padding: 32px;
                     display: flex;
                     flex-direction: column-reverse;
+                    justify-content: flex-end;
                     border-radius: 24px;
                     border: 1px solid #DEDCDD;
                     background:  $primary-white;
+                    min-height: 206px;
+                    @include tab{
+                        min-height: 206px;
+                    }
                     @include mobile {
                         padding: 24px 16px;
+                        min-height: 239px;
                     }
                     .cmp-teaser__content{
                         .cmp-teaser__title{
@@ -83,6 +84,38 @@
                         }
                     }    
                 }   
+            }
+            .slick-dots{
+                @include mobile{
+                    // margin-top: 16px;
+                    display: flex;
+                    justify-content: center;
+                    gap: 16px;
+                }
+                li{
+                    width: 8px;
+                    height: 8px;
+                    button{
+                        height: inherit;
+                        width: inherit;
+                        &::before{
+                            font-size: rem(40px);
+                            //color: #FFEFE4; //COMENTED BECAUSE DOTS WERE NOT VISIBLE
+                        }
+                    }
+                    &.slick-active{
+                        width: 10px;
+                        height: 10px;
+                        button{
+                            &::before{
+                                color: #F26E10;
+                            }
+                        }
+                    }
+                }
+            }
+            .slick-disabled{
+                cursor: auto;
             }
         }
     }
