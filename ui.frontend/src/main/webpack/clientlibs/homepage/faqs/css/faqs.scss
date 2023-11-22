@@ -64,6 +64,7 @@
             }
         }
     }
+    
     .cmp-tabs{
         display: flex;
         gap:147px;
@@ -227,6 +228,20 @@
             }
         }
        
+    }
+    .faq-left-right{
+        .cmp-tabs__tablist{
+            width: 43%;
+            @include mobile{
+                width: 100%;
+            }
+        }
+        .cmp-tabs__tabpanel{
+            width: 49%;
+            @include mobile{
+                width: 100%;
+            }
+        }
     }
     .button{
         display: none;

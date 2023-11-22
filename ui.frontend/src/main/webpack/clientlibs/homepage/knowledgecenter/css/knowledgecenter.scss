@@ -67,7 +67,7 @@
 
       span {
         border-radius: 40px;
-        border: 1px solid #00427e29;
+        border: 1px solid #00427e29; //
         color: $dark-blue;
         font-family: $gotham-pro;
         font-size: rem(14px);
@@ -109,7 +109,7 @@
     }
 
     p {
-      font-family: Gotham Pro;
+      font-family: $gotham-pro;
       font-size: rem(16px);
       font-weight: map-get($font-weights, medium);
       line-height: 18px;
@@ -175,7 +175,7 @@
       gap: 8px;
 
       .kldc-card-title {
-        color: #221F20;
+        color: $Aubergine;
         font-family: $gotham-pro;
         font-size: rem(16px);
         font-weight: map-get($font-weights, medium);
@@ -188,9 +188,9 @@
       }
 
       .views {
-        color: #757172;
+        color: #757172; //
         font-family: $gotham-pro;
-        font-size: 12px;
+        font-size: rem(12px);
         font-weight: 400;
         line-height: 16px;
         letter-spacing: -0.1px;
@@ -200,7 +200,7 @@
       }
 
       .kldc-card-desc {
-        color: #3B3939;
+        color: #3B3939; //
         font-family: $gotham-pro;
         font-size: rem(14px);
         font-weight: map-get($font-weights, regular);
@@ -214,14 +214,14 @@
 
       .kldc-rdm-btn {
         text-decoration: none;
-        color: #1C2945;
+        color: $yankees-blue;
         padding: 14px 24px;
         border-radius: 100px;
-        border: 2px solid #19417a;
+        border: 2px solid $honorable-blue; //
         width: fit-content;
-        border: 0.4px solid #B3B0B1;
+        border: 0.4px solid #B3B0B1; //
         font-weight: 500;
-        font-size: 16px;
+        font-size: rem(16px);
         margin-bottom: 12px;
 
         @include mobile {
@@ -234,17 +234,17 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      color: #F26E10;
-      font-family: Gotham Pro;
-      font-size: 12px;
+      color: $pumpkin;
+      font-family: $gotham-pro;
+      font-size: rem(12px);
       font-style: normal;
       font-weight: 700;
       line-height: 16px;
       letter-spacing: -0.1px;
 
       span {
-        font-size: 12px;
-        color: #F26E10;
+        font-size: rem(12px);
+        color: $pumpkin;
       }
 
     }
@@ -253,17 +253,17 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      color: #4DABE9;
-      font-family: Gotham Pro;
-      font-size: 12px;
+      color: #4DABE9; //
+      font-family: $gotham-pro;
+      font-size: rem(12px);
       font-style: normal;
       font-weight: 700;
       line-height: 16px;
       letter-spacing: -0.1px;
 
       span {
-        font-size: 12px;
-        color: #4DABE9;
+        font-size: rem(12px);
+        color: #4DABE9; //
       }
 
     }
