@@ -22,11 +22,11 @@ const commonComponents = {
   awardnrecognision: SOURCE_ROOT + '/clientlibs/about-us/awardsnrecognision/main.ts',
   categorybanner: SOURCE_ROOT + '/clientlibs/product/category/category-banner/main.ts',
   companyinfo: SOURCE_ROOT + '/clientlibs/blog-details/company-info/main.ts',
-<<<<<<< HEAD
+  blogbanner: SOURCE_ROOT + '/clientlibs/blog-details/blog-banner/main.ts',
+  sharelink: SOURCE_ROOT + '/clientlibs/blog-details/share-link-button/main.ts',
+  taxtypetext: SOURCE_ROOT + '/clientlibs/blog-details/tax-type-box/main.ts',
   cardsdescribingpoints: SOURCE_ROOT + '/clientlibs/product/category/cards-describing-points/main.ts',
-=======
   categorybenefit: SOURCE_ROOT + '/clientlibs/product/category/category-benefit/main.ts',
->>>>>>> f0ad0467e4c38d149d4e7c65f736000caed9ac90
 }
 
 const learnOverviewComponents = {

@@ -78,14 +78,16 @@
    { name: 'awardnrecognision',module:'aboutus'},
    { name: 'categorybanner',module:'product'},
    { name: 'companyinfo',module:'blogdetails'},
-<<<<<<< HEAD
+   { name: 'blogbanner',module:'blogdetails'},
+   { name: 'sharelink',module:'blogdetails'},
+   { name: 'taxtypetext',module:'blogdetails'},
    { name: 'cardsdescribingpoints',module:'product'},
-=======
    { name: 'categorybenefit',module:'product'},
    { name: 'learnoviewbanner',module:'learnOverview'},
    { name: 'learnoviewbannerfilter',module:'learnOverview'},
+   { name: 'keyfeatures',module:'product'},
 
->>>>>>> f0ad0467e4c38d149d4e7c65f736000caed9ac90
+
 
 
  ]
