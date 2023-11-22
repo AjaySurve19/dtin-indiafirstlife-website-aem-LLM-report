@@ -35,6 +35,7 @@ const aboutUsComponent = {
   leftRightComponent: SOURCE_ROOT + '/clientlibs/aboutUs/leftRightComponent/main.ts',
   commonButton: SOURCE_ROOT + '/clientlibs/aboutUs/commonButton/main.ts',
   commonText: SOURCE_ROOT + '/clientlibs/aboutUs/commonText/main.ts',
+  boardsComponent: SOURCE_ROOT + '/clientlibs/aboutUs/boardsComponent/main.ts',
 }
 
 const templateEntries = {

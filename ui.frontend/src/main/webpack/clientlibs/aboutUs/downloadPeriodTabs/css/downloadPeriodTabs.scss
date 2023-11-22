@@ -59,7 +59,7 @@
 
     .tabs {
       .cmp-tabs {
-        row-gap: 32px;
+        // row-gap: 32px;
 
         @include mobile() {
           row-gap: 24px;
