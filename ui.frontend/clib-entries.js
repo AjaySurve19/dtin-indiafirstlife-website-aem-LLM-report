@@ -25,6 +25,7 @@ const commonComponents = {
   categorybenefit: SOURCE_ROOT + '/clientlibs/product/category/category-benefit/main.ts',
   eligibilitycriteria: SOURCE_ROOT + '/clientlibs/product/category/eligibility-criteria/main.ts',
   exploreourtermplan: SOURCE_ROOT + '/clientlibs/product/category/explore-our-term-plan/main.ts',
+  featuresterminsurance: SOURCE_ROOT + '/clientlibs/product/category/features-term-insurance/main.ts',
 }
 
 const learnOverviewComponents = {
