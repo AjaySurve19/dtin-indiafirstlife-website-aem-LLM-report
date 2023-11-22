@@ -53,6 +53,10 @@
   .cmp-container {
     background: $kodama-white;
 
+    @include mobile() {
+      padding-bottom: 16px;
+    }
+
     .tabs {
       .cmp-tabs {
         row-gap: 32px;
