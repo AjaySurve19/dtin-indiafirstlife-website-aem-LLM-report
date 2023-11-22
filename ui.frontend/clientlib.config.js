@@ -84,6 +84,8 @@
    { name: 'commonText',module:'aboutus'},
    { name: 'boardsComponent',module:'aboutus'},
    { name: 'awardsCardComponent',module:'aboutus'},
+   { name: 'whyChooseComponent',module:'aboutus'},
+   { name: 'iconWithText',module:'aboutus'},
 
    
 
