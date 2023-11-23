@@ -8,7 +8,7 @@ const commonComponents = {
   whyindiasfirst: SOURCE_ROOT + '/clientlibs/homepage/why-india-first/main.ts',
   commonstyle: SOURCE_ROOT + '/clientlibs/common/common-style/main.ts',
   calcicard: SOURCE_ROOT + '/clientlibs/homepage/calcicard/main.ts',
-  reallifestories:SOURCE_ROOT + '/clientlibs/homepage/real-life-stories/main.ts',
+  reallifestories: SOURCE_ROOT + '/clientlibs/homepage/real-life-stories/main.ts',
   contactcard: SOURCE_ROOT + '/clientlibs/homepage/contact-card/main.ts',
   insurancekitab: SOURCE_ROOT + '/clientlibs/homepage/insurance-kitab/main.ts',
   insuranceplan: SOURCE_ROOT + '/clientlibs/homepage/insurance-plan/main.ts',
@@ -42,10 +42,24 @@ const learnOverviewComponents = {
 
 }
 
+const aboutUsComponent = {
+  aboutUsTabs: SOURCE_ROOT + '/clientlibs/aboutUs/aboutUsTabs/main.ts',
+  downloadperiod: SOURCE_ROOT + '/clientlibs/aboutUs/downloadperiod/main.ts',
+  downloadPeriodTabs: SOURCE_ROOT + '/clientlibs/aboutUs/downloadPeriodTabs/main.ts',
+  leftRightComponent: SOURCE_ROOT + '/clientlibs/aboutUs/leftRightComponent/main.ts',
+  commonButton: SOURCE_ROOT + '/clientlibs/aboutUs/commonButton/main.ts',
+  commonText: SOURCE_ROOT + '/clientlibs/aboutUs/commonText/main.ts',
+  boardsComponent: SOURCE_ROOT + '/clientlibs/aboutUs/boardsComponent/main.ts',
+  awardsCardComponent: SOURCE_ROOT + '/clientlibs/aboutUs/awardsCardComponent/main.ts',
+  whyChooseComponent: SOURCE_ROOT + '/clientlibs/aboutUs/whyChooseComponent/main.ts',
+  iconWithText: SOURCE_ROOT + '/clientlibs/aboutUs/iconWithText/main.ts',
+}
+
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
   ...commonComponents,
   ...learnOverviewComponents,
+  ...aboutUsComponent,
 }
 
 module.exports = { templateEntries };

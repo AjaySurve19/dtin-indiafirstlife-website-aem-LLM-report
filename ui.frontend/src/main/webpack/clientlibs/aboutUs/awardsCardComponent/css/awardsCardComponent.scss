@@ -1,0 +1,113 @@
+@import "../../../common/common-style/css/reset";
+@import "../../../common/common-style/css/color";
+@import "../../../common/common-style/css/fonts";
+@import "../../../common/common-style/css/responsive";
+
+.awards_card_container {
+  .cmp-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 24px 0;
+
+    @include mobile() {
+      overflow: scroll;
+    }
+    
+    .teaser {
+      .cmp-teaser {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 16px;
+        border-radius: 16px;
+        background: #ffefe4;
+        .cmp-teaser__content {
+          display: flex;
+          padding: 8px 16px 16px 16px;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 24px;
+          align-self: stretch;
+          .cmp-teaser__title {
+            color: $Aubergine;
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            font-weight: map-get($font-weights, medium);
+            line-height: 18.56px;
+
+            @include mobile() {
+              color: $Aubergine;
+              font-family: $gotham-pro;
+              font-size: rem(14px);
+              font-weight: map-get($font-weights, medium);
+              line-height: 16.24px;
+            }
+          }
+        }
+        .cmp-teaser__description {
+          p {
+            color: $black-2;
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            font-weight: map-get($font-weights, regular);
+            line-height: 25.6px;
+            letter-spacing: -0.3px;
+
+            @include mobile() {
+              font-family: $gotham-pro;
+              font-size: rem(14px);
+              font-weight: map-get($font-weights, regular);
+              line-height: 20.72px;
+            }
+          }
+        }
+        .cmp-teaser__action-container {
+          .cmp-teaser__action-link {
+            display: flex;
+            height: 48px;
+            padding: 0px 24px;
+            justify-content: center;
+            align-items: center;
+            border-radius: 100px;
+            border: 0.4px solid #b3b0b1;
+            max-width: max-content;
+            color: $yankees-blue;
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            font-weight: map-get($font-weights, medium);
+            line-height: 18.56px;
+
+            @include mobile() {
+              display: none;
+              height: 40px;
+              padding: 0px 24px;
+              justify-content: center;
+              align-items: center;
+              border-radius: 100px;
+              border: 0.4px solid #757172;
+              color: $yankees-blue;
+              font-family: $gotham-pro;
+              font-size: rem(14px);
+              font-weight: map-get($font-weights, medium);
+              line-height: 16.24px;
+            }
+          }
+        }
+        .cmp-teaser__picture {
+          max-width: 411px;
+          width: 100%;
+          height: 200px;
+
+          img {
+            max-width: 411px;
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px 16px 0px 0px;
+          }
+        }
+      }
+    }
+  }
+}

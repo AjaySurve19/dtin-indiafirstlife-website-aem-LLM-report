@@ -49,26 +49,26 @@
             font-size: rem(12px);
             font-weight: 500; //figma 400
             line-height: 13.92px;
-            &::before{
+            img{
                 position: absolute;
                 left: 16px;
                 bottom: 8px;
             }
             &.copylink{
                 border-bottom: 0.4px solid $twilight;
-                &::before{
-                    content: url('/content/dam/ifliwebsite/icons/share-link.svg');
-                }
+                // &img{
+                //     content: url('/content/dam/ifliwebsite/icons/share-link.svg');
+                // }
             }
-            &.facebook::before{
-                content: url('/content/dam/ifliwebsite/icons/share-facebook.svg');
-            }
-            &.twitter::before{
-                content: url('/content/dam/ifliwebsite/icons/share-twitter.svg');
-            }
-            &.linkedin::before{
-                content: url('/content/dam/ifliwebsite/icons/share-linkedin.svg');
-            }
+            // &.facebook::before{
+            //     content: url('/content/dam/ifliwebsite/icons/share-facebook.svg');
+            // }
+            // &.twitter::before{
+            //     content: url('/content/dam/ifliwebsite/icons/share-twitter.svg');
+            // }
+            // &.linkedin::before{
+            //     content: url('/content/dam/ifliwebsite/icons/share-linkedin.svg');
+            // }
         }
     }
 }
