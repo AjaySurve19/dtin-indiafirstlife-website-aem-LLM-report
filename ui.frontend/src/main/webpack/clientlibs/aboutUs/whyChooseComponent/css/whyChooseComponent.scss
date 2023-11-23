@@ -4,7 +4,50 @@
 @import "../../../common/common-style/css/responsive";
 
 .why_choose_section {
-    .cmp-container {
-        
+  .cmp-container {
+    .table_section {
+      .cmp-container {
+        align-items: flex-start;
+        padding: 24px 0;
+        border-bottom: 1px solid #c8c6c7;
+        gap: 24px;
+
+        .left_container {
+          .cmp-container {
+            align-items: unset;
+            padding: 0;
+            border: unset;
+          }
+        }
+        .right_container {
+          .cmp-container {
+            align-items: unset;
+            padding: 0;
+            border: unset;
+
+            .para_text {
+              .cmp-text {
+                p {
+                  color: #221f20;
+                  font-family: $gotham-pro;
+                  font-size: rem(16px);
+                  font-weight: map-get($font-weights, regular);
+                  line-height: 25.6px;
+                  letter-spacing: -0.3px;
+
+                  @include mobile() {
+                    color: #221f20;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 20.72px;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
+  }
 }

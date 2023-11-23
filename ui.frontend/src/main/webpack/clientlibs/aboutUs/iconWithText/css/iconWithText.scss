@@ -11,6 +11,14 @@
     flex-direction: row-reverse;
     justify-content: flex-end;
 
+    @include mobile() {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
     .cmp-teaser__image {
       .cmp-image {
         display: flex;
