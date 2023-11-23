@@ -190,4 +190,48 @@
             }
         }
     }
+/* 
+    &__wrapper-blue-arrow{
+        >.cmp-container{
+            .slick-next{
+                position: absolute;
+                top: -40px;
+                left: unset;
+                right: 80px;
+                z-index: 1;
+                &::before{
+                    content: url('/content/dam/ifliwebsite/calci-cards/next-blue.png');
+                    display: block;
+                    height: 40px;
+                    width: 40px;
+                    opacity: 1;
+                }
+                &.slick-disabled::before{
+                    cursor: auto;
+                    opacity: 0.25;
+                }
+            }
+            .slick-prev{
+                position: absolute;
+                top: -40px;
+                left: unset;
+                right: 144px;
+                z-index: 1;
+                &::before{
+                    content: url('/content/dam/ifliwebsite/calci-cards/prev-grey.png');
+                    display: block;
+                    height: 40px;
+                    width: 40px;
+                    opacity: 1;
+                }
+                &.slick-disabled{
+                    cursor: auto;
+                    &::before{
+                        opacity: 0.25;
+                    }
+                }
+            }            
+            
+        }
+    } */
 }
