@@ -1,0 +1,53 @@
+@import "../../../common/common-style/css/reset";
+@import "../../../common/common-style/css/color";
+@import "../../../common/common-style/css/fonts";
+@import "../../../common/common-style/css/responsive";
+
+.icon_and_text {
+  .cmp-teaser {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+
+    @include mobile() {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .cmp-teaser__image {
+      .cmp-image {
+        display: flex;
+        padding: 18px;
+        align-items: center;
+        gap: 8px;
+        border-radius: 8px;
+        img {
+          width: 48px;
+          height: 48px;
+        }
+      }
+    }
+    .cmp-teaser__content {
+      .cmp-teaser__title {
+        color: #221f20;
+        font-family: $gotham-pro;
+        font-size: rem(28px);
+        font-weight: map-get($font-weights, medium);
+        line-height: 30.24px;
+
+        @include mobile() {
+          color: #221f20;
+          font-family: $gotham-pro;
+          font-size: rem(24px);
+          font-weight: map-get($font-weights, medium);
+          line-height: 25.92px;
+        }
+      }
+    }
+  }
+}
