@@ -33,6 +33,7 @@ const commonComponents = {
   termpolicywork: SOURCE_ROOT + '/clientlibs/product/category/term-policy-work/main.ts',
   pagebreadcrumb: SOURCE_ROOT + '/clientlibs/common/pages-breadcrumb/main.ts',
   footerbeware: SOURCE_ROOT + '/clientlibs/homepage/footer-beware/main.ts',
+  header: SOURCE_ROOT + '/clientlibs/common/header/main.ts',  
 }
 
 const learnOverviewComponents = {
