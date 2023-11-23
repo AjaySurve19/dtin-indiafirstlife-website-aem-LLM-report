@@ -4,174 +4,177 @@
 @import '../../../common/common-style/css/fonts';
 
 .why-ifl-container {
-    margin-bottom: 48px;
+    margin-bottom: 88px;
     @include mobile {
-        margin-bottom: 24px;
+        margin-bottom: 72px;
     }
-    .cmp-container {
-        display: flex;
-        gap: 24px;
-        @include tab{
-            gap:10px;
-        }
-        @include mobile {
-            gap: 8px;
-            flex-wrap: wrap;
-        } 
-        .why-ifl-teaser {
-            padding: 40px 16PX;
-            background: #F1F3FC;
-            width: 23.5%;
-            border-radius: 24px;
+    .ifl-teaser-wrap{
+        .cmp-container {
+            display: flex;
+            gap: 24px;
             @include tab{
-                padding: 30px 8px;
+                gap:10px;
             }
             @include mobile {
-                width: 48.6%;
-                padding: 16px;
-            }
-            .cmp-teaser {
-                display: flex;
-                flex-direction: row-reverse;
-                align-items: center;
-                // justify-content: flex-end;
-                gap: 16px;
-                justify-content: left;
+                gap: 8px;
+                flex-wrap: wrap;
+            } 
+            .why-ifl-teaser {
+                padding: 40px 16PX;
+                background: #F1F3FC;
+                width: 23.5%;
+                border-radius: 24px;
                 @include tab{
-                    align-items: flex-start;
-                    flex-direction: column-reverse;
+                    padding: 30px 8px;
                 }
                 @include mobile {
-                    flex-direction: column-reverse;
-                    align-items: unset;
+                    width: 48.6%;
+                    padding: 16px;
                 }
-                .cmp-teaser__content {
-                    gap: 8px;
+                .cmp-teaser {
                     display: flex;
-                    flex-direction: column;
-
-                    .cmp-teaser__title {
-                        color: #221F20;
-                        font-family: $gotham-pro;
-                        font-size: rem(32px);
-                        font-style: normal;
-                        font-weight: map-get($font-weights, medium);
-                        line-height: 34.56px;
-                        // @include tab{
-                        //     font-size: rem(16px);
-                            
-                        // }
-                        @include mobile {
-                            font-size: rem(20px);
-                            font-weight: map-get($font-weights, bold);
-                            line-height: 25.92px;
-                        }
-
+                    flex-direction: row-reverse;
+                    align-items: center;
+                    // justify-content: flex-end;
+                    gap: 16px;
+                    justify-content: left;
+                    @include tab{
+                        align-items: flex-start;
+                        flex-direction: column-reverse;
                     }
-
-                    .cmp-teaser__description {
-                        p {
+                    @include mobile {
+                        flex-direction: column-reverse;
+                        align-items: unset;
+                    }
+                    .cmp-teaser__content {
+                        gap: 8px;
+                        display: flex;
+                        flex-direction: column;
+    
+                        .cmp-teaser__title {
                             color: #221F20;
                             font-family: $gotham-pro;
-                            font-size: rem(14px);
+                            font-size: rem(32px);
                             font-style: normal;
-                            font-weight: map-get($font-weights, regular);
-                            line-height: 19.6px;
-                            letter-spacing: -0.2px;
-
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 34.56px;
+                            // @include tab{
+                            //     font-size: rem(16px);
+                                
+                            // }
                             @include mobile {
-                                font-size: rem(12px);
-                                line-height: 16px;
+                                font-size: rem(20px);
+                                font-weight: map-get($font-weights, bold);
+                                line-height: 25.92px;
+                            }
+    
+                        }
+    
+                        .cmp-teaser__description {
+                            p {
+                                color: #221F20;
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-style: normal;
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 19.6px;
+                                letter-spacing: -0.2px;
+    
+                                @include mobile {
+                                    font-size: rem(12px);
+                                    line-height: 16px;
+                                }
+                            }
+                        }
+                    }
+    
+                    .cmp-teaser__image {
+                        .cmp-image {
+                            img {
+                                width: 48px;
+                                height: 48px;
                             }
                         }
                     }
                 }
+            }
+        }
 
-                .cmp-teaser__image {
-                    .cmp-image {
-                        img {
-                            width: 48px;
-                            height: 48px;
-                        }
-                    }
-                }
-            }
-        }
     }
 }
-.why-ifl__main-title{
-    &.teaser{
-        margin-bottom: 24px;
-        .cmp-teaser__content{
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            .cmp-teaser__pretitle{
-                color: $Aubergine;
-                font-family: $gotham-pro;
-                font-size: rem(32px);
-                font-weight: 500; //figma vale 400
-                line-height: 34.56px;
-                @include mobile{
-                    font-size: rem(24px);
-                    font-weight: 400;
-                    line-height: 25.92px;
-                }
-            }
-            .cmp-teaser__description{  
-                p{
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                    color: $Aubergine;
-                    font-family: $gotham-pro;
-                    font-size: rem(16px);
-                    font-weight: map-get($font-weights, medium);
-                    line-height: 18.56px; 
-                    @include mobile{
-                        display: none;
-                    }
-                }
-            }
-        }
-    }
-}
-.why-ifl__button{
-    display: none;
-    @include mobile{
-        display: flex;
-        justify-content: center;
-        margin-top: 31px;
-    }
-    .cmp-button{
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        @include mobile{
-            background: none;
-            border: none;
-            cursor: pointer;
-        }
-        .cmp-button__text{
-            display: flex;
-            color: $primary-black;
-            font-family: $gotham-pro;
-            font-size: rem(16px);
-            font-style: normal;
-            font-weight: map-get($font-weights, medium); //given: regular(400)
-            line-height: 32px; /* 200% */
-            letter-spacing: -0.2px; 
-            &::after{
-                content: "";
-                background: url('/content/dam/ifliwebsite/icons/arrow-button-right-mobile.png');
-                // position: absolute;
-                display: block;
-                width: 32px;
-                height: 32px;
-                background-position: center;
-                background-repeat: no-repeat;
-                margin-left: 10px;
-            } 
-        }  
-    }   
-}
+// .why-ifl__main-title{
+//     &.teaser{
+//         margin-bottom: 24px;
+//         .cmp-teaser__content{
+//             display: flex;
+//             align-items: center;
+//             justify-content: space-between;
+//             .cmp-teaser__pretitle{
+//                 color: $Aubergine;
+//                 font-family: $gotham-pro;
+//                 font-size: rem(32px);
+//                 font-weight: 500; //figma vale 400
+//                 line-height: 34.56px;
+//                 @include mobile{
+//                     font-size: rem(24px);
+//                     font-weight: 400;
+//                     line-height: 25.92px;
+//                 }
+//             }
+//             .cmp-teaser__description{  
+//                 p{
+//                     display: flex;
+//                     align-items: center;
+//                     gap: 10px;
+//                     color: $Aubergine;
+//                     font-family: $gotham-pro;
+//                     font-size: rem(16px);
+//                     font-weight: map-get($font-weights, medium);
+//                     line-height: 18.56px; 
+//                     @include mobile{
+//                         display: none;
+//                     }
+//                 }
+//             }
+//         }
+//     }
+// }
+// .why-ifl__button{
+//     display: none;
+//     @include mobile{
+//         display: flex;
+//         justify-content: center;
+//         margin-top: 31px;
+//     }
+//     .cmp-button{
+//         display: flex;
+//         align-items: center;
+//         justify-content: center;
+//         @include mobile{
+//             background: none;
+//             border: none;
+//             cursor: pointer;
+//         }
+//         .cmp-button__text{
+//             display: flex;
+//             color: $primary-black;
+//             font-family: $gotham-pro;
+//             font-size: rem(16px);
+//             font-style: normal;
+//             font-weight: map-get($font-weights, medium); //given: regular(400)
+//             line-height: 32px; /* 200% */
+//             letter-spacing: -0.2px; 
+//             &::after{
+//                 content: "";
+//                 background: url('/content/dam/ifliwebsite/icons/arrow-button-right-mobile.png');
+//                 // position: absolute;
+//                 display: block;
+//                 width: 32px;
+//                 height: 32px;
+//                 background-position: center;
+//                 background-repeat: no-repeat;
+//                 margin-left: 10px;
+//             } 
+//         }  
+//     }   
+// }

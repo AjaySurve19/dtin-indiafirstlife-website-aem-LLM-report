@@ -8,7 +8,6 @@
         padding: 0;
     }
     .teaser {
-        padding-top: 78px;
         margin-bottom:42px;
         @include mobile{
             padding: 24px 0 0 16px;
@@ -78,6 +77,11 @@
         }
         .cmp-tabs__tablist {
             flex-direction: column;
+            &::-webkit-scrollbar{
+                @include mobile{
+                    display: none;
+                }
+            }
             @include mobile{
                 flex-wrap: nowrap;
                 justify-content: center;

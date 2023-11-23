@@ -13,6 +13,7 @@ $('.calci-card-section .calci-card-section__wrapper .cmp-container').each(functi
                     settings: {
                         slidesToShow: 1.65,
                         arrows: false,
+                        dots:true,
                         slidesToScroll: 1
                     }
                 },
@@ -20,7 +21,8 @@ $('.calci-card-section .calci-card-section__wrapper .cmp-container').each(functi
                     breakpoint: 1024,
                     settings: {
                         slidesToShow: 3,
-                        slidesToScroll: 1
+                        slidesToScroll: 1,
+
                     }
                 }]
         });
