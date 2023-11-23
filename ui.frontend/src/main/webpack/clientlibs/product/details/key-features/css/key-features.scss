@@ -184,3 +184,34 @@
         }
     }
 }
+
+.plans-key-feature{
+    .cmp-container{
+        .key-features-main{
+            .cmp-container{
+                .how-to-buyspacing{
+                    .cmp-container{
+                        .teaser{
+                           
+                            width: none;
+                            width: 100%;
+                            .cmp-teaser{
+                                max-width: none;
+                                width: 100%;
+                                border-radius: 24px;
+                                border: 1px solid var(--grays-gray-50, #F4F3F4);
+                                background: var(--grays-white, #FFF);
+                                padding: 24px;
+
+                                @include mobile{
+                                    border: none;
+                                    padding: 16px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
