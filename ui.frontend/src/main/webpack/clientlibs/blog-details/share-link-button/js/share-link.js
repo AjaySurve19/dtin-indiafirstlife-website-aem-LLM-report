@@ -9,3 +9,60 @@ window.addEventListener('click', (function() {
       $('.share-link__popup').toggleClass('d-none-popup');
  }
 }))
+var shareUrlObj = {
+    facebook(url, text = '') {
+        return "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+    },
+    twitter(url, text = '') {
+        return "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url);
+    },
+    linkedIn(url, text = '') {
+        return "https://www.linkedin.com/shareArticle?url=" + url + "&title=" + text + "]";
+    },
+    // stocktwits(url, text = '') {
+    //     return "https://stocktwits.com/symbol/" + text;
+    // },
+    // tumblr(url, text = '') {
+    //     return "http://www.tumblr.com/share?v=3&u=" + url + "&t=" + text;
+    // },
+    // pinterest(url, text = '') {
+    //     return "https://pinterest.com/pin/create/link/?url=" + encodeURIComponent(url) + "&title=" + text;
+    // },
+    // telegram(url, text = '') {
+    //     return "https://t.me/share/url?url=" + url + "&text=" + text;
+    // },
+    // whatsapp(url, text = "") {
+    //     return "https://api.whatsapp.com/send?text=" + text + "&url=" + encodeURIComponent(url);
+    // },
+    // mail(url, text = "") {
+    //     return "mailto:" + '' + "?subject=" + text + "&body=" + encodeURIComponent(url);
+    // }
+}
+
+var sharelinks = document.querySelectorAll('.share-link__popup-links');
+sharelinks.forEach(function (element) {
+    element.addEventListener('click', function (event) {
+        event.stopPropagation();
+        var iconclicked = event.currentTarget.getAttribute("data-share-medium");
+        var link = window.location.href;
+        var title = document.querySelector(".blog-banner__left .cmp-title__text").innerHTML;
+        var urlToRedirect;
+        if (iconclicked == "copylink") {
+            if ( event.currentTarget.querySelector("p").innerText!= "Copied!") {
+                event.currentTarget.querySelector("p").innerText="Copied!"
+                urlToRedirect = getCleanUrl(window.location.href);
+                navigator.clipboard.writeText(urlToRedirect);
+            }
+        } else {
+            urlToRedirect = (title && link) ? shareUrlObj[iconclicked](link, title) : '';
+            if (urlToRedirect) {
+                window.open(urlToRedirect);
+            }
+        }
+        
+    })
+})
+
+function getCleanUrl(url) {
+    return url.replace(/#.*$/, '').replace(/\?.*$/, '');
+}

@@ -85,8 +85,11 @@
    { name: 'categorybenefit',module:'product'},
    { name: 'learnoviewbanner',module:'learnOverview'},
    { name: 'learnoviewbannerfilter',module:'learnOverview'},
+   { name: 'termpolicywork',module:'product'},   
    { name: 'keyfeatures',module:'product'},
-
+    { name: "eligibilitycriteria", module: "product" },
+    { name: "exploreourtermplan", module: "product" },
+    { name: "featuresterminsurance", module: "product" },
 
 
 

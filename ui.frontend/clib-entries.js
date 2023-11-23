@@ -27,6 +27,10 @@ const commonComponents = {
   taxtypetext: SOURCE_ROOT + '/clientlibs/blog-details/tax-type-box/main.ts',
   cardsdescribingpoints: SOURCE_ROOT + '/clientlibs/product/category/cards-describing-points/main.ts',
   categorybenefit: SOURCE_ROOT + '/clientlibs/product/category/category-benefit/main.ts',
+  eligibilitycriteria: SOURCE_ROOT + '/clientlibs/product/category/eligibility-criteria/main.ts',
+  exploreourtermplan: SOURCE_ROOT + '/clientlibs/product/category/explore-our-term-plan/main.ts',
+  featuresterminsurance: SOURCE_ROOT + '/clientlibs/product/category/features-term-insurance/main.ts',
+  termpolicywork: SOURCE_ROOT + '/clientlibs/product/category/term-policy-work/main.ts',  
 }
 
 const learnOverviewComponents = {
