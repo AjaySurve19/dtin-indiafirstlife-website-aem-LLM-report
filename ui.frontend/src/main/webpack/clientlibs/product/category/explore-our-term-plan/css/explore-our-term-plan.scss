@@ -17,6 +17,7 @@
         padding-bottom: 40px;
         max-width: 80pc;
         margin: 0 auto;
+        align-items: initial;
     }
 
     >.cmp-container {
@@ -32,14 +33,14 @@
 
         .explore-our-term-plan-teaser-text {
             color: $Aubergine;
-           font-family: $gotham-pro;
+            font-family: $gotham-pro;
             font-size: rem(32px);
-           font-weight: map-get($font-weights, regular);
+            font-weight: map-get($font-weights, medium);
             line-height: 34px;
             padding-bottom: 24px;
 
             @include mobile {
-                font-size:rem( 24px);
+                font-size: rem(24px);
                 line-height: 25.92px;
             }
         }
@@ -47,26 +48,32 @@
         .product-term-content-fragment {
             .cmp-contentfragment__elements {
                 display: grid;
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: 40.55% 24% 26%;
+                padding-bottom: 40px;
 
-                // grid-template-columns: 50% 50%;
-                // gap: 10px;
                 @include mobile {
-                    grid-template-columns: 1fr;
+                    grid-template-columns: 163px 50%;
                     grid-template-rows: repeat(6, 0fr);
+                    padding-bottom: 24px;
                 }
 
                 .cmp-contentfragment__element--productImage {
                     grid-column: 1 / 1;
                     grid-row: 1 / 7;
+                    padding-right: 25px;
 
                     @include mobile {
-                        grid-column: initial;
-                        grid-row: initial;
+                        grid-column: 1/3;
+                        grid-row: 1/1;
                         padding-bottom: 24px;
+                        padding-right: 0;
+                        width: 100%;
+                        max-width: 343px;
                     }
 
                     p img {
+                        width: 100%;
+
                         @include mobile {
                             width: 343px;
                             height: 100%;
@@ -82,18 +89,19 @@
                     padding-top: 16px;
 
                     @include mobile {
-                        grid-column: initial;
+                        grid-column: 1/3;
                         grid-row: 3/3;
-
+                        width: 100%;
+                        max-width: 252px;
                     }
 
                     .cmp-contentfragment__element-value {
                         width: 100%;
                         max-width: 518px;
                         color: $Aubergine;
-                       font-family: $gotham-pro;
+                        font-family: $gotham-pro;
                         font-size: rem(32px);
-                       font-weight: map-get($font-weights, regular);
+                        font-weight: map-get($font-weights, medium);
                         line-height: 34.56px;
 
                         @include mobile {
@@ -104,11 +112,11 @@
                 }
 
                 .cmp-contentfragment__element--dropdownField {
-                    grid-column: 2/4;
+                    grid-column: 2/2;
                     grid-row: 1/2;
                     display: flex;
                     width: 100%;
-                    max-width: 120px;
+                    max-width: 113px;
                     padding: 8px 16px;
                     justify-content: center;
                     align-items: flex-start;
@@ -118,15 +126,15 @@
                     background: var(--semantics-green-100, #DDF7E1);
 
                     @include mobile {
-                        grid-column: initial;
+                        grid-column: 1/3;
                         grid-row: 2/2;
                     }
 
-                    .cmp-contentfragment__element-value {
+                    >.cmp-contentfragment__element-value {
                         color: var(--semantics-green-600, #44AC53);
-                       font-family: $gotham-pro;
+                        font-family: $gotham-pro;
                         font-size: rem(14px);
-                       font-weight: map-get($font-weights, regular);
+                        font-weight: map-get($font-weights, medium);
                         line-height: 16px;
                         letter-spacing: -0.2px;
 
@@ -144,15 +152,16 @@
                     max-width: 518px;
 
                     @include mobile {
-                        grid-column: initial;
-                        grid-row: initial;
+                        max-width: 343px;
+                        grid-column: 1/3;
+                        grid-row: 4/4;
                     }
 
                     p {
                         color: $Eclipse;
-                       font-family: $gotham-pro;
+                        font-family: $gotham-pro;
                         font-size: rem(16px);
-                       font-weight: map-get($font-weights, regular);
+                        font-weight: map-get($font-weights, regular);
                         line-height: 25px;
                         letter-spacing: -0.3px;
 
@@ -165,30 +174,27 @@
                 }
 
                 .cmp-contentfragment__element--productBenefits {
-                    grid-column: 2 / 4;
-                    grid-row: 5 / 4;
+                    grid-column: 2/5;
+                    grid-row: 4/4;
+                    padding: 40px 0;
 
                     @include mobile {
-                        grid-column: initial;
-                        grid-row: initial;
-                    }
-
-                    .cmp-contentfragment__element-value ul li {
-                        color: $Aubergine;
-                       font-family: $gotham-pro;
-                        font-size: rem(14px);
-                       font-weight: map-get($font-weights, regular);
-                        line-height: 21px;
+                        grid-column: 1/3;
+                        grid-row: 5/5;
+                        padding: 24px 0;
+                        border-top: 0.4px solid var(--grays-gray-300, #B3B0B1);
+                        width: 100%;
+                        max-width: 343px;
                     }
 
                     ul {
-                        width: 76%;
-                        padding: 32px 0;
+                        width: 74%;
+                        // padding: 32px 0;
                         display: flex;
-                        column-gap: 26%;
+                        column-gap: 17%;
                         flex-wrap: wrap;
                         justify-content: space-between;
-                        gap: 16px;
+                        row-gap: 16px;
 
                         @include mobile {
                             width: 100%;
@@ -214,7 +220,7 @@
                             font-weight: map-get($font-weights, regular);
                             line-height: 21px;
                             width: 41%;
-                            padding-left: 32px;
+                            padding-left: 30px;
                             position: relative;
 
                             @include mobile {
@@ -226,81 +232,92 @@
                         @include mobile {
                             width: 100%;
                             flex-direction: column;
-                            padding: 24px 0;
+                            // padding: 24px 0;
                         }
                     }
                 }
 
                 .cmp-contentfragment__element--porductDetailPageUrl {
-                    grid-column: 2/2;
+                    grid-column: 2/3;
                     grid-row: 6/5;
                     width: 100%;
                     max-width: 303px;
-                    padding-right: 24px;
+                    // padding-right: 24px;
 
                     @include mobile {
-                        grid-column: initial;
-                        grid-row: initial;
-                        padding-bottom: 24px;
-                        padding-right: 0;
+                        // padding-bottom: 24px;
+                        grid-column: 1/1;
+                        grid-row: 6/7;
+                        max-width: 163px;
+                        padding-right: 8px;
                     }
 
                     .cmp-contentfragment__element-value {
                         display: flex;
-                        // width: 100%;
-                        // max-width: 303px;
-                        height: 48px;
-                        padding: 0px 24px;
+                        min-height: 48px;
                         justify-content: center;
                         align-items: center;
                         border-radius: 100px;
                         background: $honorable-blue;
 
-                        @include mobile {}
+                        @include mobile {
+                            min-height: 40px;
+                        }
 
                         p {
                             color: var(--flowkit-white, #FFF);
-                           font-family: $gotham-pro;
+                            font-family: $gotham-pro;
                             font-size: rem(16px);
-                           font-weight: map-get($font-weights, regular);
+                            font-weight: map-get($font-weights, regular);
                             line-height: 18.56px;
 
-                            @include mobile {}
+                            @include mobile {
+                                font-size: rem(14px);
+                                line-height: 16.24px;
+                            }
                         }
                     }
                 }
 
                 .cmp-contentfragment__element--productBuyNowUrlAndCtaText {
-                    grid-column: 3 / 3;
-                    grid-row: 6 / 5;
+                    grid-column: 3/4;
+                    grid-row: 5/6;
                     width: 100%;
                     max-width: 302px;
+                    margin-left: 24px;
 
                     @include mobile {
-                        grid-column: initial;
-                        grid-row: initial;
-                        padding-bottom: 24px;
+                        // padding-bottom: 24px;
+                        grid-column: 2/2;
+                        grid-row: 6/7;
+                        max-width: 163px;
+                        margin-left: 0;
+                        padding-left: 8px;
                     }
 
                     .cmp-contentfragment__element-value {
                         display: flex;
-                        // width: 100%;
-                        // max-width: 302px;
-                        height: 48px;
-                        padding: 0px 24px;
+                        min-height: 48px;
                         justify-content: center;
                         align-items: center;
                         border-radius: 100px;
                         border: 0.4px solid var(--grays-gray-600, #757172);
 
+                        @include mobile {
+                            min-height: 40px;
+                        }
+
                         p {
                             color: $yankees-blue;
-                           font-family: $gotham-pro;
+                            font-family: $gotham-pro;
                             font-size: rem(16px);
-                           font-weight: map-get($font-weights, regular);
+                            font-weight: map-get($font-weights, regular);
                             line-height: 18.56px;
 
-                            @include mobile {}
+                            @include mobile {
+                                font-size: rem(14px);
+                                line-height: 16.24px;
+                            }
                         }
                     }
                 }
@@ -316,15 +333,18 @@
         }
 
         .explore-our-term-plan-teaser {
-            position: absolute;
-            bottom: 0px;
-            right: 29px;
+            // position: absolute;
+            // bottom: 0px;
+            // right: 29px;
+            // max-width: 736px;
             width: 100%;
-            max-width: 736px;
-            overflow: hidden;
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 25px;
 
             @include mobile {
                 position: initial;
+                padding-right: 0;
             }
 
             >.cmp-teaser {
@@ -332,6 +352,7 @@
                 // grid-row: 1 / 2;
                 display: flex;
                 width: 100%;
+                max-width: 736px;
                 padding: 24px 0px;
                 justify-content: space-between;
                 align-items: center;
@@ -341,7 +362,7 @@
                 @include mobile {
                     display: flex;
                     width: 100%;
-                    max-width: 343px;
+                    max-width: initial;
                     justify-content: space-between;
                     align-items: flex-end;
                 }
@@ -360,9 +381,9 @@
 
                     .cmp-teaser__pretitle {
                         color: $Aubergine;
-                       font-family: $gotham-pro;
+                        font-family: $gotham-pro;
                         font-size: rem(24px);
-                       font-weight: map-get($font-weights, regular);
+                        font-weight: map-get($font-weights, regular);
                         line-height: 26px;
 
                         @include mobile {
@@ -380,9 +401,9 @@
                         border-radius: 16px;
                         background: $kodama-white;
                         color: var(--brand-light-blue-true-light-blue, #4DABE9);
-                       font-family: $gotham-pro;
+                        font-family: $gotham-pro;
                         font-size: rem(14px);
-                       font-weight: map-get($font-weights, regular);
+                        font-weight: map-get($font-weights, regular);
                         line-height: 16px;
                         letter-spacing: -0.2px;
 
