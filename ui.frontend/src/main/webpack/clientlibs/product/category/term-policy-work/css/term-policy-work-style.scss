@@ -6,6 +6,9 @@
 .term-policy-work-container {
     width: 100%;
     padding: 0px 80px 48px 80px;
+    @include mobile {
+        padding: 0px 16px 16px 16px;
+    }
 
     .cmp-teaser {
         display: flex;
