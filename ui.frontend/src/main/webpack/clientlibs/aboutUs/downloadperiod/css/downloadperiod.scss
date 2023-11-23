@@ -203,6 +203,10 @@
         }
       }
       .pdfCard_date {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
         span {
           color: #d6dcf6;
           font-family: $gotham-pro;

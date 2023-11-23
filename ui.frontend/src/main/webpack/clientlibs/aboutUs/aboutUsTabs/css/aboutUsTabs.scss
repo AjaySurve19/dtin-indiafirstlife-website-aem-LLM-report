@@ -16,26 +16,16 @@
       position: relative;
 
       .cmp-tabs__tablist {
-        // display: inline-flex;
-        // padding: 24px 24px 16px 24px;
-        // justify-content: center;
-        // align-items: center;
-        // gap: 16px;
-        // border-radius: 32px 32px 0px 0px;
-        // background: rgba(255, 255, 255, 0.4);
         display: flex;
         max-width: 1280px;
         width: 100%;
         height: max-content;
-        padding: 18px 16px;
-        // flex-direction: column;
+        padding: 18px;
         justify-content: flex-start;
         align-items: center;
         gap: 24px;
         border-radius: 48px;
         background: #edf4fd;
-        align-items: unset;
-        width: fit-content;
 
         @include mobile() {
           display: flex;
@@ -48,6 +38,7 @@
           background: #edf4fd;
           flex-wrap: nowrap;
           overflow: scroll;
+          max-width: 100%;
         }
 
         .cmp-tabs__tab {
@@ -69,7 +60,14 @@
             font-weight: map-get($font-weights, regular);
             line-height: 18.56px;
             height: max-content;
-            width: max-content;
+            width: min-content;
+            min-width: max-content;
+          }
+
+          &::before {
+            content: "";
+            height: 24px;
+            background-image: url("/content/dam/ifliwebsite/icons/arrow-right.svg");
           }
 
           &.cmp-tabs__tab--active {
@@ -85,6 +83,8 @@
             font-size: rem(16px);
             font-weight: map-get($font-weights, medium);
             line-height: 18.56px;
+            width: min-content;
+            min-width: max-content;
 
             @include mobile() {
               color: $yankees-blue;

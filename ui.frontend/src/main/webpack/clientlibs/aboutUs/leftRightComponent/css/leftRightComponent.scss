@@ -202,21 +202,52 @@
             align-items: center;
             justify-content: flex-start;
             gap: 16px;
+          }
+        }
 
-            .heading_text {
-              .cmp-text {
-                p {
-                  color: $honorable-blue;
-                  font-family: $gotham-pro;
-                  font-size: rem(24px);
-                  font-weight: map-get($font-weights, regular);
-                  line-height: 32px;
-                }
+        .heading_text {
+          .cmp-text {
+            p {
+              color: $honorable-blue;
+              font-family: $gotham-pro;
+              font-size: rem(24px);
+              font-weight: map-get($font-weights, regular);
+              line-height: 32px;
+
+              .bold_text {
+                color: #19417a;
+                font-family: $gotham-pro;
+                font-size: rem(24px);
+                font-weight: map-get($font-weights, bold);
+                line-height: 32px;
               }
+            }
+          }
+        }
+        .tnc_text {
+          .cmp-text {
+            margin-top: 107.5px;
+
+            @include mobile() {
+              display: none;
+            }
+            p {
+              color: #b3b0b1;
+              font-family: $gotham-pro;
+              font-size: rem(14px);
+              font-weight: map-get($font-weights, regular);
+              line-height: 19.6px;
+              letter-spacing: -0.2px;
             }
           }
         }
       }
     }
   }
+}
+
+.border_bottom {
+.cmp-container {
+  border-bottom: 1px solid #DEDCDD;
+}
 }
