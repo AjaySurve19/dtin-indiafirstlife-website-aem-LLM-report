@@ -3,11 +3,13 @@
 @import '../../../common/common-style/css/color';
 
 .faq-component {
-    margin-bottom: 78px;
+    margin-bottom: 88px;
     @include mobile{
         padding: 0;
+        margin-bottom: 56px;
     }
     .teaser {
+        // padding-top: 78px;
         margin-bottom:42px;
         @include mobile{
             padding: 24px 0 0 16px;
@@ -66,7 +68,7 @@
     
     .cmp-tabs{
         display: flex;
-        gap:147px;
+        gap:240px;
         @include mobile {
             padding-left:16px;
             flex-direction: column;
@@ -93,7 +95,7 @@
                 flex-direction: row;
             }
             .cmp-tabs__tab{
-                padding: 18px 24px;
+                padding: 24px 40px;
                 color:$primary-nero;
                 font-family: $gotham-pro;
                 font-size: rem(18px);
@@ -111,7 +113,7 @@
                 }
             }
             .cmp-tabs__tab--active{
-                border-left: 2px solid $primary-orange;
+                border-left: 4px solid $primary-orange;
                 border-bottom: none;
                 @include mobile{
                     color: $white-1;    

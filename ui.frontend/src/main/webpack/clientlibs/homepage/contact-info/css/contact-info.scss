@@ -13,6 +13,12 @@
      position: relative;
      z-index: 1;
      align-items: center;
+     justify-content: space-between;
+
+     @include tab{
+        display: none;
+     }
+
 
      @include mobile{
         display: none;
@@ -21,13 +27,14 @@
      .buy-online-container {
          display: flex;
          gap: 16px;
-         max-width: 309px;
-         width: 100%;
+        //  max-width: 309px;
+        //  width: 100%;
          align-items: center;
 
          .icon-container {
-             width: 44px;
-             height: 44px;
+            //  width: 44px;
+            //  height: 44px;
+            padding: 8px;
              background-color: #F0F4F7;
              border-radius: 50%;
              display: flex;
@@ -84,13 +91,14 @@
         width: 100%;
         align-items: center;
          .icon-container {
-             width: 44px;
-             height: 44px;
+            //  width: 44px;
+            //  height: 44px;
              background-color: #F0F4F7;
              border-radius: 50%;
              display: flex;
              align-items: center;
              justify-content: center;
+             padding: 8px;
 
              .icon-img {
                  height: 24px;
@@ -99,7 +107,7 @@
          }
 
          .text-num-wrapper {
-            min-width: 249px;
+            // min-width: 249px;
 
              .buy-online-txt {
                 color: #F0F4F7;
@@ -137,17 +145,18 @@
      .connect-us-container {
         display: flex;
         gap: 16px;
-        max-width: 309px;
-        width: 100%;
+        // max-width: 309px;
+        // width: 100%;
         align-items: center;
          .icon-container {
-             width: 44px;
-             height: 44px;
+            //  width: 44px;
+            //  height: 44px;
              background-color: #F0F4F7;
              border-radius: 50%;
              display: flex;
              align-items: center;
              justify-content: center;
+             padding: 8px;
 
              .icon-img {
                  height: 24px;
@@ -156,7 +165,7 @@
          }
 
          .text-num-wrapper {
-            min-width: 249px;
+            // min-width: 249px;
 
              .buy-online-txt {
                 color: #F0F4F7;
