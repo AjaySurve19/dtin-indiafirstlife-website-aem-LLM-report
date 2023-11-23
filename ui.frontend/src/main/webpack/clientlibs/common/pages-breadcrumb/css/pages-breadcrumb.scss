@@ -1,0 +1,62 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.page-breadcrumb{
+    padding: 10px 0px;
+    @include mobile {
+        display:  none;
+    }
+
+    .cmp-breadcrumb {
+        .cmp-breadcrumb__list {
+            display: flex;
+            gap: 8px;
+
+            .cmp-breadcrumb__item {
+                .cmp-breadcrumb__item-link {
+                    span {
+                        color: $honorable-blue;
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-style: normal;
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 16px;
+                        letter-spacing: -0.2px;
+                        display: flex;
+                        gap: 8px;
+
+                        @include mobile {
+                            display: none;
+                        }
+                    }
+
+                    span::after {
+                        content: url(/content/dam/ifliwebsite/icons/breadcrumb-arrow.svg);
+
+                        @include mobile {
+                            display: none;
+                        }
+                    }
+                }
+            }
+
+            .cmp-breadcrumb__item--active {
+                span {
+                    color: $honorable-blue; 
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-style: normal;
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 18px;
+                    letter-spacing: -0.2px;
+
+                    @include mobile {
+                        display: none;
+                    }
+                }
+
+            }
+        }
+    }
+}
