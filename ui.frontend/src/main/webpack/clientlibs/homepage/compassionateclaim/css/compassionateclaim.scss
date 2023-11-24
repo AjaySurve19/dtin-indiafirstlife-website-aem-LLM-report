@@ -27,7 +27,7 @@
             }
             .cmp-teaser__action-container {
                 margin: 0px;
-                margin-top: 64px;
+                margin-top: 35px;
                 // position: absolute;
                 // bottom: 32px;
 
@@ -104,21 +104,27 @@
 
             .cmp-teaser__description {
                 display: flex;
-                align-items: center;
-
+                width: 64%;
+                min-height: 170px;
+                @include mobile{
+                    text-align: center;
+                    min-height: unset;
+                }
 
                 p {
                     grid-area: right;
                     margin: 0px;
-                    color: $primary-black;
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
                     font-weight: map-get($font-weights, regular);
                     line-height: 25.6px;
+                   
                     @include mobile {
                         color: $Aubergine;
                         font-size: rem(12px);
                         line-height: 14.4px;
+                        text-align: center;
                     }
                 }
             }
