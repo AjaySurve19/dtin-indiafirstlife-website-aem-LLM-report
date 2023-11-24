@@ -3,7 +3,9 @@
 @import '../../../common/common-style/css/responsive';
 
 .header_desktop {
-    @include mobile() {
+    background-color: #FFFFFF;
+    z-index: 99999;
+    @include tab() {
         display: none;
     }
 
@@ -22,7 +24,7 @@
             align-items: center;
             gap: 24px;
 
-            .orange-drop {
+            .orange-btn {
                 background: #F26E10;
 
                 a {
@@ -30,7 +32,7 @@
                 }
             }
 
-            .white-drop {
+            .white-btn {
                 border: 0.4px solid #B3B0B1;
 
                 a {
@@ -56,6 +58,7 @@
             }
 
             .dropdown_container {
+                cursor: pointer;
                 position: relative;
                 display: flex;
                 padding: 8px 12px 8px 16px;
@@ -112,6 +115,11 @@
 
                 
             }
+
+            .menu_wrap{
+                cursor: pointer;
+            }
+
         }
     }
 
@@ -124,7 +132,7 @@
         border-top: 0.4px solid #B3B0B1;
         border-bottom: 0.4px solid #B3B0B1;
 
-        @include mobile() {
+        @include tab() {
             display: none;
         }
 
@@ -140,6 +148,7 @@
                     align-items: center;
 
                     a {
+                        cursor: pointer;
                         color: #221F20;
                         font-family: $gotham-pro;
                         font-size: rem(14px);
@@ -156,7 +165,7 @@
 
             a {
                 display: flex;
-                width: 301px;
+                /* width: 301px; */
                 justify-content: flex-end;
                 align-items: center;
                 gap: 16px;
@@ -177,7 +186,7 @@
 .header_mobile {
     display: none;
 
-    @include mobile {
+    @include tab {
         display: block;
 
         .menu_sec {
@@ -185,7 +194,7 @@
             padding: 8px 16px;
             justify-content: space-between;
             align-items: center;
-            gap: 108px;
+            /* gap: 108px; */
             border-bottom: 0.2px solid #B3B0B1;
             background: #FFF;
 
@@ -262,4 +271,12 @@
             }
         }
     }
+}
+
+.header_relative{
+    position: relative;
+}
+
+.header_fixed{
+    position: fixed;
 }
