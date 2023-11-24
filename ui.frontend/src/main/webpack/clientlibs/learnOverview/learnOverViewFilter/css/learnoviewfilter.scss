@@ -12,7 +12,6 @@
     padding: 16px;
     display: flex;
     gap: 16px;
-    margin-top: -69px;
     position: relative;
 
     @include mobile {
@@ -23,8 +22,8 @@
     }
 
     .learno-tabs {
+    a{
         border-radius: 40px;
-
         padding: 8px 12px;
         display: flex;
         align-items: center;
@@ -33,7 +32,8 @@
         font-size: rem(16px);
         font-weight: map-get($font-weights, regular);
         line-height: 18.56px;
-
+        color: $yankees-blue;
+    
         &.active {
             background: var(--brand-light-blue-light-blue-100, #C7E0F8);
 
@@ -45,9 +45,17 @@
             }
 
         }
+    }
 
         @include mobile {
             padding: 6px 12px;
         }
     }
+}
+
+.topbanner{
+    margin-top: -69px;
+    @include mobile() {
+        margin-top: 0;
+      }
 }
