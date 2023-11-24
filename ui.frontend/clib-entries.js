@@ -30,7 +30,12 @@ const commonComponents = {
   eligibilitycriteria: SOURCE_ROOT + '/clientlibs/product/category/eligibility-criteria/main.ts',
   exploreourtermplan: SOURCE_ROOT + '/clientlibs/product/category/explore-our-term-plan/main.ts',
   featuresterminsurance: SOURCE_ROOT + '/clientlibs/product/category/features-term-insurance/main.ts',
-  termpolicywork: SOURCE_ROOT + '/clientlibs/product/category/term-policy-work/main.ts',  
+  termpolicywork: SOURCE_ROOT + '/clientlibs/product/category/term-policy-work/main.ts',
+  pagebreadcrumb: SOURCE_ROOT + '/clientlibs/common/pages-breadcrumb/main.ts',
+  footerbeware: SOURCE_ROOT + '/clientlibs/homepage/footer-beware/main.ts',
+  keyfeatures: SOURCE_ROOT + '/clientlibs/product/details/key-features/main.ts',
+
+
 }
 
 const learnOverviewComponents = {

@@ -14,103 +14,105 @@
  ~ limitations under the License.
  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
- const path = require('path');
- const { generateClibs } = require('./clib-generator.js')
- const BUILD_DIR = path.join(__dirname, 'dist');
- const CLIENTLIB_DIR = path.join(
-   __dirname,
-   '..',
-   'ui.apps',
-   'src',
-   'main',
-   'content',
-   'jcr_root',
-   'apps',
-   'ifliwebsite',
-   'clientlibs'
- );
- 
- const libsBaseConfig = {
-   allowProxy: true,
-   serializationFormat: 'xml',
-   cssProcessor: ['default:none', 'min:none'],
-   jsProcessor: ['default:none', 'min:none']
- };
- 
- const defaulResources = {
-   cwd: 'clientlib-<clib-name>', 
-   files: ['**/*.*'], 
-   flatten: false, 
-   ignore: ['**/*.js', '**/*.css']
- }
- 
- const libsBaseMin = {
-   allowProxy: true,
-   serializationFormat: 'xml',
- };
- 
- const cliArray = [
-   { name: 'dependencies' },
-   { name: 'site', dependencies: ['ifliwebsite.dependencies'], resources: defaulResources },
- 
-   { name: 'base', embed: ['core.wcm.components.accordion.v1', 'core.wcm.components.tabs.v1', 'core.wcm.components.carousel.v1', 'core.wcm.components.image.v2', 'core.wcm.components.breadcrumb.v2', 'core.wcm.components.search.v1', 'core.wcm.components.form.text.v2', 'core.wcm.components.pdfviewer.v1', 'core.wcm.components.commons.datalayer.v1', 'ifliwebsite.grid'], resources: defaulResources, libsBaseConfig: libsBaseMin },
- 
-   { name: 'accordion',module:'components'}, 
-   { name: 'banner',module:'homepage'},
-   { name: 'compassionateclaim',module:'homepage'},
-   { name: 'whyindiasfirst',module:'homepage'},
-   { name: 'frequentlysearched',module:'homepage'},
-   { name: 'calcicard',module:'homepage'},
-   { name: 'contactcard',module:'homepage'},
-   { name: 'commonstyle',module:'common'},
-   { name: 'insurancekitab',module:'homepage'},
-   { name: 'learnOverviewBanner',module:'learnOverview'},
-   { name: 'learnOverviewCards',module:'learnOverview'},
-   { name: 'insuranceplan',module:'homepage'},
-   { name: 'faqcomponent',module:'homepage'},
-   { name: 'reallifestories',module:'homepage'},
-   { name: 'aboutUsTabs',module:'aboutUs'},
-   { name: 'downloadperiod',module:'aboutUs'},
-   { name: 'downloadPeriodTabs',module:'aboutUs'},
-   { name: 'knowledgecenter',module:'homepage'},
-   { name: 'whatisincometax',module:'homepage'},
-   { name: 'aboutusbanner',module:'aboutus'},
-   { name: 'textwithbg',module:'blogdetails'},
-   { name: 'contactinfo',module:'homepage'},
-   { name: 'detailedunderstanding',module:'aboutus'},
-   { name: 'awardnrecognision',module:'aboutus'},
-   { name: 'leftRightComponent',module:'aboutus'},
-   { name: 'commonButton',module:'aboutus'},
-   { name: 'commonText',module:'aboutus'},
-   { name: 'boardsComponent',module:'aboutus'},
-   { name: 'awardsCardComponent',module:'aboutus'},
-   { name: 'whyChooseComponent',module:'aboutus'},
-   { name: 'iconWithText',module:'aboutus'},
-   { name: 'categorybanner',module:'product'},
-   { name: 'companyinfo',module:'blogdetails'},
-   { name: 'blogbanner',module:'blogdetails'},
-   { name: 'sharelink',module:'blogdetails'},
-   { name: 'taxtypetext',module:'blogdetails'},
-   { name: 'cardsdescribingpoints',module:'product'},
-   { name: 'categorybenefit',module:'product'},
-   { name: 'learnoviewbanner',module:'learnOverview'},
-   { name: 'learnoviewbannerfilter',module:'learnOverview'},
-   { name: 'termpolicywork',module:'product'},   
-   { name: 'keyfeatures',module:'product'},
-    { name: "eligibilitycriteria", module: "product" },
-    { name: "exploreourtermplan", module: "product" },
-    { name: "featuresterminsurance", module: "product" },
+const path = require('path');
+const { generateClibs } = require('./clib-generator.js')
+const BUILD_DIR = path.join(__dirname, 'dist');
+const CLIENTLIB_DIR = path.join(
+  __dirname,
+  '..',
+  'ui.apps',
+  'src',
+  'main',
+  'content',
+  'jcr_root',
+  'apps',
+  'ifliwebsite',
+  'clientlibs'
+);
+
+const libsBaseConfig = {
+  allowProxy: true,
+  serializationFormat: 'xml',
+  cssProcessor: ['default:none', 'min:none'],
+  jsProcessor: ['default:none', 'min:none']
+};
+
+const defaulResources = {
+  cwd: 'clientlib-<clib-name>',
+  files: ['**/*.*'],
+  flatten: false,
+  ignore: ['**/*.js', '**/*.css']
+}
+
+const libsBaseMin = {
+  allowProxy: true,
+  serializationFormat: 'xml',
+};
+
+const cliArray = [
+  { name: 'dependencies' },
+  { name: 'site', dependencies: ['ifliwebsite.dependencies'], resources: defaulResources },
+
+  { name: 'base', embed: ['core.wcm.components.accordion.v1', 'core.wcm.components.tabs.v1', 'core.wcm.components.carousel.v1', 'core.wcm.components.image.v2', 'core.wcm.components.breadcrumb.v2', 'core.wcm.components.search.v1', 'core.wcm.components.form.text.v2', 'core.wcm.components.pdfviewer.v1', 'core.wcm.components.commons.datalayer.v1', 'ifliwebsite.grid'], resources: defaulResources, libsBaseConfig: libsBaseMin },
+
+  { name: 'accordion', module: 'components' },
+  { name: 'banner', module: 'homepage' },
+  { name: 'compassionateclaim', module: 'homepage' },
+  { name: 'whyindiasfirst', module: 'homepage' },
+  { name: 'frequentlysearched', module: 'homepage' },
+  { name: 'calcicard', module: 'homepage' },
+  { name: 'contactcard', module: 'homepage' },
+  { name: 'commonstyle', module: 'common' },
+  { name: 'insurancekitab', module: 'homepage' },
+  { name: 'learnOverviewBanner', module: 'learnOverview' },
+  { name: 'learnOverviewCards', module: 'learnOverview' },
+  { name: 'insuranceplan', module: 'homepage' },
+  { name: 'faqcomponent', module: 'homepage' },
+  { name: 'reallifestories', module: 'homepage' },
+  { name: 'aboutUsTabs', module: 'aboutUs' },
+  { name: 'downloadperiod', module: 'aboutUs' },
+  { name: 'downloadPeriodTabs', module: 'aboutUs' },
+  { name: 'knowledgecenter', module: 'homepage' },
+  { name: 'whatisincometax', module: 'homepage' },
+  { name: 'aboutusbanner', module: 'aboutus' },
+  { name: 'textwithbg', module: 'blogdetails' },
+  { name: 'contactinfo', module: 'homepage' },
+  { name: 'detailedunderstanding', module: 'aboutus' },
+  { name: 'awardnrecognision', module: 'aboutus' },
+  { name: 'leftRightComponent', module: 'aboutus' },
+  { name: 'commonButton', module: 'aboutus' },
+  { name: 'commonText', module: 'aboutus' },
+  { name: 'boardsComponent', module: 'aboutus' },
+  { name: 'awardsCardComponent', module: 'aboutus' },
+  { name: 'whyChooseComponent', module: 'aboutus' },
+  { name: 'iconWithText', module: 'aboutus' },
+  { name: 'categorybanner', module: 'product' },
+  { name: 'companyinfo', module: 'blogdetails' },
+  { name: 'blogbanner', module: 'blogdetails' },
+  { name: 'sharelink', module: 'blogdetails' },
+  { name: 'taxtypetext', module: 'blogdetails' },
+  { name: 'cardsdescribingpoints', module: 'product' },
+  { name: 'categorybenefit', module: 'product' },
+  { name: 'learnoviewbanner', module: 'learnOverview' },
+  { name: 'learnoviewbannerfilter', module: 'learnOverview' },
+  { name: 'termpolicywork', module: 'product' },
+  { name: 'keyfeatures', module: 'product' },
+  { name: "eligibilitycriteria", module: "product" },
+  { name: "exploreourtermplan", module: "product" },
+  { name: "featuresterminsurance", module: "product" },
+  { name: "pagebreadcrumb", module: "common" },
+  { name: "footerbeware", module: "homepage" },
 
 
 
- ]
- 
- const libsArr = []
- generateClibs(libsArr, libsBaseConfig, ...cliArray)
- 
- // Config for `aem-clientlib-generator`
- module.exports = {
-   context: BUILD_DIR,
-   clientLibRoot: CLIENTLIB_DIR,
-   libs: libsArr
- };
+]
+
+const libsArr = []
+generateClibs(libsArr, libsBaseConfig, ...cliArray)
+
+// Config for `aem-clientlib-generator`
+module.exports = {
+  context: BUILD_DIR,
+  clientLibRoot: CLIENTLIB_DIR,
+  libs: libsArr
+};

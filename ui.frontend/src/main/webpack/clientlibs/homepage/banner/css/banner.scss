@@ -5,7 +5,7 @@
 
 .banner{
     margin-top: 40px;
-    margin-bottom: 40px;
+    margin-bottom: 32px;
     >.cmp-container{
         display: flex;
         gap: 24px;
@@ -65,20 +65,26 @@
                 margin-bottom: 0px;
             }
             .cmp-container{
-                display: grid;
-                grid-template-columns: repeat(2,1fr);
+                // display: grid;
+                // grid-template-columns: repeat(2,1fr);
+                display: flex;
+                flex-wrap: wrap;
                 gap: 15px 12px;
                 @include tab{
                     margin-bottom: 40px;
                 }
                 @include mobile{
-                    grid-template-columns: repeat(3,1fr);
+                    // grid-template-columns: repeat(3,1fr);
                     margin-bottom: 0px;
                     gap: 10px 8px;
                 }
             }
             &__item{
                 position: relative;
+                width: 48.4%;
+                @include mobile{
+                    width: 31.6%;
+                }
                 // border-radius: 8px;
                 // border: 0.4px solid rgba(0, 0, 0, 0.09);
                 // background: #FFEAE1; //
@@ -177,7 +183,7 @@
                         }
                     }
                     &__title{
-                        color: $primary-charcoal;
+                        color: $Aubergine;
                         font-family: $gotham-pro;
                         font-size: rem(14px);
                         font-style: normal;
@@ -272,7 +278,9 @@
             bottom: 144px;
             z-index: 1;
             &::before{
-                content:url('/content/dam/ifliwebsite/icons/white-prev-arrow.svg');
+                content:url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
+                opacity: 1;
+                
             }
         }
         .slick-next{
@@ -282,7 +290,9 @@
                 z-index: 1;
                 bottom: 144px;
             &::before{
-                content:url('/content/dam/ifliwebsite/icons/white-next-arrow.svg');
+                content:url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
+                opacity: 1;
+            
             }
         }
         .slick-dots{
@@ -314,6 +324,7 @@
         }
         .slick-disabled{
             cursor: auto;
+            opacity: 0.25;
         }
         .video{
             &-wrapper{
