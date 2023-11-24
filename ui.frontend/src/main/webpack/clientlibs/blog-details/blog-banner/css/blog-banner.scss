@@ -2,78 +2,154 @@
 @import './../../../common/common-style/css/fonts';
 @import './../../../common/common-style/css/color';
 
-.blog-banner{
+.blog-banner {
     margin-bottom: 48px;
-    @include mobile{
+
+    @include mobile {
         margin-bottom: 24px;
     }
-    >.cmp-container{
+
+    >.cmp-container {
         display: flex;
-        justify-content: space-between;
+        // justify-content: space-between;
         align-items: flex-start;
-        gap: 68px;
+        gap: 24px;
+        margin: 16px 0px;
+        @include mobile {
+            margin: 24px 0px;
+        }
     }
-    &__left{
+
+    &__left {
         width: 50%;
-        @include mobile{
+
+        @include mobile {
             width: 100%;
         }
-        >.cmp-container{
+
+        >.cmp-container {
             display: flex;
             flex-direction: column;
-            @include mobile{
+            gap: 16px;
+
+            @include mobile {
                 gap: 24px;
             }
-            .ifl-title{
-                margin-bottom: 32px;
-                @include mobile{
+
+            .ifl-title {
+                margin-bottom: 0px;
+                max-width: 524px;
+                font-size: 40px;
+                font-size: 40px;
+                line-height: 46px;
+                letter-spacing: normal;
+                font-weight: map-get($font-weights, regular);
+                @include mobile {
                     margin-bottom: auto;
+                    line-height: 30px;
+                    font-size: 28px;
                 }
             }
         }
-        .share-link{
-            margin-bottom: 24px;
-            @include mobile{
+
+        .share-link {
+
+            // margin-bottom: 24px;
+            @include mobile {
                 margin-bottom: auto;
+            }
+
+            .share-link__button {
+                padding: 16px 12px;
+                background: #fff;
+                border-radius: 100px;
+                border: 0.4px solid #B3B0B1;
+                color: #1C2945;
+                line-height: 14px;
+                font-size: 12px;
+                align-items: center;
+                justify-content: center;
+                padding: 0px 12px;
+                min-height: 32px;
+                font-weight: 500;
+            
+            }
+
+
+            .share-link__button::before {
+                content: url(/content/dam/ifliwebsite/icons/share-btn.svg);
+                margin-right: 4px;
+            }
+        }
+
+        .blog-banner__details {
+            .cmp-text {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                @include mobile {
+                    gap: 24px;
+                }
             }
         }
     }
-    &__right{
-        width: 46%;
-        @include mobile{
+
+    &__right {
+        width: 50%;
+
+        @include mobile {
             display: none;
         }
+        .cmp-image{
+            width: 100%;
+            height: 100%;
+            img {
+                max-height: 100%;
+                max-width: 100%;
+                object-fit: contain;
+            }
+        }
     }
-    &__view-count{
-        margin-bottom: 32px;
-        margin-top: 40px;
-        @include mobile{
+
+    &__view-count {
+
+        // margin-bottom: 32px;
+        // margin-top: 40px;
+        @include mobile {
             margin-top: 24px;
             margin-bottom: auto;
         }
-        ul{
+
+        ul {
             display: flex;
             gap: 4px;
-            li{
+
+            li {
                 color: $Eclipse;
                 font-family: $gotham-pro;
                 font-size: rem(14px);
                 font-weight: 400;
-                line-height: 20px;
-                &::before{
+                line-height: 22px;
+                @include mobile {
+                    line-height: 20px;
+                }
+
+                &::before {
                     content: "•";
                     margin-right: 4px;
                 }
-                &:first-child{
-                    &::before{
+
+                &:first-child {
+                    &::before {
                         content: none;
                     }
                 }
             }
         }
     }
-    &__details{
-        h5{
+
+    &__details {
+        h5 {
             color: $Eclipse;
             font-family: $gotham-pro;
             font-size: rem(16px);
@@ -81,26 +157,30 @@
             line-height: 25.6px;
             letter-spacing: -0.3px;
             margin-bottom: 32px;
-            @include mobile{
+
+            @include mobile {
                 color: $Aubergine; //different in mobile
                 font-size: rem(14px);
                 line-height: 16.24px;
                 margin-bottom: 24px;
             }
         }
-        p{
+
+        p {
             color: $Eclipse;
             font-family: $gotham-pro;
             font-size: rem(16px);
-            font-weight: 400;
-            line-height: 25.6px;
+            font-weight: map-get($font-weights, regular);
+            line-height: 26px;
             letter-spacing: -0.3px;
-            margin-bottom: 24px;
-            @include mobile{
+            // margin-bottom: 24px;
+
+            @include mobile {
                 font-size: rem(14px);
                 line-height: 20.72px;
             }
-            &:last-child{
+
+            &:last-child {
                 margin-bottom: 0px;
             }
         }
