@@ -6,7 +6,7 @@
 .ifl-insurance-plans {
     background: #FFEFE4;
     padding: 40px 0px 24px 0px;
-    margin-bottom: 64px;
+    margin-bottom: 32px;
 
     &.pd-t70 {
         padding-top: 110px;
@@ -24,7 +24,7 @@
     @include mobile {
         padding: 24px 0px 24px 0px;
         background: none;
-        margin-bottom: 70px;
+        margin-bottom: 64px;
     }
 
 
@@ -94,8 +94,9 @@
                 "b b"
                 "d d"
                 "e e"
-                "f g";
-            grid-template-rows: 12rem 2rem 5rem 4rem 10rem 6rem;
+                "f f"
+                "g g";
+            grid-template-rows: 12rem 2rem 3rem 4rem 10rem 3rem 4rem;
             border-bottom: 0px solid;
             padding: 0px;
             padding: 24px 16px;
@@ -113,8 +114,9 @@
                 "b b"
                 "d d"
                 "e e"
-                "f g";
-            grid-template-rows: 12rem 2rem 3rem 4rem 10rem 6rem;
+                "f f"
+                "g g";
+            grid-template-rows: 12rem 2rem 3rem 4rem 10rem 3rem 4rem;
             border-bottom: 0px solid;
             padding: 0px;
             padding: 24px 16px;

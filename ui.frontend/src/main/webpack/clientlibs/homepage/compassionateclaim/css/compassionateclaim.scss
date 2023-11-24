@@ -4,7 +4,10 @@
 
 
 .compassionate-claim-main-container {
-    margin-bottom: 32px;    
+    margin-bottom: 112px;  
+    @include mobile{
+        margin-bottom: 48px;
+    }  
     .cmp-teaser {
         display: flex;
         justify-content: space-between;
@@ -25,12 +28,12 @@
             .cmp-teaser__action-container {
                 margin: 0px;
                 margin-top: 64px;
-                position: absolute;
-                bottom: 32px;
+                // position: absolute;
+                // bottom: 32px;
 
 
                 @include mobile {
-                    margin-top: 14px;
+                    margin-top: 24px;
                 }
 
 
@@ -143,7 +146,7 @@
 
                     @include mobile {
                         width: 100%;
-                        margin-top: 18px;
+                        margin-top: 56px;
                         min-height: 275px;
                         height: 100%;
                        

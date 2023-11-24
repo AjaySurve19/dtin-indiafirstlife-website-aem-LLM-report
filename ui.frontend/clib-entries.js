@@ -34,6 +34,9 @@ const commonComponents = {
   pagebreadcrumb: SOURCE_ROOT + '/clientlibs/common/pages-breadcrumb/main.ts',
   footerbeware: SOURCE_ROOT + '/clientlibs/homepage/footer-beware/main.ts',
   header: SOURCE_ROOT + '/clientlibs/common/header/main.ts',  
+  keyfeatures: SOURCE_ROOT + '/clientlibs/product/details/key-features/main.ts',
+
+
 }
 
 const learnOverviewComponents = {

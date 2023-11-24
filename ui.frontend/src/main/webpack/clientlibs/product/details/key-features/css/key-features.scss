@@ -2,40 +2,53 @@
 @import '../../../../common/common-style/css/fonts';
 @import '../../../../common/common-style/css/responsive';
 
+.key-features-main {
+    .cmp-container {
 
+        @include mobile {}
 
+        .title {
+            .cmp-title {
+                .cmp-title__text {
+                    color: $Aubergine;
+                    font-family: $gotham-pro;
+                    font-size: rem(32px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 34.56px;
+                    margin-bottom: 24px;
 
-.key-features-main{
-    .cmp-container{
+                    @include mobile {
+                        font-size: 24px;
+                        line-height: 25.92px;
 
-        .title{
-            .cmp-title{
-                .cmp-title__text{
-                color:$Aubergine;
-                font-family: $gotham-pro;
-                font-size: rem(32px);
-                font-weight: map-get($font-weights, regular);
-                line-height:34.56px;
-                margin-bottom: 24px;
+                    }
+
                 }
             }
         }
-        .key-features-mainteaser{
-            .cmp-container{
+
+        .key-features-mainteaser {
+            .cmp-container {
                 display: flex;
                 gap: 24px;
-                @include mobile{
+                margin-bottom: 32px;
+
+                @include mobile {
                     flex-wrap: wrap;
                     gap: 8px;
                 }
 
-                .teaser{
-                    @include mobile{
+
+
+
+
+                .teaser {
+                    @include mobile {
                         width: calc((100% / 2) - 8px);
                     }
 
-                    
-                    .cmp-teaser{
+
+                    .cmp-teaser {
                         display: flex;
                         flex-direction: column-reverse;
                         padding: 32px;
@@ -43,49 +56,156 @@
                         width: 100%;
                         border-radius: 24px;
                         border: 0.4px solid var(--grays-gray-300, #B3B0B1);
+                        height: 100%;
+                        justify-content: flex-end;
 
-                        @include mobile{
+                        @include mobile {
                             padding: 16px;
                         }
-                        .cmp-teaser__content{
-                            .cmp-teaser__pretitle{
+
+
+
+                        .cmp-teaser__content {
+                            .cmp-teaser__pretitle {
+                                color: var(--grays-gray-800, #4D4B4C);
+                                font-family: $gotham-pro;
+                                font-size: rem(12px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 16px;
+                                letter-spacing: -0.1px;
+                                margin-bottom: 8px;
+                            }
+
+
+                            .cmp-teaser__title {
+
                                 color: $Aubergine;
                                 font-family: $gotham-pro;
                                 font-size: rem(20px);
-                                font-weight: map-get($font-weights, regular);
-                                line-height:23.2px;
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 23.2px;
                                 margin-bottom: 16px;
-                                @include mobile{
+
+                                @include mobile {
                                     font-size: rem(16px);
                                     line-height: 22px;
                                     margin-bottom: 4px;
+
+
                                 }
+
                             }
-                            .cmp-teaser__title{
-                                color: var(--grays-gray-800, #4D4B4C);
+
+                            .cmp-teaser__description {
+                                p {
+                                    color: var(--grays-gray-800, #4D4B4C);
 
                                     font-family: $gotham-pro;
                                     font-size: rem(14px);
                                     font-weight: map-get($font-weights, regular);
-                                    line-height:19.6px;
+                                    line-height: 19.6px;
                                     letter-spacing: -0.2px;
-                                    @include mobile{
+
+                                    @include mobile {
                                         font-size: rem(12px);
                                         line-height: 16px;
                                     }
+                                }
                             }
+
                         }
-                        .cmp-teaser__image{
-                            .cmp-image{
-                                .cmp-image__image{
+
+                        .cmp-teaser__image {
+                            .cmp-image {
+                                .cmp-image__image {
                                     width: 40px;
                                     height: 40px;
                                     margin-bottom: 16px;
-                                    @include mobile{
+
+                                    @include mobile {
                                         width: 32px;
                                         height: 32px;
                                     }
 
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+
+        .how-to-buy-main {
+
+            .cmp-container {
+                margin: 0px;
+                padding-bottom: 48px;
+
+                .teaser {
+                    width: calc(100%);
+
+                    .cmp-teaser {
+                        background: var(--brand-orange-orange-50, #FFEFE4);
+                        box-shadow: 0px 8px 16px 0px rgba(0, 96, 239, 0.05);
+                        border: none;
+
+                        @include mobile {
+                            max-width: 100%;
+                            width: 100%;
+
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.how-to-buybg {
+    .cmp-container {
+        background: var(--brand-orange-orange-100, #FFD0AF);
+
+        .box-container {
+            .cmp-container {
+                .title {
+                    .cmp-title {
+                        h1 {
+                            padding-top: 48px;
+
+                            @include mobile {
+                                font-size: 24px;
+                                line-height: 38px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.plans-key-feature{
+    .cmp-container{
+        .key-features-main{
+            .cmp-container{
+                .how-to-buyspacing{
+                    .cmp-container{
+                        .teaser{
+                           
+                            width: none;
+                            width: 100%;
+                            .cmp-teaser{
+                                max-width: none;
+                                width: 100%;
+                                border-radius: 24px;
+                                border: 1px solid var(--grays-gray-50, #F4F3F4);
+                                background: var(--grays-white, #FFF);
+                                padding: 24px;
+
+                                @include mobile{
+                                    border: none;
+                                    padding: 16px;
                                 }
                             }
                         }

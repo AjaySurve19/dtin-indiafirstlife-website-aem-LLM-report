@@ -1,8 +1,11 @@
-<ul class="learno-filter-main-container">
-    <li class="learno-tabs active">Recent</li>
-    <li class="learno-tabs">Child</li>
-    <li class="learno-tabs">Investment</li>
-    <li class="learno-tabs">Management speak</li>
-    <li class="learno-tabs">Retirement</li>
-    <li class="learno-tabs">Savings</li>
-</ul>
+<sly data-sly-list="${resource.children}">
+    <sly data-sly-test="${item.name=='tabs'}">
+        <ul class="learno-filter-main-container">
+            <sly data-sly-list.tabs="${item.children}">
+                <li class="learno-tabs ${tabs.checkbox?'active':''}">
+                    <a data-sly-attribute.href="${tabs.tab_btn_link @ extension='html'}" class="${tabs.checkbox?'active':''}">${tabs.tab}</a>
+                </li>
+            </sly>
+        </ul>
+    </sly>
+</sly>

@@ -8,7 +8,8 @@
     margin-top: 40px;
     margin-bottom: 80px;
     @include mobile{
-        margin-bottom: 40px;
+        margin-top: 0;
+        margin-bottom: 58px;
     }
     .ifl-title{
         width: 85%;
@@ -22,7 +23,9 @@
             width: 75%;
         }
         @include mobile{
+            font-size: 24px;
             width: 100%;
+            margin-bottom: 32px;
         }
     }
     >.cmp-container{
@@ -31,6 +34,7 @@
     }
     &__wrapper{
         >.cmp-container{
+            margin-bottom: 0;
             .slick-next{
                 position: absolute;
                 top: -28px;
@@ -74,13 +78,14 @@
                 margin: 0 -8px;
                 @include mobile{
                     margin: 0 -5px;
-                    // margin-right: -40px;
+                    margin-right: -16px;
                 }
                 .slick-track{
                     display: flex;
                     padding: 40px 0 25px 0;
                     @include mobile{
-                        padding: 32px 0 25px 0;
+                        padding-bottom: 16px;
+                        padding-top: 0;
                     }
                     .slick-slide {
                         height: auto;
@@ -188,6 +193,31 @@
                     }
                 }
             }
+        }
+    }
+    .slick-dots {
+        bottom: -16px;
+
+        li.slick-active button:before {
+            background: #F26522;
+            content: "";
+
+        }
+
+        li {
+            width: 10px;
+            height: 10px;
+            button{
+            &:before {
+            background: #D0D0D0;
+            border-radius: 50%;
+            content: "";
+            width: 10px;
+            height: 10px;
+            }
+            }
+
+
         }
     }
 }
