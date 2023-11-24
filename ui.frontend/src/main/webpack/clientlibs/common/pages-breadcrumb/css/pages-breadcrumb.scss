@@ -60,3 +60,28 @@
         }
     }
 }
+
+.back-btn {
+    display: none;
+    @include mobile {
+        display: block;
+        margin-top: 24px;
+    }
+    .cmp-button {
+        .cmp-button__text {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #221F20;
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            font-style: normal;
+            font-weight: map-get($font-weights, medium);
+            line-height: 18px;
+            align-items: center;
+        }
+        .cmp-button__text::before {
+            content: url(/content/dam/ifliwebsite/icons/left-arrow-btn.png);
+        }
+    }
+}
