@@ -11,6 +11,10 @@
         display: flex;
         justify-content: space-between;
         gap: 24px;
+        @include mobile{
+            flex-direction: column-reverse;
+            gap: 32px;
+        }
 
         .learnoview-txt-wrapper {
             .cmp-container {
@@ -153,19 +157,16 @@
         }
 
         .learnoview-imgwrapper {
-
-            @include mobile {
-                display: none;
-            }
-
+            width: 100%;
             .cmp-container {
-                .image {
-                    .cmp-image {
-                        width: 736px;
+                width: 100%;
+                .picture {
+                    width: 100%;
+                    .img {
+                        width: 100%;
                     }
                 }
             }
         }
-
     }
 }
