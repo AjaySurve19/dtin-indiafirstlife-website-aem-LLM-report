@@ -1,4 +1,4 @@
-var header = document.querySelector('.header_desktop');
+var header = document.querySelector('.header_container');
 
 window.onscroll = function () {
   if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
@@ -10,11 +10,12 @@ window.onscroll = function () {
   }
 };
 
-var dropdown = document.querySelectorAll(".dropdown_wrap");
+var dropdown = document.querySelectorAll(".dropdown_container");
 if (dropdown.length > 0) {
   dropdown.forEach(function (element) {
     element.addEventListener('click', function (event) {
-      var selectContainer = event.target.nextElementSibling;
+      var selectContainer = event.target.querySelector('.dropdown-content')
+      selectContainer = selectContainer != null ?  selectContainer : event.target.nextElementSibling;
       if (selectContainer) {
         if (selectContainer.classList.contains("dsp-block")) {
           selectContainer.classList.add("dsp-none");
