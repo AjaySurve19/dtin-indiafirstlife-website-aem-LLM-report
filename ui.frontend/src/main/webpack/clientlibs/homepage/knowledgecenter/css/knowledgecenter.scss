@@ -195,6 +195,7 @@
         font-weight: 400;
         line-height: 16px;
         letter-spacing: -0.1px;
+
         @include mobile {
           display: none;
         }
@@ -218,9 +219,9 @@
         color: $yankees-blue;
         padding: 14px 24px;
         border-radius: 100px;
-        border: 2px solid $honorable-blue; //
+        border: 2px solid $honorable-blue;
         width: fit-content;
-        border: 0.4px solid #B3B0B1; //
+        border: 0.4px solid #B3B0B1;
         font-weight: 500;
         font-size: rem(16px);
         margin-bottom: 12px;
@@ -231,42 +232,19 @@
       }
     }
 
-    .dot-text {
+    .chip-text {
       display: flex;
+      width: 90px;
+      padding: 8px;
       align-items: center;
-      gap: 8px;
-      color: $pumpkin;
-      font-family: $gotham-pro;
+      border-radius: 45px;
+      background: $kodama-white;
+      color: $honorable-blue;
       font-size: rem(12px);
       font-style: normal;
-      font-weight: 700;
+      font-weight: map-get($font-weights, bold);
       line-height: 16px;
       letter-spacing: -0.1px;
-
-      span {
-        font-size: rem(12px);
-        color: $pumpkin;
-      }
-
-    }
-
-    .blue-dot-text {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #4DABE9; //
-      font-family: $gotham-pro;
-      font-size: rem(12px);
-      font-style: normal;
-      font-weight: 700;
-      line-height: 16px;
-      letter-spacing: -0.1px;
-
-      span {
-        font-size: rem(12px);
-        color: #4DABE9; //
-      }
-
     }
 
   }

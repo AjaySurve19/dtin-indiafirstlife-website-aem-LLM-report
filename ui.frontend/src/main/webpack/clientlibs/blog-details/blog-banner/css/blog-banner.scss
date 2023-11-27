@@ -21,7 +21,7 @@
     }
 
     &__left {
-        width: 50%;
+        width: 40.7%;
 
         @include mobile {
             width: 100%;
@@ -30,7 +30,7 @@
         >.cmp-container {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 6.8px;
 
             @include mobile {
                 gap: 24px;
@@ -38,7 +38,6 @@
 
             .ifl-title {
                 margin-bottom: 0px;
-                max-width: 524px;
                 font-size: 40px;
                 font-size: 40px;
                 line-height: 46px;
@@ -86,7 +85,7 @@
             .cmp-text {
                 display: flex;
                 flex-direction: column;
-                gap: 16px;
+                gap: 10px;
                 @include mobile {
                     gap: 24px;
                 }
@@ -95,7 +94,7 @@
     }
 
     &__right {
-        width: 50%;
+        width: 58%;
 
         @include mobile {
             display: none;
@@ -107,6 +106,9 @@
                 max-height: 100%;
                 max-width: 100%;
                 object-fit: contain;
+                @include tab {
+                    object-fit: unset;
+                }
             }
         }
     }
@@ -171,7 +173,7 @@
             font-family: $gotham-pro;
             font-size: rem(16px);
             font-weight: map-get($font-weights, regular);
-            line-height: 26px;
+            line-height: 25px;
             letter-spacing: -0.3px;
             // margin-bottom: 24px;
 
