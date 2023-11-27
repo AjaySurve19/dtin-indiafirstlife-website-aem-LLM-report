@@ -26,28 +26,25 @@
             gap: 24px;
 
             .orange-btn {
-                background: #F26E10;
+               
 
                 a {
+                    background: #F26E10;
                     color: #FFF;
                 }
             }
 
             .white-btn {
-                border: 0.4px solid #B3B0B1;
+                
 
                 a {
+                    border: 0.4px solid #B3B0B1;
                     color: #221F20;
                 }
             }
 
             .pay-prem-btn {
-                display: flex;
-                height: 40px;
-                padding: 0px 24px;
-                justify-content: center;
-                align-items: center;
-                border-radius: 100px;
+               
 
                 a {
                     font-family: $gotham-pro;
@@ -55,6 +52,12 @@
                     font-style: normal;
                     font-weight: map-get($font-weights, medium);
                     line-height: 16.24px;
+                    display: flex;
+                    height: 40px;
+                    padding: 0px 24px;
+                    justify-content: center;
+                    align-items: center;
+                    border-radius: 100px;
                 }
             }
 
@@ -75,6 +78,7 @@
             justify-content: space-between;
             align-items: center;
             align-self: stretch;
+            padding: 10px 0;
 
             @include tab() {
                 display: none;
@@ -112,7 +116,8 @@
                     /* width: 301px; */
                     justify-content: flex-end;
                     align-items: center;
-                    gap: 16px;
+                    position: relative;
+                    padding-right: 40px;
 
                     p {
                         color: #221F20;
@@ -122,6 +127,11 @@
                         font-weight: map-get($font-weights, medium);
                         line-height: 16.24px;
                     }
+                    img{
+                        position: absolute;
+                        right: 0;
+                    }
+
                 }
             }
         }
@@ -236,7 +246,7 @@
     background: #FFF;
 
     &::after {
-        content: url("/content/dam/ifliwebsite/header/drop-down.png");
+        content: url("/content/dam/ifliwebsite/header/drop-down.svg");
         height: 21px;
     }
 
@@ -295,7 +305,7 @@
 
 .rotate_img{
     &::after {
-        content: url("/content/dam/ifliwebsite/header/drop-down.png");
+        content: url("/content/dam/ifliwebsite/header/drop-down.svg");
         height: 21px;
         transform: rotate(180deg);
     }
