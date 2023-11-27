@@ -103,6 +103,7 @@ const cliArray = [
   { name: "pagebreadcrumb", module: "common" },
   { name: "footerbeware", module: "homepage" },
   { name: "calcbanner", module: "toolsandcalculators" },
+  { name: "customnavservices", module: "navigation" },
 
 
 

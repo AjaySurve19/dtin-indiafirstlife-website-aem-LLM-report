@@ -1,0 +1,162 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.nav-sticky-container.box-container {
+    padding: 0;
+}
+
+.nav-sticky-container {
+    .sticky {
+        position: fixed;
+        width: 100%;
+        bottom: 0px;
+        left: 0;
+        z-index: 2;
+    }
+
+    .sticky-services {
+        display: none;
+
+        @include mobile {
+            display: flex;
+            width: 100%;
+            max-width: 375px;
+            padding: 10px 16px;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-radius: 12px 12px 0px 0px;
+            background: var(--grays-white, #FFF);
+            border-radius: 12px 12px 0px 0px;
+            border: 0.4px solid var(--grays-gray-100, #DEDCDD);
+            background: var(--grays-white, #FFF);
+            box-shadow: -2px -6px 44px 0px rgba(0, 0, 0, 0.06);
+        }
+
+        .title-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+
+            img {
+                width: 20px;
+                height: 20px;
+            }
+
+            p {
+                color: var(--grays-black, #221F20);
+                text-align: center;
+                font-family: $gotham-pro;
+                font-size: rem(12px);
+                font-weight: map-get($font-weights, regular);
+                line-height: 16px;
+                letter-spacing: -0.1px;
+            }
+        }
+
+        .title-links.active {
+            color: var(--brand-orange-true-orange, #F26E10);
+        }
+    }
+
+    .fade-popup-sticky {
+        position: fixed;
+        width: 100%;
+        bottom: 66px;
+        left: 0;
+        z-index: 1;
+        background: #222020ad;
+        height: 100%;
+        transition: all .5s ease-out;
+    }
+
+    .fade-popup-navigation.fade-popup {
+        position: fixed;
+        width: 100%;
+        bottom: 66px;
+        left: 0;
+        z-index: 111;
+        opacity: 1;
+    }
+
+    .fade-popup-navigation {
+        display: none;
+
+        @include mobile {
+            display: flex;
+            width: 100%;
+            max-width: 375px;
+            padding: 40px 24px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            border-radius: 24px 24px 0px 0px;
+            background: var(--grays-white, #FFF);
+        }
+
+        .cust-hlp-heading {
+            color: var(--grays-black, #221F20);
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            font-weight: map-get($font-weights, bold);
+            line-height: 18px;
+            letter-spacing: -0.2px;
+        }
+
+        .cust-hlp-talk::after {
+            position: absolute;
+            background: url('/content/dam/ifliwebsite/icons/right-arrow-icon.svg') center center no-repeat;
+            width: 16px;
+            height: 16px;
+            right: 0;
+
+        }
+
+        .cust-hlp-talk {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            align-self: stretch;
+            position: relative;
+
+            .cust-hlp-img {
+                width: 32px;
+                height: 32px;
+                display: flex;
+                // padding: 8px;
+                justify-content: center;
+                align-items: center;
+                // gap: 8px;
+                border-radius: 16px;
+                background: var(--brand-orange-orange-50, #FFEFE4);
+            }
+        }
+
+        .cust-hlp-tittles {
+            display: flex;
+            align-items: flex-start;
+            align-self: stretch;
+            flex-direction: column;
+            gap: 2px;
+
+            .cust-hlp-text {
+                color: var(--grays-black, #221F20);
+                font-family: $gotham-pro;
+                font-size: rem(12px);
+                font-weight: map-get($font-weights, regular);
+                line-height: 16px;
+                letter-spacing: -0.1px;
+            }
+
+            .cust-hlp-nm {
+                color: var(--grays-black, #221F20);
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 16px;
+            }
+        }
+    }
+
+}
