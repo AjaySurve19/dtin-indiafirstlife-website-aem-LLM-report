@@ -104,6 +104,8 @@ const cliArray = [
   { name: "footerbeware", module: "homepage" },
   { name: "header", module: "navigationifl" },
   { name: "calcbanner", module: "toolsandcalculators" },
+  { name: "taxcalcbanner", module: "toolsandcalculators" },
+
 
 
 
