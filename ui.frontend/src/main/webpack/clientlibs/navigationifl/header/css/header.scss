@@ -58,74 +58,6 @@
                 }
             }
 
-            .dropdown_container {
-                cursor: pointer;
-                position: relative;
-                display: flex;
-                padding: 8px 12px 8px 16px;
-                justify-content: center;
-                align-items: center;
-                gap: 10px;
-                border-radius: 24px;
-                border: 0.4px solid #B3B0B1;
-                background: #FFF;
-
-                &::after{
-                    content: url("/content/dam/ifliwebsite/header/drop-down.png");
-                    height: 21px;
-                }
-                
-
-                /* Basic styling for the dropdown */
-                .dropdown_wrap {
-                    display: inline-block;
-
-                    p {
-                        color: #221F20;
-                        text-align: center;
-                        font-family: $gotham-pro;
-                        font-size: rem(14px);
-                        font-style: normal;
-                        font-weight: map-get($font-weights, medium);
-                        line-height: normal;
-                    }
-                }
-
-                .dropdown-content {                    
-                    position: absolute;
-                    background-color: #f9f9f9;
-                    min-width: 1--px;
-                    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-                    z-index: 1;
-                    top: 42px;
-                    left: 0;
-                    width: 100%;
-
-                    li {
-                        a{
-                            color: #221F20;
-                        }                        
-                        text-align: center;
-                        font-family: $gotham-pro;
-                        font-size: rem(14px);
-                        font-style: normal;
-                        font-weight: map-get($font-weights, medium);
-                        line-height: normal;
-
-                        padding: 5px 20px;
-                        text-decoration: none;
-                        display: block;
-                        text-align: left;
-
-                        &:hover {
-                            background-color: #ddd;
-                        }
-                    }
-                }
-
-
-            }
-
             .menu_wrap {
                 cursor: pointer;
             }
@@ -203,7 +135,7 @@
         display: block;
         background-color: #FFFFFF;
         z-index: 99999;
-        
+
         .menu_sec {
             display: flex;
             padding: 8px 16px;
@@ -223,10 +155,8 @@
                 border: 1px solid #C8C6C7;
             }
 
-            ul {
+            /* ul {
                 display: flex;
-                /* width: 16px;
-            height: 22px; */
                 flex-direction: column;
                 justify-content: center;
 
@@ -239,7 +169,7 @@
                     font-weight: map-get($font-weights, medium);
                     line-height: normal;
                 }
-            }
+            } */
 
             .search_wrapper {
                 display: flex;
@@ -291,6 +221,78 @@
 
     }
 }
+
+/* Drop down Start*/
+.dropdown_container {
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    padding: 8px 12px 8px 16px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-radius: 24px;
+    border: 0.4px solid #B3B0B1;
+    background: #FFF;
+
+    &::after {
+        content: url("/content/dam/ifliwebsite/header/drop-down.png");
+        height: 21px;
+    }
+
+
+    /* Basic styling for the dropdown */
+    .dropdown_wrap {
+        display: inline-block;
+
+        p {
+            color: #221F20;
+            text-align: center;
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-style: normal;
+            font-weight: map-get($font-weights, medium);
+            line-height: normal;
+
+        }
+    }
+
+    .dropdown-content {
+        position: absolute;
+        background-color: #f9f9f9;
+        min-width: 1--px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+        top: 42px;
+        left: 0;
+        width: 100%;
+
+        li {
+            a {
+                color: #221F20;
+            }
+
+            text-align: center;
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-style: normal;
+            font-weight: map-get($font-weights, medium);
+            line-height: normal;
+
+            padding: 5px 20px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+
+            &:hover {
+                background-color: #ddd;
+            }
+        }
+    }
+
+
+}
+/* Drop down End*/
 
 .header_relative {
     position: relative;
