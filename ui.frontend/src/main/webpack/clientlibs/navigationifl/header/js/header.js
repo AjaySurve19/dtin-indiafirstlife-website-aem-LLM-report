@@ -14,8 +14,9 @@ var dropdown = document.querySelectorAll(".dropdown_container");
 if (dropdown.length > 0) {
   dropdown.forEach(function (element) {
     element.addEventListener('click', function (event) {
+      closeDropdown();
       var selectContainer = event.target.querySelector('.dropdown-content')
-      selectContainer = selectContainer != null ?  selectContainer : event.target.nextElementSibling;
+      selectContainer = selectContainer != null ? selectContainer : event.target.nextElementSibling;
       if (selectContainer) {
         if (selectContainer.classList.contains("dsp-block")) {
           selectContainer.classList.add("dsp-none");
@@ -47,10 +48,14 @@ if (dropdownOptions.length > 0) {
 // Close dropdown when clicking outside of it
 document.addEventListener('click', function (event) {
   if (!event.target.closest('.dropdown_container')) {
-    document.querySelectorAll('.dropdown-content').forEach(function (dropdownContent) {
-      dropdownContent.classList.remove("dsp-block");
-      dropdownContent.classList.add("dsp-none");
-      dropdownContent.closest(".dropdown_container").classList.remove("rotate_img");
-    });
+    closeDropdown();
   }
 });
+
+function closeDropdown() {
+  document.querySelectorAll('.dropdown-content').forEach(function (dropdownContent) {
+    dropdownContent.classList.remove("dsp-block");
+    dropdownContent.classList.add("dsp-none");
+    dropdownContent.closest(".dropdown_container").classList.remove("rotate_img");
+  });
+}
