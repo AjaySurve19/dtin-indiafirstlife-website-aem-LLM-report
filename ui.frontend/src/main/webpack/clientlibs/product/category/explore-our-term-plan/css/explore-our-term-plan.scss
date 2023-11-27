@@ -121,6 +121,11 @@
                         display: grid;
                         grid-template-columns: 41% 59%;
 
+                        @include tab {
+                            grid-template-columns: 50% 46%;
+
+                        }
+
                         @include mobile {
                             grid-template-columns: 163px 77%;
                             grid-template-rows: repeat(6, 0fr);
@@ -264,6 +269,9 @@
                                 flex-wrap: wrap;
                                 justify-content: space-between;
                                 row-gap: 16px;
+                                @include tab{
+                                    width: 100%;
+                                }
 
                                 @include mobile {
                                     width: 100%;
@@ -312,6 +320,8 @@
                             width: 100%;
                             max-width: 303px;
 
+                            // @include tab {}
+
                             @include mobile {
                                 grid-column: 1/1;
                                 grid-row: 6/7;
@@ -327,16 +337,21 @@
                                 border-radius: 100px;
                                 background: $honorable-blue;
 
+                                @include tab {
+                                    white-space: nowrap;
+                                }
+
                                 @include mobile {
                                     min-height: 40px;
                                 }
 
-                                p {
+                                a {
                                     color: $white-1;
                                     font-family: $gotham-pro;
                                     font-size: rem(16px);
                                     font-weight: map-get($font-weights, regular);
                                     line-height: 18.56px;
+                                    text-decoration: none;
 
                                     @include mobile {
                                         font-size: rem(14px);
@@ -352,6 +367,8 @@
                             width: 100%;
                             max-width: 302px;
                             margin-left: 24px;
+
+                            // @include tab {}
 
                             @include mobile {
                                 grid-column: 2/2;
@@ -373,7 +390,7 @@
                                     min-height: 40px;
                                 }
 
-                                p {
+                                a {
                                     color: $yankees-blue;
                                     font-family: $gotham-pro;
                                     font-size: rem(16px);
