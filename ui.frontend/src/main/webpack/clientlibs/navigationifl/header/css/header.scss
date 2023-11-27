@@ -292,6 +292,14 @@
 
 
 }
+
+.rotate_img{
+    &::after {
+        content: url("/content/dam/ifliwebsite/header/drop-down.png");
+        height: 21px;
+        transform: rotate(180deg);
+    }
+}
 /* Drop down End*/
 
 .header_relative {

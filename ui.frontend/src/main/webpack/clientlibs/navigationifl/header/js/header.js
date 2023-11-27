@@ -20,10 +20,11 @@ if (dropdown.length > 0) {
         if (selectContainer.classList.contains("dsp-block")) {
           selectContainer.classList.add("dsp-none");
           selectContainer.classList.remove("dsp-block");
+          event.target.closest(".dropdown_container").classList.remove("rotate_img");
         } else {
           selectContainer.classList.add("dsp-block");
           selectContainer.classList.remove("dsp-none");
-
+          event.target.closest(".dropdown_container").classList.add("rotate_img");
         }
       }
     });
@@ -35,13 +36,10 @@ if (dropdownOptions.length > 0) {
   dropdownOptions.forEach(function (element) {
     var selectedText = element;
     element.addEventListener('click', function (event) {
-      // event handler code
       selectedText.previousElementSibling.textContent = event.target.textContent;
       event.target.parentNode.classList.remove("dsp-block");
       event.target.parentNode.classList.add("dsp-none");
-      // Optionally, you can also get the selected value
-      var selectedValue = event.target.getAttribute('data-value');
-      console.log('Selected Value:', selectedValue);
+      event.target.closest(".dropdown_container").classList.remove("rotate_img");
     });
   });
 }
@@ -52,6 +50,7 @@ document.addEventListener('click', function (event) {
     document.querySelectorAll('.dropdown-content').forEach(function (dropdownContent) {
       dropdownContent.classList.remove("dsp-block");
       dropdownContent.classList.add("dsp-none");
+      dropdownContent.closest(".dropdown_container").classList.remove("rotate_img");
     });
   }
 });
