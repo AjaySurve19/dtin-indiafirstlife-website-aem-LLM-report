@@ -102,6 +102,7 @@ const cliArray = [
   { name: "featuresterminsurance", module: "product" },
   { name: "pagebreadcrumb", module: "common" },
   { name: "footerbeware", module: "homepage" },
+  { name: "calcbanner", module: "toolsandcalculators" },
 
 
 
