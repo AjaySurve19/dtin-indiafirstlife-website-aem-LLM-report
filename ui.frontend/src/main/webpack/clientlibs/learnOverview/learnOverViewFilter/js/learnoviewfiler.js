@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const tabs = document.querySelectorAll('.learno-tabs');
+    const tabs = document.querySelectorAll('.learno-tabs a');
 
     tabs.forEach(tab => {
         tab.addEventListener('click', function () {
