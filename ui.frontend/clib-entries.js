@@ -35,6 +35,7 @@ const commonComponents = {
   footerbeware: SOURCE_ROOT + '/clientlibs/homepage/footer-beware/main.ts',
   header: SOURCE_ROOT + '/clientlibs/common/header/main.ts',  
   keyfeatures: SOURCE_ROOT + '/clientlibs/product/details/key-features/main.ts',
+  calcbanner: SOURCE_ROOT + '/clientlibs/tools-and-calculators/calc-banner/main.ts',
 
 
 }

@@ -10,7 +10,7 @@
   .knowledgecenter-heading {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 57px;
+    margin-bottom: 34px;
     align-items: flex-start;
 
     @include mobile {
@@ -67,7 +67,7 @@
 
       span {
         border-radius: 40px;
-        border: 1px solid #00427e29; //
+        // border: 1px solid #00427e29; 
         color: $dark-blue;
         font-family: $gotham-pro;
         font-size: rem(14px);
@@ -76,6 +76,7 @@
         text-align: center;
         padding: 12px 16px;
         cursor: pointer;
+        background-color: $un-blue;
 
         @include mobile {
           letter-spacing: -0.2px;
@@ -84,7 +85,7 @@
       }
 
       .active {
-        background-color: $dark-blue;
+        background-color: $ephren-blue;
         color: $primary-white !important;
       }
     }
