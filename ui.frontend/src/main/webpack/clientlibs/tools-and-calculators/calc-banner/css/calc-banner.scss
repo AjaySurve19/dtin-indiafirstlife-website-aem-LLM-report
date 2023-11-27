@@ -1,0 +1,71 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.calc-banner{
+    margin-top: 16px;
+    margin-bottom: 16px;
+    @include mobile{
+        margin-top: 24px;
+        margin-bottom: 24px;
+    }
+    .cmp-teaser{
+        display: flex;
+        justify-content: space-between;
+        gap: 56px;
+        &__content{
+            width: 41%;
+            @include mobile{
+                width: 100%;
+            }
+        }
+        &__image{
+            width: 59%;
+            @include mobile{
+                display: none;
+            }
+        }
+        &__pretitle{
+            color: $eclipse;
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-weight: 400;
+            line-height: 22.4px;
+            margin-bottom: 16px;
+            @include mobile{
+                line-height: 20px;
+            }
+        }
+        &__title{
+            color: $Aubergine;
+            font-family: $gotham-pro;
+            font-size: rem(48px);
+            font-weight: 500; //figma value 400
+            line-height: 55.68px;
+            margin-bottom: 32px;
+            @include mobile{
+                font-size: rem(28px);
+                line-height: 30.24px;
+                margin-bottom: 24px;
+            }
+        }
+        &__description{
+            p{
+                color: $Aubergine;
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: 400;
+                line-height: 25.6px;
+                letter-spacing: -0.3px;
+                margin-bottom: 24px;
+                @include mobile{
+                    font-size: rem(14px);
+                    line-height: 20.72px;
+                }
+                &:last-child{
+                    margin-bottom: 0px;
+                }
+            }
+        }
+    }
+}
