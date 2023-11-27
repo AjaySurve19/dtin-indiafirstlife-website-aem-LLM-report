@@ -10,10 +10,17 @@
     gap: 24px;
     padding: 24px 0;
 
-    @include mobile() {
-      overflow: scroll;
+    // @include mobile() {
+    //   overflow: scroll;
+    //   margin-right: -16px;
+    // }
+    .slick-list {
+      margin: 0 -8px;
+      margin-right: -16px;
+      .slick-slide {
+        margin: 0 8px;
     }
-    
+  }
     .teaser {
       .cmp-teaser {
         display: flex;
