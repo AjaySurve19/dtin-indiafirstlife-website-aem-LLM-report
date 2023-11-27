@@ -33,9 +33,11 @@ const commonComponents = {
   termpolicywork: SOURCE_ROOT + '/clientlibs/product/category/term-policy-work/main.ts',
   pagebreadcrumb: SOURCE_ROOT + '/clientlibs/common/pages-breadcrumb/main.ts',
   footerbeware: SOURCE_ROOT + '/clientlibs/homepage/footer-beware/main.ts',
+  header: SOURCE_ROOT + '/clientlibs/navigationifl/header/main.ts',  
   keyfeatures: SOURCE_ROOT + '/clientlibs/product/details/key-features/main.ts',
   calcbanner: SOURCE_ROOT + '/clientlibs/tools-and-calculators/calc-banner/main.ts',
   customnavservices: SOURCE_ROOT + '/clientlibs/navigation/custom-nav-services/main.ts',
+  taxcalcbanner: SOURCE_ROOT + '/clientlibs/toolsandcalculators/tax-calc-banner/main.ts',
 
 
 }

@@ -71,6 +71,9 @@
         }
 
         .cmp-tabs__tablist {
+          @include tab{
+            padding: 0 24px;
+          }
           background: none;
 
           .cmp-tabs__tab {

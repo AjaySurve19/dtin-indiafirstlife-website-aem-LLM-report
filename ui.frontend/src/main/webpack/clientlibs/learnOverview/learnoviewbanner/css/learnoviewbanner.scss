@@ -7,7 +7,7 @@
 
 
 .learnoview-maincontainer {
-    .cmp-container {
+    >.cmp-container {
         display: flex;
         justify-content: space-between;
         gap: 24px;
@@ -18,7 +18,7 @@
 
         .learnoview-txt-wrapper {
             .cmp-container {
-                display: unset;
+                // display: unset;
 
 
                 .teaser {
@@ -42,12 +42,17 @@
                                 font-weight: map-get($font-weights, medium);
                                 line-height: 64.96px;
                                 max-width: 520px;
+                                width: auto;
                                 margin-bottom: 24px;
                                 @include mobile{
                                     min-width:343px;
                                     font-size: rem(28px);
                                     line-height: 30.24px;
                                     margin-bottom: 24px;
+                                }
+                                @include tab{
+                                    font-size: 40px;
+                                    line-height: 42.96px;
                                 }
                             }
                             .cmp-teaser__description{
@@ -160,10 +165,16 @@
             width: 100%;
             .cmp-container {
                 width: 100%;
-                .picture {
+                .cmp-image__picture {
                     width: 100%;
-                    .img {
-                        width: 100%;
+                    img {
+                        @include tab{
+                            width: 500px;
+                        }
+                        @include mobile{
+                            width: 100%;
+                        }
+
                     }
                 }
             }

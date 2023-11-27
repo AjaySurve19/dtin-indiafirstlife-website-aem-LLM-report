@@ -1,0 +1,118 @@
+@import "../../../common/common-style/css/reset";
+@import "../../../common/common-style/css/color";
+@import "../../../common/common-style/css/fonts";
+@import "../../../common/common-style/css/responsive";
+
+.calc-banner {
+  .cmp-container {
+    display: flex;
+    align-items: center;
+    margin: 24px 0px 69px 0px;
+    gap: 6px;
+    @include mobile {
+      margin-bottom: 40px;
+    }
+
+    .teaser {
+      width: 40%;
+      @include mobile {
+        width: 100%;
+      }
+
+      .cmp-teaser {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 24px;
+        @include mobile {
+          gap: 6px;;
+        }
+
+        .cmp-teaser__content {
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+
+          .cmp-teaser__title {
+            color: #221F20;
+            font-family: $gotham-pro;
+            font-size: rem(40px);
+            font-style: normal;
+            font-weight: map-get($font-weights, medium);
+            line-height: 46px;
+            @include mobile {
+              line-height: 30px;
+              font-size: rem(28px);
+            }
+          }
+
+          .cmp-teaser__description {
+            p {
+              color: #221F20;
+              font-family: $gotham-pro;
+              font-size: rem(14px);
+              font-style: normal;
+              font-weight: map-get($font-weights, regular);
+              line-height: 22px;
+              @include mobile {
+                line-height: 20px;
+              }
+            }
+          }
+
+          .cmp-teaser__action-container {
+            a {
+              display: flex;
+              width: 302px;
+              height: 48px;
+              padding: 0px 24px;
+              justify-content: center;
+              align-items: center;
+              color: #FFF;
+              font-family: $gotham-pro;
+              font-size: rem(16px);
+              font-style: normal;
+              font-weight: map-get($font-weights, medium);
+              line-height: 18px;
+              border-radius: 100px;
+              background: var(--brand-dark-blue-true-dark-blue, #19417A);
+              @include mobile {
+                line-height: 16px;
+                font-size: rem(14px);
+                height: 40px;
+                width: 100%;
+              }
+            }
+          }
+
+        }
+      }
+
+      .cmp-teaser__image {
+        .cmp-image {
+          img {
+            width: 56px;
+            height: 56px;
+          }
+        }
+      }
+
+    }
+
+    .image {
+      width: 60%;
+      padding-left: 45px;
+      @include mobile {
+        display:  none;
+      }
+      .cmp-image {
+        width: 100%;
+        height: 100%;
+        img{
+          max-width: 100%;
+          max-height: 100%;
+          object-fit: contain;
+        }
+      }
+    }
+  }
+}

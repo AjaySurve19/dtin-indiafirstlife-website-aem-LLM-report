@@ -22,6 +22,10 @@
       flex-direction: column-reverse;
       row-gap: 24px;
     }
+    @include tab() {
+      flex-direction: column-reverse;
+      row-gap: 24px;
+    }
 
     .leftSideInput {
       display: flex;
@@ -53,6 +57,11 @@
           width: 100%;
           align-items: center;
         }
+        @include tab() {
+          flex-direction: column;
+          width: 100%;
+          align-items: center;
+        }
 
         .searchbox-wrap {
           display: flex;
@@ -67,6 +76,9 @@
           width: 400px;
 
           @include mobile() {
+            width: 100%;
+          }
+          @include tab() {
             width: 100%;
           }
 
@@ -106,6 +118,9 @@
           border: none;
           cursor: pointer;
 
+          @include tab() {
+            width: 100%;
+          }
           @include mobile() {
             width: 100%;
           }
