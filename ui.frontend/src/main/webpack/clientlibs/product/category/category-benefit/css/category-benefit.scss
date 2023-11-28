@@ -3,11 +3,21 @@
 @import './../../../../../clientlibs/common/common-style/css/color';
 
 
+.benefit-light-orange-container.box-container {
+    max-width: initial;
+}
+
 .benefit-light-orange-container {
-    margin: 0;
-    padding: 0;
+    >.cmp-container {
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 48px 0;
+    }
+}
+
+.benefit-light-orange-container {
     background-color: #FFEFE4;
-    padding: 48px 80px;
     /* height: 500px; */
 
     @include mobile {
@@ -83,7 +93,8 @@
             }
 
             img {
-                width: 737px;
+                width: 100%;
+                max-width: 737px;
 
                 @include mobile {
                     width: 100%;
