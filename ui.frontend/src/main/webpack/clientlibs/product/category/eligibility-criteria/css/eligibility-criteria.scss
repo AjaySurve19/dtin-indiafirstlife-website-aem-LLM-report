@@ -17,7 +17,7 @@
 
             .cmp-teaser__content {
                 .cmp-teaser__pretitle {
-                    color: #4D4D4D;
+                    color: $primary-grey;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-weight: map-get($font-weights, regular);
@@ -31,10 +31,10 @@
                 }
 
                 .cmp-teaser__title {
-                    color: var(--grays-black, #221F20);
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(32px);
-                    font-weight: map-get($font-weights, regular);
+                    font-weight: map-get($font-weights, medium);
                     line-height: 34.56px;
                     padding-bottom: 24px;
 
@@ -87,7 +87,7 @@
                     color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(18px);
-                    font-weight: map-get($font-weights, regular);
+                    font-weight: map-get($font-weights, medium);
                     line-height: 24px;
                     border-bottom: 1.5px solid #C4C4C4;
                     padding-bottom: 24px;

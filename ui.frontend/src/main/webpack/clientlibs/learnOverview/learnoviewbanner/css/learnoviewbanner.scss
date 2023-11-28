@@ -11,14 +11,25 @@
         display: flex;
         justify-content: space-between;
         gap: 24px;
-        @include mobile{
+
+        @include mobile {
             flex-direction: column-reverse;
             gap: 32px;
         }
 
         .learnoview-txt-wrapper {
+            width: 71%;
+            @include mobile{
+                width: 100%;
+            }
+           
             .cmp-container {
                 // display: unset;
+                width: 100%;
+                @include mobile{
+                    width: 100%;
+                }
+               
 
 
                 .teaser {
@@ -35,7 +46,8 @@
                                     margin-bottom: 12px;
                                 }
                             }
-                            .cmp-teaser__title{
+
+                            .cmp-teaser__title {
                                 color: $Aubergine;
                                 font-family: $gotham-pro;
                                 font-size: rem(56px);
@@ -44,33 +56,39 @@
                                 max-width: 520px;
                                 width: auto;
                                 margin-bottom: 24px;
-                                @include mobile{
-                                    min-width:343px;
+                                @include tab {
+                                    font-size: 40px;
+                                    line-height: 42.96px;
+                                }
+
+                                @include mobile {
+                                    min-width: 343px;
                                     font-size: rem(28px);
                                     line-height: 30.24px;
                                     margin-bottom: 24px;
                                 }
-                                @include tab{
-                                    font-size: 40px;
-                                    line-height: 42.96px;
-                                }
+
+                               
                             }
-                            .cmp-teaser__description{
-                                h3{     color: var(--grays-gray-900, #3B3939);
-                                        margin-bottom: 16px;
-                                        font-family: $gotham-pro;
-                                        font-size: rem(14px);
-                                        font-weight: map-get($font-weights, medium);
-                                        line-height: 22.4px; 
+
+                            .cmp-teaser__description {
+                                h3 {
+                                    color: var(--grays-gray-900, #3B3939);
+                                    margin-bottom: 16px;
+                                    font-family: $gotham-pro;
+                                    font-size: rem(14px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 22.4px;
                                 }
-                                p{
+
+                                p {
                                     color: $Aubergine;
                                     font-family: $gotham-pro;
                                     font-size: rem(16px);
                                     font-weight: 400;
                                     line-height: 24px;
 
-                                    @include mobile{
+                                    @include mobile {
                                         font-size: rem(14px);
                                         line-height: 20.72px;
                                     }
@@ -146,11 +164,13 @@
                             font-weight: map-get($font-weights, regular);
                             line-height: 18.56px;
                             border: none;
-                            width: 193px;
+                            max-width: 193px;
+                            width: 100%;
                             height: 48px;
                             padding: 0px 24px;
 
                             @include mobile {
+                                max-width: none;
                                 width: 100%;
                             }
 
@@ -163,16 +183,36 @@
 
         .learnoview-imgwrapper {
             width: 100%;
+
             .cmp-container {
                 width: 100%;
+
+                .image {
+                    .cmp-image {
+
+                        img {
+                            max-width: 756px;
+                            width: 100%;
+
+                            @include mobile {
+                                display: none;
+                            }
+                        }
+                    }
+                }
+
                 .cmp-image__picture {
                     width: 100%;
+
                     img {
-                        @include tab{
+
+                        @include tab {
                             width: 500px;
                         }
-                        @include mobile{
+
+                        @include mobile {
                             width: 100%;
+                            display: none;
                         }
 
                     }
