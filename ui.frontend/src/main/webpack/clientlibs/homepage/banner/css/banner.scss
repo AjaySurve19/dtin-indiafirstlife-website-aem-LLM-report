@@ -206,6 +206,8 @@
                         width: 40px;
                         height: 40px;
                         @include tab{
+                            width: 32px;
+                            height: 32px;
                             display: flex;
                             align-items: center;
                         }
@@ -310,6 +312,8 @@
                     width: inherit;
                     &::before{
                         font-size: rem(32px);
+                        color: #FFEFE4;
+                        opacity: 1;
                         // color: #F4F3F4; //COMENTED BECAUSE DOTS WERE NOT VISIBLE
                     }
                 }
