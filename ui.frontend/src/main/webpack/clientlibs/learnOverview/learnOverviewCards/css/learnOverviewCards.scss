@@ -75,7 +75,7 @@
   .cards_wrapper {
     flex-wrap: wrap;
     display: flex;
-    gap: 24px;
+    gap: 23px;
 
     @include mobile {
       display: flex;
@@ -108,7 +108,7 @@
 
         @include mobile() {
           width: 124px;
-          height: 104px;
+          height: 88px;
         }
       }
 
