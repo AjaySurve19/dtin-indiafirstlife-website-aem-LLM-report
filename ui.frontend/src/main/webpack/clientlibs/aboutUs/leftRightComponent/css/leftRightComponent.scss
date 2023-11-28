@@ -76,9 +76,9 @@
         display: unset;
         padding: 0;
 
-        .title {
-          .cmp-title {
-            .cmp-title__text {
+        .big_title {
+          .cmp-text {
+            p {
               color: $Aubergine;
               font-family: $gotham-pro;
               font-size: rem(40px);
@@ -186,8 +186,8 @@
       }
     }
   }
-  &.gap-80{
-    .cmp-container{
+  &.gap-80 {
+    .cmp-container {
       gap: 80px;
     }
   }
@@ -255,7 +255,7 @@
 }
 
 .border_bottom {
-.cmp-container {
-  border-bottom: 1px solid #DEDCDD;
-}
+  .cmp-container {
+    border-bottom: 1px solid #dedcdd;
+  }
 }
