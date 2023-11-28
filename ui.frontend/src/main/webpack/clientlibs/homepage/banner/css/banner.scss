@@ -35,7 +35,7 @@
                 font-family: $gotham-pro;
                 font-size: rem(40px);
                 font-style: normal;
-                font-weight: 500;
+                font-weight: map-get($font-weights, medium);
                 line-height: 46.4px;
                 @include tab{
                     font-size: rem(24px);
@@ -52,7 +52,7 @@
                 font-family: $gotham-pro;
                 font-size: rem(28px);
                 font-style: normal;
-                font-weight: 500;
+                font-weight: map-get($font-weights, medium);
                 line-height: 30.24px;
                 @include mobile{
                     font-size: rem(24px);
@@ -187,7 +187,7 @@
                         font-family: $gotham-pro;
                         font-size: rem(14px);
                         font-style: normal;
-                        font-weight: 500; //Figma : 400
+                        font-weight: map-get($font-weights, medium); //Figma : 400
                         line-height: 32px;
                         letter-spacing: -0.28px;
                         @include tab{
@@ -198,7 +198,7 @@
                             letter-spacing: -0.1px;
                             line-height: 16px;
                             font-size: rem(14px);
-                            font-weight: 400;
+                            font-weight: map-get($font-weights, regular);
                             line-height: 20.72px;
                         }
                     }
@@ -236,7 +236,7 @@
                         font-family: $gotham-pro;
                         font-size: rem(16px);
                         font-style: normal;
-                        font-weight: 400;
+                        font-weight: map-get($font-weights, regular);
                         line-height: 21.76px;
                         @include tab{
                             font-size: rem(12px);
@@ -408,13 +408,13 @@
                         font-family: $gotham-pro;
                         font-size: rem(8px);
                         font-style: normal;
-                        font-weight: 500;
+                        font-weight: map-get($font-weights, medium);
                         line-height: 12.8px;
                         margin-top: 16px;
                         @include mobile{
                             font-size: rem(10px);
                             font-style: normal;
-                            font-weight: 400;
+                            font-weight: map-get($font-weights, regular);
                             line-height: 11.6px;
                         }
                     }
@@ -424,12 +424,12 @@
                         font-family: $gotham-pro;
                         font-size: rem(14px);
                         font-style: normal;
-                        font-weight: 500; //figma : 400
+                        font-weight: map-get($font-weights, medium); //figma : 400
                         line-height: 16.24px;
                         letter-spacing: -0.2px;
                         @include mobile{
                             font-style: normal;
-                            font-weight: 400;
+                            font-weight: map-get($font-weights, medium);
                         }
                     }
                     &__description{
@@ -441,7 +441,7 @@
                             font-family: $gotham-pro;
                             font-size: rem(32px);
                             font-style: normal;
-                            font-weight: 500; //figma : 400
+                            font-weight: map-get($font-weights, medium); //figma : 400
                             line-height: 34.56px;
                             @include mobile{
                                 color: $Aubergine;
@@ -470,7 +470,7 @@
                         font-family: $gotham-pro;
                         font-size: rem(14px);
                         font-style: normal;
-                        font-weight: 400;
+                        font-weight: map-get($font-weights, regular);
                         line-height: 16px;
                         color: $primary-black;
                         @include mobile{
