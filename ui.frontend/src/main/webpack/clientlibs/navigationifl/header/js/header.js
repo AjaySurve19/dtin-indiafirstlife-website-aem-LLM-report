@@ -17,7 +17,7 @@ if (dropdown.length > 0) {
       closeDropdown();
       var selectContainer = event.target.querySelector('.dropdown-content')
       selectContainer = selectContainer != null ? selectContainer : event.target.nextElementSibling;
-      if (selectContainer) {
+      if (selectContainer && selectContainer.classList.contains("dropdown-content")) {
         if (selectContainer.classList.contains("dsp-block")) {
           selectContainer.classList.add("dsp-none");
           selectContainer.classList.remove("dsp-block");
