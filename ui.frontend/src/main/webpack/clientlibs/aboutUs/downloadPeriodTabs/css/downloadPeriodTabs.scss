@@ -58,9 +58,9 @@
   .cmp-container {
     background: $kodama-white;
 
-    @include mobile() {
-      padding-bottom: 16px;
-    }
+    // @include mobile() {
+    //   padding-bottom: 16px;
+    // }
 
     .tabs {
       .cmp-tabs {
@@ -72,13 +72,16 @@
 
         .cmp-tabs__tablist {
           @include tab{
-            padding: 0 24px;
+            padding: 24px 24px;
+          }
+          @include mobile{
+            padding: 24px 16px 0px 16px;
           }
           background: none;
 
           .cmp-tabs__tab {
             display: flex;
-            padding: 8px 0px;
+            padding: 4px 0px 2px 0px;
             justify-content: center;
             align-items: center;
             gap: 8px;
@@ -92,7 +95,7 @@
 
             &.cmp-tabs__tab--active {
               display: flex;
-              padding: 8px 0px;
+              padding: 4px 0px 2px 0px;
               justify-content: center;
               align-items: center;
               gap: 8px;

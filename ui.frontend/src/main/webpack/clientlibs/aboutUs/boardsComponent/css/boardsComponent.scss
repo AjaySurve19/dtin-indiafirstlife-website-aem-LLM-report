@@ -8,6 +8,9 @@
   @include tab{
     padding: 0 24px;
   }
+  @include tab{
+    padding: unset;
+  }
   .cmp-text {
     max-width: 1280px;
     width: 100%;
@@ -128,14 +131,15 @@
 
         .cmp-teaser__picture {
           display: flex;
-          width: 302px;
-          height: 200px;
+          // width: 302px;
+          // height: 200px;
+          
           justify-content: center;
           align-items: center;
           img {
             display: flex;
-            width: 302px;
-            height: 200px;
+            // width: 302px;
+            // height: 200px;
             justify-content: center;
             align-items: center;
           }
