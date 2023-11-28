@@ -2,10 +2,24 @@
 @import '../../../../common/common-style/css/fonts';
 @import '../../../../common/common-style/css/responsive';
 
-.key-features-main {
-    .cmp-container {
 
-        @include mobile {}
+
+.key-features-main.box-container {
+    max-width: initial;
+    width: 100%;
+}
+
+.key-features-main {
+    >.cmp-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        width: 100%;
+        padding-top: 48px;
+
+        @include mobile {
+            width: 100%;
+            padding-top: 32px;
+        }
 
         .title {
             .cmp-title {
@@ -32,7 +46,8 @@
                 display: flex;
                 gap: 24px;
                 margin-bottom: 32px;
-                @include tab{
+
+                @include tab {
                     gap: 16px;
                 }
 
@@ -61,10 +76,11 @@
                         border: 0.4px solid var(--grays-gray-300, #B3B0B1);
                         height: 100%;
                         justify-content: flex-end;
-                        @include tab{
+
+                        @include tab {
                             flex-wrap: wrap;
                             padding: 16px;
-                           
+
                         }
 
                         @include mobile {
@@ -156,7 +172,7 @@
                         background: var(--brand-orange-orange-50, #FFEFE4);
                         box-shadow: 0px 8px 16px 0px rgba(0, 96, 239, 0.05);
                         border: none;
-                        
+
 
                         @include mobile {
                             max-width: 100%;
@@ -171,8 +187,10 @@
 }
 
 .how-to-buybg {
+    background: var(--brand-orange-orange-100, #FFD0AF);
+
     .cmp-container {
-        background: var(--brand-orange-orange-100, #FFD0AF);
+
         .box-container {
             .cmp-container {
                 .title {
@@ -193,28 +211,30 @@
     }
 }
 
-.plans-key-feature{
-    .cmp-container{
-        .key-features-main{
-            .cmp-container{
-                .how-to-buyspacing{
-                    .cmp-container{
-                        .teaser{
-                           
+.plans-key-feature {
+    .cmp-container {
+        .key-features-main {
+            .cmp-container {
+                .how-to-buyspacing {
+                    .cmp-container {
+                        .teaser {
+
                             width: none;
                             width: 100%;
-                            .cmp-teaser{
+
+                            .cmp-teaser {
                                 max-width: none;
                                 width: 100%;
                                 border-radius: 24px;
                                 border: 1px solid var(--grays-gray-50, #F4F3F4);
                                 background: var(--grays-white, #FFF);
                                 padding: 24px;
-                                @include tab{
+
+                                @include tab {
                                     flex-wrap: wrap;
                                 }
 
-                                @include mobile{
+                                @include mobile {
                                     border: 1px solid var(--grays-gray-50, #F4F3F4);
                                     padding: 16px;
                                 }
@@ -222,14 +242,15 @@
                         }
                     }
                 }
-                .key-features-mainteaser{
-                    .cmp-container{
-                        @include tab{
+
+                .key-features-mainteaser {
+                    .cmp-container {
+                        @include tab {
                             flex-wrap: wrap;
                         }
                     }
                 }
-               
+
             }
         }
     }
