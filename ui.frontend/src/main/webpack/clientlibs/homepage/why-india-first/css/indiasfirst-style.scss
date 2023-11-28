@@ -1,5 +1,4 @@
 @import '../../../common/common-style/css/color';
-@import '../../../common/common-style/css/reset';
 @import '../../../common/common-style/css/responsive';
 @import '../../../common/common-style/css/fonts';
 
@@ -93,6 +92,15 @@
                             img {
                                 width: 48px;
                                 height: 48px;
+
+                                @include tab{
+                                    width: 32px;
+                                    height: 32px;
+                                }
+                                @include mobile{
+                                    width: 32px;
+                                    height: 32px;
+                                }
                             }
                         }
                     }

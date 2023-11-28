@@ -7,13 +7,14 @@
  .contact-info-main {
      margin-bottom: -56px;
      padding: 31px 62px;
-     border-radius: 8px;
+     border-radius: 24px;
      background-color: $dark-blue;
      display: flex;
      position: relative;
      z-index: 1;
      align-items: center;
      justify-content: space-between;
+     height: 106px;
 
      @include tab{
         display: none;
@@ -56,7 +57,7 @@
                  font-size: rem(12px);
                  font-style: normal;
                  font-weight: map-get($font-weights, regular);
-                 line-height: 20px;
+                 line-height: 16px;
                  margin-bottom: 4px;
 
              }
@@ -67,7 +68,7 @@
                  font-size: rem(20px);
                  font-style: normal;
                  font-weight: map-get($font-weights, regular);
-                 line-height: 32px;
+                 line-height: 23.2px;
 
              }
 
@@ -116,7 +117,7 @@
                  font-size: rem(12px);
                  font-style: normal;
                  font-weight: map-get($font-weights, regular);
-                 line-height: 20px;
+                 line-height: 16px;
                  margin-bottom: 4px;
              }
 
@@ -126,7 +127,7 @@
                 font-size: rem(20px);
                 font-style: normal;
                 font-weight: map-get($font-weights, regular);
-                line-height: 32px;
+                line-height: 23.2px;
              }
 
          }
@@ -174,7 +175,7 @@
                  font-size: rem(12px);
                  font-style: normal;
                  font-weight: map-get($font-weights, regular);
-                 line-height: 20px;
+                 line-height: 16px;
                  margin-bottom: 4px;
              }
 
@@ -184,7 +185,7 @@
                 font-size: rem(20px);
                 font-style: normal;
                 font-weight: map-get($font-weights, regular);
-                line-height: 32px;
+                line-height: 23.2px;
              }
 
          }
