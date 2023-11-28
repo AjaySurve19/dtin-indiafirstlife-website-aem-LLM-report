@@ -114,6 +114,8 @@
                 @include mobile{
                     text-align: center;
                     min-height: unset;
+                    width: 100%;
+                    justify-content: center;
                 }
 
                 p {
