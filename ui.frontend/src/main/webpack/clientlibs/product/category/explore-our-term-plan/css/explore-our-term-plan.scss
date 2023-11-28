@@ -97,7 +97,7 @@
                         // grid-template-columns: 100%;
                     }
 
-                    h6 {
+                    p {
                         grid-column: 2/2;
                         color: $Eclipse;
                         font-family: $gotham-pro;
@@ -269,7 +269,8 @@
                                 flex-wrap: wrap;
                                 justify-content: space-between;
                                 row-gap: 16px;
-                                @include tab{
+
+                                @include tab {
                                     width: 100%;
                                 }
 
@@ -278,14 +279,14 @@
                                 }
 
                                 li::before {
-                                    content: '';
-                                    position: absolute;
-                                    background: url('/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg') center center no-repeat;
-                                    width: 20px;
-                                    height: 20px;
-                                    left: 0px;
-                                    background-position: center;
+                                    background: url("/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg") 50% no-repeat;
+                                    background-position: 50%;
                                     background-size: cover;
+                                    content: "";
+                                    height: 20px;
+                                    left: 0;
+                                    position: absolute;
+                                    width: 20px;
 
                                     @include mobile {}
                                 }
