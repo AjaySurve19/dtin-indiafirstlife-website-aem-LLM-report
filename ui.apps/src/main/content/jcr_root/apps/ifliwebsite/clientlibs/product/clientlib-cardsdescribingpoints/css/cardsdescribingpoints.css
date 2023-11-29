@@ -1,0 +1,167 @@
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/product/category/cards-describing-points/css/cards-describing-points.scss ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.cards-describing-points {
+  margin-top: 48px;
+  margin-bottom: 48px;
+}
+@media (max-width: 767px) {
+  .cards-describing-points {
+    margin-top: 32px;
+    margin-bottom: 32px;
+  }
+}
+.cards-describing-points .cards-main-title {
+  margin-bottom: 24px;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+}
+@media (max-width: 1024px) {
+  .cards-describing-points .cards-main-title {
+    font-size: 1.5rem;
+  }
+}
+@media (max-width: 767px) {
+  .cards-describing-points .cards-main-title {
+    font-size: 1.5rem;
+  }
+}
+.cards-describing-points .card-data-container .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 24px;
+}
+.cards-describing-points .card-data-container .cmp-container .slick-slide {
+  width: initial;
+}
+.cards-describing-points .card-data-container .cmp-container .card-data {
+  width: 32%;
+}
+@media (max-width: 767px) {
+  .cards-describing-points .card-data-container .cmp-container .card-data {
+    width: 100%;
+  }
+}
+.cards-describing-points .card-data-container .cmp-container .card-data .cmp-teaser {
+  padding: 32px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: column-reverse;
+          flex-direction: column-reverse;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+  border-radius: 24px;
+  border: 1px solid #DEDCDD;
+  background: #ffffff;
+  min-height: 206px;
+  gap: 24px;
+}
+@media (max-width: 1024px) {
+  .cards-describing-points .card-data-container .cmp-container .card-data .cmp-teaser {
+    min-height: 206px;
+  }
+}
+@media (max-width: 767px) {
+  .cards-describing-points .card-data-container .cmp-container .card-data .cmp-teaser {
+    padding: 24px 16px;
+    min-height: 239px;
+    margin-right: 8px;
+  }
+}
+.cards-describing-points .card-data-container .cmp-container .card-data .cmp-teaser .cmp-teaser__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 12px;
+}
+.cards-describing-points .card-data-container .cmp-container .card-data .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  color: #221F20;
+  font-family: #221F20;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 25.92px;
+  /* 25.92px */
+}
+@media (max-width: 767px) {
+  .cards-describing-points .card-data-container .cmp-container .card-data .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+    font-size: 1.25rem;
+    line-height: 21.6px;
+    /* 21.6px */
+  }
+}
+.cards-describing-points .card-data-container .cmp-container .card-data .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+  color: #4D4B4C;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  /* 19.6px */
+  letter-spacing: -0.2px;
+}
+.cards-describing-points .card-data-container .cmp-container .card-data .cmp-teaser .cmp-teaser__image {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+}
+.cards-describing-points .card-data-container .cmp-container .card-data .cmp-teaser .cmp-teaser__image .cmp-image__image {
+  width: 40px;
+  height: 40px;
+}
+@media (max-width: 767px) {
+  .cards-describing-points .card-data-container .cmp-container .card-data .cmp-teaser .cmp-teaser__image .cmp-image__image {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (max-width: 767px) {
+  .cards-describing-points .card-data-container .cmp-container .slick-dots {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    gap: 16px;
+  }
+}
+.cards-describing-points .card-data-container .cmp-container .slick-dots li {
+  width: 8px;
+  height: 8px;
+}
+.cards-describing-points .card-data-container .cmp-container .slick-dots li button {
+  height: inherit;
+  width: inherit;
+}
+.cards-describing-points .card-data-container .cmp-container .slick-dots li button::before {
+  font-size: 2.5rem;
+}
+.cards-describing-points .card-data-container .cmp-container .slick-dots li.slick-active {
+  width: 10px;
+  height: 10px;
+}
+.cards-describing-points .card-data-container .cmp-container .slick-dots li.slick-active button::before {
+  color: #F26E10;
+}
+.cards-describing-points .card-data-container .cmp-container .slick-disabled {
+  cursor: auto;
+}
