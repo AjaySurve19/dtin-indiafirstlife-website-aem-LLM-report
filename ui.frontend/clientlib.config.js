@@ -106,6 +106,7 @@ const cliArray = [
   { name: "calcbanner", module: "toolsandcalculators" },
   { name: "customnavservices", module: "navigation" },
   { name: "taxcalcbanner", module: "toolsandcalculators" },
+  { name: "podcastDetails", module: "podcast" },
 
 
 
