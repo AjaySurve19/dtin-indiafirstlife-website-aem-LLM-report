@@ -326,3 +326,15 @@
     border-bottom: 1px solid #dedcdd;
   }
 }
+
+.image {
+  &.pd-right-img {
+    .cmp-image {
+      padding-right: 28px;
+
+      @include mobile() {
+        padding-right: 0;
+      }
+    }
+  }
+}
