@@ -4,16 +4,21 @@
 @import "../../../common/common-style/css/responsive";
 
 .learnOverview__cards_section {
-  padding-top: 180px;
   display: flex;
+  padding: 48px 0;
   flex-direction: column;
-  row-gap: 32px;
-  padding-bottom: 40px;
+  align-items: flex-start;
+  gap: 24px;
+  background: #fff;
+
+  @include tab() { 
+    padding: 24px;
+  }
 
   @include mobile() {
-    padding-top: 40px;
-    padding-bottom: 16px;
     border-bottom: 1px solid #dedcdd;
+    align-items: center;
+    padding: 16px;
   }
 
   .heading_wrapper {
@@ -31,6 +36,14 @@
         font-style: normal;
         font-weight: map-get($font-weights, medium);
         line-height: 34.56px;
+
+        @include mobile() {
+          color: #221f20;
+          font-family: $gotham-pro;
+          font-size: rem(24px);
+          font-weight: map-get($font-weights, medium);
+          line-height: 25.92px;
+        }
       }
     }
 
@@ -44,11 +57,11 @@
       }
 
       .viewAll-btn_text {
-        color: #000;
+        color: #221f20;
         font-family: $gotham-pro;
         font-size: rem(16px);
         font-style: normal;
-        font-weight: map-get($font-weights, regular);
+        font-weight: map-get($font-weights, medium);
         line-height: 32px;
         letter-spacing: -0.32px;
       }
@@ -63,34 +76,45 @@
     flex-wrap: wrap;
     display: flex;
     gap: 23px;
+
+    @include mobile {
+      display: flex;
+      width: 100%;
+      padding: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 23px;
+      background: #fff;
+    }
+
     .card {
       max-width: 32.11%;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 32px;
+      gap: 24px;
 
       @include mobile() {
         flex-direction: row-reverse;
         max-width: 100%;
-        gap: 10px;
+        gap: 8px;
       }
 
       .card-img {
-        width: 411px;
-        height: 316px;
+        width: 100%;
+        height: 269px;
         border-radius: 4px;
 
         @include mobile() {
-          width: 100px;
-          height: 90px;
+          width: 124px;
+          height: 88px;
         }
       }
 
       video {
-        width: 411px;
-        height: 316px;
+        width: 100%;
+        height: 269px;
         border-radius: 4px;
         display: none;
 
@@ -103,7 +127,8 @@
       .card_content-section {
         display: flex;
         flex-direction: column;
-        row-gap: 16px;
+        align-items: flex-start;
+        gap: 8px;
 
         @include mobile() {
           row-gap: 8px;
@@ -111,12 +136,16 @@
 
         .card-tag {
           display: flex;
+          width: max-content;
+          padding: 8px;
           align-items: center;
           gap: 8px;
-          align-self: stretch;
+          border-radius: 45px;
+          background: #edf4fd;
+
           .icon {
             width: 12px;
-            display: block;
+            display: none;
             border-radius: 50%;
             height: 12px;
 
@@ -128,9 +157,9 @@
             }
           }
           .tag-text {
+            color: #19417a;
             font-family: $gotham-pro;
             font-size: rem(12px);
-            font-style: normal;
             font-weight: map-get($font-weights, bold);
             line-height: 16px;
             letter-spacing: -0.1px;
@@ -145,16 +174,14 @@
         }
 
         .card_title {
-          color: #00427e;
+          color: #221f20;
           font-family: $gotham-pro;
-          font-size: rem(28px);
-          font-style: normal;
-          font-weight: map-get($font-weights, bold);
-          line-height: 32px;
-          letter-spacing: -0.56px;
+          font-size: rem(16px);
+          font-weight: map-get($font-weights, medium);
+          line-height: 18.56px;
 
           @include mobile() {
-            color: #19417a;
+            color: #221f20;
             font-size: rem(14px);
             line-height: 16.24px;
             letter-spacing: -0.2px;
@@ -167,13 +194,13 @@
 
           @include mobile() {
             gap: 0;
+            margin-top: 8px;
           }
 
           span {
-            color: #898587;
+            color: #757172;
             font-family: $gotham-pro;
             font-size: rem(12px);
-            font-style: normal;
             font-weight: map-get($font-weights, regular);
             line-height: 16px;
             letter-spacing: -0.1px;
@@ -185,8 +212,10 @@
             }
 
             @include mobile() {
-              color: #898587;
+              color: #757172;
+              font-family: $gotham-pro;
               font-size: rem(12px);
+              font-weight: map-get($font-weights, regular);
               line-height: 16px;
               letter-spacing: -0.1px;
             }
@@ -199,38 +228,37 @@
           }
 
           p {
-            color: #4d4d4d;
+            color: #262626;
             font-family: $gotham-pro;
-            font-size: rem(16px);
+            font-size: rem(14px);
             font-style: normal;
             font-weight: map-get($font-weights, regular);
-            line-height: 18.56px;
-            letter-spacing: -0.3px;
+            line-height: 22.4px;
           }
         }
 
         .card-button {
+          margin-top: 16px;
           @include mobile() {
             display: none;
           }
 
           .card_button-btn {
+            background: none;
             display: flex;
-            padding: 12px 24px;
+            height: 48px;
+            padding: 0px 24px;
             justify-content: center;
             align-items: center;
-            gap: 8px;
             border-radius: 100px;
-            border: 2px solid #19417a;
-            background: none;
+            border: 1px solid #757172;
 
             .card_button-text {
-              color: #19417a;
+              color: #1c2945;
               font-family: $gotham-pro;
               font-size: rem(16px);
-              font-style: normal;
               font-weight: map-get($font-weights, regular);
-              line-height: 24px;
+              line-height: 18.56px;
             }
           }
         }
@@ -253,11 +281,11 @@
       gap: 10px;
 
       .viewAll-btn_text {
-        color: #000;
+        color: #221f20;
         font-family: $gotham-pro;
         font-size: rem(16px);
         font-style: normal;
-        font-weight: map-get($font-weights, regular);
+        font-weight: map-get($font-weights, medium);
         line-height: 32px;
         letter-spacing: -0.32px;
       }

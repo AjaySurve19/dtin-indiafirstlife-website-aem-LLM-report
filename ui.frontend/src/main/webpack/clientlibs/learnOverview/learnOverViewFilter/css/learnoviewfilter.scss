@@ -1,80 +1,75 @@
-@import '../../../common/common-style/css/color';
-@import '../../../common/common-style/css/fonts';
-@import '../../../common/common-style/css/responsive';
-
-
-
+@import "../../../common/common-style/css/color";
+@import "../../../common/common-style/css/fonts";
+@import "../../../common/common-style/css/responsive";
 
 .learno-filter-main-container {
-    width: 100%;
-    border-radius: 32px;
-    background: $kodama-white;
-    padding: 16px;
-    display: flex;
-    gap: 16px;
-    position: relative;
+  width: 100%;
+  border-radius: 32px;
+  background: $kodama-white;
+  padding: 16px;
+  display: flex;
+  gap: 16px;
+  position: relative;
 
+  @include mobile {
+    padding: 10px 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 16px;
+    height: 56px;
+    margin-top: 26px;
+    border-radius: 32px 0px 0px 32px;
+  }
+
+  .learno-tabs {
+    scroll-snap-align: start;
+    a {
+      border-radius: 40px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: $gotham-pro;
+      font-size: rem(16px);
+      font-weight: map-get($font-weights, medium);
+      line-height: 18.56px;
+      color: $yankees-blue;
+
+      &.active {
+        background: $Pattens-blue;
+        font-weight: map-get($font-weights, medium);
+        &::before {
+          content: url("/content/dam/ifliwebsite/icons/right-tab-arrow.png");
+          height: 24px;
+          width: 24px;
+          background: $Pattens-blue;
+        }
+      }
+      @include mobile {
+        padding: 6px 12px;
+        width: auto;
+        min-width: max-content;
+      }
+    }
+  }
+  &::-webkit-scrollbar {
     @include mobile {
-        padding: 10px 16px;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scroll-snap-type: x mandatory;
-        scroll-padding: 16px;
-        height: 56px;
-        margin-top: 26px;
-        border-radius: 32px 0px 0px 32px;
+      display: none;
     }
-
-    .learno-tabs {
-        scroll-snap-align: start;
-    a{
-        border-radius: 40px;
-        padding: 8px 12px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-family: $gotham-pro;
-        font-size: rem(16px);
-        font-weight: map-get($font-weights, regular);
-        line-height: 18.56px;
-        color: $yankees-blue;
-    
-        &.active {
-            background: $Pattens-blue;
-
-            &::before {
-                content: url("/content/dam/ifliwebsite/icons/right-tab-arrow.png");
-                height: 24px;
-                width: 24px;
-                background: $Pattens-blue;
-            }
-
-        }
-        @include mobile {
-            padding: 6px 12px;
-            width: auto;
-            min-width: max-content;
-        }
-    }
-
-    }
-    &::-webkit-scrollbar{
-        @include mobile{
-            display: none;
-        }
-    }
-    @include mobile{
-        display: flex;
-        align-items: center;
-    }
+  }
+  @include mobile {
+    display: flex;
+    align-items: center;
+  }
 }
 
-.topbanner{
-    margin-top: -69px;
-    @include mobile() {
-        margin-top: 0;
-      }
-    &.learnbannerfilter{
-        padding-right: 0px;
-    }
+.topbanner {
+  margin-top: 48px;
+  @include mobile() {
+    margin-top: 0;
+  }
+  &.learnbannerfilter {
+    padding-right: 0px;
+  }
 }

@@ -30,7 +30,7 @@
         >.cmp-container {
             display: flex;
             flex-direction: column;
-            gap: 6.8px;
+            gap: 16px;
 
             @include mobile {
                 gap: 24px;
@@ -85,7 +85,7 @@
             .cmp-text {
                 display: flex;
                 flex-direction: column;
-                gap: 10px;
+                gap: 16px; 
                 @include mobile {
                     gap: 24px;
                 }
@@ -105,7 +105,7 @@
             img {
                 max-height: 100%;
                 max-width: 100%;
-                object-fit: contain;
+                
                 @include tab {
                     object-fit: unset;
                 }
@@ -151,22 +151,7 @@
     }
 
     &__details {
-        h5 {
-            color: $Eclipse;
-            font-family: $gotham-pro;
-            font-size: rem(16px);
-            font-weight: 700;
-            line-height: 25.6px;
-            letter-spacing: -0.3px;
-            margin-bottom: 32px;
-
-            @include mobile {
-                color: $Aubergine; //different in mobile
-                font-size: rem(14px);
-                line-height: 16.24px;
-                margin-bottom: 24px;
-            }
-        }
+       
 
         p {
             color: $Eclipse;
@@ -174,8 +159,8 @@
             font-size: rem(16px);
             font-weight: map-get($font-weights, regular);
             line-height: 25px;
-            letter-spacing: -0.3px;
-            // margin-bottom: 24px;
+            letter-spacing: -0.3px; 
+            // margin-bottom: 24px; 
 
             @include mobile {
                 font-size: rem(14px);

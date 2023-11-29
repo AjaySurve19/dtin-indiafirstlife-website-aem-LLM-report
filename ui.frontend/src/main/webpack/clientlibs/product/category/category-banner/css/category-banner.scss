@@ -7,10 +7,10 @@
     width: 100%;
 
     >.cmp-container {
-        padding: 16px 0;
+        margin: 16px 0;
 
         @include mobile {
-            padding: 24px 0;
+            margin: 24px 0;
         }
 
     }
@@ -25,22 +25,29 @@
         width: 100%;
 
         .cmp-teaser__content {
-            width: 41%;
+            // width: 41%;
+            width: 100%;
+            max-width: 520px;
+            height: 100%;
+
+            @include mobile {
+                width: 100%;
+                max-width: initial;
+            }
 
             .cmp-teaser__pretitle {
-                color: #3B3939;
+                color: $Eclipse;
                 font-family: $gotham-pro;
                 font-size: rem(14px);
                 font-weight: map-get($font-weights, regular);
                 line-height: 22px;
-                padding-bottom: 16px;
+                margin-bottom: 16px;
 
                 @include mobile {
                     font-size: 12px;
                     line-height: 16px;
-                    letter-spacing: -0.1px;
+                    letter-spacing: -0.2px;
                     text-transform: uppercase;
-                    padding-bottom: 16px;
                 }
             }
 
@@ -49,8 +56,8 @@
                 font-family: $gotham-pro;
                 font-size: rem(48px);
                 font-weight: map-get($font-weights, medium);
-                line-height: 56px;
-                padding-bottom: 32px;
+                line-height: 55px;
+                padding-bottom: 16px;
 
                 @include mobile {
                     font-size: 28px;
@@ -71,7 +78,7 @@
                     font-weight: map-get($font-weights, regular);
                     line-height: 26px;
                     letter-spacing: -0.3px;
-                    padding-bottom: 8px;
+                    padding-bottom: 24px;
 
                     @include mobile {
                         font-size: 14px;
@@ -81,12 +88,13 @@
                 }
 
                 ul {
-                    padding: 32px 0;
+                    // padding: 32px 0;
                     display: flex;
                     column-gap: 26%;
                     flex-wrap: wrap;
                     justify-content: space-between;
                     gap: 16px;
+                    padding-bottom: 56px;
 
                     li::before {
                         content: '';
@@ -151,18 +159,14 @@
                     height: 40px;
                 }
             }
-
-            // @include tab {
-            //     line-height: 24px;
-            // }
-            @include mobile {
-                width: 100%;
-            }
-
         }
 
         .cmp-teaser__image {
-            width: 58%;
+            // width: 58%;
+            width: 100%;
+            max-width: 736px;
+            height: 100%;
+            text-align: right;
 
             @include tab {
                 line-height: 24px;

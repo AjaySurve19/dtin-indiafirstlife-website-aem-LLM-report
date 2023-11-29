@@ -76,9 +76,9 @@
         display: unset;
         padding: 0;
 
-        .title {
-          .cmp-title {
-            .cmp-title__text {
+        .big_title {
+          .cmp-text {
+            p {
               color: $Aubergine;
               font-family: $gotham-pro;
               font-size: rem(40px);
@@ -105,6 +105,9 @@
 
         .text {
           margin-bottom: 24px;
+          &:last-child{
+            margin-bottom: 0px;
+          }
           .cmp-text {
             p {
               //   overflow: hidden;
@@ -117,12 +120,63 @@
               line-height: 24px;
 
               @include mobile() {
-                color: #1c2945;
+                color: #3b3939;
                 font-family: $gotham-pro;
                 font-size: rem(16px);
                 font-weight: map-get($font-weights, regular);
+                font-size: 16px;
                 line-height: 25.6px;
                 letter-spacing: -0.3px;
+              }
+            }
+          }
+
+          &.color-b {
+            .cmp-text {
+              p {
+                // overflow: hidden;
+                color: #221f20;
+                // text-overflow: ellipsis;
+                // white-space: nowrap;
+                font-family: $gotham-pro;
+                font-size: rem(18px);
+                font-weight: map-get($font-weights, regular);
+                line-height: 24px;
+
+                @include mobile() {
+                  color: #221f20;
+                  font-family: $gotham-pro;
+                  font-size: rem(16px);
+                  font-weight: map-get($font-weights, regular);
+                  line-height: 25.6px;
+                  letter-spacing: -0.3px;
+                }
+              }
+            }
+          }
+
+          &.dark_title {
+            .cmp-text {
+              p {
+                color: #000;
+                font-family: $gotham-pro;
+                font-size: rem(20px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 21.6px;
+              }
+            }
+          }
+
+          &.light_text {
+            .cmp-text {
+              p {
+                @include mobile() {
+                  color: #000;
+                  font-family: $gotham-pro;
+                  font-size: rem(14px);
+                  font-weight: map-get($font-weights, regular);
+                  line-height: 20.72px;
+                }
               }
             }
           }
@@ -186,8 +240,8 @@
       }
     }
   }
-  &.gap-80{
-    .cmp-container{
+  &.gap-80 {
+    .cmp-container {
       gap: 80px;
     }
   }
@@ -255,7 +309,7 @@
 }
 
 .border_bottom {
-.cmp-container {
-  border-bottom: 1px solid #DEDCDD;
-}
+  .cmp-container {
+    border-bottom: 1px solid #dedcdd;
+  }
 }
