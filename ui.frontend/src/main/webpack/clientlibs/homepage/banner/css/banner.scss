@@ -152,6 +152,7 @@
                         background: $Chablis;
                         box-shadow: 6px 8px 17px 0px rgba(229, 229, 229, 0.70);
                         padding: 12px 16px;
+                        align-items: center;
                         &::after{
                             content: url('/content/dam/ifliwebsite/icons/banner-arrow.png');
                             position: absolute;
