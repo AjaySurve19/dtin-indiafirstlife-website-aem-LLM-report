@@ -37,6 +37,7 @@
             }
 
             .ifl-title {
+                color: $Aubergine;
                 margin-bottom: 0px;
                 font-size: 40px;
                 font-size: 40px;
@@ -154,13 +155,12 @@
        
 
         p {
-            color: $Eclipse;
+            color:$Aubergine;
             font-family: $gotham-pro;
             font-size: rem(16px);
             font-weight: map-get($font-weights, regular);
             line-height: 25px;
-            letter-spacing: -0.3px; 
-            // margin-bottom: 24px; 
+            letter-spacing: -0.3px;
 
             @include mobile {
                 font-size: rem(14px);
