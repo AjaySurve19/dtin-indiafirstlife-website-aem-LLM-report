@@ -107,6 +107,10 @@
       @include mobile {
         display: none;
       }
+      img {
+        max-width: 32px;
+        max-height: 32px;
+      }
     }
 
     p {
@@ -117,10 +121,7 @@
       letter-spacing: -0.32px;
     }
 
-    img {
-      max-width: 32px;
-      max-height: 32px;
-    }
+    
   }
 
   .kldc-body {
