@@ -163,7 +163,7 @@
 
         @include mobile {
           max-height: 125px;
-          width: 100%;
+          width: 285px;
           object-fit: cover;
         }
 
@@ -274,6 +274,10 @@
         text-decoration: none;
         color: $Aubergine;
         margin-right: 10px;
+      }
+      img{
+        width: 32px;
+        height: 32px;
       }
     }
   }
