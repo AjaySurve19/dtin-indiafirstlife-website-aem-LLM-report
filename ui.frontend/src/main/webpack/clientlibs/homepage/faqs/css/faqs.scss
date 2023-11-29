@@ -65,7 +65,8 @@
     
     .cmp-tabs{
         display: flex;
-        gap:240px;
+        gap:24px;
+
         @include mobile {
             padding-left:16px;
             flex-direction: column;
@@ -76,6 +77,8 @@
         }
         .cmp-tabs__tablist {
             flex-direction: column;
+            flex-basis: 33.1%;
+            max-width: 33.1%;
             &::-webkit-scrollbar{
                 @include mobile{
                     display: none;
@@ -90,6 +93,8 @@
                 overflow-x: scroll;
                 scrollbar-width: none;
                 flex-direction: row;
+                flex-basis: 100%;
+                max-width: 100%;
             }
             .cmp-tabs__tab{
                 padding: 24px 40px;
@@ -99,7 +104,7 @@
                 font-weight: map-get($font-weights, medium);//given: regular(400)
                 line-height: 20.26px; //112%
                 border-left: 2px solid $black-8;
-                min-width: max-content;
+                // min-width: max-content;
                 @include mobile{
                     color: #19417A;
                     border-radius: 40px;
@@ -120,7 +125,14 @@
             }
         }
         .cmp-tabs__tabpanel{
-            width: 100%;
+            flex-basis: 67.8%;
+            max-width: 67.8%;
+            // width: 100%;
+
+            @include mobile() {
+                flex-basis: 100%;
+                max-width: 100%;
+            }
             .contentfragmentlist{
                 @include mobile{
                     padding-right: 0px;
