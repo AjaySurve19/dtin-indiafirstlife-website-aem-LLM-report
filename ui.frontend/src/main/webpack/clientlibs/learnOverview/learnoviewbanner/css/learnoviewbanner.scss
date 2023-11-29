@@ -94,6 +94,9 @@
                                     }
                                 }
                             }
+                            .cmp-teaser__image{
+                                display: none; // for image div showing in html
+                            }
                         }
                     }
                 }
@@ -191,7 +194,7 @@
                     .cmp-image {
 
                         img {
-                            max-width: 756px;
+                            max-width: 736px;
                             width: 100%;
 
                             @include mobile {

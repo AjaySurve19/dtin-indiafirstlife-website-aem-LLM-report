@@ -20,6 +20,11 @@
             gap: 20px;
         }
         .cmp-teaser__content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;            
+            align-items: flex-start;
+            flex-shrink: 0;
             @include mobile{
                 display: flex;
                 flex-direction: column;
@@ -27,7 +32,7 @@
             }
             .cmp-teaser__action-container {
                 margin: 0px;
-                margin-top: 35px;
+                margin-top: 32px;
                 // position: absolute;
                 // bottom: 32px;
 
@@ -105,10 +110,12 @@
             .cmp-teaser__description {
                 display: flex;
                 width: 64%;
-                min-height: 170px;
+                /* min-height: 170px; */
                 @include mobile{
                     text-align: center;
                     min-height: unset;
+                    width: 100%;
+                    justify-content: center;
                 }
 
                 p {
