@@ -6,6 +6,10 @@
 .text {
   &.heading_text {
     margin-bottom: 24px;
+
+    @include mobile() {
+      margin-bottom: 0;
+    }
     .cmp-text {
       p {
         color: #221f20;
