@@ -13,6 +13,10 @@
         max-width: 1280px;
         margin: 0 auto;
         padding: 48px 0;
+
+        @include mobile {
+            padding: 0;
+        }
     }
 }
 
@@ -44,6 +48,7 @@
                 width: 100%;
                 display: block;
                 margin-right: 0;
+                margin-bottom: 25px;
             }
 
             .cmp-teaser__pretitle {
@@ -86,10 +91,13 @@
             width: 737px;
             height: 512px;
             direction: rtl; */
+            width: 100%;
 
             @include mobile {
-                width: 100%;
                 margin-top: 25px;
+                display: flex;
+                justify-content: flex-end;
+                align-items: flex-start;
             }
 
             img {
@@ -98,10 +106,9 @@
 
                 @include mobile {
                     width: 100%;
-                    margin-top: 18px;
-                    min-height: 275px;
                     height: 100%;
-
+                    min-width: 343px;
+                    min-height: 435px;
                 }
             }
 
