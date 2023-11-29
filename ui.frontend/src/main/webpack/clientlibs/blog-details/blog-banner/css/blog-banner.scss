@@ -85,7 +85,7 @@
             .cmp-text {
                 display: flex;
                 flex-direction: column;
-                gap: 16px;
+                gap: 16px; 
                 @include mobile {
                     gap: 24px;
                 }
@@ -159,8 +159,8 @@
             font-size: rem(16px);
             font-weight: map-get($font-weights, regular);
             line-height: 25px;
-            letter-spacing: -0.3px;
-            // margin-bottom: 24px;
+            letter-spacing: -0.3px; 
+            // margin-bottom: 24px; 
 
             @include mobile {
                 font-size: rem(14px);
