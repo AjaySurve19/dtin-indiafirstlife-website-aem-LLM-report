@@ -34,11 +34,15 @@
             flex-wrap: wrap;
             gap: 24px;
 
-            .card-data {
+            .slick-slide{
+                width: initial;
+            }
+             .card-data {
                 width: 32%;
 
                 @include mobile {
-                    width: 60%;
+                    // width: 60%;
+                    width: 100%;
                 }
 
                 .cmp-teaser {
@@ -71,8 +75,8 @@
 
                         .cmp-teaser__title {
                             color: $Aubergine;
-                            font-family: $gotham-pro;
-                            font-size: rem(23px);
+                            font-family: $Aubergine;
+                            font-size: rem(24px);
                             font-weight: map-get($font-weights, medium);
                             line-height: 25.92px;
                             /* 25.92px */
@@ -113,6 +117,7 @@
                     }
                 }
             }
+
 
             .slick-dots {
                 @include mobile {
