@@ -263,6 +263,23 @@
             }
           }
         }
+        .csr_title {
+          .cmp-text {
+            p {
+              color: #000;
+              font-family: $gotham-pro;
+              font-size: rem(32px);
+              font-weight: map-get($font-weights, medium);
+              line-height: 34.56px;
+
+              @include mobile() {
+              font-family: $gotham-pro;
+              font-size: rem(24px);
+              line-height: 25.92px;
+              }
+            }
+          }
+        }
       }
       .right_container {
         flex-basis: 60%;
