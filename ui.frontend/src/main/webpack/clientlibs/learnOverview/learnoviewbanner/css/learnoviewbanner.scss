@@ -3,11 +3,6 @@
 @import "../../../common/common-style/css/responsive";
 
 .learnoview-maincontainer {
-    &.box-container{
-        @include mobile{
-            padding: unset;
-        }
-    }
   > .cmp-container {
     display: flex;
     justify-content: space-between;
@@ -82,15 +77,14 @@
                 p {
                   color: $Aubergine;
                   font-family: $gotham-pro;
-                  font-size: rem(16px);
+                  font-size: rem(18px);
                   font-weight: 400;
-                //   line-height: 24px;
-                  line-height: 25.6px;
+                  line-height: 24px;
 
-                //   @include mobile {
-                //     font-size: rem(14px);
-                //     line-height: 20.72px;
-                //   }
+                  @include mobile {
+                    font-size: rem(14px);
+                    line-height: 20.72px;
+                  }
                 }
               }
             }
@@ -185,6 +179,8 @@
             img {
               max-width: 736px;
               width: 100%;
+              max-height: 572px;
+              height: 100%;
 
             //   @include mobile {
             //     display: none;
