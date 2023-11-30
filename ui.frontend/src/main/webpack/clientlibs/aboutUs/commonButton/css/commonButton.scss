@@ -45,6 +45,7 @@
 
 .button_withBg {
   max-width: max-content;
+
   .cmp-button {
     display: flex;
     height: 48px;
@@ -121,5 +122,19 @@
         line-height: 18.56px;
       }
     }
+  }
+}
+
+.full-width_btn {
+  @include mobile() {
+    max-width: 100%;
+    width: 100%;
+  }
+  .cmp-button {
+    @include mobile() {
+      max-width: 100%;
+      width: 100%;
+    }
+
   }
 }
