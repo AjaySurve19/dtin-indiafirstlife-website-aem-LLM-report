@@ -164,3 +164,11 @@
         margin-top: 10px;
     }
 }
+
+
+.pdtp-56-mb32{
+    padding-top: 56px;
+    @include mobile{
+        padding-top: 32px;
+    }
+}
