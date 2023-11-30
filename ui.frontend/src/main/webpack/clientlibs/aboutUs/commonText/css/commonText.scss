@@ -46,4 +46,13 @@
       }
     }
   }
+  &.bg-height {
+    .cmp-text {
+      min-height: 303px;
+
+      @include mobile() {
+        min-height: unset;
+      }
+    }
+  }
 }
