@@ -107,6 +107,7 @@ const cliArray = [
   { name: "customnavservices", module: "navigation" },
   { name: "taxcalcbanner", module: "toolsandcalculators" },
   { name: "incometax", module: "toolsandcalculators" },
+  { name: "allyouneedtoknow", module: "homepage" },
   { name: "proddeatailleftban", module: "product" },
 
 
