@@ -29,6 +29,11 @@
         img {
           width: 48px;
           height: 48px;
+
+          @include mobile() {
+            width: 32px;
+            height: 32px;
+          }
         }
       }
     }
