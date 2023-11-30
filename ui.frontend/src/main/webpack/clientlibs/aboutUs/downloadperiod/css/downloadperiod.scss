@@ -227,14 +227,19 @@
       padding: 24px;
       flex-direction: column;
       align-items: flex-start;
-      gap: 24px;
+      gap: 37px;
+      justify-content: space-between;
       flex: 1 0 0;
       align-self: stretch;
-      border-radius: 8px;
+      border-radius: 16px;
       border: 0.4px solid #b3b0b1;
       opacity: 0.9;
       background: $honorable-blue;
       box-shadow: 0px 0px 24px 0px rgba(19, 62, 121, 0.24);
+      @include mobile{
+        padding: 16px;
+        gap: 10px;
+      }
 
       .pdfCard_title {
         span {
@@ -250,13 +255,33 @@
         align-items: center;
         gap: 8px;
         align-self: stretch;
-        span {
-          color: #d6dcf6;
-          font-family: $gotham-pro;
-          font-size: rem(12px);
-          font-weight: map-get($font-weights, regular);
-          line-height: 16pxpx;
-          letter-spacing: -0.1px;
+        img{
+          width: 32px;
+          height: 32px;
+        }
+        &-info{
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          span {
+            color: #d6dcf6;
+            font-family: $gotham-pro;
+            font-size: rem(12px);
+            font-weight: map-get($font-weights, regular);
+            line-height: 16px;
+            letter-spacing: -0.1px;
+            position: relative;
+            &::after{
+              content: "|";
+              position: absolute;
+              right: -10px;
+            }
+            &:last-child{
+              &::after{
+                content: none;
+              }
+            }
+          }
         }
       }
     }
