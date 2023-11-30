@@ -10,7 +10,7 @@
     }
     .teaser {
         // padding-top: 78px;
-        margin-bottom:42px;
+        margin-bottom:32px;
         @include mobile{
             padding: 24px 0 0 16px;
             margin-bottom: 24px;
@@ -42,7 +42,7 @@
                     font-family: $gotham-pro;
                     font-size: rem(16px);
                     font-weight: map-get($font-weights, medium);//given: regular(400)
-                    line-height: 32px; /* 200% */
+                    line-height: 18.56px; /* 200% */
                     letter-spacing: -0.32px;
                     display: flex;
                     align-items: center;
@@ -55,12 +55,9 @@
                     }
                 }
                 img{
-                    width: 42px;
-                    height: 42px;
-                    @include mobile {
-                        width: 32px;
-                        height: 32px;
-                    }
+                    width: 32px;
+                    height: 32px;
+                   
                 }
             }
         }
@@ -68,7 +65,8 @@
     
     .cmp-tabs{
         display: flex;
-        gap:240px;
+        gap:24px;
+
         @include mobile {
             padding-left:16px;
             flex-direction: column;
@@ -79,6 +77,8 @@
         }
         .cmp-tabs__tablist {
             flex-direction: column;
+            flex-basis: 33.1%;
+            max-width: 33.1%;
             &::-webkit-scrollbar{
                 @include mobile{
                     display: none;
@@ -93,20 +93,22 @@
                 overflow-x: scroll;
                 scrollbar-width: none;
                 flex-direction: row;
+                flex-basis: 100%;
+                max-width: 100%;
             }
             .cmp-tabs__tab{
                 padding: 24px 40px;
                 color:$primary-nero;
                 font-family: $gotham-pro;
-                font-size: rem(18px);
+                font-size: rem(20px);
                 font-weight: map-get($font-weights, medium);//given: regular(400)
                 line-height: 20.26px; //112%
                 border-left: 2px solid $black-8;
-                min-width: max-content;
+                // min-width: max-content;
                 @include mobile{
-                    color: #19417A;
-                    border-radius: 40px;
-                    border: 1px solid #19417A;
+                    color: $dodger-blue;
+                    border-radius: 45px;
+                    border: 0.5px solid #A1CBF1;
                     min-width: fit-content;
                     font-size: rem(14px);
                     padding: 11px 16px;
@@ -123,7 +125,14 @@
             }
         }
         .cmp-tabs__tabpanel{
-            width: 100%;
+            flex-basis: 67.8%;
+            max-width: 67.8%;
+            // width: 100%;
+
+            @include mobile() {
+                flex-basis: 100%;
+                max-width: 100%;
+            }
             .contentfragmentlist{
                 @include mobile{
                     padding-right: 0px;
@@ -131,9 +140,9 @@
                 }
                 .cmp-contentfragment {
                     position: relative;
-                    border-bottom: 1.5px solid  #C4C4C4;
+                    border-bottom: 1px solid  #DEDCDD;
                     &:last-child {
-                        border-bottom: none;
+                        border-bottom: 1px solid #DEDCDD;
                     }
                     .cmp-contentfragment__element--question {
                         .cmp-contentfragment__element-title{
@@ -198,26 +207,26 @@
                         align-items: center;
                         color: $dark-blue;
                         font-family: $gotham-pro;
-                        font-size: rem(20px);
+                        font-size: rem(18px);
                         font-weight: map-get($font-weights, medium); //given: regular(400)
                         line-height: 32px;
                         cursor: pointer;
                         @include mobile{
-                            color: #221F20;
-                            font-size: rem(14px);
-                            line-height: 16.24px; //116%
+                            color: $honorable-blue;
+                            font-size: rem(16px);
+                            line-height: 22px; //116%
                         }
                         &::before {
                             content: " ";
                             background: url('/content/dam/ifliwebsite/icons/add-blue.svg');
                             position: absolute;
                             right: 0px;
-                            width: 28px;
-                            height: 28px;
+                            width: 24px;
+                            height: 24px;
                             background-position: center;
                             background-repeat: no-repeat;
                             @include mobile{
-                                background: url('/content/dam/ifliwebsite/icons/add-black.svg');
+                                background: url('/content/dam/ifliwebsite/icons/add-blue.svg');
                                 right: 0px;
                                 width:24px;
                                 height: 24px;
@@ -231,12 +240,12 @@
                                 position: absolute;
                                 right: 0px;
                                 // top: 25px;
-                                width: 28px;
-                                height: 28px;
+                                width: 24px;
+                                height: 24px;
                                 background-position: center;
                                 background-repeat: no-repeat;
                                 @include mobile{
-                                    background: url('/content/dam/ifliwebsite/icons/negative-black.svg');
+                                    background: url('/content/dam/ifliwebsite/icons/negative-blue.svg');
                                     width: 24px;
                                     height: 24px;
                                 }
@@ -257,6 +266,7 @@
                         }
                         .cmp-contentfragment__element{
                             .cmp-contentfragment__element-value{
+                                line-height: 18.56px;
                                 &.accordion-close {
                                     // display: none;
                                     opacity: 0;

@@ -53,11 +53,8 @@
 
                 @include mobile {
                     flex-wrap: wrap;
-                    gap: 16px;
+                    gap: 8px;
                 }
-
-
-
 
 
                 .teaser {
@@ -106,12 +103,12 @@
                                 font-size: rem(20px);
                                 font-weight: map-get($font-weights, medium);
                                 line-height: 23.2px;
-                                margin-bottom: 24px;
+                                margin-bottom: 7px;
 
                                 @include mobile {
                                     font-size: rem(16px);
                                     line-height: 22px;
-                                    margin-bottom: 12px;
+                                    margin-bottom: 4px;
 
 
                                 }
@@ -131,7 +128,9 @@
                                     @include mobile {
                                         font-size: rem(12px);
                                         line-height: 16px;
+                                        color: $Eclipse;
                                     }
+
                                 }
                             }
 
@@ -139,20 +138,15 @@
 
                         .cmp-teaser__image {
                             .cmp-image {
-                                width: 100%;
-                                margin-bottom: 16px;
-
-                                @include mobile {
-                                    margin-bottom: 12px;
-                                }
-
                                 .cmp-image__image {
                                     width: 40px;
                                     height: 40px;
+                                    margin-bottom: 16px;
 
                                     @include mobile {
                                         width: 32px;
                                         height: 32px;
+                                        margin-bottom: 16px;
                                     }
 
                                 }
@@ -169,6 +163,7 @@
             .cmp-container {
                 margin: 0px;
                 padding-bottom: 48px;
+                gap: 16px;
 
                 .teaser {
                     width: calc(100%);
@@ -177,12 +172,46 @@
                         background: var(--brand-orange-orange-50, #FFEFE4);
                         box-shadow: 0px 8px 16px 0px rgba(0, 96, 239, 0.05);
                         border: none;
+                       
 
 
                         @include mobile {
                             max-width: 100%;
-                            width: 100%;
+                            width: 99%;
 
+                        }
+                        .cmp-teaser__content{
+                            .cmp-teaser__pretitle{
+                                @include mobile{
+                                    color: $Aubergine;
+                                }
+                            }
+                            .cmp-teaser__title{
+                                margin-bottom: 15px;
+                                @include mobile {
+                                    margin-bottom: 12px;
+                                }
+                            }
+                            .cmp-teaser__description{
+                                p{
+
+                                    @include mobile{
+                                    line-height: 24px;
+                                    font-size: rem(16px);
+                                    color: $Aubergine;
+                                    }
+                                }
+                            }
+                        }
+                        .cmp-teaser__image{
+                            .cmp-image{
+                                .cmp-image__image{
+                                    margin-bottom: 24px;
+                                    @include mobile{
+                                        margin-bottom: 12px;
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -201,12 +230,14 @@
                 .title {
                     .cmp-title {
                         h1 {
-                            padding-top: 48px;
+                            
 
                             @include mobile {
                                 font-size: 24px;
-                                line-height: 38px;
-                                padding-top: 32px;
+                                line-height: 25.92px;
+                                width: 99%;
+                                margin-bottom: 32px;
+                               
                             }
                         }
                     }

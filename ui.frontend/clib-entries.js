@@ -39,7 +39,8 @@ const commonComponents = {
   customnavservices: SOURCE_ROOT + '/clientlibs/navigation/custom-nav-services/main.ts',
   taxcalcbanner: SOURCE_ROOT + '/clientlibs/toolsandcalculators/tax-calc-banner/main.ts',
   incometax:SOURCE_ROOT+'/clientlibs/tools-and-calculators/income-tax/main.ts',
-  allyouneedtoknow:SOURCE_ROOT+'/clientlibs/homepage/all-you-need-to-know/main.ts'
+  allyouneedtoknow:SOURCE_ROOT+'/clientlibs/homepage/all-you-need-to-know/main.ts',
+  proddeatailleftban: SOURCE_ROOT + '/clientlibs/product/details/prod-detailleft-ban/main.ts',
 
 }
 

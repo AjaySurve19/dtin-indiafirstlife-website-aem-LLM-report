@@ -97,14 +97,14 @@
                     padding-bottom: 56px;
 
                     li::before {
-                        content: '';
-                        position: absolute;
-                        background: url('/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg') center center no-repeat;
-                        width: 20px;
+                        background: url('/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg') 50% no-repeat;
+                        background-position: 50%;
+                        background-size: contain;
+                        content: "";
                         height: 20px;
-                        left: 0px;
-                        background-position: center;
-                        background-size: cover;
+                        left: 0;
+                        position: absolute;
+                        width: 20px;
                     }
 
                     li {
@@ -133,13 +133,14 @@
 
             .cmp-teaser__action-container {
                 display: flex;
-                width: 303px;
-                height: 48px;
-                padding: 0px 24px;
-                justify-content: center;
-                align-items: center;
-                border-radius: 100px;
-                background: $honorable-blue;
+                gap: 16px;
+                // width: 303px;
+                // height: 48px;
+                // padding: 0px 24px;
+                // justify-content: center;
+                // align-items: center;
+                // border-radius: 100px;
+                // background: $honorable-blue;
 
                 .cmp-teaser__action-link {
                     color: $primary-white;
@@ -147,6 +148,15 @@
                     font-size: rem(16px);
                     font-weight: map-get($font-weights, regular);
                     line-height: 19px;
+                    display: flex;
+                    width: 100%;
+                    max-width: 303px;
+                    min-height: 48px;
+                    padding: 0px 24px;
+                    justify-content: center;
+                    align-items: center;
+                    border-radius: 100px;
+                    background: $honorable-blue;
 
                     @include mobile {
                         font-size: 14px;
@@ -182,6 +192,7 @@
                 .cmp-image__image {
                     width: 100%;
                     max-width: 712px;
+                    max-height: 572px;
                 }
             }
         }
