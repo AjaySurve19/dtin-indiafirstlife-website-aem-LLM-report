@@ -57,6 +57,8 @@
           width: inherit;
           &::before {
             font-size: rem(32px);
+            width: 10px;
+            height: 10px;
             // color: #F4F3F4; //COMENTED BECAUSE DOTS WERE NOT VISIBLE
           }
         }
