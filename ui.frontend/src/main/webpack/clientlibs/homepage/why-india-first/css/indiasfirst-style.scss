@@ -7,6 +7,17 @@
     @include mobile {
         margin-bottom: 72px;
     }
+    .title-with-buttons{
+        .cmp-teaser__content{
+            .cmp-teaser__description{
+                p{
+                    img{
+                        cursor: pointer;
+                    }
+                }
+            }
+        }   
+    }
     .ifl-teaser-wrap{
         .cmp-container {
             display: flex;
