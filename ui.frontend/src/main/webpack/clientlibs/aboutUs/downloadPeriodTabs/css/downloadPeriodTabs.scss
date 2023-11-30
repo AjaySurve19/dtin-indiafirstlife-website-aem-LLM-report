@@ -13,7 +13,8 @@
       .cmp-tabs__tablist {
         display: flex;
         padding: 24px 0px;
-        align-items: flex-start;
+        // align-items: flex-start;
+        align-items: center;
         gap: 24px;
         align-self: stretch;
         justify-content: flex-start;
@@ -26,7 +27,7 @@
           align-items: center;
           gap: 8px;
           background: none;
-          color: #3b3939;
+          color: $Eclipse;
           font-family: $gotham-pro;
           font-size: rem(14px);
           font-weight: map-get($font-weights, regular);
@@ -87,11 +88,15 @@
             gap: 8px;
             background: none;
             border-radius: 0;
-            color: #3b3939;
+            color: $Eclipse;
             font-family: $gotham-pro;
             font-size: rem(16px);
             font-weight: map-get($font-weights, regular);
             line-height: 18.56px;
+            @include mobile{
+              font-size: rem(14px);
+              line-height: 16.24px;
+            }
 
             &.cmp-tabs__tab--active {
               display: flex;
@@ -107,6 +112,10 @@
               font-size: rem(16px);
               font-weight: map-get($font-weights, medium);
               line-height: 18.56px;
+              @include mobile{
+                font-size: rem(14px);
+                line-height: 16.24px;
+              }
 
               &::before {
                 display: none;
