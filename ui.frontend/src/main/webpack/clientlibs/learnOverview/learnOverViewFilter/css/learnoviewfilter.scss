@@ -2,12 +2,6 @@
 @import "../../../common/common-style/css/fonts";
 @import "../../../common/common-style/css/responsive";
 
-
-
-.learn-over-view-filter-cont.box-container {
-  padding: 0;
-}
-
 .learno-filter-main-container {
   width: 100%;
   border-radius: 32px;
@@ -25,12 +19,11 @@
     scroll-padding: 16px;
     height: 56px;
     margin-top: 26px;
-    border-radius: 0;
+    border-radius: 32px 0px 0px 32px;
   }
 
   .learno-tabs {
     scroll-snap-align: start;
-
     a {
       border-radius: 40px;
       padding: 8px 12px;
@@ -46,15 +39,19 @@
       &.active {
         background: $Pattens-blue;
         font-weight: map-get($font-weights, medium);
-
+        background: $Pattens-blue;
+        position: relative;
+        left: 0;
+        padding-left: 44px;
         &::before {
           content: url("/content/dam/ifliwebsite/icons/right-tab-arrow.png");
           height: 24px;
           width: 24px;
-          background: $Pattens-blue;
+          position: absolute;
+          left: 15px;
+        
         }
       }
-
       @include mobile {
         padding: 6px 12px;
         width: auto;
@@ -62,13 +59,11 @@
       }
     }
   }
-
   &::-webkit-scrollbar {
     @include mobile {
       display: none;
     }
   }
-
   @include mobile {
     display: flex;
     align-items: center;
@@ -77,12 +72,10 @@
 
 .topbanner {
   margin-top: 48px;
-
   @include mobile() {
     margin-top: 0;
   }
-
   &.learnbannerfilter {
-    padding: 0px;
+    padding-right: 0px;
   }
 }
