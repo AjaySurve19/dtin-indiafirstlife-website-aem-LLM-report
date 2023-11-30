@@ -106,6 +106,12 @@
       justify-content: center;
       align-items: center;
       background-size: cover;
+
+      @include mobile() {
+        width: 32px;
+        height: 32px;
+      }
+
     }
     .cmp-button__text {
       color: #221f20;
