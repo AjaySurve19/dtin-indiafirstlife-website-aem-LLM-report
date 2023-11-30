@@ -6,6 +6,10 @@
 .text {
   &.heading_text {
     margin-bottom: 24px;
+
+    // @include mobile() {
+    //   margin-bottom: 0;
+    // }
     .cmp-text {
       p {
         color: #221f20;
@@ -14,6 +18,12 @@
         font-style: normal;
         font-weight: map-get($font-weights, medium);
         line-height: 30.24px;
+
+        @include mobile() {
+          color: #000;
+          font-size: rem(20px);
+          line-height: 21.6px;
+        }
       }
     }
   }
@@ -27,6 +37,12 @@
         font-weight: map-get($font-weights, regular);
         line-height: 25.6px;
         letter-spacing: -0.3px;
+
+        @include mobile() {
+          color: #000;
+          font-size: rem(14px);
+          line-height: 20.72px;
+        }
       }
     }
   }

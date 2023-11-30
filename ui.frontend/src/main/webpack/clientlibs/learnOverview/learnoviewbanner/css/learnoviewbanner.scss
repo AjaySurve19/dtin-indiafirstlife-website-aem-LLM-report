@@ -3,6 +3,11 @@
 @import "../../../common/common-style/css/responsive";
 
 .learnoview-maincontainer {
+    &.box-container{
+        @include mobile{
+            padding: unset;
+        }
+    }
   > .cmp-container {
     display: flex;
     justify-content: space-between;
@@ -17,6 +22,7 @@
       width: 71%;
       @include mobile {
         width: 100%;
+        padding: 0 16px;
       }
 
       .cmp-container {
@@ -78,12 +84,13 @@
                   font-family: $gotham-pro;
                   font-size: rem(16px);
                   font-weight: 400;
-                  line-height: 24px;
+                //   line-height: 24px;
+                  line-height: 25.6px;
 
-                  @include mobile {
-                    font-size: rem(14px);
-                    line-height: 20.72px;
-                  }
+                //   @include mobile {
+                //     font-size: rem(14px);
+                //     line-height: 20.72px;
+                //   }
                 }
               }
             }
@@ -179,9 +186,9 @@
               max-width: 736px;
               width: 100%;
 
-              @include mobile {
-                display: none;
-              }
+            //   @include mobile {
+            //     display: none;
+            //   }
             }
           }
         }
@@ -196,7 +203,7 @@
 
             @include mobile {
               width: 100%;
-              display: none;
+              //display: none;
             }
           }
         }
@@ -308,6 +315,7 @@
             padding-left: 44px;
             border-radius: 8px;
             border: 0.4px solid var(--grays-gray-300, #b3b0b1);
+            
 
             &::placeholder {
               font-family: $gotham-pro;
@@ -335,6 +343,7 @@
             width: 193px;
             height: 48px;
             padding: 0px 24px;
+            cursor: pointer;
 
             @include mobile {
               width: 100%;

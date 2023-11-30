@@ -71,7 +71,7 @@
         color: $dark-blue;
         font-family: $gotham-pro;
         font-size: rem(14px);
-        font-weight: map-get($font-weights, medium);
+        font-weight: map-get($font-weights, bold);
         line-height: 16px;
         text-align: center;
         padding: 12px 16px;
@@ -107,6 +107,10 @@
       @include mobile {
         display: none;
       }
+      img {
+        max-width: 32px;
+        max-height: 32px;
+      }
     }
 
     p {
@@ -117,10 +121,7 @@
       letter-spacing: -0.32px;
     }
 
-    img {
-      max-width: 42px;
-      max-height: 42px;
-    }
+    
   }
 
   .kldc-body {
@@ -163,7 +164,7 @@
 
         @include mobile {
           max-height: 125px;
-          width: 100%;
+          width: 285px;
           object-fit: cover;
         }
 
@@ -274,6 +275,10 @@
         text-decoration: none;
         color: $Aubergine;
         margin-right: 10px;
+      }
+      img{
+        width: 32px;
+        height: 32px;
       }
     }
   }

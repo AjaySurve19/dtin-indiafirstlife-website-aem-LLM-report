@@ -1,0 +1,27 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+.income_tax_calc.container{
+        .rsip-container{
+            .income-tax-calcultor-container{
+                @include mobile{
+                    box-shadow: unset!important;
+                }
+                .income-tax-calcultor-container_cal-right{
+                    @include mobile{
+                        margin-top: -5px;
+                        border-radius: 8px;
+                    }
+
+                }
+            }
+
+        }
+
+    
+
+}
+body{
+    background: unset !important;
+}
+
