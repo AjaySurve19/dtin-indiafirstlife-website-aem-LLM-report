@@ -81,11 +81,8 @@
           background: none;
 
           .cmp-tabs__tab {
-            display: flex;
+            display: block;
             padding: 4px 0px 2px 0px;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
             background: none;
             border-radius: 0;
             color: $Eclipse;
@@ -99,11 +96,8 @@
             }
 
             &.cmp-tabs__tab--active {
-              display: flex;
+              display: block;
               padding: 4px 0px 2px 0px;
-              justify-content: center;
-              align-items: center;
-              gap: 8px;
               border-bottom: 2px solid $honorable-blue;
               background: none;
               border-radius: 0;
