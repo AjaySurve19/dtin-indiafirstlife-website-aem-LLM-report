@@ -44,7 +44,7 @@
         font-family: $gotham-pro;
         font-size: rem(14px);
         font-weight: map-get($font-weights, regular);
-        line-height: 16.24px;
+        line-height: 19.6px;
         letter-spacing: -0.2px;
 
         @include mobile() {
