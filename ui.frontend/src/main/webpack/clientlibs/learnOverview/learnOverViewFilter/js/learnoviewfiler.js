@@ -7,4 +7,19 @@ document.addEventListener('DOMContentLoaded', function () {
             this.classList.add('active');
         });
     });
+
+     let container = document.querySelectorAll('.learno-tabs');
+    for (const element of container) {
+
+        if (element) {
+            let x = element.querySelector("a").getAttribute("href");
+            if (x.startsWith("/in/en"))
+            {
+                x = x.replace("/in/en", "")
+            }
+            if (window.location.href.includes(x)) {
+                document.querySelector(".learno-filter-main-container").scrollLeft = element.offsetLeft;
+            }
+        }
+    }
 });
