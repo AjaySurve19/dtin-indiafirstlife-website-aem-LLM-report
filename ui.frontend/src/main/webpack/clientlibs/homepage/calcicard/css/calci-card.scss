@@ -12,22 +12,20 @@
         margin-bottom: 58px;
     }
     .ifl-title{
-        .cmp-title__text{
-            width: 85%;
-            margin-bottom: 0px;
-            color: $Aubergine;
-            font-family: $gotham-pro;
-            font-size: rem(32px);
-            font-weight: map-get($font-weights, medium);
-            line-height: 34.56px; /* 25.92px */
-            @include tab{
-                width: 75%;
-            }
-            @include mobile{
-                font-size: 24px;
-                width: 100%;
-                margin-bottom: 32px;
-            }
+        width: 85%;
+        margin-bottom: 0px;
+        color: $Aubergine;
+        font-family: $gotham-pro;
+        font-size: rem(32px);
+        font-weight: map-get($font-weights, medium);
+        line-height: 34.56px; /* 25.92px */
+        @include tab{
+            width: 75%;
+        }
+        @include mobile{
+            font-size: 24px;
+            width: 100%;
+            margin-bottom: 32px;
         }
     }
     >.cmp-container{
@@ -130,8 +128,8 @@
                             margin-bottom: 17px;
                         }
                         .cmp-image__image{
-                            width: 40px;
-                            height: 40px;
+                            width: 32px;
+                            height: 32px;
                         }
                     }
                     &__content{
@@ -163,7 +161,7 @@
                             line-height: 19.6px;
                             margin-bottom: 20px;
                             @include mobile{
-                                font-size: rem(12px);
+                                font-size: rem(14px);
                                 line-height: 16px;
                                 margin-bottom: 9px;
                             }
@@ -206,6 +204,8 @@
 
         li.slick-active button:before {
             background: #F26522;
+            height: 10px;
+            width: 10px;
             content: "";
 
         }
@@ -214,12 +214,14 @@
             width: 10px;
             height: 10px;
             button{
+                height: 0px;
+                width: 0px;
             &:before {
             background: #D0D0D0;
             border-radius: 50%;
             content: "";
-            width: 10px;
-            height: 10px;
+            width: 8px;
+            height: 8px;
             }
             }
 
