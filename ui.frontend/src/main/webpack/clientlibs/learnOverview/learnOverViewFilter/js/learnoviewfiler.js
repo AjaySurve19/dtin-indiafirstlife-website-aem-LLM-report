@@ -12,13 +12,14 @@ document.addEventListener('DOMContentLoaded', function () {
     for (const element of container) {
 
         if (element) {
-            let x = element.querySelector("a").getAttribute("href");
-            if (x.startsWith("/in/en"))
-            {
-                x = x.replace("/in/en", "")
-            }
-            if (window.location.href.includes(x)) {
-                document.querySelector(".learno-filter-main-container").scrollLeft = element.offsetLeft;
+            if (element.querySelector("a").hasAttribute("href")) {
+                let x = element.querySelector("a").getAttribute("href");
+                if (x.startsWith("/in/en")) {
+                    x = x.replace("/in/en", "")
+                }
+                if (window.location.href.includes(x)) {
+                    document.querySelector(".learno-filter-main-container").scrollLeft = element.offsetLeft;
+                }
             }
         }
     }
