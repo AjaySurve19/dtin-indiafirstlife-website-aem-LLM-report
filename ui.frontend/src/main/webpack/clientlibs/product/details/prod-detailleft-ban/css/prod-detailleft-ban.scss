@@ -7,6 +7,15 @@
 .banner {
     .cmp-container {
         gap: unset;
+        .banner__right {
+            height: 100%;
+            @include tab {
+                height: unset;
+            }
+            @include mobile {
+                height: unset;
+            }
+        }
         .banner__right .slick-dots {
             display: none;
         }
@@ -16,13 +25,14 @@
 
             @include mobile {
                 width: 100%;
+                margin-top: 20px;
             }
 
 
             >.cmp-container {
                 display: flex;
                 flex-direction: column;
-                gap: 135px;
+                gap: 109px;;
 
                 @include mobile {
                     gap: 32px;
@@ -98,6 +108,8 @@
                                             @include mobile {
                                                 font-size: rem(14px);
                                                 line-height: 16px;
+                                                width: 163.8px;
+                                                height: 40px;
                                             }
 
                                         }
@@ -121,6 +133,8 @@
                                             @include mobile {
                                                 font-size: rem(14px);
                                                 line-height: 16px;
+                                                width: 163.8px;
+                                                height: 40px;
                                             }
                                         }
                                     }
@@ -177,7 +191,9 @@
                                 &:before {
                                     content: url(/content/dam/ifliwebsite/icons/left-arrow-bluebtn.svg);
                                     opacity: unset;
-
+                                    display: block;
+                                    width: 40px;
+                                    height: 40px;
                                 }
                                 
                             }
@@ -191,8 +207,9 @@
                                 &:before {
                                     content: url(/content/dam/ifliwebsite/icons/right-arrow-btn.png);
                                     opacity: unset;
-
-
+                                    display: block;
+                                    width: 40px;
+                                    height: 40px;
                                 }
                             }
                     

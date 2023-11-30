@@ -448,7 +448,7 @@
                         }
                         p{
                             margin: 0px;
-                            color: #2F2F1C; //
+                            color: $Aubergine; //
                             font-family: $gotham-pro;
                             font-size: rem(32px);
                             font-style: normal;
@@ -473,8 +473,9 @@
                     }
                     &__action-link{
                         display: flex;
-                        min-width: 158px;
-                        padding: 12px 16px;
+                        min-width: 109px;
+                        height: 40px;
+                        padding: 12px 24px;
                         justify-content: center;
                         align-items: center;
                         border-radius: 24px;
