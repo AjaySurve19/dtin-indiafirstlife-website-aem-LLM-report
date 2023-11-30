@@ -40,24 +40,24 @@
       }
 
       li {
-        display: flex;
-        flex-direction: row-reverse;
+        // display: flex;
+        // flex-direction: row-reverse;
         padding: 8px 24px 8px 0px;
-        align-items: center;
-        gap: 16px;
+        // align-items: center;
+        // gap: 16px;
         border-radius: 16px;
         opacity: 0.9;
 
-        &::before {
-          display: inline-flex;
-          align-items: center;
-          // background: url("/content/dam/ifliwebsite/icons/arrow-right-circle.svg");
-          // width: 24px;
-          // height: 24px;
-          content: url("/content/dam/ifliwebsite/icons/arrow-right-circle.svg");
-          // background-size: 24px 24px;
-          // background-repeat: no-repeat;
-        }
+        // &::before {
+        //   // display: inline-flex;
+        //   // align-items: center;
+        //   // background: url("/content/dam/ifliwebsite/icons/arrow-right-circle.svg");
+        //   // width: 24px;
+        //   // height: 24px;
+        //   content: url("/content/dam/ifliwebsite/icons/arrow-right-circle.svg");
+        //   // background-size: 24px 24px;
+        //   // background-repeat: no-repeat;
+        // }
 
         .list_text {
           color: $yankees-blue;
@@ -65,8 +65,12 @@
           font-size: rem(16px);
           font-weight: map-get($font-weights, medium);
           line-height: 18.56px;
-          max-width: 208px;
+          max-width: 248px;
           width: max-content;
+          display: flex;
+          flex-direction: row-reverse;
+          align-items: center;
+          gap: 16px;
 
           @include mobile() {
             color: $yankees-blue;
@@ -74,14 +78,54 @@
             font-size: rem(14px);
             font-weight: map-get($font-weights, medium);
             line-height: 16.24px;
+            max-width: none;
+            width: 100%;
+            justify-content: space-between;
+          }
+          &::before {
+            content: "";
+            min-width: 24px;
+            min-height: 24px;
+            background: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png") center/cover;
           }
         }
 
         @include mobile() {
           width: 100%;
-          justify-content: space-between;
+        //   justify-content: space-between;
           padding-left: 0;
           padding-right: 0;
+        }
+        a{
+          text-decoration: none;
+          color: $yankees-blue;
+          font-family: $gotham-pro;
+          font-size: rem(16px);
+          font-weight: map-get($font-weights, medium);
+          line-height: 18.56px;
+          max-width: 248px;
+          width: max-content;
+          display: flex;
+          flex-direction: row-reverse;
+          align-items: center;
+          gap: 16px;
+          
+          @include mobile() {
+            color: $yankees-blue;
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-weight: map-get($font-weights, medium);
+            line-height: 16.24px;
+            max-width: none;
+            width: 100%;
+            justify-content: space-between;
+        }
+          &::before {
+            content: "";
+            min-width: 24px;
+            min-height: 24px;
+            background: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png") center/cover;
+          }
         }
       }
     }

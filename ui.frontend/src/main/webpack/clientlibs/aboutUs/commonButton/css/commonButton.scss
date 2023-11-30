@@ -124,17 +124,19 @@
     }
   }
 }
-
-.full-width_btn {
-  @include mobile() {
-    max-width: 100%;
+.button_fullwidth-mob{
+  @include mobile{
+    max-width: unset;
     width: 100%;
   }
-  .cmp-button {
-    @include mobile() {
-      max-width: 100%;
+  .cmp-button{
+    @include mobile{
+      max-width: unset;
       width: 100%;
     }
-
+    .cmp-button__text{
+      font-size: rem(16px);
+      line-height: 18.56px;
+    }
   }
 }
