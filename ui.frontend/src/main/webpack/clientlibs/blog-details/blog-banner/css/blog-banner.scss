@@ -82,6 +82,52 @@
             }
         }
 
+        .insurance-type {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding-top: 8px;
+            padding-bottom: 8px;
+            @include tab{
+                padding-top: 0px;
+                padding-bottom: 0px;
+            }
+
+            .cmp-container {
+                display: flex;
+                align-items: flex-start;
+                gap: 8px;
+
+                .teaser {
+                    .cmp-teaser {
+                        display: flex;
+                        padding: 4px 12px;
+                        align-items: center;
+                        gap: 8px;
+                        border-radius: 24px;
+                        background: #F4F3F4;
+                        flex-direction: row-reverse;
+
+                        &__pretitle {
+                            color: $honorable-blue;
+                            font-family: $gotham-pro;
+                            font-size: rem(14px);
+                            font-style: normal;
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 19.6px;
+                            letter-spacing: -0.2px;
+                        }
+
+                        .cmp-image__image{
+                            width: 20px;
+                            height: 20px;
+                        }
+                    }
+                }
+            }
+
+        }
+
         .blog-banner__details {
             .cmp-text {
                 display: flex;
