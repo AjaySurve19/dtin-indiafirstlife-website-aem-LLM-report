@@ -310,11 +310,16 @@
         align-items: center;
 
         .d-flex_container {
+          margin-top: 40px;
           .cmp-container {
             display: flex;
             align-items: center;
             justify-content: flex-start;
             gap: 16px;
+
+            .cmp-container {
+              display: unset;
+            }
           }
         }
 
@@ -339,7 +344,7 @@
         }
         .tnc_text {
           .cmp-text {
-            margin-top: 107.5px;
+            margin-top: 50px;
 
             @include mobile() {
               display: none;
