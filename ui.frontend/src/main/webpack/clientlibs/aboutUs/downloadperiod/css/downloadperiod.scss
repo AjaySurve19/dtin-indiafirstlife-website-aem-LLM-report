@@ -8,22 +8,23 @@
   flex-direction: column;
   row-gap: 40px;
   padding: 23px 0 46px 0;
-
+  
   @include mobile() {
     padding: 0;
+    row-gap: 24px;
   }
 
   .upperLayer_flex {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    @include mobile() {
-      flex-direction: column-reverse;
+    
+    @include tab() {
+      flex-direction: column;
       row-gap: 24px;
     }
-    @include tab() {
-      flex-direction: column-reverse;
+    @include mobile() {
+      flex-direction: column;
       row-gap: 24px;
     }
 
@@ -43,7 +44,7 @@
         font-family: $gotham-pro;
         font-size: rem(14px);
         font-weight: map-get($font-weights, regular);
-        line-height: 16.24px;
+        line-height: 19.6px;
         letter-spacing: -0.2px;
 
         @include mobile() {
@@ -220,6 +221,7 @@
 
     @include mobile() {
       flex-direction: column;
+      gap: 16px;
     }
 
     .pdfCards {
