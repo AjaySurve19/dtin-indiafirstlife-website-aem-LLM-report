@@ -156,3 +156,11 @@
         }  
     }   
 }
+
+.banner-top-margin{
+    margin-top: 20px;
+
+    @include tab{
+        margin-top: 10px;
+    }
+}
