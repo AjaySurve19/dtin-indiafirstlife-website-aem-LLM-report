@@ -82,6 +82,7 @@
           background: #fff;
           gap: 8px;
           width: 400px;
+          max-height: 44px;
 
           @include mobile() {
             width: 100%;
