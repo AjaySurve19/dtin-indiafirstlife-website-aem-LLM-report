@@ -2,3 +2,66 @@
 @import "../../../common/common-style/css/color";
 @import "../../../common/common-style/css/fonts";
 @import "../../../common/common-style/css/responsive";
+
+.podcast_details-wrapper {
+  padding: 32px 0 64px 0;
+  .podcast_details-title {
+    margin-bottom: 23.85px;
+
+    @include mobile() {
+      margin: 0;
+    }
+
+    h2 {
+      color: $honorable-blue;
+      font-family: $gotham-pro;
+      font-size: rem(32px);
+      font-weight: map-get($font-weights, medium);
+      line-height: 34.56px;
+
+      @include mobile() {
+        font-size: rem(20px);
+        line-height: 21.6px;
+      }
+    }
+  }
+
+  .podcast_details-flex {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    @include mobile() {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .podcast_details-leftContainer {
+      max-width: 49.22%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 32px;
+
+      @include mobile() {
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+      }
+    }
+
+    .podcast_details-rightContainer {
+      max-width: 50.78%;
+      width: 100%;
+
+      @include mobile() {
+        max-width: 100%;
+      }
+    }
+  }
+}
