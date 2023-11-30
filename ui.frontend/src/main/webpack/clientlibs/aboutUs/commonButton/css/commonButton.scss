@@ -45,6 +45,7 @@
 
 .button_withBg {
   max-width: max-content;
+
   .cmp-button {
     display: flex;
     height: 48px;
@@ -84,6 +85,7 @@
 }
 
 .button_withIcon {
+  width: max-content;
   .cmp-button {
     display: flex;
     justify-content: center;

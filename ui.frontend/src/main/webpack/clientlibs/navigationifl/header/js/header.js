@@ -1,4 +1,4 @@
-var header = document.querySelector('.header_container');
+/* var header = document.querySelector('.header_container');
 
 window.onscroll = function () {
   if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
@@ -8,7 +8,7 @@ window.onscroll = function () {
     header.classList.add('header_relative');
     header.classList.remove('header_fixed');
   }
-};
+}; */
 
 var dropdown = document.querySelectorAll(".dropdown_container");
 if (dropdown.length > 0) {

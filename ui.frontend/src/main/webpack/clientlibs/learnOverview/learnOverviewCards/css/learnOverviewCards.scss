@@ -11,7 +11,7 @@
   gap: 24px;
   background: #fff;
 
-  @include tab() {
+  @include tab() { 
     padding: 24px;
   }
 
@@ -29,6 +29,8 @@
     justify-content: space-between;
 
     .learnOverview__cards_title {
+      max-width: 78%;
+      width: 100%;
       h2 {
         color: #260900;
         font-family: $gotham-pro;

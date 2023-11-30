@@ -106,12 +106,12 @@
                                 font-size: rem(20px);
                                 font-weight: map-get($font-weights, medium);
                                 line-height: 23.2px;
-                                margin-bottom: 16px;
+                                margin-bottom: 24px;
 
                                 @include mobile {
                                     font-size: rem(16px);
                                     line-height: 22px;
-                                    margin-bottom: 4px;
+                                    margin-bottom: 12px;
 
 
                                 }
@@ -139,15 +139,20 @@
 
                         .cmp-teaser__image {
                             .cmp-image {
+                                width: 100%;
+                                margin-bottom: 16px;
+
+                                @include mobile {
+                                    margin-bottom: 12px;
+                                }
+
                                 .cmp-image__image {
                                     width: 40px;
                                     height: 40px;
-                                    margin-bottom: 16px;
 
                                     @include mobile {
                                         width: 32px;
                                         height: 32px;
-                                        margin-bottom: 12px;
                                     }
 
                                 }

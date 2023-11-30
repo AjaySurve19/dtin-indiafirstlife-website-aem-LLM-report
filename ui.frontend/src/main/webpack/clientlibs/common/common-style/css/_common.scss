@@ -108,6 +108,10 @@
                     @include mobile{
                         display: none;
                     }
+                    img {
+                        width: 32px;
+                        height: 32px;
+                      }
                 }
             }
         }
@@ -151,4 +155,12 @@
             } 
         }  
     }   
+}
+
+.banner-top-margin{
+    margin-top: 20px;
+
+    @include tab{
+        margin-top: 10px;
+    }
 }

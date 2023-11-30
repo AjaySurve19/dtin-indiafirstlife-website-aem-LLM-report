@@ -183,12 +183,12 @@
         .image {
           .cmp-image {
             img {
-              max-width: 756px;
+              max-width: 736px;
               width: 100%;
 
-              @include mobile {
-                display: none;
-              }
+            //   @include mobile {
+            //     display: none;
+            //   }
             }
           }
         }
@@ -203,7 +203,7 @@
 
             @include mobile {
               width: 100%;
-              display: none;
+              //display: none;
             }
           }
         }
@@ -315,6 +315,7 @@
             padding-left: 44px;
             border-radius: 8px;
             border: 0.4px solid var(--grays-gray-300, #b3b0b1);
+            
 
             &::placeholder {
               font-family: $gotham-pro;
@@ -342,6 +343,7 @@
             width: 193px;
             height: 48px;
             padding: 0px 24px;
+            cursor: pointer;
 
             @include mobile {
               width: 100%;
