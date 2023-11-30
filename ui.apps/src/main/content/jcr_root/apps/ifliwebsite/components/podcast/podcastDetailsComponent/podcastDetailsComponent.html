@@ -7,7 +7,14 @@
     <div class="podcast_details-flex">
         <div class="podcast_details-leftContainer">
             <div class="podcast_thumbnail">
-                <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast thumbnail">
+                <!-- <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast thumbnail"> -->
+                <picture>
+                    <source media="(max-width: 768px)"
+                        srcset="/content/dam/ifliwebsite/product-images/podcast-thumbnail-mobile.png">
+                    <source media="(max-width: 767px)"
+                        srcset="/content/dam/ifliwebsite/product-images/podcast-thumbnail-mobile.png">
+                    <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast-thumbnail">
+                </picture>
             </div>
             <div class="podcast_audio audio audio-player">
                 <div class="loading">
@@ -50,7 +57,43 @@
             </div>
         </div>
         <div class="podcast_details-rightContainer">
-            <h2>contenet</h2>
+            <div class="podcast_details-right_title">
+                <h2>Previous Episode</h2>
+            </div>
+            <div class="previous_podcast-wrapper">
+                <div class="podcast_card">
+                    <!-- <picture>
+                        <source media="(min-width: 768px)"
+                            srcset="/content/dam/ifliwebsite/product-images/podcast-thumbnail-mobile.png">
+                        <source media="(max-width: 767px)"
+                            srcset="/content/dam/ifliwebsite/product-images/podcast-thumbnail-mobile.png">
+                        <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png"
+                            alt="podcast-thumbnail">
+                    </picture> -->
+                    <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast-thumbnail">
+                    <div class="podcast_card-content">
+                        <span class="podcast_id">Episode #12</span>
+                        <p class="podcast_title">Factors to consider before buying Life Insurance</p>
+                        <p class="podcast_desc">Munish Bhardwaj • 22 Aug 2023 • 397 Views</p>
+                    </div>
+                </div>
+                <div class="podcast_card">
+                    <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast-thumbnail">
+                    <div class="podcast_card-content">
+                        <span class="podcast_id">Episode #12</span>
+                        <p class="podcast_title">Factors to consider before buying Life Insurance</p>
+                        <p class="podcast_desc">Munish Bhardwaj • 22 Aug 2023 • 397 Views</p>
+                    </div>
+                </div>
+                <div class="podcast_card">
+                    <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast-thumbnail">
+                    <div class="podcast_card-content">
+                        <span class="podcast_id">Episode #12</span>
+                        <p class="podcast_title">Factors to consider before buying Life Insurance</p>
+                        <p class="podcast_desc">Munish Bhardwaj • 22 Aug 2023 • 397 Views</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 

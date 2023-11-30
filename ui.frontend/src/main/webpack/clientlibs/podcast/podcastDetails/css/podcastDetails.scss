@@ -5,11 +5,16 @@
 
 .podcast_details-wrapper {
   padding: 32px 0 64px 0;
+
+  @include mobile() {
+    padding: 32px 16px;
+  }
+
   .podcast_details-title {
     margin-bottom: 23.85px;
 
     @include mobile() {
-      margin: 0;
+      margin-bottom: 16px;
     }
 
     h2 {
@@ -28,14 +33,14 @@
 
   .podcast_details-flex {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 24px;
 
     @include mobile() {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 32px;
+      gap: 0;
     }
 
     .podcast_details-leftContainer {
@@ -51,7 +56,9 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 24px;
+        gap: 16px;
+        padding-bottom: 32px;
+        border-bottom: 1px solid #dedcdd;
       }
 
       .audio.audio-player {
@@ -64,6 +71,13 @@
         gap: 16px;
         border-radius: 8px;
         border: 1px solid #19417a;
+
+        @include mobile() {
+          padding: 8.739px;
+          // justify-content: space-between;
+          // align-items: center;
+        }
+
         .play-pause-btn {
           display: none;
           cursor: pointer;
@@ -103,16 +117,24 @@
           }
         }
         .controls {
-          color: #221f20;
-          font-family: $gotham-pro;
-          font-size: rem(12px);
-          font-weight: map-get($font-weights, bold);
-          line-height: 16px;
-          letter-spacing: -0.1px;
           display: flex;
           justify-content: space-between;
           align-items: center;
           flex-grow: 1;
+          span {
+            color: #221f20;
+            font-family: $gotham-pro;
+            font-size: rem(12px);
+            font-weight: map-get($font-weights, bold);
+            line-height: 16px;
+            letter-spacing: -0.1px;
+
+            @include mobile() {
+              font-size: rem(8px);
+              line-height: 8.739px;
+              letter-spacing: -0.055px;
+            }
+          }
           .slider {
             margin-left: 16px;
             margin-right: 41px;
@@ -228,6 +250,87 @@
 
       @include mobile() {
         max-width: 100%;
+        padding-top: 32px;
+      }
+
+      .podcast_details-right_title h2 {
+        color: #260900;
+        font-family: $gotham-pro;
+        font-size: rem(24px);
+        font-weight: map-get($font-weights, medium);
+        line-height: 25.92px;
+
+        @include mobile() {
+          color: #221f20;
+          font-size: rem(24px);
+        }
+      }
+
+      .previous_podcast-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        margin-top: 16px;
+
+        .podcast_card {
+          display: flex;
+          align-items: flex-start;
+          gap: 30.619px;
+
+          img {
+            width: 193px;
+            height: 120px;
+
+            @include mobile() {
+              width: 124px;
+              height: 96px;
+            }
+          }
+
+          .podcast_card-content {
+            .podcast_id {
+              color: #19417a;
+              font-family: $gotham-pro;
+              font-size: rem(16px);
+              font-weight: map-get($font-weights, medium);
+              line-height: 18.56px;
+              letter-spacing: -0.2px;
+
+              @include mobile() {
+                font-size: rem(14px);
+                line-height: 16.24px;
+              }
+            }
+            .podcast_title {
+              color: #221f20;
+              font-family: $gotham-pro;
+              font-size: rem(14px);
+              font-weight: map-get($font-weights, medium);
+              line-height: 16.24px;
+              letter-spacing: -0.2px;
+              margin-top: 4px;
+              margin-bottom: 7.65px;
+
+              @include mobile() {
+                margin-top: 8px;
+                font-size: rem(14px);
+              }
+            }
+            .podcast_desc {
+              color: #757172;
+              font-family: $gotham-pro;
+              font-size: rem(12px);
+              font-weight: map-get($font-weights, regular);
+              line-height: 16px;
+              letter-spacing: -0.1px;
+
+              @include mobile() {
+                font-size: rem(12px);
+              }
+            }
+          }
+        }
       }
     }
   }
