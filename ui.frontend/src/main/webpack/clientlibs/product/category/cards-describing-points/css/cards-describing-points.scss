@@ -34,15 +34,28 @@
             flex-wrap: wrap;
             gap: 24px;
 
-            .slick-slide{
-                width: initial;
+            @include mobile {
+                margin-bottom: 74px;
+                margin-right: -16px;
             }
-             .card-data {
+            .slick-track{
+                @include mobile{
+                    width: 2000px !important;
+                }
+            }
+
+            .slick-slide {
+                width: initial !important;
+            }
+
+            .card-data {
                 width: 32%;
 
                 @include mobile {
                     // width: 60%;
                     width: 100%;
+                    max-width: 226px;
+                    margin-right: 8px;
                 }
 
                 .cmp-teaser {
@@ -63,7 +76,8 @@
 
                     @include mobile {
                         padding: 24px 16px;
-                        min-height: 239px;
+                        min-height: 232px;
+                        min-width: 226px;
                         margin-right: 8px;
                     }
 
@@ -124,7 +138,9 @@
                     // margin-top: 16px;
                     display: flex;
                     justify-content: center;
+                    align-items: center;
                     gap: 16px;
+                    bottom: -32px;
                 }
 
                 li {

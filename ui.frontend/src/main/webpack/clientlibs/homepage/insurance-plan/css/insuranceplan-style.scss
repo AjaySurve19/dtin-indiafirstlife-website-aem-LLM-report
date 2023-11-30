@@ -209,10 +209,13 @@
                 background: rgba(102, 169, 228, 0.20);
                 font-family: $gotham-pro;
                 font-size: rem(14px);
-                font-style: normal;
                 font-weight: map-get($font-weights, medium);
                 line-height: normal;
                 padding: 7px 15px;
+
+                @include mobile {
+                    color: var(--semantics-red-500, #FF5252);
+                }
             }
         }
 
@@ -240,6 +243,7 @@
 
                     @include mobile {
                         line-height: 20px;
+                        // color: var(--semantics-red-500, #FF5252);
                     }
                 }
             }
@@ -352,15 +356,15 @@
                 p {
 
                     a {
-                        color: #00427E;
+                        color: $yankees-blue;
                         padding: 16px 20px;
-                        border-radius: 120px;
+                        border-radius: 100px;
                         font-family: $gotham-pro;
                         font-size: rem(16px);
                         font-style: normal;
                         font-weight: map-get($font-weights, medium);
                         line-height: 18px;
-                        border: 1px solid;
+                        border: 0.4px solid var(--grays-gray-600, #757172);
                         display: flex;
                         justify-content: center;
                         text-align: center;

@@ -108,6 +108,7 @@ const cliArray = [
   { name: "taxcalcbanner", module: "toolsandcalculators" },
   { name: "podcastDetails", module: "podcast" },
   { name: "incometax", module: "toolsandcalculators" },
+  { name: "allyouneedtoknow", module: "homepage" },
   { name: "proddeatailleftban", module: "product" },
 
 
