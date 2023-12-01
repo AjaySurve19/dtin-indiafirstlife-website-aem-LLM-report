@@ -84,13 +84,12 @@
                   font-family: $gotham-pro;
                   font-size: rem(16px);
                   font-weight: 400;
-                  // line-height: 24px;
                   line-height: 25.6px;
 
-                  // @include mobile {
-                  //   font-size: rem(14px);
-                  //   line-height: 20.72px;
-                  // }
+                  @include mobile {
+                    font-size: rem(14px);
+                    line-height: 20.72px;
+                  }
                 }
               }
             }
