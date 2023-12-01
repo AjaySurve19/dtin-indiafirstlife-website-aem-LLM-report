@@ -4,6 +4,9 @@
 
 .learn-over-view-filter-cont.box-container {
   padding: 0;
+  position: sticky;
+  top: 111px;
+  z-index: 2;
 }
 
 .learno-filter-main-container {

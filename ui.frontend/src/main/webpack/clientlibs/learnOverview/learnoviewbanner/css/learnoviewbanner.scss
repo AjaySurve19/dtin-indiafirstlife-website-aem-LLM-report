@@ -11,7 +11,7 @@
   > .cmp-container {
     display: flex;
     justify-content: space-between;
-    gap: 24px;
+    gap: 48px;
 
     @include mobile {
       flex-direction: column-reverse;
@@ -82,7 +82,7 @@
                 p {
                   color: $Aubergine;
                   font-family: $gotham-pro;
-                  font-size: rem(18px);
+                  font-size: rem(16px);
                   font-weight: 400;
                   // line-height: 24px;
                   line-height: 25.6px;
