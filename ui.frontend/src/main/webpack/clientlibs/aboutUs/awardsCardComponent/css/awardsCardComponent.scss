@@ -66,6 +66,9 @@
           button {
             &::before {
               color: $pumpkin;
+              font-size: rem(32px);
+              height: 10px;
+              width: 10px;
             }
           }
         }
