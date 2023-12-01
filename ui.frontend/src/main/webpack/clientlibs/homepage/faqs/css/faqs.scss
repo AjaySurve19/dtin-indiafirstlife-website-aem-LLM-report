@@ -27,6 +27,7 @@
                 font-size: rem(32px);
                 font-weight: map-get($font-weights, medium); //given: regular(400)
                 line-height: 34.56px; /*108%*/
+                max-width: 78%;
                 @include  mobile{
                     // text-align: center;
                     font-size: rem(24px);
@@ -342,11 +343,12 @@
                 letter-spacing: -0.2px;
                 &::after{
                     content: "";
-                    background: url('/content/dam/ifliwebsite/icons/arrow-button-right-mobile.png');
+                    background: url('/content/dam/ifliwebsite/icons/arrow-right-circle-icons.svg');
                     // position: absolute;
                     display: block;
                     width: 32px;
                     height: 32px;
+                    background-size: cover;
                     background-position: center;
                     background-repeat: no-repeat;
                     margin-left: 10px;

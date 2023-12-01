@@ -601,6 +601,11 @@
                             .cmp-image__image {
                                 width: 42px;
                                 height: 42px;
+
+                                @include mobile {
+                                    width: 32px;
+                                    height: 32px;
+                                }
                             }
                         }
                     }
