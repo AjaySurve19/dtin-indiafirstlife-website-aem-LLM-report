@@ -49,6 +49,13 @@
                     line-height: 30px;
                     font-size: 28px;
                 }
+                .cmp-title{
+                    .cmp-title__text{
+                        @include mobile{
+                            line-height: 46.4px;
+                        }
+                    }
+                }
             }
         }
 
@@ -127,6 +134,7 @@
             }
 
         }
+
 
         .blog-banner__details {
             .cmp-text {

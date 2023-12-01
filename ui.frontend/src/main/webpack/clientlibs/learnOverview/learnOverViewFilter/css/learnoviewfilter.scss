@@ -2,10 +2,11 @@
 @import "../../../common/common-style/css/fonts";
 @import "../../../common/common-style/css/responsive";
 
-
-
 .learn-over-view-filter-cont.box-container {
   padding: 0;
+  position: sticky;
+  top: 111px;
+  z-index: 2;
 }
 
 .learno-filter-main-container {
@@ -25,6 +26,7 @@
     scroll-padding: 16px;
     height: 56px;
     margin-top: 26px;
+    // border-radius: 32px 0px 0px 32px;
     border-radius: 0;
   }
 
@@ -46,12 +48,17 @@
       &.active {
         background: $Pattens-blue;
         font-weight: map-get($font-weights, medium);
+        background: $Pattens-blue;
+        position: relative;
+        left: 0;
+        padding-left: 44px;
 
         &::before {
           content: url("/content/dam/ifliwebsite/icons/right-tab-arrow.png");
           height: 24px;
           width: 24px;
-          background: $Pattens-blue;
+          position: absolute;
+          left: 15px;
         }
       }
 
@@ -75,6 +82,20 @@
   }
 }
 
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+
+  /* Safari and Chrome */
+  .learno-filter-main-container {
+    display: -webkit-box;
+  }
+
+  /* Safari only override */
+  ::i-block-chrome,
+  .learno-filter-main-container {
+    display: -webkit-box;
+  }
+}
+
 .topbanner {
   margin-top: 48px;
 
@@ -83,6 +104,7 @@
   }
 
   &.learnbannerfilter {
-    padding: 0px;
+    // padding-right: 0px;
+    padding: 0;
   }
 }
