@@ -250,12 +250,14 @@
                     .cmp-teaser__content {
                         .cmp-teaser__title {
                             margin-bottom: 12px;
+                            color: #221F20;
+                            font-family: $gotham-pro;
+                            font-size: rem(24px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 25.92px;
 
                             @include mobile() {
-                                color: #221F20;
-                                font-family: $gotham-pro;
                                 font-size: rem(20px);
-                                font-weight: map-get($font-weights, medium);
                                 line-height: 21.6px;
                                 margin-bottom: 12px;
                             }
@@ -263,6 +265,12 @@
                         .cmp-teaser__description {
                             p {
                                 margin-bottom: 0;
+                                color: #4D4B4C;
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 19.6px;
+                                letter-spacing: -0.2px;
 
                                 @include mobile() {
                                     color: #4D4B4C;
