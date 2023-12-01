@@ -8,7 +8,7 @@
   flex-direction: column;
   row-gap: 40px;
   padding: 23px 0 46px 0;
-  
+
   @include mobile() {
     padding: 0;
     row-gap: 24px;
@@ -18,7 +18,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    
+
     @include tab() {
       flex-direction: column;
       row-gap: 24px;
@@ -157,6 +157,10 @@
       justify-content: center;
       gap: 24px;
 
+      @include mobile() {
+        width: 100%;
+      }
+
       .input_wrapper {
         display: flex;
         max-width: 194px;
@@ -235,6 +239,43 @@
 
             @include mobile() {
               width: 100%;
+            }
+
+            .dropdown_wrap {
+              .selectedText {
+                color: #221f20;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 16.24px;
+                letter-spacing: -0.2px;
+              }
+
+              .dropdown-content {
+                top: 48px;
+                padding: 8px 0px;
+                flex-direction: column;
+                align-items: flex-start;
+                align-self: stretch;
+                border-radius: 8px;
+                border: 1px solid rgba(0, 0, 0, 0.1);
+                background: #fff;
+
+                li {
+                  display: flex;
+                  height: 48px;
+                  padding: 12px 16px;
+                  align-items: center;
+                  gap: 12px;
+                  align-self: stretch;
+                  color: #221f20;
+                  font-family: $gotham-pro;
+                  font-size: rem(16px);
+                  font-weight: map-get($font-weights, regular);
+                  line-height: 25.6px;
+                  letter-spacing: -0.3px;
+                }
+              }
             }
           }
         }

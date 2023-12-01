@@ -27,6 +27,7 @@
                 font-size: 24px;
                 width: 100%;
                 margin-bottom: 32px;
+                line-height: 25.92px;
             }
         }
     }
@@ -234,6 +235,71 @@
             }
 
 
+        }
+    }
+
+    &.calci-card-spacing-section {
+        .teaser {
+            &.calci-card {
+
+                @include mobile() {
+                    padding: 24px 16px;
+                }
+
+                .cmp-teaser {
+                    .cmp-teaser__content {
+                        .cmp-teaser__title {
+                            margin-bottom: 12px;
+
+                            @include mobile() {
+                                color: #221F20;
+                                font-family: $gotham-pro;
+                                font-size: rem(20px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 21.6px;
+                                margin-bottom: 12px;
+                            }
+                        }
+                        .cmp-teaser__description {
+                            p {
+                                margin-bottom: 0;
+
+                                @include mobile() {
+                                    color: #4D4B4C;
+                                    font-family: $gotham-pro;
+                                    font-size: rem(14px);
+                                    font-weight: map-get($font-weights, regular);
+                                    line-height: 19.1px;
+                                    letter-spacing: -0.2px;
+                                    margin-bottom: 0;
+                                }
+                            }
+                        }
+                    }
+                    .cmp-teaser__image {
+                        width: 48px;
+                        height: 48px;
+
+                        @include mobile() {
+                            width: 32px;
+                            height: 32px;
+                            margin-bottom: 24px;
+                        }
+
+                        .cmp-image {
+                            img {
+                                width: 48px;
+                                height: 48px;
+
+                                @include mobile() {
+                                    width: 32px;
+                                    height: 32px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
