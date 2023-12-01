@@ -342,11 +342,12 @@
                 letter-spacing: -0.2px;
                 &::after{
                     content: "";
-                    background: url('/content/dam/ifliwebsite/icons/arrow-button-right-mobile.png');
+                    background: url('/content/dam/ifliwebsite/icons/arrow-right-circle-icons.svg');
                     // position: absolute;
                     display: block;
                     width: 32px;
                     height: 32px;
+                    background-size: cover;
                     background-position: center;
                     background-repeat: no-repeat;
                     margin-left: 10px;
