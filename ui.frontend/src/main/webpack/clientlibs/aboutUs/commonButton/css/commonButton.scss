@@ -14,6 +14,7 @@
     border-radius: 100px;
     border: 0.4px solid #b3b0b1;
     max-width: max-content;
+    background: none;
 
     @include mobile() {
       display: flex;

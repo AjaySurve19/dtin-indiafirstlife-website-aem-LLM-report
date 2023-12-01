@@ -19,7 +19,7 @@
     }
 
     .learnoview-txt-wrapper {
-      width: 71%;
+      width: 73%;
       @include mobile {
         width: 100%;
         padding: 0 16px;
@@ -92,6 +92,18 @@
                   }
                 }
               }
+            }
+          }
+          &.mg-t32{
+            margin-top: 32px;
+            @include mobile{
+              margin-top: 0px;
+            }
+          }
+          &.mg-t25{
+            margin-top: 25px;
+            @include mobile{
+              margin-top: 0px;
             }
           }
         }
@@ -182,7 +194,7 @@
         .image {
           .cmp-image {
             img {
-              max-width: 736px;
+              max-width: 712px;
               width: 100%;
               max-height: 572px;
               height: 100%;
