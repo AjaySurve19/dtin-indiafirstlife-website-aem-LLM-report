@@ -2,54 +2,70 @@
 @import './../../../common/common-style/css/fonts';
 @import './../../../common/common-style/css/color';
 
-.company-info{
+.company-info {
     padding-top: 16px;
     padding-bottom: 24px;
+
     // background: $kodama-white;
-    @include mobile{
+    @include mobile {
         background: none;
     }
-    .teaser{
-        width: 88.88%;
-        margin: 0 auto;
+
+    .cmp-container {
+        padding: 16px 0px 20px 0px;
         @include mobile{
-            background: $kodama-white;
-            border-radius: 24px;
-            padding: 24px 16px;
+            background: none !important;
         }
-        .cmp-teaser{
-            display: flex;
-            flex-direction: row-reverse;
-            align-items: center;
-            gap: 24px;
-            @include mobile{
-                flex-direction: column-reverse;
-                align-items: flex-start;
+        .teaser {
+            width: 88.88%;
+            margin: 0 auto;
+
+            @include mobile {
+                background: $kodama-white;
+                border-radius: 24px;
+                padding: 24px 16px;
             }
-            .cmp-teaser__content{
-                .cmp-teaser__description{
-                    p{
-                        color: $Edward;
-                        font-family: $gotham-pro;
-                        font-size: rem(12px);
-                        font-weight: map-get($font-weights, regular);
-                        line-height: 16px; /* 133.333% */
-                        letter-spacing: -0.1px;
-                        margin-bottom: 4px;
-                        a{
-                            text-decoration-line: underline;
-                            color: $yankees-blue;
+
+            .cmp-teaser {
+                display: flex;
+                flex-direction: row-reverse;
+                align-items: center;
+                gap: 24px;
+
+                @include mobile {
+                    flex-direction: column-reverse;
+                    align-items: flex-start;
+                }
+
+                .cmp-teaser__content {
+                    .cmp-teaser__description {
+                        p {
+                            color: $Edward;
+                            font-family: $gotham-pro;
+                            font-size: rem(12px);
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 16px;
+                            /* 133.333% */
+                            letter-spacing: -0.1px;
+                            margin-bottom: 4px;
+
+                            a {
+                                text-decoration-line: underline;
+                                color: $yankees-blue;
+                            }
+                        }
+
+                        &:last-child {
+                            margin-bottom: 0;
                         }
                     }
-                    &:last-child {
-                        margin-bottom: 0;
-                    }    
                 }
-            }
-            .cmp-teaser__image{ 
-                .cmp-image__image{
-                    width: 85px;
-                    height: 48px;
+
+                .cmp-teaser__image {
+                    .cmp-image__image {
+                        width: 85px;
+                        height: 48px;
+                    }
                 }
             }
         }
