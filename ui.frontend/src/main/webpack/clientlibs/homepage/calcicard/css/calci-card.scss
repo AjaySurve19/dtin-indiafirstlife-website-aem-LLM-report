@@ -3,27 +3,32 @@
 @import './../../../common/common-style/css/color';
 
 
-.calci-card-section{
+.calci-card-section {
     position: relative;
     margin-top: 40px;
     margin-bottom: 80px;
-    @include mobile{
+
+    @include mobile {
         margin-top: 0;
         margin-bottom: 58px;
     }
-    .ifl-title{
-        .cmp-title__text{
+
+    .ifl-title {
+        .cmp-title__text {
             width: 85%;
             margin-bottom: 0px;
             color: $Aubergine;
             font-family: $gotham-pro;
             font-size: rem(32px);
             font-weight: map-get($font-weights, medium);
-            line-height: 34.56px; /* 25.92px */
-            @include tab{
+            line-height: 34.56px;
+
+            /* 25.92px */
+            @include tab {
                 width: 75%;
             }
-            @include mobile{
+
+            @include mobile {
                 font-size: 24px;
                 width: 100%;
                 margin-bottom: 32px;
@@ -31,117 +36,143 @@
             }
         }
     }
-    >.cmp-container{
+
+    >.cmp-container {
         display: flex;
         flex-direction: column;
     }
-    &__wrapper{
-        >.cmp-container{
+
+    &__wrapper {
+        >.cmp-container {
             margin-bottom: 0;
-            .slick-next{
+
+            .slick-next {
                 position: absolute;
                 top: -28px;
                 left: unset;
                 right: 20px;
                 z-index: 1;
-                &::before{
+
+                &::before {
                     content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
                     display: block;
                     height: 40px;
                     width: 40px;
                     opacity: 1;
                 }
-                &.slick-disabled::before{
+
+                &.slick-disabled::before {
                     cursor: auto;
                     opacity: 0.25;
                 }
             }
-            .slick-prev{
+
+            .slick-prev {
                 position: absolute;
                 top: -28px;
                 left: unset;
                 right: 84px;
                 z-index: 1;
-                &::before{
+
+                &::before {
                     content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
                     display: block;
                     height: 40px;
                     width: 40px;
                     opacity: 1;
                 }
-                &.slick-disabled{
+
+                &.slick-disabled {
                     cursor: auto;
-                    &::before{
+
+                    &::before {
                         opacity: 0.25;
                     }
                 }
             }
-            
+
             .slick-list {
                 margin: 0 -12px;
-                @include mobile{
+
+                @include mobile {
                     margin: 0 -4px;
                     margin-right: -16px;
                 }
-                .slick-track{
+
+                .slick-track {
                     display: flex;
                     padding: 32px 0 25px 0;
-                    @include mobile{
+
+                    @include mobile {
                         padding-bottom: 16px;
                         padding-top: 0;
                     }
+
                     .slick-slide {
                         height: auto;
                         min-height: inherit;
                         margin: 0 12px;
-                        @include mobile{
+
+
+                        @include mobile {
                             margin: 0 4px;
+                            width: initial !important;
+                            max-width: 226px;
+                            min-height: 378px;
                         }
                     }
                 }
             }
-            .calci-card{
+
+            .calci-card {
                 min-height: 100%;
                 flex-shrink: 0;
                 border-radius: 24px;
                 border: 1px solid #B3B0B1; //
                 background: $white-1;
                 padding: 32px;
-                @include mobile{
-                    
+
+                @include mobile {
+
                     padding: 16px;
                     width: 100%;
                     border: 0.4px solid #B3B0B1; //
                 }
-                .cmp-teaser{
+
+                .cmp-teaser {
                     display: flex;
                     flex-direction: column-reverse;
                     height: 100%;
+
                     // gap:27px;
-                    @include mobile{
+                    @include mobile {
                         // gap:17px;
                     }
-                    &__image{
+
+                    &__image {
                         width: 40px;
                         height: 40px;
                         margin-bottom: 32px;
+
                         // fill: #FFF;
-                        @include mobile{
+                        @include mobile {
                             width: 32px;
                             height: 32px;
                             margin-bottom: 17px;
                         }
-                        .cmp-image__image{
+
+                        .cmp-image__image {
                             width: 40px;
                             height: 40px;
 
-                            @include mobile{
+                            @include mobile {
                                 width: 32px;
                                 height: 32px;
                             }
                         }
                     }
-                    &__content{
+
+                    &__content {
                         height: 100%;
                         display: inline-flex;
                         flex-direction: column;
@@ -149,55 +180,63 @@
                         align-items: flex-start;
                         // flex-shrink: 0;
                     }
-                    &__title{
-                        color: $primary-charcoal;
+
+                    &__title {
+                        color: $Aubergine;
                         font-family: $gotham-pro;
                         font-size: rem(24px);
                         font-weight: map-get($font-weights, medium);
                         line-height: 25.92px;
-                        margin-bottom: 24px;
-                        @include mobile{
-                            font-size: rem(16px);
-                            margin-bottom: 17px;
+                        margin-bottom: 12px;
+
+                        @include mobile {
+                            font-size: rem(20px);
+                            margin-bottom: 12px;
+                            line-height: 21.6px;
                         }
                     }
-                    &__description{
-                        p{
+
+                    &__description {
+                        p {
                             color: $primary-grey;
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-weight: map-get($font-weights, regular);
                             line-height: 19.6px;
                             margin-bottom: 20px;
-                            @include mobile{
+
+                            @include mobile {
                                 font-size: rem(14px);
                                 line-height: 16px;
                                 margin-bottom: 9px;
                             }
                         }
                     }
+
                     // &__description p,&__title{
                     //     margin: 0px;
                     // }
-                    &__action-container{
+                    &__action-container {
                         display: flex;
                         justify-content: center;
                         align-items: flex-end;
                         width: 100%;
                         height: 100%;
-                        a{
+
+                        a {
                             text-decoration: none;
                             padding: 14.5px 24px;
                             width: 100%;
                             border-radius: 100px;
                             text-align: center;
-                            background: #C7E0F8;//
+                            background: #C7E0F8; //
                             color: $yankees-blue;
                             font-size: rem(16px);
                             font-family: $gotham-pro;
                             font-weight: map-get($font-weights, medium);
                             line-height: 18.56px;
-                            @include mobile{
+
+                            @include mobile {
                                 font-size: rem(14px);
                                 padding: 12px 24px;
                                 line-height: 16.24px;
@@ -208,6 +247,7 @@
             }
         }
     }
+
     .slick-dots {
         bottom: -16px;
 
@@ -222,16 +262,18 @@
         li {
             width: 10px;
             height: 10px;
-            button{
+
+            button {
                 height: 0px;
                 width: 0px;
-            &:before {
-            background: #D0D0D0;
-            border-radius: 50%;
-            content: "";
-            width: 8px;
-            height: 8px;
-            }
+
+                &:before {
+                    background: #D0D0D0;
+                    border-radius: 50%;
+                    content: "";
+                    width: 8px;
+                    height: 8px;
+                }
             }
 
 
@@ -262,6 +304,7 @@
                                 margin-bottom: 12px;
                             }
                         }
+
                         .cmp-teaser__description {
                             p {
                                 margin-bottom: 0;
@@ -284,6 +327,7 @@
                             }
                         }
                     }
+
                     .cmp-teaser__image {
                         width: 48px;
                         height: 48px;
