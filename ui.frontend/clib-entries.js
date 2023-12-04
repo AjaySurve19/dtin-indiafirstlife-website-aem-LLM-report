@@ -36,12 +36,13 @@ const commonComponents = {
   header: SOURCE_ROOT + '/clientlibs/navigationifl/header/main.ts',  
   keyfeatures: SOURCE_ROOT + '/clientlibs/product/details/key-features/main.ts',
   calcbanner: SOURCE_ROOT + '/clientlibs/tools-and-calculators/calc-banner/main.ts',
-  customnavservices: SOURCE_ROOT + '/clientlibs/navigation/custom-nav-services/main.ts',
+  //customnavservices: SOURCE_ROOT + '/clientlibs/navigation/custom-nav-services/main.ts',
   taxcalcbanner: SOURCE_ROOT + '/clientlibs/toolsandcalculators/tax-calc-banner/main.ts',
   incometax:SOURCE_ROOT+'/clientlibs/tools-and-calculators/income-tax/main.ts',
   allyouneedtoknow:SOURCE_ROOT+'/clientlibs/homepage/all-you-need-to-know/main.ts',
   proddeatailleftban: SOURCE_ROOT + '/clientlibs/product/details/prod-detailleft-ban/main.ts',
   claimbannerform: SOURCE_ROOT + '/clientlibs/claimpages/claim-banner-form/main.ts',
+  stickyfooter: SOURCE_ROOT + '/clientlibs/navigationifl/sticky-footer/main.ts',
 
 }
 

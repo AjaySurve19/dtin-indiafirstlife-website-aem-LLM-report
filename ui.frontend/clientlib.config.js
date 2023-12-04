@@ -104,12 +104,13 @@ const cliArray = [
   { name: "footerbeware", module: "homepage" },
   { name: "header", module: "navigationifl" },
   { name: "calcbanner", module: "toolsandcalculators" },
-  { name: "customnavservices", module: "navigation" },
+ // { name: "customnavservices", module: "navigation" },
   { name: "taxcalcbanner", module: "toolsandcalculators" },
   { name: "incometax", module: "toolsandcalculators" },
   { name: "allyouneedtoknow", module: "homepage" },
   { name: "proddeatailleftban", module: "product" },
   { name: "claimbannerform", module: "claimpages" },
+  { name: "stickyfooter", module: "navigationifl" },
 
 
 
