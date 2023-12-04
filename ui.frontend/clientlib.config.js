@@ -109,6 +109,7 @@ const cliArray = [
   { name: "incometax", module: "toolsandcalculators" },
   { name: "allyouneedtoknow", module: "homepage" },
   { name: "proddeatailleftban", module: "product" },
+  { name: "claimbannerform", module: "claimpages" },
   { name: "stickyfooter", module: "navigationifl" },
   { name: "registerclaim", module: "claimpages" },
 
