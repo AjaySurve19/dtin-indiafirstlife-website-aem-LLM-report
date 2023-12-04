@@ -110,6 +110,7 @@ const cliArray = [
   { name: "allyouneedtoknow", module: "homepage" },
   { name: "proddeatailleftban", module: "product" },
   { name: "stickyfooter", module: "navigationifl" },
+  { name: "registerclaim", module: "claimpages" },
 
 
 
