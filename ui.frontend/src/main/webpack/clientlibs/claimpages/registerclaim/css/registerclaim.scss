@@ -1,0 +1,167 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/fonts';
+@import '../../../common/common-style/css/responsive';
+
+
+
+
+.register-claim-container {
+    .cmp-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 133px;
+        align-items: center;
+        @include tab{
+            gap: 70px;
+        }
+        @include mobile{
+            display: block;
+        }
+        .register-claim-leftsection {
+            
+            .cmp-container {
+                display: unset;
+                width: 80%;
+                .title {
+                    .cmp-title {
+                        .cmp-title__text {
+                            color: $Aubergine;
+                            font-family: $gotham-pro;
+                            font-size: rem(32px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 34.56px;
+                            margin-bottom: 10px;
+
+                            @include mobile {}
+
+                        }
+                    }
+                }
+
+                .text {
+                    .cmp-text {
+                        .claim-description {
+                            color: $Aubergine;
+                            font-family: $gotham-pro;
+                            font-size: rem(14px);
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 22.4px;
+                            margin-bottom: 40px;
+                            @include mobile {
+                                margin-bottom: 32px;
+                            }
+
+                        }
+
+                        .claim-desclaimer {
+                            color: $Aubergine;
+                            font-family: $gotham-pro;
+                            font-size: rem(18px);
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 24px;
+                            margin-bottom: 40px;
+
+                        }
+                    }
+                }
+
+                .button {
+                    .cmp-button {
+                        border-radius: 100px;
+                        background-color: $honorable-blue;
+                        max-width: 206px;
+                        width: 100%;
+                        height: 48px;
+                        padding: 9px 24px;
+                        border: none;
+                        @include mobile{
+                            max-width: none;
+                            width: 100%;
+                            margin-bottom: 40px;
+                        }
+
+                        .cmp-button__text {
+
+                            color: var(--flowkit-white, #FFF);
+                            font-family: $gotham-pro;
+                            font-size: rem(16px);
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 18.56px;
+
+                        }
+                    }
+                }
+            }
+        }
+        .register-claim-teaser{
+            .cmp-teaser{
+                display: flex;
+                flex-direction: column-reverse;
+                .cmp-teaser__content{
+                    height: 226px;
+                    width: 100%;
+
+                    @include mobile{
+                     
+                       
+                        padding: 24px 32px;
+                        border-radius: 0px 0px 16px 56px;
+                        background: $un-blue;
+                        margin-bottom: 24px;
+                        max-height: 222px;
+                        height: 100%;
+
+                    }
+                    background-repeat: no-repeat;
+                    .cmp-teaser__pretitle{
+                        color: $honorable-blue;
+                        font-family: $gotham-pro;
+                        font-size: rem(28px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height:30.24px; 
+                        width: 70.5%;
+                        margin: auto;
+                        margin-top: 52px;
+                        margin-bottom: 32px;
+                        @include mobile{
+                            font-size: rem(20px);
+                            line-height: 21.6px;
+                            margin: 0px;
+                            margin-bottom: 32px;
+                            width: 100%;
+                        }
+                    }
+                    .cmp-teaser__description{
+                        p{
+                            color: $honorable-blue;
+                            font-family: $gotham-pro;
+                            font-size: 14px;
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 19.6px;
+                            letter-spacing: -0.2px;
+                            width: 70.5%;
+                            margin: auto;
+                            @include mobile{
+                                font-size: rem(14px);
+                                line-height: 20.72px;
+                                margin: 0px;
+                                width: 100%;
+                            }
+                        }
+                    }
+                }
+                .cmp-teaser__picture{
+                    img{
+
+                        width: 722px;
+                       @include mobile{
+                        width: 100%;
+                        max-height: 188px;
+                        height: 100%;
+                       }
+                    }
+                }
+            }
+        }
+    }
+}
