@@ -1,0 +1,179 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
+
+.sticky-nav-footer-container.box-container {
+    padding: 0;
+}
+
+.sticky-nav-footer-container {
+    .sticky-footer {
+        position: fixed;
+        width: 100%;
+        bottom: 0px;
+        left: 0;
+        z-index: 2;
+    }
+
+    .sticky-footer-wrapper {
+        display: none;
+
+        @include mobile {
+            display: flex;
+            width: 100%;
+            margin: 0 auto;
+            padding: 10px 16px;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-radius: 12px 12px 0px 0px;
+            border: 0.4px solid var(--grays-gray-100, #DEDCDD);
+            background: var(--grays-white, #FFF);
+            box-shadow: -2px -6px 44px 0px rgba(0, 0, 0, 0.06);
+        }
+
+        .sticky-footer-sev {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            min-width: 64px;
+
+            .sticky-footer-sev-tittle {
+                color: $Aubergine;
+                text-align: center;
+                font-family: $gotham-pro ;
+                font-size: rem(12px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 16px;
+                letter-spacing: -0.1px;
+
+            }
+        }
+
+        .sticky-footer-sev.active a {
+            color: $pumpkin;
+        }
+    }
+
+    .fade-sticky-popup.d-none {
+        display: none;
+    }
+
+    .fade-sticky-popup.d-block {
+        display: block;
+    }
+
+
+    .fade-sticky-popup {
+        position: fixed;
+        width: 100%;
+        bottom: 0px;
+        left: 0;
+        z-index: 1;
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(3px);
+        height: 100%;
+        transition: all .5s ease-out;
+
+        .sticky-popup.fade-popup {
+            position: fixed;
+            width: 100%;
+            bottom: 65px;
+            left: 0;
+            z-index: 111;
+            opacity: 1;
+        }
+
+        .sticky-popup {
+            display: none;
+
+            @include mobile {
+                display: flex;
+                padding: 40px 24px;
+                flex-direction: column;
+                align-items: flex-start;
+                margin: 0 auto;
+                gap: 16px;
+                border-radius: 24px 24px 0px 0px;
+                background: var(--grays-white, #FFF);
+            }
+
+            .sticky-popup-heading {
+                color: var(--grays-black, #221F20);
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: map-get($font-weights, bold);
+                line-height: 18.56px;
+                letter-spacing: -0.2px;
+            }
+
+            .sticky-popup-talk::after {
+                position: absolute;
+                content: '';
+                right: 0;
+                width: 16px;
+                height: 16px;
+                background: url('/content/dam/ifliwebsite/icons/right-arrow-icon.svg') 50% center no-repeat;
+            }
+
+            .sticky-popup-talk {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                align-self: stretch;
+                position: relative;
+
+                .sticky-popup-img-iris {
+                    width: 32px;
+                    height: 32px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    border-radius: 16px;
+                    background: var(--brand-orange-orange-50, #FFEFE4);
+                }
+
+                .sticky-popup-img {
+                    display: flex;
+                    padding: 8px;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 8px;
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 16px;
+                    background: var(--brand-orange-orange-50, #FFEFE4);
+                }
+
+                .sticky-popup-text {
+                    display: flex;
+                    align-items: flex-start;
+                    align-self: stretch;
+                    flex-direction: column;
+                    gap: 2px;
+
+                    .sticky-popup-tittle {
+                        color: var(--grays-black, #221F20);
+                        font-family: $gotham-pro;
+                        font-size: rem(12px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 16px;
+                        letter-spacing: -0.1px;
+                    }
+
+                    .sticky-popup-des {
+                        color: var(--grays-black, #221F20);
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 16px;
+                    }
+                }
+            }
+
+
+        }
+
+    }
+}
