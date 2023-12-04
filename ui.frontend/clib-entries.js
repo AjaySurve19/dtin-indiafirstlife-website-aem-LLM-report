@@ -42,6 +42,8 @@ const commonComponents = {
   allyouneedtoknow:SOURCE_ROOT+'/clientlibs/homepage/all-you-need-to-know/main.ts',
   proddeatailleftban: SOURCE_ROOT + '/clientlibs/product/details/prod-detailleft-ban/main.ts',
   stickyfooter: SOURCE_ROOT + '/clientlibs/navigationifl/sticky-footer/main.ts',
+  registerclaim: SOURCE_ROOT + '/clientlibs/claimpages/registerclaim/main.ts',
+
 
 }
 
