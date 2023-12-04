@@ -215,6 +215,7 @@
 
                 @include mobile {
                     color: var(--semantics-red-500, #FF5252);
+                    background: var(--semantics-red-100, #FFDCDC);
                 }
             }
         }

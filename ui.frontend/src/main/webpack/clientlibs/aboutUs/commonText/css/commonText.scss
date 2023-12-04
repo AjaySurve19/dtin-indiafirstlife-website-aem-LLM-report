@@ -37,12 +37,30 @@
         font-weight: map-get($font-weights, regular);
         line-height: 25.6px;
         letter-spacing: -0.3px;
-
+        
         @include mobile() {
           color: #000;
           font-size: rem(14px);
           line-height: 20.72px;
         }
+      }
+    }
+  }
+  &.bg-height {
+    .cmp-text {
+      min-height: 303px;
+      
+      @include mobile() {
+        min-height: unset;
+      }
+    }
+  }
+  &.fs-28{
+    .cmp-text {
+      p{
+        font-size: 28px;
+        color: $Aubergine;
+        line-height: 30.24px;
       }
     }
   }

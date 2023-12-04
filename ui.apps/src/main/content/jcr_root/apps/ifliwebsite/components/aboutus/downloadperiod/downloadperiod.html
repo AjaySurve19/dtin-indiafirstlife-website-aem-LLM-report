@@ -4,9 +4,9 @@
             <label for="searchInput" class="input_label">Search Period</label>
             <div class="input_wrapper">
                 <div class="searchbox-wrap">
-                    <img src="/content/dam/ifliwebsite/icons/search-left-icon.svg" alt="input-search-icon"
+                    <img src="/content/dam/ifliwebsite/icons/search-left-icon-black.svg" alt="input-search-icon"
                         class="search-icon">
-                    <input type="text" placeholder="Search files" id="searchInput">
+                    <input type="text" placeholder="File name" id="searchInput">
                 </div>
                 <button class="search-button"><span>Search</span> </button>
             </div>
@@ -14,16 +14,52 @@
         <div class="rightSideInput">
             <div class="input_wrapper">
                 <label for="searchInput" class="input_label">Download Period</label>
-                <div class="searchbox-wrap">
+                <!-- <div class="searchbox-wrap">
                     <input type="text" placeholder="Search files" id="searchInput" value="Select Month">
                     <img src="/content/dam/ifliwebsite/icons/arrow-down.svg" alt="arrow-down" class="input-icon">
+                </div> -->
+                <div class="year-dropdown">
+                    <!-- <label>Select Year</label> -->
+                    <div class="dropdown_container">
+                        <div class="dropdown_wrap">
+                            <p class="selectedText">Select month</p>
+                            <ul class="dropdown-content dsp-none">
+                                <li data-value="english"><a >Jan</a></li>
+                                <li data-value="hindi"><a >Feb</a></li>
+                                <li data-value="hindi"><a >March</a></li>
+                                <li data-value="hindi"><a >April</a></li>
+                                <li data-value="hindi"><a >May</a></li>
+                                <li data-value="hindi"><a >June</a></li>
+                                <li data-value="hindi"><a >July</a></li>
+                                <li data-value="hindi"><a >Aug</a></li>
+                                <li data-value="hindi"><a >Sept</a></li>
+                                <li data-value="hindi"><a >Oct</a></li>
+                                <li data-value="hindi"><a >Nov</a></li>
+                                <li data-value="hindi"><a >Dec</a></li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="input_wrapper">
-                <label for="searchInput" class="input_label">Download Period</label>
-                <div class="searchbox-wrap">
-                    <input type="text" placeholder="Search files" id="searchInput" value="Select Year">
-                    <img src="/content/dam/ifliwebsite/icons/calnder-icon.svg" alt="calnder" class="input-icon">
+                <label for="searchInput" class="input_label">Select year</label>
+                <!-- <div class="searchbox-wrap">
+                    <input type="date" placeholder="Search files" id="dateInput" value="Select Year">
+                    <img src="/content/dam/ifliwebsite/icons/calnder-icon.svg" alt="calnder" class="input-icon calnder">
+                </div> -->
+                <div class="year-dropdown">
+                    <!-- <label>Select Year</label> -->
+                    <div class="dropdown_container">
+                        <div class="dropdown_wrap">
+                            <p class="selectedText">Select year</p>
+                            <ul class="dropdown-content dsp-none">
+                                <li data-value="english"><a >2023</a></li>
+                                <li data-value="hindi"><a >2022</a></li>
+                                <li data-value="hindi"><a >2021</a></li>
+                                <li data-value="hindi"><a >2020</a></li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -35,8 +71,11 @@
                     Returns</span>
             </div>
             <div class="pdfCard_date">
-                <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="img">
-                <span>2 Nov 2023</span>
+                <img class="avatar" src="/content/dam/ifliwebsite/icons/downloadperiod-avatar.png" alt="img">
+                <div class="pdfCard_date-info">
+                    <span class="date">2 Nov 2023</span>
+                    <span class="uname">Spash Awaj</span>
+                </div>
             </div>
         </div>
         <div class="pdfCards">
@@ -45,7 +84,11 @@
                     Returns</span>
             </div>
             <div class="pdfCard_date">
-                <span>2 Nov 2023</span>
+                <img class="avatar" src="/content/dam/ifliwebsite/icons/downloadperiod-avatar.png" alt="img">
+                <div class="pdfCard_date-info">
+                    <span class="date">2 Nov 2023</span>
+                    <span class="uname">Spash Awaj</span>
+                </div>
             </div>
         </div>
         <div class="pdfCards">
@@ -54,7 +97,11 @@
                     Returns</span>
             </div>
             <div class="pdfCard_date">
-                <span>2 Nov 2023</span>
+                <img class="avatar" src="/content/dam/ifliwebsite/icons/downloadperiod-avatar.png" alt="img">
+                <div class="pdfCard_date-info">
+                    <span class="date">2 Nov 2023</span>
+                    <span class="uname">Spash Awaj</span>
+                </div>
             </div>
         </div>
     </div>

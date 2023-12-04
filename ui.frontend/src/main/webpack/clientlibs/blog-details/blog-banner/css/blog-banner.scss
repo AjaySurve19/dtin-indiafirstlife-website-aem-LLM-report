@@ -13,7 +13,7 @@
         display: flex;
         // justify-content: space-between;
         align-items: flex-start;
-        gap: 24px;
+        gap: 48px;
         margin: 16px 0px;
         @include mobile {
             margin: 24px 0px;
@@ -21,7 +21,7 @@
     }
 
     &__left {
-        width: 40.7%;
+        width: 42.7%;
 
         @include mobile {
             width: 100%;
@@ -48,6 +48,13 @@
                     margin-bottom: auto;
                     line-height: 30px;
                     font-size: 28px;
+                }
+                .cmp-title{
+                    .cmp-title__text{
+                        @include mobile{
+                            line-height: 30.24px;
+                        }
+                    }
                 }
             }
         }
@@ -127,6 +134,7 @@
             }
 
         }
+
 
         .blog-banner__details {
             .cmp-text {

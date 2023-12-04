@@ -586,11 +586,12 @@
                                 font-weight: map-get($font-weights, regular);
                                 line-height: 16px;
                                 letter-spacing: -0.2px;
-                                border: 1px solid var(--semantics-focus-ring, #107ED3);
+                               
 
                                 @include mobile {
                                     padding: 7px 14px;
                                     border: none;
+                                    border: 1px solid var(--semantics-focus-ring, #107ED3);
                                 }
                             }
                         }
@@ -601,6 +602,11 @@
                             .cmp-image__image {
                                 width: 42px;
                                 height: 42px;
+
+                                @include mobile {
+                                    width: 32px;
+                                    height: 32px;
+                                }
                             }
                         }
                     }

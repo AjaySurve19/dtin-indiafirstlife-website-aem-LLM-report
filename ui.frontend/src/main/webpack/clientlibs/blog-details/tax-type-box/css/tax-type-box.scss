@@ -38,7 +38,8 @@
             width: 33.1%;
             max-width: 33.1%;
             @include mobile{
-                width: auto;
+                width: 100%;
+                max-width: 100%;
             }
             h3{
                 font-size: rem(32px);
@@ -60,7 +61,8 @@
             width: 67.8%;
             max-width: 67.8%;
             @include mobile{
-                width: auto;
+                width: 100%;
+                max-width: 100%;
             }
             h3{
                 font-size: rem(20px);
