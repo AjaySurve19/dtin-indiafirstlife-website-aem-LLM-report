@@ -9,10 +9,8 @@
             <div class="podcast_thumbnail">
                 <!-- <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast thumbnail"> -->
                 <picture>
-                    <source media="(max-width: 768px)"
-                        srcset="${properties.podcast_thubmail_mobile}">
-                    <source media="(max-width: 767px)"
-                        srcset="${properties.podcast_thubmail_mobile}">
+                    <source media="(max-width: 768px)" srcset="${properties.podcast_thubmail_mobile}">
+                    <source media="(max-width: 767px)" srcset="${properties.podcast_thubmail_mobile}">
                     <img src="${properties.podcast_thubmail}" alt="podcast-thumbnail">
                 </picture>
             </div>
@@ -55,6 +53,9 @@
                 <p class="podcast_title">${properties.podcast_title}</p>
                 <p class="podcast_Desc">${properties.podcast_desc}</p>
             </div>
+            <sly
+                data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/container'}">
+            </sly>
         </div>
         <div class="podcast_details-rightContainer">
             <div class="podcast_details-right_title">
