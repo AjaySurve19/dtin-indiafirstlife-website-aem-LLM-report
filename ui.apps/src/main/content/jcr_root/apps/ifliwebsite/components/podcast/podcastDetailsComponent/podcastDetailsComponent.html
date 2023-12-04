@@ -10,10 +10,10 @@
                 <!-- <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast thumbnail"> -->
                 <picture>
                     <source media="(max-width: 768px)"
-                        srcset="/content/dam/ifliwebsite/product-images/podcast-thumbnail-mobile.png">
+                        srcset="${properties.podcast_thubmail_mobile}">
                     <source media="(max-width: 767px)"
-                        srcset="/content/dam/ifliwebsite/product-images/podcast-thumbnail-mobile.png">
-                    <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast-thumbnail">
+                        srcset="${properties.podcast_thubmail_mobile}">
+                    <img src="${properties.podcast_thubmail}" alt="podcast-thumbnail">
                 </picture>
             </div>
             <div class="podcast_audio audio audio-player">
@@ -52,8 +52,8 @@
                 </audio>
             </div>
             <div class="podcast_titleDesc">
-                <p class="podcast_title">Factors to consider before buying Life Insurance</p>
-                <p class="podcast_Desc">Munish Bhardwaj • 22 Aug 2023 • 397 Views</p>
+                <p class="podcast_title">${properties.podcast_title}</p>
+                <p class="podcast_Desc">${properties.podcast_desc}</p>
             </div>
         </div>
         <div class="podcast_details-rightContainer">
