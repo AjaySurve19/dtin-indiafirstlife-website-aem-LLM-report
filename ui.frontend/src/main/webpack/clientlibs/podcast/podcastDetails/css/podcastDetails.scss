@@ -247,6 +247,14 @@
           }
         }
       }
+
+      .share-link {
+        margin-top: 8px;
+
+        @include mobile() {
+          margin-top: 8px;
+        }
+      }
     }
 
     .podcast_details-rightContainer {
@@ -333,6 +341,30 @@
               @include mobile() {
                 font-size: rem(12px);
               }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.podcast_wrapper {
+  &.learnOverview__cards_section {
+    display: block;
+    .cards_wrapper {
+      .card {
+        .card_content-section {
+          .card-tag {
+            background: none;
+            padding: 0;
+            .tag-text {
+              color: #19417a;
+              font-family: $gotham-pro;
+              font-size: rem(12px);
+              font-weight: map-get($font-weights, bold);
+              line-height: 16px;
+              letter-spacing: -0.1px;
             }
           }
         }
