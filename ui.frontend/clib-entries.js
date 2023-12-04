@@ -41,6 +41,7 @@ const commonComponents = {
   incometax:SOURCE_ROOT+'/clientlibs/tools-and-calculators/income-tax/main.ts',
   allyouneedtoknow:SOURCE_ROOT+'/clientlibs/homepage/all-you-need-to-know/main.ts',
   proddeatailleftban: SOURCE_ROOT + '/clientlibs/product/details/prod-detailleft-ban/main.ts',
+  claimbannerform: SOURCE_ROOT + '/clientlibs/claimpages/claim-banner-form/main.ts',
 
 }
 
