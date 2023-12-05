@@ -15,7 +15,7 @@
                             <sly data-sly-list.dropdown="${resource.children}">
                                 <sly data-sly-test="${dropdown.name == 'dropdownMul'}">                        
                                     <sly data-sly-list.dropdownoption="${dropdown.children}">
-                                        <li data-value="individual"><a href="#">${dropdownoption.option}</a></li>
+                                        <li data-value="${dropdownoption.option}"><a href="#">${dropdownoption.option}</a></li>
                                     </sly>
                                 </sly>
                             </sly>    
