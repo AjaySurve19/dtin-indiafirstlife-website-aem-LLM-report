@@ -213,6 +213,7 @@
                 align-items: flex-start;
                 gap: 24px;
                 align-self: stretch;
+                flex-wrap: wrap;
 
                 @include mobile {
                     flex-direction: column;
@@ -220,7 +221,7 @@
                 }
 
                 .card_wrapper {
-                    width: calc(100% / 3);
+                    width: calc((100% - 48px) / 3);
 
                     @include mobile {
                         width: 100%;
@@ -292,7 +293,7 @@
                         .download_button_wrap {
                             display: none;
                             position: absolute;
-                            bottom: 10%;
+                            bottom: 6%;
                             height: 100px;
                             width: 100%;
                             padding: 32px;
