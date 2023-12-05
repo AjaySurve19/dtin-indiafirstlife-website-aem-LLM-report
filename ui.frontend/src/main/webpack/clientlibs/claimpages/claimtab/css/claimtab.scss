@@ -1,0 +1,100 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/fonts';
+@import '../../../common/common-style/css/responsive';
+
+.claimtab-section {
+    background: #FFEFE4;
+    z-index: 1;
+
+    .cmp-container {
+
+
+        .register-claim-tab {
+            // padding: 16px 24px;
+            // border-radius: 16px;
+            // border: 0.4px solid $Lily;
+
+
+            .cmp-container {
+                background: #FFEFE4;
+
+                .text {
+                    .cmp-text {
+                        p {
+                            color: $Aubergine;
+                            font-family: $gotham-pro;
+                            font-size: rem(18px);
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 24px;
+                            padding-top: 16px;
+                        }
+                    }
+                }
+
+                .panelcontainer {
+
+                    // border-radius: 48px;
+                    // border: 1px solid var(--grays-gray-100, #DEDCDD);
+                    .cmp-tabs {
+
+                        .cmp-tabs__tablist {
+                            display: flex;
+
+                            .cmp-tabs__tab {
+                                padding: 8px 12px;
+                            }
+
+                        }
+                        
+
+                        .cmp-tabs__tabpanel {
+                            .claim-bg-main {
+                                .cmp-container {
+                                    border: none;
+                                    padding: none;
+                                    background: #FFEFE4;
+                                    .aem-Grid{
+                                        .compassionate-claim-main-container{
+                                            .cmp-container{
+                                                background: #FFEFE4;
+                                                .teaser{
+
+                                                }
+                                                .faq-component{
+                                                    .cmp-container{
+                                                        .teaser{
+                                                            .cmp-teaser{
+                                                                .cmp-teaser__content{
+                                                                    flex-direction: row;
+                                                                    max-width: 100%;
+                                                                    width: 100%;
+                                                                    display: flex;
+                                                                    justify-content: space-between;
+                                                                    min-width: none;
+                                                                    width: 100%;
+                                                                    .cmp-teaser__title{
+                                                                        width: 100%;
+                                                                    }
+                                                                    .cmp-teaser__description{
+                                                                        width: 100%;
+                                                                        display: contents;
+                                                                    }
+                                                                }
+
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
