@@ -1,8 +1,8 @@
 <div class="download_claim_form_container">
   <div class="download_claim_form_wrapper">
       <div class="card_heading">
-          <h2>Download Claim Forms</h2>
-          <p>Your all in one repository</p>
+          <h2>${properties.title}</h2>
+          <p>${properties.description}</p>
       </div>
 
       <div class="claim_card_container">
@@ -12,8 +12,13 @@
                       <div class="dropdown_wrap">
                           <p class="selectedText">Individual</p>
                           <ul class="dropdown-content dsp-none">
-                              <li data-value="individual"><a href="#">Individual</a></li>
-                              <li data-value="family"><a href="#">Family</a></li>
+                            <sly data-sly-list.dropdown="${resource.children}">
+                                <sly data-sly-test="${dropdown.name == 'dropdownMul'}">                        
+                                    <sly data-sly-list.dropdownoption="${dropdown.children}">
+                                        <li data-value="individual"><a href="#">${dropdownoption.option}</a></li>
+                                    </sly>
+                                </sly>
+                            </sly>    
                           </ul>
                       </div>
                   </div>
