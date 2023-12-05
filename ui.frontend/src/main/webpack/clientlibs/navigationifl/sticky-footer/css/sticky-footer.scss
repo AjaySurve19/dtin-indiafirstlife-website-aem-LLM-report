@@ -12,7 +12,8 @@
         width: 100%;
         bottom: 0px;
         left: 0;
-        z-index: 2;
+        z-index: 9999;
+        background-color: #FFF;
     }
 
     .sticky-footer-wrapper {
@@ -51,7 +52,7 @@
             }
         }
 
-        .sticky-footer-sev.active a {
+        .sticky-footer-sev.active p {
             color: $pumpkin;
         }
     }
@@ -71,8 +72,8 @@
         bottom: 0px;
         left: 0;
         z-index: 1;
-        background: rgba(0, 0, 0, 0.3);
-        backdrop-filter: blur(3px);
+        background: rgba(0, 0, 0, 0.80);
+        // backdrop-filter: blur(3px);
         height: 100%;
         transition: all .5s ease-out;
 
@@ -81,7 +82,7 @@
             width: 100%;
             bottom: 65px;
             left: 0;
-            z-index: 111;
+            // z-index: 111;
             opacity: 1;
         }
 
