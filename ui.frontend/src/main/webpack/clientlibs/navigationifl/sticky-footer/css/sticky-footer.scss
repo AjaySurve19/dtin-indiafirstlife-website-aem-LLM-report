@@ -12,7 +12,7 @@
         width: 100%;
         bottom: 0px;
         left: 0;
-        z-index: 2;
+        z-index: 9999;
     }
 
     .sticky-footer-wrapper {
@@ -51,7 +51,7 @@
             }
         }
 
-        .sticky-footer-sev.active a {
+        .sticky-footer-sev.active p {
             color: $pumpkin;
         }
     }
@@ -81,7 +81,7 @@
             width: 100%;
             bottom: 65px;
             left: 0;
-            z-index: 111;
+            // z-index: 111;
             opacity: 1;
         }
 
