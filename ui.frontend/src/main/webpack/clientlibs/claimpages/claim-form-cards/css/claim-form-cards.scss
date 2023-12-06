@@ -2,16 +2,18 @@
 @import './../../../common/common-style/css/fonts';
 @import './../../../common/common-style/css/color';
 
+@function cardWidth() {
+    @return calc((100% - 48px) / 3);
+}
+
 .download_claim_form_container {
     display: flex;
-    padding: 40px 79px;
     align-items: flex-start;
     gap: 133px;
     align-self: stretch;
 
     @include mobile {
         display: flex;
-        padding: 24px 16px;
         flex-direction: column;
         align-items: flex-start;
         gap: 24px;
@@ -210,11 +212,8 @@
 
             .card_row_wrapper {
                 display: grid;
-                grid-template-columns: auto auto auto;
-                /* align-items: flex-start; */
+                grid-template-columns: cardWidth() cardWidth() cardWidth();
                 gap: 24px;
-                /* align-self: stretch;
-                flex-wrap: wrap; */
 
                 @include mobile {
                     /* flex-direction: column; */
