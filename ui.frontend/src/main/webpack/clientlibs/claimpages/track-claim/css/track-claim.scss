@@ -4,14 +4,14 @@
 
 .track-claim {
     margin-top: 40px;
-    padding-bottom: 32px;
     display: flex;
     flex-direction: column;
     gap: 32px;
-    border-bottom: 1px solid #DEDCDD;
+    border-bottom: 1px solid $Lily;
     @include mobile{
         padding: 0px 16px;
         border-bottom: none;
+        gap: 24px;
     }
 
     &-heading {
@@ -191,11 +191,24 @@
         @include mobile{
             padding: 0px;
             border: none;
+            border-radius: unset;
+            border-top: 1px solid $Lily;
+        }
+        &:last-child{
+            margin-bottom: 32px;
+            @include mobile{
+                margin-bottom: 0px;
+                padding-bottom: 24px;
+                border-bottom: 1px solid $Lily;
+            }
         }
         &__top-info{
             display: flex;
             justify-content: space-between;
             gap:24px;
+            @include mobile{
+                margin-top: 24px;
+            }
             .top-info-right{
                 display: flex;
                 flex-direction: column;
@@ -402,6 +415,10 @@
             border-radius: 12px;
             border: 1px solid  #FFD0AF;
             background: #FFEFE4;
+            @include mobile{
+                gap: 16px;
+                padding: 24px 16px;
+            }
             &-content{
                 width: 100%;
                 display: flex;
