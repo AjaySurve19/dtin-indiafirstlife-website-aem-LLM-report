@@ -1,0 +1,31 @@
+document.addEventListener('DOMContentLoaded', function () {
+    // Open the video popup
+    function openPopup(link) {
+        const videoPopupIframe = document.querySelector('#videoPopup iframe');
+        videoPopupIframe.setAttribute('src', link);
+        document.querySelector('#videoPopup').style.display = 'block';
+    }
+
+    // Close the video popup
+    function closePopup() {
+        document.getElementById('videoPopup').style.display = 'none';
+    }
+
+    // Close the video popup if the overlay is clicked
+    window.addEventListener('click', function (event) {
+        if (event.target === document.getElementById('videoPopup')) {
+            closePopup();
+        }
+    });
+
+    // Add onclick functionality for elements with the data-video-link attribute
+    document.querySelectorAll('[data-video-link]').forEach(function (element) {
+        element.onclick = function (e) {
+            var link = e.currentTarget.getAttribute('data-video-link');
+            openPopup(link);
+        };
+    });
+
+    // Add onclick functionality for the button in JavaScript to close the popup
+    document.getElementById('close-popup').onclick = closePopup;
+});
