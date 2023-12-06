@@ -55,7 +55,7 @@ const learnOverviewComponents = {
   learnOverviewCards: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverviewCards/main.ts',
   learnoviewbanner: SOURCE_ROOT + '/clientlibs/learnOverview/learnoviewbanner/main.ts',
   learnoviewbannerfilter: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverViewFilter/main.ts',
-
+  notfound: SOURCE_ROOT + '/clientlibs/not-found/main.ts',
 
 }
 
