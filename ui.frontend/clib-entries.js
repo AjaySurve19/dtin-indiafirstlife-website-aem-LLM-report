@@ -71,11 +71,16 @@ const aboutUsComponent = {
   iconWithText: SOURCE_ROOT + '/clientlibs/aboutUs/iconWithText/main.ts',
 }
 
+const podcastComponent = {
+  podcastDetails: SOURCE_ROOT + '/clientlibs/podcast/podcastDetails/main.ts'
+}
+
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
   ...commonComponents,
   ...learnOverviewComponents,
   ...aboutUsComponent,
+  ...podcastComponent,
 }
 
 module.exports = { templateEntries };
