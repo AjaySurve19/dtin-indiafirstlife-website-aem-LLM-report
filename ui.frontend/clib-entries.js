@@ -44,11 +44,8 @@ const commonComponents = {
   claimbannerform: SOURCE_ROOT + '/clientlibs/claimpages/claim-banner-form/main.ts',
   stickyfooter: SOURCE_ROOT + '/clientlibs/navigationifl/sticky-footer/main.ts',
   registerclaim: SOURCE_ROOT + '/clientlibs/claimpages/registerclaim/main.ts',
-<<<<<<< HEAD
   trackclaim: SOURCE_ROOT + '/clientlibs/claimpages/track-claim/main.ts',
-=======
   claimformcards: SOURCE_ROOT + '/clientlibs/claimpages/claim-form-cards/main.ts',
->>>>>>> 8a970d825c1bd776f3f2216f58f0e57ee5694621
 
 
 }
