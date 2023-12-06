@@ -1,0 +1,101 @@
+<div class="podcast_details-wrapper box-container">
+
+    <div class="podcast_details-title">
+        <h2>Episode #13</h2>
+    </div>
+
+    <div class="podcast_details-flex">
+        <div class="podcast_details-leftContainer">
+            <div class="podcast_thumbnail">
+                <!-- <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast thumbnail"> -->
+                <picture>
+                    <source media="(max-width: 768px)" srcset="${properties.podcast_thubmail_mobile}">
+                    <source media="(max-width: 767px)" srcset="${properties.podcast_thubmail_mobile}">
+                    <img src="${properties.podcast_thubmail}" alt="podcast-thumbnail">
+                </picture>
+            </div>
+            <div class="podcast_audio audio audio-player">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+                <div class="play-pause-btn" id="playPause">
+                    <img src="/content/dam/ifliwebsite/product-images/play-button.svg" alt="play-button">
+                </div>
+
+                <div class="controls">
+                    <span class="current-time">0:00</span>
+                    <div class="slider" data-direction="horizontal">
+                        <div class="progress">
+                            <div class="pin" id="progress-pin" data-method="rewind"></div>
+                        </div>
+                    </div>
+                    <div class="volume">
+                        <div class="volume-btn">
+                            <img src="/content/dam/ifliwebsite/product-images/volume.svg" alt="volume">
+                        </div>
+                        <div class="volume-controls hidden">
+                            <div class="slider" data-direction="vertical">
+                                <div class="progress">
+                                    <div class="pin" id="volume-pin" data-method="changeVolume"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="total-time">0:00</span>
+                </div>
+
+                <audio crossorigin>
+                    <source src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/355309/Swing_Jazz_Drum.mp3"
+                        type="audio/mpeg">
+                </audio>
+            </div>
+            <div class="podcast_titleDesc">
+                <p class="podcast_title">${properties.podcast_title}</p>
+                <p class="podcast_Desc">${properties.podcast_desc}</p>
+            </div>
+            <sly
+                data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/container'}">
+            </sly>
+        </div>
+        <div class="podcast_details-rightContainer">
+            <div class="podcast_details-right_title">
+                <h2>Previous Episode</h2>
+            </div>
+            <div class="previous_podcast-wrapper">
+                <div class="podcast_card">
+                    <!-- <picture>
+                        <source media="(min-width: 768px)"
+                            srcset="/content/dam/ifliwebsite/product-images/podcast-thumbnail-mobile.png">
+                        <source media="(max-width: 767px)"
+                            srcset="/content/dam/ifliwebsite/product-images/podcast-thumbnail-mobile.png">
+                        <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png"
+                            alt="podcast-thumbnail">
+                    </picture> -->
+                    <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast-thumbnail">
+                    <div class="podcast_card-content">
+                        <span class="podcast_id">Episode #12</span>
+                        <p class="podcast_title">Factors to consider before buying Life Insurance</p>
+                        <p class="podcast_desc">Munish Bhardwaj • 22 Aug 2023 • 397 Views</p>
+                    </div>
+                </div>
+                <div class="podcast_card">
+                    <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast-thumbnail">
+                    <div class="podcast_card-content">
+                        <span class="podcast_id">Episode #12</span>
+                        <p class="podcast_title">Factors to consider before buying Life Insurance</p>
+                        <p class="podcast_desc">Munish Bhardwaj • 22 Aug 2023 • 397 Views</p>
+                    </div>
+                </div>
+                <div class="podcast_card">
+                    <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast-thumbnail">
+                    <div class="podcast_card-content">
+                        <span class="podcast_id">Episode #12</span>
+                        <p class="podcast_title">Factors to consider before buying Life Insurance</p>
+                        <p class="podcast_desc">Munish Bhardwaj • 22 Aug 2023 • 397 Views</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
