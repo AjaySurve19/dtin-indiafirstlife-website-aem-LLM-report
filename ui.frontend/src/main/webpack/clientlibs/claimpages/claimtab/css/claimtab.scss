@@ -3,7 +3,7 @@
 @import '../../../common/common-style/css/responsive';
 
 .claimtab-section {
-    background: #FFEFE4;
+    // background: #FFEFE4;
     z-index: 1;
 
     .cmp-container {
@@ -13,10 +13,11 @@
             // padding: 16px 24px;
             // border-radius: 16px;
             // border: 0.4px solid $Lily;
+            margin-top: 56px;
 
 
             .cmp-container {
-                background: #FFEFE4;
+                // background: #FFEFE4;
 
                 .text {
                     .cmp-text {
@@ -24,9 +25,11 @@
                             color: $Aubergine;
                             font-family: $gotham-pro;
                             font-size: rem(18px);
-                            font-weight: map-get($font-weights, regular);
+                            font-weight: map-get($font-weights, medium);
                             line-height: 24px;
                             padding-top: 16px;
+                            text-align: center;
+                            margin-bottom: 24px;
                         }
                     }
                 }
@@ -39,55 +42,214 @@
 
                         .cmp-tabs__tablist {
                             display: flex;
+                            width: 100%;
+                            background: #fff;
+                            border-radius: 48px;
+                            border: 1px solid var(--grays-gray-100, #DEDCDD);
+                            padding: 4px;
+                            max-width: 1280px;
+                            margin: 0 auto;
+                            float: unset !important;
+                            margin-bottom: 48px;
+                           
+
+
+
+                            @include mobile() {
+                                padding: 4px 16px;
+                                margin-bottom: 20px;
+                                border-radius: 100px;
+                                
+                            }
+
 
                             .cmp-tabs__tab {
                                 padding: 8px 12px;
+                                width: 50%;
+                                border-radius: 100px;
+
+                                text-align: center;
+
+                            }
+
+                            .cmp-tabs__tab--active {
+                                border-radius: 100px;
+                                background: var(--brand-light-blue-light-blue-100, #C7E0F8);
+
                             }
 
                         }
-                        
+
 
                         .cmp-tabs__tabpanel {
+                            background: #FFEFE4;
+
                             .claim-bg-main {
                                 .cmp-container {
                                     border: none;
                                     padding: none;
-                                    background: #FFEFE4;
-                                    .aem-Grid{
-                                        .compassionate-claim-main-container{
-                                            .cmp-container{
-                                                background: #FFEFE4;
-                                                .teaser{
+                                    // background: #FFEFE4;
+
+                                    // &.compassionate-claim-main-container {
+                                    //     .cmp-container {
+                                    //         // background: #FFEFE4;
+                                    //         margin-top: 48px;
+                                    //         margin-bottom: 32px;
+
+                                    //         @include mobile {
+                                    //             margin-bottom: 24px;
+                                    //         }
+
+
+                                    //     }
+                                    // }
+                                    .teaser {
+                                        .cmp-teaser {
+                                            .cmp-teaser__content {
+                                                flex-shrink: unset;
+
+                                                .cmp-teaser__pretitle {
+                                                    @include mobile {
+                                                        margin-top: 24px;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    .faq-component {
+                                        margin-bottom: 0px;
+                                        @include mobile{
+                                            margin-bottom: 48px;
+                                        }
+
+                                        .cmp-container {
+                                            @include mobile() {
+                                                margin: 0 -16px;
+                                            }
+
+                                            .cmp-container {
+                                                margin: unset;
+                                            }
+
+                                            .teaser {
+                                                @include mobile() {}
+
+                                                .cmp-teaser {
+                                                    .cmp-teaser__content {
+                                                        flex-direction: row;
+                                                        max-width: 100%;
+                                                        width: 100%;
+                                                        display: flex;
+                                                        justify-content: space-between;
+                                                        min-width: none;
+                                                        width: 100%;
+
+                                                        .cmp-teaser__title {
+                                                            width: 100%;
+                                                            margin-top: 48px;
+
+                                                        }
+
+                                                        .cmp-teaser__description {
+                                                            width: 100%;
+                                                            display: contents;
+
+                                                            p {
+
+
+                                                                display: none;
+
+                                                            }
+                                                        }
+                                                    }
 
                                                 }
-                                                .faq-component{
-                                                    .cmp-container{
-                                                        .teaser{
-                                                            .cmp-teaser{
-                                                                .cmp-teaser__content{
-                                                                    flex-direction: row;
-                                                                    max-width: 100%;
-                                                                    width: 100%;
-                                                                    display: flex;
-                                                                    justify-content: space-between;
-                                                                    min-width: none;
-                                                                    width: 100%;
-                                                                    .cmp-teaser__title{
-                                                                        width: 100%;
-                                                                    }
-                                                                    .cmp-teaser__description{
-                                                                        width: 100%;
-                                                                        display: contents;
-                                                                    }
-                                                                }
+                                            }
 
+                                            .panelcontainer {
+                                                .cmp-tabs {
+                                                    @include mobile() {
+                                                        // margin-left: -16px;
+                                                        margin-right: 0;
+                                                        // padding: 0;
+                                                    }
+
+                                                    .cmp-tabs__tablist {
+                                                        flex-basis: 33.1%;
+                                                        // background: var(--brand-orange-orange-50, #FFEFE4);
+                                                        border: none;
+                                                        padding: none;
+                                                        max-width: 33.1%;
+                                                        background: #FFEFE4;
+                                                        border-radius: 0;
+
+                                                        @include mobile {
+                                                            align-items: center;
+                                                            -webkit-box-pack: initial;
+                                                            -ms-flex-pack: initial;
+                                                            justify-content: initial;
+                                                            gap: 8px;
+                                                            overflow-x: scroll;
+                                                            scrollbar-width: none;
+                                                            -webkit-box-orient: horizontal;
+                                                            -webkit-box-direction: normal;
+                                                            -ms-flex-direction: row;
+                                                            flex-direction: row;
+                                                            -ms-flex-preferred-size: 100%;
+                                                            flex-basis: 100%;
+                                                            max-width: 100%;
+                                                            border-radius: none;
+                                                        }
+
+                                                        .cmp-tabs__tab {
+                                                            width: 100%;
+
+
+                                                            border-bottom: none;
+                                                            padding: 24px 40px;
+                                                            color: #1A1A1A;
+                                                            font-family: "Gotham Pro", sans-serif;
+                                                            font-size: 1.25rem;
+                                                            font-weight: 500;
+                                                            line-height: 20.26px;
+                                                            border-radius: none;
+                                                            border-radius: 0px;
+                                                            text-align: left;
+
+
+                                                            @include mobile {
+                                                                color: #00517F;
+                                                                border-radius: 45px;
+                                                                border: 0.5px solid #A1CBF1;
+                                                                min-width: -webkit-fit-content;
+                                                                min-width: -moz-fit-content;
+                                                                min-width: fit-content;
+                                                                font-size: 0.875rem;
+                                                                padding: 11px 16px;
+                                                                background: #F1F3FC;
+                                                                text-align: center;
+                                                            }
+
+
+                                                        }
+
+                                                        .cmp-tabs__tab--active {
+
+                                                            background: none;
+                                                            border-radius: none;
+                                                            border-left: 4px solid #F26522;
+
+                                                            @include mobile {
+                                                                color: #FFFFFF;
+                                                                background: #19417A;
+                                                                border-left: none;
                                                             }
                                                         }
                                                     }
                                                 }
                                             }
                                         }
-
                                     }
                                 }
                             }

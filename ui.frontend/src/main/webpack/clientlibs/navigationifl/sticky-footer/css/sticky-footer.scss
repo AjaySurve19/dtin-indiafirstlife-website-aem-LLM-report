@@ -7,13 +7,18 @@
 }
 
 .sticky-nav-footer-container {
-    .sticky-footer {
-        position: fixed;
+    @include mobile {
+        position: sticky;
         width: 100%;
         bottom: 0px;
         left: 0;
         z-index: 9999;
+    }
+
+    .sticky-footer {
         background-color: #FFF;
+        position: relative;
+        z-index: 9999;
     }
 
     .sticky-footer-wrapper {

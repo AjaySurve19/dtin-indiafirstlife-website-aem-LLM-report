@@ -46,6 +46,9 @@ const commonComponents = {
   registerclaim: SOURCE_ROOT + '/clientlibs/claimpages/registerclaim/main.ts',
   claimtab: SOURCE_ROOT + '/clientlibs/claimpages/claimtab/main.ts',
 
+  videopopup: SOURCE_ROOT + '/clientlibs/common/components/video-popup/main.ts',
+  trackclaim: SOURCE_ROOT + '/clientlibs/claimpages/track-claim/main.ts',
+  claimformcards: SOURCE_ROOT + '/clientlibs/claimpages/claim-form-cards/main.ts',
 
 
 }
@@ -55,7 +58,7 @@ const learnOverviewComponents = {
   learnOverviewCards: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverviewCards/main.ts',
   learnoviewbanner: SOURCE_ROOT + '/clientlibs/learnOverview/learnoviewbanner/main.ts',
   learnoviewbannerfilter: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverViewFilter/main.ts',
-
+  notfound: SOURCE_ROOT + '/clientlibs/not-found/main.ts',
 
 }
 
@@ -72,11 +75,16 @@ const aboutUsComponent = {
   iconWithText: SOURCE_ROOT + '/clientlibs/aboutUs/iconWithText/main.ts',
 }
 
+const podcastComponent = {
+  podcastDetails: SOURCE_ROOT + '/clientlibs/podcast/podcastDetails/main.ts'
+}
+
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
   ...commonComponents,
   ...learnOverviewComponents,
   ...aboutUsComponent,
+  ...podcastComponent,
 }
 
 module.exports = { templateEntries };

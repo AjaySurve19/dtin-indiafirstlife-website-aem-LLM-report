@@ -1,0 +1,79 @@
+@import '../../common/common-style/css/color';
+@import '../../common/common-style/css/responsive';
+
+.not-found-container{
+    width: 100vw;
+    height: 100vh;
+    background: var(--brand-orange-orange-50, #FFEFE4);
+    .cmp-container{
+        display: flex;
+        align-items: center;
+        height: 100%;
+        .teaser{
+            .cmp-teaser{
+                display: flex;
+                flex-direction: column;
+                gap: 30px;
+                .cmp-teaser__content{
+                    display: flex;
+                    flex-direction: column;
+                    gap: 16px;
+                    @include mobile{
+                        gap: 24px;
+                    }
+                    .cmp-teaser__pretitle{
+                        color: var(--grays-gray-900, #3B3939);
+                        font-size: 16px;
+                        font-weight: 700;
+                        line-height: 25px; 
+                        letter-spacing: -0.3px;
+                        @include mobile{
+                            color: var(--grays-gray-900, #3B3939);
+                            font-size: 14px;
+                            line-height: 19px; 
+                            letter-spacing: -0.2px;
+                        }
+                    }
+                    .cmp-teaser__title{
+                        width: 70%;
+                        order: -1;
+                        color: var(--grays-black, #221F20);
+                        font-size: 72px;
+                        font-weight: 700;
+                        line-height: 77px;   
+                        @include mobile{
+                            width: 100%;
+                            color: var(--grays-black, #221F20);
+                            font-size: 40px;
+                            line-height: 43px;
+                        }                  
+                    }
+                    .cmp-teaser__action-container{
+                        .cmp-teaser__action-link{
+                            display: block;
+                            margin-top: 16px;
+                            padding: 14px 24px;
+                            border-radius: 100px;
+                            border: 0.4px solid var(--grays-gray-600, #757172);
+                            color: var(--brand-dark-blue-dark-blue-1000, #1C2945);
+                            font-size: 16px;
+                            line-height: 18px; 
+                            max-width: 186px;
+                            font-weight: 700;
+                            width: 100%;
+                            @include mobile{
+                                margin-top: 0px;
+                                color: var(--brand-dark-blue-dark-blue-1000, #1C2945);
+                                font-size: 14px;
+                                line-height: 16px; 
+                            }
+                        }
+                    }
+                }
+                .cmp-teaser__image{
+                    display: none;
+                }
+            }
+        }
+    }
+}

@@ -106,6 +106,7 @@ const cliArray = [
   { name: "calcbanner", module: "toolsandcalculators" },
  // { name: "customnavservices", module: "navigation" },
   { name: "taxcalcbanner", module: "toolsandcalculators" },
+  { name: "podcastDetails", module: "podcast" },
   { name: "incometax", module: "toolsandcalculators" },
   { name: "allyouneedtoknow", module: "homepage" },
   { name: "proddeatailleftban", module: "product" },
@@ -114,8 +115,10 @@ const cliArray = [
   { name: "registerclaim", module: "claimpages" },
   { name: "claimtab", module: "claimpages" },
 
-
-
+  { name: "videopopup", module: "common" },
+  { name: "trackclaim", module: "claimpages" },
+  { name: "claimformcards", module: "claimpages"},
+  { name: "notfound", module: "homepage" },
 
 
 ]
