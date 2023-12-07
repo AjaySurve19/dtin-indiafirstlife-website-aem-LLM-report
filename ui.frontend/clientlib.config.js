@@ -119,6 +119,7 @@ const cliArray = [
   { name: "trackclaim", module: "claimpages" },
   { name: "claimformcards", module: "claimpages"},
   { name: "notfound", module: "homepage" },
+  { name: "quickPay", module: "customerService" },
 
 
 ]
