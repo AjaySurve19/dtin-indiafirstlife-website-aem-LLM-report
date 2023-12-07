@@ -8,7 +8,7 @@
 
 .sticky-nav-footer-container {
     @include mobile {
-        position: sticky;
+        position: fixed;
         width: 100%;
         bottom: 0px;
         left: 0;
