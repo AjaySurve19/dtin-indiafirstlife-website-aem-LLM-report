@@ -8,6 +8,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Close the video popup
     function closePopup() {
+        const videoPopupIframe = document.querySelector('#videoPopup iframe');
+        videoPopupIframe.setAttribute('src', '');
         document.getElementById('videoPopup').style.display = 'none';
     }
 
