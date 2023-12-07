@@ -46,6 +46,11 @@
             @include mobile{
                 flex-direction: column;
             }
+            .input_wrapper{
+                .dropdown_container{
+                    gap: 0px;
+                }
+            }
         }
         .input_wrapper{
             width: 100%;
