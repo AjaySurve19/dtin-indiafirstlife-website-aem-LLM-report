@@ -101,7 +101,7 @@ const cliArray = [
   { name: "exploreourtermplan", module: "product" },
   { name: "featuresterminsurance", module: "product" },
   { name: "pagebreadcrumb", module: "common" },
-  { name: "footerbeware", module: "homepage" },
+  { name: "footerbeware", module: "homepage",embed :['ifliwebsite.stickyfooter'] },
   { name: "header", module: "navigationifl" },
   { name: "calcbanner", module: "toolsandcalculators" },
  // { name: "customnavservices", module: "navigation" },
@@ -113,6 +113,8 @@ const cliArray = [
   { name: "claimbannerform", module: "claimpages" },
   { name: "stickyfooter", module: "navigationifl" },
   { name: "registerclaim", module: "claimpages" },
+  { name: "claimtab", module: "claimpages" },
+
   { name: "videopopup", module: "common" },
   { name: "trackclaim", module: "claimpages" },
   { name: "claimformcards", module: "claimpages"},
