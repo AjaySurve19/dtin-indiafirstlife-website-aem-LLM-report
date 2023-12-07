@@ -113,8 +113,12 @@ const cliArray = [
   { name: "claimbannerform", module: "claimpages" },
   { name: "stickyfooter", module: "navigationifl" },
   { name: "registerclaim", module: "claimpages" },
-  { name: "claimformcards", module: "claimpages"},
+  { name: "claimtab", module: "claimpages" },
 
+  { name: "videopopup", module: "common" },
+  { name: "trackclaim", module: "claimpages" },
+  { name: "claimformcards", module: "claimpages"},
+  { name: "notfound", module: "homepage" },
 
 
 ]

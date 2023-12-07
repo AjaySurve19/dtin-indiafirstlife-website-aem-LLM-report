@@ -44,6 +44,10 @@ const commonComponents = {
   claimbannerform: SOURCE_ROOT + '/clientlibs/claimpages/claim-banner-form/main.ts',
   stickyfooter: SOURCE_ROOT + '/clientlibs/navigationifl/sticky-footer/main.ts',
   registerclaim: SOURCE_ROOT + '/clientlibs/claimpages/registerclaim/main.ts',
+  claimtab: SOURCE_ROOT + '/clientlibs/claimpages/claimtab/main.ts',
+
+  videopopup: SOURCE_ROOT + '/clientlibs/common/components/video-popup/main.ts',
+  trackclaim: SOURCE_ROOT + '/clientlibs/claimpages/track-claim/main.ts',
   claimformcards: SOURCE_ROOT + '/clientlibs/claimpages/claim-form-cards/main.ts',
 
 
@@ -54,7 +58,7 @@ const learnOverviewComponents = {
   learnOverviewCards: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverviewCards/main.ts',
   learnoviewbanner: SOURCE_ROOT + '/clientlibs/learnOverview/learnoviewbanner/main.ts',
   learnoviewbannerfilter: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverViewFilter/main.ts',
-
+  notfound: SOURCE_ROOT + '/clientlibs/not-found/main.ts',
 
 }
 

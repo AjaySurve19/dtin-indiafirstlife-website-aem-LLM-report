@@ -2,16 +2,18 @@
 @import './../../../common/common-style/css/fonts';
 @import './../../../common/common-style/css/color';
 
+@function cardWidth() {
+    @return calc((100% - 48px) / 3);
+}
+
 .download_claim_form_container {
     display: flex;
-    padding: 40px 79px;
     align-items: flex-start;
     gap: 133px;
     align-self: stretch;
 
     @include mobile {
         display: flex;
-        padding: 24px 16px;
         flex-direction: column;
         align-items: flex-start;
         gap: 24px;
@@ -209,54 +211,51 @@
             }
 
             .card_row_wrapper {
-                display: flex;
-                align-items: flex-start;
+                display: grid;
+                grid-template-columns: cardWidth() cardWidth() cardWidth();
                 gap: 24px;
-                align-self: stretch;
-                flex-wrap: wrap;
 
                 @include mobile {
-                    flex-direction: column;
+                    /* flex-direction: column; */
+                    grid-template-columns: none;
                     gap: 24px;
                 }
 
                 .card_wrapper {
-                    width: calc((100% - 48px) / 3);
-
+                    /* width: calc((100% - 48px) / 3); */
+                    border-radius: 24px;
+                    border: 0.4px solid $Lily;
                     @include mobile {
                         width: 100%;
                     }
 
                     .card {
                         display: flex;
-                        height: 282px;
+                        /* height: 282px; */
                         width: 100%;
                         padding: 32px;
                         flex-direction: column;
                         align-items: flex-start;
                         gap: 17px;
                         flex: 1 0 0;
-                        border-radius: 24px;
-                        border: 0.4px solid $Lily;
-                        background: #FFF;
                         position: relative;
 
                         @include mobile {
                             padding: 24px;
                             gap: 16px;
-                            height: auto;
+                            /* height: auto; */
                         }
 
-                        .card_image {
-                            /*  width: 56px;
-                            height: 56px; */
+                        /* .card_image {
+                             width: 56px;
+                            height: 56px;
                             flex-shrink: 0;
 
-                            /* @include mobile {
+                            @include mobile {
                                 width: 35.85px;
                                 height: 40px;
-                            } */
-                        }
+                            }
+                        } */
 
                         .card_content {
                             display: flex;
