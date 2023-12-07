@@ -14,6 +14,9 @@
             // border-radius: 16px;
             // border: 0.4px solid $Lily;
             margin-top: 56px;
+            @include mobile{
+                margin: 0px;
+            }
 
 
             .cmp-container {
@@ -57,7 +60,7 @@
 
                             @include mobile() {
                                 padding: 4px 16px;
-                                margin-bottom: 20px;
+                                margin-bottom: 0px;
                                 border-radius: 100px;
                                 
                             }

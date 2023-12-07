@@ -101,7 +101,7 @@ const cliArray = [
   { name: "exploreourtermplan", module: "product" },
   { name: "featuresterminsurance", module: "product" },
   { name: "pagebreadcrumb", module: "common" },
-  { name: "footerbeware", module: "homepage" },
+  { name: "footerbeware", module: "homepage",embed :['ifliwebsite.stickyfooter'] },
   { name: "header", module: "navigationifl" },
   { name: "calcbanner", module: "toolsandcalculators" },
  // { name: "customnavservices", module: "navigation" },
