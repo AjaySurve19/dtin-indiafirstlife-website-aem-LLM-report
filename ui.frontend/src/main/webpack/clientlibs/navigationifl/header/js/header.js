@@ -14,7 +14,7 @@ var dropdown = document.querySelectorAll(".dropdown_container");
 if (dropdown.length > 0) {
   dropdown.forEach(function (element) {
     element.addEventListener('click', function (event) {
-      closeDropdown();
+      //closeDropdown();
       var selectContainer = event.target.querySelector('.dropdown-content')
       selectContainer = selectContainer != null ? selectContainer : event.target.nextElementSibling;
       if (selectContainer && selectContainer.classList.contains("dropdown-content")) {
