@@ -78,7 +78,7 @@ function renderAwards(year) {
             }
         };
         $(".awards-desc-cards .awards_card_container.award_card-slider .cmp-container")[0].innerHTML = '';
-        $(".awards-desc-cards .awards_card_container.award_card-slider .cmp-container").slick('unslick')
+        $(".awards_card_container.award_card-slider .cmp-container").slick('unslick')
         let htmlstructure = "";
         for (const year in finalObject.data.awards_RecognitionIndiafirstLifeInsuranceList.itemsByYear) {
             if(year===selectedyear){
