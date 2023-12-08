@@ -122,6 +122,8 @@ const cliArray = [
   { name: "usefullinks", module: "customerservices" },
   { name: "gotaqueryLettalk", module: "customerservices" },
   { name: "quickPay", module: "customerService" },
+  { name: "getcallback", module: "custpmer-services" },
+
 
 
 ]
