@@ -22,6 +22,8 @@
               width: 39%;
               @include mobile{
                 width: 100%;
+                margin-top: 16px;
+                margin-bottom: 40px;
               }
 
             .cmp-container {
@@ -38,7 +40,7 @@
                             margin-bottom: 10px;
 
                             @include mobile {
-                                margin-top: 16px;
+                               
                             }
 
                         }
@@ -67,6 +69,9 @@
                             font-weight: map-get($font-weights, regular);
                             line-height: 24px;
                             margin-bottom: 40px;
+                            @include mobile{
+                                display: none;
+                            }
 
                         }
                     }
@@ -84,7 +89,7 @@
                         @include mobile{
                             max-width: none;
                             width: 100%;
-                            margin-bottom: 40px;
+                          
                         }
 
                         .cmp-button__text {

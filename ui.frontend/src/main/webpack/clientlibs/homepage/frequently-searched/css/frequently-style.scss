@@ -3,10 +3,14 @@
 @import '../../../common/common-style/css/color';
 
 .frequently-searched-main {
-    padding: 56px 0px;
+    // padding: 56px 0px;
+    padding-bottom: 56px;
+    padding-top: 56px;
 
     @include mobile {
-        padding: 40px 0px;
+        // padding: 40px 0px;
+        padding-bottom: 40px;
+        padding-top: 40px;
     }
 
     // .fs-title {
