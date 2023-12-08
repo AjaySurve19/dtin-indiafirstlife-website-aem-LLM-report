@@ -45,10 +45,11 @@ const commonComponents = {
   stickyfooter: SOURCE_ROOT + '/clientlibs/navigationifl/sticky-footer/main.ts',
   registerclaim: SOURCE_ROOT + '/clientlibs/claimpages/registerclaim/main.ts',
   claimtab: SOURCE_ROOT + '/clientlibs/claimpages/claimtab/main.ts',
-
   videopopup: SOURCE_ROOT + '/clientlibs/common/components/video-popup/main.ts',
   trackclaim: SOURCE_ROOT + '/clientlibs/claimpages/track-claim/main.ts',
   claimformcards: SOURCE_ROOT + '/clientlibs/claimpages/claim-form-cards/main.ts',
+  usefullinks: SOURCE_ROOT + '/clientlibs/customer-services/useful-links/main.ts',
+  gotaqueryLettalk: SOURCE_ROOT + '/clientlibs/customer-services/got-a-query-Let-talk/main.ts',
 
 
 }
@@ -79,12 +80,17 @@ const podcastComponent = {
   podcastDetails: SOURCE_ROOT + '/clientlibs/podcast/podcastDetails/main.ts'
 }
 
+const customerServiceComponent = {
+  quickPay: SOURCE_ROOT + '/clientlibs/customer-service/quick-pay/main.ts'  
+}
+
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
   ...commonComponents,
   ...learnOverviewComponents,
   ...aboutUsComponent,
   ...podcastComponent,
+  ...customerServiceComponent,
 }
 
 module.exports = { templateEntries };
