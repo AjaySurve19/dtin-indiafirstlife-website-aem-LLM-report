@@ -79,12 +79,17 @@ const podcastComponent = {
   podcastDetails: SOURCE_ROOT + '/clientlibs/podcast/podcastDetails/main.ts'
 }
 
+const customerServiceComponent = {
+  quickPay: SOURCE_ROOT + '/clientlibs/customer-service/quick-pay/main.ts'  
+}
+
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
   ...commonComponents,
   ...learnOverviewComponents,
   ...aboutUsComponent,
   ...podcastComponent,
+  ...customerServiceComponent,
 }
 
 module.exports = { templateEntries };
