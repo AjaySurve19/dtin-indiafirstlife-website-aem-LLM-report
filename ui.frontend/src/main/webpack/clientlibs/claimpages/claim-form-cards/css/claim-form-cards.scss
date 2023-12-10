@@ -13,8 +13,23 @@
     align-items: flex-start;
     align-self: stretch;
 
+    @include mobile{
+        display: block;
+    }
+
     .cmp-tabs {
         .cmp-tabs__tablist {
+            @include mobile {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: scroll;
+            }
+            &::-webkit-scrollbar{
+                @include mobile{
+                    display: none;
+                }
+            }
+
             .cmp-tabs__tab {
                 display: flex;
                 padding: 17px 24px 16px 24px;
@@ -38,6 +53,10 @@
                     border-radius: 8px 8px 1px 1px;
                     background: #FFEFE4;
                     border-bottom: 3px solid $pumpkin;
+
+                    @include mobile{
+                        padding: 20px 16px;
+                    }
                 }
             }
         }
