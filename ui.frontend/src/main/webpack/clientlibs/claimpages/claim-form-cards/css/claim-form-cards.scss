@@ -3,342 +3,269 @@
 @import './../../../common/common-style/css/color';
 
 @function cardWidth() {
-    @return calc((100% - 48px) / 3);
+    @return calc((100% - 72px) / 4);
 }
 
-.download_claim_form_container {
+/* Tab Css Start*/
+.download_claim_form_tab_orange {
+    padding: 8px 0px;
     display: flex;
     align-items: flex-start;
-    gap: 133px;
     align-self: stretch;
 
-    @include mobile {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 24px;
-        align-self: stretch;
-    }
-
-    .download_claim_form_wrapper {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 40px;
-        flex: 1 0 0;
-
-        @include mobile {
-            gap: 24px;
-        }
-
-        .card_heading {
-
-            @include mobile {
+    .cmp-tabs {
+        .cmp-tabs__tablist {
+            .cmp-tabs__tab {
                 display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
-            }
-
-            h2 {
-                color: $Aubergine;
-                font-family: $gotham-pro;
-                font-size: rem(32px);
-                font-style: normal;
-                font-weight: map-get($font-weights, medium);
-                line-height: 34.56px;
-            }
-
-            p {
+                padding: 17px 24px 16px 24px;
+                justify-content: center;
+                align-items: center;
+                border-radius: 8px 8px 1px 1px;
                 color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(14px);
                 font-style: normal;
                 font-weight: map-get($font-weights, regular);
-                line-height: 22.4px;
+                line-height: 20.72px;
+
+                @include mobile {
+                    padding: 18px 16px 17px 16px;
+                }
+
+                &--active {
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 16.24px;
+                    border-radius: 8px 8px 1px 1px;
+                    background: #FFEFE4;
+                    border-bottom: 3px solid $pumpkin;
+                }
+            }
+        }
+
+    }
+}
+
+/* Tab Css End*/
+
+/* Card Css Start*/
+
+.download_claim_wrapper {
+    .search_section {
+        padding: 16px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+        align-self: stretch;
+        width: 100%;
+
+        @include mobile {
+            display: grid;
+            grid-template-columns: 11% 45% auto;
+        }
+
+        .dropdown_section {
+            width: 32%;
+
+            .dropdown_container {
+                display: flex;
+                padding: 10px 12px;
+                align-items: center;
+                gap: 8px;
+                border-radius: 8px;
+                border: 0.4px solid $Lily;
+                background: #FFF;
+                justify-content: space-between;
+
+                .dropdown_wrap {
+                    p {
+                        color: $Aubergine;
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-style: normal;
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 16.24px;
+                        letter-spacing: -0.2px;
+                    }
+
+                    .dropdown-content {
+                        padding: 8px 0px;
+                        border-radius: 8px;
+                        border: 1px solid #00000019;
+                        background: #FFF;
+
+                        li {
+                            padding: 12px 16px;
+                            align-items: center;
+                            gap: 12px;
+
+                            a {
+                                font-size: rem(14px);
+                            }
+                        }
+                    }
+                }
+            }
+
+            @include mobile {
+                width: auto;
+                grid-column-start: 1;
+                grid-column-end: 4;
             }
         }
 
 
-        .claim_card_container {
+        .search_wrapper {
             display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 24px;
+            padding: 10px 12px;
+            align-items: center;
+            gap: 8px;
+            flex: 1 0 0;
             align-self: stretch;
+            border-radius: 8px;
+            border: 0.4px solid $Lily;
+            background: #FFF;
 
-            .search_section {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                gap: 24px;
-                align-self: stretch;
+            @include mobile() {
+                width: 100%;
+            }
+
+            @include tab() {
+                width: 100%;
+            }
+
+            .search-icon {
+                width: 24px;
+                height: 24px;
+            }
+
+            .input-icon {
+                width: 24px;
+                height: 24px;
+            }
+
+            input {
+                color: $Lily;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 16.24px;
+                letter-spacing: -0.2px;
                 width: 100%;
 
+                @include mobile() {
+                    max-width: 100%;
+                }
+            }
+
+            @include mobile {
+                grid-column-start: 1;
+                grid-column-end: 3;
+            }
+        }
+
+        .search_button {
+            display: flex;
+            height: 48px;
+            padding: 0px 24px;
+            justify-content: center;
+            align-items: center;
+            border-radius: 100px;
+            background: $honorable-blue;
+
+            a {
+                color: #FFF;
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-style: normal;
+                font-weight: map-get($font-weights, regular);
+                line-height: 18.56px;
+            }
+        }
+    }
+
+    .claim_card_container {
+        padding: 24px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        align-self: stretch;
+
+        .card_row_wrapper {
+            display: grid;
+            grid-template-columns: cardWidth() cardWidth() cardWidth() cardWidth();
+            gap: 24px;
+
+            @include mobile {
+                grid-template-columns: none;
+                gap: 24px;
+            }
+
+            .card_wrapper {
+                border-radius: 8px;
+                background: $un-blue;
+
+
                 @include mobile {
-                    display: grid;
-                    grid-template-columns: 11% 45% auto;
+                    width: 100%;
                 }
 
-                .dropdown_section {
-                    width: 32%;
-
-                    .dropdown_container {
-                        display: flex;
-                        padding: 10px 12px;
-                        align-items: center;
-                        gap: 8px;
-                        border-radius: 8px;
-                        border: 0.4px solid $Lily;
-                        background: #FFF;
-                        justify-content: space-between;
-
-                        .dropdown_wrap {
-                            p {
-                                color: $Aubergine;
-                                font-family: $gotham-pro;
-                                font-size: rem(16px);
-                                font-style: normal;
-                                font-weight: map-get($font-weights, medium);
-                                line-height: 16.24px;
-                                letter-spacing: -0.2px;
-                            }
-
-                            .dropdown-content{
-                                padding: 8px 0px;
-                                border-radius: 8px;
-                                border: 1px solid #00000019;
-                                background: #FFF;
-
-                                li{
-                                    padding: 12px 16px;
-                                    align-items: center;
-                                    gap: 12px;
-
-                                    a{
-                                        font-size: rem(16px);
-                                    }
-                                }
-                            }
-                        }
-                    }
+                .card {
+                    display: flex;
+                    width: 100%;
+                    padding: 24px;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 16px;
 
                     @include mobile {
-                        width: auto;
-                        grid-column-start: 1;
-                        grid-column-end: 4;
+                        padding: 16px;
+                        gap: 16px;
                     }
-                }
 
-
-                    .search_wrapper {
-                        /* position: relative; */
+                    .card_heading_download {
                         display: flex;
-                        padding: 10px 12px;
                         align-items: center;
-                        gap: 8px;
-                        flex: 1 0 0;
+                        justify-content: space-between;
+                        /* gap: 16px; */
                         align-self: stretch;
-                        border-radius: 8px;
-                        border: 0.4px solid $Lily;
-                        background: #FFF;
 
-                        @include mobile() {
-                            width: 100%;
-                        }
-
-                        @include tab() {
-                            width: 100%;
-                        }
-
-                        .search-icon {
-                            width: 24px;
-                            height: 24px;
-                        }
-
-                        .input-icon {
-                            width: 24px;
-                            height: 24px;
-                        }
-
-                        input {
-                            color: $Lily;
+                        h2 {
+                            color: $honorable-blue;
                             font-family: $gotham-pro;
-                            font-size: rem(14px);
+                            font-size: rem(16px);
+                            font-style: normal;
                             font-weight: map-get($font-weights, medium);
-                            line-height: 16.24px;
+                            line-height: 18.56px;
                             letter-spacing: -0.2px;
-                            width: 100%;
-
-
-                            @include mobile() {
-                                max-width: 100%;
-                            }
                         }
 
-                        @include mobile {
-                            grid-column-start: 1;
-                            grid-column-end: 3;
+                        .img_wrap {
+                            display: flex;
+                            padding: 10px;
+                            align-items: center;
+                            gap: 10px;
+                            border-radius: 120px;
+                            background: #FFF;
                         }
+
                     }
 
-                   /* @include mobile {
-                        grid-column-start: 1;
-                        grid-column-end: 3;
-                    }
-
-                } */
-
-
-                .search_button {
-                    display: flex;
-                    height: 48px;
-                    padding: 0px 24px;
-                    justify-content: center;
-                    align-items: center;
-                    border-radius: 100px;
-                    background: $primary-orange;
-
-                    a {
-                        color: #FFF;
+                    .card_description {
+                        color: #4D4B4C;
                         font-family: $gotham-pro;
-                        font-size: rem(16px);
+                        font-size: rem(14px);
                         font-style: normal;
                         font-weight: map-get($font-weights, regular);
-                        line-height: 18.56px;
+                        line-height: 19.6px;
+                        letter-spacing: -0.2px;
                     }
                 }
+
             }
-
-            .card_row_wrapper {
-                display: grid;
-                grid-template-columns: cardWidth() cardWidth() cardWidth();
-                gap: 24px;
-
-                @include mobile {
-                    /* flex-direction: column; */
-                    grid-template-columns: none;
-                    gap: 24px;
-                }
-
-                .card_wrapper {
-                    /* width: calc((100% - 48px) / 3); */
-                    border-radius: 24px;
-                    border: 0.4px solid $Lily;
-                    @include mobile {
-                        width: 100%;
-                    }
-
-                    .card {
-                        display: flex;
-                        /* height: 282px; */
-                        width: 100%;
-                        padding: 32px;
-                        flex-direction: column;
-                        align-items: flex-start;
-                        gap: 17px;
-                        flex: 1 0 0;
-                        position: relative;
-
-                        @include mobile {
-                            padding: 24px;
-                            gap: 16px;
-                            /* height: auto; */
-                        }
-
-                        /* .card_image {
-                             width: 56px;
-                            height: 56px;
-                            flex-shrink: 0;
-
-                            @include mobile {
-                                width: 35.85px;
-                                height: 40px;
-                            }
-                        } */
-
-                        .card_content {
-                            display: flex;
-                            flex-direction: column;
-                            align-items: flex-start;
-                            gap: 12px;
-
-                            h2 {
-                                color: $Aubergine;
-                                font-family: $gotham-pro;
-                                font-size: rem(24px);
-                                font-style: normal;
-                                font-weight: map-get($font-weights, medium);
-                                line-height: 25.92px;
-
-                                @include mobile {
-                                    font-size: rem(20px);
-                                    line-height: 21.6px;
-                                }
-                            }
-
-                            .card_description {
-                                color: #4D4B4C;
-                                font-family: $gotham-pro;
-                                font-size: rem(14px);
-                                font-style: normal;
-                                font-weight: map-get($font-weights, regular);
-                                line-height: 19.6px;
-                                letter-spacing: -0.2px;
-                            }
-
-                        }
-
-                        .download_button_wrap {
-                            display: none;
-                            position: absolute;
-                            bottom: 6%;
-                            height: 100px;
-                            width: 100%;
-                            padding: 32px;
-                            left: 0;
-                            border-radius: 24px;
-
-                            .download_button {
-                                /* display: none; */
-                                width: 100%;
-                                margin: 0 auto;
-                                height: 48px;
-                                padding: 0px 24px;
-                                justify-content: center;
-                                align-items: center;
-                                flex-shrink: 0;
-                                border-radius: 100px;
-                                background: $honorable-blue;
-                                color: #FFF;
-                                font-family: $gotham-pro;
-                                font-size: rem(16px);
-                                font-style: normal;
-                                font-weight: map-get($font-weights, medium);
-                                line-height: 18.56px;
-                                border: none;
-                                /* position: absolute;
-                            top: 75%; */
-                            }
-                        }
-                    }
-
-                    &:hover {
-                        .card {
-                            .download_button_wrap {
-                                display: flex;
-                                background: linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, #FFF 28.75%);
-                            }
-
-                            /* .download_button {
-                                display: flex;
-                            } */
-                        }
-                    }
-                }
-            }
-
-
         }
     }
 }
+
+/* Tab Css End*/

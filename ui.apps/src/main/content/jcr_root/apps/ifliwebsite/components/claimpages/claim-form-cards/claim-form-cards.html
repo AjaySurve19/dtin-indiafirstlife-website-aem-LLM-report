@@ -1,312 +1,252 @@
-<div class="download_claim_form_container">
-    <div class="download_claim_form_wrapper">
-        <div class="card_heading">
-            <h2>${properties.title}</h2>
-            <p>${properties.description}</p>
+<div class="download_claim_wrapper">
+    <div class="search_section">
+        <div class="dropdown_section">
+            <div class="dropdown_container">
+                <div class="dropdown_wrap">
+                    <sly data-sly-list.dropdown="${resource.children}">
+                        <sly data-sly-test="${dropdown.name == 'dropdownMul'}">
+                            <sly data-sly-list.dropdownoption="${dropdown.children}">
+                                <sly data-sly-test="${dropdownoptionList.count == 1}">
+                                    <p class="selectedText">${dropdownoption.option}</p>
+                                </sly>
+                            </sly>
+                        </sly>
+                    </sly>
+                    <ul class="dropdown-content dsp-none">
+                        <sly data-sly-list.dropdown="${resource.children}">
+                            <sly data-sly-test="${dropdown.name == 'dropdownMul'}">
+                                <sly data-sly-list.dropdownoption="${dropdown.children}">
+                                    <li data-value="${dropdownoption.option}"><a href="#">${dropdownoption.option}</a>
+                                    </li>
+                                </sly>
+                            </sly>
+                        </sly>
+                    </ul>
+                </div>
+            </div>
         </div>
 
-        <div class="claim_card_container">
-            <div class="search_section">
-                <div class="dropdown_section">
-                    <div class="dropdown_container">
-                        <div class="dropdown_wrap">
-                            <p class="selectedText">Individual</p>
-                            <ul class="dropdown-content dsp-none">
-                                <sly data-sly-list.dropdown="${resource.children}">
-                                    <sly data-sly-test="${dropdown.name == 'dropdownMul'}">
-                                        <sly data-sly-list.dropdownoption="${dropdown.children}">
-                                            <li data-value="${dropdownoption.option}"><a
-                                                    href="#">${dropdownoption.option}</a></li>
-                                        </sly>
-                                    </sly>
-                                </sly>
-                            </ul>
+        <div class="search_wrapper">
+            <img src="/content/dam/ifliwebsite/icons/search-claim.svg" alt="search-icon-input" class="search_icon">
+            <input type="text" placeholder="Search" id="search_input">
+        </div>
+
+        <div class="search_button">
+            <a href="#">Search</a>
+        </div>
+    </div>
+    <div class="claim_card_container">
+        <div class="card_row_wrapper">
+            <div class="card_wrapper">
+                <a href="#">
+                    <div class="card">
+                        <div class="card_heading_download">
+                            <h2>Physician's Statement - Death</h2>
+                            <div class="img_wrap">
+                                <img src="/content/dam/ifliwebsite/customer-service/icons/download-icon.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="card_description">
+                            <p>Choose from multiple investment strategies to achieve your financial goals.
+                                Please
+                                check Fund
+                                or Investment Strategies section for more details.</p>
                         </div>
                     </div>
-                </div>
-
-                <div class="search_wrapper">
-                    <img src="/content/dam/ifliwebsite/icons/search-claim.svg" alt="search-icon-input"
-                        class="search_icon">
-                    <input type="text" placeholder="Search" id="search_input">
-                </div>
-
-                <div class="search_button">
-                    <a href="#">Search</a>
-                </div>
+                </a>
             </div>
-
-            <div class="card_row_wrapper">
-                <div class="card_wrapper">
-                    <a href="#">
-                        <div class="card">
-                            <div class="card_image">
-                                <img src="/content/dam/ifliwebsite/icons/card-claim.svg" alt="">
-                            </div>
-                            <div class="card_content">
-                                <h2>Physician's Statement - Death</h2>
-                                <div class="card_description">
-                                    <p>Choose from multiple investment strategies to achieve your financial goals.
-                                        Please
-                                        check Fund
-                                        or Investment Strategies section for more details.</p>
-                                </div>
-                            </div>
-                            <div class="download_button_wrap">
-                                <button class="download_button">Download</button>
+            <div class="card_wrapper">
+                <a href="#">
+                    <div class="card">
+                        <div class="card_heading_download">
+                            <h2>Health Claim Form - Part A</h2>
+                            <div class="img_wrap">
+                                <img src="/content/dam/ifliwebsite/customer-service/icons/download-icon.svg" alt="">
                             </div>
                         </div>
-                    </a>
-                </div>
-                <div class="card_wrapper">
-                    <a href="#">
-                        <div class="card">
-                            <div class="card_image">
-                                <img src="/content/dam/ifliwebsite/icons/card-claim.svg" alt="">
-                            </div>
-                            <div class="card_content">
-                                <h2>Health Claim Form - Part A</h2>
-                                <div class="card_description">
-                                    <p>Choose from multiple investment strategies to achieve your financial goals.
-                                        Please
-                                        check Fund
-                                        or Investment Strategies section for more details.</p>
-                                </div>
-                            </div>
-                            <div class="download_button_wrap">
-                                <button class="download_button">Download</button>
-                            </div>
+                        <div class="card_description">
+                            <p>Choose from multiple investment strategies to achieve your financial goals.
+                                Please
+                                check Fund
+                                or Investment Strategies section for more details.</p>
                         </div>
-                    </a>
-                </div>
-                <div class="card_wrapper">
-                    <a href="#">
-                        <div class="card">
-                            <div class="card_image">
-                                <img src="/content/dam/ifliwebsite/icons/card-claim.svg" alt="">
-                            </div>
-                            <div class="card_content">
-                                <h2>Health Claim Form - Part B</h2>
-                                <div class="card_description">
-                                    <p>The Extra Shield Option lets you purchase an additional cover equivalent to the
-                                        claim
-                                        amount.
-                                        Your family gets both these amounts in case of your death by accident</p>
-                                </div>
-                            </div>
-                            <div class="download_button_wrap">
-                                <button class="download_button">Download</button>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="card_wrapper">
-                    <a href="#">
-                        <div class="card">
-                            <div class="card_image">
-                                <img src="/content/dam/ifliwebsite/icons/card-claim.svg" alt="">
-                            </div>
-                            <div class="card_content">
-                                <h2>Claim Intimation Form - Benefit Payouts</h2>
-                                <div class="card_description">
-                                    <p>Your entire premium is invested into the fund without any deductions. This gives
-                                        you
-                                        more
-                                        returns on your investment.</p>
-                                </div>
-                            </div>
-                            <div class="download_button_wrap">
-                                <button class="download_button">Download</button>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="card_wrapper">
-                    <a href="#">
-                        <div class="card">
-                            <div class="card_image">
-                                <img src="/content/dam/ifliwebsite/icons/card-claim.svg" alt="">
-                            </div>
-                            <div class="card_content">
-                                <h2>Claim Intimation Form - Death</h2>
-                                <div class="card_description">
-                                    <p>Your family receives the claim amount in case of your demise during the policy
-                                        term.
-                                        So, their future aspirations can be fulfilled.</p>
-                                </div>
-                            </div>
-                            <div class="download_button_wrap">
-                                <button class="download_button">Download</button>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="card_wrapper">
-                    <a href="#">
-                        <div class="card">
-                            <div class="card_image">
-                                <img src="/content/dam/ifliwebsite/icons/card-claim.svg" alt="">
-                            </div>
-                            <div class="card_content">
-                                <h2>Claim Intimation Form - Maturity</h2>
-                                <div class="card_description">
-                                    <p>Your family receives the claim amount in case of your demise during the policy
-                                        term.
-                                        So, their future aspirations can be fulfilled</p>
-                                </div>
-                            </div>
-                            <div class="download_button_wrap">
-                                <button class="download_button">Download</button>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="card_wrapper">
-                    <a href="#">
-                        <div class="card">
-                            <div class="card_image">
-                                <img src="/content/dam/ifliwebsite/icons/card-claim.svg" alt="">
-                            </div>
-                            <div class="card_content">
-                                <h2>Maturity intimation form - Guaranteed retirement plan</h2>
-                                <div class="card_description">
-                                    <p>Your entire premium is invested into the fund without any deductions. This gives
-                                        you
-                                        more
-                                        returns on your investment.</p>
-                                </div>
-                            </div>
-                            <div class="download_button_wrap">
-                                <button class="download_button">Download</button>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="card_wrapper">
-                    <a href="#">
-                        <div class="card">
-                            <div class="card_image">
-                                <img src="/content/dam/ifliwebsite/icons/card-claim.svg" alt="">
-                            </div>
-                            <div class="card_content">
-                                <h2>Claim Intimation form - Accidental Total and Permanent Disability</h2>
-                                <div class="card_description">
-                                    <p>Your family receives the claim amount in case of your demise during the policy
-                                        term.
-                                        So, their future aspirations can be fulfilled.</p>
-                                </div>
-                            </div>
-                            <div class="download_button_wrap">
-                                <button class="download_button">Download</button>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="card_wrapper">
-                    <a href="#">
-                        <div class="card">
-                            <div class="card_image">
-                                <img src="/content/dam/ifliwebsite/icons/card-claim.svg" alt="">
-                            </div>
-                            <div class="card_content">
-                                <h2>Claim Intimation form - Superannuation</h2>
-                                <div class="card_description">
-                                    <p>Your family receives the claim amount in case of your demise during the policy
-                                        term.
-                                        So, their future aspirations can be fulfilled</p>
-                                </div>
-                            </div>
-                            <div class="download_button_wrap">
-                                <button class="download_button">Download</button>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="card_wrapper">
-                    <a href="#">
-                        <div class="card">
-                            <div class="card_image">
-                                <img src="/content/dam/ifliwebsite/icons/card-claim.svg" alt="">
-                            </div>
-                            <div class="card_content">
-                                <h2>Claim Intimation form - Critical Illness</h2>
-                                <div class="card_description">
-                                    <p>Your entire premium is invested into the fund without any deductions. This gives
-                                        you
-                                        more
-                                        returns on your investment.</p>
-                                </div>
-                            </div>
-                            <div class="download_button_wrap">
-                                <button class="download_button">Download</button>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="card_wrapper">
-                    <a href="#">
-                        <div class="card">
-                            <div class="card_image">
-                                <img src="/content/dam/ifliwebsite/icons/card-claim.svg" alt="">
-                            </div>
-                            <div class="card_content">
-                                <h2>Claim Intimation Form - Investment Policy</h2>
-                                <div class="card_description">
-                                    <p>Your family receives the claim amount in case of your demise during the policy
-                                        term.
-                                        So, their future aspirations can be fulfilled.</p>
-                                </div>
-                            </div>
-                            <div class="download_button_wrap">
-                                <button class="download_button">Download</button>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="card_wrapper">
-                    <a href="#">
-                        <div class="card">
-                            <div class="card_image">
-                                <img src="/content/dam/ifliwebsite/icons/card-claim.svg" alt="">
-                            </div>
-                            <div class="card_content">
-                                <h2>Treating Doctor's Certificate - Critical Illness</h2>
-                                <div class="card_description">
-                                    <p>Your family receives the claim amount in case of your demise during the policy
-                                        term.
-                                        So, their future aspirations can be fulfilled</p>
-                                </div>
-                            </div>
-                            <div class="download_button_wrap">
-                                <button class="download_button">Download</button>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="card_wrapper">
-                    <a href="#">
-                        <div class="card">
-                            <div class="card_image">
-                                <img src="/content/dam/ifliwebsite/icons/card-claim.svg" alt="">
-                            </div>
-                            <div class="card_content">
-                                <h2>Credit Account Statement</h2>
-                                <div class="card_description">
-                                    <p>Your entire premium is invested into the fund without any deductions. This gives
-                                        you
-                                        more
-                                        returns on your investment.</p>
-                                </div>
-                            </div>
-                            <div class="download_button_wrap">
-                                <button class="download_button">Download</button>
-                            </div>
-                        </div>
-                    </a>
-                </div>
+                    </div>
+                </a>
             </div>
-
+            <div class="card_wrapper">
+                <a href="#">
+                    <div class="card">
+                        <div class="card_heading_download">
+                            <h2>Health Claim Form - Part B</h2>
+                            <div class="img_wrap">
+                                <img src="/content/dam/ifliwebsite/customer-service/icons/download-icon.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="card_description">
+                            <p>The Extra Shield Option lets you purchase an additional cover equivalent to the
+                                claim
+                                amount.
+                                Your family gets both these amounts in case of your death by accident</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="card_wrapper">
+                <a href="#">
+                    <div class="card">
+                        <div class="card_heading_download">
+                            <h2>Claim Intimation Form - Benefit Payouts</h2>
+                            <div class="img_wrap">
+                                <img src="/content/dam/ifliwebsite/customer-service/icons/download-icon.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="card_description">
+                            <p>Your entire premium is invested into the fund without any deductions. This gives
+                                you
+                                more
+                                returns on your investment.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="card_wrapper">
+                <a href="#">
+                    <div class="card">
+                        <div class="card_heading_download">
+                            <h2>Claim Intimation Form - Death</h2>
+                            <div class="img_wrap">
+                                <img src="/content/dam/ifliwebsite/customer-service/icons/download-icon.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="card_description">
+                            <p>Your family receives the claim amount in case of your demise during the policy
+                                term.
+                                So, their future aspirations can be fulfilled.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="card_wrapper">
+                <a href="#">
+                    <div class="card">
+                        <div class="card_heading_download">
+                            <h2>Claim Intimation Form - Maturity</h2>
+                            <div class="img_wrap">
+                                <img src="/content/dam/ifliwebsite/customer-service/icons/download-icon.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="card_description">
+                            <p>Your family receives the claim amount in case of your demise during the policy
+                                term.
+                                So, their future aspirations can be fulfilled</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="card_wrapper">
+                <a href="#">
+                    <div class="card">
+                        <div class="card_heading_download">
+                            <h2>Maturity intimation form - Guaranteed retirement plan</h2>
+                            <div class="img_wrap">
+                                <img src="/content/dam/ifliwebsite/customer-service/icons/download-icon.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="card_description">
+                            <p>Your entire premium is invested into the fund without any deductions. This gives
+                                you
+                                more
+                                returns on your investment.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="card_wrapper">
+                <a href="#">
+                    <div class="card">
+                        <div class="card_heading_download">
+                            <h2>Claim Intimation form - Accidental Total and Permanent Disability</h2>
+                            <div class="img_wrap">
+                                <img src="/content/dam/ifliwebsite/customer-service/icons/download-icon.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="card_description">
+                            <p>Your family receives the claim amount in case of your demise during the policy
+                                term.
+                                So, their future aspirations can be fulfilled.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="card_wrapper">
+                <a href="#">
+                    <div class="card">
+                        <div class="card_heading_download">
+                            <h2>Claim Intimation form - Superannuation</h2>
+                            <div class="img_wrap">
+                                <img src="/content/dam/ifliwebsite/customer-service/icons/download-icon.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="card_description">
+                            <p>Your family receives the claim amount in case of your demise during the policy
+                                term.
+                                So, their future aspirations can be fulfilled</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="card_wrapper">
+                <a href="#">
+                    <div class="card">
+                        <div class="card_heading_download">
+                            <h2>Claim Intimation form - Critical Illness</h2>
+                            <div class="img_wrap">
+                                <img src="/content/dam/ifliwebsite/customer-service/icons/download-icon.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="card_description">
+                            <p>Your entire premium is invested into the fund without any deductions. This gives
+                                you
+                                more
+                                returns on your investment.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="card_wrapper">
+                <a href="#">
+                    <div class="card">
+                        <div class="card_heading_download">
+                            <h2>Claim Intimation Form - Investment Policy</h2>
+                            <div class="img_wrap">
+                                <img src="/content/dam/ifliwebsite/customer-service/icons/download-icon.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="card_description">
+                            <p>Your family receives the claim amount in case of your demise during the policy
+                                term.
+                                So, their future aspirations can be fulfilled.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="card_wrapper">
+                <a href="#">
+                    <div class="card">
+                        <div class="card_heading_download">
+                            <h2>Treating Doctor's Certificate - Critical Illness</h2>
+                            <div class="img_wrap">
+                                <img src="/content/dam/ifliwebsite/customer-service/icons/download-icon.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="card_description">
+                            <p>Your family receives the claim amount in case of your demise during the policy
+                                term.
+                                So, their future aspirations can be fulfilled</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
         </div>
-
     </div>
 </div>
