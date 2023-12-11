@@ -51,6 +51,7 @@ const commonComponents = {
   usefullinks: SOURCE_ROOT + '/clientlibs/customer-services/useful-links/main.ts',
   gotaqueryLettalk: SOURCE_ROOT + '/clientlibs/customer-services/got-a-query-Let-talk/main.ts',
   getcallback: SOURCE_ROOT + '/clientlibs/customer-services/getcallbackpage/getcallbackcmp/main.ts',
+  feedbackform: SOURCE_ROOT + '/clientlibs/feedback/feeback-form/main.ts',
 
 }
 
