@@ -2,7 +2,7 @@ import {setmaxlength} from "../../../navigationifl/header/js/validation";
 import {isFormValid} from "../../../navigationifl/header/js/validation";
 import { validationobj } from "../../../navigationifl/header/js/validation";
 $('.claim-banner-form__main-container .life-assured-dropdown li').click(function (element) { 
-    if (element.target.getAttribute("datadata-claimtype") == "group") {
+    if (element.target.getAttribute("data-claimtype") == "group") {
         document.querySelectorAll('.claim-banner-form__main-container .claim-banner-form__content-wrap[data-lifetype]').forEach(function (element) {
             if (element.getAttribute("data-lifetype") == "group") {
                 element.classList.remove("dsp-none");
@@ -17,7 +17,7 @@ $('.claim-banner-form__main-container .life-assured-dropdown li').click(function
     }
 })
 $('.tarck-basistype li').click(function () {
-    
+    document.querySelector(".claim-banner-form__main-container .track-basis-mandatory span").innerHTML = '';
     var selectedOption = $(this)[0].getAttribute("data-validation-dataType");
     var inputfield = document.querySelector(".claim-banner-form__main-container #something");
     inputfield.setAttribute("data-validation", selectedOption);
@@ -25,6 +25,7 @@ $('.tarck-basistype li').click(function () {
     inputfield.blur();
     document.querySelector(".claim-banner-form__main-container #something").nextElementSibling.innerHTML = '';
     $(this)[0].parentElement.previousElementSibling.setAttribute("data-registerDataType", $(this).attr("data-registerDataType"));
+    $(this)[0].parentElement.previousElementSibling.setAttribute("data-validation-datatype","");
     setmaxlength(selectedOption, inputfield);
     $("[data-validation]").on("input", function (event) {
         var validation = $(this).attr("data-validation");
@@ -38,15 +39,27 @@ $("#trackButton").click(function (event) {
     var form = $(this).parent().parent().parent();
     var formvaldation = isFormValid(form);
     if (formvaldation) {
-        var registerDataValue = document.querySelector(".claim-banner-form__main-container #something").value;
-        var reqObj = {
-            "claimType":document.querySelector(".life-assured .dropdown_wrap p").getAttribute("data-claimtype"),
-            "masterPolicyNumber":"",
-            "registerDataType":document.querySelector(".track-basis .dropdown_wrap p").getAttribute("data-registerdatatype"),
-            "registerDataValue":document.querySelector(".claim-banner-form__main-container #something").value,
-            "dob":""
+        if (document.querySelector(".track-basis .dropdown_wrap p").getAttribute("data-registerdatatype") == "defaultext") {
+            document.querySelector(".track-basis .dropdown_wrap span").innerHTML = 'Please select registration type';
         }
-        sessionStorage.setItem("trackclaim",JSON.stringify(reqObj))
-        window.location.href = $(this).attr("data-journey-page") + ".html";
+        else {
+            var registerDataValue = document.querySelector(".claim-banner-form__main-container #something").value;
+            var reqObj = {
+                "claimType": document.querySelector(".life-assured .dropdown_wrap p").getAttribute("data-claimtype"),
+                "masterPolicyNumber": "",
+                "registerDataType": document.querySelector(".track-basis .dropdown_wrap p").getAttribute("data-registerdatatype"),
+                "registerDataValue": document.querySelector(".claim-banner-form__main-container #something").value,
+                "dob": ""
+            }
+            sessionStorage.setItem("trackclaim", JSON.stringify(reqObj))
+            window.location.href = $(this).attr("data-journey-page") + ".html";
+        } 
+    } else { 
+        if (document.querySelector(".track-basis .dropdown_wrap p").getAttribute("data-validation-datatype") == "defaultext") {
+            document.querySelector(".claim-banner-form__main-container .track-basis-mandatory span").innerHTML = 'Please select registration type';
+        }
+        if (document.querySelector(".claim-banner-form__main-container #something").value == '') {
+            document.querySelector(".claim-banner-form__main-container #something").innerHTML='Please provide registration value'
+        }
     }
 })
