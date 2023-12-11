@@ -1,0 +1,431 @@
+$(document).ready(function () {
+    $("[data-validation]").on("input", function (event) {
+        var validation = $(this).attr("data-validation");
+        if ($(event.currentTarget).is(':visible')) {
+            validationobj[validation](event);
+        }
+    });
+});
+
+export function setmaxlength(fieldtype, inputfield) {
+    switch (fieldtype) {
+        case 'policyNumber':
+            inputfield.setAttribute("maxlength", "8")
+            break;
+        case 'notificationNumber':
+            inputfield.setAttribute("maxlength", "13")
+            break;
+        case 'claimNumber':
+            inputfield.setAttribute("maxlength", "15")
+            break;
+        case 'clientID':
+            inputfield.setAttribute("maxlength", "15")
+            break;
+        case 'applicationNumber':
+            inputfield.setAttribute("maxlength", "15")
+            break;
+    }
+}
+var arr;
+export function isFormValid(form) {
+    arr = [];
+    form.find("[data-validation]").each(function (index, val) {
+        if ($(this).is(':visible')) {
+            $(this).trigger('input');
+            var valid = $(this).parents().hasClass("valid");
+            arr.push(valid);
+        }
+    });
+    var formValid;
+    if (arr.includes(false)) {
+        formValid = false;
+    } else {
+        formValid = true;
+    }
+    if (formValid) {
+        form.addClass("validForm");
+        return true;
+    } else {
+        try {
+            form.removeClass("validForm");
+            return false;
+        } catch (error) {
+            console.log(error);
+        }
+    }
+}
+
+export var validationobj = {
+    fullname: nameValidation,
+    firstname: firstNameValidation,
+    lastname: lastNameValidation,
+    notEmpty: notEmptyValidation,
+    mobileNo: mobileNumberValidation,
+    policyNumber: policyNoValidation,
+    notificationNumber:notificationNumberValidation,
+    claimNumber: claimReferenceNoValidation,
+    applicationNumber: applicationNoValidation,
+    clientID: clientIDValidation,
+    onlyAlpha: onlyAlphaValidation,
+};
+
+// name validation
+
+function nameValidation(event) {
+    //GET ALL ELEMENTS
+    // debugger
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    var pattern = /^[a-zA-Z\s]+$/;
+    if (currentValue !== "" && currentValue != undefined) {
+        if (currentValue.length < 3 || currentValue.length > 50) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter valid name");
+            fvc.classList.remove("valid");
+        } else if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter valid name");
+            fvc.classList.remove("valid");
+        } else {
+            $(currentElement).find(".error-txt").text("");
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.classList.add("valid");
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Please enter valid name");
+        fvc.classList.remove("valid");
+    }
+}
+
+// first name validation
+
+function firstNameValidation(event) {
+    //GET ALL ELEMENTS
+    // debugger
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    var pattern = /^[a-zA-Z\s]+$/;
+    if (currentValue !== "" && currentValue != undefined) {
+        if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter valid first name");
+            fvc.classList.remove("valid");
+        } else {
+            $(currentElement).find(".error-txt").text("");
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.classList.add("valid");
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Please enter first name");
+        fvc.classList.remove("valid");
+    }
+}
+
+// last name validation
+
+function lastNameValidation(event) {
+    //GET ALL ELEMENTS
+    // debugger
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    var pattern = /^[a-zA-Z\s]+$/;
+    if (currentValue !== "" && currentValue != undefined) {
+        if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter valid last name");
+            fvc.classList.remove("valid");
+        } else {
+            $(currentElement).find(".error-txt").text("");
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.classList.add("valid");
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Please enter last name");
+        fvc.classList.remove("valid");
+    }
+}
+
+
+// application number validation
+
+function applicationNoValidation(event) {
+
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    var pattern = /^[0-9]{15,}$/;
+    if (currentValue !== "" && currentValue != undefined) {
+        if (currentValue.length != 15) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Field should contain 15 Numeric Characters");
+            fvc.classList.remove("valid");
+        } else if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Field should contain 15 Numeric Characters");
+            fvc.classList.remove("valid");
+        } else {
+            $(currentElement).find(".error-txt").text("");
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.classList.add("valid");
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Please enter valid application number");
+        fvc.classList.remove("valid");
+    }
+}
+
+// policy no validation
+
+function policyNoValidation(event) {
+
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    var pattern = /^[0-9]{8,}$/;
+    if (currentValue !== "" && currentValue != undefined) {
+        if (currentValue.length != 8) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Field should contain 8 Numeric Characters");
+            fvc.classList.remove("valid");
+        } else if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Field should contain 8 Numeric Characters");
+            fvc.classList.remove("valid");
+        } else {
+            $(currentElement).find(".error-txt").text("");
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.classList.add("valid");
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Please enter valid policy number");
+        fvc.classList.remove("valid");
+    }
+}
+//Not empty validation
+function notEmptyValidation(event) {
+    //GET ALL ELEMENTS
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+    if (currentValue) {
+        $(currentElement).find(".error-txt").text("");
+        $(currentElement).find(".error-txt").removeClass("d-block");
+        fvc.classList.add("valid");
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("This field is required!");
+        fvc.classList.remove("valid");
+    }
+}
+// mobile number validation
+function mobileNumberValidation(event) {
+    //GET ALL ELEMENTS
+    // debugger
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    var pattern = /^[0]?[6789]\d{9}$/;
+    if (currentValue !== "") {
+        if (currentValue.length != 10) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement)
+                .find(".error-txt")
+                .text("Please enter valid mobile number");
+            fvc.classList.remove("valid");
+        } else if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement)
+                .find(".error-txt")
+                .text("Please enter valid mobile number");
+            fvc.classList.remove("valid");
+        } else {
+            $(currentElement).find(".error-txt").text("");
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.classList.add("valid");
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Please enter mobile number");
+        fvc.classList.remove("valid");
+    }
+}
+
+// Notification Number validation
+
+function notificationNumberValidation(event) {
+
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    var pattern = /^[a-zA-Z]{1}[a-zA-Z0-9]{12,}$/;
+    var letterpattern = /^[a-zA-Z]{1}/;
+    if (currentValue !== "" && currentValue != undefined) {
+        if (!letterpattern.test(currentValue)) { 
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("First letter should be alphabet");
+            fvc.classList.remove("valid");
+        } else  if (currentValue.length != 13) { 
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter valid Notification number");
+            fvc.classList.remove("valid");
+        }
+        else if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter valid Notification number");
+            fvc.classList.remove("valid");
+        } else {
+            $(currentElement).find(".error-txt").text("");
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.classList.add("valid");
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Please enter valid Notification number");
+        fvc.classList.remove("valid");
+    }
+}
+
+// ClientID validation
+
+function clientIDValidation(event) {
+
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    var pattern = /^[a-zA-Z0-9]{15,}$/;
+    if (currentValue !== "" && currentValue != undefined) {
+        if (currentValue.length != 15) { 
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter valid Client ID");
+            fvc.classList.remove("valid");
+        } else if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter valid Client ID");
+            fvc.classList.remove("valid");
+        } else {
+            $(currentElement).find(".error-txt").text("");
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.classList.add("valid");
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Please enter valid Client ID");
+        fvc.classList.remove("valid");
+    }
+}
+// claim Reference validation
+
+function claimReferenceNoValidation(event) {
+
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    var pattern = /^[a-zA-Z]{2}[a-zA-Z0-9]{13,}$/;
+    var letterpattern = /^[a-zA-Z]{2}/;
+    if (currentValue !== "" && currentValue != undefined) {
+        if (!letterpattern.test(currentValue)) { 
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("First two letter should be alphabet");
+            fvc.classList.remove("valid");
+        }else if (currentValue.length != 15) { 
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter valid claim reference number");
+            fvc.classList.remove("valid");
+        } else if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter valid claim reference number");
+            fvc.classList.remove("valid");
+        } else {
+            $(currentElement).find(".error-txt").text("");
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.classList.add("valid");
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Please enter valid claim reference number");
+        fvc.classList.remove("valid");
+    }
+}
+
+// Only Alpha validation
+
+function onlyAlphaValidation(event) {
+    //GET ALL ELEMENTS
+    // debugger
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    var pattern = /^[a-z\d\-_\s]+$/i;
+    if (currentValue !== "" && currentValue != undefined) {
+        if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("This field is required!");
+            fvc.classList.remove("valid");
+        } else {
+            $(currentElement).find(".error-txt").text("");
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.classList.add("valid");
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("This field is required!");
+        fvc.classList.remove("valid");
+    }
+}
+
+function returnValidationElements(a) {
+    var b = a.currentTarget.closest(".form-group,.input_wrapper") || a.currentTarget.parentElement
+        , c = a.currentTarget.value;
+    a = a.currentTarget.closest(".input_wrapper") || b;
+    return {
+        ele: b,
+        value: c,
+        fvc: a
+    }
+}   

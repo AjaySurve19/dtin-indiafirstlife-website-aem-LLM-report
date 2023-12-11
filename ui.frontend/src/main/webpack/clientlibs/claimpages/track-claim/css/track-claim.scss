@@ -469,6 +469,7 @@
     font-weight: map-get($font-weights, medium );
     line-height: 18.56px;
     padding: 14px 24px;
+    background: none;
     &__wrapper{
         width: 100%;
         margin-top: 32px;
