@@ -1,0 +1,66 @@
+<div class="form">
+    <form action="/submit_form" method="post">
+        <div class="two-line">
+            <span>
+                <label for="name">Policy Number</label>
+                <input type="text" id="name" name="name" placeholder="Add Policy Number" required>
+            </span>
+            <span>
+                <label for="name">First Name</label>
+                <input type="text" id="name" name="name" placeholder="Add First Name" required>
+            </span>
+        </div>
+
+        <div class="two-line">
+            <span>
+                <label for="name">Last Name</label>
+                <input type="text" id="name" name="name" placeholder="Add Last Name" required>
+            </span>
+            <span>
+                <label for="email">E-mail Address</label>
+                <input type="email" id="email" name="email" placeholder="Add E-mail Address" required>
+            </span>
+        </div>
+
+        <div class="two-line">
+            <span>
+                <label for="contact">Contact Number</label>
+                <input type="text" id="contact" name="contact" placeholder="Add Contact Number" required>
+            </span>
+            <span class="feedback-cat">
+                <label for="category">Feedback Category</label>
+                <select id="category" name="category">
+                    <option value="">Select Feedback Category</option>
+                    <option value="contact">Contact</option>
+                    <option value="feedback">Feedback</option>
+                    <option value="support">Support</option>
+                </select>
+            </span>
+        </div>
+
+        <div class="txtmsg">
+            <label for="message">Type Your Feedback</label>
+            <textarea id="message" name="message" rows="4" cols="50"
+                required>Type your comments here, any feedback is welcomed</textarea>
+        </div>
+
+        <div class="one-line">
+            <label for="name">Text Verification</label>
+            <input type="text" id="name" name="name" placeholder="Add Text Verification" required>
+        </div>
+
+        <div class="textbox">
+            <span>
+                <input type="checkbox" id="subscribe" name="subscribe" value="subscribe">
+            </span>
+            <span class="checktxt">
+                <label for="subscribe">I authorize IndiaFirstLife Insurance to contact me which overrides NDNC
+                    Registration,if any.</label>
+            </span>
+        </div>
+        <div class="submit-btn">
+            <input type="submit" value="Submit">
+        </div>
+    </form>
+</div>
+<div class="image" data-sly-resource="${'feedback-formimg' @resourceType='/apps/ifliwebsite/components/image'}"></div>
