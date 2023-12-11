@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
             input.addEventListener("input",function(element){
                 if(element.target.files.length > 0)
                 {
-                    maxFileSize = 2;
+                    var maxFileSize = 2;
                     element.currentTarget.querySelectorAll(".input-field span").forEach(function(e){
                         if(!e.parentElement.classList.contains("upload-file"))
                         {
