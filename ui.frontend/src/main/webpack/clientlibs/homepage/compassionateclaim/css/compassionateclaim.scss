@@ -24,7 +24,7 @@
             flex-direction: column;
             justify-content: center;            
             align-items: flex-start;
-            flex-shrink: 0;
+            // flex-shrink: 0;
             @include mobile{
                 display: flex;
                 flex-direction: column;
@@ -137,24 +137,24 @@
             }
         }
         .cmp-teaser__image {
-            max-width: 632px;
+            max-width: 627px;
             width: 100%;
-            max-height: 447px;
-            width: 100%;
+            max-height: 459px;
+            height: 100%;
 
 
             .cmp-image {
-                max-width: 632px;
+                max-width: 627px;
                 width: 100%;
-                max-height: 447px;
-                width: 100%;
+                max-height: 459px;
+                height: 100%;
 
 
                 img {                   
-                    max-width: 632px;
+                    max-width: 627px;
                     width: 100%;
-                    max-height: 447px;
-                    width: 100%;
+                    max-height: 459px;
+                    height: 100%;
 
 
                     @include mobile {
