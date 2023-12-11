@@ -9,54 +9,63 @@
             <div class="life-assured">
                 <div class="dropdown_container">
                     <div class="dropdown_wrap">
-                        <p class="selectedText">Individual</p>
-                        <ul class="dropdown-content dsp-none">
-                            <li data-value="english"><a >Jan</a></li>
-                            <li data-value="hindi"><a >Feb</a></li>
-                            <li data-value="hindi"><a >March</a></li>
-                            <li data-value="hindi"><a >April</a></li>
-                            <li data-value="hindi"><a >May</a></li>
-                            <li data-value="hindi"><a >June</a></li>
-                            <li data-value="hindi"><a >July</a></li>
-                            <li data-value="hindi"><a >Aug</a></li>
-                            <li data-value="hindi"><a >Sept</a></li>
-                            <li data-value="hindi"><a >Oct</a></li>
-                            <li data-value="hindi"><a >Nov</a></li>
-                            <li data-value="hindi"><a >Dec</a></li>
+                        <sly data-sly-list="${resource.children}">
+                            <sly data-sly-test="${item.name=='tabs'}">
+                                <sly data-sly-list.tabs="${item.children}">
+                                    <sly data-sly-test="${tabsList.count==1}">
+                                        <p data-claimtype="${tabs.type}" class="selectedText">${tabs.type}</p>
+                                    </sly>
+                                </sly>
+                            </sly>
+                        </sly>
+                        <ul class="dropdown-content life-assured-dropdown dsp-none">
+                            <sly data-sly-list="${resource.children}">
+                                <sly data-sly-test="${item.name=='tabs'}">
+                                    <sly data-sly-list.tabs="${item.children}">
+                                        <li data-claimtype="${tabs.key}"><a>${tabs.type}</a></li>
+                                    </sly>
+                                </sly>
+                            </sly>
                         </ul>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="claim-banner-form__content-wrap d-flex">
+    <div class="claim-banner-form__content-wrap dsp-none" data-lifetype="group">
         <div class="input_wrapper">
+            <label for="masterpolicynumber" class="input_label">Master Policy Number</label>
+            <input class="input-field" id="masterpolicynumber"  placeholder="Master Policy Number">
+            <span class="error-txt"></span>
+        </div>
+    </div>
+    <div class="claim-banner-form__content-wrap d-flex">
+        <div class="input_wrapper track-basis-mandatory">
             <label for="searchInput" class="input_label">Track basis</label>
             <div class="track-basis">
                 <div class="dropdown_container">
                     <div class="dropdown_wrap">
-                        <p class="selectedText">Notification Number</p>
-                        <ul class="dropdown-content dsp-none">
-                            <li data-value="english"><a >Jan</a></li>
-                            <li data-value="hindi"><a >Feb</a></li>
-                            <li data-value="hindi"><a >March</a></li>
-                            <li data-value="hindi"><a >April</a></li>
-                            <li data-value="hindi"><a >May</a></li>
-                            <li data-value="hindi"><a >June</a></li>
-                            <li data-value="hindi"><a >July</a></li>
-                            <li data-value="hindi"><a >Aug</a></li>
-                            <li data-value="hindi"><a >Sept</a></li>
-                            <li data-value="hindi"><a >Oct</a></li>
-                            <li data-value="hindi"><a >Nov</a></li>
-                            <li data-value="hindi"><a >Dec</a></li>
+                        <p class="selectedText" data-validation-dataType="defaultext" data-registerDataType="${properties.defaultext}">${properties.defaultext}</p>
+                                   
+                        <ul class="dropdown-content dsp-none tarck-basistype">
+                            <li style="display: none;" data-registerDataType="${tabs.datatype}" data-validation-dataType="${properties.defaultext}"><a>${properties.defaultext}</a></li>
+                            <sly data-sly-list="${resource.children}">
+                                <sly data-sly-test="${item.name=='track'}">
+                                    <sly data-sly-list.tabs="${item.children}">
+                                        <li data-registerDataType="${tabs.datatype}" data-validation-dataType="${tabs.trackkey}"><a>${tabs.trackhead}s</a></li>
+                                    </sly>
+                                </sly>
+                            </sly>
                         </ul>
                     </div>
                 </div>
             </div>
+            <span class="error-txt"></span>
         </div>
         <div class="input_wrapper">
-            <label for="something" class="input_label">Track basis number </label>
-            <input class="input-field" id="something" placeholder="Something">
+            <label for="something" class="input_label">Track basis number*</label>
+            <input class="input-field" id="something" data-validation="notEmpty"  placeholder="Something">
+            <span class="error-txt"></span>
         </div>
     </div>
     <div class="claim-banner-form__content-wrap">
@@ -68,17 +77,6 @@
                         <p class="selectedText">05/04/2012</p>
                         <ul class="dropdown-content dsp-none">
                             <li data-value="english"><a >Jan</a></li>
-                            <li data-value="hindi"><a >Feb</a></li>
-                            <li data-value="hindi"><a >March</a></li>
-                            <li data-value="hindi"><a >April</a></li>
-                            <li data-value="hindi"><a >May</a></li>
-                            <li data-value="hindi"><a >June</a></li>
-                            <li data-value="hindi"><a >July</a></li>
-                            <li data-value="hindi"><a >Aug</a></li>
-                            <li data-value="hindi"><a >Sept</a></li>
-                            <li data-value="hindi"><a >Oct</a></li>
-                            <li data-value="hindi"><a >Nov</a></li>
-                            <li data-value="hindi"><a >Dec</a></li>
                         </ul>
                     </div>
                 </div>
@@ -86,6 +84,6 @@
         </div>
     </div>
     <div class="claim-banner-form__button-wrap">
-        <button class="claim-banner-form__button" type="button">Continue</button>
+        <button class="claim-banner-form__button" id="trackButton" data-journey-page="${properties.ctatlink}" type="button">${properties.ctatext}</button>
     </div>
 </div>

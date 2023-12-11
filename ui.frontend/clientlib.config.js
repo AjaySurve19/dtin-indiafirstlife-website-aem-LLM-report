@@ -123,6 +123,7 @@ const cliArray = [
   { name: "gotaqueryLettalk", module: "customerservices" },
   { name: "quickPay", module: "customerService" },
   { name: "getcallback", module: "custpmer-services" },
+  { name: "feedbackform", module: "feedback" },
 
 
 
