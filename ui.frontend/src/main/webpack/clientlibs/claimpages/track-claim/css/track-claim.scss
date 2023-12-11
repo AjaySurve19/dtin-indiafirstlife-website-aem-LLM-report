@@ -364,34 +364,46 @@
                     width: 100%;
                     max-height: 44px;
                     height: auto;
-                    color: #221F20;
-                    font-family: $gotham-pro;
-                    font-size: rem(14px);
-                    font-weight: map-get($font-weights, medium );
-                    line-height: 16.24px;
-                    letter-spacing: -0.2px;
+                    display: none;
+                    align-items: center;
+                    gap: 16px;
+                    &.success-file{
+                        border: 1px solid var(--semantics-green-600, #44AC53);
+                        background: var(--semantics-green-100, #DDF7E1);
+                    }
+                    &.error-file{
+                        border: 1px solid var(--brand-red-tue-red, #DA3832);
+                        background: var(--semantics-red-100, #FFDCDC);
+                    }
+                    &.active-state{
+                        display: flex;
+                    }
+                    span{
+                        width: 100%;
+                        color: #221F20;
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, medium );
+                        line-height: 16.24px;
+                        letter-spacing: -0.2px;
+                    }
+                    img{
+                        height: 24px;
+                        width: 24px;
+                    }
                     &__wrapper{
                         position: relative;
                         cursor: pointer;
-                        &::after{
-                            content: url("/content/dam/ifliwebsite/icons/upload-black.svg");
-                            height: 24px;
-                            width: 24px;
-                            display: block;
-                            position: absolute;
-                            right: 16px;
-                            bottom: 10px;
-                        }
                     }
-                    &.hidden-input{
-                        margin: 0;
-                        padding: 0;
-                        width: 0;
-                        height: 0;
-                        opacity: 0;
-                        border: none;
-                        position: absolute;
-                    }
+                }
+                .hidden-input{
+                    margin: 0;
+                    padding: 0;
+                    width: 0;
+                    height: 0;
+                    opacity: 0;
+                    border: none;
+                    position: absolute;
                 }
             }
         }
