@@ -6,6 +6,11 @@
     @return calc((100% - 72px) / 4);
 }
 
+.download_claim_form_container{
+    @include mobile{
+        padding: 0px;
+    }
+
 /* Tab Css Start*/
 .download_claim_form_tab_orange {
     padding: 8px 0px;
@@ -15,6 +20,7 @@
 
     @include mobile{
         display: block;
+        padding-left: 16px;
     }
 
     .cmp-tabs {
@@ -45,6 +51,7 @@
 
                 @include mobile {
                     padding: 18px 16px 17px 16px;
+                    flex: none;
                 }
 
                 &--active {
@@ -69,6 +76,9 @@
 /* Card Css Start*/
 
 .download_claim_wrapper {
+    @include mobile{
+        padding-right: 16px;
+    }
     .search_section {
         padding: 16px 0;
         display: flex;
@@ -79,8 +89,10 @@
         width: 100%;
 
         @include mobile {
+            padding: 24px 0;
             display: grid;
             grid-template-columns: 11% 45% auto;
+            gap: 16px 24px;
         }
 
         .dropdown_section {
@@ -211,6 +223,10 @@
         gap: 24px;
         align-self: stretch;
 
+        @include mobile{
+            padding: 16px 0;
+        }
+
         .card_row_wrapper {
             display: grid;
             grid-template-columns: cardWidth() cardWidth() cardWidth() cardWidth();
@@ -218,7 +234,7 @@
 
             @include mobile {
                 grid-template-columns: none;
-                gap: 24px;
+                gap: 16px;
             }
 
             .card_wrapper {
@@ -288,3 +304,4 @@
 }
 
 /* Tab Css End*/
+}
