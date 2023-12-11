@@ -38,8 +38,14 @@ if (dropdownOptions.length > 0) {
     var selectedText = element;
     element.addEventListener('click', function (event) {
       selectedText.previousElementSibling.textContent = event.target.textContent;
-      event.target.parentNode.classList.remove("dsp-block");
-      event.target.parentNode.classList.add("dsp-none");
+      if (event.target.tagName == "A") {
+        event.target.parentNode.parentNode.classList.remove("dsp-block");
+        event.target.parentNode.parentNode.classList.add("dsp-none");
+      } else {
+
+        event.target.parentNode.classList.remove("dsp-block");
+        event.target.parentNode.classList.add("dsp-none");
+      }
       event.target.closest(".dropdown_container").classList.remove("rotate_img");
     });
   });
