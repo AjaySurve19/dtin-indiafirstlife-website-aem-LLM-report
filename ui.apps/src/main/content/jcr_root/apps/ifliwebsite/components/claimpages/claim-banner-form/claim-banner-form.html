@@ -71,14 +71,15 @@
     <div class="claim-banner-form__content-wrap">
         <div class="input_wrapper">
             <label for="LifeAssured" class="input_label">Date of Birth of Life a*</label>
-            <div class="date-of-birth">
-                <div class="dropdown_container calender_img">
-                    <div class="dropdown_wrap">
-                        <p class="selectedText">05/04/2012</p>
-                        <ul class="dropdown-content dsp-none">
-                            <li data-value="english"><a >Jan</a></li>
-                        </ul>
+            <div class=" calendar-box calender_img">
+                <input type="text" id="dateInput" placeholder="DD/MM/YYYY" autocomplete="off">
+                <div class="calendar" id="calendar">
+                    <div class="calender-header">
+                        <button id="prevBtn">&lt;</button>
+                        <h2 id="monthYear">Month Year</h2>
+                        <button id="nextBtn">&gt;</button>
                     </div>
+                    <div class="days" id="daysContainer"></div>
                 </div>
             </div>
         </div>
