@@ -1,0 +1,148 @@
+@import '../../../../common/common-style/css/color';
+@import '../../../../common/common-style/css/fonts';
+@import '../../../../common/common-style/css/responsive';
+
+
+
+
+
+.get-callback-main {
+    .cmp-container {
+        .tabs{
+            .cmp-tabs{
+                .cmp-tabs__tablist{
+                    .cmp-tabs__tab{
+                        color: var(--grays-gray-900, #3B3939);
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height:18.56px;
+                        padding: 8px 0px;
+                        margin-right: 24px;
+                        border-bottom: none;
+
+                    }
+                    .cmp-tabs__tab--active{
+                        color: #19417A;
+                        padding: 8px 0px;
+                        border-bottom: 2px solid var(--brand-dark-blue-true-dark-blue, #19417A);
+                    }
+                }
+            }
+        }
+
+
+        .getcallback-container {
+            padding-top: 24px;
+            padding-bottom: 48px;
+            display: flex;
+            gap: 32px;
+            justify-content: space-between;
+
+            .left-cback-container {
+                max-width: 756px;
+                width: 100%;
+                max-height: 572px;
+                height: 100%;
+
+                @include mobile {
+                    display: none;
+                }
+
+                .getback-banner {
+                    max-width: 737px;
+                    width: 100%;
+                    max-height: 572px;
+                    height: 100%;
+                }
+            }
+
+            .right-back-container {
+                max-width: 518px;
+                width: 100%;
+
+                @include mobile {
+                    max-width: none;
+                    width: 100%;
+                }
+
+                .fullname-txt {
+                    width: 100%;
+                    margin-bottom: 8px;
+                    display: block;
+                    color: $Aubergine;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 19.6px;
+                    letter-spacing: -0.2px;
+                }
+
+                .first-name-ip {
+                    padding: 10px 12px;
+                    width: 100%;
+                    margin-bottom: 16px;
+                    border-radius: 8px;
+                    border: 1px solid var(--grays-gray-100, #DEDCDD);
+
+                    &::placeholder {
+                        color: var(--grays-gray-200, #C8C6C7);
+                        font-family: $gotham-pro;
+                        font-size: 16px;
+                        font-style: normal;
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 24px;
+                    }
+                }
+
+                .policy-contact-wrap {
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 16px;
+                    width: 100%;
+
+                    @include mobile {
+                        display: block;
+                    }
+
+                    .policy-container {
+                        // max-width: 251px;
+                        width: 100%;
+
+                        @include mobile {
+                            max-width: none;
+                            width: 100%;
+                        }
+                    }
+
+                    .contact-wrapper {
+                        // max-width: 251px;
+                        width: 100%;
+
+                        @include mobile {
+                            max-width: none;
+                            width: 100%;
+                        }
+
+                    }
+
+                }
+
+                .getback-submit-btn {
+                    color: #fff;
+                    width: 100%;
+                    padding: 15px 24px;
+                    border-radius: 100px;
+                    background: var(--ifl-orange, #F26522);
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 18.56px;
+                    border: none;
+                    margin-top: 16px;
+                }
+
+            }
+        }
+    }
+}

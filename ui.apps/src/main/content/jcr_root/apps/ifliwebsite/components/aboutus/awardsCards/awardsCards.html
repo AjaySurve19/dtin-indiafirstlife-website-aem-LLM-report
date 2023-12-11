@@ -1,0 +1,54 @@
+<div class="awards-desc-cards">
+    <div class="awards-title"
+        data-sly-resource="${'awards-title' @resourceType='/apps/ifliwebsite/components/aboutus/dropdownComponent'}">
+    </div>
+    <div class="awards-dropdown"
+        data-sly-resource="${'awards-dropdown' @resourceType='/apps/ifliwebsite/components/title',decorationTagName='div'}">
+    </div>
+    <div class="container responsivegrid awards_card_container award_card-slider">
+        <div class="cmp-container">
+            <sly
+                data-sly-use.content="${'com.ifli.website.core.models.CFModel' @ resourcePath=properties.cfpath}">
+                <sly data-sly-set.dataMap="${content.data}">
+                    <sly data-sly-list.item=${dataMap}>
+                        <sly data-sly-set.innerItem="${dataMap[item]}">
+                            <div class="teaser-with-picture-tag teaser">
+                                <div id="teaser-with-picture-tag-68c992cc68" class="cmp-teaser">
+                                    <div class="cmp-teaser__content" style="background-image:url()">
+                                        <sly data-sly-list.innerData="${innerItem}">
+                                            <h2 class="cmp-teaser__title" data-sly-test="${innerData =='awardsName'}">
+                                                ${innerItem[innerData]}
+                                            </h2>
+                                        </sly>
+
+                                        <sly data-sly-list.innerData="${innerItem}">
+                                            <div class="cmp-teaser__description"
+                                                data-sly-test="${innerData =='awardsDescription'}">
+                                                ${innerItem[innerData] @context='html'}
+
+                                            </div>
+                                        </sly>
+                                        <div class="cmp-teaser__action-container">
+                                            <a class="cmp-teaser__action-link"
+                                                id="teaser-with-picture-tag-68c992cc68-cta-33a4398ca5" href="#">Read
+                                                more</a>
+                                        </div>
+                                    </div>
+                                    <sly data-sly-list.innerData="${innerItem}">
+                                        <picture class="cmp-teaser__picture"
+                                            data-sly-test="${innerData =='awardImage'}">
+                                            <source media="(min-width: 1024px)" srcset="${innerItem[innerData]}">
+                                            <source media="(min-width: 768px) and (max-width: 1023px)">
+                                            <source media="(max-width: 767px)" srcset="${innerItem[innerData]}">
+                                            <img src="${innerItem[innerData]}" alt="Guaranteed Pension Plan">
+                                        </picture>
+                                    </sly>
+                                </div>
+                            </div>
+                        </sly>
+                    </sly>
+                </sly>
+            </sly>
+        </div>
+    </div>
+</div>
