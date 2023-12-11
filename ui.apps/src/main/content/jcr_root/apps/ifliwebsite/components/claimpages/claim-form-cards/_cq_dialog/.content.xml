@@ -48,6 +48,12 @@
                             </items>
                         </field>
                     </dropdown>
+                    <searchIcon
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                        fieldLabel="Select PDF Folder"
+                        rootPath="/content/dam/ifliwebsite/in/en/download-center/"
+                        name="./pdfFolderPath"/>
                 </items>
             </column>
         </items>
