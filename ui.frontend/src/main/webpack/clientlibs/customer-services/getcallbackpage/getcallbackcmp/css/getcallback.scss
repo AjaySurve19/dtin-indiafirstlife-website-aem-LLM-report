@@ -38,6 +38,7 @@
             display: flex;
             gap: 32px;
             justify-content: space-between;
+            align-items: center;
 
             .left-cback-container {
                 max-width: 756px;
@@ -73,7 +74,7 @@
                     color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
-                    font-weight: map-get($font-weights, regular);
+                    font-weight: map-get($font-weights, medium);
                     line-height: 19.6px;
                     letter-spacing: -0.2px;
                 }
@@ -86,7 +87,7 @@
                     border: 1px solid var(--grays-gray-100, #DEDCDD);
 
                     &::placeholder {
-                        color: var(--grays-gray-200, #C8C6C7);
+                        color: $twilight;
                         font-family: $gotham-pro;
                         font-size: 16px;
                         font-style: normal;
@@ -133,7 +134,7 @@
                     width: 100%;
                     padding: 15px 24px;
                     border-radius: 100px;
-                    background: var(--ifl-orange, #F26522);
+                    background: $honorable-blue;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
                     font-weight: map-get($font-weights, regular);
