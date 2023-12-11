@@ -22,7 +22,7 @@
                             <sly data-sly-list="${resource.children}">
                                 <sly data-sly-test="${item.name=='tabs'}">
                                     <sly data-sly-list.tabs="${item.children}">
-                                        <li datadata-claimtype="${tabs.key}"><a>${tabs.type}</a></li>
+                                        <li data-claimtype="${tabs.key}"><a>${tabs.type}</a></li>
                                     </sly>
                                 </sly>
                             </sly>
@@ -40,21 +40,15 @@
         </div>
     </div>
     <div class="claim-banner-form__content-wrap d-flex">
-        <div class="input_wrapper">
+        <div class="input_wrapper track-basis-mandatory">
             <label for="searchInput" class="input_label">Track basis</label>
             <div class="track-basis">
                 <div class="dropdown_container">
                     <div class="dropdown_wrap">
-                        <sly data-sly-list="${resource.children}">
-                            <sly data-sly-test="${item.name=='track'}">
-                                <sly data-sly-list.tabs="${item.children}">
-                                    <sly data-sly-test="${tabsList.count==1}">
-                                        <p class="selectedText" data-registerDataType="${tabs.trackhead}">${tabs.trackhead}</p>
-                                    </sly>
-                                </sly>
-                            </sly>
-                        </sly>
+                        <p class="selectedText" data-validation-dataType="defaultext" data-registerDataType="${properties.defaultext}">${properties.defaultext}</p>
+                                   
                         <ul class="dropdown-content dsp-none tarck-basistype">
+                            <li style="display: none;" data-registerDataType="${tabs.datatype}" data-validation-dataType="${properties.defaultext}"><a>${properties.defaultext}</a></li>
                             <sly data-sly-list="${resource.children}">
                                 <sly data-sly-test="${item.name=='track'}">
                                     <sly data-sly-list.tabs="${item.children}">
@@ -66,9 +60,10 @@
                     </div>
                 </div>
             </div>
+            <span class="error-txt"></span>
         </div>
         <div class="input_wrapper">
-            <label for="something" class="input_label">Track basis number </label>
+            <label for="something" class="input_label">Track basis number*</label>
             <input class="input-field" id="something" data-validation="notEmpty"  placeholder="Something">
             <span class="error-txt"></span>
         </div>

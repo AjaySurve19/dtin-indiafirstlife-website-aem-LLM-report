@@ -43,6 +43,11 @@
                             </items>
                         </field>
                     </typeofassured>
+                     <defaultext
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Defaukt text for track basis"
+                        name="./defaultext"/>
                     <trackbasis
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
