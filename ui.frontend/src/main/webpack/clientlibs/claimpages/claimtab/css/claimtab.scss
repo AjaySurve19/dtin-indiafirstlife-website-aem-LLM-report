@@ -70,8 +70,12 @@
                                 padding: 8px 12px;
                                 width: 50%;
                                 border-radius: 100px;
-
                                 text-align: center;
+                                color:$yankees-blue;
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height:16.24px;
 
                             }
 
@@ -106,6 +110,7 @@
 
                                     //     }
                                     // }
+                                    padding-top: 32px;
                                     .teaser {
                                         .cmp-teaser {
                                             .cmp-teaser__content {

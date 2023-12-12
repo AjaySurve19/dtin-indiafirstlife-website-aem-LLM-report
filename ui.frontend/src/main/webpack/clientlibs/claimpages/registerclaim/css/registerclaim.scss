@@ -12,6 +12,7 @@
         justify-content: space-between;
         gap: 133px;
         align-items: center;
+        padding-top: 16px;
         @include tab{
             gap: 70px;
         }
@@ -54,8 +55,9 @@
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-weight: map-get($font-weights, regular);
-                            line-height: 22.4px;
+                            line-height: 24px;
                             margin-bottom: 40px;
+
                             @include mobile {
                                 margin-bottom: 32px;
                             }
@@ -66,8 +68,8 @@
                             color: $Aubergine;
                             font-family: $gotham-pro;
                             font-size: rem(18px);
-                            font-weight: map-get($font-weights, regular);
-                            line-height: 24px;
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 22.4px;
                             margin-bottom: 40px;
                             @include mobile{
                                 display: none;
@@ -134,7 +136,7 @@
                     }
                     background-repeat: no-repeat;
                     .cmp-teaser__pretitle{
-                        color: $honorable-blue;
+                        color: $Aubergine;
                         font-family: $gotham-pro;
                         font-size: rem(28px);
                         font-weight: map-get($font-weights, medium);
@@ -142,7 +144,8 @@
                         width: 70.5%;
                         margin: auto;
                         margin-top: 52px;
-                        margin-bottom: 32px;
+                        padding-bottom: 16px;
+                        border-bottom: 0.4px solid $Lily;
                         @include tab{
                             margin-bottom: 10px;
                             line-height: 23px;
@@ -151,13 +154,13 @@
                             font-size: rem(20px);
                             line-height: 21.6px;
                             margin: 0px;
-                            margin-bottom: 32px;
+                            margin-bottom: 16px;
                             width: 100%;
                         }
                     }
                     .cmp-teaser__description{
                         p{
-                            color: $honorable-blue;
+                            color: $Aubergine;
                             font-family: $gotham-pro;
                             font-size: 14px;
                             font-weight: map-get($font-weights, regular);
@@ -165,6 +168,7 @@
                             letter-spacing: -0.2px;
                             width: 70.5%;
                             margin: auto;
+                            margin-top: 16px;
                             @include mobile{
                                 font-size: rem(14px);
                                 line-height: 20.72px;
@@ -176,7 +180,11 @@
                 }
                 .cmp-teaser__picture{
                     font-size: 0px;
+                    max-height: 344px;
+                    height: 100%;
                     img{
+                        max-height: 344px;
+                        height: 100%;
                        
 
                         max-width: 723px;
