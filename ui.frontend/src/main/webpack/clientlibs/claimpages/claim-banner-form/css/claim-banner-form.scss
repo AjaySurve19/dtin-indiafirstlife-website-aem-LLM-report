@@ -125,6 +125,8 @@
                     top: 48px;
                     left: 90px;
                     .calender-header {
+                        display: flex;
+                        flex-direction: column;
                         background-color: #F26522;
                         color: white;
                         display: flex;
@@ -133,18 +135,37 @@
                         padding: 10px;
                         border-top-left-radius: 10px;
                         border-top-right-radius: 10px;
-                        #prevBtn,
-                        #nextBtn {
-                            background: none;
-                            border: none;
-                            color: white;
-                            cursor: pointer;
-                            font-size: 16px;
+                        .prevNextMain{
+                            display: flex;
+                            #prevBtn,
+                            #nextBtn {
+                                padding: 0 15px 0 15px;
+                                background: none;
+                                border: none;
+                                color: white;
+                                cursor: pointer;
+                                font-size: 16px;
+                            }
+                            .monthYear {
+                                border: none;
+                                background-color: #F26522;
+                                color: #FFFFFF;
+                                font-size: 18px;
+                                font-weight: bold;
+                            }
                         }
-                        #monthYear {
-                            font-size: 18px;
-                            font-weight: bold;
-                        }
+                        
+                        .dropdownMain{
+                            display: flex;
+                            gap: 45px;
+                            .monthYearCommon{
+                                border: none;
+                                background-color: #F26522;
+                                color: #FFFFFF;
+                                font-size: 16px;
+                                font-weight: bold;
+                            }
+                        }        
                     }
                     .days {
                         background: white;
