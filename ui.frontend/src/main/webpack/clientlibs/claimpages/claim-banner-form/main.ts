@@ -1,2 +1,2 @@
 import './css/*.scss';
-// import './js/*.js';
+import './js/*.js';
