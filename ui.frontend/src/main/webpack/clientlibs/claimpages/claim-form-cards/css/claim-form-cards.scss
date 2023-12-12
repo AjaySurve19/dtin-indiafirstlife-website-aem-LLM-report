@@ -44,14 +44,16 @@
                 border-radius: 8px 8px 1px 1px;
                 color: $Aubergine;
                 font-family: $gotham-pro;
-                font-size: rem(14px);
+                font-size: rem(16px);
                 font-style: normal;
                 font-weight: map-get($font-weights, regular);
-                line-height: 20.72px;
+                line-height: 18.56px;
 
                 @include mobile {
                     padding: 18px 16px 17px 16px;
                     flex: none;
+                    font-size: rem(14px);
+                    line-height: 20.72px;
                 }
 
                 &--active {
@@ -63,6 +65,8 @@
 
                     @include mobile{
                         padding: 20px 16px;
+                        font-size: rem(14px);
+                        line-height: 16.24px;
                     }
                 }
             }
