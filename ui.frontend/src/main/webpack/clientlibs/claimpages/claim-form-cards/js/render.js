@@ -1,30 +1,33 @@
 export function ClaimFormHtmlTemplate(loopCard, searchBtnClick) {
     document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .claimCenterWrapper_pdf').innerHTML = "";
     loopCard.forEach(function (renderEle) {
+        var categoryValue = document.querySelector(".download_claim_form_tab_orange .cmp-tabs__tabpanel--active .search_section .selectedText").textContent.trim();
+        categoryValue = categoryValue.toLowerCase();
+        var catValPdf = renderEle.properties.metadata.cat.toLowerCase();
+        var categoryFlag = categoryValue == catValPdf ? true : false;
+
         if (searchBtnClick) {
-            callRenderCardOnSearch(renderEle);
+            callRenderCardOnSearch(renderEle, categoryFlag);
         } else {
-            document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .claimCenterWrapper_pdf').innerHTML += renderCenterPdfCard(renderEle);
+            if(categoryFlag){
+                document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .claimCenterWrapper_pdf').innerHTML += renderCenterPdfCard(renderEle);
+            }
         }
 
     });
 }
 
 /* Call renderCenterPdfCard on search Button Click Start */
-function callRenderCardOnSearch(renderEle) {
-    var categoryValue = document.querySelector(".download_claim_form_tab_orange .cmp-tabs__tabpanel--active .search_section .selectedText").textContent.trim();
-    categoryValue = categoryValue.toLowerCase();
+function callRenderCardOnSearch(renderEle, categoryFlag) {
     var serachText = document.querySelector(".download_claim_form_tab_orange .cmp-tabs__tabpanel--active .search_section .search_wrapper input").value.trim();
     var cardDescription = renderEle.properties.metadata.desc.toLowerCase();
     var cardHeading = renderEle.properties.metadata.heading.toLowerCase();
-    var catValPdf = renderEle.properties.metadata.cat;
-    catValPdf = catValPdf.toLowerCase();
     const serachTextArray = serachText.split(" ");
     var searchTextPdf;
     serachTextArray.forEach(function (word) {
         searchTextPdf = (cardDescription).includes(word.toLowerCase()) || (cardHeading).includes(word.toLowerCase());        
     });
-    if (categoryValue == catValPdf && searchTextPdf) {
+    if (categoryFlag && searchTextPdf) {
         document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .claimCenterWrapper_pdf').innerHTML += renderCenterPdfCard(renderEle);
     }
 }

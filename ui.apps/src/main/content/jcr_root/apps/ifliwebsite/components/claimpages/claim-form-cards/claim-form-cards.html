@@ -1,6 +1,6 @@
 <div class="download_claim_wrapper">
     <div class="search_section">
-        <div class="dropdown_section">
+        <div class="dropdown_section category_select">
             <div class="dropdown_container">
                 <div class="dropdown_wrap">
                     <sly data-sly-list.dropdown="${resource.children}">
@@ -16,7 +16,7 @@
                         <sly data-sly-list.dropdown="${resource.children}">
                             <sly data-sly-test="${dropdown.name == 'dropdownMul'}">
                                 <sly data-sly-list.dropdownoption="${dropdown.children}">
-                                    <li data-value="${dropdownoption.option}"><a href="#">${dropdownoption.option}</a>
+                                    <li data-value="${dropdownoption.option}"><a>${dropdownoption.option}</a>
                                     </li>
                                 </sly>
                             </sly>
