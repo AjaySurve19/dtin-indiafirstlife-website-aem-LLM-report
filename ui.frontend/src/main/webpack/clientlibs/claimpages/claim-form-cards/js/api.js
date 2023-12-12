@@ -1,15 +1,7 @@
 import { ClaimFormHtmlTemplate } from './render';
 
 export function callClaimCenterPdfAPI(seacrchClick){
-    var requestObj = {
-        "headerJson": {
-            "Authorization":
-            {
-                'Username': "admin",
-                'Password': "admin",
-            },
-        }
-    }
+    var requestObj = {};
 
     const activeTab = document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active');
 
