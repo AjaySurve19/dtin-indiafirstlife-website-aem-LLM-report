@@ -32,6 +32,7 @@ function clickEventCategoryDrop(){
     var categoryDrop = document.querySelector(".download_claim_form_tab_orange .cmp-tabs__tabpanel--active .category_select .dropdown_container");
     if(categoryDrop){
         categoryDrop.addEventListener('click', function (event) {
+            document.querySelector(".download_claim_form_tab_orange .cmp-tabs__tabpanel--active .search_section .search_wrapper input").value = "";
             callClaimCenterPdfAPI();
         });
     }    
