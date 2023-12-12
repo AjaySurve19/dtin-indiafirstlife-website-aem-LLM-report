@@ -1,0 +1,3 @@
+#base=js
+
+air-datepicker-js.min.js
