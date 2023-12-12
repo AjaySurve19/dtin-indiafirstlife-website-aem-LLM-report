@@ -20,12 +20,13 @@ function callRenderCardOnSearch(renderEle) {
     var catValPdf = renderEle.properties.metadata.cat;
     catValPdf = catValPdf.toLowerCase();
     const serachTextArray = serachText.split(" ");
+    var searchTextPdf;
     serachTextArray.forEach(function (word) {
-        var searchTextPdf = (cardDescription).includes(word.toLowerCase()) || (cardHeading).includes(word.toLowerCase());
-        if (categoryValue == catValPdf && searchTextPdf) {
-            document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .claimCenterWrapper_pdf').innerHTML += renderCenterPdfCard(renderEle);
-        }
+        searchTextPdf = (cardDescription).includes(word.toLowerCase()) || (cardHeading).includes(word.toLowerCase());        
     });
+    if (categoryValue == catValPdf && searchTextPdf) {
+        document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .claimCenterWrapper_pdf').innerHTML += renderCenterPdfCard(renderEle);
+    }
 }
 /* Call renderCenterPdfCard on search Button Click End */
 
