@@ -1,10 +1,35 @@
-export function ClaimFormHtmlTemplate(loopCard) {
+export function ClaimFormHtmlTemplate(loopCard, searchBtnClick) {
     document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .claimCenterWrapper_pdf').innerHTML = "";
     loopCard.forEach(function (renderEle) {
-        document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .claimCenterWrapper_pdf').innerHTML += renderCenterPdfCard(renderEle);
+        if (searchBtnClick) {
+            callRenderCardOnSearch(renderEle);
+        } else {
+            document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .claimCenterWrapper_pdf').innerHTML += renderCenterPdfCard(renderEle);
+        }
+
     });
 }
 
+/* Call renderCenterPdfCard on search Button Click Start */
+function callRenderCardOnSearch(renderEle) {
+    var categoryValue = document.querySelector(".download_claim_form_tab_orange .cmp-tabs__tabpanel--active .search_section .selectedText").textContent.trim();
+    categoryValue = categoryValue.toLowerCase();
+    var serachText = document.querySelector(".download_claim_form_tab_orange .cmp-tabs__tabpanel--active .search_section .search_wrapper input").value.trim();
+    var cardDescription = renderEle.properties.metadata.desc.toLowerCase();
+    var cardHeading = renderEle.properties.metadata.heading.toLowerCase();
+    var catValPdf = renderEle.properties.metadata.cat;
+    catValPdf = catValPdf.toLowerCase();
+    const serachTextArray = serachText.split(" ");
+    serachTextArray.forEach(function (word) {
+        var searchTextPdf = (cardDescription).includes(word.toLowerCase()) || (cardHeading).includes(word.toLowerCase());
+        if (categoryValue == catValPdf && searchTextPdf) {
+            document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .claimCenterWrapper_pdf').innerHTML += renderCenterPdfCard(renderEle);
+        }
+    });
+}
+/* Call renderCenterPdfCard on search Button Click End */
+
+/* render Center Pdf Card Start */
 function renderCenterPdfCard(pdfData) {
     console.log(pdfData);
     let pdfLink = pdfData.links[0].href.replace('.json', '');
@@ -26,3 +51,4 @@ function renderCenterPdfCard(pdfData) {
         '                   </div>';
     return centerPdfCardHTML;
 }
+/* render Center Pdf Card End */

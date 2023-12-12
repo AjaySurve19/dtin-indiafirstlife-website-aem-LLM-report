@@ -1,6 +1,6 @@
 import { ClaimFormHtmlTemplate } from './render';
 
-export function callClaimCenterPDF(){
+export function callClaimCenterPdfAPI(seacrchClick){
     var requestObj = {
         "headerJson": {
             "Authorization":
@@ -21,7 +21,7 @@ export function callClaimCenterPDF(){
         let apiUrl = apiConfig.claimCenterPDF + newPath + '.json';
         callGetAPI(apiUrl, requestObj).then(function (response) {
             var getResponseData = response.responseJson.entities;
-            ClaimFormHtmlTemplate(getResponseData);
+            ClaimFormHtmlTemplate(getResponseData , seacrchClick);
         }).catch(function (error) {
             console.log(error);
         })
