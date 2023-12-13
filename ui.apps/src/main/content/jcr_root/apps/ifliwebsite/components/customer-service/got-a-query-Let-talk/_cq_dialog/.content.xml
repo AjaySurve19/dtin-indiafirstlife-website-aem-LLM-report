@@ -58,8 +58,8 @@
                                                                 <cardsubheading
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                    fieldDescription="Enter subheading "
-                                                                    fieldLabel="Enter subheading"
+                                                                    fieldDescription="Enter card subheading "
+                                                                    fieldLabel="Enter card subheading"
                                                                     name="./cardsubheading"/>
                                                                 <cardmultissection
                                                                     jcr:primaryType="nt:unstructured"
@@ -84,7 +84,7 @@
                                                                                     <contactheadingspan
                                                                                         jcr:primaryType="nt:unstructured"
                                                                                         sling:resourceType="cq/gui/components/authoring/dialog/richtext"
-                                                                                        fieldLabel="contact text"
+                                                                                        fieldLabel="Enter text for contact heading span"
                                                                                         name="./contactheadingspan"
                                                                                         useFixedInlineToolbar="{Boolean}true">
                                                                                         <rtePlugins jcr:primaryType="nt:unstructured">
@@ -206,13 +206,13 @@
                                                                                         jcr:primaryType="nt:unstructured"
                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                         fieldDescription="Enter Heading for description"
-                                                                                        fieldLabel="Enter Contact heading"
+                                                                                        fieldLabel="Enter Heading for  description"
                                                                                         name="./contactdescription"/>
-                                                                                      <contactdescriptionlink
+                                                                                    <contactdescriptionlink
                                                                                         jcr:primaryType="nt:unstructured"
                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                         fieldDescription="Enter link Contact description"
-                                                                                        fieldLabel="Enter Contact heading"
+                                                                                        fieldLabel="Enter link Contact heading"
                                                                                         name="./contactdescriptionlink"/>
                                                                                 </items>
                                                                             </column>
