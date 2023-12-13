@@ -29,6 +29,8 @@ function callRenderCardOnSearch(renderEle, categoryFlag) {
     });
     if (categoryFlag && searchTextPdf) {
         document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .claimCenterWrapper_pdf').innerHTML += renderCenterPdfCard(renderEle);
+    }else{
+        document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .claimCenterWrapper_pdf').innerHTML = '<p>No records found</p>';
     }
 }
 /* Call renderCenterPdfCard on search Button Click End */
