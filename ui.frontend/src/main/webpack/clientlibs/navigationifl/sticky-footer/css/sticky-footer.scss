@@ -45,6 +45,11 @@
             cursor: pointer;
             min-width: 64px;
 
+            .sticky-footer-sev-img {
+                width: 20px;
+                height: 20px;
+            }
+
             .sticky-footer-sev-tittle {
                 color: $Aubergine;
                 text-align: center;
@@ -53,7 +58,6 @@
                 font-weight: map-get($font-weights, medium);
                 line-height: 16px;
                 letter-spacing: -0.1px;
-
             }
         }
 
