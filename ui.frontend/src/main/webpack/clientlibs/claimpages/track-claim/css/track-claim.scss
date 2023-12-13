@@ -197,6 +197,14 @@
             border-radius: unset;
             border-top: 1px solid $Lily;
         }
+        &__wrapper{
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            @include mobile{
+                gap: 24px;
+            }
+        }
         &:last-child{
             margin-bottom: 32px;
             @include mobile{
