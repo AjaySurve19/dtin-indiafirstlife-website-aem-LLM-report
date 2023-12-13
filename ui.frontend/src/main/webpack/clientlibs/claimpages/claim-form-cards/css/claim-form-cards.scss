@@ -180,7 +180,7 @@
             }
 
             input {
-                color: $Lily;
+                color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(14px);
                 font-weight: map-get($font-weights, medium);
@@ -215,6 +215,11 @@
                 font-style: normal;
                 font-weight: map-get($font-weights, regular);
                 line-height: 18.56px;
+
+                @include mobile{
+                    font-size: rem(14px);
+                    line-height: 16.24px;
+                }
             }
         }
     }
