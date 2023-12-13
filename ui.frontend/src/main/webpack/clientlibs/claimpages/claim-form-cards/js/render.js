@@ -36,10 +36,10 @@ function callRenderCardOnSearch(renderEle, categoryFlag) {
 /* render Center Pdf Card Start */
 function renderCenterPdfCard(pdfData) {
     console.log(pdfData);
-    let pdfLink = pdfData.links[0].href.replace('.json', '');
+    let pdfLink = pdfData.links[0].href.replace('/api/assets/', '/content/dam/').replace('.json', '');
 
     var centerPdfCardHTML = '<div class="card_wrapper">' +
-        '                       <a href=' + pdfLink + ' target="_blank">' +
+        '                       <a href="' + pdfLink + '.coredownload.inline.pdf" target="_blank">' +
         '                           <div class="card">' +
         '                               <div class="card_heading_download">' +
         '                                   <h2>' + pdfData.properties.metadata.heading + '</h2>' +
