@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var activeTab = document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tablist');
     if (activeTab) {
         activeTab.addEventListener('click', function () {
-          // callClaimCenterPdfAPI();
+           callClaimCenterPdfAPI();
 
             /* attach click event for search Button on tab change Start */
             clickEventSearchButton()
