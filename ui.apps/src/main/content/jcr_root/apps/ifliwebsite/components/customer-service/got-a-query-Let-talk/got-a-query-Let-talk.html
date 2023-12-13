@@ -8,20 +8,28 @@
                             <img src="${card.cardIcon}" alt="whatsapp">
                         </div>
                         <div class="gotaquery-tittle">
-                            <h3 class="gotaquery-heading">${card.cardTitle @context='html'}</h3>
-                            <p class="gotaquery-pra">${card.cardpretitle  @context='html'}</p>
+                            <h3 class="gotaquery-heading">${card.cardheading @context='html'}</h3>
+                            <p class="gotaquery-pra">${card.cardsubheading @context='html'}</p>
                         </div>
                     </div>
-                    <div class="items-sec pd-mob">
-                        <!-- <p class="gotaquery-text">${card.contacttextlabel @context='html'}</p> -->
-                        <p class="gotaquery-text">${card.contacttextlabel @context='html'} <span>${card.contacttextlabelspan @context='html'} </span></p>
-                        <a class="gotaquery-name">${card.contacttext @context='html'}</a>
-                    </div>
-                    <div class="items-sec">
-                        <p class=" gotaquery-text">${card.contacttextlabel2 @context='html'}
+                    <sly data-sly-list.item="${card.children}">
+                        <sly data-sly-test="${item.name=='cardMulsection'}">
+                            <sly data-sly-list.cardmulsec="${item.children}">
+
+                                <div class="items-sec pd-mob">
+                                    <p class="gotaquery-text">${cardmulsec.contactheading @context='html'}
+                                        <span>${cardmulsec.contactheadingspan @context='html'} </span></p>
+                                    <a class="gotaquery-name" href="${cardmulsec.contactdescriptionlink}">${cardmulsec.contactdescription @context='html'}</a>
+                                </div>
+                                
+                            </sly>
+                        </sly>
+                    </sly>
+                    <!-- <div class="items-sec">
+                        <p class=" gotaquery-text">${card.contactdescription @context='html'}
                         </p>
                         <a class="gotaquery-name">${card.contacttext2 @context='html'}</a>
-                    </div>
+                    </div> -->
                 </div>
             </sly>
         </sly>
