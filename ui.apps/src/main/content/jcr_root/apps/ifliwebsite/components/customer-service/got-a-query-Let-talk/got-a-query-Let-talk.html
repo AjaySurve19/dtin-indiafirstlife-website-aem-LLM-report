@@ -1,25 +1,32 @@
 <div class="got-a-query-section">
-    <div class="gotaquery-cards">
-        <div class="items">
-            <div class="gotaquery-img">
-                <img src="/content/dam/ifliwebsite/icons/what%27s-app-icons.svg" alt="whatsapp">
-            </div>
-            <div class="gotaquery-tittle">
-                <h3 class="gotaquery-heading">Chat on WhatsApp</h3>
-                <p class="gotaquery-pra">Speak to our friendly team</p>
-            </div>
-        </div>
-        <div class="items-sec pd-mob">
-            <p class="gotaquery-text">Whatsapp Number</p>
-            <a class="gotaquery-name">022-62749898</a>
-        </div>
-        <div class="items-sec"">
-            <p class=" gotaquery-text">
-            </p>
-            <a class="gotaquery-name"></a>
-        </div>
-    </div>
-    <div class="gotaquery-cards">
+    <sly data-sly-list.item="${resource.children}">
+        <sly data-sly-test="${item.name=='cardMul'}">
+            <sly data-sly-list.card="${item.children}">
+                <div class="gotaquery-cards">
+                    <div class="items">
+                        <div class="gotaquery-img">
+                            <img src="${card.cardIcon}" alt="whatsapp">
+                        </div>
+                        <div class="gotaquery-tittle">
+                            <h3 class="gotaquery-heading">${card.cardTitle @context='html'}</h3>
+                            <p class="gotaquery-pra">${card.cardpretitle  @context='html'}</p>
+                        </div>
+                    </div>
+                    <div class="items-sec pd-mob">
+                        <!-- <p class="gotaquery-text">${card.contacttextlabel @context='html'}</p> -->
+                        <p class="gotaquery-text">${card.contacttextlabel @context='html'} <span>${card.contacttextlabelspan @context='html'} </span></p>
+                        <a class="gotaquery-name">${card.contacttext @context='html'}</a>
+                    </div>
+                    <div class="items-sec">
+                        <p class=" gotaquery-text">${card.contacttextlabel2 @context='html'}
+                        </p>
+                        <a class="gotaquery-name">${card.contacttext2 @context='html'}</a>
+                    </div>
+                </div>
+            </sly>
+        </sly>
+    </sly>
+    <!-- <div class="gotaquery-cards">
         <div class="items">
             <div class="gotaquery-img">
                 <img src="/content/dam/ifliwebsite/icons/call-us-icons.svg" alt="whatsapp">
@@ -98,7 +105,7 @@
     <div class="gotaquery-cards">
         <div class="items">
             <div class="gotaquery-img">
-                <img src="/content/dam/ifliwebsite/icons/massages-icon.svg" alt="whatsapp">
+                <img src="/content/dam/ifliwebsite/icons/whatsapp.svg" alt="whatsapp">
             </div>
             <div class="gotaquery-tittle">
                 <h3 class="gotaquery-heading">Ask an Expert</h3>
@@ -113,5 +120,5 @@
             <p class="gotaquery-text"></p>
             <a class="gotaquery-name"></a>
         </div>
-    </div>
+    </div> -->
 </div>
