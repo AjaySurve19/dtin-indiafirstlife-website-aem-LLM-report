@@ -1,0 +1,48 @@
+import { callClaimCenterPdfAPI } from './api';
+document.addEventListener('DOMContentLoaded', function () {
+
+    callClaimCenterPdfAPI();
+
+    var activeTab = document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tablist');
+    if (activeTab) {
+        activeTab.addEventListener('click', function () {
+            callClaimCenterPdfAPI();
+
+            /* attach click event for search Button on tab change Start */
+            clickEventSearchButton()
+            /* attach click event for search Button on tab change End */
+
+            /* attach click event for category dropdown on tab change Start */
+            clickEventCategoryDrop();
+            /* attach click event for category dropdown on tab change End */
+        });
+    }
+
+    /* attach click event for search Button on page load Start */
+    clickEventSearchButton();
+    /* attach click event for search Button on page load End */
+
+    /* attach click event for category dropdown on page change Start */
+    clickEventCategoryDrop();
+    /* attach click event for category dropdown on page change End */
+
+});
+
+function clickEventCategoryDrop(){
+    var categoryDrop = document.querySelector(".download_claim_form_tab_orange .cmp-tabs__tabpanel--active .category_select .dropdown_container");
+    if(categoryDrop){
+        categoryDrop.addEventListener('click', function (event) {
+            document.querySelector(".download_claim_form_tab_orange .cmp-tabs__tabpanel--active .search_section .search_wrapper input").value = "";
+            callClaimCenterPdfAPI();
+        });
+    }    
+}
+
+function clickEventSearchButton(){
+    var searchButton = document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .search_button');
+    if (searchButton) {
+        searchButton.addEventListener('click', function () {
+            callClaimCenterPdfAPI(true);
+        });
+    }
+}
