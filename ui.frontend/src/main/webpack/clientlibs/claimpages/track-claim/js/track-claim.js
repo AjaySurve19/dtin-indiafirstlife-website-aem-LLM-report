@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function () {
+export function fileupload() { 
     var fileInputs = document.querySelectorAll(".jsFileInput");
     if(fileInputs){
         fileInputs.forEach(function(input){
@@ -43,4 +43,4 @@ document.addEventListener('DOMContentLoaded', function () {
     $('.track-claim .track-claim-card .disclaimer .discard-img-wrapper .doc-image').click(function(e){
         $('.track-claim .track-claim-card .disclaimer').css("display","none");
     });
-});
+}
