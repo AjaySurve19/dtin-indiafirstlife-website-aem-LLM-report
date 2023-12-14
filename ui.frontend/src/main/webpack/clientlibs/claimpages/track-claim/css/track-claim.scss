@@ -166,7 +166,7 @@
                         color: #003E61; // Add Color
                         font-family: $gotham-pro;
                         font-size: rem(16px);
-                        font-weight: map-get($font-weights , regular );
+                        font-weight: map-get($font-weights , medium );
                         line-height: 18.56px;
                     }
                     &::before{
@@ -251,7 +251,7 @@
                     color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(12px);
-                    font-weight: map-get($font-weights , medium );
+                    font-weight: map-get($font-weights , bold );
                     line-height: 13.92px;
                 }
                 &.pending{
@@ -436,6 +436,7 @@
                 width: 100%;
                 border-radius: 100px;
                 background: #19417A; //add color
+                border: none;
                 @include mobile{
                     padding: 12px 24px;
                     max-width: none;

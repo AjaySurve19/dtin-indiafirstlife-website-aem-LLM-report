@@ -65,10 +65,10 @@ $("#trackButton").click(function (event) {
     }
 })
 
-$("#track_claimback").click(function (event) {
+$(".track_claimback").click(function (event) {
     var currenturl=window.location.href
     currenturl=currenturl.split("/");
-    window.location.href = window.location.href.replace("/" + x[x.length - 1], ".html");
+    window.location.href = window.location.href.replace("/" + currenturl[currenturl.length - 1], ".html");
     sessionStorage.sremoveItem("trackclaim");
     sessionStorage.sremoveItem("trackdetails");
  })

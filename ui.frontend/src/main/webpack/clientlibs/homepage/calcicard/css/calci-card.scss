@@ -9,7 +9,7 @@
     margin-bottom: 80px;
 
     @include mobile {
-        margin-top: 0;
+        margin-top: 10px;
         margin-bottom: 58px;
     }
 
@@ -118,7 +118,7 @@
                             margin: 0 4px;
                             width: initial !important;
                             max-width: 226px;
-                            min-height: 378px;
+                            // min-height: 378px;
                         }
                     }
                 }
