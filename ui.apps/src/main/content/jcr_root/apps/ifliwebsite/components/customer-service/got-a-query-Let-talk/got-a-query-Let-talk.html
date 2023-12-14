@@ -17,9 +17,14 @@
                             <sly data-sly-list.cardmulsec="${item.children}">
 
                                 <div class="items-sec pd-mob">
-                                    <p class="gotaquery-text">${cardmulsec.contactheading @context='html'}
-                                        <span>${cardmulsec.contactheadingspan @context='html'} </span></p>
-                                    <a class="gotaquery-name" href="${cardmulsec.contactdescriptionlink}">${cardmulsec.contactdescription @context='html'}</a>
+                                    <div class="gotaquery-text">${cardmulsec.contactheading}
+                                        <sly  data-sly-unwrap="${true}">${cardmulsec.contactheadingspan @context='html'} </sly></div>
+                                        <sly data-sly-test="${cardmulsec.opennewlinktab}">
+                                            <a class="gotaquery-name ${cardmulsec.showUnderLine ? 'underline' : '' }" href="${cardmulsec.contactdescriptionlink}" target="_blank">${cardmulsec.contactdescription @context='html'}</a>
+                                        </sly>
+                                        <sly data-sly-test="${!cardmulsec.opennewlinktab}">
+                                            <a class="gotaquery-name ${cardmulsec.showUnderLine ? 'underline' : '' }" href="${cardmulsec.contactdescriptionlink}">${cardmulsec.contactdescription @context='html'}</a>
+                                        </sly>
                                 </div>
                             </sly>
                         </sly>

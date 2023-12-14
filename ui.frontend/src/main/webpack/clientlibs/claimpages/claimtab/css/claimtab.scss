@@ -62,13 +62,9 @@
                             float: unset !important;
                             margin-bottom: 40px;
                             
-                           
-
-
-
                             @include mobile() {
                                 
-                                margin-bottom: 24px;
+                                margin-bottom: 0px;
                                 border-radius: 48px;
                                 
                             }
