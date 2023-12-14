@@ -24,6 +24,17 @@
             }
         }
 
+        // .useful-links-cont-claimsec {
+        //     >.cmp-container {
+        //         .useful-links-teasercl {
+        //             .cmp-teaser:first-child::before {
+        //                 background: none;
+        //                 content: initial;
+        //             }
+        //         }
+        //     }
+        // }
+
         .useful-links-cont-claimsec {
             width: 100%;
 
@@ -35,6 +46,10 @@
 
                 @include mobile {
                     flex-direction: column;
+                }
+                .before-none-cls .cmp-teaser::before{
+                    background: none !important;
+                    content: none !important;
                 }
 
                 .useful-links-teasercl {
@@ -102,6 +117,11 @@
                             }
                         }
                     }
+
+                    // >.cmp-teaser:first-child::before {
+                    //     background: none;
+                    //     content: initial;
+                    // }
 
                     >.cmp-teaser::before {
                         background: url('/content/dam/ifliwebsite/icons/arrow-right-circle-icons.svg') 50% no-repeat;
