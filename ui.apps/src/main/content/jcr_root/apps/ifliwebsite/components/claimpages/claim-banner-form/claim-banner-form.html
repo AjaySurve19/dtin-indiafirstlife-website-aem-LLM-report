@@ -72,14 +72,17 @@
         <div class="input_wrapper">
             <label for="LifeAssured" class="input_label">Date of Birth of Life a*</label>
             <div class=" calendar-box calender_img">
-                <input type="text" id="dateInput" placeholder="DD/MM/YYYY" autocomplete="off">
-                <div class="calendar" id="calendar">
-                    <div class="calender-header">
-                        <button id="prevBtn">&lt;</button>
-                        <h2 id="monthYear">Month Year</h2>
-                        <button id="nextBtn">&gt;</button>
+                <div class="input-field-with-img" id="calendar-box">
+                    <input type="text" id="dobInput" placeholder="DD/MM/YYYY" autocomplete="off" readonly>
+                    <img src="/content/dam/ifliwebsite/icons/calnder-icon.svg" alt="calendar-icon" id="calendarImage">
+                </div>
+                <div id="calendarContainer">
+                    <div class="monthYearSelector">
+                        <select class="monthYearCommon" id="monthSelector"></select> 
+                        <select class="monthYearCommon" id="yearSelector"></select>  
                     </div>
-                    <div class="days" id="daysContainer"></div>
+                    <div id="daysOfWeek"></div>
+                    <div id="calendar"></div>
                 </div>
             </div>
         </div>
