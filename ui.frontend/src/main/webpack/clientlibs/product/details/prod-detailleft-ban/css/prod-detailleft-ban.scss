@@ -153,6 +153,9 @@
 
                     .cmp-container {
                         @include mobile {
+                            .slick-list{
+                                margin-right: -16px;
+                            }
 
                             .slick-dots {
                                 li {
@@ -171,13 +174,12 @@
                                 }
                             }
                         }
-                        // button.slick-next.slick-arrow.slick-disabled {
-                        //     opacity: 0.25;
-                        // }
-                        // button.slick-prev.slick-arrow.slick-disabled {
-                        //     opacity: 0.25;
-                            
-                        // }
+                        button.slick-next.slick-arrow.slick-disabled {
+                            opacity: 0.25;
+                        }
+                        button.slick-prev.slick-arrow.slick-disabled {
+                            opacity: 0.25;   
+                        }
                      
                             .slick-prev {
                                 position: absolute;
@@ -189,7 +191,7 @@
                                 }
 
                                 &:before {
-                                    content: url(/content/dam/ifliwebsite/icons/left-arrow-bluebtn.svg);
+                                    content: url(/content/dam/ifliwebsite/icons/left-arrow-btn.png);
                                     opacity: unset;
                                     display: block;
                                     width: 40px;
