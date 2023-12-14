@@ -69,10 +69,10 @@
                             font-family: $gotham-pro;
                             font-size: rem(18px);
                             font-weight: map-get($font-weights, medium);
-                            line-height: 22.4px;
+                            line-height: 24px;
                             margin-bottom: 40px;
                             @include mobile{
-                                display: none;
+                               
                             }
 
                         }
