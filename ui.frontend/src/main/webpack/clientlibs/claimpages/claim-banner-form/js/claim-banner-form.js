@@ -1,11 +1,12 @@
 document.addEventListener('DOMContentLoaded', function () {
-const calendarBox = document.getElementById('calendar-box')
-  const dobInput = document.getElementById('dobInput');
-  const calendarContainer = document.getElementById('calendarContainer');
-  const calendar = document.getElementById('calendar');
-  const daysOfWeek = document.getElementById('daysOfWeek');
-  const monthSelector = document.getElementById('monthSelector');
-  const yearSelector = document.getElementById('yearSelector');
+    const calendarBox = document.getElementById('calendar-box');
+    const dobInput = document.getElementById('dobInput');
+    const calendarContainer = document.getElementById('calendarContainer');
+    const calendar = document.getElementById('calendar');
+    const daysOfWeek = document.getElementById('daysOfWeek');
+    const monthSelector = document.getElementById('monthSelector');
+    const yearSelector = document.getElementById('yearSelector');
+    var lastTap = 0;
 
   // Function to generate calendar
   function generateCalendar(selectedMonth, selectedYear, selectedDay) {
@@ -88,15 +89,15 @@ const calendarBox = document.getElementById('calendar-box')
 
     monthSelector.value = initialMonth;
     yearSelector.value = initialYear;
-    // dobInput.value = `${initialDay}/${initialMonth}/${initialYear}`;
 
   // Show calendar when input is clicked
   calendarBox.addEventListener('click', () => {
+    event.stopPropagation();
     calendarContainer.style.display = 'block';
     const selectedMonth = parseInt(monthSelector.value);
     const selectedYear = parseInt(yearSelector.value);
     const selectedDay = parseInt(dobInput.value.split('/')[0]); // Extract day from the input value
-    generateCalendar(selectedMonth, selectedYear,selectedDay);
+    generateCalendar(selectedMonth, selectedYear, selectedDay);
   });
 
   // Update calendar when month or year is changed
@@ -107,13 +108,29 @@ const calendarBox = document.getElementById('calendar-box')
     const selectedMonth = parseInt(monthSelector.value);
     const selectedYear = parseInt(yearSelector.value);
     const selectedDay = parseInt(dobInput.value.split('/')[0]); // Extract day from the input value
-    generateCalendar(selectedMonth, selectedYear,selectedDay);
+    generateCalendar(selectedMonth, selectedYear, selectedDay);
   }
 
-  // Hide calendar when clicking outside of it
-  window.addEventListener('click', (event) => {
-    if (!calendarContainer.contains(event.target) && event.target !== dobInput) {
+  // Hide calendar when clicking outside of it or double-tapping input field
+    window.addEventListener('click', () => {
+        calendarContainer.style.display = 'none';
+    });
+
+  // Prevent clicks inside the calendarContainer from closing it
+  calendarContainer.addEventListener('click', (event) => {
+    event.stopPropagation(); // Prevent the click from reaching the window
+  });
+
+
+  calendarBox.addEventListener('click', function () {
+    var now = new Date().getTime();
+    if (now - lastTap < 300) {
+      // Double-tap detected
       calendarContainer.style.display = 'none';
+    } else {
+      // Single tap, update lastTap
+      lastTap = now;
     }
   });
 });
+

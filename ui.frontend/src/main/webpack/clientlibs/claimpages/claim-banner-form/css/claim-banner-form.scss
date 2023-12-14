@@ -99,6 +99,7 @@
                     width: -webkit-fill-available;
                     padding-right: 20px;
                     justify-content: space-between;
+                    cursor: pointer;
                     #dobInput {
                         width: 100%;
                         padding: 15px;
@@ -108,16 +109,6 @@
                         cursor: pointer;
                     }
                 }
-                // &.calender_img{
-                //     &:after{
-                //         content: url("/content/dam/ifliwebsite/icons/calnder-icon.svg");
-                //         height: 24px;
-                //         padding-right: 15px;
-                //     }
-                //     &.rotate_img:after{
-                //         transform: none;
-                //     }
-                // }
                 
                 #calendarContainer {
                 display: none;
@@ -181,79 +172,7 @@
                 }
               }
               
-                // .calendar {
-                //     border-radius: 10px;
-                //     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-                //     position: absolute;
-                //     z-index: 1;
-                //     display: none;
-                //     top: 48px;
-                //     left: 90px;
-                //     .calender-header {
-                //         display: flex;
-                //         flex-direction: column;
-                //         background-color: #F26522;
-                //         color: white;
-                //         display: flex;
-                //         justify-content: space-between;
-                //         align-items: center;
-                //         padding: 10px;
-                //         border-top-left-radius: 10px;
-                //         border-top-right-radius: 10px;
-                //         .prevNextMain{
-                //             display: flex;
-                //             #prevBtn,
-                //             #nextBtn {
-                //                 padding: 0 15px 0 15px;
-                //                 background: none;
-                //                 border: none;
-                //                 color: white;
-                //                 cursor: pointer;
-                //                 font-size: 16px;
-                //             }
-                //             .monthYear {
-                //                 border: none;
-                //                 background-color: #F26522;
-                //                 color: #FFFFFF;
-                //                 font-size: 18px;
-                //                 font-weight: bold;
-                //             }
-                //         }
-                        
-                //         .dropdownMain{
-                //             display: flex;
-                //             gap: 45px;
-                //             .monthYearCommon{
-                //                 border: none;
-                //                 background-color: #F26522;
-                //                 color: #FFFFFF;
-                //                 font-size: 16px;
-                //                 font-weight: bold;
-                //             }
-                //         }        
-                //     }
-                //     .days {
-                //         background: white;
-                //         display: grid;
-                //         grid-template-columns: repeat(7, 1fr);
-                //         gap: 5px;
-                //         padding: 10px;
-                //         .day {
-                //             padding: 10px;
-                //             text-align: center;
-                //             border-radius: 5px;
-                //             cursor: pointer;
-                //             &.current {
-                //                 background-color: #F26522;
-                //                 color: white;
-                //             }
-                //             &.selected {
-                //                 background-color: #2ecc71;
-                //                 color: white;
-                //             }
-                //         }
-                //     }
-                // }
+                
               }
             .input-field{
                 border-radius: 8px;
