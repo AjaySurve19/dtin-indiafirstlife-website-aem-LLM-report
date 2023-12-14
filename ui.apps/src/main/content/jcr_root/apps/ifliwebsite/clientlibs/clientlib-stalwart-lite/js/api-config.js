@@ -4,7 +4,8 @@
             exceptionUtility.dependencyCheck([jsHelper], "API Config");
         }
         var apiConfig = {
-            "mediacenter":"/api/assets/ifliwebsite/in/en/pdf.json"
+            "mediacenter":"/api/assets/ifliwebsite/in/en/pdf.json",
+            "claimCenterPDF": "/api/assets/"
         }
         return {
             apiConfig: apiConfig,

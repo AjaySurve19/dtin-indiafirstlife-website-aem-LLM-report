@@ -19,7 +19,7 @@ export function setmaxlength(fieldtype, inputfield) {
             inputfield.setAttribute("maxlength", "15")
             break;
         case 'clientID':
-            inputfield.setAttribute("maxlength", "15")
+            inputfield.setAttribute("maxlength", "8")
             break;
         case 'applicationNumber':
             inputfield.setAttribute("maxlength", "15")
@@ -328,12 +328,12 @@ function clientIDValidation(event) {
     var currentValue = _obj.value;
     var fvc = _obj.fvc;
 
-    var pattern = /^[a-zA-Z0-9]{15,}$/;
+    var pattern = /^[0-9]{8,}$/;
     if (currentValue !== "" && currentValue != undefined) {
-        if (currentValue.length != 15) { 
+        if (currentValue.length != 8) { 
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").removeClass("d-none");
-            $(currentElement).find(".error-txt").text("Please enter valid Client ID");
+            $(currentElement).find(".error-txt").text("Field should contain 8 Numeric Characters");
             fvc.classList.remove("valid");
         } else if (!pattern.test(currentValue)) {
             $(currentElement).find(".error-txt").addClass("d-block");

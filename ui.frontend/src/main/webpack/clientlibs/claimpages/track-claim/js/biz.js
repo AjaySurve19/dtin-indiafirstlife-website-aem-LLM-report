@@ -1,6 +1,7 @@
 import {setmaxlength} from "../../../navigationifl/header/js/validation";
 import {isFormValid} from "../../../navigationifl/header/js/validation";
 import { validationobj } from "../../../navigationifl/header/js/validation";
+import {trackdarapitoken} from "../js/api"
 $('.claim-banner-form__main-container .life-assured-dropdown li').click(function (element) { 
     if (element.target.getAttribute("data-claimtype") == "group") {
         document.querySelectorAll('.claim-banner-form__main-container .claim-banner-form__content-wrap[data-lifetype]').forEach(function (element) {
@@ -52,7 +53,7 @@ $("#trackButton").click(function (event) {
                 "dob": ""
             }
             sessionStorage.setItem("trackclaim", JSON.stringify(reqObj))
-            window.location.href = $(this).attr("data-journey-page") + ".html";
+            trackdarapitoken();
         } 
     } else { 
         if (document.querySelector(".track-basis .dropdown_wrap p").getAttribute("data-validation-datatype") == "defaultext") {
@@ -63,3 +64,11 @@ $("#trackButton").click(function (event) {
         }
     }
 })
+
+$("#track_claimback").click(function (event) {
+    var currenturl=window.location.href
+    currenturl=currenturl.split("/");
+    window.location.href = window.location.href.replace("/" + x[x.length - 1], ".html");
+    sessionStorage.sremoveItem("trackclaim");
+    sessionStorage.sremoveItem("trackdetails");
+ })

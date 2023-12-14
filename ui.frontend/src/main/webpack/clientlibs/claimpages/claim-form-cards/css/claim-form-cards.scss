@@ -14,9 +14,9 @@
 /* Tab Css Start*/
 .download_claim_form_tab_orange {
     padding: 8px 0px;
-    display: flex;
+    /* display: flex;
     align-items: flex-start;
-    align-self: stretch;
+    align-self: stretch; */
 
     @include mobile{
         display: block;
@@ -180,7 +180,7 @@
             }
 
             input {
-                color: $Lily;
+                color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(14px);
                 font-weight: map-get($font-weights, medium);
@@ -215,17 +215,22 @@
                 font-style: normal;
                 font-weight: map-get($font-weights, regular);
                 line-height: 18.56px;
+
+                @include mobile{
+                    font-size: rem(14px);
+                    line-height: 16.24px;
+                }
             }
         }
     }
 
     .claim_card_container {
         padding: 24px 0;
-        display: flex;
+        /* display: flex;
         flex-direction: column;
         align-items: flex-start;
         gap: 24px;
-        align-self: stretch;
+        align-self: stretch; */
 
         @include mobile{
             padding: 16px 0;
@@ -267,7 +272,7 @@
                         display: flex;
                         align-items: center;
                         justify-content: space-between;
-                        /* gap: 16px; */
+                        gap: 16px;
                         align-self: stretch;
 
                         h2 {
