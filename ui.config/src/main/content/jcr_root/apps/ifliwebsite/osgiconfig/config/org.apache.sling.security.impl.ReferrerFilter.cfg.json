@@ -6,7 +6,9 @@
       "https://.*\\.workfront\\.com:443",
       "https://.*\\.workfront-dev\\.com:443",
       "https://.*\\.dev\\.workfront\\.tech:443",
-      "https://test.payu.in/"
+      "https://test.payu.in/",
+      "https://pguatweb.billdesk.io/",
+      "https://uat-pg.pelocal.com/"
     ],
     "allow.empty":true
   }
