@@ -91,9 +91,13 @@ document.addEventListener('DOMContentLoaded', function () {
     yearSelector.value = initialYear;
 
   // Show calendar when input is clicked
-  calendarBox.addEventListener('click', () => {
+  calendarBox.addEventListener('click', (event) => {
     event.stopPropagation();
-    calendarContainer.style.display = 'block';
+    if(calendarContainer.style.display != 'block'){
+        calendarContainer.style.display = 'block';
+    }else{
+        calendarContainer.style.display = 'none';
+    }
     const selectedMonth = parseInt(monthSelector.value);
     const selectedYear = parseInt(yearSelector.value);
     const selectedDay = parseInt(dobInput.value.split('/')[0]); // Extract day from the input value
@@ -111,17 +115,12 @@ document.addEventListener('DOMContentLoaded', function () {
     generateCalendar(selectedMonth, selectedYear, selectedDay);
   }
 
-  // Hide calendar when clicking outside of it or double-tapping input field
-    window.addEventListener('click', () => {
-        calendarContainer.style.display = 'none';
-    });
-
-  // Prevent clicks inside the calendarContainer from closing it
-  calendarContainer.addEventListener('click', (event) => {
-    event.stopPropagation(); // Prevent the click from reaching the window
+  /// Hide calendar when clicking outside of it or when clicking on the input field
+  window.addEventListener('click', () => {
+    calendarContainer.style.display = 'none';
   });
 
-
+// hide calendar on double tap
   calendarBox.addEventListener('click', function () {
     var now = new Date().getTime();
     if (now - lastTap < 300) {

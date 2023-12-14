@@ -119,6 +119,9 @@
                 top: 47px;
                 right: 4%;
                 border-radius: 10px;
+                @include mobile{
+                    right: 0%;
+                }
                 .monthYearSelector{
                     display: flex;
                     justify-content: space-evenly;
