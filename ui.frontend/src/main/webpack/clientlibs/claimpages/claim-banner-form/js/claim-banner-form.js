@@ -116,8 +116,14 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /// Hide calendar when clicking outside of it or when clicking on the input field
-  window.addEventListener('click', () => {
-    calendarContainer.style.display = 'none';
+  window.addEventListener('click', (event) => {
+    const isClickInsideCalendarContainer = calendarContainer.contains(event.target);
+    const isClickInsideCalendarBox = calendarBox.contains(event.target);
+    const isClickInsideInputField = dobInput.contains(event.target);
+
+    if (!isClickInsideCalendarContainer && !isClickInsideCalendarBox && !isClickInsideInputField) {
+      calendarContainer.style.display = 'none';
+    }
   });
 
 // hide calendar on double tap
