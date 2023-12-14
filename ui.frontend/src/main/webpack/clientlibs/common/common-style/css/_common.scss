@@ -169,6 +169,14 @@
         margin-top: 10px;
     }
 }
+.banner-bottom-margin{
+    margin-bottom: 16px;
+
+    @include tab{
+        margin-bottom: 0px;
+    }
+}
+
 
 
 .pdtp-56-mb32{
