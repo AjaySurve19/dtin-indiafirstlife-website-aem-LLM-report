@@ -1,5 +1,8 @@
 $(document).ready(function () {
     $("[data-validation]").on("input", function (event) {
+        if (document.querySelector(".claim-banner-form__main-container .apierror") !=null) { 
+            document.querySelector(".claim-banner-form__main-container .apierror").innerHTML = '';
+        }
         var validation = $(this).attr("data-validation");
         if ($(event.currentTarget).is(':visible')) {
             validationobj[validation](event);
@@ -360,18 +363,18 @@ function claimReferenceNoValidation(event) {
     var currentValue = _obj.value;
     var fvc = _obj.fvc;
 
-    var pattern = /^[a-zA-Z]{2}[a-zA-Z0-9]{13,}$/;
+    var pattern = /^[A-Z]{2}[0-9]{13,}$/;
     var letterpattern = /^[a-zA-Z]{2}/;
     if (currentValue !== "" && currentValue != undefined) {
-        if (!letterpattern.test(currentValue)) { 
-            $(currentElement).find(".error-txt").addClass("d-block");
-            $(currentElement).find(".error-txt").removeClass("d-none");
-            $(currentElement).find(".error-txt").text("First two letter should be alphabet");
-            fvc.classList.remove("valid");
-        }else if (currentValue.length != 15) { 
+        if (currentValue.length != 15) { 
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").removeClass("d-none");
             $(currentElement).find(".error-txt").text("Please enter valid claim reference number");
+            fvc.classList.remove("valid");
+        }else if (!letterpattern.test(currentValue)) { 
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("First two letter should be alphabet");
             fvc.classList.remove("valid");
         } else if (!pattern.test(currentValue)) {
             $(currentElement).find(".error-txt").addClass("d-block");
