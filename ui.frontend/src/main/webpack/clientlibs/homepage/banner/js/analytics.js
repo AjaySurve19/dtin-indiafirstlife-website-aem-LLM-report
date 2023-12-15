@@ -2,6 +2,7 @@
 import { ctaInteraction } from '../../../analytics/js/data-layer';
 import { bannerInteraction } from '../../../analytics/js/data-layer';
 
+try{
 var bannerCard = document.querySelectorAll(".banner .banner__left .banner-cards .banner-cards__item");
 var bannerButtons = document.querySelectorAll(".banner__right .video-card .cmp-teaser .cmp-teaser__action-container a");
 
@@ -23,4 +24,7 @@ if (bannerButtons.length > 0) {
             bannerInteraction(bannerText,bannerTitle,'0/1/2…','home right slider banner',' ');
         });
     });
+}
+}catch(err){
+    console.error("Analytics Failed" + err.message);
 }
