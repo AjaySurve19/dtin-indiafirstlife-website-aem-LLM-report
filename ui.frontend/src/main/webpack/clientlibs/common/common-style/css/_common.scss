@@ -214,3 +214,12 @@
 .error-active {
     border: 0.4px solid var(--Brand-red-Tue-Red, #DA3832) !important;
 }
+
+.error2-txt {
+    display: block;
+    font-size: rem(14px);
+    font-weight: map-get($font-weights, regular);
+    line-height: 19.6px;
+    color: var(--Brand-red-Tue-Red, #DA3832);
+    letter-spacing: -0.2px;
+}

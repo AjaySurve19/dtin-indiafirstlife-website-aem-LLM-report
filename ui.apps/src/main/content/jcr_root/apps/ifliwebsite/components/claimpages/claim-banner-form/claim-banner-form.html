@@ -3,9 +3,10 @@
     <div class="claim-banner-form__desc" data-sly-resource="${'claim-banner-text' @resourceType='/apps/ifliwebsite/components/text'}"></div>
 </div>
 <div class="claim-banner-form__main-container">
+    <span class="error2-txt apierror"></span>
     <div class="claim-banner-form__content-wrap">
         <div class="input_wrapper">
-            <label for="searchInput" class="input_label">Life Assured</label>
+            <label for="searchInput" class="input_label">${properties.lifeassured}</label>
             <div class="life-assured">
                 <div class="dropdown_container">
                     <div class="dropdown_wrap">
@@ -34,14 +35,14 @@
     </div>
     <div class="claim-banner-form__content-wrap dsp-none" data-lifetype="group">
         <div class="input_wrapper">
-            <label for="masterpolicynumber" class="input_label">Master Policy Number</label>
-            <input class="input-field" id="masterpolicynumber"  placeholder="Master Policy Number">
+            <label for="masterpolicynumber" class="input_label">${properties.masterpolicy}</label>
+            <input class="input-field" id="masterpolicynumber"  placeholder="${properties.masterpolicyplaceholder}">
             <span class="error-txt"></span>
         </div>
     </div>
     <div class="claim-banner-form__content-wrap d-flex">
         <div class="input_wrapper track-basis-mandatory">
-            <label for="searchInput" class="input_label">Track basis</label>
+            <label for="searchInput" class="input_label">${properties.trackbasistitle}</label>
             <div class="track-basis">
                 <div class="dropdown_container">
                     <div class="dropdown_wrap">
@@ -63,14 +64,14 @@
             <span class="error-txt"></span>
         </div>
         <div class="input_wrapper">
-            <label for="something" class="input_label">Track basis number*</label>
-            <input class="input-field" id="something" data-validation="notEmpty"  placeholder="Something">
+            <label for="something" class="input_label">${properties.trackbasisnumber}</label>
+            <input class="input-field" id="something" data-validation="notEmpty"  placeholder="${properties.trackbasisnumberplaceholders}">
             <span class="error-txt"></span>
         </div>
     </div>
     <div class="claim-banner-form__content-wrap">
         <div class="input_wrapper">
-            <label for="LifeAssured" class="input_label">Date of Birth of Life a*</label>
+            <label for="LifeAssured" class="input_label">${properties.dob}</label>
             <div class=" calendar-box calender_img">
                 <div class="input-field-with-img" id="calendar-box">
                     <input type="text" id="dobInput" placeholder="DD/MM/YYYY" autocomplete="off" readonly>
@@ -90,5 +91,4 @@
     <div class="claim-banner-form__button-wrap">
         <button class="claim-banner-form__button" id="trackButton" data-journey-page="${properties.ctatlink}" type="button">${properties.ctatext}</button>
     </div>
-    <span class="error-txt apierror"></span>
 </div>

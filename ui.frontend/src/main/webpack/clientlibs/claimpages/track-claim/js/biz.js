@@ -16,6 +16,14 @@ $('.claim-banner-form__main-container .life-assured-dropdown li').click(function
             }
         })
     }
+    var inputfield = document.querySelector(".claim-banner-form__main-container #something");
+    inputfield.setAttribute("data-validation",'notEmpty');
+    inputfield.value = '';
+    inputfield.blur();
+    document.querySelector(".track-basis .dropdown_wrap p").innerHTML = "Track Basis*";
+    document.querySelector(".track-basis .dropdown_wrap p").setAttribute("data-registerdatatype", "Track Basis*");
+    document.querySelector(".track-basis .dropdown_wrap p").setAttribute("data-validation-datatype", "defaultext");
+    
 })
 $('.tarck-basistype li').click(function () {
     document.querySelector(".claim-banner-form__main-container .track-basis-mandatory span").innerHTML = '';
@@ -34,6 +42,7 @@ $('.tarck-basistype li').click(function () {
             validationobj[validation](event);
         }
     });
+    document.querySelector(".claim-banner-form__main-container .apierror").innerHTML = '';
 });
 
 $("#trackButton").click(function (event) { 
@@ -50,7 +59,7 @@ $("#trackButton").click(function (event) {
                 "masterPolicyNumber": "",
                 "registerDataType": document.querySelector(".track-basis .dropdown_wrap p").getAttribute("data-registerdatatype"),
                 "registerDataValue": document.querySelector(".claim-banner-form__main-container #something").value,
-                "dob": ""
+                "dob": document.querySelector("#dobInput").value
             }
             sessionStorage.setItem("trackclaim", JSON.stringify(reqObj))
             trackdarapitoken();
@@ -63,6 +72,7 @@ $("#trackButton").click(function (event) {
             document.querySelector(".claim-banner-form__main-container #something").innerHTML='Please provide registration value'
         }
     }
+    document.querySelector(".claim-banner-form__main-container .apierror").innerHTML = '';
 })
 
 $(".track_claimback").click(function (event) {
