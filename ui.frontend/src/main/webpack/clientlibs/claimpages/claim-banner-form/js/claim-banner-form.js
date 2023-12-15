@@ -72,14 +72,21 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // Populate year dropdown (adjust range based on your needs)
-    var minYear = 1900;
-    var maxYear = 2100;
+    // var minYear = 1900;
+    // var maxYear = 2100;
   
-    for (var year = minYear; year <= maxYear; year++) {
-        var option = document.createElement("option");
-        option.value = year;
-        option.text = year;
-        yearSelector.add(option);
+    // for (var year = minYear; year <= maxYear; year++) {
+    //     var option = document.createElement("option");
+    //     option.value = year;
+    //     option.text = year;
+    //     yearSelector.add(option);
+    // }
+    const currentYear = new Date().getFullYear();
+    for (let year = currentYear - 100; year <= currentYear; year++) {
+      const option = document.createElement('option');
+      option.value = year;
+      option.text = year;
+      yearSelector.add(option);
     }
 
  // Set initial values to current date
