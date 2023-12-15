@@ -5,15 +5,15 @@
     "https://.*\\.adobe\\.net:443",
     "https://.*\\.workfront\\.com:443",
     "https://.*\\.workfront-dev\\.com:443",
-    "https://.*\\.dev\\.workfront\\.tech:443",
-    "https://test.payu.in/",
-    "https://pguatweb.billdesk.io/",
-    "https://uat-pg.pelocal.com/"
+    "https://.*\\.dev\\.workfront\\.tech:443", 
+    "https://.*\\.payu\\.in",
+    "https://.*\\.pelocal\\.com",
+    "https://.*\\.billdesk\\.io"
   ],
   "allow.hosts": [
-  "https://test.payu.in/",
-  "https://pguatweb.billdesk.io/",
-  "https://uat-pg.pelocal.com/"
+  "test.payu.in",
+  "pguatweb.billdesk.io",
+  "uat-pg.pelocal.com"
 ],
   "allow.empty": true
 }
