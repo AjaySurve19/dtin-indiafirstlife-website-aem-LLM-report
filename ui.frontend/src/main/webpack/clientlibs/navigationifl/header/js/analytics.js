@@ -1,3 +1,4 @@
+/* Analytics Integration */
 import { headerctaClick } from '../../../analytics/js/data-layer';
 import { searchInitiate } from '../../../analytics/js/data-layer';
 import { menuInteraction } from '../../../analytics/js/data-layer';
@@ -54,14 +55,14 @@ if (notificationImageMobile) {
 
 if (payPremBtn) {
     payPremBtn.addEventListener('click', function (event) {
-        var buttonText = event.target.text.trim();
+        var buttonText = event.target.textContent.trim();
         headerctaClick(buttonText, 'header', '');
     });
 }
 
 if (trackAppBtn) {
     trackAppBtn.addEventListener('click', function (event) {
-        var ctaText = event.target.text.trim();
+        var ctaText = event.target.textContent.trim();
         headerctaClick(ctaText, 'header', '');
     });
 }
@@ -80,7 +81,7 @@ if (hamburgerMobile) {
 
 if (askExpertClick) {
     askExpertClick.addEventListener('click', function (event) {
-        var ctaText = event.target.text.trim();
+        var ctaText = event.target.textContent.trim();
         headerctaClick(ctaText, 'header', ' ');
     });
 }

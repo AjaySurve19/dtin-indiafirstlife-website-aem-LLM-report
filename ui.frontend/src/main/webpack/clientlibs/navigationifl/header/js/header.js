@@ -42,12 +42,14 @@ if (dropdownOptions.length > 0) {
     element.addEventListener('click', function (event) {
       var selectedDropdown = event.target.textContent;
       selectedText.previousElementSibling.textContent = selectedDropdown;
+      /* Analytics Call Start */
       if(event.target.closest(".lang_dropdown")){
         selectLanguage(selectedDropdown,"header","");
       }
       if(event.target.closest(".login_dropdown")){
         loginlogoutSelect(selectedDropdown,"header","");
       }
+      /* Analytics Call End */
       if (event.target.tagName == "A") {
         event.target.parentNode.parentNode.classList.remove("dsp-block");
         event.target.parentNode.parentNode.classList.add("dsp-none");
