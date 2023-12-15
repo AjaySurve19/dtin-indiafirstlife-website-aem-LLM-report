@@ -109,7 +109,7 @@
 
                     .items-sec.pd-mob {
                         padding: 8px 0px;
-                        gap: 8px;
+                        // gap: 8px;
                     }
 
                     .items-sec {
@@ -140,16 +140,20 @@
                                 font-weight: map-get($font-weights, medium);
                             }
 
-                            span {
-                                color: $honorable-blue;
-                                font-family: $gotham-pro;
-                                font-size: rem(12px);
-                                font-weight: map-get($font-weights, medium);
-                                line-height: 116%;
-                                text-decoration-line: underline;
+                            p {
+                                display: inline;
 
-                                @include mobile {
-                                    display: none;
+                                span {
+                                    color: $honorable-blue;
+                                    font-family: $gotham-pro;
+                                    font-size: rem(12px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 116%;
+                                    text-decoration-line: underline;
+
+                                    @include mobile {
+                                        display: none;
+                                    }
                                 }
                             }
                         }
