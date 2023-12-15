@@ -74,6 +74,11 @@
 
                         .gotaquery-img {
                             width: 100%;
+
+                            img {
+                                width: 40px;
+                                height: 40px;
+                            }
                         }
 
                         .gotaquery-tittle {
@@ -142,6 +147,10 @@
                                 font-weight: map-get($font-weights, medium);
                                 line-height: 116%;
                                 text-decoration-line: underline;
+
+                                @include mobile {
+                                    display: none;
+                                }
                             }
                         }
 
