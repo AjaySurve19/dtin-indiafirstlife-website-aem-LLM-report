@@ -44,6 +44,7 @@ window.onload = function () {
         // Toggle visibility of tabs
         toggleTabs();
 
+        /* Analytics Integration Start*/
         try {
             var ctaText = event.target.textContent.trim();
             var ctaTitle = document.querySelector('.frequently-searched-main .cmp-teaser__pretitle').textContent.trim();
@@ -51,6 +52,7 @@ window.onload = function () {
         } catch (err) {
             console.error("Analytics Failed" + err.message);
         }
+        /* Analytics Integration End*/
     });
 
     // Initially show/hide tabs based on the count
