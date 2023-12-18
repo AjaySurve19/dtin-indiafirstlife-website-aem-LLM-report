@@ -1,22 +1,17 @@
 <div class="getcallback-container">
-   
-    <div class="right-back-container">
+
+    <!-- <div class="right-back-container">
         <label class="fullname-txt" for="">${properties.firstname}</label>
         <input class="first-name-ip" type="text" placeholder="${properties.fullnameplaceholder}">
         <label class="fullname-txt" for="">${properties.fulladdress}</label>
         <input class="first-name-ip mail-input" type="text" placeholder="${properties.fulladdressplaceholder}">
-        <!-- <div class="policy-contact-wrap"> -->
-           <!-- <div class="policy-container"> -->
+      
             <label class="fullname-txt" for="">${properties.policyNumber}</label>
             <input class="first-name-ip" type="text" placeholder="${properties.policyplaceholder}">
-           <!-- </div> -->
-
-           <!-- <div class="contact-wrapper"> -->
+        
             <label class="fullname-txt" for="">${properties.contactnumber}</label>
             <input class="first-name-ip" type="text" placeholder="${properties.contactplaceholder}">
-           <!-- </div> -->
-
-        <!-- </div> -->
+      
     
         <button class="getback-submit-btn">Submit</button>
 
@@ -27,5 +22,75 @@
     <div class="left-cback-container">
         <img class="getback-banner" src="/content/dam/ifliwebsite/customer-services/res.png" alt="">
     
+        </div> -->
+
+
+    <div class="getcalltabs">
+        <div class="getback-mobile-tab getcalltab">Mobile</div>
+        <div class="getback-email-tab getcalltab">Email</div>
+        <div class="getback-policy-tab getcalltab">Policy No</div>
+    </div>
+
+    <div class="email-bdate-btn-wrapper">
+        <div class="email-date-wrapper">
+            <div class="email-wrapper">
+                <label for="" class="policylabel"> Email ID</label>
+                <div class="input_wrapper">
+                    <input type="text" class="policy-email" placeholder="johndoe@gmail.com" />
+                </div>
+            </div>
         </div>
+        <div class="bdate-wrapper">
+            <label for="" class="policy-dateofbirth">Enter Date of Birth</label>
+            <div class="calender-wrapper">
+                <input class="calender-input" type="text" value="05/08/2023">
+            </div>
+        </div>
+        <button class="fetch-details-btn">Fetch Details</button>
+    </div>
+
+    <div class="your-details-container">
+        <label for="" class="your-details-label">YOUR DETAILS</label>
+        <div class="your-details-data">
+            <div class="policy-no-wrapper">
+                <label for="" class="policy-no-label"> Policy Number</label>
+                <p class="policy-no-value">20499586</p>
+            </div>
+            <div class="policy-planname-wrapper policy-no-wrapper">
+                <label for="" class="policy-no-label"> Plan Name</label>
+                <p class="policy-no-value">IndiaFirst Life Radiance Smart Invest Plan</p>
+            </div>
+            <div class="policy-holder-wrapper policy-no-wrapper">
+                <label for="" class="policy-no-label"> Policy Holder</label>
+                <p class="policy-no-value">Rahul Das</p>
+            </div>
+
+            <div class="policy-Mobile-wrapper policy-no-wrapper">
+                <label for="" class="policy-no-label"> Mobile</label>
+                <p class="policy-no-value">9382323044</p>
+            </div>
+
+            <div class="policy-email-idwrapper policy-no-wrapper">
+                <label for="" class="policy-no-label"> Email ID</label>
+                <p class="policy-no-value">eshawari@gmail.com</p>
+            </div>
+
+
+        </div>
+    </div>
+
+    <div class="select-btns-wrapper">
+        <label for="" class="reason-for-label"> Reason for Call back</label>
+        <select name="" id="" class="select-concern-catergory">
+            <option value=""> Select Concern Category</option>
+            <option value="" class="category-options">option 1</option>
+            <option value="">option 2</option>
+        </select>
+    </div>
+
+    <div class="getcall-bookslot-wrapper">
+        <button class="get-call-btn">Get a call back</button>
+        <button class="book-time-btn">Book a slot</button>
+
+    </div>
 </div>
