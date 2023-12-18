@@ -1,4 +1,5 @@
-  document.addEventListener('DOMContentLoaded',function(){
+document.addEventListener('DOMContentLoaded', function () {
+    var currentDate = new Date();
     var airDatepicker = new AirDatepicker('#dobInput', {
       position({$datepicker, $target, $pointer, done}) { 
         let popper = Popper.createPopper($target, $datepicker, {
@@ -46,9 +47,10 @@
           // today: 'Today',
           // clear: 'Clear',
           dateFormat: 'dd/MM/yyyy',
-          // timeFormat: 'hh:mm aa',
+           timeFormat: 'hh:mm aa',
           firstDay: 0
-      }
+      },
+      maxDate: currentDate,
   });
   airDatepicker.init();
 

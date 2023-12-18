@@ -3,15 +3,15 @@ import {isFormValid} from "../../../navigationifl/header/js/validation";
 import { validationobj } from "../../../navigationifl/header/js/validation";
 import {trackdarapitoken} from "../js/api"
 $('.claim-banner-form__main-container .life-assured-dropdown li').click(function (element) { 
-    if (element.target.getAttribute("data-claimtype") == "group") {
+    if ( $(this)[0].getAttribute("data-claimtype") == "Group") {
         document.querySelectorAll('.claim-banner-form__main-container .claim-banner-form__content-wrap[data-lifetype]').forEach(function (element) {
-            if (element.getAttribute("data-lifetype") == "group") {
+            if ( element.getAttribute("data-lifetype") == "Group") {
                 element.classList.remove("dsp-none");
             }
         })
     } else { 
         document.querySelectorAll('.claim-banner-form__main-container .claim-banner-form__content-wrap[data-lifetype]').forEach(function (element) {
-            if (element.getAttribute("data-lifetype") == "group") {
+            if (element.getAttribute("data-lifetype") == "Group") {
                 element.classList.add("dsp-none");
             }
         })
@@ -20,6 +20,7 @@ $('.claim-banner-form__main-container .life-assured-dropdown li').click(function
     inputfield.setAttribute("data-validation",'notEmpty');
     inputfield.value = '';
     inputfield.blur();
+    $(this)[0].parentElement.previousElementSibling.setAttribute("data-claimtype", $(this).attr("data-claimtype"));
     document.querySelector(".track-basis .dropdown_wrap p").innerHTML = "Track Basis*";
     document.querySelector(".track-basis .dropdown_wrap p").setAttribute("data-registerdatatype", "Track Basis*");
     document.querySelector(".track-basis .dropdown_wrap p").setAttribute("data-validation-datatype", "defaultext");
