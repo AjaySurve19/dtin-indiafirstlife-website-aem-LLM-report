@@ -425,6 +425,12 @@
         }
         .submit-button{
             width: 100%;
+            display: flex;
+            gap: 16px;
+            @include mobile{
+                flex-direction: column;
+                gap: 24px;
+            }
             &__button{
                 color: #FFF;
                 font-family: $gotham-pro;
@@ -441,29 +447,39 @@
                     padding: 12px 24px;
                     max-width: none;
                 }
+                &.download-crf{
+                    max-width: none;
+                    width: auto;
+                    background: none;
+                    color: $yankees-blue;
+                    border-radius: 100px;
+                    border: 0.4px solid #757172; // add color
+                }
             }
         }
-        .disclaimer{
+        .talk-to-expert{
             padding: 24px;
             width: 100%;
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: center;
             gap: 24px; 
             border-radius: 12px;
             border: 1px solid  #FFD0AF;
             background: #FFEFE4;
             @include mobile{
-                gap: 16px;
-                padding: 24px 16px;
+                align-items: flex-start;
             }
             &-content{
                 width: 100%;
                 display: flex;
-                flex-direction: column;
-                gap: 8px;
+                gap: 24px;
                 justify-content: space-between;
-                align-items: flex-start;
+                align-items: center;
+                @include mobile{
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
                 &__heading{
                     color: #221F20;
                     font-family: $gotham-pro;
@@ -472,17 +488,43 @@
                     line-height: 22px;
                 }
                 &__link{
-                    color: #19417A;
+                    color: $white-1;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
-                    font-weight: map-get($font-weights , medium );
+                    font-weight: map-get($font-weights , regular );
                     line-height: 16.24px;
-                    text-decoration-line: underline;
+                    text-decoration: none;
+                    text-align: center;
+                    border-radius: 100px;
+                    background: $honorable-blue;
+                    padding: 12px 24px;
+                    width: 100%;
+                    max-width: 175px;
                 }
             }
             .discard-img-wrapper{
                 .doc-image{
                     cursor: pointer;
+                }
+            }
+        }
+        .download-letter{
+            &__button{
+                cursor: pointer;
+                text-decoration: none;
+                text-align: center;
+                padding: 8px 24px;
+                color: #1C2945;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights, medium );
+                line-height: 16.24px;
+                border-radius: 100px;
+                border: 0.4px solid #757172;
+                background: none;
+                @include mobile{
+                    width: 100%;
+                    padding: 12px 24px;
                 }
             }
         }
