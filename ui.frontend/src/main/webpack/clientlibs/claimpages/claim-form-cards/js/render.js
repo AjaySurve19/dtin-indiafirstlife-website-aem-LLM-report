@@ -1,7 +1,8 @@
 export function ClaimFormHtmlTemplate(loopCard, searchBtnClick) {
-    document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .claimCenterWrapper_pdf').innerHTML = "";
+    var claimCenterPdfWrapper = document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active');
+    claimCenterPdfWrapper.querySelector('.claimCenterWrapper_pdf').innerHTML = "";
     loopCard.forEach(function (renderEle) {
-        var categoryValue = document.querySelector(".download_claim_form_tab_orange .cmp-tabs__tabpanel--active .search_section .selectedText").textContent.trim();
+        var categoryValue = claimCenterPdfWrapper.querySelector('.search_section .selectedText').textContent.trim();
         categoryValue = categoryValue.toLowerCase();
         var catValPdf = renderEle.properties.metadata.cat.toLowerCase();
         var categoryFlag = categoryValue == catValPdf ? true : false;
@@ -10,16 +11,21 @@ export function ClaimFormHtmlTemplate(loopCard, searchBtnClick) {
             callRenderCardOnSearch(renderEle, categoryFlag);
         } else {
             if(categoryFlag){
-                document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .claimCenterWrapper_pdf').innerHTML += renderCenterPdfCard(renderEle);
+                claimCenterPdfWrapper.querySelector('.claimCenterWrapper_pdf').innerHTML += renderCenterPdfCard(renderEle);
             }
         }
 
     });
+
+    if(claimCenterPdfWrapper.querySelectorAll('.claimCenterWrapper_pdf .card_wrapper').length == 0){
+        claimCenterPdfWrapper.querySelector('.claimCenterWrapper_pdf').innerHTML = '<p>No records found</p>';
+    }
 }
 
 /* Call renderCenterPdfCard on search Button Click Start */
-function callRenderCardOnSearch(renderEle, categoryFlag) {
-    var serachText = document.querySelector(".download_claim_form_tab_orange .cmp-tabs__tabpanel--active .search_section .search_wrapper input").value.trim();
+function callRenderCardOnSearch(renderEle, categoryFlag) { 
+    var claimCenterPdfWrapper = document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active');
+    var serachText = claimCenterPdfWrapper.querySelector('.search_section .search_wrapper input').value.trim();
     var cardDescription = renderEle.properties.metadata.desc.toLowerCase();
     var cardHeading = renderEle.properties.metadata.heading.toLowerCase();
     const serachTextArray = serachText.split(" ");
@@ -28,10 +34,8 @@ function callRenderCardOnSearch(renderEle, categoryFlag) {
         searchTextPdf = (cardDescription).includes(word.toLowerCase()) || (cardHeading).includes(word.toLowerCase());        
     });
     if (categoryFlag && searchTextPdf) {
-        document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .claimCenterWrapper_pdf').innerHTML += renderCenterPdfCard(renderEle);
-    }else{
-        document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .claimCenterWrapper_pdf').innerHTML = '<p>No records found</p>';
-    }
+        claimCenterPdfWrapper.querySelector('.claimCenterWrapper_pdf').innerHTML += renderCenterPdfCard(renderEle);
+    }    
 }
 /* Call renderCenterPdfCard on search Button Click End */
 
