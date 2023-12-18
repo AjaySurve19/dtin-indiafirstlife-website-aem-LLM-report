@@ -57,4 +57,6 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
 
-        
+$('.disclaimer .discard-img-wrapper .doc-image').click(function(e){
+  $(e.currentTarget).parent().parent().css("display","none");
+});

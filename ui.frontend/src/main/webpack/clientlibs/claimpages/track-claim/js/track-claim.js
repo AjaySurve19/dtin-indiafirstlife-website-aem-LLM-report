@@ -40,7 +40,4 @@ export function fileupload() {
             });
         }
     });
-    $('.track-claim .track-claim-card .disclaimer .discard-img-wrapper .doc-image').click(function(e){
-        $('.track-claim .track-claim-card .disclaimer').css("display","none");
-    });
 }
