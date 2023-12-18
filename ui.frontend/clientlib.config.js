@@ -54,6 +54,7 @@ const cliArray = [
   { name: 'site', dependencies: ['ifliwebsite.dependencies'], resources: defaulResources },
 
   { name: 'base', dependencies: ['granite.csrf.standalone'], embed: ['core.wcm.components.accordion.v1', 'core.wcm.components.tabs.v1', 'core.wcm.components.carousel.v1', 'core.wcm.components.image.v2', 'core.wcm.components.breadcrumb.v2', 'core.wcm.components.search.v1', 'core.wcm.components.form.text.v2', 'core.wcm.components.pdfviewer.v1', 'core.wcm.components.commons.datalayer.v1', 'ifliwebsite.grid'], resources: defaulResources, libsBaseConfig: libsBaseMin },
+  { name: 'analytics', module: 'analytics' },
 
   { name: 'accordion', module: 'components' },
   { name: 'banner', module: 'homepage' },
