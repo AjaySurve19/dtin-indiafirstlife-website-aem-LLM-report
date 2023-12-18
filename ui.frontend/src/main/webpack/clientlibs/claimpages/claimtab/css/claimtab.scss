@@ -35,7 +35,7 @@
                             margin-bottom: 24px;
                             padding-left: 24px;
                             @include mobile{
-                                padding-top: 24px;
+                                padding-top: 16px;
                                 margin-bottom: 16px;
                                 padding-left: 16px;
                                 padding-right: 16px;   
@@ -64,7 +64,7 @@
                             
                             @include mobile() {
                                 
-                                margin-bottom: 24px;
+                                margin-bottom: 16px;
                                 border-radius: 48px;
                                 
                             }
@@ -149,7 +149,9 @@
                                             }
 
                                             .teaser {
-                                                @include mobile() {}
+                                                @include mobile{
+                                                    padding-top: 0px;
+                                                }
 
                                                 .cmp-teaser {
                                                     .cmp-teaser__content {
@@ -160,10 +162,14 @@
                                                         justify-content: space-between;
                                                         min-width: none;
                                                         width: 100%;
+                                                       
 
                                                         .cmp-teaser__title {
                                                             width: 100%;
                                                             margin-top: 48px;
+                                                            @include mobile{
+                                                                margin-bottom: 0px;
+                                                            }
 
                                                         }
 
@@ -217,6 +223,7 @@
                                                             max-width: 100%;
                                                             border-radius: none;
                                                             margin-left: -15px;
+                                                            margin-bottom: 0px;
                                                         }
 
                                                         .cmp-tabs__tab {
