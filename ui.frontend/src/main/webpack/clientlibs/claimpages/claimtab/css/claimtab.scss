@@ -149,7 +149,9 @@
                                             }
 
                                             .teaser {
-                                                @include mobile() {}
+                                                @include mobile{
+                                                    padding-top: 0px;
+                                                }
 
                                                 .cmp-teaser {
                                                     .cmp-teaser__content {
@@ -160,10 +162,14 @@
                                                         justify-content: space-between;
                                                         min-width: none;
                                                         width: 100%;
+                                                       
 
                                                         .cmp-teaser__title {
                                                             width: 100%;
                                                             margin-top: 48px;
+                                                            @include mobile{
+                                                                margin-bottom: 0px;
+                                                            }
 
                                                         }
 
@@ -216,6 +222,8 @@
                                                             flex-basis: 100%;
                                                             max-width: 100%;
                                                             border-radius: none;
+                                                            margin-left: -15px;
+                                                            margin-bottom: 0px;
                                                         }
 
                                                         .cmp-tabs__tab {
