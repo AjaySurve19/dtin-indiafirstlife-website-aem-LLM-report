@@ -24,16 +24,6 @@
             }
         }
 
-        // .useful-links-cont-claimsec {
-        //     >.cmp-container {
-        //         .useful-links-teasercl {
-        //             .cmp-teaser:first-child::before {
-        //                 background: none;
-        //                 content: initial;
-        //             }
-        //         }
-        //     }
-        // }
 
         .useful-links-cont-claimsec {
             width: 100%;
@@ -64,6 +54,7 @@
                     border-radius: 24px;
                     border: 0.4px solid var(--grays-gray-300, #B3B0B1);
                     background: var(--grays-white, #FFF);
+                    max-height: 80px;
 
                     @include mobile {
                         width: 100%;
@@ -119,11 +110,6 @@
                         }
                     }
 
-                    // >.cmp-teaser:first-child::before {
-                    //     background: none;
-                    //     content: initial;
-                    // }
-
                     >.cmp-teaser::before {
                         background: url('/content/dam/ifliwebsite/icons/arrow-right-circle-icons.svg') 50% no-repeat;
                         background-position: 50%;
@@ -131,7 +117,7 @@
                         content: "";
                         height: 32px;
                         right: 0;
-                        top: 17px;
+                        top: 7px;
                         position: absolute;
                         width: 32px;
                     }
