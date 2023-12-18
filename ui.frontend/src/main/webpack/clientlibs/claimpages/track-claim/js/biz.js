@@ -32,6 +32,9 @@ $('.tarck-basistype li').click(function () {
     inputfield.setAttribute("data-validation", selectedOption);
     inputfield.value = '';
     inputfield.blur();
+    if (document.querySelector(".track-basis .dropdown_container").classList.contains("error-active")) { 
+        document.querySelector(".track-basis .dropdown_container").classList.remove("error-active");
+    }
     document.querySelector(".claim-banner-form__main-container #something").nextElementSibling.innerHTML = '';
     $(this)[0].parentElement.previousElementSibling.setAttribute("data-registerDataType", $(this).attr("data-registerDataType"));
     $(this)[0].parentElement.previousElementSibling.setAttribute("data-validation-datatype","");
@@ -51,6 +54,7 @@ $("#trackButton").click(function (event) {
     if (formvaldation) {
         if (document.querySelector(".track-basis .dropdown_wrap p").getAttribute("data-registerdatatype") == "defaultext") {
             document.querySelector(".track-basis .dropdown_wrap span").innerHTML = 'Please select registration type';
+            document.querySelector(".track-basis .dropdown_container").classList.add("error-active");
         }
         else {
             var registerDataValue = document.querySelector(".claim-banner-form__main-container #something").value;
@@ -61,15 +65,23 @@ $("#trackButton").click(function (event) {
                 "registerDataValue": document.querySelector(".claim-banner-form__main-container #something").value,
                 "dob": document.querySelector("#dobInput").value
             }
+            document.querySelector(".track-basis .dropdown_container").classList.remove("error-active");
+            document.querySelector(".claim-banner-form__main-container #something").classList.remove("error-active");
             sessionStorage.setItem("trackclaim", JSON.stringify(reqObj))
             trackdarapitoken();
         } 
     } else { 
         if (document.querySelector(".track-basis .dropdown_wrap p").getAttribute("data-validation-datatype") == "defaultext") {
             document.querySelector(".claim-banner-form__main-container .track-basis-mandatory span").innerHTML = 'Please select registration type';
+            document.querySelector(".track-basis .dropdown_container").classList.add("error-active");
+        } else { 
+            document.querySelector(".track-basis .dropdown_container").classList.remove("error-active");
         }
         if (document.querySelector(".claim-banner-form__main-container #something").value == '') {
-            document.querySelector(".claim-banner-form__main-container #something").innerHTML='Please provide registration value'
+            document.querySelector(".claim-banner-form__main-container #something").innerHTML = 'Please provide registration value';
+            document.querySelector(".claim-banner-form__main-container #something").classList.add("error-active");
+        } else { 
+            document.querySelector(".track-basis .dropdown_container").classList.remove("error-active");
         }
     }
     document.querySelector(".claim-banner-form__main-container .apierror").innerHTML = '';
