@@ -176,3 +176,42 @@
 
     }
 }
+
+// customer-support-contact-us-css-start
+// .banner-customer-serv {
+//     >.cmp-container {
+//         .banner__left {
+//             width: 100%;
+//         }
+
+//         .banner-cards__item {
+//             width: 100%;
+//             max-width: 416px;
+
+//             @include mobile {
+//                 width: 100%;
+//                 max-width: inherit !important;
+//             }
+
+//             .cmp-teaser__link {
+//                 @include mobile {
+//                     gap: 10px;
+//                     flex-direction: row-reverse;
+//                 }
+//             }
+
+//             .cmp-teaser__link::after {
+//                 @include tab {
+//                     display: block;
+//                 }
+
+//                 @include mobile {
+//                     display: block;
+//                 }
+//             }
+//         }
+//     }
+// }
+
+// .banner__left .banner-cards__item .cmp-teaser__link::after
+// customer-support-contact-us-css-end
