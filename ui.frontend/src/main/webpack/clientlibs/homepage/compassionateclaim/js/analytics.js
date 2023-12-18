@@ -8,7 +8,7 @@ try{
         aboutUsCta.addEventListener('click', function (event) {
             var ctaText = event.target.textContent.trim();
             var ctaTitle = event.target.closest(".teaser").querySelector(".cmp-teaser__pretitle").textContent.trim();
-            ctaInteraction(ctaText,ctaTitle,componentName,productId)
+            ctaInteraction(ctaText,ctaTitle,'compassionate claim main',' ')
         });
     }
 }catch(err){

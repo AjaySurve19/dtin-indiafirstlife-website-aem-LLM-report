@@ -47,7 +47,7 @@ window.onload = function () {
         try {
             var ctaText = event.target.textContent.trim();
             var ctaTitle = document.querySelector('.frequently-searched-main .cmp-teaser__pretitle').textContent.trim();
-            ctaInteraction(ctaText,ctaTitle,ctaTitle,' ')
+            ctaInteraction(ctaText,ctaTitle,'frequently searched topics',' ')
         } catch (err) {
             console.error("Analytics Failed" + err.message);
         }
