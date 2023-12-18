@@ -12,5 +12,5 @@ try{
         });
     }
 }catch(err){
-
+    console.error("Analytics Failed" + err.message);
 }

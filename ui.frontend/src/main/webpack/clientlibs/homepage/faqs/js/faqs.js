@@ -1,3 +1,5 @@
+import { faqClick } from '../../../analytics/js/data-layer';
+
 $(document).ready(function() {
     var closeAccord = $('.faq-component .cmp-contentfragment__elements .cmp-contentfragment__element--answer .cmp-contentfragment__element-value').addClass("accordion-close");
 
@@ -16,6 +18,11 @@ $(document).ready(function() {
                     "margin-bottom":"8px",
                 });
             } 
+
+            /* Analytics Call */
+            var ctaText = accordTitle.text().trim();
+            var ctaTitle = document.querySelector('.faq-component .cmp-tabs__tab--active').textContent.trim();
+            faqClick(ctaText,ctaTitle,'faq component','');
         }
         else {
             accordElement.addClass("accordion-close");
