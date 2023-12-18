@@ -1,5 +1,9 @@
 const SOURCE_ROOT = __dirname + '/src/main/webpack';
 
+const adobeAnalyticsTracking = {
+    analytics: SOURCE_ROOT + '/clientlibs/analytics/main.ts',
+}
+
 const commonComponents = {
   accordion: SOURCE_ROOT + '/clientlibs/common/components/accordion/main.ts',
   banner: SOURCE_ROOT + '/clientlibs/homepage/banner/main.ts',
@@ -87,6 +91,7 @@ const customerServiceComponent = {
 
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
+  ...adobeAnalyticsTracking,
   ...commonComponents,
   ...learnOverviewComponents,
   ...aboutUsComponent,
