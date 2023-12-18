@@ -1,3 +1,4 @@
+/* Analytics Integration */
 import { ctaInteraction } from '../../../analytics/js/data-layer';
 import { tabInteraction } from '../../../analytics/js/data-layer';
 import { knowledgecenterInteraction } from '../../../analytics/js/data-layer';

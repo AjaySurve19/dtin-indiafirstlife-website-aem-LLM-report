@@ -1,3 +1,4 @@
+/* Analytics Integration */
 import { ctaInteraction } from '../../../analytics/js/data-layer';
 import { widgetInteraction } from '../../../analytics/js/data-layer';
 

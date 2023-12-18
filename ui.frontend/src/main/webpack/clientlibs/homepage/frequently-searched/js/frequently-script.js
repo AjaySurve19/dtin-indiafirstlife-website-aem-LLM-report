@@ -1,3 +1,6 @@
+/* Analytics Integration */
+import { ctaInteraction } from '../../../analytics/js/data-layer';
+
 window.onload = function () {
     var tabs = document.querySelectorAll(".frequently-searched-main .cmp-container .fs-main .button");
     var buttons = document.querySelector(".frequently-searched-main .cmp-container .fs-view-all-button");
@@ -20,7 +23,7 @@ window.onload = function () {
     }
 
     // Show more button click event
-    buttons.addEventListener('click', function () {
+    buttons.addEventListener('click', function (event) {
         // Toggle between show more and show less
         if (visibleTabs === 14) {
             visibleTabs = tabs.length;
@@ -40,6 +43,14 @@ window.onload = function () {
 
         // Toggle visibility of tabs
         toggleTabs();
+
+        try {
+            var ctaText = event.target.textContent.trim();
+            var ctaTitle = document.querySelector('.frequently-searched-main .cmp-teaser__pretitle').textContent.trim();
+            ctaInteraction(ctaText,ctaTitle,ctaTitle,' ')
+        } catch (err) {
+            console.error("Analytics Failed" + err.message);
+        }
     });
 
     // Initially show/hide tabs based on the count

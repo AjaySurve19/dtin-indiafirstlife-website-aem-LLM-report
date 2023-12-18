@@ -19,10 +19,16 @@ $(document).ready(function() {
                 });
             } 
 
-            /* Analytics Call */
-            var ctaText = accordTitle.text().trim();
-            var ctaTitle = document.querySelector('.faq-component .cmp-tabs__tab--active').textContent.trim();
-            faqClick(ctaText,ctaTitle,'faq component','');
+            /* Analytics Integration Start*/
+            try {
+                var ctaText = accordTitle.text().trim();
+                var ctaTitle = document.querySelector('.faq-component .cmp-tabs__tab--active').textContent.trim();
+                faqClick(ctaText,ctaTitle,'faq component','');
+            } catch (err) {
+                console.error("Analytics Failed" + err.message);
+            }
+            /* Analytics Integration End*/
+            
         }
         else {
             accordElement.addClass("accordion-close");
