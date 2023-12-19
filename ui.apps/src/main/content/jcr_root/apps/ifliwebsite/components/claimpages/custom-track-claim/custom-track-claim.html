@@ -1,11 +1,13 @@
 <div class="track-claim box-container">
     <div class="track-claim-heading">
-        <div class="track-claim-heading__title" data-sly-resource="${'track-claim-heading' @resourceType='/apps/ifliwebsite/components/title'}"></div>
+        <div class="track-claim-heading__title"
+            data-sly-resource="${'track-claim-heading' @resourceType='/apps/ifliwebsite/components/title'}"></div>
     </div>
     <div class="track-claim-heading__search-wrap">
         <div class="input_wrapper">
             <div class="searchbox-wrap">
-                <img src="/content/dam/ifliwebsite/icons/search-left-icon-black.svg" alt="input-search-icon" class="search-icon">
+                <img src="/content/dam/ifliwebsite/icons/search-left-icon-black.svg" alt="input-search-icon"
+                    class="search-icon">
                 <input type="text" placeholder="Policy /Claims ID" id="searchInput">
             </div>
             <div class="search-button-wrap">
@@ -22,4 +24,15 @@
 </div>
 <div class="back-button__wrapper box-container">
     <button type="button" class="back-button track_claimback">Back</button>
+</div>
+<div class="dsp-none disclamer-data">
+    <div class="talk-to-expert">
+        <div class="doc-img-wrapper">
+            <img src="/content/dam/ifliwebsite/icons/doc-orange.svg" alt="doc-orange" class="doc-image">
+        </div>
+        <div class="talk-to-expert-content">
+            <p class="talk-to-expert-content__heading">${properties.pretitle}</p>
+            <a href="${properties.desclink}" class="talk-to-expert-content__link">${properties.desc}</a>
+        </div>
+    </div>
 </div>

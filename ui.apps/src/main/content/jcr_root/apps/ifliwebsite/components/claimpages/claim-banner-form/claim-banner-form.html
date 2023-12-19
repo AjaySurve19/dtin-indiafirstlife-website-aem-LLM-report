@@ -5,8 +5,8 @@
             <img src="/content/dam/ifliwebsite/icons/doc-orange.svg" alt="doc-orange" class="doc-image">
         </div>
         <div class="disclaimer-content">
-            <p class="disclaimer-content__heading">Need help? Upload Document Tutorial</p>
-            <a href="#" class="disclaimer-content__link">View all documents to upload</a>
+            <p class="disclaimer-content__heading">${properties.pretitle}</p>
+            <a href="${properties.desclink @extension='html'}" class="disclaimer-content__link">${properties.desc}</a>
         </div>
         <div class="discard-img-wrapper">
             <img src="/content/dam/ifliwebsite/icons/discard-orange.svg" alt="discard-orange" class="doc-image">
@@ -103,13 +103,13 @@
     <div class="claim-banner-form__button-wrap">
         <button class="claim-banner-form__button" id="trackButton" data-journey-page="${properties.ctatlink}" type="button">${properties.ctatext}</button>
     </div>
-    <div class="disclaimer disclaimer-dsk">
+    <div class="disclaimer disclaimer-dsk" data-sly-test="${properties.pretitle}">
         <div class="doc-img-wrapper">
             <img src="/content/dam/ifliwebsite/icons/doc-orange.svg" alt="doc-orange" class="doc-image">
         </div>
         <div class="disclaimer-content">
-            <p class="disclaimer-content__heading">Need help? Upload Document Tutorial</p>
-            <a href="#" class="disclaimer-content__link">View all documents to upload</a>
+            <p class="disclaimer-content__heading">${properties.pretitle}</p>
+            <a href="${properties.desclink @extension='html'}" class="disclaimer-content__link">${properties.desc}</a>
         </div>
         <div class="discard-img-wrapper">
             <img src="/content/dam/ifliwebsite/icons/discard-orange.svg" alt="discard-orange" class="doc-image">

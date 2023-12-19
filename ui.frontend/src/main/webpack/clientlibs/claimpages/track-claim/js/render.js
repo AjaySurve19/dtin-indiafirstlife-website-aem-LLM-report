@@ -74,19 +74,7 @@ export function renderClaimDetails(response) {
         innertext += '    </div>'
         innertext += '</div>'
         if (response[j].status.includes("Approved")){
-            innertext += '<div class="talk-to-expert">'
-            innertext += '    <div class="doc-img-wrapper">'
-            innertext += '        <img src="/content/dam/ifliwebsite/icons/doc-orange.svg" alt="doc-orange" class="doc-image">'
-            innertext += '    </div>'
-            innertext += '    <div class="talk-to-expert-content">'
-            innertext += '        <p class="talk-to-expert-content__heading">Do you wish to invest your claim amount in our existing products?</p>'
-            innertext += '        <a href="#" class="talk-to-expert-content__link">Talk to Expert</a>'
-            innertext += '    </div>'
-            innertext += '</div>'
-            innertext += '<div class="download-letter">'
-            innertext += '    <button class="download-letter__button" type="button"><span>Download Approval Letter<span></button>'
-            innertext += ' </div>'
-            innertext += '</div>'
+            innertext += document.querySelector(".disclamer-data").innerHTML;
         }
         else{
             innertext += ' <div class="track-claim-card-doc-heading"> <h5 class="track-claim-card-doc-heading__title">Documents Required</h5></div>'
