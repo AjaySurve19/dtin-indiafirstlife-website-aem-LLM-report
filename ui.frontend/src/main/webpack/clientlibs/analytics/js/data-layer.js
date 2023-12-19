@@ -765,3 +765,46 @@ export function submenuClick(menuText,componentName,productId){
         }
     })
 }
+
+//when user perform any internal searches
+export function internalSearch(searchTerm,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"internalSearch",
+        "data":{
+            "searchTerm":searchTerm,
+            "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user click on share icon
+export function shareInitiate(ctaTitle,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"shareInitiate",
+        "data":{
+            "ctaTitle":ctaTitle,
+            "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user click on any pfd card
+export function pdfcardClick(pdfTitle,tabTitle,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"pdfcardClick",
+        "data":{
+            "pdfTitle":pdfTitle,
+            "tabTitle":tabTitle,
+            "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
