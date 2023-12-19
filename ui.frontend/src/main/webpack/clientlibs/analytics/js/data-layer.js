@@ -1,7 +1,7 @@
 var adobeDataLayer=window.adobeDataLayer||[]
 
 //this function will fire on every page load and pass the relevant information to the function,
-export function pageintialization(pageName,pageType,siteSection,siteSubSection,productId){
+export function pageintialization(pageName,pageType,siteSection,siteSubSection,productId,loginStatus,userId){
 window.adobeDataLayer.push({
     "event": "pageInitialization",
         "page": {
@@ -11,6 +11,10 @@ window.adobeDataLayer.push({
             "siteSubSection":siteSubSection, //sub section page name
             "pageURL":location.href, // will take it automaticly
             "pathName":location.pathname // will take it automaticly
+        },
+        "user":{
+            "loginStatus":loginStatus,//pass 'loggedin' if user is logged in else pass 'non loggedin'
+            "userId":userId //pass the user id if the user is logged in else pass 'anonymous user'
         },
         "product":{
             "productId":productId
@@ -62,13 +66,13 @@ export function inputfieldInteraction(fieldName,componentName,productId){
 }
 
 //This function will fire when user click on continue button on basic detail page
-export function basicdetailContinue(proposerType,leadId,quoteId,dob,mobileNo,emailId,gender,insurerRelation,productId){
+export function basicdetailContinue(proposerType,leadId,applicationId,dob,mobileNo,emailId,gender,insurerRelation,productId){
     window.adobeDataLayer.push({
         "event":"basicdetailContinue",
         "data":{
             "proposerType":proposerType,
             "leadId":leadId,
-            "quoteId":quoteId,
+            "applicationId":applicationId,
             "dob":dob,
             "mobileNo":mobileNo,
             "emailId":emailId,
@@ -96,11 +100,11 @@ export function backbuttonClick(ctaText,stageName,productId){
 }
 
 //when user click on next button on insured detail page
-export function insureddetailNext(insurerRelation,quoteId,productId){
+export function insureddetailNext(insurerRelation,applicationId,productId){
     window.adobeDataLayer.push({
         "event":"insureddetailNext",
         "data":{
-            "quoteId":quoteId,
+            "applicationId":applicationId,
             "insurerRelation":insurerRelation
         },
         "product":{
@@ -110,12 +114,12 @@ export function insureddetailNext(insurerRelation,quoteId,productId){
 }
 
 //when user click on next button on plan detail page
-export function plandetailNext(premiumAmount,quoteId,frequency,coverageAmount,paymentTerm,policyTerm,productId){
+export function plandetailNext(premiumAmount,applicationId,frequency,coverageAmount,paymentTerm,policyTerm,productId){
     window.adobeDataLayer.push({
         "event":"plandetailNext",
         "data":{
             "premiumAmount":premiumAmount,
-            "quoteId":quoteId,
+            "applicationId":applicationId,
             "frequency":frequency,
             "coverageAmount":coverageAmount,
             "paymentTerm":paymentTerm,
@@ -141,12 +145,12 @@ export function selectPlan(planName,productId){
 }
 
 //when user click on next button on select plan page
-export function planoptionnextClick(planName,quoteId,productId){
+export function planoptionnextClick(planName,applicationId,productId){
     window.adobeDataLayer.push({
         "event":"planoptionnextClick",
         "data":{
             "planName":planName,
-            "quoteId":quoteId
+            "applicationId":applicationId
         },
         "product":{
             "productId":productId
@@ -155,11 +159,11 @@ export function planoptionnextClick(planName,quoteId,productId){
 }
 
 //when user click on next button on investment strategy page
-export function investmentstrategyNext(quoteId,selectedStrategy,returnPercentage,productId){
+export function investmentstrategyNext(applicationId,selectedStrategy,returnPercentage,productId){
     window.adobeDataLayer.push({
         "event":"investmentstrategyNext",
         "data":{
-            "quoteId":quoteId,
+            "applicationId":applicationId,
             "selectedStrategy":selectedStrategy,
             "returnPercentage":returnPercentage
         },
@@ -170,12 +174,13 @@ export function investmentstrategyNext(quoteId,selectedStrategy,returnPercentage
 }
 
 //when user click on any cta 
-export function ctaInteraction(ctaText,ctaTitle,componentName,productId){
+export function ctaInteraction(ctaText,ctaTitle,componentName,applicationId,productId){
     window.adobeDataLayer.push({
         "event":"ctaInteraction",
         "data":{
             "ctaText":ctaText,
             "ctaTitle":ctaTitle,
+            "applicationId":applicationId,
             "componentName":componentName   
         },
         "product":{
@@ -185,11 +190,11 @@ export function ctaInteraction(ctaText,ctaTitle,componentName,productId){
 }
 
 //when user click on  pay now on review page
-export function reviewpaynowClick(quoteId,premiumAmount,frequency,paymentTerm,productId){
+export function reviewpaynowClick(applicationId,premiumAmount,frequency,paymentTerm,productId){
     window.adobeDataLayer.push({
         "event":"reviewpaynowClick",
         "data":{
-            "quoteId":quoteId,
+            "applicationId":applicationId,
             "premiumAmount":premiumAmount,
             "frequency":frequency,
             "paymentTerm":paymentTerm  
@@ -201,11 +206,11 @@ export function reviewpaynowClick(quoteId,premiumAmount,frequency,paymentTerm,pr
 }
 
 //when user click on  proceed to payment after selecting any investment option
-export function proceedtopaymentClick(quoteId,paymentOption,productId){
+export function proceedtopaymentClick(applicationId,paymentOption,productId){
     window.adobeDataLayer.push({
         "event":"proceedtopaymentClick",
         "data":{
-            "quoteId":quoteId,
+            "applicationId":applicationId,
             "paymentOption":paymentOption 
         },
         "product":{
@@ -214,12 +219,96 @@ export function proceedtopaymentClick(quoteId,paymentOption,productId){
     })
 }
 
+//when user click on  pay later
+export function paylaterClick(applicationId,productId){
+    window.adobeDataLayer.push({
+        "event":"paylaterClick",
+        "data":{
+            "applicationId":applicationId
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user selectes any method to fill the proposal form
+export function fillproposalForm(applicationId,fillingMehtod,productId){
+    window.adobeDataLayer.push({
+        "event":"fillproposalForm",
+        "data":{
+            "applicationId":applicationId,
+            "fillingMehtod":fillingMehtod
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user click on fetech details after endering details on get pan details page
+export function getpandetailsNext(applicationId,productId){
+    window.adobeDataLayer.push({
+        "event":"getpandetailsNext",
+        "data":{
+            "applicationId":applicationId
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user click on proceed button after endering details on get aadhaar details page
+export function getaadhaardetailsNext(applicationId,productId){
+    window.adobeDataLayer.push({
+        "event":"getaadhaardetailsNext",
+        "data":{
+            "applicationId":applicationId
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//API Error 
+export function apiError(apiName, errorMessge, applicationId,productId){
+    window.adobeDataLayer.push({
+        "event":"apiError",
+        "data":{
+            "apiName":apiName,
+            "errorMessage":errorMessge,
+            "applicationId":applicationId
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//on otp verification
+export function verifyOTP(mobileNo,status, componentName, applicationId,productId){
+    window.adobeDataLayer.push({
+        "event":"verifyOTP",
+        "data":{
+            "mobileNo":mobileNo,
+            "status":status,
+            "applicationId":applicationId,
+            "componentName":componentName
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
 //this function will fire on payment success page load
-export function paymentSuccess(quoteId,premiumAmount,paymentOption,status,orderId,policyNo,productId){
+export function paymentSuccess(applicationId,premiumAmount,paymentOption,status,orderId,policyNo,productId){
     window.adobeDataLayer.push({
         "event":"paymentSuccess",
         "data":{
-            "quoteId":quoteId,
+            "applicationId":applicationId,
             "premiumAmount":premiumAmount,
             "paymentOption":paymentOption,
             "status":status,
@@ -232,14 +321,16 @@ export function paymentSuccess(quoteId,premiumAmount,paymentOption,status,orderI
     })
 }
 
+
 //this function will fire on payment failure page load
-export function paymentFailed(quoteId,premiumAmount,paymentOption,status,productId){
+export function paymentFailed(applicationId,premiumAmount,paymentOption,failureReason,status,productId){
     window.adobeDataLayer.push({
         "event":"paymentFailed",
         "data":{
-            "quoteId":quoteId,
+            "applicationId":applicationId,
             "premiumAmount":premiumAmount,
             "paymentOption":paymentOption,
+            "failureReason":failureReason,
             "status":status
         },
         "product":{
@@ -249,11 +340,11 @@ export function paymentFailed(quoteId,premiumAmount,paymentOption,status,product
 }
 
 //this function will fire when emandate/ enach process is initiated
-export function emandateStarted(quoteId,policyNo,productId){
+export function emandateStarted(applicationId,policyNo,productId){
     window.adobeDataLayer.push({
         "event":"emandteStarted",
         "data":{
-            "quoteId":quoteId,
+            "applicationId":applicationId,
             "policyNo":policyNo
         },
         "product":{
@@ -263,13 +354,216 @@ export function emandateStarted(quoteId,policyNo,productId){
 }
 
 //this function will fire when emandate/ enach process is completed
-export function emandateCompleted(quoteId,policyNo,productId,status){
+export function emandateCompleted(applicationId,policyNo,productId,status){
     window.adobeDataLayer.push({
         "event":"emandateCompleted",
         "data":{
-            "quoteId":quoteId,
+            "applicationId":applicationId,
             "policyNo":policyNo,
             "status":status
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on continue button after filling insured details
+export function insureddetailsContinue(applicationId,mobileNo,emailId,dob,pinCode,maritalStatus,nationality,residentialStatus,productId){
+    window.adobeDataLayer.push({
+        "event":"insureddetailsContinue",
+        "data":{
+            "applicationId":applicationId,
+            "mobileNo":mobileNo,
+            "emailId":emailId,
+            "dob":dob,
+            "pinCode":pinCode,
+            "maritalStatus":maritalStatus,
+            "nationality":nationality,
+            "residentialStatus":residentialStatus
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on continue button after filling additional insured details
+export function additionalinsureddetailsContinue(applicationId,relationshipwithInsured,mobileNo,emailId,dob,pinCode,maritalStatus,nationality,residentialStatus,productId){
+    window.adobeDataLayer.push({
+        "event":"additionalinsureddetailsContinue",
+        "data":{
+            "applicationId":applicationId,
+            "relationshipwithInsured":relationshipwithInsured,
+            "mobileNo":mobileNo,
+            "emailId":emailId,
+            "dob":dob,
+            "pinCode":pinCode,
+            "maritalStatus":maritalStatus,
+            "nationality":nationality,
+            "residentialStatus":residentialStatus
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on continue button after filling employment details
+export function employmentdetailsContinue(applicationId,occupation,industryType,orgType,educationQualifucation,annualIncome,politicalyExposed,productId){
+    window.adobeDataLayer.push({
+        "event":"employmentdetailsContinue",
+        "data":{
+            "applicationId":applicationId,
+            "occupation":occupation,
+            "industryType":industryType,
+            "orgType":orgType,
+            "educationQualifucation":educationQualifucation,
+            "annualIncome":annualIncome,
+            "politicalyExposed":politicalyExposed
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on continue button after adding nominee
+export function nomineedetailsContinue(applicationId,noofNominees,relationshipwithInsured,productId){
+    window.adobeDataLayer.push({
+        "event":"nomineedetailsContinue",
+        "data":{
+            "applicationId":applicationId,
+            "noofNominees":noofNominees,
+            "relationshipwithInsured":relationshipwithInsured
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on continue button on different steps of bank and other details
+export function bankdetailsContinue(applicationId,stageName,productId){
+    window.adobeDataLayer.push({
+        "event":"bankdetailsContinue",
+        "data":{
+            "applicationId":applicationId,
+            "stageName":stageName
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on continue button on different steps of health and lifestyle details
+export function healthdetailsContinue(applicationId,stageName,productId){
+    window.adobeDataLayer.push({
+        "event":"healthdetailsContinue",
+        "data":{
+            "applicationId":applicationId,
+            "stageName":stageName
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on continue button on review detail page
+export function reviewdetailsContinue(applicationId,productId){
+    window.adobeDataLayer.push({
+        "event":"reviewdetailsContinue",
+        "data":{
+            "applicationId":applicationId
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on continue button on upload document page
+export function uploaddocumentContinue(applicationId,productId){
+    window.adobeDataLayer.push({
+        "event":"uploaddocumentContinue",
+        "data":{
+            "applicationId":applicationId
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user the thank you page loaded after document uploads
+export function documentuploadthankyoupageLoad(applicationId,policyNo,planName,productId){
+    window.adobeDataLayer.push({
+        "event":"documentuploadthankyoupageLoad",
+        "data":{
+            "applicationId":applicationId,
+            "policyNo":policyNo,
+            "planName":planName
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on proceed button to resume his application after entering required details
+export function resumeapplicationProceed(applicationId,mobileNo,resumeType,productId){
+    window.adobeDataLayer.push({
+        "event":"resumeapplicationProceed",
+        "data":{
+            "applicationId":applicationId,
+            "mobileNo":mobileNo,
+            "resumeType":resumeType
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on chatbot icon
+export function chatbotInitiate(applicationId,productId){
+    window.adobeDataLayer.push({
+        "event":"chatbotInitiate",
+        "data":{
+            "applicationId":applicationId
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on any cta on ask an expert popup
+export function askanexpertctaClick(ctaText,mobileNo,gender,applicationId,productId){
+    window.adobeDataLayer.push({
+        "event":"askanexpertctaClick",
+        "data":{
+            "ctaText":ctaText,
+            "mobileNo":mobileNo,
+            "gender":gender,
+            "applicationId":applicationId
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on book a call after entering date and time
+export function bookaCall(date,timeSlot,applicationId,productId){
+    window.adobeDataLayer.push({
+        "event":"bookaCall",
+        "data":{
+            "date":date,
+            "timeSlot":timeSlot,
+            "applicationId":applicationId
         },
         "product":{
             "productId":productId
@@ -450,6 +744,20 @@ export function socialmediaiconClick(iconName,ctaTitle,componentName,productId){
         "data":{
             "iconName":iconName,
             "ctaTitle":ctaTitle,
+            "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user click on any submenu item
+export function submenuClick(menuText,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"submenuClick",
+        "data":{
+            "menuText":menuText,
             "componentName":componentName   
         },
         "product":{
