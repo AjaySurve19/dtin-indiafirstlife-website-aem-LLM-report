@@ -42,6 +42,21 @@ if (dropdownOptions.length > 0) {
     element.addEventListener('click', function (event) {
       var selectedDropdown = event.target.textContent;
       selectedText.previousElementSibling.textContent = selectedDropdown;
+      try{
+        if(event.currentTarget.classList.contains("dropdown-content")){
+          if(event.currentTarget.querySelector(".active")){
+            event.currentTarget.querySelector(".active").classList.remove("active");
+          }
+          if(event.target.tagName == 'LI'){
+            event.target.classList.add("active");
+          }
+          else{
+            event.target.parentElement.classList.add("active");
+          }
+        }
+      }catch(error){
+        console.log(error);
+      }
       /* Analytics Call Start */
       if(event.target.closest(".lang_dropdown")){
         selectLanguage(selectedDropdown,"header","");

@@ -84,6 +84,36 @@
                         transform: none;
                     }
                 }
+                .dropdown-content{
+                    padding: 8px 0px;
+                    flex-direction: column;
+                    top: 49px;
+                    align-items: flex-start;
+                    li{
+                        width: 100%;
+                        display: flex;
+                        justify-content: space-between;
+                        padding: 14px 16px;
+                        a{
+                            display: block;
+                            width: 100%;
+                            color: #221F20;
+                            font-family: $gotham-pro;
+                            font-size: rem(16px);
+                            font-weight: map-get($font-weights , regular );
+                            line-height: 25.6px;
+                            letter-spacing: -0.3px;
+                        }
+                        &.active{
+                            background: #FFEFE4;
+                            a{
+                                line-height: 18.56px;
+                                letter-spacing: -0.2px;
+                                font-weight: map-get($font-weights , bold );
+                            }
+                        }
+                    }
+                }
             }
             .calendar-box {
                 display: flex;
@@ -112,7 +142,7 @@
                     }
                     #dobInput {
                         background: transparent;
-                        z-index: 1;
+                        // z-index: 1;
                         width: 100%;
                         padding: 15px;
                         border-radius: 8px;
