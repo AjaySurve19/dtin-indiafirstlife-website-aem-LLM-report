@@ -315,7 +315,7 @@
                     border: 1px solid var(--Grays-Gray-100, #DEDCDD);
                     background: var(--Grays-White, #FFF);
                     padding: 10px 16px;
-                    width: 40%;
+                    width: 37.35%;
                     color: var(--Grays-Black, #221F20);
                     font-family: $gotham-pro;
                     font-size: rem(14px);
@@ -325,6 +325,11 @@
                     height: 44px;
                     @include mobile{
                         width: 100%;
+                    }
+                    .dropdown_wrap{
+                        .selectedText {
+                            text-align: left;
+                        }
                     }
 
                     .category-options{

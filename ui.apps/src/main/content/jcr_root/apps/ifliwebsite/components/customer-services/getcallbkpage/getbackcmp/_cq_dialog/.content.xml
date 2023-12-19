@@ -25,7 +25,7 @@
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Policy Number"
-                        name="./policynumber"/>
+                        name="./policyNumber"/>
                     <contactnumber
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -34,23 +34,23 @@
                     <fullnameplaceholder
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="Full Name"
+                        fieldLabel="full name placeholder"
                         name="./fullnameplaceholder"/>
                     <fulladdressplaceholder
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="Full Name"
+                        fieldLabel="full address placeholder"
                         name="./fulladdressplaceholder"/>
                     <policyplaceholder
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="Full Name"
+                        fieldLabel="policy place holder"
                         name="./policyplaceholder"/>
                     <contactplaceholder
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="Full Name"
-                        name="./firstname"/>
+                        fieldLabel="contact placeholder"
+                        name="./contactplaceholder"/>
                 </items>
             </column>
         </items>
