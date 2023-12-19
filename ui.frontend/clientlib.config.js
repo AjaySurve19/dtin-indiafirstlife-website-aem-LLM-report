@@ -125,6 +125,7 @@ const cliArray = [
   { name: "quickPay", module: "customerService" },
   { name: "getcallback", module: "custpmer-services" },
   { name: "feedbackform", module: "feedback" },
+  { name: "getcallbacktab", module: "customer-services" },
 
 
 

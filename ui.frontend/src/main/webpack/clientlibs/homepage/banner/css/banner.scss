@@ -186,7 +186,7 @@
                             width: auto;
                         }
                     }
-                    &__title{
+                    &__title{ 
                         color: $Aubergine;
                         font-family: $gotham-pro;
                         font-size: rem(14px);
@@ -417,17 +417,16 @@
                 @include mobile{
                     margin-left: 0px;
                 }
-                .banner-play-btn::before{
-                    content: url('/content/dam/ifliwebsite/icons/play-button.svg');
-                    position: absolute;
-                    display: block;
-                    width: 80px;
-                    height: 80px;
-                    top: 25%;
-                    left: 50%;
-                    cursor: pointer;
-                    @include mobile{
-                        display: none;
+                .banner-play-btn{
+                    .cmp-teaser__picture::before{
+                        content: url('/content/dam/ifliwebsite/icons/play-button.svg');
+                        position: absolute;
+                        display: block;
+                        width: 80px;
+                        height: 80px;
+                        top: 25%;
+                        left: 50%;
+                        cursor: pointer;
                     }
                 }
                 .image{
@@ -468,17 +467,16 @@
                     @include mobile{
                         justify-content: flex-start;
                     }
-                    &.banner-play-btn::before{
-                        content: url('/content/dam/ifliwebsite/icons/play-button.svg');
-                        position: absolute;
-                        display: block;
-                        width: 80px;
-                        height: 80px;
-                        top: 25%;
-                        left: 50%;
-                        cursor: pointer;
-                        @include mobile{
-                            display: none;
+                    &.banner-play-btn{
+                        .cmp-teaser__picture::before{
+                            content: url('/content/dam/ifliwebsite/icons/play-button.svg');
+                            position: absolute;
+                            display: block;
+                            width: 80px;
+                            height: 80px;
+                            top: 25%;
+                            left: 50%;
+                            cursor: pointer;
                         }
                     }
                     &__content{
@@ -588,6 +586,7 @@
                     }
                     &__picture{
                         width: 100%;
+                        cursor: pointer;
                         img{
                             width: 100%;
                             max-height: 292px;
