@@ -310,6 +310,21 @@
                         letter-spacing: -0.2px;
                         margin-bottom: 8px;
                 }
+                .dropdown_container{
+                    justify-content: left;
+
+                    
+                    &::after{
+                        position: absolute;
+                        right: 0;
+                        height: 24px;
+                        width: 24px;
+                        margin-right: 16px; 
+                }
+                li{
+                    padding: 10px 16px;
+                }
+                }
                 .select-concern-catergory{
                     border-radius: 8px;
                     border: 1px solid var(--Grays-Gray-100, #DEDCDD);
@@ -327,8 +342,10 @@
                         width: 100%;
                     }
                     .dropdown_wrap{
+
                         .selectedText {
-                            text-align: left;
+                           text-align: left;
+
                         }
                     }
 
