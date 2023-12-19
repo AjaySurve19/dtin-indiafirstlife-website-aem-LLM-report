@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const videoPopupIframe = document.querySelector('#videoPopup iframe');
         videoPopupIframe.setAttribute('src', link);
         document.querySelector('#videoPopup').style.display = 'block';
+        document.body.style.overflow = 'hidden';
     }
 
     // Close the video popup
@@ -11,6 +12,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const videoPopupIframe = document.querySelector('#videoPopup iframe');
         videoPopupIframe.setAttribute('src', '');
         document.getElementById('videoPopup').style.display = 'none';
+        document.body.style.overflow = 'visible';
     }
 
     // Close the video popup if the overlay is clicked
