@@ -61,7 +61,7 @@ $("#trackButton").click(function (event) {
             var registerDataValue = document.querySelector(".claim-banner-form__main-container #something").value;
             var reqObj = {
                 "claimType": document.querySelector(".life-assured .dropdown_wrap p").getAttribute("data-claimtype"),
-                "masterPolicyNumber": "",
+                "masterPolicyNumber": document.getElementById("masterpolicynumber").value,
                 "registerDataType": document.querySelector(".track-basis .dropdown_wrap p").getAttribute("data-registerdatatype"),
                 "registerDataValue": document.querySelector(".claim-banner-form__main-container #something").value,
                 "dob": document.querySelector("#dobInput").value.replaceAll("/","-")
