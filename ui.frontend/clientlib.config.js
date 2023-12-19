@@ -103,7 +103,7 @@ const cliArray = [
   { name: "featuresterminsurance", module: "product" },
   { name: "pagebreadcrumb", module: "common" },
   { name: "footerbeware", module: "homepage",embed :['ifliwebsite.stickyfooter'] },
-  { name: "header", module: "navigationifl" },
+  { name: "header", module: "navigationifl",embed :['ifliwebsite.analytics']  },
   { name: "calcbanner", module: "toolsandcalculators" },
  // { name: "customnavservices", module: "navigation" },
   { name: "taxcalcbanner", module: "toolsandcalculators" },
