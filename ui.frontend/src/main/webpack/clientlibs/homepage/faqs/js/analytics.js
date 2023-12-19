@@ -9,7 +9,7 @@ try{
     if(viewAllCta){
         viewAllCta.addEventListener('click', function (event) {
             var ctaText = event.target.textContent.trim();
-            var ctaTitle = document.querySelector(".faq-component .cmp-teaser__title").textContent.trim();
+            var ctaTitle = event.target.closest('.teaser').querySelector('.cmp-teaser__title').textContent.trim();
             ctaInteraction(ctaText,ctaTitle,'faq component',' ')
         });
     }
