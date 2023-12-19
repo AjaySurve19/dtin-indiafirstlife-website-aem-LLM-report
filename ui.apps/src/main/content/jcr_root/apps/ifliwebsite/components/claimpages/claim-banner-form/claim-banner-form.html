@@ -35,7 +35,12 @@
                             <sly data-sly-list="${resource.children}">
                                 <sly data-sly-test="${item.name=='tabs'}">
                                     <sly data-sly-list.tabs="${item.children}">
-                                        <li data-claimtype="${tabs.key}"><a>${tabs.type}</a></li>
+                                        <sly data-sly-test="${tabsList.count==1}">
+                                            <li class="active" data-claimtype="${tabs.key}"><a>${tabs.type}</a></li>
+                                        </sly>
+                                        <sly data-sly-test="${tabsList.count!=1}">
+                                            <li data-claimtype="${tabs.key}"><a>${tabs.type}</a></li>
+                                        </sly>
                                     </sly>
                                 </sly>
                             </sly>
