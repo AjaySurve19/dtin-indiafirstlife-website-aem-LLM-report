@@ -2,6 +2,13 @@
 @import './../../../common/common-style/css/fonts';
 @import './../../../common/common-style/css/color';
 
+
+.register-claim-container{
+    .cmp-container{
+       display: flex;
+       align-items: flex-start;
+    }
+}
 .claim-banner-form{
     &__title-container{
         .claim-banner-form__title{
@@ -89,6 +96,7 @@
                     flex-direction: column;
                     top: 49px;
                     align-items: flex-start;
+                    background: $white-1;
                     li{
                         width: 100%;
                         display: flex;
