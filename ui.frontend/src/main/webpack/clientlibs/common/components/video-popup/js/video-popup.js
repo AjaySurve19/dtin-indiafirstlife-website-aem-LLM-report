@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.body.style.overflow = 'hidden';
     }
 
-    // Close the video popup
+    // Close the video popup 
     function closePopup() {
         const videoPopupIframe = document.querySelector('#videoPopup iframe');
         videoPopupIframe.setAttribute('src', '');
