@@ -64,7 +64,7 @@ $("#trackButton").click(function (event) {
                 "masterPolicyNumber": "",
                 "registerDataType": document.querySelector(".track-basis .dropdown_wrap p").getAttribute("data-registerdatatype"),
                 "registerDataValue": document.querySelector(".claim-banner-form__main-container #something").value,
-                "dob": document.querySelector("#dobInput").value
+                "dob": document.querySelector("#dobInput").value.replaceAll("/","-")
             }
             document.querySelector(".track-basis .dropdown_container").classList.remove("error-active");
             document.querySelector(".claim-banner-form__main-container #something").classList.remove("error-active");
