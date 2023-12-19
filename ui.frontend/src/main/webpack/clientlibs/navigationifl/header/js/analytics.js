@@ -90,7 +90,8 @@ try {
     if (subNavigation.length > 0) {
         subNavigation.forEach(function (element) {
             element.addEventListener('click', function (event) {
-                menuInteraction('leveloneMenu', '', 'header', '');
+                var leveloneMenu = event.target.textContent.trim();
+                menuInteraction(leveloneMenu, '', 'header', '');
             });
         });
     }
