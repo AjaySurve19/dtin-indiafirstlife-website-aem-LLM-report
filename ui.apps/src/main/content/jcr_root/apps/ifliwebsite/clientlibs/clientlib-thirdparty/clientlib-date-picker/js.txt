@@ -1,3 +1,4 @@
 #base=js
 
 air-datepicker-js.min.js
+popper.js
