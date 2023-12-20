@@ -2,6 +2,8 @@
 import { headerctaClick } from '../../../analytics/js/data-layer';
 import { searchInitiate } from '../../../analytics/js/data-layer';
 import { menuInteraction } from '../../../analytics/js/data-layer';
+import { selectLanguage } from '../../../analytics/js/data-layer';
+import { loginlogoutSelect } from '../../../analytics/js/data-layer';
 
 try {
     var logoImage = document.querySelector(".top_header_wrapper .header-logo");
@@ -16,6 +18,8 @@ try {
     var hamburgerMobile = document.querySelector(".header_logo_wrapper .menu_wrap .menu-image");
     var askExpertClick = document.querySelector(".sub_header_container .ask-expert-section");
     var subNavigation = document.querySelectorAll(".sub_header_container .sub_header_wrapper .navigation ul li");
+    var languageOptions = document.querySelectorAll(".top_header_wrapper .menu_sec .lang_dropdown");
+    var loginOptions = document.querySelectorAll(".top_header_wrapper .menu_sec .login_dropdown");
 
     if (logoImage) {
         logoImage.addEventListener('click', function () {
@@ -95,6 +99,25 @@ try {
             });
         });
     }
+
+    if (languageOptions.length > 0) {
+        languageOptions.forEach(function (element) {
+            element.addEventListener('click', function (event) {
+                var selectedDropdown = event.target.closest('li').getAttribute('data-value');
+                selectLanguage(selectedDropdown,"header","");
+            });
+        });
+    }
+
+    if (loginOptions.length > 0) {
+        loginOptions.forEach(function (element) {
+            element.addEventListener('click', function (event) {
+                var selectedDropdown = event.target.closest('li').getAttribute('data-value');
+                loginlogoutSelect(selectedDropdown,"header","");
+            });
+        });
+    }
+
 } catch (err) {
     console.error("analytics failed" + err.message);
 }
