@@ -722,13 +722,14 @@ export function tabInteraction(tabTitle,ctaTitle,componentName,productId){
 }
 
 //when user click on read more/ view or any cta under knowledge center
-export function knowledgecenterInteraction(tabTitle,ctaText,ctaTitle,componentName,productId){
+export function knowledgecenterInteraction(tabTitle,ctaText,blogTitle,planType,componentName,productId){
     window.adobeDataLayer.push({
         "event":"knowledgecenterInteraction",
         "data":{
             "ctaText":ctaText,
             "tabTitle":tabTitle,
-            "ctaTitle":ctaTitle,
+            "blogTitle":blogTitle,
+            "planType":planType,
             "componentName":componentName   
         },
         "product":{
