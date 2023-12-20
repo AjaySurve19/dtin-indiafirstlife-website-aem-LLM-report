@@ -722,13 +722,14 @@ export function tabInteraction(tabTitle,ctaTitle,componentName,productId){
 }
 
 //when user click on read more/ view or any cta under knowledge center
-export function knowledgecenterInteraction(tabTitle,ctaText,ctaTitle,componentName,productId){
+export function knowledgecenterInteraction(tabTitle,ctaText,blogTitle,planType,componentName,productId){
     window.adobeDataLayer.push({
         "event":"knowledgecenterInteraction",
         "data":{
             "ctaText":ctaText,
             "tabTitle":tabTitle,
-            "ctaTitle":ctaTitle,
+            "blogTitle":blogTitle,
+            "planType":planType,
             "componentName":componentName   
         },
         "product":{
@@ -758,6 +759,49 @@ export function submenuClick(menuText,componentName,productId){
         "event":"submenuClick",
         "data":{
             "menuText":menuText,
+            "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user perform any internal searches
+export function internalSearch(searchTerm,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"internalSearch",
+        "data":{
+            "searchTerm":searchTerm,
+            "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user click on share icon
+export function shareInitiate(ctaTitle,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"shareInitiate",
+        "data":{
+            "ctaTitle":ctaTitle,
+            "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user click on any pfd card
+export function pdfcardClick(pdfTitle,tabTitle,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"pdfcardClick",
+        "data":{
+            "pdfTitle":pdfTitle,
+            "tabTitle":tabTitle,
             "componentName":componentName   
         },
         "product":{
