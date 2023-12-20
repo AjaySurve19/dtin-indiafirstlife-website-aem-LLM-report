@@ -328,9 +328,22 @@
 
 
 .banner-customer-serv {
-    .banner__left-text {
-        margin-bottom: 16px;
-        text-align: left;
+    .banner-left-texts {
+        margin-top: 72px;
+        margin-bottom: 24px;
+
+        @include mobile {
+            margin-top: 24px;
+            margin-bottom: 16px;
+        }
+
+        p {
+            color: $Aubergine;
+            font-family: $gotham-pro;
+            font-size: rem(24px);
+            font-weight: map-get($font-weights, medium);
+            line-height: 26px;
+        }
     }
 }
 
