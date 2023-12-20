@@ -166,11 +166,11 @@
                                 align-items: center;
                                 position: relative;
     
-                                &::after {
-                                    content: url("/content/dam/ifliwebsite/icons/policy-cal-img.png");
+                                .datebcalender {
+                                   // content: url("/content/dam/ifliwebsite/icons/policy-cal-img.png");
                                     height: 24px;
                                     width: 24px;
-                                    display: block;
+                                    
                                     position: absolute;
                                     right: 3%;
                                     margin-left: 8px;
@@ -296,9 +296,7 @@
 
                     .cmp-image__image {
                         max-width: 735px;
-                        width: 100%;
-                        max-height: 572px;
-                        height: 100%;
+                        width: 100%;   
                     }
                 }
             }
