@@ -192,7 +192,33 @@
     }
 }
 
-
+// spacers
+.pdtb-32-mb-16{
+    padding-top: 32px;
+    padding-bottom: 32px;
+    @include mobile{
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+}
+ 
+.pdtb-40-mb-24{
+    padding-top: 40px;
+    padding-bottom: 40px;
+    @include mobile{
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+}
+ 
+.pdtb-56-mb-32{
+    padding-top: 56px;
+    padding-bottom: 56px;
+    @include mobile{
+        padding-top: 32px;
+        padding-bottom: 32px;
+    }
+}
 
 .pdtp-56-mb32 {
     padding-top: 56px;

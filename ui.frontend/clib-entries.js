@@ -84,7 +84,8 @@ const aboutUsComponent = {
 }
 
 const podcastComponent = {
-  podcastDetails: SOURCE_ROOT + '/clientlibs/podcast/podcastDetails/main.ts'
+  podcastDetails: SOURCE_ROOT + '/clientlibs/podcast/podcastDetails/main.ts',
+  podcastListing: SOURCE_ROOT + '/clientlibs/podcast/podcastlisting/main.ts'
 }
 
 const customerServiceComponent = {
