@@ -1,9 +1,11 @@
 /* Analytics Integration */
 import { ctaInteraction } from '../../../analytics/js/data-layer';
+import { bannerInteraction } from '../../../analytics/js/data-layer';
 
 try {
     var readMoreRightButton = document.querySelectorAll('.left_right_section .right_container .button_noBg a');
     var readMoreLeftButton = document.querySelectorAll('.left_right_section .left_container .button_noBg a');
+    var orangeBgButtons = document.querySelectorAll('.bg-orange .left_right_section .left_container .button');
 
     if (readMoreRightButton.length > 0) {
         readMoreRightButton.forEach(function (element) {
@@ -39,6 +41,22 @@ try {
                     ctaTitle = titleLeftTag.textContent.trim().replace(/\n/g, ' ');
                 }
                 ctaInteraction(ctaText, ctaTitle, componentName, '');
+            });
+        });
+    }
+
+    if (orangeBgButtons.length > 0) {
+        orangeBgButtons.forEach(function (element) {
+            element.addEventListener('click', function (event) {
+                var bannerText = event.target.textContent.trim();
+                var bannerTitle = '';
+                var componentName = document.querySelector('.learn-over-view-filter-cont .learnbannerfilter .learno-filter-main-container .active').textContent.trim();
+                var bannerTitleWrap = event.target.closest('.left_container').querySelectorAll('.heading_text .cmp-text p');
+                bannerTitleWrap.forEach(function (element) {
+                    bannerTitle += element.textContent.trim().replace(/\n/g, ' ') + ' ';
+                });
+                bannerTitle = bannerTitle.trim();
+                bannerInteraction(bannerText,bannerTitle,'',componentName,'');
             });
         });
     }
