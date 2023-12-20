@@ -1,7 +1,7 @@
 /* Analytics Integration */
 import { ctaInteraction } from '../../../analytics/js/data-layer';
 
-window.onload = function () {
+document.addEventListener("DOMContentLoaded",function () {
     var tabs = document.querySelectorAll(".frequently-searched-main .cmp-container .fs-main .button");
     var buttons = document.querySelector(".frequently-searched-main .cmp-container .fs-view-all-button");
 
@@ -57,4 +57,4 @@ window.onload = function () {
 
     // Initially show/hide tabs based on the count
     toggleTabs();
-};
+})
