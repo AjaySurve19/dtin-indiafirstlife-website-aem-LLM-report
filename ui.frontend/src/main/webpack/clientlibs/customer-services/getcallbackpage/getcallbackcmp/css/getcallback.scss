@@ -60,6 +60,7 @@
                     font-weight: map-get($font-weights, medium);
                     line-height: 14px;
                     letter-spacing: -0.2px;
+                    cursor: pointer;
                     @include mobile{
                         min-width: 104px;
                         width: 100%;
