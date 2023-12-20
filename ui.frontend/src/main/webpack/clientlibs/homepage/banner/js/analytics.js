@@ -21,7 +21,9 @@ if (bannerButtons.length > 0) {
         element.addEventListener('click', function (event) {
             var bannerTitle = document.querySelector(".banner__right .video-card .cmp-teaser .cmp-teaser__description").textContent.trim().replace(/\n/g, ' ');
             var bannerText = event.target.textContent.trim();
-            bannerInteraction(bannerText,bannerTitle,'0/1/2…','home right slider banner',' ');
+            var bannerPosition = document.querySelector('.banner__right .slick-active').getAttribute('data-slick-index');
+
+            bannerInteraction(bannerText,bannerTitle,bannerPosition,'home right slider banner',' ');
         });
     });
 }
