@@ -16,6 +16,9 @@ $('.claim-banner-form__main-container .life-assured-dropdown li').click(function
             }
         })
     }
+    if (document.querySelector("#dobInput") != null && document.querySelector("#dobInput") != undefined) {
+        document.querySelector("#dobInput").value = "";
+    }
     var inputfield = document.querySelector(".claim-banner-form__main-container #something");
     inputfield.setAttribute("data-validation",'notEmpty');
     inputfield.value = '';
@@ -62,7 +65,7 @@ $("#trackButton").click(function (event) {
     var formvaldation = isFormValid(form);
     if (formvaldation) {
         if (document.querySelector(".track-basis .dropdown_wrap p").getAttribute("data-validation-datatype") == "defaultext") {
-            document.querySelector(".track-basis .dropdown_wrap span").innerHTML = 'Please select registration type';
+            document.querySelector(".claim-banner-form__main-container .track-basis-mandatory span").innerHTML = 'Please select registration type';
             document.querySelector(".track-basis .dropdown_container").classList.add("error-active");
         }
         else {
