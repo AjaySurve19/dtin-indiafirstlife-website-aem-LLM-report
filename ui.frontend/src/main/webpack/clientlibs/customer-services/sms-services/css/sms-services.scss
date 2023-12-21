@@ -59,12 +59,16 @@
                         font-size: rem(16px);
                         font-weight: map-get($font-weights, regular);
                         line-height: 18.56px;
+
+                        @include mobile {
+                            padding: 20px 16px;
+                        }
                     }
 
                     .cmp-tabs__tab--active {
                         background: var(--Brand-orange-Orange-50, #FFEFE4);
-                        border-bottom: 2px solid #F26E10;
-                        font-weight: map-get($font-weights, medium);
+                        border-bottom: 3px solid #F26E10;
+                        font-weight: map-get($font-weights, bold);
                     }
                 }
 
