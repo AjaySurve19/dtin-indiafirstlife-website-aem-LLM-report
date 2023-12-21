@@ -11,7 +11,7 @@ try{
         var componentName = "learn overview card";
         var productId='';
         ctaInteraction(ctaText,ctaTitle,componentName,productId);
-    });
+    })
 } catch(error){
     console.log('Element not found', error);
 }
@@ -27,14 +27,14 @@ try{
         var tabTitle = e.currentTarget.closest(".learnOverview__cards_section").querySelector(".heading_wrapper .learnOverview__cards_title").textContent.trim();
         var ctaText = e.currentTarget.textContent.trim();
         var blogTitle = e.currentTarget.closest(".card").querySelector(".card_content-section .card_title").textContent.trim();
-        var planType = e.currentTarget.closest(".card").querySelector(".card_content-section .card-tag .tag-text").textContent.trim();;
+        var planType = e.currentTarget.closest(".card").querySelector(".card_content-section .card-tag .tag-text").textContent.trim();
         var componentName = "learn overview card";
         var productId='';
         knowledgecenterInteraction(tabTitle,ctaText,blogTitle,planType,componentName,productId);
-        });
-    });
+        })
+    })
 } catch(error){
-    console.log('Element not found', error);
+    console.log('Element not found', error)
 }
 
 // Learn Overview Banner Search button analytics END
