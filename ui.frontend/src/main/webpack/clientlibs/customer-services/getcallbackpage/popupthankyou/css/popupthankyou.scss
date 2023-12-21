@@ -1,0 +1,78 @@
+@import '../../../../common/common-style/css/color';
+@import '../../../../common/common-style/css/fonts';
+@import '../../../../common/common-style/css/responsive';
+
+
+
+.popup-thankyou-section {
+   
+    display: none;
+    top: 25%;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    position: fixed;
+    z-index: 2;
+
+    &.open {
+        display: block;
+    }
+
+    .popup-wrapper{
+        height: 216px;
+        width: 500px;
+        padding: 24px 24px 64px 24px;
+        border-radius: 16px;
+        background: var(--Flowkit-White, #FFF);
+       
+        border: 1px solid black;
+        z-index: 2;
+       
+      margin: 0 auto;
+        .cross-img-wrapper{
+            display: flex;
+            justify-content: end;
+            cursor: pointer;
+            .cross-img-popup {
+                height: 24px;
+                height: 24px;
+        
+            }
+        }
+    
+       
+    
+        .popup-title {
+            color: var(--Grays-Black, #221F20);
+            font-family: $gotham-pro;
+            font-size: rem(24px);
+            font-weight: map-get($font-weights, medium);
+            line-height: 25.92px;
+            margin-top: 24px;
+            text-align: center;
+            @include mobile{
+                margin-top: 0px;
+            }
+        }
+    
+        .popup-description {
+            color: var(--Grays-Black, #221F20);
+            text-align: center;
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            font-weight: map-get($font-weights, regular);
+            line-height: 18.56px;
+            margin-top: 16px;
+        }
+    }
+  
+}
+.black-backdrop{
+    background-color: rgba(0,0,0,0.7);
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+}
