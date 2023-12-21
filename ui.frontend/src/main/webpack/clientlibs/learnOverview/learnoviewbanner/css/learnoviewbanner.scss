@@ -3,12 +3,13 @@
 @import "../../../common/common-style/css/responsive";
 
 .learnoview-maincontainer {
-  &.box-container{
-    @include mobile{
-        padding: unset;
+  &.box-container {
+    @include mobile {
+      padding: unset;
     }
   }
-  > .cmp-container {
+
+  >.cmp-container {
     display: flex;
     justify-content: space-between;
     gap: 48px;
@@ -20,6 +21,8 @@
 
     .learnoview-txt-wrapper {
       width: 73%;
+      margin-top: 32px;
+
       @include mobile {
         width: 100%;
         padding: 0 16px;
@@ -28,6 +31,7 @@
       .cmp-container {
         // display: unset;
         width: 100%;
+
         @include mobile {
           width: 100%;
         }
@@ -56,6 +60,7 @@
                 max-width: 520px;
                 width: auto;
                 margin-bottom: 24px;
+
                 @include tab {
                   font-size: 40px;
                   line-height: 42.96px;
@@ -94,15 +99,19 @@
               }
             }
           }
-          &.mg-t32{
+
+          &.mg-t32 {
             margin-top: 32px;
-            @include mobile{
+
+            @include mobile {
               margin-top: 0px;
             }
           }
-          &.mg-t25{
+
+          &.mg-t25 {
             margin-top: 25px;
-            @include mobile{
+
+            @include mobile {
               margin-top: 0px;
             }
           }
@@ -199,9 +208,9 @@
               max-height: 572px;
               height: 100%;
 
-            //   @include mobile {
-            //     display: none;
-            //   }
+              //   @include mobile {
+              //     display: none;
+              //   }
             }
           }
         }
@@ -242,6 +251,7 @@
                 margin-bottom: 12px;
               }
             }
+
             .cmp-teaser__title {
               color: $Aubergine;
               font-family: $gotham-pro;
@@ -251,10 +261,12 @@
               max-width: 520px;
               width: auto;
               margin-bottom: 24px;
+
               @include tab {
                 font-size: 40px;
                 line-height: 42.96px;
               }
+
               @include mobile {
                 min-width: 343px;
                 font-size: rem(28px);
@@ -262,6 +274,7 @@
                 margin-bottom: 24px;
               }
             }
+
             .cmp-teaser__description {
               h3 {
                 color: var(--grays-gray-900, #3b3939);
@@ -271,6 +284,7 @@
                 font-weight: map-get($font-weights, medium);
                 line-height: 22.4px;
               }
+
               p {
                 color: $Aubergine;
                 font-family: $gotham-pro;
@@ -328,7 +342,7 @@
             padding-left: 44px;
             border-radius: 8px;
             border: 0.4px solid var(--grays-gray-300, #b3b0b1);
-            
+
 
             &::placeholder {
               font-family: $gotham-pro;
@@ -369,14 +383,18 @@
 
   .learnoview-imgwrapper {
     width: 100%;
+
     .cmp-container {
       width: 100%;
+
       .cmp-image__picture {
         width: 100%;
+
         img {
           @include tab {
             width: 500px;
           }
+
           @include mobile {
             width: 100%;
           }
