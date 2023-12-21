@@ -7,6 +7,9 @@
     .cmp-container{
        display: flex;
        align-items: flex-start;
+       @include mobile{
+        display: block;
+       }
     }
 }
 .claim-banner-form{

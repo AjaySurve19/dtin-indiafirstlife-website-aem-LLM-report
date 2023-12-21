@@ -57,7 +57,7 @@ const commonComponents = {
   getcallback: SOURCE_ROOT + '/clientlibs/customer-services/getcallbackpage/getcallbackcmp/main.ts',
   feedbackform: SOURCE_ROOT + '/clientlibs/feedback/feeback-form/main.ts',
   getcallbacktab: SOURCE_ROOT + '/clientlibs/customer-services/getcallbackpage/getcallbacktabsection/main.ts',
-
+  smsservices: SOURCE_ROOT + '/clientlibs/customer-services/sms-services/main.ts',
 
 }
 
@@ -84,7 +84,8 @@ const aboutUsComponent = {
 }
 
 const podcastComponent = {
-  podcastDetails: SOURCE_ROOT + '/clientlibs/podcast/podcastDetails/main.ts'
+  podcastDetails: SOURCE_ROOT + '/clientlibs/podcast/podcastDetails/main.ts',
+  podcastListing: SOURCE_ROOT + '/clientlibs/podcast/podcastlisting/main.ts'
 }
 
 const customerServiceComponent = {

@@ -108,6 +108,7 @@ const cliArray = [
  // { name: "customnavservices", module: "navigation" },
   { name: "taxcalcbanner", module: "toolsandcalculators" },
   { name: "podcastDetails", module: "podcast" },
+  { name: "podcastListing", module: "podcast" },
   { name: "incometax", module: "toolsandcalculators" },
   { name: "allyouneedtoknow", module: "homepage" },
   { name: "proddeatailleftban", module: "product" },
@@ -126,6 +127,7 @@ const cliArray = [
   { name: "getcallback", module: "custpmer-services" },
   { name: "feedbackform", module: "feedback" },
   { name: "getcallbacktab", module: "customer-services" },
+  { name: "smsservices", module: "customer-services" },
 
 
 

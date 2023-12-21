@@ -17,7 +17,7 @@ try {
     }
 
     if (learnMoreButton) {
-        calcPremiumButton.forEach(function (element) {
+        learnMoreButton.forEach(function (element) {
             element.addEventListener('click', function (event) {
                 var planName = event.target.closest(".cmp-contentfragment").querySelector(".cmp-contentfragment__title").textContent.trim();
                 var planType = event.target.closest(".cmp-contentfragment").querySelector(".cmp-contentfragment__element--dropdownField .cmp-contentfragment__element-value").textContent.trim();

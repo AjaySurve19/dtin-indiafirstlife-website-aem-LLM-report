@@ -1,0 +1,189 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
+
+.sms-services-container {
+    >.cmp-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+
+        .sms-service-heading {
+            width: 100%;
+            display: flex;
+            padding: 28px 0px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 32px;
+            background: var(--Grays-White, #FFF);
+
+            p {
+                color: $Aubergine;
+                font-family: $gotham-pro;
+                font-size: rem(40px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 46.4px;
+
+                @include mobile {
+                    font-size: rem(24px);
+                    line-height: 26px;
+                }
+            }
+        }
+
+        .sms-service-tabs {
+            width: 100%;
+
+            >.cmp-tabs {
+                width: 100%;
+
+                .cmp-tabs__tablist {
+                    display: flex;
+                    padding: 8px 0px;
+                    align-items: flex-start;
+                    align-self: stretch;
+                    background: var(--Grays-White, #FFF);
+                    // margin-bottom: 32px;
+
+                    .cmp-tabs__tab {
+                        display: flex;
+                        padding: 17px 24px 16px 24px;
+                        justify-content: center;
+                        align-items: center;
+                        border-radius: 8px 8px 1px 1px;
+                        background: var(--Grays-White, #FFF);
+                        color: var(--Grays-Black, #221F20);
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 18.56px;
+                    }
+
+                    .cmp-tabs__tab--active {
+                        background: var(--Brand-orange-Orange-50, #FFEFE4);
+                        border-bottom: 2px solid #F26E10;
+                        font-weight: map-get($font-weights, medium);
+                    }
+                }
+
+                .sms-fund-value {
+                    .sms-fund-value-teaser {
+                        margin-top: 32px;
+                        margin-bottom: 32px;
+
+                        @include mobile {
+                            margin-top: 22px;
+                            margin-bottom: 24px;
+                        }
+
+                        .cmp-teaser {
+                            display: flex;
+                            // padding: 32px 0px;
+                            flex-direction: column;
+                            justify-content: center;
+                            align-items: center;
+                            gap: 40px;
+                            align-self: stretch;
+
+                            @include mobile {
+                                gap: 25px;
+                            }
+
+                            .cmp-teaser__content {
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+
+                                .cmp-teaser__title {
+                                    color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(32px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 34.56px;
+
+                                    @include mobile {
+                                        font-size: rem(24px);
+                                        line-height: 26px;
+                                    }
+                                }
+                            }
+
+                            // .cmp-teaser__picture {
+                            //     width: 100%;
+
+                            //     img {
+                            //         width: 100%;
+                            //     }
+                            // }
+                        }
+                    }
+                }
+            }
+        }
+
+        // .banner-left-texts.active {
+        //     >.cmp-text {
+        //         ul {
+        //             li {
+        //                 color: $Aubergine;
+        //                 font-family: $gotham-pro;
+        //                 font-size: rem(16px);
+        //                 font-weight: map-get($font-weights, medium);
+        //                 line-height: 18.56px;
+        //                 border-radius: 8px 8px 1px 1px;
+        //                 background: var(--Brand-orange-Orange-50, #FFEFE4);
+        //                 border-bottom: 2px solid #F26E10;
+        //             }
+        //         }
+        //     }
+        // }
+
+        // .banner-left-texts {
+        //     padding: 8px 0px;
+        //     background: var(--Grays-White, #FFF);
+
+        //     >.cmp-text {
+        //         display: flex;
+        //         align-items: flex-start;
+        //         align-self: stretch;
+
+        //         ul {
+        //             display: flex;
+        //             align-items: flex-start;
+        //             align-self: stretch;
+
+        //             li {
+        //                 display: flex;
+        //                 padding: 17px 24px 16px 24px;
+        //                 justify-content: center;
+        //                 align-items: center;
+        //                 border-radius: 8px 8px 1px 1px;
+        //                 background: var(--Grays-White, #FFF);
+        //                 color: var(--Grays-Black, #221F20);
+        //                 font-family: $gotham-pro;
+        //                 font-size: rem(16px);
+        //                 font-weight: map-get($font-weights, regular);
+        //                 line-height: 18.56px;
+        //             }
+        //         }
+        //     }
+        // }
+
+        // .sms-service-tittle {
+        //     margin-top: 32px;
+        //     display: flex;
+        //     justify-content: center;
+        //     align-items: center;
+
+        //     p {
+        //         color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+        //         font-family: $gotham-pro;
+        //         font-size: rem(32px);
+        //         font-weight: map-get($font-weights, medium);
+        //         line-height: 34.56px;
+        //     }
+        // }
+    }
+}
