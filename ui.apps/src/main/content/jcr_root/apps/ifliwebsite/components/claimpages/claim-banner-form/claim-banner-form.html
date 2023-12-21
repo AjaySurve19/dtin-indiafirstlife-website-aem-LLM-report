@@ -70,7 +70,7 @@
                             <sly data-sly-list="${resource.children}">
                                 <sly data-sly-test="${item.name=='track'}">
                                     <sly data-sly-list.tabs="${item.children}">
-                                        <li data-registerDataType="${tabs.datatype}" data-validation-dataType="${tabs.trackkey}"><a>${tabs.trackhead}s</a></li>
+                                        <li data-track-type="${tabs.trackbasistype}" data-registerDataType="${tabs.datatype}" data-validation-dataType="${tabs.trackkey}"><a>${tabs.trackhead}s</a></li>
                                     </sly>
                                 </sly>
                             </sly>
