@@ -16,6 +16,14 @@ $('.claim-banner-form__main-container .life-assured-dropdown li').click(function
             }
         })
     }
+    if (document.querySelector(".track-basis .dropdown_container").classList.contains("error-active")) { 
+        document.querySelector(".track-basis .dropdown_container").classList.remove("error-active");
+        document.querySelector(".track-basis").nextElementSibling.innerHTML=''
+    }
+    if (document.querySelector(".claim-banner-form__main-container #something").classList.contains("error-active")) {
+        document.querySelector(".claim-banner-form__main-container #something").classList.remove("error-active");  
+        document.querySelector(".claim-banner-form__main-container #something").nextElementSibling.innerHTML = '';  
+    }
     if (document.querySelector("#dobInput") != null && document.querySelector("#dobInput") != undefined) {
         document.querySelector("#dobInput").value = "";
     }
