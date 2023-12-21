@@ -1,5 +1,5 @@
-import { inputfieldInteraction } from '../../../analytics/js/data-layer';
-import { internalSearch } from '../../../analytics/js/data-layer';
+import { ctaInteraction } from '../../../analytics/js/data-layer';
+import { knowledgecenterInteraction } from '../../../analytics/js/data-layer';
 
 // Learn Overview Banner Search input analytics START
 
@@ -27,7 +27,7 @@ try{
         var tabTitle = e.currentTarget.closest(".learnOverview__cards_section").querySelector(".heading_wrapper .learnOverview__cards_title").textContent.trim();
         var ctaText = e.currentTarget.textContent.trim();
         var blogTitle = e.currentTarget.closest(".card").querySelector(".card_content-section .card_title").textContent.trim();
-        var planType = e.currentTarget.closest(".card").querySelector(".card_content-section .card-tag .tag-text").textContent.trim();;
+        var planType = e.currentTarget.closest(".card").querySelector(".card_content-section .card-tag .tag-text").textContent.trim();
         var componentName = "learn overview card";
         var productId='';
         knowledgecenterInteraction(tabTitle,ctaText,blogTitle,planType,componentName,productId);
