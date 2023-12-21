@@ -11,7 +11,7 @@ try{
         var componentName = "learn overview card";
         var productId='';
         ctaInteraction(ctaText,ctaTitle,componentName,productId);
-    });
+    })
 } catch(error){
     console.log('Element not found', error);
 }
@@ -31,10 +31,10 @@ try{
         var componentName = "learn overview card";
         var productId='';
         knowledgecenterInteraction(tabTitle,ctaText,blogTitle,planType,componentName,productId);
-        });
-    });
+        })
+    })
 } catch(error){
-    console.log('Element not found', error);
+    console.log('Element not found', error)
 }
 
 // Learn Overview Banner Search button analytics END

@@ -36,6 +36,14 @@ $('.tarck-basistype li').click(function () {
     if (document.querySelector(".track-basis .dropdown_container").classList.contains("error-active")) { 
         document.querySelector(".track-basis .dropdown_container").classList.remove("error-active");
     }
+    if (document.querySelector(".claim-banner-form__main-container #something").classList.contains("error-active")) {
+        document.querySelector(".claim-banner-form__main-container #something").classList.remove("error-active");
+
+        
+    }
+    if (document.querySelector("#dobInput") != null && document.querySelector("#dobInput") != undefined) {
+        document.querySelector("#dobInput").value = "";
+    }
     document.querySelector(".claim-banner-form__main-container #something").nextElementSibling.innerHTML = '';
     $(this)[0].parentElement.previousElementSibling.setAttribute("data-registerDataType", $(this).attr("data-registerDataType"));
     $(this)[0].parentElement.previousElementSibling.setAttribute("data-validation-datatype","");
@@ -53,7 +61,7 @@ $("#trackButton").click(function (event) {
     var form = $(this).parent().parent().parent();
     var formvaldation = isFormValid(form);
     if (formvaldation) {
-        if (document.querySelector(".track-basis .dropdown_wrap p").getAttribute("data-registerdatatype") == "defaultext") {
+        if (document.querySelector(".track-basis .dropdown_wrap p").getAttribute("data-validation-datatype") == "defaultext") {
             document.querySelector(".track-basis .dropdown_wrap span").innerHTML = 'Please select registration type';
             document.querySelector(".track-basis .dropdown_container").classList.add("error-active");
         }
