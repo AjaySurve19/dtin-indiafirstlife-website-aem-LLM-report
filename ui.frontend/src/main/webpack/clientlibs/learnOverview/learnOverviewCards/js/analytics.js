@@ -1,5 +1,5 @@
-import { inputfieldInteraction } from '../../../analytics/js/data-layer';
-import { internalSearch } from '../../../analytics/js/data-layer';
+import { ctaInteraction } from '../../../analytics/js/data-layer';
+import { knowledgecenterInteraction } from '../../../analytics/js/data-layer';
 
 // Learn Overview Banner Search input analytics START
 
