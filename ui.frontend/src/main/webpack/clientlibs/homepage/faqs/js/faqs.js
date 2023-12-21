@@ -15,12 +15,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         var allFaqAns = document.querySelectorAll('.faq-component .cmp-contentfragment__elements .cmp-contentfragment__element--answer .cmp-contentfragment__element-value');
         allFaqAns.forEach(function (answer) {
-            answer.classList.add("accordion-close");
+            if(answer != currentFaqAns)
+                answer.classList.add("accordion-close");
         });
 
         var allFaqQue = document.querySelectorAll('.faq-component .cmp-contentfragment .cmp-contentfragment__title');
         allFaqQue.forEach(function (que) {
-            que.classList.remove('negative');
+            if(que != currentFaqQue)
+                que.classList.remove('negative');
         });
 
         if (currentFaqAns.classList.contains("accordion-close")) {
