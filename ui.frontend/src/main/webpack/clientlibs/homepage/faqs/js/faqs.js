@@ -1,35 +1,51 @@
-$(document).ready(function() {
-    var closeAccord = $('.faq-component .cmp-contentfragment__elements .cmp-contentfragment__element--answer .cmp-contentfragment__element-value').addClass("accordion-close");
+document.addEventListener("DOMContentLoaded", function () {
+    var closeAccord = document.querySelectorAll('.faq-component .cmp-contentfragment__elements .cmp-contentfragment__element--answer .cmp-contentfragment__element-value');
+    closeAccord[0].classList.add("accordion-close");
 
-    $(".faq-component .cmp-contentfragment").click(function () {
-        var accordTitle = $(this.querySelector('.cmp-contentfragment__title'));
-        var accordElement = $(this.querySelector('.cmp-contentfragment__elements .cmp-contentfragment__element--answer .cmp-contentfragment__element-value'));
-        if (accordElement.hasClass("accordion-close")) {
-            $('.faq-component .cmp-contentfragment__elements .cmp-contentfragment__element--answer .cmp-contentfragment__element-value').addClass("accordion-close");
-            $('.faq-component  .cmp-contentfragment .cmp-contentfragment__title').removeClass('negative');
-            accordElement.removeClass("accordion-close");
-            $(this.firstElementChild).addClass('negative');
-            if ($(window).width() < 767) {
-                accordTitle.css({
-                    "padding": "0",
-                    "margin-top":"8px",
-                    "margin-bottom":"8px",
-                });
-            } 
-            
-        }
-        else {
-            accordElement.addClass("accordion-close");
-            $(this.firstElementChild).removeClass('negative');
-            if ($(window).width() < 767) {
-                accordTitle.css({
-                    "padding-top":"16px",
-                    "padding-bottom": "16px",
-                    "margin-top":"0",
-                    "margin-bottom":"0",
-                });
+    var allFaqs = document.querySelectorAll(".faq-component .cmp-contentfragment");
+    allFaqs.forEach(function (element) {
+        element.addEventListener("click", function () {
+            faqAccordion(element);
+        });
+    });
+
+    function faqAccordion(element) {
+        var currentFaqQue = element.querySelector('.cmp-contentfragment__title');
+        var currentFaqAns = element.querySelector('.cmp-contentfragment__elements .cmp-contentfragment__element--answer .cmp-contentfragment__element-value');
+
+        var allFaqAns = document.querySelectorAll('.faq-component .cmp-contentfragment__elements .cmp-contentfragment__element--answer .cmp-contentfragment__element-value');
+        allFaqAns.forEach(function (answer) {
+            if(answer != currentFaqAns)
+                answer.classList.add("accordion-close");
+        });
+
+        var allFaqQue = document.querySelectorAll('.faq-component .cmp-contentfragment .cmp-contentfragment__title');
+        allFaqQue.forEach(function (que) {
+            if(que != currentFaqQue)
+                que.classList.remove('negative');
+        });
+
+        if (currentFaqAns.classList.contains("accordion-close")) {
+            currentFaqAns.classList.remove("accordion-close");
+            element.firstElementChild.classList.add('negative');
+
+            if (window.innerWidth < 767) {
+                currentFaqQue.style.padding = "0";
+                currentFaqQue.style.marginTop = "8px";
+                currentFaqQue.style.marginBottom = "8px";
+            }
+        } else {
+            currentFaqAns.classList.add("accordion-close");
+            element.firstElementChild.classList.remove('negative');
+
+            if (window.innerWidth < 767) {
+                currentFaqQue.style.paddingTop = "16px";
+                currentFaqQue.style.paddingBottom = "16px";
+                currentFaqQue.style.marginTop = "0";
+                currentFaqQue.style.marginBottom = "0";
             }
         }
-    });
-    $(closeAccord[0]).click();
+    }
+
+    faqAccordion(allFaqs[0]);
 });
