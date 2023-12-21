@@ -267,7 +267,7 @@
                 margin-top: 32px;
                 margin-bottom: 48px;
                 @include mobile{
-                    margin-top: 24px;
+                    // margin-top: 24px;
                     margin-bottom: 12px;
                 }
                 .cmp-title__text{
@@ -311,6 +311,7 @@
                     text-decoration: none;
                     border-radius: 100px;
                     background: $honorable-blue;
+                    border: none;
                     @include mobile{
                         padding: 12px 24px;
                         max-width: none;
@@ -477,6 +478,11 @@
                             top: 25%;
                             left: 50%;
                             cursor: pointer;
+                            @include  mobile{
+                                content: url('/content/dam/ifliwebsite/icons/play-button-mob.svg');
+                                top: 72px;
+                                left: 144px;
+                            }
                         }
                     }
                     &__content{
@@ -493,9 +499,10 @@
                         padding-right: 108px;
                         @include mobile{
                             background: #F3F6FD; //
-                            padding: 16px 32px 40px 32px;
-                            border-radius: 0px 0px 16px 56px;
+                            padding: 32px 32px 48px;
+                            border-radius: 0px 0px 24px 48px;
                             background: $kodama-white;
+                            grid-template-columns: 100%;
                         }
                     }
                     &__pretitle{
@@ -508,10 +515,10 @@
                         line-height: 12.8px;
                         margin-top: 8px;
                         @include mobile{
-                            font-size: rem(10px);
+                            font-size: rem(12px);
                             font-style: normal;
                             font-weight: map-get($font-weights, regular);
-                            line-height: 11.6px;
+                            line-height: 13.92px;
                         }
                     }
                     &__title{
@@ -545,7 +552,7 @@
                             @include mobile{
                                 color: $Aubergine;
                                 font-size: rem(20px);
-                                line-height: 21.6px;
+                                line-height: 23.2px;
                             }
                         }
                     }
@@ -556,7 +563,7 @@
                         border-bottom: 1px solid #D3D3D3; //
                         @include mobile{
                             gap: 10px;
-                            padding: 16px;
+                            padding: 16px 0px;
                         }
                     }
                     &__action-link{
@@ -576,7 +583,7 @@
                         color: $primary-black;
                         @include mobile{
                             padding: 12px 16px;
-                            min-width: 130px;
+                            min-width: 135px;
                         }
                         &:first-child{
                             color: $primary-white;
@@ -599,9 +606,12 @@
     }
     &.customer-services-banner__main-container{
         @include mobile{
-            border-bottom: 1px solid #DEDCDD;
-            padding: 24px;
+            // border-bottom: 1px solid #DEDCDD;
+            padding: 24px 16px;
             margin-bottom: 16px;
+        }
+        .cmp-container{
+            gap: 24px;
         }
     }
 }
