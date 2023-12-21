@@ -3,6 +3,7 @@ import {isFormValid} from "../../../navigationifl/header/js/validation";
 import { validationobj } from "../../../navigationifl/header/js/validation";
 import {trackdarapitoken} from "../js/api"
 $('.claim-banner-form__main-container .life-assured-dropdown li').click(function (element) { 
+    tracktype($(this)[0].getAttribute("data-claimtype"));
     if ( $(this)[0].getAttribute("data-claimtype") == "Group") {
         document.querySelectorAll('.claim-banner-form__main-container .claim-banner-form__content-wrap[data-lifetype]').forEach(function (element) {
             if ( element.getAttribute("data-lifetype") == "Group") {
@@ -113,4 +114,26 @@ $(".track_claimback").click(function (event) {
     window.location.href = window.location.href.replace("/" + currenturl[currenturl.length - 1], ".html");
     sessionStorage.sremoveItem("trackclaim");
     sessionStorage.sremoveItem("trackdetails");
- })
+})
+ 
+function tracktype(type) {
+    let currenttype=type
+    var trackitems = document.querySelectorAll(".track-basis .dropdown_container ul li");
+    trackitems.forEach(function (element) {
+        element.style.display='block';
+     })
+    trackitems.forEach(function (element) {
+        if (element.getAttribute("data-track-type") != currenttype.toLowerCase() && element.getAttribute("data-track-type") != "individual-group") { 
+            if (element.style.display=='block' ||element.style.display=='' ) {
+                element.style.display='none';
+            }
+        }
+    })
+}
+
+$(document).ready(function () { 
+    if (document.querySelector('.claim-banner-form__main-container .life-assured p') != null) {
+        let currenttype = document.querySelector('.claim-banner-form__main-container .life-assured p').getAttribute("data-claimtype");
+        tracktype(currenttype);
+    }
+})
