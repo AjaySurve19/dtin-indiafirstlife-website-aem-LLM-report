@@ -58,6 +58,7 @@ const commonComponents = {
   feedbackform: SOURCE_ROOT + '/clientlibs/feedback/feeback-form/main.ts',
   getcallbacktab: SOURCE_ROOT + '/clientlibs/customer-services/getcallbackpage/getcallbacktabsection/main.ts',
   smsservices: SOURCE_ROOT + '/clientlibs/customer-services/sms-services/main.ts',
+  popupthankyou: SOURCE_ROOT + '/clientlibs/customer-services/getcallbackpage/popupthankyou/main.ts',
 
 }
 
