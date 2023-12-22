@@ -123,7 +123,7 @@
                                         sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
                                         fieldLabel="Description for Podcast"
                                         name="./poddesc"
-                                        renderReadOnly="{Boolean}true">
+                                        renderReadOnly="{Boolean}true"/>
                                         <granite:data
                                             jcr:primaryType="nt:unstructured"
                                             allowBulkEdit="{Boolean}true"
