@@ -381,3 +381,31 @@
     }
   }
 }
+.read-more-button{
+  .cmp-button {
+    background:none;
+    border: none;
+    .cmp-button__text{
+      color:  $honorable-blue;
+      font-family: $gotham-pro;
+      font-size: rem(18px);
+      font-weight: map-get($font-weights, regular);
+      line-height: 24px;
+      text-decoration-line: underline;
+    }
+  } 
+}
+.right_container {
+  .text{
+    p{
+      span{
+        color:  $honorable-blue;
+      font-family: $gotham-pro;
+      font-size: rem(18px);
+      font-weight: map-get($font-weights, regular);
+      line-height: 24px;
+      text-decoration-line: underline;
+      }
+    }
+  }
+}
