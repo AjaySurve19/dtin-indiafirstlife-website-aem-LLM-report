@@ -56,7 +56,7 @@
             </sly>
             <sly data-sly-list="${resource.children}">
               <sly data-sly-test="${item.name=='login'}">
-                <ul class="dropdown-content login_dropdown dsp-block">
+                <ul class="dropdown-content login_dropdown dsp-none">
                   <sly data-sly-list.login="${item.children}">
                     <li data-value="${login.loginname}">
                       <a href="${login.login_link @extension='html'}">${login.loginname}</a>
@@ -149,7 +149,7 @@
           </sly>
           <sly data-sly-list="${resource.children}">
             <sly data-sly-test="${item.name=='login'}">
-              <ul class="dropdown-content login_dropdown dsp-block">
+              <ul class="dropdown-content login_dropdown dsp-none">
                 <sly data-sly-list.login="${item.children}">
                   <li data-value="${login.loginname}">
                     <a href="${login.login_link @extension='html'}">${login.loginname}</a>
