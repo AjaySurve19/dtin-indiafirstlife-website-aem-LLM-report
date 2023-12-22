@@ -1,7 +1,7 @@
 <div class="podcast_details-wrapper box-container">
 
     <div class="podcast_details-title">
-        <h2>Episode #13</h2>
+        <h2>${pageProperties.podcastepisode}</h2>
     </div>
 
     <div class="podcast_details-flex">
@@ -9,9 +9,9 @@
             <div class="podcast_thumbnail">
                 <!-- <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast thumbnail"> -->
                 <picture>
-                    <source media="(max-width: 768px)" srcset="${properties.podcast_thubmail_mobile}">
-                    <source media="(max-width: 767px)" srcset="${properties.podcast_thubmail_mobile}">
-                    <img src="${properties.podcast_thubmail}" alt="podcast-thumbnail">
+                    <source media="(min-width: 768px)" srcset="${pageProperties.podcastimage}">
+                    <source media="(max-width: 767px)" srcset="${pageProperties.mobpodcastimage}">
+                    <img src="${pageProperties.mobpodcastimage}" alt="podcast-thumbnail">
                 </picture>
             </div>
             <div class="podcast_audio audio audio-player">
@@ -19,7 +19,8 @@
                     <div class="spinner"></div>
                 </div>
                 <div class="play-pause-btn" id="playPause">
-                    <img src="/content/dam/ifliwebsite/product-images/play-button.svg" alt="play-button">
+                    <img class="play" src="/content/dam/ifliwebsite/product-images/play-button.svg" alt="play-button">
+                    <img class="pause" src="/content/dam/ifliwebsite/product-images/pause-button.svg" alt="pause-button">
                 </div>
 
                 <div class="controls">
@@ -44,14 +45,14 @@
                     <span class="total-time">0:00</span>
                 </div>
 
-                <audio crossorigin>
-                    <source src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/355309/Swing_Jazz_Drum.mp3"
+                <audio crossorigin id="audioPlayer">
+                    <source src="${pageProperties.podcastaudio}"
                         type="audio/mpeg">
                 </audio>
             </div>
             <div class="podcast_titleDesc">
-                <p class="podcast_title">${properties.podcast_title}</p>
-                <p class="podcast_Desc">${properties.podcast_desc}</p>
+                <p class="podcast_title">${pageProperties.podcasttitle}</p>
+                <p class="podcast_Desc">${pageProperties.poddesc}</p>
             </div>
             <sly
                 data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/container'}">
@@ -71,7 +72,7 @@
                         <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png"
                             alt="podcast-thumbnail">
                     </picture> -->
-                    <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast-thumbnail">
+                    <img src="/content/dam/ifliwebsite/product-images/podcast.jpg" alt="podcast-thumbnail">
                     <div class="podcast_card-content">
                         <span class="podcast_id">Episode #12</span>
                         <p class="podcast_title">Factors to consider before buying Life Insurance</p>
@@ -79,7 +80,7 @@
                     </div>
                 </div>
                 <div class="podcast_card">
-                    <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast-thumbnail">
+                    <img src="/content/dam/ifliwebsite/product-images/podcast.jpg" alt="podcast-thumbnail">
                     <div class="podcast_card-content">
                         <span class="podcast_id">Episode #12</span>
                         <p class="podcast_title">Factors to consider before buying Life Insurance</p>
@@ -87,7 +88,7 @@
                     </div>
                 </div>
                 <div class="podcast_card">
-                    <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast-thumbnail">
+                    <img src="/content/dam/ifliwebsite/product-images/podcast.jpg" alt="podcast-thumbnail">
                     <div class="podcast_card-content">
                         <span class="podcast_id">Episode #12</span>
                         <p class="podcast_title">Factors to consider before buying Life Insurance</p>
