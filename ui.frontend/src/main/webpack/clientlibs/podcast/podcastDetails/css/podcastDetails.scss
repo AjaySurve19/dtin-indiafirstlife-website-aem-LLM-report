@@ -81,9 +81,15 @@
         .play-pause-btn {
           display: none;
           cursor: pointer;
-          img {
+          
+          .play {
             width: 30px;
             height: 30px;
+          }
+          .pause {
+            width: 30px;
+            height: 30px;
+            display: none;
           }
         }
         .spinner {
@@ -247,14 +253,17 @@
           }
         }
       }
-
-      .share-link {
-        margin-top: 8px;
-
-        @include mobile() {
+      .cmp-container{
+        width: 100%;
+        .share-link {
           margin-top: 8px;
+  
+          @include mobile() {
+            margin-top: 8px;
+          }
         }
       }
+      
     }
 
     .podcast_details-rightContainer {
