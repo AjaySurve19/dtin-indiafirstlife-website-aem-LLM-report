@@ -2,24 +2,24 @@
 
     <div class="name-mobile-wrapper">
         <div class="name-wrapper">
-            <label for="" class="fullname-label mobile-mt16">Full Name</label>
-            <input type="text" class="addname-value" placeholder="Add Full Name">
+            <label for="" class="fullname-label mobile-mt16">${properties.fullnamelabel}</label>
+            <input type="text" class="addname-value" placeholder="${properties.fullnamevalue}">
 
         </div>
         <div class="mobileno-wrapper name-wrapper">
-            <label for="" class="fullname-label mobile-mt16">Mobile Number</label>
-            <input type="text" class="addname-value" placeholder="Add Contact Number">
+            <label for="" class="fullname-label mobile-mt16">${properties.mobilenolabel}</label>
+            <input type="text" class="addname-value" placeholder="${properties.mobilenovalue}">
 
         </div>
     </div>
     <div class="email-gender-wrapper name-mobile-wrapper">
         <div class="name-wrapper">
-            <label for="" class="fullname-label mobile-mt16">Email Address</label>
-            <input type="text" class="addname-value" placeholder="Add Email Address">
+            <label for="" class="fullname-label mobile-mt16">${properties.emaillabel}</label>
+            <input type="text" class="addname-value" placeholder="${properties.emailvalue}">
 
         </div>
         <div class="mobileno-wrapper name-wrapper">
-            <label for="" class="fullname-label mobile-mt16">Gender</label>
+            <label for="" class="fullname-label mobile-mt16">${properties.genderlabel}</label>
             <!-- <select name="" id="" class="gender-select">
                 <option class="gender-select-op" value="">Male</option>
                 <option class="gender-select-op" value="">feMale</option>
@@ -27,11 +27,25 @@
             </select> -->
             <div class="dropdown_container select-concern-catergory gender-select">
                 <div class="dropdown_wrap">
-                    <p class="selectedText "> Gender</p>
+                    <sly data-sly-list.item="${resource.children}">
+                        <sly data-sly-test="${item.name=='gendermulti'}">
+                            <sly data-sly-list.card="${item.children}">
+                                <sly data-sly-test="${cardList.count==1}">
+                                    <p class="selectedText "> ${card.genderdropdownlabel}</p>
+                                </sly>
+                            </sly>
+                        </sly>
+                    </sly>
                     <ul class="dropdown-content dsp-none">
-                        <li data-value="english"><a>Male</a></li>
-                        <li data-value="hindi"><a>Female</a></li>
-                       
+                        <sly data-sly-list.item="${resource.children}">
+                            <sly data-sly-test="${item.name=='gendermulti'}">
+                                <sly data-sly-list.card="${item.children}">
+                                    <li data-value="english"><a>${card.genderdropdownvalue}</a></li>
+                                    <!-- <li data-value="hindi"><a>Female</a></li> -->
+                                </sly>
+                            </sly>
+                        </sly>
+
                     </ul>
                 </div>
             </div>
@@ -43,13 +57,13 @@
         <div class="bdate-wrapper">
             <label for="" class="fullname-label">Date of Birth</label>
             <div class="dateofb-wrapper">
-            <input type="text" class="dateofbirth" value="05/08/2023">
-            <img src="/content/dam/ifliwebsite/icons/policy-cal-img.png" alt="" class="datebcalender">
+                <input type="text" class="dateofbirth" value="05/08/2023">
+                <img src="/content/dam/ifliwebsite/icons/policy-cal-img.png" alt="" class="datebcalender">
             </div>
-       
+
         </div>
         <div class="name-wrapper bdate-wrapper reasonforcall-wrapper">
-            <label  for="" class="fullname-label">Reason for Call back</label>
+            <label for="" class="fullname-label">${properties.reasonforcallbacklabel}</label>
             <!-- <select name="" id="" class="gender-select">
                 <option class="gender-select-op" value="">Select Concert Category</option>
                 <option class="gender-select-op" value="">option 1</option>
@@ -57,11 +71,27 @@
             </select> -->
             <div class="dropdown_container select-concern-catergory gender-select">
                 <div class="dropdown_wrap">
-                    <p class="selectedText "> Select Concern Catergory</p>
+                    <sly data-sly-list.item="${resource.children}">
+                        <sly data-sly-test="${item.name=='gendermulti'}">
+                            <sly data-sly-list.card="${item.children}">
+                                <sly data-sly-test="${cardList.count==1}">
+
+                                    <p class="selectedText "> ${card.resonlabel}</p>
+                                </sly>
+                            </sly>
+                        </sly>
+                    </sly>
                     <ul class="dropdown-content dsp-none">
-                        <li data-value="english"><a>Category 1</a></li>
-                        <li data-value="hindi"><a>Category 2</a></li>
-                       
+                        <sly data-sly-list.item="${resource.children}">
+                            <sly data-sly-test="${item.name=='reasonforcallmulti'}">
+                                <sly data-sly-list.card="${item.children}">
+                                    <li data-value="${card.genderdropdownvalue}"><a>${card.reasondropdownvalue}</a></li>
+                                    <!-- <li data-value="hindi"><a>Category 2</a></li> -->
+                                    <!-- <p class="selectedText "> ${properties.reasonforcallbacklabel}</p> -->
+                                </sly>
+                            </sly>
+                        </sly>
+
                     </ul>
                 </div>
             </div>
