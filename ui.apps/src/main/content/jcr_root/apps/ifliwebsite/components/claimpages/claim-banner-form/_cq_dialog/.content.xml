@@ -111,6 +111,11 @@
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                     fieldLabel="API Key for for track basis"
                                                                     name="./datatype"/>
+                                                                <trackbasistype
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Type for Track basis"
+                                                                    name="./trackbasistype"/>
                                                             </items>
                                                         </columns>
                                                     </items>
