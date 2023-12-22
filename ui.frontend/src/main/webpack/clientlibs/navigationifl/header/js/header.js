@@ -1,6 +1,3 @@
-import { selectLanguage } from '../../../analytics/js/data-layer';
-import { loginlogoutSelect } from '../../../analytics/js/data-layer';
-
 /* var header = document.querySelector('.header_container');
 
 window.onscroll = function () {
@@ -57,14 +54,7 @@ if (dropdownOptions.length > 0) {
       }catch(error){
         console.log(error);
       }
-      /* Analytics Call Start */
-      if(event.target.closest(".lang_dropdown")){
-        selectLanguage(selectedDropdown,"header","");
-      }
-      if(event.target.closest(".login_dropdown")){
-        loginlogoutSelect(selectedDropdown,"header","");
-      }
-      /* Analytics Call End */
+      
       if (event.target.tagName == "A") {
         event.target.parentNode.parentNode.classList.remove("dsp-block");
         event.target.parentNode.parentNode.classList.add("dsp-none");

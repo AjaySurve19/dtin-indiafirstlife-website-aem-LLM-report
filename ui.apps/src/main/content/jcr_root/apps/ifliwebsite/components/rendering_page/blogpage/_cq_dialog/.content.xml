@@ -70,6 +70,68 @@
                             </column>
                         </items>
                     </blogs>
+                    <podcast
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Podcast"
+                        sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns">
+                        <items jcr:primaryType="nt:unstructured">
+                            <column
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <podcasttitle
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Title for Blogs"
+                                        name="./podcasttitle"
+                                        renderReadOnly="{Boolean}true"/>
+                                    <podcastepisode
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Episode of Podcast"
+                                        name="./podcastepisode"
+                                        renderReadOnly="{Boolean}true"/>
+                                    <podcastaudio
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                        fieldLabel="Enter Audio File Path for Podcast"
+                                        name="./podcastaudio"
+                                        rootPath="/content/dam/"/>
+                                    <podcastimage
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                        fieldLabel="Enter Desktop Featured Image Path for Podcast image"
+                                        name="./podcastimage"
+                                        rootPath="/content/dam/"/>
+                                    <mobpodcastimage
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                        fieldLabel="Enter Mobile Featured Image Path for Podcast image"
+                                        name="./mobpodcastimage"
+                                        rootPath="/content/dam/"/>
+                                    <podcastdate
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/datepicker"
+                                        displayedFormat="MMMM DD, YYYY hh:mm a"
+                                        displayTimezoneMessage="{Boolean}true"
+                                        fieldLabel="Podcast Publish Date"
+                                        name="./podcastdate"
+                                        renderReadOnly="{Boolean}true"
+                                        type="datetime"/>
+                                    <poddesc
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
+                                        fieldLabel="Description for Podcast"
+                                        name="./poddesc"
+                                        renderReadOnly="{Boolean}true">
+                                        <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            allowBulkEdit="{Boolean}true"
+                                            cq-msm-lockable="jcr:description"/>
+                                </items>
+                            </column>
+                        </items>
+                    </podcast>
                 </items>
             </tabs>
         </items>

@@ -70,6 +70,7 @@ export var validationobj = {
     applicationNumber: applicationNoValidation,
     clientID: clientIDValidation,
     onlyAlpha: onlyAlphaValidation,
+    alphanumberic:alphanumberic
 };
 
 // name validation
@@ -457,6 +458,33 @@ function onlyAlphaValidation(event) {
     }
 }
 
+function alphanumberic(event) { 
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    var pattern = /^[0-9a-zA-Z]+$/;
+    if (currentValue !== "" && currentValue != undefined) {
+        if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter a valid Master Policy number!");
+            fvc.classList.remove("valid");
+            fvc.querySelector("input").classList.add("error-active");
+        } else {
+            $(currentElement).find(".error-txt").text("");
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.querySelector("input").classList.remove("error-active");
+            fvc.classList.add("valid");
+        }
+    } else { 
+        $(currentElement).find(".error-txt").text("");
+        $(currentElement).find(".error-txt").removeClass("d-block");
+        fvc.querySelector("input").classList.remove("error-active");
+        fvc.classList.add("valid");
+    } 
+}
 function returnValidationElements(a) {
     var b = a.currentTarget.closest(".form-group,.input_wrapper") || a.currentTarget.parentElement
         , c = a.currentTarget.value;

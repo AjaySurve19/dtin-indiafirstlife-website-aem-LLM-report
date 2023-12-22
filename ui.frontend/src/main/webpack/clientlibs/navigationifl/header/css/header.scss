@@ -17,7 +17,7 @@
 
 .header_desktop {
     background-color: #FFFFFF;
-    z-index: 99999;
+    z-index: 5;
 
     @include tab() {
         display: none;
@@ -158,7 +158,7 @@
     @include tab {
         display: block;
         background-color: #FFFFFF;
-        z-index: 9999;
+        z-index: 5;
 
         .menu_sec {
             display: flex;

@@ -2,7 +2,189 @@
 <header class="header_desktop header_container">
   <div class="top_header_wrapper box-container">
     <div class="header-logo">
-      <a href="#" class="logo-href">
+      <a href="${properties.logolink}" class="logo-href">
+        <img src="${properties.logoDesktop}" class="logo-image" width="366" height="47" alt="IFL Logo">
+      </a>
+    </div>
+    <div class="menu_sec">
+      <img src="/content/dam/ifliwebsite/header/search.svg" class="search-image" width="24" height="24" alt="search">
+      <img src="/content/dam/ifliwebsite/header/alert.svg" class="alert-image" width="24" height="24" alt="bell">
+      <div data-sly-test="${properties.paypremium}" class="pay-prem-btn orange-btn">
+        <a data-sly-attribute.href="${properties.paypremiumlink}" class="logo-href">
+          ${properties.paypremium}
+        </a>
+      </div>
+      <div data-sly-test="${properties.trackapp}" class="pay-prem-btn white-btn">
+        <a data-sly-attribute.href="${properties.trackapplink}" class="logo-href">
+          ${properties.trackapp}
+        </a>
+      </div>
+      <div class="dropdown_section">
+        <div class="dropdown_container">
+          <div class="dropdown_wrap">
+            <sly data-sly-list="${resource.children}">
+              <sly data-sly-test="${item.name=='lang'}">
+                <sly data-sly-list.langs="${item.children}">
+                  <sly data-sly-test="${langs.lang_btn_link in currentPage.path}">
+                    <p class="selectedText">${langs.langname}</p>
+                  </sly>
+                </sly>
+              </sly>
+            </sly>
+            <sly data-sly-list="${resource.children}">
+              <sly data-sly-test="${item.name=='lang'}">
+                <ul class="dropdown-content dsp-none login_dropdown">
+                  <sly data-sly-list.langs="${item.children}">
+                    <li data-value="${langs.langattr}"><a
+                        href="${langs.lang_btn_link @extension='html'}">${langs.langname}</a></li>
+                  </sly>
+                </ul>
+              </sly>
+            </sly>
+          </div>
+        </div>
+        <div class=dropdown_container>
+          <div class="dropdown_wrap">
+            <sly data-sly-list="${resource.children}">
+              <sly data-sly-test="${item.name=='login'}">
+                <sly data-sly-list.login="${item.children}">
+                  <sly data-sly-test="${loginList.count==1}">
+                    <p class="selectedText">${login.loginname}</p>
+                  </sly>
+                </sly>
+              </sly>
+            </sly>
+            <sly data-sly-list="${resource.children}">
+              <sly data-sly-test="${item.name=='login'}">
+                <ul class="dropdown-content login_dropdown dsp-none">
+                  <sly data-sly-list.login="${item.children}">
+                    <li data-value="${login.loginname}">
+                      <a href="${login.login_link @extension='html'}">${login.loginname}</a>
+                    </li>
+                  </sly>
+                </ul>
+              </sly>
+            </sly>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu_wrap">
+        <img src="/content/dam/ifliwebsite/header/menu.svg" class="menu-image" width="24" height="24" alt="menu">
+      </div>
+    </div>
+  </div>
+  <div class="sub_header_container">
+    <div class="sub_header_wrapper box-container">
+      <div class="navigation">
+        <sly data-sly-list="${resource.children}">
+          <sly data-sly-test="${item.name=='levelone'}">
+            <ul>
+              <sly data-sly-list.levelone="${item.children}">
+                <li>
+                  <a href="${levelone.level_link}${!levelone.checkbox ? '.html' : ''}">
+                    ${levelone.levelname}
+                  </a>
+                </li>
+              </sly>
+            </ul>
+          </sly>
+        </sly>
+      </div>
+      <div class="ask-expert-section">
+        <a href="#">
+          <p>Ask an Expert</p>
+          <img src="/content/dam/ifliwebsite/header/light-blue-arrow-btn.svg" class="blue-arrow" width="24px"
+            height="24px" alt="blue arrow">
+        </a>
+
+      </div>
+    </div>
+  </div>
+</header>
+<!-- Desktop Header End -->
+
+<!-- Mobile Header Start -->
+<header class="header_mobile header_container">
+
+  <div class="menu_sec box-container">
+
+    <div class="dropdown_container lang_wrap">
+      <div class="dropdown_wrap">
+        <sly data-sly-list="${resource.children}">
+          <sly data-sly-test="${item.name=='lang'}">
+            <sly data-sly-list.langs="${item.children}">
+              <sly data-sly-test="${langs.lang_btn_link in currentPage.path}">
+                <p class="selectedText">${langs.langname}</p>
+              </sly>
+            </sly>
+          </sly>
+        </sly>
+        <sly data-sly-list="${resource.children}">
+          <sly data-sly-test="${item.name=='lang'}">
+            <ul class="dropdown-content dsp-none login_dropdown">
+              <sly data-sly-list.langs="${item.children}">
+                <li data-value="${langs.angattr}"><a
+                    href="${langs.lang_btn_link @extension='html'}">${langs.langname}</a></li>
+              </sly>
+            </ul>
+          </sly>
+        </sly>
+      </div>
+    </div>
+    <div class="search_wrapper">
+      <img src="/content/dam/ifliwebsite/header/search.svg" class="search-image" width="24" height="24" alt="search">
+      <img src="/content/dam/ifliwebsite/header/alert.svg" class="alert-image" width="24" height="24" alt="bell">
+
+      <div class=dropdown_container>
+        <div class="dropdown_wrap">
+          <sly data-sly-list="${resource.children}">
+            <sly data-sly-test="${item.name=='login'}">
+              <sly data-sly-list.login="${item.children}">
+                <sly data-sly-test="${loginList.count==1}">
+                  <p class="selectedText">${login.loginname}</p>
+                </sly>
+              </sly>
+            </sly>
+          </sly>
+          <sly data-sly-list="${resource.children}">
+            <sly data-sly-test="${item.name=='login'}">
+              <ul class="dropdown-content login_dropdown dsp-none">
+                <sly data-sly-list.login="${item.children}">
+                  <li data-value="${login.loginname}">
+                    <a href="${login.login_link @extension='html'}">${login.loginname}</a>
+                  </li>
+                </sly>
+              </ul>
+            </sly>
+          </sly>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="header_logo_container">
+    <div class="header_logo_wrapper box-container">
+      <div class="header-logo">
+        <a href="${properties.logolink}" class="logo-href">
+          <img src="${properties.logoMobile}" class="logo-image" width="264" height="32" alt="IFL Logo">
+        </a>
+      </div>
+      <div class="menu_wrap">
+        <img src="/content/dam/ifliwebsite/header/menu.svg" class="menu-image" width="24" height="24" alt="menu">
+      </div>
+    </div>
+  </div>
+
+</header>
+<!-- Mobile Header End -->
+
+<!--Static HTML
+  
+  <header class="header_desktop header_container">
+  <div class="top_header_wrapper box-container">
+    <div class="header-logo">
+      <a href="${properties.logolink}" class="logo-href">
         <img src="${properties.logoDesktop}" class="logo-image" width="366" height="47"
           alt="IFL Logo">
       </a>
@@ -25,8 +207,8 @@
           <div class="dropdown_wrap">
             <p class="selectedText">En</p>
             <ul class="dropdown-content dsp-none lang_dropdown">
-              <li data-value="english"><a href="#">En</a></li>
-              <li data-value="hindi"><a href="#">हिं</a></li>              
+              <li data-value="en"><a href="#">En</a></li>
+              <li data-value="hin"><a href="#">हिं</a></li>              
             </ul>
           </div>        
         </div>
@@ -97,9 +279,6 @@
     </div>
   </div>  
 </header>
-<!-- Desktop Header End -->
-
-<!-- Mobile Header Start -->
 <header class="header_mobile header_container">
 
   <div class="menu_sec box-container">
@@ -108,8 +287,8 @@
       <div class="dropdown_wrap">
         <p class="selectedText">En</p>
         <ul class="dropdown-content dsp-none lang_dropdown">
-          <li data-value="english"><a href="#">En</a></li>
-          <li data-value="hindi"><a href="#">हिं</a></li>          
+          <li data-value="en"><a href="#">En</a></li>
+          <li data-value="hin"><a href="#">हिं</a></li>          
         </ul>
       </div>
     </div>
@@ -144,4 +323,4 @@
   </div>
 
 </header>
-<!-- Mobile Header End -->
+ Mobile Header End -->

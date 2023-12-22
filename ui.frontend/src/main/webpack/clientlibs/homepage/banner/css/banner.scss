@@ -3,91 +3,149 @@
 @import './../../../common/common-style/css/color';
 
 
-.banner{
+.banner {
     margin-top: 20px;
     margin-bottom: 32px;
-    @include tab{
+
+    @include tab {
         margin-top: 10px;
     }
-    >.cmp-container{
+
+    >.cmp-container {
         display: flex;
         gap: 24px;
-        @include mobile{
-            gap: 16px;
+
+
+        // change to tab view
+        // @include mobile {
+        //     gap: 16px;
+        //     flex-direction: column;
+        // }
+        @include tab {
+            gap: 0px;
             flex-direction: column;
         }
+
+        @include mobile {
+            gap: 16px;
+        }
     }
-    &__left{
+
+    &__left {
         width: 42%;
+
         // display: flex;
         // align-items: center;
-        @include mobile{
+        // change the tab view
+        // @include mobile {
+        //     width: 100%;
+        //     justify-content: center;
+        // }
+        @include tab {
             width: 100%;
             justify-content: center;
         }
-        &-text{
+
+        &-text {
             margin-bottom: 40px;
             margin-top: 32px;
-            @include mobile{
+
+            .cmp-text {
+                @include tab {
+                    display: flex;
+                }
+
+                @include mobile {
+                    display: block;
+                }
+
+            }
+            
+
+            @include mobile {
                 margin-top: 16px;
                 margin-bottom: 32px;
                 text-align: center;
             }
-            h2{                
+
+            h2 {
                 color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(40px);
                 font-style: normal;
                 font-weight: map-get($font-weights, medium);
                 line-height: 46.4px;
-                @include tab{
+
+                @include tab {
                     font-size: rem(24px);
                     line-height: 32px;
                 }
-                @include mobile{
+
+                @include mobile {
                     font-size: rem(28px);
                     line-height: 30.24px;
                     flex-direction: column;
                 }
             }
-            p{
+
+            p {
                 color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(28px);
                 font-style: normal;
                 font-weight: map-get($font-weights, medium);
                 line-height: 30.24px;
-                @include mobile{
+
+                @include mobile {
                     font-size: rem(24px);
                 }
             }
         }
-        .banner-cards{
+
+        .banner-cards {
             margin-bottom: 120px;
-            @include mobile{
+
+            // change the tab view
+            // @include mobile {
+            //     margin-bottom: 0px;
+            // }
+            @include tab {
                 margin-bottom: 0px;
             }
-            .cmp-container{
+
+
+            .cmp-container {
                 // display: grid;
                 // grid-template-columns: repeat(2,1fr);
                 display: flex;
                 flex-wrap: wrap;
                 gap: 15px 12px;
-                @include tab{
+
+                @include tab {
                     margin-bottom: 40px;
                 }
-                @include mobile{
+
+                @include mobile {
                     // grid-template-columns: repeat(3,1fr);
                     margin-bottom: 0px;
                     gap: 10px 8px;
                 }
             }
-            &__item{
+
+            &__item {
                 position: relative;
                 width: 48.4%;
-                @include mobile{
-                    width: 31.6%;
+
+
+                @include tab {
+                    min-height: 64px;
                 }
+
+                @include mobile {
+                    width: 31.6%;
+                    min-height: initial;
+                }
+
                 // border-radius: 8px;
                 // border: 0.4px solid rgba(0, 0, 0, 0.09);
                 // background: #FFEAE1; //
@@ -108,9 +166,9 @@
                 //         display: none;
                 //     }
                 // }
-                &.new-tag{
-                    &::before{
-                        content:'New';
+                &.new-tag {
+                    &::before {
+                        content: 'New';
                         width: 100%;
                         max-width: 51px;
                         height: 20px;
@@ -128,19 +186,22 @@
                         letter-spacing: -0.1px;
                         background: var(--brand-gradient-orange, linear-gradient(126deg, #E16E38 -5.23%, #DA3832 117.52%)); //
                         z-index: 1;
-                        @include mobile{
+
+                        @include mobile {
                             max-width: 59px;
                             top: -10px;
                             left: 50%;
                             right: 50%;
-                            transform: translate(-50%,0%);
+                            transform: translate(-50%, 0%);
                             padding: 2px 16px;
                         }
                     }
                 }
-                .cmp-teaser{
+
+                .cmp-teaser {
                     height: 100%;
-                    &__link{
+
+                    &__link {
                         height: 100%;
                         display: flex;
                         flex-direction: row-reverse;
@@ -150,10 +211,11 @@
                         border-radius: 16px;
                         /* border: 0.4px solid rgba(0, 0, 0, 0.09); */
                         background: $Chablis;
-                        box-shadow: 6px 8px 17px 0px rgba(229, 229, 229, 0.70);
+                        // box-shadow: 6px 8px 17px 0px rgba(229, 229, 229, 0.70);
                         padding: 12px 16px;
                         align-items: center;
-                        &::after{
+
+                        &::after {
                             content: url('/content/dam/ifliwebsite/icons/banner-arrow.png');
                             position: absolute;
                             display: block;
@@ -161,32 +223,39 @@
                             height: 24px;
                             right: 16px;
                             top: 33%;
-                            @include tab{
-                                display: none;
-                            }
-                            @include mobile{
+
+                            // @include tab {
+                            //     display: none;
+                            // }
+
+                            @include mobile {
                                 display: none;
                             }
                         }
-                        @include tab{
+
+                        @include tab {
                             align-items: center;
                         }
-                        @include mobile{
+
+                        @include mobile {
                             gap: 12px;
                             flex-direction: column-reverse;
                             align-items: center;
                             padding: 12px 16px;
                         }
                     }
-                    &__content{
+
+                    &__content {
                         display: flex;
                         align-items: center;
                         width: 66%;
-                        @include mobile{
+
+                        @include mobile {
                             width: auto;
                         }
                     }
-                    &__title{ 
+
+                    &__title {
                         color: $Aubergine;
                         font-family: $gotham-pro;
                         font-size: rem(14px);
@@ -194,10 +263,12 @@
                         font-weight: map-get($font-weights, medium); //Figma : 400
                         line-height: 32px;
                         letter-spacing: -0.28px;
-                        @include tab{
+
+                        @include tab {
                             line-height: 24px;
                         }
-                        @include mobile{
+
+                        @include mobile {
                             text-align: center;
                             letter-spacing: -0.1px;
                             line-height: 16px;
@@ -206,10 +277,12 @@
                             line-height: 20.72px;
                         }
                     }
-                    &__image{
+
+                    &__image {
                         width: 40px;
                         height: 40px;
-                        @include tab{
+
+                        @include tab {
                             width: 32px;
                             height: 32px;
                             display: flex;
@@ -219,42 +292,54 @@
                 }
             }
         }
-        .banner-desclaimer{
+
+        .banner-desclaimer {
             padding: 20px 24px;
             border-radius: 12px;
             background: $PaleCornflower-Blue;
-            @include mobile{
+
+            // change to the tab view 
+            // @include mobile {
+            //     display: none;
+            // }
+            @include tab {
                 display: none;
             }
-            .cmp-teaser{
+
+            .cmp-teaser {
                 display: flex;
                 flex-direction: row-reverse;
                 gap: 30px;
                 justify-content: flex-start;
                 align-items: center;
-                &__content{
+
+                &__content {
                     display: flex;
                     align-items: center;
                 }
-                &__description{
-                    p{
+
+                &__description {
+                    p {
                         color: $dark-blue;
                         font-family: $gotham-pro;
                         font-size: rem(16px);
                         font-style: normal;
                         font-weight: map-get($font-weights, regular);
                         line-height: 21.76px;
-                        @include tab{
+
+                        @include tab {
                             font-size: rem(12px);
                             line-height: 16px;
                         }
                     }
                 }
-                &__image{
-                    .cmp-image{
+
+                &__image {
+                    .cmp-image {
                         display: flex;
                         align-items: center;
-                        &__image{
+
+                        &__image {
                             width: 38px;
                             height: 36px;
                         }
@@ -262,47 +347,55 @@
                 }
             }
         }
-        &.customer-service-left__section{
-            .title{
+
+        &.customer-service-left__section {
+            .title {
                 margin-top: 32px;
                 margin-bottom: 48px;
                 @include mobile{
-                    margin-top: 24px;
+                    margin-top: 0;
                     margin-bottom: 12px;
                 }
-                .cmp-title__text{
+
+                .cmp-title__text {
                     color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(56px);
-                    font-weight: map-get($font-weights, medium );
+                    font-weight: map-get($font-weights, medium);
                     line-height: 64.96px;
-                    @include mobile{
+
+                    @include mobile {
                         font-size: 24px;
                         line-height: 25.92px;
                     }
                 }
             }
-            .text{
+
+            .text {
                 margin-bottom: 40px;
-                @include mobile{
+
+                @include mobile {
                     margin-bottom: 12px;
                 }
-                p{
+
+                p {
                     color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
-                    font-weight: map-get($font-weights, regular );
+                    font-weight: map-get($font-weights, regular);
                     line-height: 25.6px;
                     letter-spacing: -0.3px;
-                    @include mobile{
+
+                    @include mobile {
                         font-size: 14px;
                         line-height: 19.6px;
                         letter-spacing: -0.2px;
                     }
                 }
             }
-            .button{
-                .cmp-button{
+
+            .button {
+                .cmp-button {
                     display: block;
                     padding: 14px 24px;
                     width: 100%;
@@ -311,17 +404,20 @@
                     text-decoration: none;
                     border-radius: 100px;
                     background: $honorable-blue;
+                    border: none;
                     @include mobile{
                         padding: 12px 24px;
                         max-width: none;
                     }
-                    .cmp-button__text{
+
+                    .cmp-button__text {
                         color: $white-1;
                         font-family: $gotham-pro;
                         font-size: rem(16px);
-                        font-weight: map-get($font-weights, medium );
+                        font-weight: map-get($font-weights, medium);
                         line-height: 18.56px;
-                        @include mobile{
+
+                        @include mobile {
                             font-size: rem(14px);
                             line-height: 16.24px;
                         }
@@ -330,95 +426,120 @@
             }
         }
     }
-    &__right{
+
+    &__right {
         width: 57%;
-        .cmp-container{
+
+        // add the tab view
+        @include tab {
+            width: 97%;
+        }
+
+        .cmp-container {
             height: 100%;
-            .slick-list{
+
+            .slick-list {
                 height: 100%;
-                .slick-track{
+
+                .slick-track {
                     height: 100%;
                 }
             }
         }
-        @include mobile{
+
+        @include mobile {
             width: auto;
         }
-        .slick-prev{
+
+        .slick-prev {
             position: absolute;
             left: 75px;
             top: 70%;
             bottom: 144px;
             z-index: 1;
+
             @include tab {
                 top: 65%;
                 left: 61px;
             }
-            &::before{
-                content:url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
+
+            &::before {
+                content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
                 opacity: 1;
-                
+
             }
         }
-        .slick-next{
+
+        .slick-next {
             position: absolute;
-                right: 75px;
-                top: 70%;
-                z-index: 1;
-                bottom: 144px;
-                @include tab {
-                    top: 65%;
-                    right: 45px;
-                }
-            &::before{
-                content:url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
+            right: 75px;
+            top: 70%;
+            z-index: 1;
+            bottom: 144px;
+
+            @include tab {
+                top: 65%;
+                right: 45px;
+            }
+
+            &::before {
+                content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
                 opacity: 1;
-            
+
             }
         }
-        .slick-dots{
-            @include mobile{
+
+        .slick-dots {
+            @include mobile {
                 margin-top: 16px;
                 display: flex;
                 justify-content: center;
                 gap: 16px;
             }
-            li{
+
+            li {
                 width: 8px;
                 height: 8px;
-                button{
+
+                button {
                     height: inherit;
                     width: inherit;
-                    &::before{
+
+                    &::before {
                         font-size: rem(32px);
                         color: #FFEFE4;
                         opacity: 1;
                         // color: #F4F3F4; //COMENTED BECAUSE DOTS WERE NOT VISIBLE
                     }
                 }
-                &.slick-active{
-                    button{
-                        &::before{
+
+                &.slick-active {
+                    button {
+                        &::before {
                             color: $pumpkin;
                         }
                     }
                 }
             }
         }
-        .slick-disabled{
+
+        .slick-disabled {
             cursor: auto;
             opacity: 0.25;
         }
-        .video{
-            &-wrapper{
+
+        .video {
+            &-wrapper {
                 position: relative;
                 margin-left: 33px;
                 cursor: pointer;
-                @include mobile{
+
+                @include mobile {
                     margin-left: 0px;
                 }
-                .banner-play-btn{
-                    .cmp-teaser__picture::before{
+
+                .banner-play-btn {
+                    .cmp-teaser__picture::before {
                         content: url('/content/dam/ifliwebsite/icons/play-button.svg');
                         position: absolute;
                         display: block;
@@ -429,17 +550,19 @@
                         cursor: pointer;
                     }
                 }
-                .image{
-                    .cmp-image{
-                        &__image{
-                            @include mobile{
+
+                .image {
+                    .cmp-image {
+                        &__image {
+                            @include mobile {
                                 height: 384px;
                             }
                         }
                     }
                 }
             }
-            &-card{
+
+            &-card {
                 // position: absolute;
                 // bottom: -4px;
                 // left: 0;
@@ -452,23 +575,27 @@
                 // border-radius: 0 0 40px;
                 // clip-path: polygon(4.7% 0, 4% 7%, 2.8% 19%, 1.7% 28%, 1% 34%, 0% 44%, 0% 34%, 0% 60%, 0% 80%, 1% 84%, 10% 97%, 11% 98%, 33% 100%, 53% 100%, 70% 100%, 83% 100%, 109% 100%, 100% 59%, 100% 42%, 100% 31%, 100% 20%, 100% 0%);
                 height: 100%;
-                @include mobile{
+
+                @include mobile {
                     height: 56%;
                     border-radius: 0 0 24px;
                     // clip-path:polygon(7.7% 0, 5% 7%, 2.8% 19%, 1.7% 28%, 2% 22%, 0% 44%, 0% 34%, 0% 60%, 0% 80%, 1% 84%, 10% 97%, 11% 98%, 33% 100%, 53% 100%, 70% 100%, 83% 100%, 109% 100%, 100% 59%, 100% 42%, 100% 31%, 100% 20%, 100% 0%);
                 }
-                .cmp-teaser{
+
+                .cmp-teaser {
                     align-items: center;
                     height: 100%;
                     display: flex;
                     justify-content: center;
                     flex-direction: column-reverse;
                     position: relative;
-                    @include mobile{
+
+                    @include mobile {
                         justify-content: flex-start;
                     }
-                    &.banner-play-btn{
-                        .cmp-teaser__picture::before{
+
+                    &.banner-play-btn {
+                        .cmp-teaser__picture::before {
                             content: url('/content/dam/ifliwebsite/icons/play-button.svg');
                             position: absolute;
                             display: block;
@@ -477,9 +604,18 @@
                             top: 25%;
                             left: 50%;
                             cursor: pointer;
+                            @include  mobile{
+                                content: url('/content/dam/ifliwebsite/icons/play-button-mob.svg');
+                                top: 72px;
+                                left: 144px;
+                                width: 56px;
+                                width: 56px;
+                                display: block;
+                            }
                         }
                     }
-                    &__content{
+
+                    &__content {
                         background: url('/content/dam/ifliwebsite/icons/banner-gray-bg.png');
                         background-size: 97.2% 100%;
                         background-position: right;
@@ -491,30 +627,34 @@
                         align-items: center;
                         padding: 40px 160px;
                         padding-right: 108px;
-                        @include mobile{
+
+                        @include mobile {
                             background: #F3F6FD; //
-                            padding: 16px 32px 40px 32px;
-                            border-radius: 0px 0px 16px 56px;
+                            padding: 32px 32px 48px;
+                            border-radius: 0px 0px 24px 48px;
                             background: $kodama-white;
+                            grid-template-columns: 100%;
                         }
                     }
-                    &__pretitle{
+
+                    &__pretitle {
                         grid-area: 4;
                         color: $Edward;
                         font-family: $gotham-pro;
                         font-size: rem(12px);
                         font-style: normal;
                         font-weight: map-get($font-weights, medium);
-                        line-height: 12.8px;
+                        line-height: 13.92px;
                         margin-top: 8px;
                         @include mobile{
-                            font-size: rem(10px);
+                            font-size: rem(12px);
                             font-style: normal;
                             font-weight: map-get($font-weights, regular);
-                            line-height: 11.6px;
+                            
                         }
                     }
-                    &__title{
+
+                    &__title {
                         grid-area: 2;
                         color: $Aubergine;
                         font-family: $gotham-pro;
@@ -523,18 +663,22 @@
                         font-weight: map-get($font-weights, medium); //figma : 400
                         line-height: 16.24px;
                         letter-spacing: -0.2px;
-                        @include mobile{
+
+                        @include mobile {
                             font-style: normal;
                             font-weight: map-get($font-weights, medium);
                         }
                     }
-                    &__description{
+
+                    &__description {
                         grid-area: 1;
                         margin-bottom: 8px;
-                        @include mobile{
+
+                        @include mobile {
                             margin-bottom: 12px;
                         }
-                        p{
+
+                        p {
                             margin: 0px;
                             color: $Aubergine; //
                             font-family: $gotham-pro;
@@ -542,24 +686,28 @@
                             font-style: normal;
                             font-weight: map-get($font-weights, medium); //figma : 400
                             line-height: 34.56px;
-                            @include mobile{
+
+                            @include mobile {
                                 color: $Aubergine;
                                 font-size: rem(20px);
-                                line-height: 21.6px;
+                                line-height: 23.2px;
                             }
                         }
                     }
-                    &__action-container{
+
+                    &__action-container {
                         display: flex;
                         gap: 16px;
                         padding: 16px 0 24px 0;
                         border-bottom: 1px solid #D3D3D3; //
-                        @include mobile{
+
+                        @include mobile {
                             gap: 10px;
-                            padding: 16px;
+                            padding: 16px 0px;
                         }
                     }
-                    &__action-link{
+
+                    &__action-link {
                         display: flex;
                         min-width: 109px;
                         height: 40px;
@@ -574,20 +722,24 @@
                         font-weight: map-get($font-weights, regular);
                         line-height: 16px;
                         color: $primary-black;
-                        @include mobile{
+
+                        @include mobile {
                             padding: 12px 16px;
-                            min-width: 130px;
+                            min-width: 135px;
                         }
-                        &:first-child{
+
+                        &:first-child {
                             color: $primary-white;
                             background: $dark-blue;
                             border: none;
                         }
                     }
-                    &__picture{
+
+                    &__picture {
                         width: 100%;
                         cursor: pointer;
-                        img{
+
+                        img {
                             width: 100%;
                             max-height: 292px;
                             height: 100%;
@@ -599,9 +751,12 @@
     }
     &.customer-services-banner__main-container{
         @include mobile{
-            border-bottom: 1px solid #DEDCDD;
-            padding: 24px;
+            // border-bottom: 1px solid #DEDCDD;
+            padding: 24px 16px;
             margin-bottom: 16px;
+        }
+        .cmp-container{
+            gap: 24px;
         }
     }
 }

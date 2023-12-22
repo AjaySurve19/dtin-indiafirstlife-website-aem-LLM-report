@@ -26,18 +26,23 @@
 
 
     <div class="getcalltabs">
-        <div class="getback-mobile-tab getcalltab">Mobile</div>
-        <div class="getback-email-tab getcalltab">Email</div>
-        <div class="getback-policy-tab getcalltab">Policy No</div>
+        <div class="getback-mobile-tab getcalltab mobile-tab" data-class="cs-mobTab">Mobile</div>
+        <div class="getback-email-tab getcalltab email-tab" data-class="cs-emailTab">Email</div>
+        <div class="getback-policy-tab getcalltab policy-tab" data-class="cs-polTab">Policy No</div>
     </div>
 
 
     <div class="email-bdate-btn-wrapper">
         <div class="email-date-wrapper">
             <div class="email-wrapper">
-                <label for="" class="policylabel"> Email ID</label>
+                <label for="" class="policylabel  cs-emailTab cs-tabs-none" id="emailTab"> Email ID</label>
+                <label for="" class="policylabel dsp-none cs-mobTab cs-tabs-none" id="mobileTab" >Mobile No</label>
+                <label for="" class="policylabel dsp-none cs-polTab cs-tabs-none"id="policyTab" >Policy No</label>
+                
                 <div class="input_wrapper">
-                    <input type="text" class="policy-email" placeholder="johndoe@gmail.com" id="myInput" />
+                    <input type="text" class="policy-email email-id  cs-emailTab cs-tabs-none" placeholder="johndoe@gmail.com" id="emailInput" />
+                    <input type="text" class="policy-email mobile-no dsp-none cs-mobTab cs-tabs-none" placeholder="88888-67633" id="mobileInput" />
+                    <input type="text" class="policy-email policy-no dsp-none cs-polTab cs-tabs-none" placeholder="234798237" id="policyInput" />
                     <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.png" alt="right-icon-placeholder" class="right-icon-place">
                 </div>
             </div>
