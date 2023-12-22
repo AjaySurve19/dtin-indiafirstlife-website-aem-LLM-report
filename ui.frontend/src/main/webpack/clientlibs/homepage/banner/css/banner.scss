@@ -22,8 +22,12 @@
         //     flex-direction: column;
         // }
         @include tab {
-            gap: 16px;
+            gap: 0px;
             flex-direction: column;
+        }
+
+        @include mobile {
+            gap: 16px;
         }
     }
 
@@ -45,6 +49,18 @@
         &-text {
             margin-bottom: 40px;
             margin-top: 32px;
+
+            .cmp-text {
+                @include tab {
+                    display: flex;
+                }
+
+                @include mobile {
+                    display: block;
+                }
+
+            }
+            
 
             @include mobile {
                 margin-top: 16px;
@@ -120,12 +136,14 @@
                 position: relative;
                 width: 48.4%;
 
-                // @include tab {
-                //     width: 100%;
-                // }
+
+                @include tab {
+                    min-height: 64px;
+                }
 
                 @include mobile {
                     width: 31.6%;
+                    min-height: initial;
                 }
 
                 // border-radius: 8px;
@@ -206,9 +224,9 @@
                             right: 16px;
                             top: 33%;
 
-                            @include tab {
-                                display: none;
-                            }
+                            // @include tab {
+                            //     display: none;
+                            // }
 
                             @include mobile {
                                 display: none;
