@@ -353,7 +353,7 @@
                 margin-top: 32px;
                 margin-bottom: 48px;
                 @include mobile{
-                    // margin-top: 24px;
+                    margin-top: 0;
                     margin-bottom: 12px;
                 }
 
@@ -608,6 +608,9 @@
                                 content: url('/content/dam/ifliwebsite/icons/play-button-mob.svg');
                                 top: 72px;
                                 left: 144px;
+                                width: 56px;
+                                width: 56px;
+                                display: block;
                             }
                         }
                     }
@@ -641,13 +644,13 @@
                         font-size: rem(12px);
                         font-style: normal;
                         font-weight: map-get($font-weights, medium);
-                        line-height: 12.8px;
+                        line-height: 13.92px;
                         margin-top: 8px;
                         @include mobile{
                             font-size: rem(12px);
                             font-style: normal;
                             font-weight: map-get($font-weights, regular);
-                            line-height: 13.92px;
+                            
                         }
                     }
 
