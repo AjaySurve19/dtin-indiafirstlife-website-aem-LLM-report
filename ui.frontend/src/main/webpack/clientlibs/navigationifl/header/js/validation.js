@@ -70,7 +70,8 @@ export var validationobj = {
     applicationNumber: applicationNoValidation,
     clientID: clientIDValidation,
     onlyAlpha: onlyAlphaValidation,
-    alphanumberic:alphanumberic
+    alphanumberic: alphanumberic,
+    emailaddressValidation: emailaddressValidation
 };
 
 // name validation
@@ -485,6 +486,38 @@ function alphanumberic(event) {
         fvc.classList.add("valid");
     } 
 }
+
+//email address
+function emailaddressValidation(event) {
+    //GET ALL ELEMENTS
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+    //
+    if (currentValue !== "") {
+      //var pattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+  
+      // var pattern = /^([a-zA-Z])+([a-zA-Z0-9_.+-])+\@(([a-zA-Z])+\.+?(com|co|in|org|net|edu|info|gov|vekomy))\.?(in|org|net|edu|info|gov)?$/;
+      //var pattern = /^([a-zA-Z])+([a-zA-Z0-9_.-])+\@(([a-zA-Z]+\.)?(com|co|in|org|net|edu|info|gov|vekomy))\.?(in|org|net|edu|info|gov)?$/;
+      var pattern = /^[\w-\.]+@([A-Za-z-]+\.)+[A-Za-z-]{2,4}$/g;
+  
+      if (!pattern.test(currentValue)) {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Please enter valid e-mail id");
+        fvc.classList.remove("valid");
+      } else {
+        $(currentElement).find(".error-txt").text("");
+        $(currentElement).find(".error-txt").removeClass("d-block");
+        fvc.classList.add("valid");
+      }
+    } else {
+      $(currentElement).find(".error-txt").addClass("d-block");
+      $(currentElement).find(".error-txt").text("Please enter valid e-mail id");
+      fvc.classList.remove("valid");
+    }
+  }
+  
 function returnValidationElements(a) {
     var b = a.currentTarget.closest(".form-group,.input_wrapper") || a.currentTarget.parentElement
         , c = a.currentTarget.value;

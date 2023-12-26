@@ -18,19 +18,28 @@ var currentlyDragged = null;
 let handleMethod = null;
 
 function handleMouseMove(event) {
-    if (currentlyDragged) {
-        updateSlider(event);
+    if (event.target.classList.contains("slider")) {
+        if (currentlyDragged) {
+            updateSlider(event);
+        }
     }
 }
 
 function handleMouseUp(event) {
-    if (currentlyDragged) {
-        currentlyDragged = null;
-        window.removeEventListener('mousemove', handleMouseMove, false);
-
-        // Play from the updated currentTime after releasing the progress bar
-        player.currentTime = player.duration * getCoefficient(event);
-        player.play();
+    if (event.target.classList.contains("slider")) {
+        if (currentlyDragged) {
+            currentlyDragged = null;
+            window.removeEventListener('mousemove', handleMouseMove, false);
+        
+            // Play from the updated currentTime after releasing the progress bar
+            player.currentTime = player.duration * getCoefficient(event);
+            if (player.currentTime == 0) {
+                playpauseBtn.querySelector(".pause").style.display = 'none';
+                playpauseBtn.querySelector(".play").style.display = 'block';
+            }
+            player.play();
+        
+        }
     }
 }
 
@@ -50,16 +59,60 @@ player.addEventListener('volumechange', updateVolume);
 player.addEventListener('loadedmetadata', () => {
     totalTime.textContent = formatTime(player.duration);
 });
+// Modify the changeVolume function to handle volume changes based on the vertical direction
+function changeVolume(event) {
+    if (inRange(event)) {
+        let slider = getRangeBox(event);
+        let rect = slider.getBoundingClientRect();
+        let offsetY = event.clientY - rect.top;
+        let height = slider.clientHeight;
+        let volume = 1 - offsetY / height;
+
+        // Ensure the volume is within the valid range (0 to 1)
+        player.volume = Math.max(0, Math.min(volume, 1));
+    }
+}
+// Add an event listener for the volume slider to update the volume level when clicked
+volumeControls.addEventListener('click', (event) => {
+    if (inRange(event)) {
+        changeVolume(event);
+        updateVolumeDisplay(); // Update the volume slider display after clicking
+    }
+});
+
+
 player.addEventListener('canplay', makePlay);
 player.addEventListener('ended', function () {
+
     playPause.attributes.d.value = "M18 12L0 24V0";
     player.currentTime = 0;
 });
 
+
 volumeBtn.addEventListener('click', () => {
     volumeBtn.classList.toggle('open');
     volumeControls.classList.toggle('hidden');
-});
+    // if (volumeBtn.classList.contains('open')) {
+    //     // Mute the audio
+    //     player.muted = true;
+    // } else {
+    //     // Unmute the audio
+    //     player.muted = false;
+    // }
+
+    // // Update the volume slider display based on the muted state
+    // updateVolumeDisplay();
+})
+// Add this function to update the volume slider display based on the muted state
+function updateVolumeDisplay() {
+    if (player.muted) {
+        // Audio is muted, display volume slider
+        volumeProgress.style.height = '0%'; // You may want to set this to the last known volume before muting
+    } else {
+        // Audio is not muted, display volume level
+        volumeProgress.style.height = player.volume * 100 + '%';
+    }
+}
 
 sliders.addEventListener('click', function (e) {
     updateSlider(e);
@@ -70,7 +123,12 @@ function updateSlider(event) {
     var mouseX = event.clientX - progressBarRect.left;
     var percentage = mouseX / progressBarRect.width;
 
-    progress.style.width = percentage * 100 + '%';
+    if ((percentage * 100) > 100) {
+        progress.style.width = 100 + '%';
+    } else { 
+        progress.style.width = percentage * 100 + '%';
+    }
+   
     
     var newTime = player.duration * percentage;
     currentTime.textContent = formatTime(newTime);
@@ -83,9 +141,12 @@ function updateSlider(event) {
         player.currentTime = newTime;
    // }
 
-    if (player.currentTime == player.duration) { 
+    if (player.currentTime == 0) {
         playpauseBtn.querySelector(".pause").style.display = 'none';
         playpauseBtn.querySelector(".play").style.display = 'block';
+    } else { 
+        playpauseBtn.querySelector(".pause").style.display = 'block';
+        playpauseBtn.querySelector(".play").style.display = 'none';
     }
     // Resume playback if the video was initially playing
    // if (!wasPaused) {
@@ -93,8 +154,6 @@ function updateSlider(event) {
     //}
 }
 
-
-// directionAware();
 
 function isDraggable(el) {
     let canDrag = false;
@@ -125,9 +184,15 @@ function inRange(event) {
 function updateProgress() {
     var current = player.currentTime;
     var percent = (current / player.duration) * 100;
-    progress.style.width = percent + '%';
-
+   
+    if (percent < 100) { 
+        progress.style.width = percent + '%';
+    }
     currentTime.textContent = formatTime(current);
+    if (player.currentTime == player.duration) {
+        playpauseBtn.querySelector(".pause").style.display = 'none';
+        playpauseBtn.querySelector(".play").style.display = 'block';
+    }
 }
 
 function updateVolume() {
@@ -176,11 +241,6 @@ function rewind(event) {
     }
 }
 
-function changeVolume(event) {
-    if (inRange(event)) {
-        player.volume = getCoefficient(event);
-    }
-}
 
 function formatTime(time) {
     var min = Math.floor(time / 60);
