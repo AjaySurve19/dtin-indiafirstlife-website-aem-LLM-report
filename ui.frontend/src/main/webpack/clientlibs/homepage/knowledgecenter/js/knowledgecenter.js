@@ -3,7 +3,7 @@ $(document).ready(function () {
     $(".kldc-body").slick({
       arrows: false,
       autoplay: false,
-      slidesToShow: 1.20,
+      slidesToShow: 1.3,
       slidesToScroll: 1,
       infinite: false
     });
