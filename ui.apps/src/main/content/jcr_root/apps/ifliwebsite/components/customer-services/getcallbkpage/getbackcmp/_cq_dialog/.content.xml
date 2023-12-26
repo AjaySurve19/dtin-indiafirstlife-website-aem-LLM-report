@@ -11,46 +11,123 @@
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="granite/ui/components/coral/foundation/container">
                 <items jcr:primaryType="nt:unstructured">
-                    <firstname
+                    <firsttab
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="Full Name"
-                        name="./firstname"/>
-                    <fulladdress
+                        fieldLabel="firsttab"
+                        name="./firsttab"/>
+                    <secondtab
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="Full Address"
-                        name="./fulladdress"/>
-                    <policynumber
+                        fieldLabel="secondtab"
+                        name="./secondtab"/>
+                    <thirdtab
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="Policy Number"
-                        name="./policyNumber"/>
-                    <contactnumber
+                        fieldLabel="thirdtab"
+                        name="./thirdtab"/>
+                    <emaillabel
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="Contact Number"
-                        name="./contactnumber"/>
-                    <fullnameplaceholder
+                        fieldLabel="emaillabel"
+                        name="./emaillabel"/>
+                    <emaillvalue
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="full name placeholder"
-                        name="./fullnameplaceholder"/>
-                    <fulladdressplaceholder
+                        fieldLabel="emailvalue"
+                        name="./emailvalue"/>
+                    <mobilelabel
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="full address placeholder"
-                        name="./fulladdressplaceholder"/>
-                    <policyplaceholder
+                        fieldLabel="mobilelabel"
+                        name="./mobilelabel"/>
+                    <mobilevalue
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="policy place holder"
-                        name="./policyplaceholder"/>
-                    <contactplaceholder
+                        fieldLabel="mobile value"
+                        name="./mobilevalue"/>
+                    <policylabel
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="contact placeholder"
-                        name="./contactplaceholder"/>
+                        fieldLabel="policy label"
+                        name="./policylabel"/>
+                    <policyvalue
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="policy value "
+                        name="./policyvalue"/>
+                    <dateofbirthlabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Date Of Birth Label"
+                        name="./dateofbirthlabel"/>
+                    <fetchdetailsbtn
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="fetch Details Button"
+                        name="./fetchdetailsbtn"/>
+                    <reasonforcallbacklabeltext
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="reason for call back label text"
+                        name="./reasonforcallbacklabeltext"/>
+                    <dropdownmultissection
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="select concern category Multifield"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true">
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            name="./concernmulti">
+                            <items jcr:primaryType="nt:unstructured">
+                                <column
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <concerndropdownlabel
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldDescription="Category label"
+                                            fieldLabel="Category label"
+                                            name="./concerndropdownlabel"/>
+                                        <concerndropdown
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldDescription="Category Value "
+                                            fieldLabel="Category Value"
+                                            name="./concerndropdownvalue"/>
+                                    </items>
+                                </column>
+                            </items>
+                        </field>
+                    </dropdownmultissection>
+
+                      <feedbackcategory
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Feedbackcategory Label"
+                        name="./feedbackcategorylabel"/> 
+                        <feedbackcomment
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Feedbackcategory comment"
+                        name="./feedbackcategorycomment"/>
+                         <feedbackcheckbox
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Feedbackcategory checkbox text"
+                        name="./feedbackcheckboxtxt"/>       
+                    <getacallbackbtn
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Get Call Back Button"
+                        name="./getbackbtn"/>
+                    <bookslotbtn
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Book a SLot Btn"
+                        name="./bookslotbtn"/>
                 </items>
             </column>
         </items>

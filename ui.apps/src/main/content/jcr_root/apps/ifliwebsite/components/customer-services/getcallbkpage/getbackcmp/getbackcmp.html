@@ -1,61 +1,42 @@
 <div class="getcallback-container">
-
-    <!-- <div class="right-back-container">
-        <label class="fullname-txt" for="">${properties.firstname}</label>
-        <input class="first-name-ip" type="text" placeholder="${properties.fullnameplaceholder}">
-        <label class="fullname-txt" for="">${properties.fulladdress}</label>
-        <input class="first-name-ip mail-input" type="text" placeholder="${properties.fulladdressplaceholder}">
-      
-            <label class="fullname-txt" for="">${properties.policyNumber}</label>
-            <input class="first-name-ip" type="text" placeholder="${properties.policyplaceholder}">
-        
-            <label class="fullname-txt" for="">${properties.contactnumber}</label>
-            <input class="first-name-ip" type="text" placeholder="${properties.contactplaceholder}">
-      
-    
-        <button class="getback-submit-btn">Submit</button>
-
-
-
-
-    </div>
-    <div class="left-cback-container">
-        <img class="getback-banner" src="/content/dam/ifliwebsite/customer-services/res.png" alt="">
-    
-        </div> -->
-
-
     <div class="getcalltabs">
-        <div class="getback-mobile-tab getcalltab mobile-tab" data-class="cs-mobTab">Mobile</div>
-        <div class="getback-email-tab getcalltab email-tab" data-class="cs-emailTab">Email</div>
-        <div class="getback-policy-tab getcalltab policy-tab" data-class="cs-polTab">Policy No</div>
+        <div class="getback-mobile-tab getcalltab mobile-tab" data-class="cs-mobTab">${properties.firsttab}</div>
+        <div class="getback-email-tab getcalltab email-tab" data-class="cs-emailTab">${properties.secondtab}</div>
+        <div class="getback-policy-tab getcalltab policy-tab" data-class="cs-polTab">${properties.thirdtab}</div>
     </div>
-
 
     <div class="email-bdate-btn-wrapper">
         <div class="email-date-wrapper">
             <div class="email-wrapper">
-                <label for="" class="policylabel  cs-emailTab cs-tabs-none" id="emailTab"> Email ID</label>
-                <label for="" class="policylabel dsp-none cs-mobTab cs-tabs-none" id="mobileTab" >Mobile No</label>
-                <label for="" class="policylabel dsp-none cs-polTab cs-tabs-none"id="policyTab" >Policy No</label>
-                
+                <label for="emailInput" data-sly-test="${properties.emaillabel}" class="policylabel  cs-emailTab cs-tabs-none" id="emailTab">
+                    ${properties.emaillabel}</label>
+                <label for="mobileInput"  data-sly-test="${properties.emaillabel}" class="policylabel dsp-none cs-mobTab cs-tabs-none"
+                    id="mobileTab">${properties.emaillabel}</label>
+                <label for="policyInput" class="policylabel dsp-none cs-polTab cs-tabs-none"
+                    id="policyTab">${properties.policylabel}</label>
+
                 <div class="input_wrapper">
-                    <input type="text" class="policy-email email-id  cs-emailTab cs-tabs-none" placeholder="johndoe@gmail.com" id="emailInput" />
-                    <input type="text" class="policy-email mobile-no dsp-none cs-mobTab cs-tabs-none" placeholder="88888-67633" id="mobileInput" />
-                    <input type="text" class="policy-email policy-no dsp-none cs-polTab cs-tabs-none" placeholder="234798237" id="policyInput" />
-                    <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.png" alt="right-icon-placeholder" class="right-icon-place">
+                    <input type="text"  class="policy-email email-id  cs-emailTab cs-tabs-none"
+                        placeholder="${properties.emailvalue}" id="emailInput" />
+                    <input type="text"  class="policy-email mobile-no dsp-none cs-mobTab cs-tabs-none"
+                        placeholder="${properties.mobilevalue}" id="mobileInput" />
+                    <input type="text"  class="policy-email policy-no dsp-none cs-polTab cs-tabs-none"
+                        placeholder="${properties.policyvalue}" id="policyInput" />
+                    <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.png" alt="right-icon-placeholder"
+                        class="right-icon-place">
                 </div>
             </div>
         </div>
         <div class="bdate-wrapper">
-            <label for="" class="policy-dateofbirth">Enter Date of Birth</label>
+            <label for="" class="policy-dateofbirth">${properties.dateofbirthlabel}</label>
             <div class="calender-wrapper">
-                <input class="calender-input" type="text" value="05/08/2023">
-                <img src="/content/dam/ifliwebsite/icons/policy-cal-img.png" alt="policy calender img" class="policy-cal-img">
-               
+                <input class="calender-input"  id="cal-inp" type="text" value="05/08/2023" >
+                <!-- <img src="/content/dam/ifliwebsite/icons/policy-cal-img.png" alt="policy calender img"
+                    class="policy-cal-img"> -->
+
             </div>
         </div>
-        <button class="fetch-details-btn">Fetch Details</button>
+        <button class="fetch-details-btn">${properties.fetchdetailsbtn}</button>
     </div>
 
     <div class="your-details-container">
@@ -89,27 +70,51 @@
     </div>
 
     <div class="select-btns-wrapper">
-        <label for="" class="reason-for-label"> Reason for Call back</label>
-        <!-- <select name="" id="" class="select-concern-catergory">
-            <option value=""> Select Concern Category</option>
-            <option value="" class="category-options">option 1</option>
-            <option value="">option 2</option>
-        </select> -->
+        <label for="" class="reason-for-label">${properties.reasonforcallbacklabeltext}</label>
         <div class="dropdown_container select-concern-catergory">
             <div class="dropdown_wrap">
-                <p class="selectedText "> Select Concern Category</p>
+                <sly data-sly-list.item="${resource.children}">
+                    <sly data-sly-test="${item.name=='concernmulti'}">
+                        <sly data-sly-list.card="${item.children}">
+                            <sly data-sly-test="${cardList.count==1}">
+                                <p class="selectedText ">${card.concerndropdownlabel}</p>
+                            </sly>
+                        </sly>
+                    </sly>
+                </sly>
                 <ul class="dropdown-content dsp-none">
-                    <li data-value="english"><a>select 1</a></li>
-                    <li data-value="hindi"><a>select 2</a></li>
-                   
+                    <sly data-sly-list.item="${resource.children}">
+                        <sly data-sly-test="${item.name=='concernmulti'}">
+                            <sly data-sly-list.card="${item.children}">
+                                <li data-value="${card.concerndropdownvalue}"><a>${card.concerndropdownvalue}</a></li>
+                                <!-- <li data-value="hindi"><a>select 2</a></li> -->
+                            </sly>
+                        </sly>
+                    </sly>
                 </ul>
             </div>
         </div>
     </div>
+     <!-- feedback section  -->
+     <div class="feedback-section">
+        <p class="feedback-title">${properties.feedbackcategorylabel}</p>
+        <div class="comment-wrapper">
+            
+            <input type="textarea"  class="feedback-comment"  placeholder="${properties.feedbackcategorycomment}">
+        </div>
+       
+    </div>
+    <form action="" class="feedback-check">
+        <input type="checkbox" id="vehicle1" class="feeback-checkbox" name="vehicle1" value="">
+        <label for="feed" class="feedback-text">${properties.feedbackcheckboxtxt}</label><br>
+    </form>
+
+    <!-- feedback section end  -->
 
     <div class="getcall-bookslot-wrapper">
-        <button class="get-call-btn">Get a call back</button>
-        <button class="book-time-btn">Book a slot</button>
-
+        <button class="get-call-btn">${properties.getbackbtn}</button>
+        <button class="book-time-btn">${properties.bookslotbtn}</button>
     </div>
+
+   
 </div>
