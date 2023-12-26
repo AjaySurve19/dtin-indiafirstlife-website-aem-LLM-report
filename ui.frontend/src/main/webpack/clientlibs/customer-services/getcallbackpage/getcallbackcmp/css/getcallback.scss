@@ -39,12 +39,13 @@
                 display: flex;
                 gap: 8px;
                 margin: 32px 0px;
-               @include mobile{
-                padding-left: 8px;
-                padding-right: 8px;
-                margin: 24px 0px;
 
-               }
+                @include mobile {
+                    padding-left: 8px;
+                    padding-right: 8px;
+                    margin: 24px 0px;
+
+                }
 
                 .getcalltab {
                     border-radius: 8px;
@@ -61,7 +62,8 @@
                     line-height: 14px;
                     letter-spacing: -0.2px;
                     cursor: pointer;
-                    @include mobile{
+
+                    @include mobile {
                         min-width: 104px;
                         width: 100%;
                         justify-content: space-around;
@@ -72,14 +74,16 @@
             .email-bdate-btn-wrapper {
                 display: flex;
                 gap: 16px;
-                @include mobile{
+
+                @include mobile {
                     display: block;
                 }
 
                 .email-date-wrapper {
                     width: 34.7%;
                     gap: 8px;
-                    @include mobile{
+
+                    @include mobile {
                         width: 100%;
                     }
 
@@ -103,7 +107,7 @@
                             align-items: center;
                             position: relative;
 
-                           
+
 
                             .policy-email {
                                 height: 44px;
@@ -130,17 +134,18 @@
 
                                 }
                             }
+
                             .right-icon-place {
-                               // content: url("/content/dam/ifliwebsite/icons/right-icon-placeholder.png");
+                                // content: url("/content/dam/ifliwebsite/icons/right-icon-placeholder.png");
                                 height: 24px;
                                 width: 24px;
-                              
+
                                 position: absolute;
                                 right: 2%;
                                 margin-left: 8px;
                                 display: none;
                                 cursor: pointer;
-                              
+
 
                             }
                         }
@@ -151,9 +156,10 @@
                     display: flex;
                     flex-direction: column;
                     gap: 8px;
-                   
+
                     width: 34.7%;
-                    @include mobile{
+
+                    @include mobile {
                         width: 100%;
                         margin-top: 24px;
                     }
@@ -168,7 +174,8 @@
 
 
                     }
-                    .calender-wrapper{
+
+                    .calender-wrapper {
                         height: 44px;
                         border-radius: 8px;
                         border: 1px solid var(--Grays-Gray-100, #DEDCDD);
@@ -177,37 +184,44 @@
                         display: flex;
                         align-items: center;
                         position: relative;
+                        cursor: pointer;
+                        &::after{
+                            content: url("/content/dam/ifliwebsite/icons/policy-cal-img.png");
+                            display: block;
+                            height: 24px;
+                            width: 24px;
+                            position: absolute;
+                            right: 2%;
+                            margin-left: 8px;
+                            }
 
-                      
 
-                        .calender-input{
-                        
-                        color: var(--Grays-Black, #221F20);
-                        font-family:$gotham-pro;
-                        font-size: rem(14px);
-                        font-weight: map-get($font-weights, medium);
-                        line-height: 16.24px;
-                        letter-spacing: -0.2px;
+
+                        .calender-input {
+
+                            color: var(--Grays-Black, #221F20);
+                            font-family: $gotham-pro;
+                            font-size: rem(14px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 16.24px;
+                            letter-spacing: -0.2px;
+                            width: 100%;
+                          
+
+                          
                         }
-                        .policy-cal-img {
-                            // content: url("/content/dam/ifliwebsite/icons/policy-cal-img.png");
-                             height: 24px;
-                             width: 24px;
-                            
-                             position: absolute;
-                             right: 2%;
-                             margin-left: 8px;
- 
-                         }
+
+                
                     }
 
                 }
-                .fetch-details-btn{
+
+                .fetch-details-btn {
                     width: 28.2%;
                     height: 48px;
                     padding: 14px 24px;
                     color: var(--Flowkit-White, #FFF);
-                    font-family:$gotham-pro;
+                    font-family: $gotham-pro;
                     font-size: rem(16px);
                     font-weight: map-get($font-weights, medium);
                     line-height: 18.56px;
@@ -216,7 +230,8 @@
                     border: none;
                     align-self: flex-end;
                     cursor: pointer;
-                    @include mobile{
+
+                    @include mobile {
                         width: 100%;
                         margin-top: 24px;
                         margin-bottom: 24px;
@@ -224,7 +239,7 @@
                 }
             }
 
-            .your-details-container{
+            .your-details-container {
                 padding: 16px;
                 margin: 24px 0px;
                 display: flex;
@@ -232,13 +247,15 @@
                 gap: 24px;
                 border-radius: 8px;
                 background: var(--Grays-Gray-50, #F4F3F4);
-                @include mobile{
-                margin: 16px 0px;
-                display: block;
 
-                    
+                @include mobile {
+                    margin: 16px 0px;
+                    display: block;
+
+
                 }
-                .your-details-label{
+
+                .your-details-label {
                     color: var(--Grays-Gray-600, #757172);
                     font-family: $gotham-pro;
                     font-size: rem(12px);
@@ -246,26 +263,32 @@
                     line-height: 19.2px;
                     text-transform: uppercase;
                 }
-                .your-details-data{
+
+                .your-details-data {
                     display: flex;
-                    @include mobile{
+
+                    @include mobile {
                         display: block;
                     }
-                    .policy-no-wrapper{
+
+                    .policy-no-wrapper {
                         width: 20.6%;
-                        @include mobile{
+
+                        @include mobile {
                             width: 100%;
                             margin-top: 24px;
                         }
-                        .policy-no-label{
+
+                        .policy-no-label {
                             color: var(--Grays-Black, #221F20);
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-weight: map-get($font-weights, regular);
-                            line-height:22.4px;
-                            
+                            line-height: 22.4px;
+
                         }
-                        .policy-no-value{
+
+                        .policy-no-value {
                             color: var(--Grays-Black, #221F20);
                             font-family: $gotham-pro;
                             font-size: rem(14px);
@@ -274,32 +297,40 @@
                             margin-top: 8px;
                         }
                     }
-                    .policy-planname-wrapper{
+
+                    .policy-planname-wrapper {
                         width: 30.8%;
-                        @include mobile{
+
+                        @include mobile {
                             width: 100%;
                             margin-top: 24px;
                         }
 
                     }
-                    .policy-holder-wrapper{
+
+                    .policy-holder-wrapper {
                         width: 16.2%;
-                        @include mobile{
+
+                        @include mobile {
                             width: 100%;
                             margin-top: 24px;
                         }
 
                     }
-                    .policy-Mobile-wrapper{
+
+                    .policy-Mobile-wrapper {
                         width: 16.2%;
-                        @include mobile{
+
+                        @include mobile {
                             width: 100%;
                             margin-top: 24px;
                         }
                     }
-                    .policy-email-idwrapper{
+
+                    .policy-email-idwrapper {
                         width: 16.2%;
-                        @include mobile{
+
+                        @include mobile {
                             width: 100%;
                             margin-top: 24px;
                         }
@@ -310,45 +341,49 @@
 
 
 
-            .select-btns-wrapper{
+            .select-btns-wrapper {
                 display: flex;
                 flex-direction: column;
-                .reason-for-label{
+
+                .reason-for-label {
                     color: var(--Grays-Black, #221F20);
-                        font-family: $gotham-pro;
-                        font-size: rem(14px);
-                        font-weight: map-get($font-weights, regular);
-                        line-height: 19.6px;
-                        letter-spacing: -0.2px;
-                        margin-bottom: 8px;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 19.6px;
+                    letter-spacing: -0.2px;
+                    margin-bottom: 8px;
                 }
-                .dropdown_container{
+
+                .dropdown_container {
                     justify-content: left;
 
-                    
-                    &::after{
+
+                    &::after {
                         position: absolute;
                         right: 0;
                         height: 24px;
                         width: 24px;
-                        margin-right: 16px; 
-                }
-                li{
-                    padding: 8px 16px;
-                    height: 48px;
-                    display: flex;
-                    align-items: center;
-                    font-size: rem(16px);
-                    line-height: 25.6px;
-                    letter-spacing: -0.3px;
-                    font-weight: map-get($font-weights, regular);
+                        margin-right: 16px;
+                    }
 
-                    &:hover{
-                        background: var(--Brand-orange-Orange-50, #FFEFE4);
+                    li {
+                        padding: 8px 16px;
+                        height: 48px;
+                        display: flex;
+                        align-items: center;
+                        font-size: rem(16px);
+                        line-height: 25.6px;
+                        letter-spacing: -0.3px;
+                        font-weight: map-get($font-weights, regular);
+
+                        &:hover {
+                            background: var(--Brand-orange-Orange-50, #FFEFE4);
+                        }
                     }
                 }
-                }
-                .select-concern-catergory{
+
+                .select-concern-catergory {
                     border-radius: 8px;
                     // border: 1px solid var(--Grays-Gray-100, #DEDCDD);
                     background: var(--Grays-White, #FFF);
@@ -358,46 +393,60 @@
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-weight: map-get($font-weights, medium);
-                    line-height:16.24px;
+                    line-height: 16.24px;
                     letter-spacing: -0.2px;
                     height: 44px;
-                    @include mobile{
+
+                    @include mobile {
                         width: 100%;
                     }
-                    .dropdown_wrap{
+
+                    .dropdown_wrap {
 
                         .selectedText {
-                           text-align: left;
-                          
+                            text-align: left;
+
 
 
 
                         }
+                        .dropdown-content{
+                            
+                            //   &:active{
+                            //     background: #FFEFE4;
+                            //   }
+                              .active{
+                                background: #FFEFE4;
+                              }
+                            
+                        }
                     }
 
-                    .category-options{
-                            color: var(--Grays-Black, #221F20);
-                            font-family: $gotham-pro;
-                            font-size: rem(14px);
-                            font-weight: map-get($font-weights, medium);
-                            line-height:16.24px;
-                            letter-spacing: -0.2px;
-                           
+                    .category-options {
+                        color: var(--Grays-Black, #221F20);
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 16.24px;
+                        letter-spacing: -0.2px;
+
 
                     }
 
                 }
             }
-            .getcall-bookslot-wrapper{
+
+            .getcall-bookslot-wrapper {
                 display: flex;
                 gap: 16px;
                 margin-top: 32px;
-                @include mobile{
+
+                @include mobile {
                     margin-bottom: 24px;
                 }
-                
-                
-                .get-call-btn{
+
+
+                .get-call-btn {
                     border: none;
                     width: 251px;
                     height: 48px;
@@ -406,17 +455,19 @@
                     font-family: $gotham-pro;
                     font-size: rem(16px);
                     font-weight: map-get($font-weights, medium);
-                    line-height:18.56px;
+                    line-height: 18.56px;
                     border-radius: 100px;
                     background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
                     cursor: pointer;
-                    @include mobile{
+
+                    @include mobile {
                         padding: 12px 24px;
                         font-size: rem(14px);
                     }
                 }
-                .book-time-btn{
-                   
+
+                .book-time-btn {
+
                     border-radius: 100px;
                     border: 0.4px solid var(--Grays-Gray-600, #757172);
                     color: var(--Brand-Dark-Blue-Dark-Blue-1000, #1C2945);
@@ -428,14 +479,86 @@
                     width: 251px;
                     height: 48px;
                     cursor: pointer;
-                    @include mobile{
+
+                    @include mobile {
                         padding: 12px 24px;
                         font-size: rem(14px);
                     }
 
                 }
             }
-            
+
+            .feedback-section {
+                margin: 32px 0px;
+
+                .feedback-title {
+                    color: var(--Grays-Black, #221F20);
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 19.6px;
+                    letter-spacing: -0.2px;
+                    margin-bottom: 8px;
+                }
+                
+                .comment-wrapper{
+                    
+                   
+
+                    .feedback-comment{
+                        padding: 10px 12px;
+                        border-radius: 8px;
+                        min-height: 132px;
+                        width: 100%;
+                        border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                        display: flex;
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 16.24px;
+                        letter-spacing: -0.2px;
+                        &::placeholder{
+                           
+                            // align-items: flex-start;
+                           
+                        }
+    
+                    }
+                }
+               
+
+              
+
+
+
+            }
+            .feedback-check {
+                margin: 32px 0px;
+                display: flex;
+                gap: 12px;
+                align-items: center;
+                .feeback-checkbox{
+                    border-radius: 4px;
+                    background: var(--Brand-Light-Blue-Light-Blue-500, #258EC9);
+                    height: 24px;
+                    width: 24px;
+                }
+                .feedback-text{
+                    color: var(--Grays-Black, #221F20);
+                    font-family:$gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: 400;
+                    line-height:25.6px;
+                    letter-spacing: -0.3px;
+                    width: 100%;
+                    @include mobile{
+                        width: 85%;
+                    }
+
+                }
+              
+            }
+
         }
     }
 }

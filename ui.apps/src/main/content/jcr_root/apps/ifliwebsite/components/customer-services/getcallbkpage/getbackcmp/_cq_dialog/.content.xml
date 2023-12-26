@@ -66,6 +66,11 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="fetch Details Button"
                         name="./fetchdetailsbtn"/>
+                    <reasonforcallbacklabeltext
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="reason for call back label text"
+                        name="./reasonforcallbacklabeltext"/>
                     <dropdownmultissection
                         jcr:primaryType="nt:unstructured"
                         jcr:title="select concern category Multifield"
@@ -97,6 +102,22 @@
                             </items>
                         </field>
                     </dropdownmultissection>
+
+                      <feedbackcategory
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Feedbackcategory Label"
+                        name="./feedbackcategorylabel"/> 
+                        <feedbackcomment
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Feedbackcategory comment"
+                        name="./feedbackcategorycomment"/>
+                         <feedbackcheckbox
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Feedbackcategory checkbox text"
+                        name="./feedbackcheckboxtxt"/>       
                     <getacallbackbtn
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"

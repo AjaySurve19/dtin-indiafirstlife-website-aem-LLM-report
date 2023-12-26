@@ -8,19 +8,19 @@
     <div class="email-bdate-btn-wrapper">
         <div class="email-date-wrapper">
             <div class="email-wrapper">
-                <label for="" class="policylabel  cs-emailTab cs-tabs-none" id="emailTab">
+                <label for="emailInput" data-sly-test="${properties.emaillabel}" class="policylabel  cs-emailTab cs-tabs-none" id="emailTab">
                     ${properties.emaillabel}</label>
-                <label for="" class="policylabel dsp-none cs-mobTab cs-tabs-none"
-                    id="mobileTab">${properties.mobilelabel}</label>
-                <label for="" class="policylabel dsp-none cs-polTab cs-tabs-none"
+                <label for="mobileInput"  data-sly-test="${properties.emaillabel}" class="policylabel dsp-none cs-mobTab cs-tabs-none"
+                    id="mobileTab">${properties.emaillabel}</label>
+                <label for="policyInput" class="policylabel dsp-none cs-polTab cs-tabs-none"
                     id="policyTab">${properties.policylabel}</label>
 
                 <div class="input_wrapper">
-                    <input type="text" class="policy-email email-id  cs-emailTab cs-tabs-none"
+                    <input type="text"  class="policy-email email-id  cs-emailTab cs-tabs-none"
                         placeholder="${properties.emailvalue}" id="emailInput" />
-                    <input type="text" class="policy-email mobile-no dsp-none cs-mobTab cs-tabs-none"
+                    <input type="text"  class="policy-email mobile-no dsp-none cs-mobTab cs-tabs-none"
                         placeholder="${properties.mobilevalue}" id="mobileInput" />
-                    <input type="text" class="policy-email policy-no dsp-none cs-polTab cs-tabs-none"
+                    <input type="text"  class="policy-email policy-no dsp-none cs-polTab cs-tabs-none"
                         placeholder="${properties.policyvalue}" id="policyInput" />
                     <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.png" alt="right-icon-placeholder"
                         class="right-icon-place">
@@ -30,9 +30,9 @@
         <div class="bdate-wrapper">
             <label for="" class="policy-dateofbirth">${properties.dateofbirthlabel}</label>
             <div class="calender-wrapper">
-                <input class="calender-input" type="text" value="05/08/2023">
-                <img src="/content/dam/ifliwebsite/icons/policy-cal-img.png" alt="policy calender img"
-                    class="policy-cal-img">
+                <input class="calender-input"  id="cal-inp" type="text" value="05/08/2023" >
+                <!-- <img src="/content/dam/ifliwebsite/icons/policy-cal-img.png" alt="policy calender img"
+                    class="policy-cal-img"> -->
 
             </div>
         </div>
@@ -70,13 +70,7 @@
     </div>
 
     <div class="select-btns-wrapper">
-        <label for="" class="reason-for-label">${concernmulti.concerndropdownlabel}</label>
-        <!-- <select name="" id="" class="select-concern-catergory">
-            <option value=""> Select Concern Category</option>
-            <option value="" class="category-options">option 1</option>
-            <option value="">option 2</option>
-        </select> -->
-
+        <label for="" class="reason-for-label">${properties.reasonforcallbacklabeltext}</label>
         <div class="dropdown_container select-concern-catergory">
             <div class="dropdown_wrap">
                 <sly data-sly-list.item="${resource.children}">
@@ -101,11 +95,26 @@
             </div>
         </div>
     </div>
+     <!-- feedback section  -->
+     <div class="feedback-section">
+        <p class="feedback-title">${properties.feedbackcategorylabel}</p>
+        <div class="comment-wrapper">
+            
+            <input type="textarea"  class="feedback-comment"  placeholder="${properties.feedbackcategorycomment}">
+        </div>
+       
+    </div>
+    <form action="" class="feedback-check">
+        <input type="checkbox" id="vehicle1" class="feeback-checkbox" name="vehicle1" value="">
+        <label for="feed" class="feedback-text">${properties.feedbackcheckboxtxt}</label><br>
+    </form>
 
+    <!-- feedback section end  -->
 
     <div class="getcall-bookslot-wrapper">
         <button class="get-call-btn">${properties.getbackbtn}</button>
-        <button class="book-time-btn">${properties.bookslot}</button>
-
+        <button class="book-time-btn">${properties.bookslotbtn}</button>
     </div>
+
+   
 </div>
