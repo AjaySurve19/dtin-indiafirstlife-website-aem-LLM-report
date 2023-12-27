@@ -1,0 +1,196 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.branch-locator {
+    margin: 40px 0px;
+    display: flex;
+    gap: 24px;
+
+    @include mobile {
+        flex-direction: column;
+        gap: unset;
+    }
+
+    .branchlocator-card::-webkit-scrollbar-thumb {
+        background: #EDF4FD;
+    }
+
+    .branchlocator-card::-webkit-scrollbar {
+        background: white;
+        width: 9px;
+    }
+
+
+    .slick-track {
+        margin-left: 11%;
+    }
+    .slick-list.draggable {
+        margin-right: -16px;
+    }
+
+    .slick-dots li {
+        height: 10px;
+        width: 10px;
+    }
+
+    .slick-dots li button {
+        height: 10px;
+        width: 10px;
+    }
+
+    .slick-dots li button:before {
+        background: #F26E10;
+        border-radius: 50%;
+        width: 10px;
+        height: 10px;
+    }
+
+    .branchlocator-card {
+        width: 35%;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        height: 698px;
+
+        @include mobile {
+            height: unset;
+            width: 100%;
+        }
+
+        .card {
+            display: flex;
+            padding: 16px 24px;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+            background: #FFF;
+            margin-right: 6px;
+
+            @include mobile {
+                width: 100%;
+                margin-right: 16px;
+            }
+
+            .inside-card {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+
+                .card-title {
+                    color: var(--Grays-Black, #221F20);
+                    font-family: $gotham-pro;
+                    font-size: rem(20px);
+                    font-style: normal;
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 21.6px;
+                }
+
+                .para {
+                    color: var(--Grays-Black, #221F20);
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-style: normal;
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 19.6px;
+                    letter-spacing: -0.2px;
+                }
+
+                .time-loction {
+                    width: 100%;
+
+                    .time-days {
+                        color: var(--Grays-Black, #221F20);
+                        font-family: $gotham-pro;
+                        font-size: rem(10px);
+                        font-style: normal;
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 11.6px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+
+                        .time-dist {
+                            font-weight: map-get($font-weights, medium);
+                            margin-right: 4px;
+                        }
+
+                        div:nth-child(1) {
+                            display: flex;
+                            gap: 4px;
+                            @include mobile {
+                                flex-direction: column;
+                            }
+                        }
+                        div:nth-child(2) {
+                            display: flex;
+                            align-items: center;
+                        }
+                    }
+                }
+
+                .phone-btn {
+                    display: flex;
+                    justify-content: space-between;
+                    width: 100%;
+
+                    .img-phone {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+
+                        span:nth-child(1) {
+                            img {
+                                width: 28p;
+                                height: 28px;
+                            }
+                        }
+
+                        span:nth-child(2) {
+                            p {
+                                color: var(--IFL-Dark-blue, #00427E);
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-style: normal;
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 16.24px;
+                                text-decoration-line: underline;
+                            }
+                        }
+                    }
+
+                    .btn {
+                        button {
+                            border: unset;
+
+                            img {
+                                height: 32px;
+                                height: 32px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .branchlocator-map {
+        width: 61%;
+        height: 100%;
+
+        @include mobile {
+            width: 100%;
+            margin-top: 13px;
+        }
+
+        iframe {
+            width: 100%;
+            @include mobile {
+                height: 375px;
+            }
+        }
+    }
+}
