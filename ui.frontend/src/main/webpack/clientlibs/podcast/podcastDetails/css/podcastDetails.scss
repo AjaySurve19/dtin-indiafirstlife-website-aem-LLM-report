@@ -4,7 +4,7 @@
 @import "../../../common/common-style/css/responsive";
 
 .podcast_details-wrapper {
-  padding: 32px 0 64px 0;
+  padding: 32px 0 0 0;
 
   @include mobile() {
     padding: 32px 16px;

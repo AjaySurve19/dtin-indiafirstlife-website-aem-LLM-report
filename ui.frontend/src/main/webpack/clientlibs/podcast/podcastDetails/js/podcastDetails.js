@@ -106,6 +106,32 @@ volumeBtn.addEventListener("dblclick", function () {
     }
            
 });
+
+var lastTapTime = 0;
+
+volumeBtn.addEventListener('touchend', function(event) {
+    var currentTime = new Date();
+    var timeDifference = currentTime - lastTapTime;
+    
+    if (timeDifference < 300 && timeDifference > 0) {
+        // Double tap detected
+        handleDoubleTap(event);
+        event.preventDefault(); // Prevent default behavior of the second tap
+    }
+    
+    lastTapTime = new Date();
+});
+
+function handleDoubleTap() {
+    if (player.muted == false) {
+        player.muted = true;
+        updateVolumeDisplay();
+    } else { 
+        player.muted = false;
+        updateVolumeDisplay();
+    }
+}
+
 // Add this function to update the volume slider display based on the muted state
 function updateVolumeDisplay() {
     if (player.muted==true) {
