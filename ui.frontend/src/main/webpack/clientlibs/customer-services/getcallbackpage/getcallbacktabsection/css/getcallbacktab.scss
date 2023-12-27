@@ -70,7 +70,7 @@
                             border: 1px solid var(--Grays-Gray-100, #DEDCDD);
                             background: var(--Grays-White, #FFF);
                             height: 44px;
-                            color: var(--Grays-Gray-500, #898587);
+                            color: var(--Grays-Gray-500, #221F20);
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-weight: map-get($font-weights, medium);
@@ -197,7 +197,7 @@
                             position: relative;
 
                             &::after{
-                                content: url("/content/dam/ifliwebsite/icons/policy-cal-img.png");
+                                content: url("/content/dam/ifliwebsite/icons/calender-img.svg");
                                 display: block;
                                 height: 24px;
                                 width: 24px;
