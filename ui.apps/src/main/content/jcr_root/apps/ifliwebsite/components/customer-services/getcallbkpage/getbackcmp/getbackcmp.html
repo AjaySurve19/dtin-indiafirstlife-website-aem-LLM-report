@@ -1,27 +1,49 @@
 <div class="getcallback-container">
+
     <div class="getcalltabs">
-        <div class="getback-mobile-tab getcalltab mobile-tab" data-class="cs-mobTab">${properties.firsttab}</div>
-        <div class="getback-email-tab getcalltab email-tab" data-class="cs-emailTab">${properties.secondtab}</div>
-        <div class="getback-policy-tab getcalltab policy-tab" data-class="cs-polTab">${properties.thirdtab}</div>
+        <sly data-sly-list.item="${resource.children}">
+            <sly data-sly-test="${item.name=='tabsmultifiled'}">
+                <sly data-sly-list.tabs="${item.children}">
+                    <div class="getback-mobile-tab getcalltab mobile-tab ${tabs.check?'cs-active':''}"
+                        data-class="cs-mobTab-${tabsList.count}">${tabs.multitab}</div>
+                    <!-- <div class="getback-email-tab getcalltab cs-active email-tab" data-class="cs-emailTab">${properties.secondtab}</div>
+        <div class="getback-policy-tab getcalltab policy-tab" data-class="cs-polTab">${properties.thirdtab}</div> -->
+
+                </sly>
+            </sly>
+        </sly>
     </div>
 
     <div class="email-bdate-btn-wrapper">
         <div class="email-date-wrapper">
             <div class="email-wrapper">
-                <label for="emailInput" data-sly-test="${properties.emaillabel}" class="policylabel  cs-emailTab cs-tabs-none" id="emailTab">
-                    ${properties.emaillabel}</label>
-                <label for="mobileInput"  data-sly-test="${properties.emaillabel}" class="policylabel dsp-none cs-mobTab cs-tabs-none"
+                <sly data-sly-list.item="${resource.children}">
+                    <sly data-sly-test="${item.name=='tabsmultifiled'}">
+                        <sly data-sly-list.tabs="${item.children}">
+                            <label for="emailInput-${tabsList.count}" data-sly-test="${tabs.labeltext}"
+                                class="policylabel cs-mobTab-${tabsList.count} cs-tabs-none ${tabs.check?'':'dsp-none'}"
+                                id="input-${tabsList.count}">${tabs.labeltext}</label>
+                        </sly>
+                    </sly>
+                </sly>
+                <!-- <label for="mobileInput"  data-sly-test="${properties.emaillabel}" class="policylabel dsp-none cs-mobTab cs-tabs-none"
                     id="mobileTab">${properties.emaillabel}</label>
                 <label for="policyInput" class="policylabel dsp-none cs-polTab cs-tabs-none"
-                    id="policyTab">${properties.policylabel}</label>
+                    id="policyTab">${properties.policylabel}</label> -->
 
                 <div class="input_wrapper">
-                    <input type="text"  class="policy-email email-id  cs-emailTab cs-tabs-none"
-                        placeholder="${properties.emailvalue}" id="emailInput" />
-                    <input type="text"  class="policy-email mobile-no dsp-none cs-mobTab cs-tabs-none"
+                    <sly data-sly-list.item="${resource.children}">
+                        <sly data-sly-test="${item.name=='tabsmultifiled'}">
+                            <sly data-sly-list.tabs="${item.children}">
+                                <input type="text" class="policy-email email-id   cs-tabs-none cs-mobTab-${tabsList.count} ${tabs.check?'':'dsp-none'}"
+                                    placeholder="${tabs.inputplace}" id="emailInput-${tabsList.count}" />
+                            </sly>
+                        </sly>
+                    </sly>
+                    <!-- <input type="text"  class="policy-email mobile-no dsp-none cs-mobTab cs-tabs-none"
                         placeholder="${properties.mobilevalue}" id="mobileInput" />
                     <input type="text"  class="policy-email policy-no dsp-none cs-polTab cs-tabs-none"
-                        placeholder="${properties.policyvalue}" id="policyInput" />
+                        placeholder="${properties.policyvalue}" id="policyInput" /> -->
                     <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.png" alt="right-icon-placeholder"
                         class="right-icon-place">
                 </div>
@@ -30,7 +52,7 @@
         <div class="bdate-wrapper">
             <label for="" class="policy-dateofbirth">${properties.dateofbirthlabel}</label>
             <div class="calender-wrapper">
-                <input class="calender-input"  id="cal-inp" type="text" value="05/08/2023" >
+                <input class="calender-input" id="cal-inp" type="text" value="05/08/2023">
                 <!-- <img src="/content/dam/ifliwebsite/icons/policy-cal-img.png" alt="policy calender img"
                     class="policy-cal-img"> -->
 
@@ -95,16 +117,18 @@
             </div>
         </div>
     </div>
-     <!-- feedback section  -->
-     <div class="feedback-section">
+    <!-- feedback section  -->
+    <div class="feedback-section">
         <p class="feedback-title">${properties.feedbackcategorylabel}</p>
-        <div class="comment-wrapper">
-            
-            <input type="textarea"  class="feedback-comment"  placeholder="${properties.feedbackcategorycomment}">
+        <div class="comment-wrapper" data-sly-test="${properties.feedbackcategorycomment}">
+
+            <!-- <input type="textarea"  class="feedback-comment" rows="4" cols="50"  placeholder="${properties.feedbackcategorycomment}"> -->
+            <textarea dtaa type="textarea" class="feedback-comment" rows="4" cols="50"
+                placeholder="${properties.feedbackcategorycomment}"></textarea>
         </div>
-       
+
     </div>
-    <form action="" class="feedback-check">
+    <form action="" class="feedback-check" data-sly-test="${properties.feedbackcheckboxtxt}" data>
         <input type="checkbox" id="vehicle1" class="feeback-checkbox" name="vehicle1" value="">
         <label for="feed" class="feedback-text">${properties.feedbackcheckboxtxt}</label><br>
     </form>
@@ -116,5 +140,5 @@
         <button class="book-time-btn">${properties.bookslotbtn}</button>
     </div>
 
-   
+
 </div>
