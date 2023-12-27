@@ -70,6 +70,7 @@ function changeVolume(event) {
 
         // Ensure the volume is within the valid range (0 to 1)
         player.volume = Math.max(0, Math.min(volume, 1));
+       
     }
 }
 // Add an event listener for the volume slider to update the volume level when clicked
@@ -98,7 +99,6 @@ volumeBtn.addEventListener('click', function()  {
 volumeBtn.addEventListener("dblclick", function () {   
     if (player.muted == false) {
         player.muted = true;
-        volumeProgress.style.height = '0%'; 
         updateVolumeDisplay();
     } else { 
         player.muted = false;
@@ -108,7 +108,7 @@ volumeBtn.addEventListener("dblclick", function () {
 });
 // Add this function to update the volume slider display based on the muted state
 function updateVolumeDisplay() {
-    if (player.muted) {
+    if (player.muted==true) {
         // Audio is muted, display volume slider
         volumeProgress.style.height = '0%'; // You may want to set this to the last known volume before muting
         volumeBtn.querySelector(".mute").style.display = 'block';
@@ -118,6 +118,11 @@ function updateVolumeDisplay() {
         volumeProgress.style.height = player.volume * 100 + '%';
         volumeBtn.querySelector(".mute").style.display = 'none';
         volumeBtn.querySelector(".unmute").style.display = 'block';
+    }
+    if (parseInt(volumeProgress.style.height) < 6) { 
+        //volumeProgress.style.height = '0%'; // You may want to set this to the last known volume before muting
+        volumeBtn.querySelector(".mute").style.display = 'block';
+        volumeBtn.querySelector(".unmute").style.display = 'none';
     }
 }
 
@@ -204,7 +209,17 @@ function updateProgress() {
 }
 
 function updateVolume() {
-    volumeProgress.style.height = player.volume * 100 + '%';
+    if (player.muted == true) {
+        // Audio is muted, display volume slider
+        volumeProgress.style.height = '0%'; // You may want to set this to the last known volume before muting
+        volumeBtn.querySelector(".mute").style.display = 'block';
+        volumeBtn.querySelector(".unmute").style.display = 'none';
+    } else { 
+        volumeProgress.style.height = player.volume * 100 + '%';
+        volumeBtn.querySelector(".mute").style.display = 'none';
+        volumeBtn.querySelector(".unmute").style.display = 'block';
+    }
+ 
     if (player.volume >= 0.5) {
         speaker.attributes.d.value = 'M14.667 0v2.747c3.853 1.146 6.666 4.72 6.666 8.946 0 4.227-2.813 7.787-6.666 8.934v2.76C20 22.173 24 17.4 24 11.693 24 5.987 20 1.213 14.667 0zM18 11.693c0-2.36-1.333-4.386-3.333-5.373v10.707c2-.947 3.333-2.987 3.333-5.334zm-18-4v8h5.333L12 22.36V1.027L5.333 7.693H0z';
     } else if (player.volume < 0.5 && player.volume > 0.05) {
@@ -212,6 +227,7 @@ function updateVolume() {
     } else if (player.volume <= 0.05) {
         speaker.attributes.d.value = 'M0 7.667v8h5.333L12 22.333V1L5.333 7.667';
     }
+
 }
 
 function getRangeBox(event) {
@@ -283,3 +299,12 @@ function makePlay() {
     loading.style.display = 'none';
 }
 
+document.body.addEventListener('click', (event) => {
+    const target = event.target;
+    
+    // Check if the click is outside the volume controls and volume button
+    if (!volumeControls.contains(target) && !volumeBtn.contains(target)) {
+        // Hide the volume controls
+        volumeControls.classList.add('hidden');
+    }
+});
