@@ -172,6 +172,9 @@
               &.open path {
                 fill: #44bfa3;
               }
+              .mute{
+                display: none;
+              }
             }
             .volume-controls {
               width: 30px;
