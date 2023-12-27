@@ -1,0 +1,72 @@
+<div class="askexpert-title">
+    <img src="/content/dam/ifliwebsite/icons/askexp-img.svg" alt="askchat-img">
+    <h3>Ask an Expert</h3>
+</div>
+
+<p class="description">Please let us know the following details so that we can arrange a call with the expert, rest
+    assured, we will connect
+    you with one as soon as possible.</p>
+<form id="myForm">
+    <div class="form-inputs">
+        <div class="gender-opt">
+            <label for="gender">What’s your gender?</label>
+            <div class="gender">
+                <div>
+                    <img src="/content/dam/ifliwebsite/icons/male-sym.svg" alt="male">
+                    <p>male</p>
+                </div>
+                <div>
+                    <img src="/content/dam/ifliwebsite/icons/female-sym.svg" alt="female">
+                    <p>female</p>
+                </div>
+                <div>
+                    <img src="/content/dam/ifliwebsite/icons/transgender-sym.svg" alt="transgender">
+                    <p>transgender</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cust-name-contact">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your Name" required>
+        </div>
+
+        <div class="cust-name-contact">
+            <label for="contact">Mobile Number</label>
+            <input type="text" id="contact" name="contact" placeholder="+91 8236 726472" required>
+        </div>
+    </div>
+    <div class="action-container">
+        <button class="call-back">Get a call back</button>
+        <button class="time-slot">Book a time slot</button>
+    </div>
+</form>
+
+<div class="askexpert-open" id="askopenpopup">
+    <div class="ask-popup">
+        <div class="popup-content">
+            <span class="askclosepopup" id="askclosepopup">&times;</span>
+            <div class=askpop-title>
+                <img src="/content/dam/ifliwebsite/icons/askexp-img.svg" alt="askchat-img">
+                <h3>Ask an Expert</h3>
+            </div>
+            <p>Let Us know a suitable time for you.</p>
+            <form>
+                <div class="pick-date">
+                    <label for="date">Pick a Date</label>
+                    <input placeholder="05/08/2023" type="text" id="date">
+                </div>
+
+                <div class="book-slot">
+                    <input type="text" id="time" placeholder="9:00 AM - 11:00 AM" readonly>
+                    <input type=" text" id="time" placeholder="11:00 AM - 1:00 PM" readonly>
+                    <input type="text" id="time" placeholder="1:00 PM - 3:00 PM" readonly>
+                    <input type="text" id="time" placeholder="3:00 PM - 5:00 PM" readonly>
+                    <input type="text" id="time" placeholder="5:00 PM - 7:00 PM" readonly>
+                </div>
+                <input type="submit" value="Book Now" id="book-now-btn">
+            </form>
+        </div>
+    </div>
+</div>
