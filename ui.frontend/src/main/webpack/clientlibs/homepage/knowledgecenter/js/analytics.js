@@ -12,6 +12,7 @@ try {
         viewAllCta.addEventListener('click', function (event) {
             var ctaText = event.target.textContent.trim();
             var ctaTitle = document.querySelector(".knowledgecenter-main .knowledgecenter-heading .kldc-title").textContent.trim();
+            
             ctaInteraction(ctaText, ctaTitle, 'knowledge center', ' ')
         });
     }
@@ -32,7 +33,9 @@ try {
                 var tabTitle = document.querySelector('.knowledgecenter-main .kldc-rhs .kldc-type span.active').textContent.trim();
                 var ctaText = event.target.textContent.trim();
                 var ctaTitle = event.target.closest('.kldc-card').querySelector('.kldc-card-title').textContent.trim();
-                knowledgecenterInteraction(tabTitle,ctaText,ctaTitle,'knowledge center',' ');
+                var knowledgecentercbtn = event.target.closest(".kldc-card-body").querySelector(".chip-text").textContent.trim();
+
+                knowledgecenterInteraction(tabTitle,ctaText,ctaTitle,knowledgecentercbtn,' ');
             });
         });
     }
