@@ -1,71 +1,68 @@
 <div class="askexpert-title">
-    <img src="/content/dam/ifliwebsite/icons/askexp-img.svg" alt="askchat-img">
-    <h3>Ask an Expert</h3>
+    <img src="${properties.askexpertimg}" alt="askchat-img">
+    <h3>${properties.askexperttitle}</h3>
 </div>
 
-<p class="description">Please let us know the following details so that we can arrange a call with the expert, rest
-    assured, we will connect
-    you with one as soon as possible.</p>
+<p class="description">${properties.askexpertdescription}</p>
 <form id="myForm">
     <div class="form-inputs">
         <div class="gender-opt">
-            <label for="gender">What’s your gender?</label>
+            <label for="gender">${properties.genderlabel}</label>
             <div class="gender">
-                <div>
-                    <img src="/content/dam/ifliwebsite/icons/male-sym.svg" alt="male">
-                    <p>male</p>
-                </div>
-                <div>
-                    <img src="/content/dam/ifliwebsite/icons/female-sym.svg" alt="female">
-                    <p>female</p>
-                </div>
-                <div>
-                    <img src="/content/dam/ifliwebsite/icons/transgender-sym.svg" alt="transgender">
-                    <p>transgender</p>
-                </div>
+                <sly data-sly-list.item="${resource.children}">
+                    <sly data-sly-test="${item.name=='askgendermultisection'}">
+                        <sly data-sly-list.card="${item.children}">
+                            <div class="${card.gendercheck?'selected':''}" data-class="cs-mobTab-${card.count}">
+                                <img src="${card.genderimg}" alt="male">
+                                <p>${card.gendertext}</p>
+                            </div>
+                        </sly>
+                    </sly>
+                </sly>
             </div>
         </div>
-
-
         <div class="cust-name-contact">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your Name" required>
+            <label for="name">${properties.namelabel}</label>
+            <input type="text" id="name" name="name" placeholder="${properties.nameplaceholder}" required>
         </div>
-
         <div class="cust-name-contact">
-            <label for="contact">Mobile Number</label>
-            <input type="text" id="contact" name="contact" placeholder="+91 8236 726472" required>
+            <label for="contact">${properties.phonelabel}</label>
+            <input type="text" id="contact" name="contact" placeholder="${properties.phoneplaceholder}" required>
         </div>
     </div>
     <div class="action-container">
-        <button class="call-back">Get a call back</button>
-        <button class="time-slot">Book a time slot</button>
+        <button class="call-back">${properties.blueaskbtn}</button>
+        <button class="time-slot">${properties.whiteaskbtn}</button>
     </div>
 </form>
-
+<!-- ask expert popup  -->
 <div class="askexpert-open" id="askopenpopup">
     <div class="ask-popup">
         <div class="popup-content">
             <span class="askclosepopup" id="askclosepopup">&times;</span>
             <div class=askpop-title>
-                <img src="/content/dam/ifliwebsite/icons/askexp-img.svg" alt="askchat-img">
-                <h3>Ask an Expert</h3>
+                <img src="${properties.askexpertpopupimg}" alt="askchat-img">
+                <h3>${properties.askexperpopupttitle}</h3>
             </div>
-            <p>Let Us know a suitable time for you.</p>
+            <p>${properties.askexperpopupdescription}</p>
             <form>
                 <div class="pick-date">
-                    <label for="date">Pick a Date</label>
-                    <input placeholder="05/08/2023" type="text" id="date">
+                    <label for="date">${properties.askexperpopupcalendarlabel}</label>
+                    <div class="datecal-wrapper">
+                        <input placeholder="05/08/2023" type="text" id="caldate" class="datecal">
+                    </div>
                 </div>
 
                 <div class="book-slot">
-                    <input type="text" id="time" placeholder="9:00 AM - 11:00 AM" readonly>
-                    <input type=" text" id="time" placeholder="11:00 AM - 1:00 PM" readonly>
-                    <input type="text" id="time" placeholder="1:00 PM - 3:00 PM" readonly>
-                    <input type="text" id="time" placeholder="3:00 PM - 5:00 PM" readonly>
-                    <input type="text" id="time" placeholder="5:00 PM - 7:00 PM" readonly>
+                    <sly data-sly-list.item="${resource.children}">
+                        <sly data-sly-test="${item.name=='askpopupslot'}">
+                            <sly data-sly-list.slot="${item.children}">
+                                    <input type="text" class="${slot.slotcheck?'select':''}" data-class="cs-mobTab-${slot.count}"  id="time"  placeholder="${slot.selectslot}" readonly>
+                            </sly>
+                        </sly>
+                    </sly>
                 </div>
-                <input type="submit" value="Book Now" id="book-now-btn">
+                <input type="submit" value="${properties.booknowslot}" id="book-now-btn">
             </form>
         </div>
     </div>
