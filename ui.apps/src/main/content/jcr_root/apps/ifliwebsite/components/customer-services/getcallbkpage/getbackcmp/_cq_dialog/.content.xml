@@ -34,26 +34,23 @@
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                             fieldLabel="Check if tab needs to be active Tab"
-                                            text="Check if tab needs to be active TabAdd Active tab"
-                                            name="./check"/>
-                                            <tablabel
+                                            name="./check"
+                                            text="Check if tab needs to be active TabAdd Active tab"/>
+                                        <tablabel
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel="Label for textfield"
                                             name="./labeltext"/>
-                                             <tabvalue
+                                        <tabvalue
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel=" Placeholder for Inputfield"
                                             name="./inputplace"/>
-
-
                                     </items>
                                 </column>
                             </items>
                         </field>
                     </tabsmultifield>
-                   
                     <emaillabel
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
