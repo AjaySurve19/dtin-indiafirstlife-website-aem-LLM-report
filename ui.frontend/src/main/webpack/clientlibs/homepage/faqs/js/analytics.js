@@ -20,7 +20,9 @@ try {
         faqTabs.forEach(function (element) {
             element.addEventListener('click', function (event) {
                 var ctaText = event.target.textContent.trim();
-                var ctaTitle = document.querySelector(".faq-component .cmp-teaser__title").textContent.trim();
+                var ctaTitle = '';
+                if(document.querySelector(".faq-component .cmp-teaser__title"))
+                    ctaTitle = document.querySelector(".faq-component .cmp-teaser__title").textContent.trim();
                 widgetInteraction(ctaText, ctaTitle, 'faq component', ' ');
             });
         });

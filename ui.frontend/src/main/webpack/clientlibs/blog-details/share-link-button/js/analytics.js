@@ -1,3 +1,6 @@
+import { shareInitiate } from '../../../analytics/js/data-layer';
+import { socialmediaiconClick } from '../../../analytics/js/data-layer';
+
 // Share Link Button Toggle analytics START
 
 try{
