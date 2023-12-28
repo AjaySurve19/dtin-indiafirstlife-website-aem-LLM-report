@@ -1,59 +1,70 @@
 document.addEventListener('DOMContentLoaded', function () {
-  var content = document.querySelector(".right_container .text .cmp-text");
-  var readButton = document.querySelector(".read-more-button .cmp-button .cmp-button__text");
-  var paragraphElement = content.querySelector("p");
-  var originalText = paragraphElement ? paragraphElement.innerText : '';
-  var wordCountLimit = 30; // Set your desired word count limit
+  /* Container class=read-more-button
+    Text component class =read_para
+    In Id of button author Read-Less*/
+  
+  var content = document.querySelectorAll(".read-more-button");
+  var wordCountLimit = 30;
+  content.forEach(function (paragraph) {
 
-  // Initialize content based on word count
-  truncateContent();
+    var para = paragraph.querySelector(".read_para .cmp-text");
+    var readButton = paragraph.querySelector(".read-more-button .cmp-button .cmp-button__text");
+    var paragraphElement = para.querySelector(".read_para p");
+    var originalText = paragraphElement ? paragraphElement.innerText : '';
+    // Set your desired word count limit
+    // Initialize content based on word count
+    truncateContent(originalText,paragraphElement);
 
-  // Set data-original-text attribute when the page loads
-  readButton.setAttribute("data-original-text", readButton.innerText);
+    // Set data-original-text attribute when the page loads
+    readButton.setAttribute("data-original-text", readButton.innerText);
+    // Append the button HTML to the paragraph
+    paragraphElement.appendChild(paragraph.querySelector(".read-more-button .cmp-button").cloneNode(true));
 
-  // Append the button HTML to the paragraph
-  paragraphElement.appendChild(document.querySelector(".read-more-button .cmp-button").cloneNode(true));
+    // Remove the button from the original location
+    paragraph.querySelector(".read-more-button .read-function").innerHTML = '';
+    // Add click event listener to the button
+    paragraphElement.querySelector(".cmp-button__text").addEventListener("click", function (event) {
+      toggleReadMore(event);
+    });
+  })
 
-  // Remove the button from the original location
-  document.querySelector(".read-more-button .read-function").innerHTML = '';
 
-  // Add click event listener to the button
-  paragraphElement.querySelector(".cmp-button__text").addEventListener("click", function() {
-    toggleReadMore();
-  });
 
-  function toggleReadMore() {
-    var originalButtonText = readButton.getAttribute("data-original-text");
-
-    if (document.querySelector(".read-more-button .cmp-button .cmp-button__text").innerText === originalButtonText) {
-      var readlessbutton=document.querySelector(".read-more-button .cmp-button").outerHTML;
+  function toggleReadMore(button) {
+    var originalButtonText = button.target.getAttribute("data-original-text");
+    let paragraphElement = button.target.parentElement.parentElement;
+    if (button.target.innerText === originalButtonText) {
+      var readlessbutton = button.target.parentElement;
       // Expand content to show more words
       if (paragraphElement) {
-        paragraphElement.innerText = originalText;
-        paragraphElement.innerHTML+=readlessbutton;
+        paragraphElement.innerText =paragraphElement.getAttribute("data-para-text");
+        paragraphElement.innerHTML += readlessbutton.outerHTML;
       }
-     
-      paragraphElement.querySelector(".cmp-button span").innerText= document.querySelector(".read-more-button .cmp-button").getAttribute("id").split("-").join(" ").trim();
+
+      paragraphElement.querySelector(".cmp-button span").innerText = button.target.parentElement.getAttribute("id").split("-").join(" ").trim();
     } else {
       // Collapse content to the word count limit
-      var readlessbuttons=document.querySelector(".read-more-button .cmp-button").outerHTML;
-      truncateContent();
-      paragraphElement.innerHTML +=readlessbuttons;
-      document.querySelector(".read-more-button .cmp-button .cmp-button__text").innerText = originalButtonText;
+      var readlessbuttons = button.target.parentElement.outerHTML;
+      truncateContent(paragraphElement.getAttribute("data-para-text"),button.target.parentElement.parentElement);
+      paragraphElement.innerHTML += readlessbuttons;
+      paragraphElement.querySelector(".cmp-button span").innerText= button.target.getAttribute("data-original-text");
     }
-    paragraphElement.querySelector(".cmp-button__text").addEventListener("click", function() {
-      toggleReadMore();
+    paragraphElement.querySelector(".cmp-button__text").addEventListener("click", function (event) {
+      var button = event;
+      toggleReadMore(button);
     });
- 
+
   }
 
-  function truncateContent() {
+  function truncateContent(originalText,paragraphElement) {
     if (paragraphElement) {
+      if (!paragraphElement.hasAttribute('data-para-text')) {
+        paragraphElement.setAttribute("data-para-text",paragraphElement.innerText);
+      }
       
       var words = originalText.split(" ");
       var truncatedText = words.slice(0, wordCountLimit).join(" ");
       paragraphElement.innerText = truncatedText + " ";
-     
     }
   }
 });
