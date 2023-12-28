@@ -10,7 +10,7 @@ export function callClaimCenterPdfAPI(seacrchClick){
         const pathArray = centerPdfPath.split("/");
         const newPath = pathArray.slice(3).join("/");
 
-        let apiUrl = apiConfig.claimCenterPDF + newPath + '.json';
+        let apiUrl = apiConfig.claimCenterPDF + newPath + '.json' + '?limit=9999';
         callGetAPI(apiUrl, requestObj).then(function (response) {
             var getResponseData = response.responseJson.entities;
             ClaimFormHtmlTemplate(getResponseData , seacrchClick);
