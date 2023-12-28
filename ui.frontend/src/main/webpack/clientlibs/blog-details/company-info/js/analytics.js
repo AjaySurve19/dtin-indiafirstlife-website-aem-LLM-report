@@ -1,3 +1,4 @@
+import { ctaInteraction } from '../../../analytics/js/data-layer';
 // Company Info Link analytics START
 
 try{

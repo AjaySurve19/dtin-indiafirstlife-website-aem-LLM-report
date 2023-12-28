@@ -25,9 +25,11 @@ try{
     var learnBannerSearchButton = document.querySelector('.learnosearchcmp .learno-ipbtn-wrapper .learnoview-bannerbtn');
     learnBannerSearchButton.addEventListener('click', function(e){
     var searchTerm = e.target.previousElementSibling.value.trim();
-    var componentName = "learn banner search";
-    var productId='';
-    internalSearch(searchTerm,componentName,productId);
+    if(searchTerm != ''){
+        var componentName = "learn banner search";
+        var productId = '';
+        internalSearch(searchTerm, componentName, productId);
+    }
     });
 } catch(error){
     console.log('Element not found', error);
