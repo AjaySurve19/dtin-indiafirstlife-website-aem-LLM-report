@@ -47,7 +47,7 @@
                 font-weight: map-get($font-weights, regular);
                 line-height: 16.24px;
                 margin: 24px 0 16px 0;
-                color: #221F20;
+                color: $Aubergine;
 
                 @include mobile {
                   margin-bottom: 12px;
@@ -81,7 +81,7 @@
 
               .cmp-teaser__description {
                 h3 {
-                  color: var(--grays-gray-900, #3b3939);
+                  color: $Eclipse;
                   margin-bottom: 16px;
                   font-family: $gotham-pro;
                   font-size: rem(14px);
@@ -177,7 +177,7 @@
             }
 
             .learnoview-bannerbtn {
-              color: #fff;
+              color: $white-1;
               border-radius: 100px;
               background: $primary-orange;
               font-family: $gotham-pro;
@@ -288,7 +288,7 @@
 
             .cmp-teaser__description {
               h3 {
-                color: var(--grays-gray-900, #3b3939);
+                color: $Eclipse;
                 margin-bottom: 16px;
                 font-family: $gotham-pro;
                 font-size: rem(14px);
@@ -370,7 +370,7 @@
           }
 
           .learnoview-bannerbtn {
-            color: #fff;
+            color: $white-1;
             border-radius: 100px;
             background: $primary-orange;
             font-family: $gotham-pro;

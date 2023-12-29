@@ -8,7 +8,7 @@
             .cmp-tabs {
                 .cmp-tabs__tablist {
                     .cmp-tabs__tab {
-                        color: var(--grays-gray-900, #3B3939);
+                        color: $Eclipse;
                         font-family: $gotham-pro;
                         font-size: rem(16px);
                         font-weight: map-get($font-weights, medium);
@@ -20,9 +20,9 @@
                     }
 
                     .cmp-tabs__tab--active {
-                        color: #19417A;
+                        color: $honorable-blue;
                         padding: 8px 0px;
-                        border-bottom: 2px solid var(--brand-dark-blue-true-dark-blue, #19417A);
+                        border-bottom: 2px solid $honorable-blue;
                     }
                 }
             }
@@ -30,11 +30,7 @@
 
 
         .getcallback-container {
-            // padding-top: 24px;
-            // padding-bottom: 48px;
-
-
-
+          
             .getcalltabs {
                 display: flex;
                 gap: 8px;
@@ -44,7 +40,6 @@
                     padding-left: 8px;
                     padding-right: 8px;
                     margin: 24px 0px;
-
                 }
 
                 .getcalltab {
@@ -96,7 +91,7 @@
                         gap: 8px;
 
                         .policylabel {
-                            color: var(--Grays-Black, #221F20);
+                            color: $Aubergine;
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-weight: map-get($font-weights, regular);
@@ -119,7 +114,7 @@
                                 border: 1px solid var(--Grays-Gray-100, #DEDCDD);
                                 background: var(--Grays-White, #FFF);
                                 font-size: rem(14px);
-                                color: var(--Grays-Black, #221F20);
+                                color: $Aubergine;
                                 width: 100%;
                                 font-family: $gotham-pro;
                                 font-weight: map-get($font-weights, medium);
@@ -142,16 +137,13 @@
                             }
 
                             .right-icon-place {
-                                // content: url("/content/dam/ifliwebsite/icons/right-icon-placeholder.png");
                                 height: 24px;
                                 width: 24px;
-
                                 position: absolute;
                                 right: 2%;
                                 margin-left: 8px;
                                 display: none;
                                 cursor: pointer;
-
 
                             }
                         }
@@ -162,7 +154,6 @@
                     display: flex;
                     flex-direction: column;
                     gap: 8px;
-
                     width: 34.7%;
 
                     @include mobile {
@@ -171,7 +162,7 @@
                     }
 
                     .policy-dateofbirth {
-                        color: var(--Grays-Black, #221F20);
+                        color: $Aubergine;
                         font-family: $gotham-pro;
                         font-size: rem(14px);
                         font-weight: map-get($font-weights, regular);
@@ -185,7 +176,7 @@
                         height: 44px;
                         border-radius: 8px;
                         border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-                        background: var(--Grays-White, #FFF);
+                        background: $white-1;
                         padding: 10px 12px;
                         display: flex;
                         align-items: center;
@@ -206,7 +197,7 @@
 
                         .calender-input {
 
-                            color: var(--Grays-Black, #221F20);
+                            color: $Aubergine;
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-weight: map-get($font-weights, medium);
@@ -227,13 +218,13 @@
                     width: 28.2%;
                     height: 48px;
                     padding: 14px 24px;
-                    color: var(--Flowkit-White, #FFF);
+                    color: $white-1;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
                     font-weight: map-get($font-weights, medium);
                     line-height: 18.56px;
                     border-radius: 100px;
-                    background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                    background: $honorable-blue;
                     border: none;
                     align-self: flex-end;
                     cursor: pointer;
@@ -287,7 +278,7 @@
                         }
 
                         .policy-no-label {
-                            color: var(--Grays-Black, #221F20);
+                            color: $Aubergine;
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-weight: map-get($font-weights, regular);
@@ -296,7 +287,7 @@
                         }
 
                         .policy-no-value {
-                            color: var(--Grays-Black, #221F20);
+                            color: $Aubergine;
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-weight: map-get($font-weights, medium);
@@ -353,7 +344,7 @@
                 flex-direction: column;
 
                 .reason-for-label {
-                    color: var(--Grays-Black, #221F20);
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-weight: map-get($font-weights, regular);
@@ -396,7 +387,7 @@
                     background: var(--Grays-White, #FFF);
                     padding: 10px 12px;
                     width: 37.35%;
-                    color: var(--Grays-Black, #221F20);
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-weight: map-get($font-weights, medium);
@@ -427,7 +418,7 @@
                     }
 
                     .category-options {
-                        color: var(--Grays-Black, #221F20);
+                        color: $Aubergine;
                         font-family: $gotham-pro;
                         font-size: rem(14px);
                         font-weight: map-get($font-weights, medium);
@@ -455,13 +446,13 @@
                     width: 251px;
                     height: 48px;
                     padding: 14px 24px;
-                    color: var(--Flowkit-White, #FFF);
+                    color: $white-1;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
                     font-weight: map-get($font-weights, medium);
                     line-height: 18.56px;
                     border-radius: 100px;
-                    background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                    background: $honorable-blue;
                     cursor: pointer;
 
                     @include mobile {
@@ -496,7 +487,7 @@
                 margin: 32px 0px;
 
                 .feedback-title {
-                    color: var(--Grays-Black, #221F20);
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-weight: map-get($font-weights, regular);
@@ -557,7 +548,7 @@
                 }
 
                 .feedback-text {
-                    color: var(--Grays-Black, #221F20);
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
                     font-weight: 400;
