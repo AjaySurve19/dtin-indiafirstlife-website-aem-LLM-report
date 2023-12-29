@@ -1,18 +1,12 @@
-//popup
-const myform = document.getElementById('myForm');
+// popup
 const popup = document.getElementById('askopenpopup');
 const closeBtn = document.getElementById('askclosepopup');
 const timeSlotBtn = document.querySelector('.time-slot');
 
 timeSlotBtn.addEventListener('click', function (event) {
     event.preventDefault(); // Prevent the default form submission behavior
-    if (myForm.checkValidity()) { // Check form validity
-        popup.style.display = 'block';
-        document.body.style.overflow = 'hidden'; // Disable scrolling
-    } else {
-        // If form is not valid, you can show an error message or perform other actions
-        alert('Please fill in all fields.');
-    }
+    popup.style.display = 'block';
+    document.body.style.overflow = 'hidden'; // Disable scrolling
 });
 
 closeBtn.addEventListener('click', function () {
@@ -26,6 +20,7 @@ popup.addEventListener('click', function (event) {
         document.body.style.overflow = 'auto'; // Enable scrolling
     }
 });
+
 
 // slot-booking click 
 document.addEventListener('DOMContentLoaded', function() {
