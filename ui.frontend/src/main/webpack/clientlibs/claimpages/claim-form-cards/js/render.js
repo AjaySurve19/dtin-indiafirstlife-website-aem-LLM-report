@@ -10,20 +10,20 @@ export function ClaimFormHtmlTemplate(loopCard, searchBtnClick) {
         if (searchBtnClick) {
             callRenderCardOnSearch(renderEle, categoryFlag);
         } else {
-            if(categoryFlag){
+            if (categoryFlag) {
                 claimCenterPdfWrapper.querySelector('.claimCenterWrapper_pdf').innerHTML += renderCenterPdfCard(renderEle);
             }
         }
 
     });
 
-    if(claimCenterPdfWrapper.querySelectorAll('.claimCenterWrapper_pdf .card_wrapper').length == 0){
+    if (claimCenterPdfWrapper.querySelectorAll('.claimCenterWrapper_pdf .card_wrapper').length == 0) {
         claimCenterPdfWrapper.querySelector('.claimCenterWrapper_pdf').innerHTML = '<p>No records found</p>';
     }
 }
 
 /* Call renderCenterPdfCard on search Button Click Start */
-function callRenderCardOnSearch(renderEle, categoryFlag) { 
+function callRenderCardOnSearch(renderEle, categoryFlag) {
     var claimCenterPdfWrapper = document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active');
     var serachText = claimCenterPdfWrapper.querySelector('.search_section .search_wrapper input').value.trim();
     var cardDescription = renderEle.properties.metadata.desc.toLowerCase();
@@ -31,11 +31,11 @@ function callRenderCardOnSearch(renderEle, categoryFlag) {
     const serachTextArray = serachText.split(" ");
     var searchTextPdf;
     serachTextArray.forEach(function (word) {
-        searchTextPdf = (cardDescription).includes(word.toLowerCase()) || (cardHeading).includes(word.toLowerCase());        
+        searchTextPdf = (cardDescription).includes(word.toLowerCase()) || (cardHeading).includes(word.toLowerCase());
     });
     if (categoryFlag && searchTextPdf) {
         claimCenterPdfWrapper.querySelector('.claimCenterWrapper_pdf').innerHTML += renderCenterPdfCard(renderEle);
-    }    
+    }
 }
 /* Call renderCenterPdfCard on search Button Click End */
 
@@ -52,13 +52,18 @@ function renderCenterPdfCard(pdfData) {
         '                                   <div class="img_wrap">' +
         '                                       <img src="/content/dam/ifliwebsite/customer-service/icons/download-icon.svg" alt="">' +
         '                                   </div>' +
-        '                               </div>' +
-        '                               <div class="card_description">' +
-        '                                   <p>' + pdfData.properties.metadata.desc + '</p>' +
-        '                               </div>' +
-        '                       </div>' +
+        '                               </div>';
+
+    if (pdfData.properties.metadata.desc) {
+        centerPdfCardHTML += '<div class="card_description">' +
+            '                           <p>' + pdfData.properties.metadata.desc + '</p>' +
+            '                  </div>'
+    }
+
+    centerPdfCardHTML += '</div>' +
         '                       </a>' +
-        '                   </div>';
+        '                 </div>';
+
     return centerPdfCardHTML;
 }
 /* render Center Pdf Card End */

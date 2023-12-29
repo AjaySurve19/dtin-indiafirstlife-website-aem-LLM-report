@@ -1,40 +1,20 @@
+// after selecting time slot display thank you popup
+document.addEventListener('DOMContentLoaded', function() {
+    const bookNowBtn = document.getElementById('book-now-btn');
+    const closeThankYouBtn = document.getElementById('close-thank-you');
+    const thankYouPopup = document.querySelector('.popup-thankyou');
+    const bookNowPopup = document.getElementById('askopenpopup');
 
-// export function renderThankYou() {
-//     var popupSection = document.querySelector(".popup-thankyou-section");
-//     var bodySelector = document.querySelector("body");
-//     if (popupSection.style.display = 'none') {
-//         popupSection.style.display = 'block';
-//         bodySelector.style.overflow = 'hidden';
-//         bodySelector.innerHTML += "<div class='black-backdrop'></div>";
-//     }
-//     document.getElementById('closePopup').addEventListener('click', function () {
-//         popupSection.style.display = 'none';
-//         if (popupSection.classList.contains('open')) {
-//             bodySelector.style.overflow = 'auto';
-//             if (document.querySelector("body .black-backdrop")) {
-//                 document.querySelector("body .black-backdrop").remove();
-//             }
-//         }
-//     });
-// }
-
-
-
-export function renderThankYou() {
-    var popupSection = document.querySelector(".popup-thankyou-section");
-    var bodySelector = document.querySelector("body");
-    if (popupSection.style.display = 'none') {
-        popupSection.style.display = 'block';
-        bodySelector.style.overflow = 'hidden';
-        bodySelector.innerHTML += "<div class='black-backdrop'></div>";
-    }
-    document.getElementById('closePopup').addEventListener('click', function () {
-        popupSection.style.display = 'none';
-        if (popupSection.classList.contains('open')) {
-            bodySelector.style.overflow = 'auto';
-            if (document.querySelector("body .black-backdrop")) {
-                document.querySelector("body .black-backdrop").remove();
-            }
-        }
+    bookNowBtn.addEventListener('click', function (event) {
+        event.preventDefault();
+        bookNowPopup.style.display = 'none';
+        thankYouPopup.style.display = 'block';
+        document.body.style.overflow = 'hidden';
     });
-}
+
+    closeThankYouBtn.addEventListener('click', function () {
+        thankYouPopup.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    });
+}); 
+

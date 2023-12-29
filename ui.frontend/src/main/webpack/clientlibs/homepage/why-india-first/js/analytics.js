@@ -9,7 +9,7 @@ try {
         viewAllCta.addEventListener('click', function (event) {
             var ctaText = event.target.textContent.trim();
             var ctaTitle = event.target.closest(".teaser").querySelector(".cmp-teaser__pretitle").textContent.trim();
-            ctaInteraction(ctaText, ctaTitle, 'why india first', ' ', ' ');
+            ctaInteraction(ctaText, ctaTitle, 'why indiafirst life', ' ', ' ');
         });
     }
 

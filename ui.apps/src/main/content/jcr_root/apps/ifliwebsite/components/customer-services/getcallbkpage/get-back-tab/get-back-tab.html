@@ -20,11 +20,7 @@
         </div>
         <div class="mobileno-wrapper name-wrapper">
             <label for="gender-category" class="fullname-label mobile-mt16">${properties.genderlabel}</label>
-            <!-- <select name="" id="" class="gender-select">
-                <option class="gender-select-op" value="">Male</option>
-                <option class="gender-select-op" value="">feMale</option>
-
-            </select> -->
+          
             <div class="dropdown_container select-concern-catergory gender-select">
                 <div class="dropdown_wrap">
                     <sly data-sly-list.item="${resource.children}">
@@ -97,13 +93,15 @@
       <!-- feedback section  -->
       <div class="feedback-section">
         <p class="feedback-title"> ${properties.feedbackcategorylabel}</p>
-        <div class="comment-wrapper">
+        <div class="comment-wrapper" data-sly-test="${properties.feedbackcategorycomment}">
             
-            <input type="text"  class="feedback-comment"  placeholder="${properties.feedbackcategorycomment}">
+            <!-- <input type="text"  class="feedback-comment"  placeholder="${properties.feedbackcategorycomment}"> -->
+        <textarea type="textarea" class="feedback-comment" rows="4" cols="50" placeholder="${properties.feedbackcategorycomment}"></textarea> 
+
         </div>
        
     </div>
-    <form action="" class="feedback-check">
+    <form action="" class="feedback-check" data-sly-test="${properties.feedbackcheckboxtxt}"> 
         <input type="checkbox" id="vehicle1" class="feeback-checkbox" name="vehicle1" value="">
         <label for="feed" class="feedback-text">${properties.feedbackcheckboxtxt}</label><br>
     </form>

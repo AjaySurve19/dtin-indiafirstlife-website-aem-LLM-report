@@ -11,21 +11,46 @@
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="granite/ui/components/coral/foundation/container">
                 <items jcr:primaryType="nt:unstructured">
-                    <firsttab
+                    <tabsmultifield
                         jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="firsttab"
-                        name="./firsttab"/>
-                    <secondtab
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="secondtab"
-                        name="./secondtab"/>
-                    <thirdtab
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="thirdtab"
-                        name="./thirdtab"/>
+                        jcr:title="Tabs Multifield "
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true">
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            name="./tabsmultifiled">
+                            <items jcr:primaryType="nt:unstructured">
+                                <column
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <multitab
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Tab Name"
+                                            name="./multitab"/>
+                                        <activetabcheck
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                            fieldLabel="Check if tab needs to be active Tab"
+                                            name="./check"
+                                            text="Check if tab needs to be active TabAdd Active tab"/>
+                                        <tablabel
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Label for textfield"
+                                            name="./labeltext"/>
+                                        <tabvalue
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel=" Placeholder for Inputfield"
+                                            name="./inputplace"/>
+                                    </items>
+                                </column>
+                            </items>
+                        </field>
+                    </tabsmultifield>
                     <emaillabel
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -102,22 +127,21 @@
                             </items>
                         </field>
                     </dropdownmultissection>
-
-                      <feedbackcategory
+                    <feedbackcategory
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Feedbackcategory Label"
-                        name="./feedbackcategorylabel"/> 
-                        <feedbackcomment
+                        name="./feedbackcategorylabel"/>
+                    <feedbackcomment
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Feedbackcategory comment"
                         name="./feedbackcategorycomment"/>
-                         <feedbackcheckbox
+                    <feedbackcheckbox
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Feedbackcategory checkbox text"
-                        name="./feedbackcheckboxtxt"/>       
+                        name="./feedbackcheckboxtxt"/>
                     <getacallbackbtn
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"

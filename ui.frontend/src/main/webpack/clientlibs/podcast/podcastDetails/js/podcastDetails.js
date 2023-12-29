@@ -18,7 +18,7 @@ var currentlyDragged = null;
 let handleMethod = null;
 
 function handleMouseMove(event) {
-    if (event.target.classList.contains("slider")) {
+    if (event.target.getAttribute("data-direction")=="horizontal") {
         if (currentlyDragged) {
             updateSlider(event);
         }
@@ -26,7 +26,7 @@ function handleMouseMove(event) {
 }
 
 function handleMouseUp(event) {
-    if (event.target.classList.contains("slider")) {
+    if (event.target.getAttribute("data-direction")=="horizontal") {
         if (currentlyDragged) {
             currentlyDragged = null;
             window.removeEventListener('mousemove', handleMouseMove, false);
@@ -44,14 +44,14 @@ function handleMouseUp(event) {
 }
 
 
-window.addEventListener('mouseup', handleMouseUp, false);
+//window.addEventListener('mouseup', handleMouseUp, false);
 
-window.addEventListener('mousedown', function (event) {
-    if (!isDraggable(event.target)) return false;
+// window.addEventListener('mousedown', function (event) {
+//     if (!isDraggable(event.target)) return false;
 
-    currentlyDragged = event.target;
-    window.addEventListener('mousemove', handleMouseMove, false);
-});
+//     currentlyDragged = event.target;
+//     window.addEventListener('mousemove', handleMouseMove, false);
+// });
 
 playpauseBtn.addEventListener('click', togglePlay);
 player.addEventListener('timeupdate', updateProgress);
@@ -70,10 +70,12 @@ function changeVolume(event) {
 
         // Ensure the volume is within the valid range (0 to 1)
         player.volume = Math.max(0, Math.min(volume, 1));
+       
     }
 }
 // Add an event listener for the volume slider to update the volume level when clicked
 volumeControls.addEventListener('click', (event) => {
+    event.stopPropagation();
     if (inRange(event)) {
         changeVolume(event);
         updateVolumeDisplay(); // Update the volume slider display after clicking
@@ -89,28 +91,64 @@ player.addEventListener('ended', function () {
 });
 
 
-volumeBtn.addEventListener('click', () => {
+volumeBtn.addEventListener('click', function()  {
     volumeBtn.classList.toggle('open');
     volumeControls.classList.toggle('hidden');
-    // if (volumeBtn.classList.contains('open')) {
-    //     // Mute the audio
-    //     player.muted = true;
-    // } else {
-    //     // Unmute the audio
-    //     player.muted = false;
-    // }
-
-    // // Update the volume slider display based on the muted state
-    // updateVolumeDisplay();
+    updateVolumeDisplay();
 })
+volumeBtn.addEventListener("dblclick", function () {   
+    if (player.muted == false) {
+        player.muted = true;
+        updateVolumeDisplay();
+    } else { 
+        player.muted = false;
+        updateVolumeDisplay();
+    }
+           
+});
+
+var lastTapTime = 0;
+
+volumeBtn.addEventListener('touchend', function(event) {
+    var currentTime = new Date();
+    var timeDifference = currentTime - lastTapTime;
+    
+    if (timeDifference < 300 && timeDifference > 0) {
+        // Double tap detected
+        handleDoubleTap(event);
+        event.preventDefault(); // Prevent default behavior of the second tap
+    }
+    
+    lastTapTime = new Date();
+});
+
+function handleDoubleTap() {
+    if (player.muted == false) {
+        player.muted = true;
+        updateVolumeDisplay();
+    } else { 
+        player.muted = false;
+        updateVolumeDisplay();
+    }
+}
+
 // Add this function to update the volume slider display based on the muted state
 function updateVolumeDisplay() {
-    if (player.muted) {
+    if (player.muted==true) {
         // Audio is muted, display volume slider
         volumeProgress.style.height = '0%'; // You may want to set this to the last known volume before muting
+        volumeBtn.querySelector(".mute").style.display = 'block';
+        volumeBtn.querySelector(".unmute").style.display = 'none';
     } else {
         // Audio is not muted, display volume level
         volumeProgress.style.height = player.volume * 100 + '%';
+        volumeBtn.querySelector(".mute").style.display = 'none';
+        volumeBtn.querySelector(".unmute").style.display = 'block';
+    }
+    if (parseInt(volumeProgress.style.height) < 6) { 
+        //volumeProgress.style.height = '0%'; // You may want to set this to the last known volume before muting
+        volumeBtn.querySelector(".mute").style.display = 'block';
+        volumeBtn.querySelector(".unmute").style.display = 'none';
     }
 }
 
@@ -119,6 +157,7 @@ sliders.addEventListener('click', function (e) {
 });
 
 function updateSlider(event) {
+
     var progressBarRect = sliders.getBoundingClientRect();
     var mouseX = event.clientX - progressBarRect.left;
     var percentage = mouseX / progressBarRect.width;
@@ -196,7 +235,17 @@ function updateProgress() {
 }
 
 function updateVolume() {
-    volumeProgress.style.height = player.volume * 100 + '%';
+    if (player.muted == true) {
+        // Audio is muted, display volume slider
+        volumeProgress.style.height = '0%'; // You may want to set this to the last known volume before muting
+        volumeBtn.querySelector(".mute").style.display = 'block';
+        volumeBtn.querySelector(".unmute").style.display = 'none';
+    } else { 
+        volumeProgress.style.height = player.volume * 100 + '%';
+        volumeBtn.querySelector(".mute").style.display = 'none';
+        volumeBtn.querySelector(".unmute").style.display = 'block';
+    }
+ 
     if (player.volume >= 0.5) {
         speaker.attributes.d.value = 'M14.667 0v2.747c3.853 1.146 6.666 4.72 6.666 8.946 0 4.227-2.813 7.787-6.666 8.934v2.76C20 22.173 24 17.4 24 11.693 24 5.987 20 1.213 14.667 0zM18 11.693c0-2.36-1.333-4.386-3.333-5.373v10.707c2-.947 3.333-2.987 3.333-5.334zm-18-4v8h5.333L12 22.36V1.027L5.333 7.693H0z';
     } else if (player.volume < 0.5 && player.volume > 0.05) {
@@ -204,6 +253,7 @@ function updateVolume() {
     } else if (player.volume <= 0.05) {
         speaker.attributes.d.value = 'M0 7.667v8h5.333L12 22.333V1L5.333 7.667';
     }
+
 }
 
 function getRangeBox(event) {
@@ -275,3 +325,12 @@ function makePlay() {
     loading.style.display = 'none';
 }
 
+document.body.addEventListener('click', (event) => {
+    const target = event.target;
+    
+    // Check if the click is outside the volume controls and volume button
+    if (!volumeControls.contains(target) && !volumeBtn.contains(target)) {
+        // Hide the volume controls
+        volumeControls.classList.add('hidden');
+    }
+});

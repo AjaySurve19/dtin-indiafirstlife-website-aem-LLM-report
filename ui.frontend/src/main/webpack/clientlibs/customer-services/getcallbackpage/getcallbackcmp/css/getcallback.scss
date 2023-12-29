@@ -8,7 +8,7 @@
             .cmp-tabs {
                 .cmp-tabs__tablist {
                     .cmp-tabs__tab {
-                        color: var(--grays-gray-900, #3B3939);
+                        color: $Eclipse;
                         font-family: $gotham-pro;
                         font-size: rem(16px);
                         font-weight: map-get($font-weights, medium);
@@ -20,9 +20,9 @@
                     }
 
                     .cmp-tabs__tab--active {
-                        color: #19417A;
+                        color: $honorable-blue;
                         padding: 8px 0px;
-                        border-bottom: 2px solid var(--brand-dark-blue-true-dark-blue, #19417A);
+                        border-bottom: 2px solid $honorable-blue;
                     }
                 }
             }
@@ -30,11 +30,7 @@
 
 
         .getcallback-container {
-            // padding-top: 24px;
-            // padding-bottom: 48px;
-
-
-
+          
             .getcalltabs {
                 display: flex;
                 gap: 8px;
@@ -44,7 +40,6 @@
                     padding-left: 8px;
                     padding-right: 8px;
                     margin: 24px 0px;
-
                 }
 
                 .getcalltab {
@@ -71,6 +66,9 @@
                 }
             }
 
+            .cs-active{
+                background-color: #E4F5FC;
+            }
             .email-bdate-btn-wrapper {
                 display: flex;
                 gap: 16px;
@@ -93,7 +91,7 @@
                         gap: 8px;
 
                         .policylabel {
-                            color: var(--Grays-Black, #221F20);
+                            color: $Aubergine;
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-weight: map-get($font-weights, regular);
@@ -116,19 +114,22 @@
                                 border: 1px solid var(--Grays-Gray-100, #DEDCDD);
                                 background: var(--Grays-White, #FFF);
                                 font-size: rem(14px);
-                                color: var(--Grays-Black, #221F20);
+                                color: $Aubergine;
                                 width: 100%;
                                 font-family: $gotham-pro;
                                 font-weight: map-get($font-weights, medium);
 
 
                                 &::placeholder {
-                                    color: var(--Grays-Black, #221F20);
+                                  
                                     font-family: $gotham-pro;
                                     font-size: rem(14px);
                                     font-weight: map-get($font-weights, medium);
                                     line-height: 16.24px;
                                     letter-spacing: -0.2px;
+                                    color: var(--Grays-Gray-500, #898587);
+
+
 
 
 
@@ -136,16 +137,13 @@
                             }
 
                             .right-icon-place {
-                                // content: url("/content/dam/ifliwebsite/icons/right-icon-placeholder.png");
                                 height: 24px;
                                 width: 24px;
-
                                 position: absolute;
                                 right: 2%;
                                 margin-left: 8px;
                                 display: none;
                                 cursor: pointer;
-
 
                             }
                         }
@@ -156,7 +154,6 @@
                     display: flex;
                     flex-direction: column;
                     gap: 8px;
-
                     width: 34.7%;
 
                     @include mobile {
@@ -165,7 +162,7 @@
                     }
 
                     .policy-dateofbirth {
-                        color: var(--Grays-Black, #221F20);
+                        color: $Aubergine;
                         font-family: $gotham-pro;
                         font-size: rem(14px);
                         font-weight: map-get($font-weights, regular);
@@ -179,39 +176,40 @@
                         height: 44px;
                         border-radius: 8px;
                         border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-                        background: var(--Grays-White, #FFF);
+                        background: $white-1;
                         padding: 10px 12px;
                         display: flex;
                         align-items: center;
                         position: relative;
                         cursor: pointer;
-                        &::after{
-                            content: url("/content/dam/ifliwebsite/icons/policy-cal-img.png");
+
+                        &::after {
+                            content: url("/content/dam/ifliwebsite/icons/calender-img.svg");
                             display: block;
                             height: 24px;
                             width: 24px;
                             position: absolute;
                             right: 2%;
                             margin-left: 8px;
-                            }
+                        }
 
 
 
                         .calender-input {
 
-                            color: var(--Grays-Black, #221F20);
+                            color: $Aubergine;
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-weight: map-get($font-weights, medium);
                             line-height: 16.24px;
                             letter-spacing: -0.2px;
                             width: 100%;
-                          
 
-                          
+
+
                         }
 
-                
+
                     }
 
                 }
@@ -220,13 +218,13 @@
                     width: 28.2%;
                     height: 48px;
                     padding: 14px 24px;
-                    color: var(--Flowkit-White, #FFF);
+                    color: $white-1;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
                     font-weight: map-get($font-weights, medium);
                     line-height: 18.56px;
                     border-radius: 100px;
-                    background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                    background: $honorable-blue;
                     border: none;
                     align-self: flex-end;
                     cursor: pointer;
@@ -280,7 +278,7 @@
                         }
 
                         .policy-no-label {
-                            color: var(--Grays-Black, #221F20);
+                            color: $Aubergine;
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-weight: map-get($font-weights, regular);
@@ -289,7 +287,7 @@
                         }
 
                         .policy-no-value {
-                            color: var(--Grays-Black, #221F20);
+                            color: $Aubergine;
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-weight: map-get($font-weights, medium);
@@ -346,7 +344,7 @@
                 flex-direction: column;
 
                 .reason-for-label {
-                    color: var(--Grays-Black, #221F20);
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-weight: map-get($font-weights, regular);
@@ -389,7 +387,7 @@
                     background: var(--Grays-White, #FFF);
                     padding: 10px 12px;
                     width: 37.35%;
-                    color: var(--Grays-Black, #221F20);
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-weight: map-get($font-weights, medium);
@@ -410,20 +408,17 @@
 
 
                         }
-                        .dropdown-content{
-                            
-                            //   &:active{
-                            //     background: #FFEFE4;
-                            //   }
-                              .active{
+
+                        .dropdown-content {
+                            .active {
                                 background: #FFEFE4;
-                              }
-                            
+                            }
+
                         }
                     }
 
                     .category-options {
-                        color: var(--Grays-Black, #221F20);
+                        color: $Aubergine;
                         font-family: $gotham-pro;
                         font-size: rem(14px);
                         font-weight: map-get($font-weights, medium);
@@ -451,13 +446,13 @@
                     width: 251px;
                     height: 48px;
                     padding: 14px 24px;
-                    color: var(--Flowkit-White, #FFF);
+                    color: $white-1;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
                     font-weight: map-get($font-weights, medium);
                     line-height: 18.56px;
                     border-radius: 100px;
-                    background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                    background: $honorable-blue;
                     cursor: pointer;
 
                     @include mobile {
@@ -492,7 +487,7 @@
                 margin: 32px 0px;
 
                 .feedback-title {
-                    color: var(--Grays-Black, #221F20);
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-weight: map-get($font-weights, regular);
@@ -500,63 +495,73 @@
                     letter-spacing: -0.2px;
                     margin-bottom: 8px;
                 }
-                
-                .comment-wrapper{
-                    
-                   
 
-                    .feedback-comment{
-                        padding: 10px 12px;
-                        border-radius: 8px;
-                        min-height: 132px;
+                .comment-wrapper {
+                    display: flex;
+                    padding: 10px 12px;
+                    align-items: flex-start;
+                    gap: 8px;
+                    flex: 1 0 0;
+                    align-self: stretch;
+                    border-radius: 8px;
+                    border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                    background: var(--Grays-White, #FFF);
+                    min-height: 132px;
+
+
+                    .feedback-comment {
                         width: 100%;
-                        border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-                        display: flex;
-                        font-family: $gotham-pro;
-                        font-size: rem(14px);
-                        font-weight: map-get($font-weights, medium);
+                        font-family: "Gotham Pro", sans-serif;
+                        font-size: 0.875rem;
+                        font-weight: 500;
                         line-height: 16.24px;
                         letter-spacing: -0.2px;
-                        &::placeholder{
-                           
+                        border: none;
+                        outline: none;
+
+                        &::placeholder {
                             // align-items: flex-start;
-                           
+                            letter-spacing: -0.2px;
                         }
-    
+
                     }
                 }
-               
 
-              
+
+
 
 
 
             }
+
             .feedback-check {
                 margin: 32px 0px;
                 display: flex;
                 gap: 12px;
                 align-items: center;
-                .feeback-checkbox{
+
+                .feeback-checkbox {
                     border-radius: 4px;
                     background: var(--Brand-Light-Blue-Light-Blue-500, #258EC9);
                     height: 24px;
                     width: 24px;
                 }
-                .feedback-text{
-                    color: var(--Grays-Black, #221F20);
-                    font-family:$gotham-pro;
+
+                .feedback-text {
+                    color: $Aubergine;
+                    font-family: $gotham-pro;
                     font-size: rem(16px);
                     font-weight: 400;
-                    line-height:25.6px;
+                    line-height: 25.6px;
                     letter-spacing: -0.3px;
                     width: 100%;
-                    @include mobile{
+
+                    @include mobile {
                         width: 85%;
                     }
 
                 }
-              
+
             }
 
         }

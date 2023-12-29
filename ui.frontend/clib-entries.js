@@ -59,6 +59,9 @@ const commonComponents = {
   getcallbacktab: SOURCE_ROOT + '/clientlibs/customer-services/getcallbackpage/getcallbacktabsection/main.ts',
   smsservices: SOURCE_ROOT + '/clientlibs/customer-services/sms-services/main.ts',
   popupthankyou: SOURCE_ROOT + '/clientlibs/customer-services/getcallbackpage/popupthankyou/main.ts',
+  askexpert: SOURCE_ROOT + '/clientlibs/customer-service/ask-expert/main.ts',
+  popup: SOURCE_ROOT + '/clientlibs/customer-service/popup/main.ts',
+  branchlocator: SOURCE_ROOT + '/clientlibs/customer-service/branch-locator/main.ts',
   investorRelations: SOURCE_ROOT + '/clientlibs/investorRelations/main.ts',
 
 }

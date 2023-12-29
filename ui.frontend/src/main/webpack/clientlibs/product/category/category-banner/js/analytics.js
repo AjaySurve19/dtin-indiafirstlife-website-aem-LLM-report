@@ -8,7 +8,7 @@ try {
         bannerButton.addEventListener('click', function (event) {
             var bannerText = event.target.textContent.trim();
             var bannerTitle = event.target.closest(".teaser").querySelector(".cmp-teaser__title").textContent.trim();
-            bannerInteraction(bannerText, bannerTitle, '0/1/2…', 'category page top banner', '');
+            bannerInteraction(bannerText, bannerTitle, '0', 'category page top banner', '');
         });
     }
 } catch (err) {

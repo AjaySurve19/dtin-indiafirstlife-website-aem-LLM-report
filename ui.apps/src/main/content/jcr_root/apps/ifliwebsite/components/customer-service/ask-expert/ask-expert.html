@@ -1,0 +1,37 @@
+<div class="askexpert-title">
+    <img src="${properties.askexpertimg}" alt="askchat-img">
+    <h3>${properties.askexperttitle}</h3>
+</div>
+
+<p class="description">${properties.askexpertdescription}</p>
+<form id="myForm">
+    <div class="form-inputs">
+        <div class="gender-opt">
+            <label for="gender">${properties.genderlabel}</label>
+            <div class="gender">
+                <sly data-sly-list.item="${resource.children}">
+                    <sly data-sly-test="${item.name=='askgendermultisection'}">
+                        <sly data-sly-list.card="${item.children}">
+                            <div class="${card.gendercheck?'selected':''}" data-class="cs-mobTab-${card.count}">
+                                <img src="${card.genderimg}" alt="male">
+                                <p>${card.gendertext}</p>
+                            </div>
+                        </sly>
+                    </sly>
+                </sly>
+            </div>
+        </div>
+        <div class="cust-name-contact">
+            <label for="name">${properties.namelabel}</label>
+            <input type="text" id="name" name="name" placeholder="${properties.nameplaceholder}">
+        </div>
+        <div class="cust-name-contact">
+            <label for="contact">${properties.phonelabel}</label>
+            <input type="text" id="contact" name="contact" placeholder="${properties.phoneplaceholder}">
+        </div>
+    </div>
+    <div class="action-container">
+        <button class="call-back">${properties.blueaskbtn}</button>
+        <button class="time-slot">${properties.whiteaskbtn}</button>
+    </div>
+</form>
