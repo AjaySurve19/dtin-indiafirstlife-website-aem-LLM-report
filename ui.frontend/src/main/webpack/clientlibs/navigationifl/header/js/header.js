@@ -22,10 +22,12 @@ if (dropdown.length > 0) {
           selectContainer.classList.add("dsp-none");
           selectContainer.classList.remove("dsp-block");
           event.target.closest(".dropdown_container").classList.remove("rotate_img");
+          closeDropdown();
         } else {
           selectContainer.classList.add("dsp-block");
           selectContainer.classList.remove("dsp-none");
           event.target.closest(".dropdown_container").classList.add("rotate_img");
+          closeDropdown(selectContainer);
         }
       }
     });
@@ -39,22 +41,22 @@ if (dropdownOptions.length > 0) {
     element.addEventListener('click', function (event) {
       var selectedDropdown = event.target.textContent;
       selectedText.previousElementSibling.textContent = selectedDropdown;
-      try{
-        if(event.currentTarget.classList.contains("dropdown-content")){
-          if(event.currentTarget.querySelector(".active")){
+      try {
+        if (event.currentTarget.classList.contains("dropdown-content")) {
+          if (event.currentTarget.querySelector(".active")) {
             event.currentTarget.querySelector(".active").classList.remove("active");
           }
-          if(event.target.tagName == 'LI'){
+          if (event.target.tagName == 'LI') {
             event.target.classList.add("active");
           }
-          else{
+          else {
             event.target.parentElement.classList.add("active");
           }
         }
-      }catch(error){
+      } catch (error) {
         console.log(error);
       }
-      
+
       if (event.target.tagName == "A") {
         event.target.parentNode.parentNode.classList.remove("dsp-block");
         event.target.parentNode.parentNode.classList.add("dsp-none");
@@ -75,10 +77,12 @@ document.addEventListener('click', function (event) {
   }
 });
 
-function closeDropdown() {
+function closeDropdown(selectContainer) {
   document.querySelectorAll('.dropdown-content').forEach(function (dropdownContent) {
-    dropdownContent.classList.remove("dsp-block");
-    dropdownContent.classList.add("dsp-none");
-    dropdownContent.closest(".dropdown_container").classList.remove("rotate_img");
+    if (dropdownContent != selectContainer) {
+      dropdownContent.classList.remove("dsp-block");
+      dropdownContent.classList.add("dsp-none");
+      dropdownContent.closest(".dropdown_container").classList.remove("rotate_img");
+    }
   });
 }
