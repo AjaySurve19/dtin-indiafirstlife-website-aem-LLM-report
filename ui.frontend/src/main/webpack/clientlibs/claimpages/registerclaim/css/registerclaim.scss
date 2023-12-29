@@ -96,7 +96,7 @@
 
                         .cmp-button__text {
 
-                            color: var(--flowkit-white, #FFF);
+                            color: $white-1;
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-weight: map-get($font-weights, regular);

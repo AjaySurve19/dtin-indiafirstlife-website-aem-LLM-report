@@ -232,7 +232,7 @@
 
                                                             border-bottom: none;
                                                             padding: 24px 40px;
-                                                            color: #1A1A1A;
+                                                            color: $primary-nero;
                                                             font-family: "Gotham Pro", sans-serif;
                                                             font-size: 1.25rem;
                                                             font-weight: 500;
@@ -243,7 +243,7 @@
 
 
                                                             @include mobile {
-                                                                color: #00517F;
+                                                                color: $dodger-blue;
                                                                 border-radius: 45px;
                                                                 border: 0.5px solid #A1CBF1;
                                                                 min-width: -webkit-fit-content;
@@ -262,11 +262,11 @@
 
                                                             background: none;
                                                             border-radius: none;
-                                                            border-left: 4px solid #F26522;
+                                                            border-left: 4px solid $primary-orange;
 
                                                             @include mobile {
-                                                                color: #FFFFFF;
-                                                                background: #19417A;
+                                                                color: $white-1;
+                                                                background: $honorable-blue;
                                                                 border-left: none;
                                                             }
                                                         }
