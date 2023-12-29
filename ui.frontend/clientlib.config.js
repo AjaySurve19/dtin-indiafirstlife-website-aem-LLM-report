@@ -133,6 +133,7 @@ const cliArray = [
   { name: "popup", module: "customerService" },
   { name: "branchlocator", module: "customerService" },
   
+  { name: "investorRelations", module: "investorRelations" },
 
 
 

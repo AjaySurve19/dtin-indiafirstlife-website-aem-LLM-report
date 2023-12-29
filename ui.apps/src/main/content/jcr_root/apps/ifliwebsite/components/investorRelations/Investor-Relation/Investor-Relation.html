@@ -1,0 +1,89 @@
+<div class="invester-relation">
+    <div class="financial-year">
+        <sly data-sly-list.item="${resource.children}">
+            <sly data-sly-test="${item.name=='cardMul'}">
+                <sly data-sly-list.card="${item.children}">
+                    <div class="medi-addr">
+                        <label class="add-label" for="hraId">${card.cardheading @context='html'}</label>
+                        <div class="dropdown_cont">
+                            <div class="dropdown_wep">
+                                <p class="selectedTex">${card.cardsubheading @context='html'}</p>
+                                <ul class="dropdown-contnt life-assured-dropdown dsp-none">
+                                    <li class=""><a>2021 - 2023</a></li>
+                                    <li class=""><a>2021 - 2021</a></li>
+                                    <li class=""><a>2021 - 2020</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </sly>
+            </sly>
+        </sly>
+    </div>
+    <div class="Annual-Report ">
+        <!--investor-relation-column investor-relation-row Class for multiple card
+            investor-relation-row Class for single card -->
+
+        <a href="#" class="Report-card" target="_blank">
+            <div class="Report-par">
+                <p>Annual Report 2021-2022</p>
+            </div>
+            <div class="Rpt-img">
+                <img src="/content/dam/ifliwebsite/icons/investor-relation-icons.svg" alt="invester-rel">
+
+            </div>
+        </a>
+        <!-- For Orange color card -->
+        <sly data-sly-list.item="${resource.children}">
+            <sly data-sly-test="${item.name=='cardMul'}">
+                <sly data-sly-list.card="${item.children}">
+                    <a href="${cardmulsec.contactdescriptionlink}" target="_blank" class="Report-card bg-color-Orange">
+                        <div class="Report-par">
+                            <p>Policy</p>
+                        </div>
+                        <div class="Rpt-img">
+                            <img src="/content/dam/ifliwebsite/icons/red-right-arrow-icon.svg" alt="invester-rel">
+                        </div>
+                    </a>
+                </sly>
+            </sly>
+        </sly>
+    </div>
+</div>
+
+
+<!-- <div class="invester-relation">
+    <div class="financial-year">
+        <div class="medi-addr">
+            <label class="add-label" for="hraId">Select Financial Year</label>
+            <div class="dropdown_cont">
+                <div class="dropdown_wep">
+                    <p class="selectedTex">2021 - 2022</p>
+                    <ul class="dropdown-contnt life-assured-dropdown dsp-none">
+                        <li class="" <a>2021 - 2023</a></li>
+                        <li class=""><a>2021 - 2021</a></li>
+                        <li class=""><a>2021 - 2020</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="Annual-Report ">
+        <div class="Report-card bg-color-Orange">
+            <div class="Report-par">
+                <p>Privacy Policy</p>
+            </div>
+            <div class="Rpt-img">
+                <img src="/content/dam/ifliwebsite/icons/red-right-arrow-icon.svg" alt="invester-rel">
+            </div>
+        </div>
+        <div class="Report-card">
+            <div class="Report-par">
+                <p>Annual Report 2021-2022</p>
+            </div>
+            <div class="Rpt-img">
+                <img src="/content/dam/ifliwebsite/icons/investor-relation-icons.svg" alt="invester-rel">
+            </div>
+        </div>
+    </div>
+</div> -->
