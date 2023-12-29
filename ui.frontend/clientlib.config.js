@@ -129,6 +129,7 @@ const cliArray = [
   { name: "getcallbacktab", module: "customer-services" },
   { name: "smsservices", module: "customer-services" },
   { name: "popupthankyou", module: "customer-services" },
+  { name: "investorRelations", module: "investorRelations" },
 
 
 

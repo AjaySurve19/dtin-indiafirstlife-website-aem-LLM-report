@@ -1,0 +1,238 @@
+@import '../../common/common-style/css/color';
+@import '../../common/common-style/css/responsive';
+@import '../../common/common-style/css/fonts';
+
+
+
+.investor-relation-container {
+    >.cmp-container {
+        width: 100%;
+        display: flex;
+        padding: 40px 0px;
+        justify-content: center;
+        align-items: center;
+        align-self: stretch;
+
+        @include mobile {
+            padding: 24px 0px;
+        }
+
+        .investor-relation-row.investor-relation-column {
+            .invester-relation {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+
+                @include mobile {
+                    gap: 24px;
+                }
+
+                .financial-year {
+                    width: 100%;
+                    align-items: center;
+                    justify-content: flex-start;
+                    max-width: initial;
+
+                }
+
+                .Annual-Report {
+                    width: 100%;
+                    align-items: center;
+                    justify-content: flex-start;
+                    max-width: initial;
+                }
+
+                .bg-color-Orange {
+                    background: var(--Brand-orange-Orange-50, #FFEFE4) !important;
+                }
+
+            }
+        }
+
+        .Investor-Relation {
+            width: 100%;
+        }
+
+        .investor-relation-row .invester-relation {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            flex: 1 0 0;
+
+            .financial-year {
+                width: 50%;
+                display: flex;
+                max-width: 628px;
+                align-items: flex-end;
+                gap: 24px;
+
+                @include mobile {
+                    width: 100%;
+                }
+
+                .medi-addr {
+                    display: flex;
+                    width: 302px;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 8px;
+                    flex-shrink: 0;
+
+                    @include mobile {
+                        width: 100%;
+                    }
+
+                    .add-label {
+                        color: var(--Grays-Black, #221F20);
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 19.6px;
+                        letter-spacing: -0.2px;
+                    }
+
+                    .dropdown_cont::after {
+                        content: url(/content/dam/ifliwebsite/icons/arrow-down.svg);
+                        width: 24px;
+                        height: 24px;
+                    }
+
+                    .dropdown_cont {
+                        display: flex;
+                        padding: 10px 12px;
+                        align-items: center;
+                        gap: 8px;
+                        align-self: stretch;
+                        justify-content: space-between;
+                        cursor: pointer;
+                        position: relative;
+                        border-radius: 8px;
+                        border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                        background: var(--Grays-White, #FFF);
+
+                        .active {
+                            font-weight: map-get($font-weights, medium);
+                            background: #ffefe4;
+                        }
+
+                        .dropdown_wep {
+                            display: inline-block;
+
+                            .selectedTex {
+                                color: var(--Grays-Black, #221F20);
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 16.24px;
+                                letter-spacing: -0.2px;
+                            }
+
+                            .dropdown-contnt {
+                                position: absolute;
+                                background-color: #f9f9f9;
+                                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+                                z-index: 2;
+                                top: 42px;
+                                left: 0;
+                                width: 100%;
+
+                                li {
+                                    display: flex;
+                                    justify-content: space-between;
+                                    padding: 14px 1pc;
+                                    width: 100%;
+                                    text-align: left;
+                                    text-decoration: none;
+                                    color: var(--Grays-Black, #221F20);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(14px);
+                                    font-weight: map-get($font-weights, regular);
+                                    line-height: 16.24px;
+                                    letter-spacing: -0.2px;
+
+                                    a {
+                                        color: #221F20;
+                                    }
+                                }
+
+                                li:hover {
+                                    font-weight: map-get($font-weights, medium);
+                                    background: #ffefe4;
+                                }
+                            }
+                        }
+                    }
+
+                    .rotate_img::after {
+                        content: url("/content/dam/ifliwebsite/icons/arrow-down.svg");
+                        height: 21px;
+                        transform: rotate(180deg);
+                    }
+                }
+            }
+
+            .Annual-Report {
+                width: 50%;
+                display: flex;
+                max-width: 628px;
+                align-items: center;
+                align-content: center;
+                gap: 24px;
+                flex-wrap: wrap;
+
+                .Report-card {
+                    display: flex;
+                    width: 100%;
+                    max-width: 302px;
+                    min-height: 108px;
+                    padding: 16px;
+                    align-items: center;
+                    gap: 16px;
+                    flex-shrink: 0;
+                    border-radius: 8px;
+                    background: var(--Brand-Dark-Blue-Dark-Blue-50, #F1F3FC);
+
+                    @include mobile {
+                        max-width: initial;
+                        min-height: 68px;
+                    }
+
+                    .Report-par {
+                        width: 100%;
+                        min-width: 218px;
+
+                        @include mobile {
+                            min-width: initial;
+                        }
+
+                        p {
+                            color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                            font-family: $gotham-pro;
+                            font-size: rem(16px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 18.56px;
+                            letter-spacing: -0.2px;
+                        }
+                    }
+
+                    .Rpt-img {
+                        height: 36px;
+
+                        img {
+                            width: 36px;
+                            height: 36px;
+                        }
+                    }
+                }
+            }
+        }
+
+        a {
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+    }
+}
