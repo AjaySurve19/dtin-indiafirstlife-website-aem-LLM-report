@@ -1,18 +1,20 @@
 // after selecting time slot display thank you popup
-const bookNowBtn = document.getElementById('book-now-btn');
-const closeThankYouBtn = document.getElementById('close-thank-you');
-const thankYouPopup = document.querySelector('.popup-thankyou .popup-thankyou-section');
-const bookNowPopup = document.getElementById('askopenpopup'); // Added this line
+document.addEventListener('DOMContentLoaded', function() {
+    const bookNowBtn = document.getElementById('book-now-btn');
+    const closeThankYouBtn = document.getElementById('close-thank-you');
+    const thankYouPopup = document.querySelector('.popup-thankyou');
+    const bookNowPopup = document.getElementById('askopenpopup');
 
-bookNowBtn.addEventListener('click', function (event) {
-    event.preventDefault(); // Prevent the default form submission behavior (page refresh)
-    // Close the "Book Now" popup
-    bookNowPopup.style.display = 'none';
-    // Display the thank you popup
-    thankYouPopup.style.display = 'block';
-});
+    bookNowBtn.addEventListener('click', function (event) {
+        event.preventDefault();
+        bookNowPopup.style.display = 'none';
+        thankYouPopup.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    });
 
-closeThankYouBtn.addEventListener('click', function () {
-    // Close the thank you popup
-    thankYouPopup.style.display = 'none';
-});
+    closeThankYouBtn.addEventListener('click', function () {
+        thankYouPopup.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    });
+}); 
+

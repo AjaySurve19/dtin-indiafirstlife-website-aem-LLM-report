@@ -1,0 +1,32 @@
+<!-- ask expert popup  -->
+<div class="askexpert-open" id="askopenpopup">
+    <div class="ask-popup">
+        <div class="popup-content">
+            <span class="askclosepopup" id="askclosepopup">&times;</span>
+            <div class=askpop-title>
+                <img src="${properties.askexpertpopupimg}" alt="askchat-img">
+                <h3>${properties.askexperpopupttitle}</h3>
+            </div>
+            <p>${properties.askexperpopupdescription}</p>
+            <form>
+                <div class="pick-date">
+                    <label for="date">${properties.askexperpopupcalendarlabel}</label>
+                    <div class="datecal-wrapper">
+                        <input placeholder="05/08/2023" type="text" id="caldate" class="datecal">
+                    </div>
+                </div>
+
+                <div class="book-slot">
+                    <sly data-sly-list.item="${resource.children}">
+                        <sly data-sly-test="${item.name=='askpopupslot'}">
+                            <sly data-sly-list.slot="${item.children}">
+                                    <input type="text" class="${slot.slotcheck?'select':''}" data-class="cs-mobTab-${slot.count}"  id="time"  placeholder="${slot.selectslot}" readonly>
+                            </sly>
+                        </sly>
+                    </sly>
+                </div>
+                <input type="submit" value="${properties.booknowslot}" id="book-now-btn">
+            </form>
+        </div>
+    </div>
+</div> 
