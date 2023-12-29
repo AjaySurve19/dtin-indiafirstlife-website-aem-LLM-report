@@ -105,7 +105,7 @@
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldDescription="Reason label"
-                                            fieldLabel="Gender label"
+                                            fieldLabel="Reason label"
                                             name="./resonlabel"/>
                                         <reasondropdown
                                             jcr:primaryType="nt:unstructured"
