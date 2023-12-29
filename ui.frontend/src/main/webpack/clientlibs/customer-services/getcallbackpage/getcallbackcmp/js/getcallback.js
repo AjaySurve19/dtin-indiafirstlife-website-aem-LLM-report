@@ -122,32 +122,6 @@ airDatepicker.init();
 });
 
 
-
-// //popup
-// //popupconst popup = document.getElementById('askopenpopup');
-// const popup = document.getElementById('askopenpopup');
-// const closeBtn = document.getElementById('askclosepopup');
-// const timeSlotBtn = document.querySelector('.time-slot');
- 
-// timeSlotBtn.addEventListener('click', function (event) {
-//     event.preventDefault(); // Prevent the default form submission behavior
-//     popup.style.display = 'block';
-//     document.body.style.overflow = 'hidden'; // Disable scrolling
-// });
- 
-// closeBtn.addEventListener('click', function () {
-//     popup.style.display = 'none';
-//     document.body.style.overflow = 'auto'; // Enable scrolling
-// });
- 
-// popup.addEventListener('click', function (event) {
-//     if (event.target === popup) {
-//         popup.style.display = 'none';
-//         document.body.style.overflow = 'auto'; // Enable scrolling
-//     }
-// });
-
-
 //get a call back btn popup
 document.addEventListener('DOMContentLoaded', function() {
     const getcallBtn = document.getElementById('getcallbtn');
