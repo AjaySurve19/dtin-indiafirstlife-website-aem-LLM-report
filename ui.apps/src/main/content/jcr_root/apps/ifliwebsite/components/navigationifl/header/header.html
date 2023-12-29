@@ -33,7 +33,7 @@
             </sly>
             <sly data-sly-list="${resource.children}">
               <sly data-sly-test="${item.name=='lang'}">
-                <ul class="dropdown-content dsp-none login_dropdown">
+                <ul class="dropdown-content dsp-none lang_dropdown">
                   <sly data-sly-list.langs="${item.children}">
                     <li data-value="${langs.langattr}"><a
                         href="${langs.lang_btn_link @extension='html'}">${langs.langname}</a></li>
@@ -122,7 +122,7 @@
         </sly>
         <sly data-sly-list="${resource.children}">
           <sly data-sly-test="${item.name=='lang'}">
-            <ul class="dropdown-content dsp-none login_dropdown">
+            <ul class="dropdown-content dsp-none lang_dropdown">
               <sly data-sly-list.langs="${item.children}">
                 <li data-value="${langs.angattr}"><a
                     href="${langs.lang_btn_link @extension='html'}">${langs.langname}</a></li>

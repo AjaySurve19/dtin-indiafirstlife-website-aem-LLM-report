@@ -20,7 +20,7 @@ try {
             element.addEventListener('click', function (event) {
                 var bannerText = event.target.textContent.trim();
                 var bannerTitle = event.target.closest(".teaser").querySelector(".cmp-teaser__description p").textContent.trim().replace(/\n/g, ' ');
-                bannerInteraction(bannerText, bannerTitle, '0/1/2…', 'product page right banner', '');
+                bannerInteraction(bannerText, bannerTitle, '0', 'product page right banner', '');
             });
         });
     }
