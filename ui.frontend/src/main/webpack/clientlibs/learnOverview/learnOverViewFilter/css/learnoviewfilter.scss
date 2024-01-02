@@ -18,6 +18,21 @@
   gap: 16px;
   position: relative;
 
+  @include tab {
+    padding: 10px 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 16px;
+    height: 56px;
+    margin-top: 26px;
+    // border-radius: 32px 0px 0px 32px;
+    border-radius: 0;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none !important;  /* Firefox */
+    scrollbar-width: initial;
+  }
+
   @include mobile {
     padding: 10px 16px;
     overflow-x: auto;
