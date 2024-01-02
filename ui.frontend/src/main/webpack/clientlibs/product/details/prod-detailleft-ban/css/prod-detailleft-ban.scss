@@ -22,7 +22,9 @@
 
         .prod-detl-banleft {
             width: 43%;
-
+            @include tab {
+                width: 100%;
+            }
             @include mobile {
                 width: 100%;
                 margin-top: 20px;
@@ -187,7 +189,7 @@
                                 left: 79%;
 
                                 @include tab {
-                                    left: 69%;
+                                    // left: 69%;
                                 }
 
                                 &:before {

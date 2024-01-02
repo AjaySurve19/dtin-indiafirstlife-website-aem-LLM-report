@@ -53,6 +53,10 @@
 
             .card-data {
                 width: 32%;
+                
+                @include tab{
+                    width: 48%;
+                }
 
                 @include mobile {
                     // width: 60%;
