@@ -27,6 +27,10 @@
                         border-right: 2px solid #00427E;
                         padding-right: 133px;
 
+                        @include tab {
+                            padding-right: 40px;
+                        }
+
                         @include mobile {
                             border-right: none;
                             border-bottom: 1px solid #19417A;
@@ -75,6 +79,10 @@
                         flex-direction: column;
                         row-gap: 11px;
                         padding-left: 133px;
+
+                        @include tab {
+                            padding-left: 40px;
+                        }
 
                         @include mobile {
                             width: 100%;
@@ -169,6 +177,10 @@
 
         .box-container {
             padding: 24px 0px;
+
+            @include tab {
+                padding: 24px 16px;
+            }
 
             @include mobile {
                 padding: 24px 16px;

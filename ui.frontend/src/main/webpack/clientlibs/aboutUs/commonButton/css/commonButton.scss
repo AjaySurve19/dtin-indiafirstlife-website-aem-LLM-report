@@ -5,6 +5,7 @@
 
 .button_noBg {
   max-width: max-content;
+
   .cmp-button {
     display: flex;
     height: 48px;
@@ -89,6 +90,7 @@
 
 .button_withIcon {
   width: max-content;
+
   .cmp-button {
     display: flex;
     justify-content: center;
@@ -98,6 +100,7 @@
     background: none;
     border: none;
     cursor: pointer;
+
     .cmp-button__icon {
       display: block;
       background-image: url("/content/dam/ifliwebsite/icons/arrow-right-circle.svg");
@@ -116,6 +119,7 @@
       }
 
     }
+
     .cmp-button__text {
       color: #221f20;
       font-family: $gotham-pro;
@@ -133,18 +137,32 @@
     }
   }
 }
-.button_fullwidth-mob{
-  @include mobile{
+
+.button_fullwidth-mob {
+  @include tab {
     max-width: unset;
     width: 100%;
   }
-  .cmp-button{
-    @include mobile{
+
+  @include mobile {
+    max-width: unset;
+    width: 100%;
+  }
+
+  .cmp-button {
+    @include tab {
       max-width: unset;
       width: 100%;
       height: 48px;
     }
-    .cmp-button__text{
+
+    @include mobile {
+      max-width: unset;
+      width: 100%;
+      height: 48px;
+    }
+
+    .cmp-button__text {
       font-size: rem(16px);
       line-height: 18.56px;
     }

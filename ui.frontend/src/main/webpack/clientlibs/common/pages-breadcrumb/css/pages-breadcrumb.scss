@@ -2,10 +2,15 @@
 @import './../../../common/common-style/css/fonts';
 @import './../../../common/common-style/css/color';
 
-.page-breadcrumb{
+.page-breadcrumb {
     padding: 16px 0px;
+
+    @include tab {
+        padding: 16px 24px;
+    }
+
     @include mobile {
-        display:  none;
+        display: none;
     }
 
     .cmp-breadcrumb {
@@ -43,7 +48,7 @@
 
             .cmp-breadcrumb__item--active {
                 span {
-                    color: $honorable-blue; 
+                    color: $honorable-blue;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-style: normal;
@@ -63,10 +68,12 @@
 
 .back-btn {
     display: none;
+
     @include mobile {
         display: block;
         margin-top: 24px;
     }
+
     .cmp-button {
         .cmp-button__text {
             display: flex;
@@ -80,6 +87,7 @@
             line-height: 18px;
             align-items: center;
         }
+
         .cmp-button__text::before {
             content: url(/content/dam/ifliwebsite/icons/left-arrow-btn.png);
         }
