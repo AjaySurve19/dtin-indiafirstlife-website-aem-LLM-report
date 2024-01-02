@@ -23,6 +23,7 @@
       flex-direction: column;
       row-gap: 24px;
     }
+
     @include mobile() {
       flex-direction: column;
       row-gap: 24px;
@@ -34,6 +35,10 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 8px;
+
+      // @include tab {
+      //   width: 100%;
+      // }
 
       @include mobile() {
         width: 100%;
@@ -55,6 +60,7 @@
           letter-spacing: -0.2px;
         }
       }
+
       .input_wrapper {
         display: flex;
         justify-content: flex-end;
@@ -66,6 +72,7 @@
           width: 100%;
           align-items: center;
         }
+
         @include tab() {
           flex-direction: column;
           width: 100%;
@@ -88,6 +95,7 @@
           @include mobile() {
             width: 100%;
           }
+
           @include tab() {
             width: 100%;
           }
@@ -117,6 +125,7 @@
             }
           }
         }
+
         .search-button {
           display: flex;
           padding: 12px 24px;
@@ -131,6 +140,7 @@
           @include tab() {
             width: 100%;
           }
+
           @include mobile() {
             width: 100%;
           }
@@ -151,6 +161,7 @@
         }
       }
     }
+
     .rightSideInput {
       display: flex;
       align-items: center;
@@ -168,6 +179,7 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 8px;
+
         .input_label {
           color: #221f20;
           font-family: $gotham-pro;
@@ -282,6 +294,7 @@
       }
     }
   }
+
   .lowerLayer_flex {
     display: flex;
     align-items: flex-start;
@@ -316,6 +329,7 @@
         opacity: 0.9;
         background: $honorable-blue;
         box-shadow: 0px 0px 24px 0px rgba(19, 62, 121, 0.24);
+
         @include mobile {
           padding: 16px;
           gap: 10px;
@@ -330,19 +344,23 @@
             line-height: 18.56px;
           }
         }
+
         .pdfCard_date {
           display: flex;
           align-items: center;
           gap: 8px;
           align-self: stretch;
+
           img {
             width: 32px;
             height: 32px;
           }
+
           &-info {
             display: flex;
             align-items: center;
             gap: 16px;
+
             span {
               color: #d6dcf6;
               font-family: $gotham-pro;
@@ -351,11 +369,13 @@
               line-height: 16px;
               letter-spacing: -0.1px;
               position: relative;
+
               &::after {
                 content: "|";
                 position: absolute;
                 right: -10px;
               }
+
               &:last-child {
                 &::after {
                   content: none;
