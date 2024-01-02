@@ -10,22 +10,11 @@
             <column
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="granite/ui/components/foundation/container">
-                <items jcr:primaryType="nt:unstructured">
-                    <title
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="Enter Title"
-                        fieldLabel="Enter Title"
-                        name="./title"/>
-                    <description
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="Enter Description"
-                        fieldLabel="Enter Description"
-                        name="./description"/>
+                <items jcr:primaryType="nt:unstructured">                    
                     <dropdown
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Dropdown Multifield"
+                        fieldLabel="Add Dropdown Values"
                         sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
                         composite="{Boolean}true">
                         <field
@@ -48,7 +37,7 @@
                             </items>
                         </field>
                     </dropdown>
-                    <searchIcon
+                    <pdffolderpath
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                         fieldLabel="Select PDF Folder"
