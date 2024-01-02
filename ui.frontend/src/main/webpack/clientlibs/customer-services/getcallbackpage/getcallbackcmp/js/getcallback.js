@@ -1,3 +1,4 @@
+import {isFormValid} from "../../../../navigationifl/header/js/validation";
 
 
 var imgElement = document.querySelector('.right-icon-place');
@@ -165,3 +166,43 @@ popup.addEventListener('click', function (event) {
         document.body.style.overflow = 'auto'; // Enable scrolling
     }
 });
+
+
+
+
+$("#fetchdetails-btn").click(function (event) { 
+  var form = $(this).parent();
+  //console.log(form)
+  // var formvaldation = isFormValid(form);
+  //find parent
+  var mainparent = $(this).closest(".getcallback-container");
+  //console.log(mainparent)
+
+  //find inputs that are not hidden
+  var visibleInput = mainparent.find(".email-bdate-btn-wrapper .input_wrapper .policy-email:not(.dsp-none)");
+  console.log(visibleInput)
+
+  var formvaldation = isFormValid(form);
+  if (formvaldation) {
+    document.querySelector(".your-details-container").style.display="block";
+    document.querySelector(".select-btns-wrapper").style.display="block";
+  }
+  else{
+    document.querySelector(".your-details-container").style.display="none";
+    document.querySelector(".select-btns-wrapper").style.display="none";
+    
+  }
+})
+
+
+
+  // Assuming you want to capture the Backspace key press within a specific element with class "my-input"
+  $('.policy-email').on('keydown', function (e) {
+      // Check if the key pressed is the Backspace key (key code 8)
+      if (e.which === 8) {
+          // Your code to handle Backspace key press
+          console.log('Backspace key pressed!');
+          document.querySelector(".your-details-container").style.display="none";
+          document.querySelector(".select-btns-wrapper").style.display="none";
+      }
+  });

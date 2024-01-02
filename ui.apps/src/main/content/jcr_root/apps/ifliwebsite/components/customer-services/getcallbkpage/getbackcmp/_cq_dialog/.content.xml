@@ -30,7 +30,7 @@
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel="Tab Name"
                                             name="./multitab"/>
-                                        <activetabcheck
+                                        <activetabcheck 
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                             fieldLabel="Check if tab needs to be active Tab"
@@ -46,6 +46,19 @@
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel=" Placeholder for Inputfield"
                                             name="./inputplace"/>
+
+                                             <datavalidation
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="add validation for inputfield"
+                                            name="./dataattribute"/>
+                                            <maxlengthvalidation
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="add maxlength for the Input Field"
+                                            name="./maxlengthvalid"/>
+
+
                                     </items>
                                 </column>
                             </items>
