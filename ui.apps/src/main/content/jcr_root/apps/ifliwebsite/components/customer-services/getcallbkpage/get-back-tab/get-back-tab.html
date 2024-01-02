@@ -1,21 +1,20 @@
 <div class="getcallback-tab-section">
-
     <div class="name-mobile-wrapper">
         <div class="name-wrapper">
             <label for="full-Name" class="fullname-label mobile-mt16">${properties.fullnamelabel}</label>
-            <input type="text" id="full-Name" class="addname-value" placeholder="${properties.fullnamevalue}">
+            <input type="text" id="full-Name" class="addname-value" placeholder="${properties.fullnamevalue}" data-validation="${properties.datavalidatefullname}">
 
         </div>
         <div class="mobileno-wrapper name-wrapper">
             <label for="mobile-No" class="fullname-label mobile-mt16">${properties.mobilenolabel}</label>
-            <input type="text" id="mobile-No" class="addname-value" placeholder="${properties.mobilenovalue}">
+            <input type="text" id="mobile-No" class="addname-value" placeholder="${properties.mobilenovalue}" data-validation="${properties.datavalidatefullname}">
 
         </div>
     </div>
     <div class="email-gender-wrapper name-mobile-wrapper">
         <div class="name-wrapper">
             <label for="email-value" class="fullname-label mobile-mt16">${properties.emaillabel}</label>
-            <input type="text" id="email-value" class="addname-value" placeholder="${properties.emailvalue}">
+            <input type="text" id="email-value" class="addname-value" placeholder="${properties.emailvalue}" data-validation="${properties.datavalidatefullname}">
 
         </div>
         <div class="mobileno-wrapper name-wrapper">
@@ -94,7 +93,6 @@
       <div class="feedback-section">
         <p class="feedback-title"> ${properties.feedbackcategorylabel}</p>
         <div class="comment-wrapper" data-sly-test="${properties.feedbackcategorycomment}">
-            
             <!-- <input type="text"  class="feedback-comment"  placeholder="${properties.feedbackcategorycomment}"> -->
         <textarea type="textarea" class="feedback-comment" rows="4" cols="50" placeholder="${properties.feedbackcategorycomment}"></textarea> 
 
