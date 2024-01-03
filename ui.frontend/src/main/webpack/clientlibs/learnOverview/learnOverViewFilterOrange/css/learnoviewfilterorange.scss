@@ -1,0 +1,123 @@
+@import "../../../common/common-style/css/color";
+@import "../../../common/common-style/css/fonts";
+@import "../../../common/common-style/css/responsive";
+
+.learno-filter-main-container-orange{
+  .learn-over-view-filter-cont.box-container {
+    padding: 0;
+    position: sticky;
+    top: 111px;
+    z-index: 2;
+  }
+
+  .learno-filter-main-container  {
+    width: 100%;
+    border-radius: 32px;
+    background: none;
+    padding: 16px;
+    display: flex;
+    gap: 16px;
+    position: relative;
+
+    @include tab {
+      padding: 10px 16px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 16px;
+      height: 56px;
+      margin-top: 26px;
+      border-radius: 0;
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none !important;  /* Firefox */
+      scrollbar-width: initial;
+    }
+
+    @include mobile {
+      padding: 10px 16px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 16px;
+      height: 56px;
+      margin-top: 26px;
+      border-radius: 0;
+    }
+    .learno-tabs{
+      scroll-snap-align: start;
+      a {
+        border-radius: 40px;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: $gotham-pro;
+        font-size: rem(16px);
+        font-weight: map-get($font-weights, regular);
+        line-height: 18.56px;
+        color: $yankees-blue;
+
+        &.active {
+          background: #FFEFE4;;
+          font-weight: map-get($font-weights, medium);
+          position: relative;
+          left: 0;
+          border-radius: 8px 8px 1px 1px;
+          border-bottom: 3px solid orange;
+        }
+        &::before {
+          content: '';
+          // height: 24px;
+          // width: 24px;
+          // position: absolute;
+          // left: 15px;
+        }
+
+        @include mobile {
+          padding: 6px 12px;
+          width: auto;
+          min-width: max-content;
+        }
+      }
+    }
+
+    &::-webkit-scrollbar {
+      @include mobile {
+        display: none;
+      }
+    }
+
+    @include mobile {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+
+  @media screen and (-webkit-min-device-pixel-ratio: 0) {
+
+    /* Safari and Chrome */
+    .learno-filter-main-container {
+      display: -webkit-box;
+    }
+
+    /* Safari only override */
+    ::i-block-chrome,
+    .learno-filter-main-container {
+      display: -webkit-box;
+    }
+  }
+
+  .topbanner {
+    margin-top: 48px;
+
+    @include mobile() {
+      margin-top: 0;
+    }
+
+    &.learnbannerfilter {
+      // padding-right: 0px;
+      padding: 0;
+    }
+  }
+}
