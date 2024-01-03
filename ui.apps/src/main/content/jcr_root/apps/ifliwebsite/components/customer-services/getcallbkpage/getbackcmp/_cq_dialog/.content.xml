@@ -57,8 +57,6 @@
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel="add maxlength for the Input Field"
                                             name="./maxlengthvalid"/>
-
-
                                     </items>
                                 </column>
                             </items>
