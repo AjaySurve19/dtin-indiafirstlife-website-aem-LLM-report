@@ -3,5 +3,6 @@ package com.ifli.website.core.constants;
 public class IFLIComponentConstants {
 
     public static final String CLAIMFORM_COMPONENT="/apps/ifliwebsite/components/claimpages/claim-form-cards";
+    public static final String CLAIMBANNERFORM_COMPONENT="/apps/ifliwebsite/components/claimpages/claim-banner-form";
 
 }

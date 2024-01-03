@@ -1,3 +1,4 @@
+<sly data-sly-use.model="${'com.ifli.website.core.models.ClaimBannerFormModel'}">
 <div class="claim-banner-form__title-container">
     <div class="claim-banner-form__title" data-sly-resource="${'claim-banner-title' @resourceType='/apps/ifliwebsite/components/title'}"></div>
     <div class="disclaimer disclaimer-mob">
@@ -5,8 +6,8 @@
             <img src="/content/dam/ifliwebsite/icons/doc-orange.svg" alt="doc-orange" class="doc-image">
         </div>
         <div class="disclaimer-content">
-            <p class="disclaimer-content__heading">${properties.pretitle}</p>
-            <a href="${properties.desclink @extension='html'}" class="disclaimer-content__link">${properties.desc}</a>
+            <p class="disclaimer-content__heading">${model.pretitle}</p>
+            <a href="${model.desclink @extension='html'}" class="disclaimer-content__link">${model.desc}</a>
         </div>
         <div class="discard-img-wrapper">
             <img src="/content/dam/ifliwebsite/icons/discard-orange.svg" alt="discard-orange" class="doc-image">
@@ -18,30 +19,22 @@
     <span class="error2-txt apierror"></span>
     <div class="claim-banner-form__content-wrap">
         <div class="input_wrapper">
-            <label for="searchInput" class="input_label">${properties.lifeassured}</label>
+            <label for="searchInput" class="input_label">${model.lifeassured}</label>
             <div class="life-assured">
                 <div class="dropdown_container">
                     <div class="dropdown_wrap">
-                        <sly data-sly-list="${resource.children}">
-                            <sly data-sly-test="${item.name=='tabs'}">
-                                <sly data-sly-list.tabs="${item.children}">
-                                    <sly data-sly-test="${tabsList.count==1}">
-                                        <p data-claimtype="${tabs.type}" class="selectedText">${tabs.type}</p>
-                                    </sly>
-                                </sly>
+                        <sly data-sly-list.lifeassuredlist="${model.getLifeAssuredOptions.lifeAssuredOptionsList}">
+                            <sly data-sly-test="${lifeassuredlistList.count == 1}">
+                                <p data-claimtype="${lifeassuredlist.type}" class="selectedText">${lifeassuredlist.type}</p>
                             </sly>
                         </sly>
                         <ul class="dropdown-content life-assured-dropdown dsp-none">
-                            <sly data-sly-list="${resource.children}">
-                                <sly data-sly-test="${item.name=='tabs'}">
-                                    <sly data-sly-list.tabs="${item.children}">
-                                        <sly data-sly-test="${tabsList.count==1}">
-                                            <li class="active" data-claimtype="${tabs.key}"><a>${tabs.type}</a></li>
-                                        </sly>
-                                        <sly data-sly-test="${tabsList.count!=1}">
-                                            <li data-claimtype="${tabs.key}"><a>${tabs.type}</a></li>
-                                        </sly>
-                                    </sly>
+                            <sly data-sly-list.lifeassuredlist="${model.getLifeAssuredOptions.lifeAssuredOptionsList}">
+                                <sly data-sly-test="${lifeassuredlistList.count == 1}">
+                                        <li class="active" data-claimtype="${lifeassuredlist.key}"><a>${lifeassuredlist.type}</a></li>
+                                </sly>
+                                <sly data-sly-test="${lifeassuredlistList.count!=1}">
+                                        <li data-claimtype="${lifeassuredlist.key}"><a>${lifeassuredlist.type}</a></li>
                                 </sly>
                             </sly>
                         </ul>
@@ -52,27 +45,23 @@
     </div>
     <div class="claim-banner-form__content-wrap dsp-none" data-lifetype="Group">
         <div class="input_wrapper">
-            <label for="masterpolicynumber" class="input_label">${properties.masterpolicy}</label>
-            <input class="input-field" data-validation="alphanumberic" id="masterpolicynumber" maxlength="8" placeholder="${properties.masterpolicyplaceholder}">
+            <label for="masterpolicynumber" class="input_label">${model.masterpolicy}</label>
+            <input class="input-field" data-validation="alphanumberic" id="masterpolicynumber" maxlength="8" placeholder="${model.masterpolicyplaceholder}">
             <span class="error-txt"></span>
         </div>
     </div>
     <div class="claim-banner-form__content-wrap d-flex">
         <div class="input_wrapper track-basis-mandatory">
-            <label for="searchInput" class="input_label">${properties.trackbasistitle}</label>
+            <label for="searchInput" class="input_label">${model.trackbasistitle}</label>
             <div class="track-basis">
                 <div class="dropdown_container">
                     <div class="dropdown_wrap">
-                        <p class="selectedText" data-validation-dataType="defaultext" data-registerDataType="${properties.defaultext}">${properties.defaultext}</p>
+                        <p class="selectedText" data-validation-dataType="defaultext" data-registerDataType="${model.defaultext}">${model.defaultext}</p>
                                    
                         <ul class="dropdown-content dsp-none tarck-basistype">
-                            <li style="display: none;" data-registerDataType="${tabs.datatype}" data-validation-dataType="${properties.defaultext}"><a>${properties.defaultext}</a></li>
-                            <sly data-sly-list="${resource.children}">
-                                <sly data-sly-test="${item.name=='track'}">
-                                    <sly data-sly-list.tabs="${item.children}">
-                                        <li data-track-type="${tabs.trackbasistype}" data-registerDataType="${tabs.datatype}" data-validation-dataType="${tabs.trackkey}"><a>${tabs.trackhead}s</a></li>
-                                    </sly>
-                                </sly>
+                            <li style="display: none;" data-validation-dataType="${model.defaultext}"><a>${model.defaultext}</a></li>
+                            <sly data-sly-list.trackbasislist="${model.getTrackBasisOptions.trackBasisOptionsList}">
+                                <li data-track-type="${trackbasislist.trackbasistype}" data-registerDataType="${trackbasislist.datatype}" data-validation-dataType="${trackbasislist.trackkey}"><a>${trackbasislist.trackhead}s</a></li>
                             </sly>
                         </ul>
                     </div>
@@ -81,14 +70,14 @@
             <span class="error-txt"></span>
         </div>
         <div class="input_wrapper">
-            <label for="something" class="input_label">${properties.trackbasisnumber}</label>
-            <input class="input-field" id="something" data-validation="notEmpty"  placeholder="${properties.trackbasisnumberplaceholders}">
+            <label for="something" class="input_label">${model.trackbasisnumber}</label>
+            <input class="input-field" id="something" data-validation="notEmpty"  placeholder="${model.trackbasisnumberplaceholders}">
             <span class="error-txt"></span>
         </div>
     </div>
     <div class="claim-banner-form__content-wrap">
         <div class="input_wrapper">
-            <label for="LifeAssured" class="input_label">${properties.dob}</label>
+            <label for="LifeAssured" class="input_label">${model.dob}</label>
             <div class=" calendar-box calender_img">
                 <div class="input-field-with-img" id="calendar-box">
                     <input type="text" id="dobInput" placeholder="DD/MM/YYYY" autocomplete="off" readonly>
@@ -106,18 +95,19 @@
         </div>
     </div>
     <div class="claim-banner-form__button-wrap">
-        <button class="claim-banner-form__button" id="trackButton" data-journey-page="${properties.ctatlink}" type="button">${properties.ctatext}</button>
+        <button class="claim-banner-form__button" id="trackButton" data-journey-page="${model.ctatlink}" type="button">${model.ctatext}</button>
     </div>
-    <div class="disclaimer disclaimer-dsk" data-sly-test="${properties.pretitle}">
+    <div class="disclaimer disclaimer-dsk" data-sly-test="${model.pretitle}">
         <div class="doc-img-wrapper">
             <img src="/content/dam/ifliwebsite/icons/doc-orange.svg" alt="doc-orange" class="doc-image">
         </div>
         <div class="disclaimer-content">
-            <p class="disclaimer-content__heading">${properties.pretitle}</p>
-            <a href="${properties.desclink @extension='html'}" class="disclaimer-content__link">${properties.desc}</a>
+            <p class="disclaimer-content__heading">${model.pretitle}</p>
+            <a href="${model.desclink @extension='html'}" class="disclaimer-content__link">${model.desc}</a>
         </div>
         <div class="discard-img-wrapper">
             <img src="/content/dam/ifliwebsite/icons/discard-orange.svg" alt="discard-orange" class="doc-image">
         </div>
     </div>
 </div>
+</sly>

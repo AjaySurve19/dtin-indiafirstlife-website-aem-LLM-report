@@ -45,10 +45,10 @@ public class ClaimFormModel implements ClaimFormModelService {
     private List<Object> getOptionMap(List<Resource> resources){
         List<Object> dropdownOptionsList= new ArrayList<>();
         if (Objects.nonNull(resources)){
-            resources.forEach(videoListMap ->{
+            resources.forEach(optionListMap ->{
                 Map<String, Object> optionMap= new HashMap<>();
-                if (Objects.nonNull(videoListMap)){
-                    videoListMap.getValueMap().forEach(optionMap::put);
+                if (Objects.nonNull(optionListMap)){
+                    optionListMap.getValueMap().forEach(optionMap::put);
                 }
                 dropdownOptionsList.add(optionMap);
             });
