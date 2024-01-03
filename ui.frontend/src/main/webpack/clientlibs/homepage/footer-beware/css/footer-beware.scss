@@ -190,6 +190,11 @@
                 display: flex;
                 justify-content: space-between;
 
+                @include tab {
+                    flex-direction: column;
+                    gap: 16px;
+                    align-items: center;
+                }
                 @include mobile {
                     flex-direction: column;
                     gap: 16px;
