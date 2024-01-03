@@ -3,6 +3,11 @@
 @import "../../../common/common-style/css/responsive";
 
 .learnoview-maincontainer {
+  
+  @include mobile{
+    margin-top: 24px;
+  }
+
   &.box-container {
     @include mobile {
       padding: unset;
@@ -23,6 +28,10 @@
       width: 73%;
       margin-top: 32px;
 
+      @include tab{
+        width: 100%;
+        margin-top: 0px;
+      }
 
       @include mobile {
         width: 100%;
@@ -69,6 +78,7 @@
                 @include tab {
                   font-size: 40px;
                   line-height: 42.96px;
+                  max-width: none;
                 }
 
                 @include mobile {
@@ -394,6 +404,9 @@
 
   .learnoview-imgwrapper {
     width: 100%;
+    @include tab{
+      display: none;
+    }
 
     .cmp-container {
       width: 100%;
