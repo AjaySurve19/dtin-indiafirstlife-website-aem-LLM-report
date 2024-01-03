@@ -3,18 +3,22 @@
         <div class="name-wrapper">
             <label for="full-Name" class="fullname-label mobile-mt16">${properties.fullnamelabel}</label>
             <input type="text" id="full-Name" class="addname-value" placeholder="${properties.fullnamevalue}" data-validation="${properties.datavalidatefullname}">
+            <span class="error-txt"></span>
 
         </div>
         <div class="mobileno-wrapper name-wrapper">
             <label for="mobile-No" class="fullname-label mobile-mt16">${properties.mobilenolabel}</label>
-            <input type="text" id="mobile-No" class="addname-value" placeholder="${properties.mobilenovalue}" data-validation="${properties.datavalidatefullname}">
+            <input type="text" id="mobile-No" class="addname-value" placeholder="${properties.mobilenovalue}" data-validation="${properties.datavalidatemobile}" maxlength="${properties.mobilevaluemaxlen}">
+            <span class="error-txt"></span>
 
         </div>
     </div>
     <div class="email-gender-wrapper name-mobile-wrapper">
         <div class="name-wrapper">
             <label for="email-value" class="fullname-label mobile-mt16">${properties.emaillabel}</label>
-            <input type="text" id="email-value" class="addname-value" placeholder="${properties.emailvalue}" data-validation="${properties.datavalidatefullname}">
+            <input type="text" id="email-value" class="addname-value" placeholder="${properties.emailvalue}" data-validation="${properties.datavalidateemail}">
+            <span class="error-txt"></span>
+
 
         </div>
         <div class="mobileno-wrapper name-wrapper">
@@ -105,5 +109,5 @@
     </form>
 
     <!-- feedback section end  -->
-    <button class="submit-feedback-btn">Submit Feedback</button>
+    <button class="submit-feedback-btn" id="submit-feedback-btn">Submit Feedback</button>
 </div>
