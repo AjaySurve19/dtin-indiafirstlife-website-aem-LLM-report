@@ -1,25 +1,17 @@
+<sly data-sly-use.model="${'com.ifli.website.core.models.ClaimFormModel'}">
 <div class="download_claim_wrapper">
     <div class="search_section">
         <div class="dropdown_section category_select">
             <div class="dropdown_container">
                 <div class="dropdown_wrap">
-                    <sly data-sly-list.dropdown="${resource.children}">
-                        <sly data-sly-test="${dropdown.name == 'dropdownMul'}">
-                            <sly data-sly-list.dropdownoption="${dropdown.children}">
-                                <sly data-sly-test="${dropdownoptionList.count == 1}">
-                                    <p class="selectedText">${dropdownoption.option}</p>
-                                </sly>
-                            </sly>
-                        </sly>
+                    <sly data-sly-list.optionlist="${model.getDropdownOptions.dropdownOptionsList}">
+                        <sly data-sly-test="${optionlistList.count == 1}">
+                            <p class="selectedText">${optionlist.option}</p>
+                        </sly>                            
                     </sly>
                     <ul class="dropdown-content dsp-none">
-                        <sly data-sly-list.dropdown="${resource.children}">
-                            <sly data-sly-test="${dropdown.name == 'dropdownMul'}">
-                                <sly data-sly-list.dropdownoption="${dropdown.children}">
-                                    <li data-value="${dropdownoption.option}"><a>${dropdownoption.option}</a>
-                                    </li>
-                                </sly>
-                            </sly>
+                        <sly data-sly-list.optionlist="${model.getDropdownOptions.dropdownOptionsList}">
+                            <li data-value="${optionlist.option}"><a>${optionlist.option}</a></li>
                         </sly>
                     </ul>
                 </div>
@@ -58,5 +50,6 @@
             </div> -->           
         </div>
     </div>
-    <input type="hidden" value="${properties.pdfFolderPath}" class="pdf_folder_path">
+    <input type="hidden" value="${model.pdfFolderPath}" class="pdf_folder_path">
 </div>
+</sly>

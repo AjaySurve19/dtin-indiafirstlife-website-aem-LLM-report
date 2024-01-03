@@ -1,0 +1,16 @@
+{
+  "downloadclaimform": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "ifliwebsite/components/claimpages/claim-form-cards",
+    "pdfFolderPath": "/content/dam/ifliwebsite/in/en/download-center/applications",
+    "dropdownMul": {
+      "jcr:primaryType": "nt:unstructured",
+      "item0": {
+        "option": "Individual"
+      },
+      "item1": {
+        "option": "Group"
+      }
+    }
+  }
+}
