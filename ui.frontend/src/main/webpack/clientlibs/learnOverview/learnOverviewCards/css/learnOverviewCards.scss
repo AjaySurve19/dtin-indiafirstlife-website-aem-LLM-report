@@ -79,6 +79,10 @@
     display: flex;
     gap: 23px;
 
+    @include tab{
+      flex-direction: column;
+    }
+
     @include mobile {
       display: flex;
       width: 100%;
@@ -97,6 +101,11 @@
       align-items: flex-start;
       gap: 24px;
 
+      @include tab{
+        max-width: none;
+        flex-direction: row;
+      }
+
       @include mobile() {
         flex-direction: row-reverse;
         max-width: 100%;
@@ -107,6 +116,10 @@
         width: 100%;
         height: 269px;
         border-radius: 4px;
+
+        @include tab{
+          height: auto;
+        }
 
         @include mobile() {
           width: 124px;
