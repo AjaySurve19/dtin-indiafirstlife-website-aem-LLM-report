@@ -2,5 +2,5 @@
 <jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
     jcr:description="This custom component customer service got a query Let talk"
     jcr:primaryType="cq:Component"
-    jcr:title="get call back tab section cmp"
+    jcr:title="Get Call Back New User Form"
     componentGroup="IndiaFirst Life Insurance | Website - Content"/>

@@ -3,23 +3,31 @@
 @import './../../../common/common-style/css/color';
 
 
-.register-claim-container{
-    .cmp-container{
-       display: flex;
-       align-items: flex-start;
-       @include mobile{
-        display: block;
-       }
+.register-claim-container {
+    .cmp-container {
+        display: flex;
+        align-items: flex-start;
+
+        @include tab {
+            display: block;
+        }
+
+        @include mobile {
+            display: block;
+        }
     }
 }
-.claim-banner-form{
-    &__title-container{
-        .claim-banner-form__title{
+
+.claim-banner-form {
+    &__title-container {
+        .claim-banner-form__title {
             margin-bottom: 40px;
-            @include mobile{
+
+            @include mobile {
                 margin-bottom: 24px;
             }
-            .cmp-title__text{
+
+            .cmp-title__text {
                 color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(32px);
@@ -27,9 +35,11 @@
                 line-height: 34.56px;
             }
         }
-        .claim-banner-form__desc{
+
+        .claim-banner-form__desc {
             margin-bottom: 24px;
-            h5{
+
+            h5 {
                 color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(18px);
@@ -38,7 +48,8 @@
             }
         }
     }
-    &__main-container{
+
+    &__main-container {
         // padding-top: 24px;
         border-top: 0.4px solid $Lily;
         display: flex;
@@ -47,26 +58,32 @@
         justify-content: center;
         gap: 24px;
     }
-    &__content-wrap{
+
+    &__content-wrap {
         width: 100%;
-        &.d-flex{
+
+        &.d-flex {
             display: flex;
             gap: 24px;
-            @include mobile{
+
+            @include mobile {
                 flex-direction: column;
             }
-            .input_wrapper{
-                .dropdown_container{
+
+            .input_wrapper {
+                .dropdown_container {
                     gap: 0px;
                 }
             }
         }
-        .input_wrapper{
+
+        .input_wrapper {
             width: 100%;
             display: flex;
             gap: 8px;
             flex-direction: column;
-            .input_label{
+
+            .input_label {
                 color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(14px);
@@ -74,58 +91,69 @@
                 line-height: 19.6px;
                 letter-spacing: -0.2px;
             }
-            .dropdown_container{
+
+            .dropdown_container {
                 border-radius: 8px;
                 justify-content: space-between;
                 padding: 10px 12px;
                 position: relative;
-                &::after{
+
+                &::after {
                     height: 24px;
                 }
-                &.rotate_img:after{
+
+                &.rotate_img:after {
                     height: 24px;
                 }
-                &.calender_img{
-                    &:after{
+
+                &.calender_img {
+                    &:after {
                         content: url("/content/dam/ifliwebsite/icons/calnder-icon.svg");
                         height: 24px;
                     }
-                    &.rotate_img:after{
+
+                    &.rotate_img:after {
                         transform: none;
                     }
                 }
-                .dropdown-content{
+
+                .dropdown-content {
                     padding: 8px 0px;
                     flex-direction: column;
                     top: 49px;
                     align-items: flex-start;
                     background: $white-1;
-                    li{
+
+                    li {
                         width: 100%;
                         display: flex;
                         justify-content: space-between;
                         padding: 14px 16px;
-                        a{
+
+                        a {
                             display: block;
                             width: 100%;
                             color: #221F20;
                             font-family: $gotham-pro;
                             font-size: rem(16px);
-                            font-weight: map-get($font-weights , regular );
+                            font-weight: map-get($font-weights , regular);
                             line-height: 25.6px;
                             letter-spacing: -0.3px;
                         }
-                        &.active{
+
+                        &.active {
                             background: #FFEFE4;
-                            a{
+
+                            a {
                                 line-height: 18.56px;
                                 letter-spacing: -0.2px;
-                                font-weight: map-get($font-weights , bold );
+                                font-weight: map-get($font-weights , bold);
                             }
                         }
                     }
                 }
             }
+
             .calendar-box {
                 display: flex;
                 justify-content: space-between;
@@ -135,8 +163,8 @@
                 border-radius: 8px;
                 background-color: #FFFFFF;
                 position: relative;
-                
-                .input-field-with-img{
+
+                .input-field-with-img {
                     display: flex;
                     // width: -webkit-fill-available;
                     width: 100%;
@@ -144,13 +172,15 @@
                     position: relative;
                     justify-content: space-between;
                     cursor: pointer;
-                    &:after{
+
+                    &:after {
                         content: url("/content/dam/ifliwebsite/icons/calnder-icon.svg");
                         height: 24px;
                         position: absolute;
                         right: 15px;
                         top: 10px;
                     }
+
                     #dobInput {
                         background: transparent;
                         z-index: 1;
@@ -160,11 +190,11 @@
                         font-size: 14px;
                         outline: none;
                         cursor: pointer;
-                        
+
                     }
                 }
-                
-               /*  #calendarContainer {
+
+                /*  #calendarContainer {
                 display: none;
                 position: absolute;
                 background-color: #fff;
@@ -230,28 +260,32 @@
                     // font-weight: bold;
                 }
               } */
-              
-                
-              }
-            .input-field{
+
+
+            }
+
+            .input-field {
                 border-radius: 8px;
                 border: 0.4px solid $Lily;
                 background: $white-1;
                 padding: 14px 12px;
-                &::placeholder{
+
+                &::placeholder {
                     color: var(--grays-gray-500, #898587);
                     font-family: $gotham-pro;
                     font-size: rem(14px);
-                    font-weight: map-get($font-weights, regular );
+                    font-weight: map-get($font-weights, regular);
                     line-height: 16.24px;
                     letter-spacing: -0.2px;
                 }
             }
         }
     }
-    &__button-wrap{
+
+    &__button-wrap {
         width: 100%;
-        .claim-banner-form__button{
+
+        .claim-banner-form__button {
             border-radius: 100px;
             background: $primary-orange;
             max-width: 194px;
@@ -260,67 +294,77 @@
             color: $white-1;
             font-family: $gotham-pro;
             font-size: rem(16px);
-            font-weight: map-get($font-weights, regular );
+            font-weight: map-get($font-weights, regular);
             line-height: 18.56px;
             border: none;
-            @include mobile{
+
+            @include mobile {
                 max-width: none;
             }
         }
     }
-    .disclaimer{
+
+    .disclaimer {
         margin-top: 16px;
         padding: 24px;
         width: 100%;
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        gap: 24px; 
+        gap: 24px;
         border-radius: 12px;
-        border: 1px solid  #FFD0AF;
+        border: 1px solid #FFD0AF;
         background: #FFEFE4;
-        @include mobile{
+
+        @include mobile {
             gap: 16px;
             padding: 24px 16px;
             margin-top: 32px;
             margin-bottom: 32px;
         }
-        &-content{
+
+        &-content {
             width: 100%;
             display: flex;
             flex-direction: column;
             gap: 8px;
             justify-content: space-between;
             align-items: flex-start;
-            &__heading{
+
+            &__heading {
                 color: #221F20;
                 font-family: $gotham-pro;
                 font-size: rem(16px);
-                font-weight: map-get($font-weights , medium );
+                font-weight: map-get($font-weights , medium);
                 line-height: 22px;
             }
-            &__link{
+
+            &__link {
                 color: #19417A;
                 font-family: $gotham-pro;
                 font-size: rem(14px);
-                font-weight: map-get($font-weights , medium );
+                font-weight: map-get($font-weights , medium);
                 line-height: 16.24px;
                 text-decoration-line: underline;
             }
         }
-        .discard-img-wrapper{
-            .doc-image{
+
+        .discard-img-wrapper {
+            .doc-image {
                 cursor: pointer;
             }
         }
-        &-mob{
+
+        &-mob {
             display: none;
-            @include mobile{
+
+            @include mobile {
                 display: flex;
             }
         }
-        &-dsk{
-            @include mobile{
+
+        &-dsk {
+            @include mobile {
                 display: none;
             }
         }
