@@ -36,6 +36,7 @@
                 border-radius: 24px;
                 @include tab{
                     padding: 30px 8px;
+                    width: calc((100% - 30px) / 4);
                 }
                 @include mobile {
                     width: 48.6%;

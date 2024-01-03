@@ -3,33 +3,41 @@
 @import '../../../common/common-style/css/responsive';
 
 
-
-
 .register-claim-container {
-  
+
     .cmp-container {
         display: flex;
         justify-content: space-between;
         gap: 133px;
         align-items: center;
         padding-top: 16px;
-        @include tab{
-            gap: 70px;
-        }
-        @include mobile{
+
+        @include tab {
             display: block;
         }
+
+        @include mobile {
+            display: block;
+        }
+
         .register-claim-leftsection {
-              width: 38%;
-              @include mobile{
+            width: 38%;
+
+            @include tab {
                 width: 100%;
                 margin-top: 16px;
                 margin-bottom: 40px;
-              }
+            }
+
+            @include mobile {
+                width: 100%;
+                margin-top: 16px;
+                margin-bottom: 40px;
+            }
 
             .cmp-container {
                 display: unset;
-               
+
                 .title {
                     .cmp-title {
                         .cmp-title__text {
@@ -40,9 +48,7 @@
                             line-height: 34.56px;
                             margin-bottom: 10px;
 
-                            @include mobile {
-                               
-                            }
+                            @include mobile {}
 
                         }
                     }
@@ -58,6 +64,10 @@
                             line-height: 24px;
                             margin-bottom: 40px;
 
+                            @include tab {
+                                margin-bottom: 22px;
+                            }
+
                             @include mobile {
                                 margin-bottom: 32px;
                             }
@@ -71,9 +81,8 @@
                             font-weight: map-get($font-weights, medium);
                             line-height: 24px;
                             margin-bottom: 40px;
-                            @include mobile{
-                               
-                            }
+
+                            @include mobile {}
 
                         }
                     }
@@ -88,10 +97,15 @@
                         height: 40px;
                         padding: 9px 24px;
                         border: none;
-                        @include mobile{
+
+                        @include tab {
+                            max-width: initial;
+                        }
+
+                        @include mobile {
                             max-width: none;
                             width: 100%;
-                          
+
                         }
 
                         .cmp-button__text {
@@ -107,26 +121,39 @@
                 }
             }
         }
-        .register-claim-teaser{
+
+        .register-claim-teaser {
             width: 68%;
-            @include mobile{
+
+            @include tab {
                 width: 100%;
             }
 
-            .cmp-teaser{
+            @include mobile {
+                width: 100%;
+            }
+
+            .cmp-teaser {
                 width: 100%;
                 display: flex;
                 flex-direction: column-reverse;
-                .cmp-teaser__content{
+
+                .cmp-teaser__content {
                     // max-width: 723px;
-                      width: 100%;            
+                    width: 100%;
                     height: 226px;
                     width: 100%;
 
-                    @include mobile{
-                     
-                       
-                        padding: 24px 32px;
+                    @include tab {
+                        // background-position: top;
+                        background-size: cover;
+                        padding: 30px 54px;
+                        border-radius: 0px 0px 16px 77px;
+                        height: 230px;
+                    }
+
+                    @include mobile {
+                        // padding: 24px 32px;
                         border-radius: 0px 0px 16px 56px;
                         background: $un-blue;
                         margin-bottom: 24px;
@@ -134,32 +161,39 @@
                         height: 100%;
 
                     }
+
                     background-repeat: no-repeat;
-                    .cmp-teaser__pretitle{
+
+                    .cmp-teaser__pretitle {
                         color: $Aubergine;
                         font-family: $gotham-pro;
                         font-size: rem(28px);
                         font-weight: map-get($font-weights, medium);
-                        line-height:30.24px; 
+                        line-height: 30.24px;
                         width: 70.5%;
                         margin: auto;
                         margin-top: 52px;
                         padding-bottom: 16px;
                         border-bottom: 0.4px solid $Lily;
-                        @include tab{
+
+                        @include tab {
                             margin-bottom: 10px;
                             line-height: 23px;
+                            width: 100%;
+                            margin-top: 20px;
                         }
-                        @include mobile{
+
+                        @include mobile {
                             font-size: rem(20px);
-                            line-height: 21.6px;    
+                            line-height: 21.6px;
                             margin: 0px;
                             margin-bottom: 16px;
                             width: 100%;
                         }
                     }
-                    .cmp-teaser__description{
-                        p{
+
+                    .cmp-teaser__description {
+                        p {
                             color: $Aubergine;
                             font-family: $gotham-pro;
                             font-size: 14px;
@@ -169,7 +203,13 @@
                             width: 70.5%;
                             margin: auto;
                             margin-top: 16px;
-                            @include mobile{
+
+                            @include tab {
+                                width: 100%;
+                                line-height: 20.72px;
+                            }
+
+                            @include mobile {
                                 font-size: rem(14px);
                                 line-height: 20.72px;
                                 margin: 0px;
@@ -178,25 +218,34 @@
                         }
                     }
                 }
-                .cmp-teaser__picture{
+
+                .cmp-teaser__picture {
                     font-size: 0px;
                     max-height: 344px;
                     height: 100%;
-                    img{
+
+                    img {
                         max-height: 344px;
                         height: 100%;
-                       
-
                         // max-width: 723px;
                         width: 100%;
-                       @include mobile{
-                        width: 100%;
-                        max-height: 188px;
-                        height: 100%;
-                       }
+
+                        @include tab {
+                            max-height: 270px;
+                        }
+
+                        @include mobile {
+                            max-height: 188px;
+                        }
                     }
                 }
             }
         }
     }
 }
+
+// .register-claim-container.box-container .cmp-container {
+//     @include tab {
+//         display: block;
+//     }
+// }

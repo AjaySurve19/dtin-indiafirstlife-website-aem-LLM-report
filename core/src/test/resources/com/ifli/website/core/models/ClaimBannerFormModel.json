@@ -1,0 +1,53 @@
+{
+  "claimbannerform": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "ifliwebsite/components/claimpages/claim-banner-form",
+    "lifeassured": "Life Assured",
+    "tabs": {
+      "jcr:primaryType": "nt:unstructured",
+      "item0": {
+        "key": "Individual",
+        "type": "Individual"
+      },
+      "item1": {
+        "key": "Group",
+        "type": "Group"
+      }
+    },
+    "masterpolicy": "Master Policy Number",
+    "masterpolicyplaceholder": "Master Policy Number",
+    "trackbasistitle": "Track Basis*",
+    "defaultext": "Track Basis*",
+    "track": {
+      "jcr:primaryType": "nt:unstructured",
+      "item0": {
+        "trackhead": "Policy Numbers",
+        "trackkey": "policyNumber",
+        "datatype": "Policy Number",
+        "trackbasistype": "individual"
+      },
+      "item1": {
+        "trackhead": "Notification Numbers",
+        "trackkey": "notificationNumber",
+        "datatype": "Notification Number",
+        "trackbasistype": "individual-group"
+      },
+      "item2": {
+        "trackhead": "Claim Numbers",
+        "trackkey": "claimNumber",
+        "datatype": "Claim Number",
+        "trackbasistype": "individual-group"
+      }
+    },
+    "trackbasisnumber": "Track basis number *",
+    "trackbasisnumberplaceholders": "Something",
+    "dob": "Date of Birth of Life assured",
+    "ctatlink": "/content/ifliwebsite/in/en/claims/track-claim/track-claim-journey",
+    "ctatext": "Continue",
+    "pretitle": "Need help? Upload Document Tutorial",
+    "desc": "View all documents to upload",
+    "desclink": "/content/ifliwebsite/in/en"
+
+
+  }
+}

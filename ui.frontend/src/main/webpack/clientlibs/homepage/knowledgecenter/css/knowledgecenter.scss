@@ -4,8 +4,8 @@
 @import "../../../common/common-style/css/reset";
 
 .knowledgecenter-main {
-  // margin-bottom: 79px;
-  // margin-top: 79px;
+  // // margin-bottom: 79px;
+  // // margin-top: 79px;
 
   .knowledgecenter-heading {
     display: flex;
@@ -136,16 +136,30 @@
     display: flex;
     column-gap: 24px;
     // margin-bottom: 24px;
-  }
-
-  .slick-list.draggable {
-    @include mobile {
-
-      margin: 0 -16px;
-
+    .slick-list {
+      @include tab{
+        margin: 0 -8px;
+        margin-right: -24px;
+      }
+      @include mobile{
+        margin-right: -16px;
+      }
+      .slick-slide {
+        @include tab{
+          margin: 0 8px;
+        }
+      }
     }
-
   }
+
+  // .slick-list.draggable {
+  //   @include mobile {
+
+  //     margin: 0 -16px;
+
+  //   }
+
+  // }
 
   .kldc-card {
     display: flex;

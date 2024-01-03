@@ -14,7 +14,9 @@
         // align-items: center;
         position: relative;
         @include mobile {
-            display: block;
+            // display: block;
+            flex-direction: column;
+            align-items: center;
         }
         @include tab{
             gap: 20px;
@@ -172,7 +174,17 @@
 
 
         }
-
-
+        .cmp-teaser__picture {
+            img{
+                @include tab{
+                    height: 100%;
+                    width: 100%;
+                }
+                @include mobile{
+                    height: unset;
+                    width: unset;
+                }
+            }
+        }
     }
 }
