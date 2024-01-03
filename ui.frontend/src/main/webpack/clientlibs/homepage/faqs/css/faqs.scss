@@ -3,10 +3,10 @@
 @import '../../../common/common-style/css/color';
 
 .faq-component {
-    margin-bottom: 88px;
+    // margin-bottom: 88px;
     @include mobile{
         padding: 0;
-        margin-bottom: 56px;
+        // margin-bottom: 56px;
     }
     .teaser {
         // padding-top: 78px;

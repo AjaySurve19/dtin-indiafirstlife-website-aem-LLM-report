@@ -8,10 +8,10 @@
     width: 100%;
     float: unset !important;
 
-    // @media (max-width:1300px) {
-    //     // max-width: 87%;
-    //     padding: 0 50px;
-    // }
+    @include laptop {
+        max-width: 93%;
+        // padding: 0 50px;
+    }
 
     @include tab {
         padding: 0 24px;
