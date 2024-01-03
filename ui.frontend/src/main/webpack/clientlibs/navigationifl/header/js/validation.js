@@ -84,7 +84,7 @@ function nameValidation(event) {
     var currentValue = _obj.value;
     var fvc = _obj.fvc;
 
-    var pattern = /^[a-zA-Z\s]+$/;
+    var pattern = /^[a-zA-Z\u00C0-\u017F'’ -]+$/;
     if (currentValue !== "" && currentValue != undefined) {
         if (currentValue.length < 3 || currentValue.length > 50) {
             $(currentElement).find(".error-txt").addClass("d-block");
@@ -496,24 +496,24 @@ function emailaddressValidation(event) {
     var fvc = _obj.fvc;
     //
     if (currentValue !== "") {
-      //var pattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-  
-      // var pattern = /^([a-zA-Z])+([a-zA-Z0-9_.+-])+\@(([a-zA-Z])+\.+?(com|co|in|org|net|edu|info|gov|vekomy))\.?(in|org|net|edu|info|gov)?$/;
-      //var pattern = /^([a-zA-Z])+([a-zA-Z0-9_.-])+\@(([a-zA-Z]+\.)?(com|co|in|org|net|edu|info|gov|vekomy))\.?(in|org|net|edu|info|gov)?$/;
+   
       var pattern = /^[\w-\.]+@([A-Za-z-]+\.)+[A-Za-z-]{2,4}$/g;
   
       if (!pattern.test(currentValue)) {
         $(currentElement).find(".error-txt").addClass("d-block");
         $(currentElement).find(".error-txt").text("Please enter valid e-mail id");
         fvc.classList.remove("valid");
+        fvc.querySelector("input").classList.add("error-active");
       } else {
         $(currentElement).find(".error-txt").text("");
         $(currentElement).find(".error-txt").removeClass("d-block");
         fvc.classList.add("valid");
+        fvc.querySelector("input").classList.remove("error-active");
       }
     } else {
       $(currentElement).find(".error-txt").addClass("d-block");
       $(currentElement).find(".error-txt").text("Please enter valid e-mail id");
+      fvc.querySelector("input").classList.remove("error-active");
       fvc.classList.remove("valid");
     }
   }

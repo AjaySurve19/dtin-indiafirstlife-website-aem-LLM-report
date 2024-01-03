@@ -41,6 +41,11 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Mobille No Value"
                         name="./mobilenovalue"/>
+                         <mobilevaluemaxlen
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Enter Max Length for Mobile Number"
+                        name="./mobilevaluemaxlen"/>
                          <datavalidatemobile
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
