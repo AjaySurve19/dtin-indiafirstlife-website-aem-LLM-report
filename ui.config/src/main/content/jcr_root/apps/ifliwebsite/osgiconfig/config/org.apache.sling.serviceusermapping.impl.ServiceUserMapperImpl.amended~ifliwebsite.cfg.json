@@ -1,6 +1,6 @@
 // Configuration created by Apache Sling JCR Installer
 {
     "user.mapping":[
-      "ifli.website.core:subServiceName=ifliwebsite-user"
+      "ifliwebsite.core:subServiceName=ifliwebsite-user"
     ]
   }
