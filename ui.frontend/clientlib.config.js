@@ -134,6 +134,7 @@ const cliArray = [
   { name: "branchlocator", module: "customerService" },
   
   { name: "investorRelations", module: "investorRelations" },
+  { name: 'learnoviewbannerfilterorange', module: 'learnOverview' },
 
 
 

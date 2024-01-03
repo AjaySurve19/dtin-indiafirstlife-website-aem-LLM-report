@@ -72,6 +72,7 @@ const learnOverviewComponents = {
   learnoviewbanner: SOURCE_ROOT + '/clientlibs/learnOverview/learnoviewbanner/main.ts',
   learnoviewbannerfilter: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverViewFilter/main.ts',
   notfound: SOURCE_ROOT + '/clientlibs/not-found/main.ts',
+  learnoviewbannerfilterorange: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverViewFilterOrange/main.ts',
 
 }
 
