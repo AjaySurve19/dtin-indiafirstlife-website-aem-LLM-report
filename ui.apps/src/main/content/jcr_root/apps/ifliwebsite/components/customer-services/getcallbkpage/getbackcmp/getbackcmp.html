@@ -32,21 +32,24 @@
                     id="policyTab">${properties.policylabel}</label> -->
 
                 <div class="input_wrapper">
+
                     <sly data-sly-list.item="${resource.children}">
                         <sly data-sly-test="${item.name=='tabsmultifiled'}">
                             <sly data-sly-list.tabs="${item.children}">
-                                <input type="text" class="policy-email email-id   cs-tabs-none cs-mobTab-${tabsList.count} ${tabs.check?'':'dsp-none'}"
-                                    placeholder="${tabs.inputplace}" id="emailInput-${tabsList.count}" />
+                                <input type="text"
+                                    class="policy-email email-id   cs-tabs-none cs-mobTab-${tabsList.count} ${tabs.check?'':'dsp-none'}"
+                                    placeholder="${tabs.inputplace}" id="emailInput-${tabsList.count}" maxlength="${tabs.maxlengthvalid}"
+                                    data-validation="${tabs.dataattribute}"/>
+
                             </sly>
                         </sly>
                     </sly>
-                    <!-- <input type="text"  class="policy-email mobile-no dsp-none cs-mobTab cs-tabs-none"
-                        placeholder="${properties.mobilevalue}" id="mobileInput" />
-                    <input type="text"  class="policy-email policy-no dsp-none cs-polTab cs-tabs-none"
-                        placeholder="${properties.policyvalue}" id="policyInput" /> -->
+
                     <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.png" alt="right-icon-placeholder"
                         class="right-icon-place">
+                    <span class="error-txt"></span>
                 </div>
+
             </div>
         </div>
         <div class="bdate-wrapper">
@@ -58,7 +61,9 @@
 
             </div>
         </div>
-        <button class="fetch-details-btn">${properties.fetchdetailsbtn}</button>
+       
+            <button class="fetch-details-btn" id="fetchdetails-btn">${properties.fetchdetailsbtn}</button>
+     
     </div>
 
     <div class="your-details-container">
@@ -136,8 +141,10 @@
     <!-- feedback section end  -->
 
     <div class="getcall-bookslot-wrapper">
-        <button class="get-call-btn" data-sly-test="${properties.getbackbtn}" id="getcallbtn">${properties.getbackbtn}</button>
-        <button class="book-time-btn" data-sly-test="${properties.bookslotbtn}" id="bookslotbtn">${properties.bookslotbtn}</button>
+        <button class="get-call-btn" data-sly-test="${properties.getbackbtn}"
+            id="getcallbtn">${properties.getbackbtn}</button>
+        <button class="book-time-btn" data-sly-test="${properties.bookslotbtn}"
+            id="bookslotbtn">${properties.bookslotbtn}</button>
     </div>
 
 

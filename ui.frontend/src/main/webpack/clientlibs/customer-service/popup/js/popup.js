@@ -1,7 +1,7 @@
 // popup
 const popup = document.getElementById('askopenpopup');
 const closeBtn = document.getElementById('askclosepopup');
-const timeSlotBtn = document.querySelector('.time-slot');
+const timeSlotBtn = document.querySelector('#bookslotbtn');
 
 timeSlotBtn.addEventListener('click', function (event) {
     event.preventDefault(); // Prevent the default form submission behavior
@@ -104,3 +104,26 @@ document.addEventListener('DOMContentLoaded', function () {
   
   });
   
+
+  
+//book a call btn popup
+document.addEventListener('DOMContentLoaded', function() {
+    const getcallBtn = document.getElementById('book-now-btn');
+    const closeThankYouBtn = document.getElementById('close-thank-you');
+    const thankYouPopup = document.querySelector('.popup-thankyou');
+    var closeBookcall = document.getElementById('askopenpopup');
+
+ 
+    getcallBtn.addEventListener('click', function (event) {
+        event.preventDefault();
+      
+        thankYouPopup.style.display = 'block';
+        closeBookcall.style.display = 'none';
+        document.body.style.overflow = 'hidden';
+    });
+ 
+    closeThankYouBtn.addEventListener('click', function () {
+        thankYouPopup.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    });
+});
