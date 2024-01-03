@@ -11,6 +11,11 @@
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="granite/ui/components/coral/foundation/container">
                 <items jcr:primaryType="nt:unstructured">
+                    <formtitle
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Form title"
+                        name="./hiddeninput"/>
                     <tabsmultifield
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Tabs Multifield "
