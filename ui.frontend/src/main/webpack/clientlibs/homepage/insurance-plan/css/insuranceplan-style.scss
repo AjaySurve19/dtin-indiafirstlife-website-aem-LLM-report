@@ -106,6 +106,11 @@
             padding: 16px;
             margin-right: 8px;
         }
+        
+        @include tab{
+            grid-template-rows: 10rem 3rem 4rem 5rem 9rem 4rem 3rem;
+            align-items: flex-start;
+        }
 
         @include mobile {
             grid-template-areas:
@@ -226,6 +231,9 @@
             width: 75%;
             margin-bottom: 16px;
 
+            @include tab{
+                width: 100%;
+            }
 
             @include mobile {
                 border-bottom: 1px solid rgba(38, 9, 0, .2);
@@ -295,6 +303,11 @@
             height: 100%;
             margin-bottom: 16px;
 
+            @include tab{
+                align-items: unset;
+                margin-bottom: unset;
+            }
+
             @include mobile {
                 align-items: unset;
                 height: unset;
@@ -310,7 +323,7 @@
 
                     a {
                         color: $primary-white;
-                        padding: 16px 20px;
+                        padding: 8px 20px;
                         border-radius: 120px;
                         background: $dark-blue;
                         font-family: $gotham-pro;
@@ -358,7 +371,7 @@
 
                     a {
                         color: $yankees-blue;
-                        padding: 16px 20px;
+                        padding: 8px 20px;
                         border-radius: 100px;
                         font-family: $gotham-pro;
                         font-size: rem(16px);
