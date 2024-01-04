@@ -17,12 +17,18 @@
                         fieldDescription="Enter Title"
                         fieldLabel="Enter Title"
                         name="./title"/>
-                    <description
+                    <selectlocation
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="Enter Description"
-                        fieldLabel="Enter Description"
-                        name="./description"/>                    
+                        fieldDescription="Select location"
+                        fieldLabel="Select location"
+                        name="./selectlocation"/>                   
+                    <lctmebtn
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Locate Me btn"
+                        fieldLabel="Locate Me btn"
+                        name="./lctmebtn"/>                    
                 </items>
             </column>
         </items>
