@@ -155,7 +155,7 @@
             font-family: $gotham-pro;
             font-size: rem(16px);
             font-style: normal;
-            font-weight: map-get($font-weights, medium); //given: regular(400)
+            font-weight: map-get($font-weights, medium); 
             line-height: 32px;
             /* 200% */
             letter-spacing: -0.2px;
