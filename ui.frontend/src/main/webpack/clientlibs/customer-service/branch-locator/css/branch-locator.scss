@@ -79,6 +79,7 @@
                     background: var(--Grays-White, #FFF);
                     width: 100%;
                     max-width: 232px;
+
                     @include mobile {
                         max-width: unset;
                     }
@@ -132,6 +133,8 @@
 
                 .dropdown-content li a {
                     color: #221F20;
+                    height: 100%;
+                    width: 100%;
                 }
 
                 .dropdown-content li:hover {
@@ -182,6 +185,7 @@
                     font-style: normal;
                     font-weight: map-get($font-weights, regular);
                     line-height: 18.56px;
+
                     @include mobile {
                         width: 100%;
                         padding: 13px 24px;
@@ -371,21 +375,30 @@
 
         .branchlocator-map {
             width: 61%;
-            height: 100%;
+            position: relative;
 
             @include mobile {
                 width: 100%;
                 margin-top: 13px;
             }
 
-            iframe {
+            #map-canvas {
+                position: absolute;
+                left: 0;
+                top: 0;
+                height: 100%;
                 width: 100%;
-
-                @include mobile {
-                    height: 375px;
-                }
+                transition: width 0.4s ease-in-out;
             }
-        }   
+
+            // iframe {
+            //     width: 100%;
+
+            //     @include mobile {
+            //         height: 375px;
+            //     }
+            // }
+        }
 
     }
 }
