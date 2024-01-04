@@ -140,6 +140,10 @@
                 width: 603.305px;
                 height: 458px;
                 flex-shrink: 0;
+                @include tab{
+                    width: 100%;
+                    height: 100%;
+                }
             }
         }
     }

@@ -68,7 +68,7 @@
     // padding: 80px;
     justify-content: center;
     align-items: flex-start;
-   
+    gap: 24px;
     width: 100%;
 
     @include mobile() {
@@ -314,6 +314,7 @@
 
       @include tab {
         gap: 20px;
+        flex-direction: column;
       }
 
       @include mobile() {
