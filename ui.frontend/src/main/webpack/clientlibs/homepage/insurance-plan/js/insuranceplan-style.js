@@ -3,7 +3,18 @@ $(document).ready(function () {
         $('.insurance-container .cmp-contentfragmentlist').slick({
             responsive: [
                 {
-                    breakpoint: 1024,
+                    breakpoint: 1025,
+                    settings: {
+                        dots: true,
+                        infinite: false,
+                        speed: 300,
+                        slidesToShow: 3.1,
+                        arrows: false,
+                        slidesToScroll: 1
+                    }
+                },
+                {
+                    breakpoint: 901,
                     settings: {
                         dots: true,
                         infinite: false,
