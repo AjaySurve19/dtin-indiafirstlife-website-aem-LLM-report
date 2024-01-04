@@ -140,13 +140,6 @@ if (dropdownOptions.length > 0) {
   });
 }
 
-// Close dropdown when clicking outside of it
-document.addEventListener("click", function (event) {
-  if (!event.target.closest(".dropdown_container")) {
-    closeDropdown();
-  }
-});
-
 function closeDropdown() {
   document
     .querySelectorAll(".dropdown-content")
@@ -157,4 +150,68 @@ function closeDropdown() {
         .closest(".dropdown_container")
         .classList.remove("rotate_img");
     });
+}
+
+// Close dropdown when clicking outside of it
+document.addEventListener("click", function (event) {
+  if (!event.target.closest(".dropdown_container")) {
+    closeDropdown();
+  }
+});
+
+
+//6-- filter the card according to selection of state and city
+document.addEventListener("DOMContentLoaded", function () {
+  const citiesByState = {
+    maharashtra: ["Mumbai", "Pune", "Nagpur"],
+    karnataka: ["Bengaluru", "Mangalore"],
+    // Add other states and their cities
+  };
+
+  const statesDropdown = document.querySelector(".input-dropdown .dropdown_container .dropdown_wrap #states");
+  const citiesDropdown = document.querySelector(".input-dropdown .dropdown_container .dropdown_wrap #Cities");
+
+  statesDropdown.addEventListener("click", function (event) {
+    const selectedState = event.target.getAttribute("data-value");
+    citiesDropdown.innerHTML = "<li><a data-value='select'>All Cities</a></li>"; // Reset cities dropdown
+
+    if (selectedState !== "select") {
+      const cities = citiesByState[selectedState];
+      cities.forEach(city => {
+        const li = document.createElement("li");
+        li.value = city;
+        li.textContent = city;
+        citiesDropdown.appendChild(li);
+      });
+    }
+    citiesDropdown.addEventListener("click", selectedCity);
+    filterCard(selectedState, '');
+  });
+
+})
+
+function selectedCity() {
+  let state = document.querySelector(".input-dropdown .dropdown_container .dropdown_wrap #states").previousElementSibling.innerText;
+  let city = document.querySelector(".input-dropdown .dropdown_container .dropdown_wrap #Cities").previousElementSibling.innerText;
+  filterCard(state, city);
+}
+function filterCard(state, city) {
+  const selectedState = state;
+  const selectedCity = city;
+  const card = document.querySelectorAll(".branchlocatorcard-map .branchlocator-card .card");
+
+  card.forEach(c => {
+    const stateUL = c.getAttribute("data-stateUL");
+    const cityUL = c.getAttribute("data-cityUL");
+
+    if (selectedState === stateUL || (selectedCity === cityUL && selectedCity != '')) {
+      if (selectedState === stateUL || (selectedCity === cityUL && selectedCity != '')) {
+        c.style.display = "block"; // Show the matching card
+      } else {
+        c.style.display = "none"; // Hide non-matching city card
+      }
+    } else {
+      c.style.display = "none"; // Hide non-matching state card
+    }
+  });
 }
