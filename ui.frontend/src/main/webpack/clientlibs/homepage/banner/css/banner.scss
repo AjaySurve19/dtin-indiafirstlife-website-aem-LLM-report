@@ -47,7 +47,7 @@
         }
 
         &-text {
-            margin-bottom: 40px;
+            margin-bottom: 8px;
             margin-top: 32px;
 
             .cmp-text {
@@ -64,7 +64,7 @@
 
             @include mobile {
                 margin-top: 16px;
-                margin-bottom: 32px;
+                margin-bottom: 12px;
                 text-align: center;
             }
 
@@ -98,6 +98,21 @@
 
                 @include mobile {
                     font-size: rem(24px);
+                }
+            }
+        }
+        .banner-left-desc-text{
+            p {
+                color: $Aubergine;
+                font-family: $gotham-pro;
+                font-size: rem(18px);
+                font-weight: map-get($font-weights , regular );
+                line-height: 24px;
+                margin-bottom: 40px;
+                @include mobile {
+                    font-size: rem(16px);
+                    line-height: 22px;
+                    margin-bottom: 32px;
                 }
             }
         }
