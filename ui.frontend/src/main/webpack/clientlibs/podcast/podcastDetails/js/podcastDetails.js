@@ -10,7 +10,7 @@ var volumeProgress = volumeControls.querySelector('.slider .progress');
 var player = audioPlayer.querySelector('audio');
 var currentTime = audioPlayer.querySelector('.current-time');
 var totalTime = audioPlayer.querySelector('.total-time');
-var speaker = audioPlayer.querySelector('#speaker');
+// var speaker = audioPlayer.querySelector('#play()');
 
 var draggableClasses = ['pin'];
 var currentlyDragged = null;
@@ -64,7 +64,13 @@ function changeVolume(event) {
     if (inRange(event)) {
         let slider = getRangeBox(event);
         let rect = slider.getBoundingClientRect();
-        let offsetY = event.clientY - rect.top;
+        let offsetY;
+        if (window.innerWidth >= 767) {
+            offsetY = event.clientY - rect.top;
+        }
+        else{
+            offsetY = event.changedTouches[0].clientY - rect.top;
+        }
         let height = slider.clientHeight;
         let volume = 1 - offsetY / height;
 
@@ -73,14 +79,25 @@ function changeVolume(event) {
        
     }
 }
-// Add an event listener for the volume slider to update the volume level when clicked
-volumeControls.addEventListener('click', (event) => {
-    event.stopPropagation();
-    if (inRange(event)) {
-        changeVolume(event);
-        updateVolumeDisplay(); // Update the volume slider display after clicking
-    }
-});
+if (window.innerWidth >= 767) {
+    // Add an event listener for the volume slider to update the volume level when clicked
+    volumeControls.addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (inRange(event)) {
+            changeVolume(event);
+            updateVolumeDisplay(); // Update the volume slider display after clicking
+        }
+    });
+}
+else{
+    volumeControls.addEventListener('touchend', (event) => {
+        if (inRange(event)) {
+            event.stopImmediatePropagation();
+            changeVolume(event);
+            updateVolumeDisplay(); // Update the volume slider display after clicking
+        }
+    },{ passive: false });
+}
 
 
 player.addEventListener('canplay', makePlay);
@@ -152,14 +169,27 @@ function updateVolumeDisplay() {
     }
 }
 
-sliders.addEventListener('click', function (e) {
-    updateSlider(e);
-});
+if (window.innerWidth >= 767) {
+    sliders.addEventListener('click', function (e) {
+        updateSlider(e);
+    });
+}
+else{
+    sliders.addEventListener('touchend', function (e) {
+        updateSlider(e);
+    });
+}
 
 function updateSlider(event) {
 
     var progressBarRect = sliders.getBoundingClientRect();
-    var mouseX = event.clientX - progressBarRect.left;
+    var mouseX;
+    if (window.innerWidth >= 767) {
+        mouseX = event.clientX - progressBarRect.left;
+    }
+    else{
+        mouseX = event.changedTouches[0].clientX - progressBarRect.left;
+    }
     var percentage = mouseX / progressBarRect.width;
 
     if ((percentage * 100) > 100) {
@@ -189,7 +219,10 @@ function updateSlider(event) {
     }
     // Resume playback if the video was initially playing
    // if (!wasPaused) {
-        player.play();
+        player.play().catch(function(error) {
+            playpauseBtn.querySelector(".pause").style.display = 'none';
+            playpauseBtn.querySelector(".play").style.display = 'block';
+        });
     //}
 }
 
@@ -215,7 +248,12 @@ function inRange(event) {
     } else {
         var min = rect.top;
         var max = min + rangeBox.offsetHeight;
-        if (event.clientY < min || event.clientY > max) return false;
+        if (window.innerWidth >= 767) {
+            if (event.clientY < min || event.clientY > max) return false;
+        }
+        else{
+            if (event.changedTouches[0].clientY < min || event.changedTouches[0].clientY > max) return false;
+        }
     }
     return true;
 }
@@ -246,20 +284,20 @@ function updateVolume() {
         volumeBtn.querySelector(".unmute").style.display = 'block';
     }
  
-    if (player.volume >= 0.5) {
-        speaker.attributes.d.value = 'M14.667 0v2.747c3.853 1.146 6.666 4.72 6.666 8.946 0 4.227-2.813 7.787-6.666 8.934v2.76C20 22.173 24 17.4 24 11.693 24 5.987 20 1.213 14.667 0zM18 11.693c0-2.36-1.333-4.386-3.333-5.373v10.707c2-.947 3.333-2.987 3.333-5.334zm-18-4v8h5.333L12 22.36V1.027L5.333 7.693H0z';
-    } else if (player.volume < 0.5 && player.volume > 0.05) {
-        speaker.attributes.d.value = 'M0 7.667v8h5.333L12 22.333V1L5.333 7.667M17.333 11.373C17.333 9.013 16 6.987 14 6V10.707c2-.947 3.333-2.987 3.333-5.334z';
-    } else if (player.volume <= 0.05) {
-        speaker.attributes.d.value = 'M0 7.667v8h5.333L12 22.333V1L5.333 7.667';
-    }
+    // if (player.volume >= 0.5) {
+    //     play().attributes.d.value = 'M14.667 0v2.747c3.853 1.146 6.666 4.72 6.666 8.946 0 4.227-2.813 7.787-6.666 8.934v2.76C20 22.173 24 17.4 24 11.693 24 5.987 20 1.213 14.667 0zM18 11.693c0-2.36-1.333-4.386-3.333-5.373v10.707c2-.947 3.333-2.987 3.333-5.334zm-18-4v8h5.333L12 22.36V1.027L5.333 7.693H0z';
+    // } else if (player.volume < 0.5 && player.volume > 0.05) {
+    //     speaker.attributes.d.value = 'M0 7.667v8h5.333L12 22.333V1L5.333 7.667M17.333 11.373C17.333 9.013 16 6.987 14 6V10.707c2-.947 3.333-2.987 3.333-5.334z';
+    // } else if (player.volume <= 0.05) {
+    //     speaker.attributes.d.value = 'M0 7.667v8h5.333L12 22.333V1L5.333 7.667';
+    // }
 
 }
 
 function getRangeBox(event) {
     let rangeBox = event.target;
     let el = currentlyDragged;
-    if (event.type == 'click' && isDraggable(event.target)) {
+    if ((event.type == 'click' || event.type == 'touchend') && isDraggable(event.target)) {
         rangeBox = event.target.parentElement.parentElement;
     }
     if (event.type == 'mousemove') {
