@@ -9,8 +9,7 @@
         display: flex;
         width: 100%;
         flex-wrap: wrap;
-        row-gap: 16px;
-        justify-content: space-between;
+        gap: 16px;
         margin-bottom: 51px;
         &::before {
             display: none;
