@@ -7,6 +7,14 @@
         .tabs {
             .cmp-tabs {
                 .cmp-tabs__tablist {
+                    margin-top: 32px;
+                    gap: 48px;
+                    @include mobile{
+                        margin-top: 24px;
+                        padding-left: 24px;
+                        padding-right: 24px;
+                    }
+                  
                     .cmp-tabs__tab {
                         color: $Eclipse;
                         font-family: $gotham-pro;
@@ -16,6 +24,11 @@
                         padding: 8px 0px;
                         margin-right: 24px;
                         border-bottom: none;
+                        @include mobile{
+                            font-size: rem(14px);
+                           margin-right: 0px;
+
+                        }
 
                     }
 
@@ -39,7 +52,8 @@
                 @include mobile {
                     padding-left: 8px;
                     padding-right: 8px;
-                    margin: 24px 0px;
+                    margin: 48px 0px 24px 0px;
+                
                 }
 
                 .getcalltab {
@@ -235,6 +249,11 @@
                 }
             }
 
+            .hidden-block{
+                display: none;
+
+
+                
             .your-details-container {
                 padding: 16px;
                 margin: 24px 0px;
@@ -243,11 +262,11 @@
                 gap: 24px;
                 border-radius: 8px;
                 background: var(--Grays-Gray-50, #F4F3F4);
-                display: none;
+              
 
                 @include mobile {
                     margin: 16px 0px;
-                    display: block;
+                  
 
 
                 }
@@ -341,7 +360,7 @@
             .select-btns-wrapper {
                 display: flex;
                 flex-direction: column;
-                display: none;
+               
 
                 .reason-for-label {
                     color: $Aubergine;
@@ -350,6 +369,12 @@
                     font-weight: map-get($font-weights, regular);
                     line-height: 19.6px;
                     letter-spacing: -0.2px;
+                    margin-bottom: 8px;
+                    @include mobile{
+                        margin-bottom: 8px;
+                    }
+                }
+                .mb-8{
                     margin-bottom: 8px;
                 }
 
@@ -435,8 +460,10 @@
                 display: flex;
                 gap: 16px;
                 margin-top: 32px;
+              
 
                 @include mobile {
+                    margin-top: 16px;
                     margin-bottom: 24px;
                 }
 
@@ -454,6 +481,7 @@
                     border-radius: 100px;
                     background: $honorable-blue;
                     cursor: pointer;
+                   
 
                     @include mobile {
                         padding: 12px 24px;
@@ -475,6 +503,7 @@
                     height: 48px;
                     cursor: pointer;
                     background: transparent;
+                 
 
                     @include mobile {
                         padding: 12px 24px;
@@ -486,6 +515,9 @@
 
             .feedback-section {
                 margin: 32px 0px;
+                @include mobile{
+                    margin: 0px;
+                }
 
                 .feedback-title {
                     color: $Aubergine;
@@ -562,6 +594,8 @@
                     }
 
                 }
+
+            }
 
             }
 
