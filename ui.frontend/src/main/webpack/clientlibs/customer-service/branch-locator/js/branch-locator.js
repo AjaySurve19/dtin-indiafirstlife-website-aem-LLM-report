@@ -173,7 +173,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   statesDropdown.addEventListener("click", function (event) {
     const selectedState = event.target.getAttribute("data-value");
-    citiesDropdown.innerHTML = "<li><a data-value='select'>All Cities</a></li>"; // Reset cities dropdown
+    citiesDropdown.innerHTML = ""; // Reset cities dropdown
+    const selectedText = document.querySelector(".branch-locator .bldropdown-title .bl-dropdown .input-dropdown > .dropdown_container:nth-child(2) .selectedText");
+    selectedText.textContent = "All Cities"; // Reset placeholder text
 
     if (selectedState !== "select") {
       const cities = citiesByState[selectedState];
