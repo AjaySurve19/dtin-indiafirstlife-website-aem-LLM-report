@@ -38,7 +38,7 @@ public class FetchAssetServiceImpl implements FetchAssetService {
 					JsonObject innerObject = new JsonObject();
 
 					innerObject.addProperty("currentfolder_name",child.getParent().getName());
-					innerObject.addProperty("folder_name",child.getParent().getParent().getName());
+					innerObject.addProperty("parent_folder_name",child.getParent().getParent().getName());
 					innerObject.addProperty("file_name",asset.getName());
 					innerObject.addProperty("FolderPath",asset.getPath().replace("/"+asset.getName(),""));
 					innerObject.addProperty("url",asset.getPath());
