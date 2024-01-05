@@ -137,7 +137,7 @@
             }
 
             img {
-                width: 603.305px;
+                max-width: 603.305px;
                 height: 458px;
                 flex-shrink: 0;
                 @include tab{
