@@ -1,11 +1,13 @@
+<sly data-sly-use.model="${'com.ifli.website.core.models.PopupThankYouModel'}">
 <div class="popup-thankyou-section">
    
     <div class="popup-wrapper">
        
     <div class="cross-img-wrapper"> 
-        <img src="${properties.popupimg}" alt="" class="cross-img-popup"  id="close-thank-you">
+        <img src="${model.popupimg}" alt="" class="cross-img-popup"  id="close-thank-you">
     </div>
-    <p class="popup-title">${properties.popuptitle}</p>
-    <p class="popup-description">${properties.popupdescrip}</p>
+    <p class="popup-title">${model.popuptitle}</p>
+    <p class="popup-description">${model.popupdescrip}</p>
 </div>
 </div> 
+</sly>
