@@ -3,7 +3,7 @@
         <sly data-sly-list.item="${resource.children}">
             <sly data-sly-test="${item.name=='cardMul'}">
                 <sly data-sly-list.card="${item.children}">
-                    <div class="medi-addr">
+                    <div class="medi-addr" data-dropdown-key="${card.key}">
                         <label class="add-label" for="hraId">${card.cardheading @context='html'}</label>
                         <div class="dropdown_cont">
                             <div class="dropdown_wep">
@@ -23,32 +23,67 @@
     <div class="Annual-Report ">
         <!--investor-relation-column investor-relation-row Class for multiple card
             investor-relation-row Class for single card -->
+        <div class="blue-pdfs">
+            <!-- <a href="#" class="Report-card" target="_blank">
+                <div class="Report-par">
+                    <p>Annual Report 2021-2022</p>
+                </div>
+                <div class="Rpt-img">
+                    <img src="/content/dam/ifliwebsite/icons/investor-relation-icons.svg" alt="invester-rel">
 
-        <a href="#" class="Report-card" target="_blank">
-            <div class="Report-par">
-                <p>Annual Report 2021-2022</p>
-            </div>
-            <div class="Rpt-img">
-                <img src="/content/dam/ifliwebsite/icons/investor-relation-icons.svg" alt="invester-rel">
+                </div>
+            </a>
+            <a href="#" class="Report-card" target="_blank">
+                <div class="Report-par">
+                    <p>Annual Report 2021-2022</p>
+                </div>
+                <div class="Rpt-img">
+                    <img src="/content/dam/ifliwebsite/icons/investor-relation-icons.svg" alt="invester-rel">
 
-            </div>
-        </a>
-        <!-- For Orange color card -->
-        <sly data-sly-list.item="${resource.children}">
-            <sly data-sly-test="${item.name=='cardMul'}">
-                <sly data-sly-list.card="${item.children}">
-                    <a href="${cardmulsec.contactdescriptionlink}" target="_blank" class="Report-card bg-color-Orange">
-                        <div class="Report-par">
-                            <p>Policy</p>
-                        </div>
-                        <div class="Rpt-img">
-                            <img src="/content/dam/ifliwebsite/icons/red-right-arrow-icon.svg" alt="invester-rel">
-                        </div>
-                    </a>
+                </div>
+            </a>
+            <a href="#" class="Report-card" target="_blank">
+                <div class="Report-par">
+                  
+                    <p>L-01 
+                        Revenue Account</p>
+                </div>
+                <div class="Rpt-img">
+                    <img src="/content/dam/ifliwebsite/icons/investor-relation-icons.svg" alt="invester-rel">
+
+                </div>
+            </a>
+            <a href="#" class="Report-card" target="_blank">
+                <div class="Report-par">
+                    <p>L-01 
+                        Revenue Account</p>
+                </div>
+                <div class="Rpt-img">
+                    <img src="/content/dam/ifliwebsite/icons/investor-relation-icons.svg" alt="invester-rel">
+
+                </div>
+            </a> -->
+        </div>
+        <div class="Orange-static-card">
+            <!-- For Orange color card -->
+            <sly data-sly-list.item="${resource.children}">
+                <sly data-sly-test="${item.name=='cardMulsection'}">
+                    <sly data-sly-list.cardmulsec="${item.children}">
+                        <a data-sly-test="${cardmulsec.contactdescriptionlink}" href="${cardmulsec.contactdescriptionlink}${cardmulsec.page?'.coredownload.inline.pdf':'.html'}" data-sly-attribute.target="${cardmulsec.page?'_blank':''}"
+                            class="Report-card bg-color-Orange">
+                            <div class="Report-par">
+                                <p>${cardmulsec.heading}</p>
+                            </div>
+                            <div class="Rpt-img">
+                                <img src="/content/dam/ifliwebsite/icons/red-right-arrow-icon.svg" alt="invester-rel">
+                            </div>
+                        </a>
+                    </sly>
                 </sly>
             </sly>
-        </sly>
+        </div>
     </div>
+    <input type="hidden" value="${properties.folderpath}" class="folderpath">
 </div>
 
 
