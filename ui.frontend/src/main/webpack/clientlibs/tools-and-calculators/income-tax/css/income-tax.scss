@@ -24,4 +24,18 @@
 body{
     background: unset !important;
 }
+.paid-up-calculator-container{
+    .date-picker-container {
+        .react-date-picker-ctn{
+            z-index: 1;
+        }
+    }
+}
+.income-tax-calcultor-container{
+    .basic-retirement-details-container_accordion{
+        @include mobile{
+            padding: 24px 16px 24px
+        }
+    }
+}
 
