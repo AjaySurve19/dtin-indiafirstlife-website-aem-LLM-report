@@ -87,12 +87,13 @@ $("#fetchdetails-btn").click(function (event) {
 
   var formvaldation = isFormValid(form);
   if (formvaldation) {
-    document.querySelector(".your-details-container").style.display="block";
-    document.querySelector(".select-btns-wrapper").style.display="block";
+    document.querySelector(".hidden-block").style.display="block";
+  
   }
   else{
-    document.querySelector(".your-details-container").style.display="none";
-    document.querySelector(".select-btns-wrapper").style.display="none";
+    document.querySelector(".hidden-block").style.display="none";
+
+
     
   }
 })
