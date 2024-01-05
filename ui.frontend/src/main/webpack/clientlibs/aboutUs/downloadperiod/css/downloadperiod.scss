@@ -302,6 +302,10 @@
     align-self: stretch;
     flex-wrap: wrap;
 
+    @include tab {
+      gap: 13px;
+    }
+
     @include mobile() {
       flex-direction: column;
       gap: 16px;

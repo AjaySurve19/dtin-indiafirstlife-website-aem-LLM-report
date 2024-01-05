@@ -4,5 +4,9 @@ public class IFLIComponentConstants {
 
     public static final String CLAIMFORM_COMPONENT="/apps/ifliwebsite/components/claimpages/claim-form-cards";
     public static final String CLAIMBANNERFORM_COMPONENT="/apps/ifliwebsite/components/claimpages/claim-banner-form";
+    public static final String CUSTOMCLAIMTRACK_COMPONENT="/apps/ifliwebsite/components/claimpages/custom-track-claim";
+    public static final String GETCALLBACK_COMPONENT="/apps/ifliwebsite/components/customer-services/getcallbkpage/getbackcmp";
+
+
 
 }

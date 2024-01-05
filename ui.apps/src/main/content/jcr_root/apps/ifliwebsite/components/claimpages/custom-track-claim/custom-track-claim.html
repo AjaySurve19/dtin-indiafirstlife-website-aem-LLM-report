@@ -1,3 +1,4 @@
+<sly data-sly-use.model="${'com.ifli.website.core.models.CustomTrackClaimModel'}">
 <div class="track-claim box-container">
     <div class="track-claim-heading">
         <div class="track-claim-heading__title"
@@ -31,8 +32,9 @@
             <img src="/content/dam/ifliwebsite/icons/doc-orange.svg" alt="doc-orange" class="doc-image">
         </div>
         <div class="talk-to-expert-content">
-            <p class="talk-to-expert-content__heading">${properties.pretitle}</p>
-            <a href="${properties.desclink}" class="talk-to-expert-content__link">${properties.desc}</a>
+            <p class="talk-to-expert-content__heading">${model.pretitle}</p>
+            <a href="${model.desclink}" class="talk-to-expert-content__link">${model.desc}</a>
         </div>
     </div>
 </div>
+</sly>
