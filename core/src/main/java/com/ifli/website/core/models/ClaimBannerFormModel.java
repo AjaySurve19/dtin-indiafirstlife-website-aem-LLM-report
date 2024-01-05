@@ -2,7 +2,6 @@ package com.ifli.website.core.models;
 
 import com.ifli.website.core.constants.IFLIComponentConstants;
 import com.ifli.website.core.models.services.ClaimBannerFormModelService;
-import com.ifli.website.core.models.services.ClaimFormModelService;
 import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.models.annotations.Default;
