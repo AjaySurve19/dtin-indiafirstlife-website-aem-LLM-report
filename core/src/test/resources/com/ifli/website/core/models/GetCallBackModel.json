@@ -1,0 +1,59 @@
+{
+  "getacallbackdata": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "ifliwebsite/components/claimpages/claim-banner-form",
+    "hiddeninput": "Existing Form",
+    "tabsmultifiled": {
+      "jcr:primaryType": "nt:unstructured",
+      "item0": {
+        "multitab": "Mobile",
+        "check": "on",
+        "labeltext": "Mobile",
+        "inputplace": "9999-9999",
+        "dataattribute": "mobileNo",
+        "maxlengthvalid": "10"
+      },
+      "item1": {
+        "multitab": "Email",
+        "check": "off",
+        "labeltext": "Email-Address",
+        "inputplace": "Add E-mail Address",
+        "dataattribute": "emailaddressValidation",
+        "maxlengthvalid": "10"
+      },
+      "item2": {
+        "multitab": "Policy No",
+        "check": "off",
+        "labeltext": "Policy No",
+        "inputplace": "879879846465",
+        "dataattribute": "policyNumber",
+        "maxlengthvalid": "8"
+      }
+    },
+    "emaillabel": "Email ID",
+    "emailvalue": "johndoe@gmail.com",
+    "mobilelabel": "Mobile",
+    "mobilevalue": "99994561325",
+    "policylabel": "Policy No",
+    "policyvalue": "979846465",
+    "dateofbirthlabel": "Enter Date of Birth",
+    "fetchdetailsbtn": "Fetch Details",
+    "reasonforcallbacklabeltext": "Reason for call back",
+    "concernmulti": {
+      "jcr:primaryType": "nt:unstructured",
+      "item0": {
+        "concerndropdownlabel": "Category 1",
+        "concerndropdownvalue": "category 1"
+      },
+      "item1": {
+        "concerndropdownlabel": "Category 2",
+        "concerndropdownvalue": "category 2"
+      }
+    },
+    "feedbackcategorylabel": "feedbackcategorylabel",
+    "feedbackcategorycomment": "feedbackcategorycomment",
+    "feedbackcheckboxtxt": "feedbackcheckboxtxt",
+    "getbackbtn": "Get a call back",
+    "bookslotbtn": "Book a time slot"
+  }
+}
