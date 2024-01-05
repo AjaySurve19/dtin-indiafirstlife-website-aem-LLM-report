@@ -1,50 +1,42 @@
-
+<sly data-sly-use.model="${'com.ifli.website.core.models.GetBackTabModel'}">
 <div class="getcallback-tab-section">
-    <input type="hidden" class="hidden-input" value="${properties.formtitle}">
+    <input type="hidden" class="hidden-input" value="${model.formtitle}">
     <div class="name-mobile-wrapper">
         <div class="name-wrapper">
-            <label for="full-Name" class="fullname-label mobile-mt16">${properties.fullnamelabel}</label>
-            <input type="text" id="full-Name" class="addname-value" placeholder="${properties.fullnamevalue}" data-validation="${properties.datavalidatefullname}">
+            <label for="full-Name" class="fullname-label mobile-mt16">${model.fullnamelabel}</label>
+            <input type="text" id="full-Name" class="addname-value" placeholder="${model.fullnamevalue}" data-validation="${model.datavalidatefullname}">
             <span class="error-txt"></span>
 
         </div>
         <div class="mobileno-wrapper name-wrapper">
-            <label for="mobile-No" class="fullname-label mobile-mt16">${properties.mobilenolabel}</label>
-            <input type="text" id="mobile-No" class="addname-value" placeholder="${properties.mobilenovalue}" data-validation="${properties.datavalidatemobile}" maxlength="${properties.mobilevaluemaxlen}">
+            <label for="mobile-No" class="fullname-label mobile-mt16">${model.mobilenolabel}</label>
+            <input type="text" id="mobile-No" class="addname-value" placeholder="${model.mobilenovalue}" data-validation="${model.datavalidatemobile}" maxlength="${model.mobilevaluemaxlen}">
             <span class="error-txt"></span>
 
         </div>
     </div>
     <div class="email-gender-wrapper name-mobile-wrapper">
         <div class="name-wrapper">
-            <label for="email-value" class="fullname-label mobile-mt16">${properties.emaillabel}</label>
-            <input type="text" id="email-value" class="addname-value" placeholder="${properties.emailvalue}" data-validation="${properties.datavalidateemail}">
+            <label for="email-value" class="fullname-label mobile-mt16">${model.emaillabel}</label>
+            <input type="text" id="email-value" class="addname-value" placeholder="${model.emailvalue}" data-validation="${model.datavalidateemail}">
             <span class="error-txt"></span>
 
 
         </div>
         <div class="mobileno-wrapper name-wrapper">
-            <label for="gender-category" class="fullname-label mobile-mt16">${properties.genderlabel}</label>
+            <label for="gender-category" class="fullname-label mobile-mt16">${model.genderlabel}</label>
           
             <div class="dropdown_container select-concern-catergory gender-select">
                 <div class="dropdown_wrap">
-                    <sly data-sly-list.item="${resource.children}">
-                        <sly data-sly-test="${item.name=='gendermulti'}">
-                            <sly data-sly-list.card="${item.children}">
-                                <sly data-sly-test="${cardList.count==1}">
-                                    <p class="selectedText "> ${card.genderdropdownlabel}</p>
-                                </sly>
-                            </sly>
+                    <sly data-sly-list.genderlist="${model.getGenderOptions.genderOptionsList}">
+                        <sly data-sly-test="${genderlistList.count==1}">
+                            <p class="selectedText "> ${genderlist.genderdropdownlabel}</p>
                         </sly>
                     </sly>
                     <ul class="dropdown-content dsp-none">
-                        <sly data-sly-list.item="${resource.children}">
-                            <sly data-sly-test="${item.name=='gendermulti'}">
-                                <sly data-sly-list.card="${item.children}">
-                                    <li data-value="english"><a>${card.genderdropdownvalue}</a></li>
-                                    <!-- <li data-value="hindi"><a>Female</a></li> -->
-                                </sly>
-                            </sly>
+                        <sly data-sly-list.genderlist="${model.getGenderOptions.genderOptionsList}">
+                            <li data-value="english"><a>${genderlist.genderdropdownvalue}</a></li>
+                            <!-- <li data-value="hindi"><a>Female</a></li> -->
                         </sly>
 
                     </ul>
@@ -64,31 +56,21 @@
 
         </div>
         <div class="name-wrapper bdate-wrapper reasonforcall-wrapper">
-            <label for="" class="fullname-label">${properties.reasonforcallbacklabel}</label>
+            <label for="" class="fullname-label">${model.reasonforcallbacklabel}</label>
           
             <div class="dropdown_container select-concern-catergory gender-select">
                 <div class="dropdown_wrap">
-                    <sly data-sly-list.item="${resource.children}">
-                        <sly data-sly-test="${item.name=='gendermulti'}">
-                            <sly data-sly-list.card="${item.children}">
-                                <sly data-sly-test="${cardList.count==1}">
-
-                                    <p class="selectedText "> ${card.resonlabel}</p>
-                                </sly>
-                            </sly>
+                    <sly data-sly-list.reasonForCalllist="${model.getReasonForCallOptions.reasonForCallOptionsList}">
+                        <sly data-sly-test="${reasonForCalllistList.count==1}">
+                            <p class="selectedText "> ${reasonForCalllist.resonlabel}</p>
                         </sly>
                     </sly>
                     <ul class="dropdown-content dsp-none">
-                        <sly data-sly-list.item="${resource.children}">
-                            <sly data-sly-test="${item.name=='reasonforcallmulti'}">
-                                <sly data-sly-list.card="${item.children}">
-                                    <li data-value="${card.genderdropdownvalue}"><a>${card.reasondropdownvalue}</a></li>
+                        <sly data-sly-list.reasonForCalllist="${model.getReasonForCallOptions.reasonForCallOptionsList}">
+                            <li data-value="${reasonForCalllist.genderdropdownvalue}"><a>${reasonForCalllist.reasondropdownvalue}</a></li>
                                     <!-- <li data-value="hindi"><a>Category 2</a></li> -->
-                                    <!-- <p class="selectedText "> ${properties.reasonforcallbacklabel}</p> -->
-                                </sly>
-                            </sly>
+                                    <!-- <p class="selectedText "> ${model.reasonforcallbacklabel}</p> -->
                         </sly>
-
                     </ul>
                 </div>
             </div>
@@ -97,19 +79,20 @@
 
       <!-- feedback section  -->
       <div class="feedback-section">
-        <p class="feedback-title"> ${properties.feedbackcategorylabel}</p>
-        <div class="comment-wrapper" data-sly-test="${properties.feedbackcategorycomment}">
-            <!-- <input type="text"  class="feedback-comment"  placeholder="${properties.feedbackcategorycomment}"> -->
-        <textarea type="textarea" class="feedback-comment" rows="4" cols="50" placeholder="${properties.feedbackcategorycomment}"></textarea> 
+        <p class="feedback-title"> ${model.feedbackcategorylabel}</p>
+        <div class="comment-wrapper" data-sly-test="${model.feedbackcategorycomment}">
+            <!-- <input type="text"  class="feedback-comment"  placeholder="${model.feedbackcategorycomment}"> -->
+        <textarea type="textarea" class="feedback-comment" rows="4" cols="50" placeholder="${model.feedbackcategorycomment}"></textarea> 
 
         </div>
        
     </div>
-    <form action="" class="feedback-check" data-sly-test="${properties.feedbackcheckboxtxt}"> 
+    <form action="" class="feedback-check" data-sly-test="${model.feedbackcheckboxtxt}"> 
         <input type="checkbox" id="vehicle1" class="feeback-checkbox" name="vehicle1" value="">
-        <label for="feed" class="feedback-text">${properties.feedbackcheckboxtxt}</label><br>
+        <label for="feed" class="feedback-text">${model.feedbackcheckboxtxt}</label><br>
     </form>
 
     <!-- feedback section end  -->
     <button class="submit-feedback-btn" id="submit-feedback-btn">Submit Feedback</button>
 </div>
+</sly>

@@ -7,6 +7,9 @@ public class IFLIComponentConstants {
     public static final String CUSTOMCLAIMTRACK_COMPONENT="/apps/ifliwebsite/components/claimpages/custom-track-claim";
     public static final String GETCALLBACK_COMPONENT="/apps/ifliwebsite/components/customer-services/getcallbkpage/getbackcmp";
 
+    public static final String GETBACKTAB_COMPONENT="/apps/ifliwebsite/components/customer-services/getcallbkpage/get-back-tab";
+
+
 
 
 }
