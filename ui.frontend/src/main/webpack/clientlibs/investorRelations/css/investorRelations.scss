@@ -42,6 +42,26 @@
                     align-items: center;
                     justify-content: flex-start;
                     max-width: initial;
+
+                    .blue-pdfs {
+                        display: flex;
+                        gap: 24px;
+
+                        @include mobile {
+                            width: 100%;
+                            flex-direction: column;
+                        }
+                    }
+
+                    .Orange-static-card {
+                        display: flex;
+                        gap: 24px;
+
+                        @include mobile {
+                            width: 100%;
+                            flex-direction: column;
+                        }
+                    }
                 }
 
                 .bg-color-Orange {
@@ -181,6 +201,7 @@
                 align-content: center;
                 gap: 24px;
                 flex-wrap: wrap;
+
 
                 .Report-card {
                     display: flex;

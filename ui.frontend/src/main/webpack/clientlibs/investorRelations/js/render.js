@@ -1,0 +1,157 @@
+import { apipdfDetail } from "./api";
+var pdfdetails;
+
+document.addEventListener('DOMContentLoaded', function () {
+    apipdfDetail();
+});
+
+export function renderddropdown(resp) {
+    pdfdetails = resp;
+
+    document.querySelectorAll(".invester-relation .medi-addr[data-dropdown-key]").forEach(function (drop) {
+        let dropitem = drop.getAttribute("data-dropdown-key").trim();
+
+        const currentFolderNamesArray = resp.responseJson.map(function (item) {
+            return item[dropitem];
+        });
+        sortRenderdropdown(currentFolderNamesArray,drop);
+        drop.querySelector(".dropdown_wep .dropdown-contnt").addEventListener("click", function (event) {
+            rendercards(event, dropitem);
+        });
+    });
+}
+
+
+/**Render HTML dropdown and compare dropdown and render cards */
+function rendercards(event, dropitem) {
+    document.querySelector(".invester-relation .Annual-Report .blue-pdfs").innerHTML = '';
+    var cards = pdfdetails;
+    cards = pdfdetails.responseJson;
+    var dropdown = document.querySelectorAll(".invester-relation .medi-addr[data-dropdown-key]");
+    if (dropdown.length == 1) {
+        for (let i = 0; i < cards.length; i++) {
+            let currentdrop = event.target.querySelector("a");
+            if (currentdrop == null) {
+                currentdrop = event.target.innerHTML;
+            } else {
+                currentdrop = event.target.querySelector("a").innerHTML;
+            }
+            if (currentdrop.toLowerCase().trim() == cards[i][event.target.closest(".medi-addr").getAttribute("data-dropdown-key").trim()]) {
+                rendercardsHTML(cards[i]);
+            }
+        }
+    } else {
+        var selectedtarget = event.target.closest(".medi-addr").getAttribute("data-dropdown-key");
+
+        if (event.target.closest(".medi-addr").nextElementSibling != null) {
+            var nextelement = event.target.closest(".medi-addr").nextElementSibling.getAttribute("data-dropdown-key");
+            var currentFolder = [];
+            cards.map(function (item) {
+                if (item[selectedtarget] == event.target.closest(".dropdown-contnt").parentElement.querySelector("p").innerHTML) {
+                    currentFolder.push(item[nextelement]);
+                }
+            });
+            event.target.closest(".medi-addr").nextElementSibling .querySelector(".selectedTex").innerHTML = event.target.closest(".medi-addr").nextElementSibling.querySelector(".add-label").innerHTML;
+            sortRenderdropdown(currentFolder, event.target.closest(".medi-addr").nextElementSibling);
+            for (let i = 0; i < cards.length; i++) {
+                let currentdrop = event.target.querySelector("a");
+                if (currentdrop == null) {
+                    currentdrop = event.target.innerHTML;
+                } else {
+                    currentdrop = event.target.querySelector("a").innerHTML;
+                }
+                if (currentdrop.toLowerCase().trim() == cards[i][event.target.closest(".medi-addr").getAttribute("data-dropdown-key").trim()]) {
+                    rendercardsHTML(cards[i]);
+                }
+            }
+            
+            event.target.closest(".medi-addr").nextElementSibling.querySelector(".dropdown_wep .dropdown-contnt").addEventListener("click", function (event) {
+                rendercards(event, dropitem);
+            });
+        } else {
+            for (let i = 0; i < cards.length; i++) {
+                let currentdrop = event.target.querySelector("a");
+                if (currentdrop == null) {
+                    currentdrop = event.target.innerHTML;
+                } else {
+                    currentdrop = event.target.querySelector("a").innerHTML;
+                }
+                if (currentdrop.toLowerCase().trim() == cards[i][event.target.closest(".medi-addr").getAttribute("data-dropdown-key").trim()]
+                    && event.target.closest(".medi-addr").previousElementSibling.querySelector(".selectedTex").innerHTML.toLowerCase().trim() ==
+                    cards[i][event.target.closest(".medi-addr").previousElementSibling.getAttribute("data-dropdown-key").toLowerCase().trim()]) {
+                    rendercardsHTML(cards[i]);
+                }
+            }
+         }
+    }
+}
+
+/*Cards HTML*/ 
+function rendercardsHTML(card) {
+    let cardsinnerHTML = '';
+    cardsinnerHTML = '<a href="' + card.url + '.coredownload.inline.pdf" class="Report-card" target="_blank">'
+    cardsinnerHTML += '<div class="Report-par">'
+    cardsinnerHTML += '<p>' + card.heading + '</p>'
+    cardsinnerHTML += '</div>'
+    cardsinnerHTML += '<div class="Rpt-img">'
+    cardsinnerHTML += '<img src="/content/dam/ifliwebsite/icons/investor-relation-icons.svg" alt="invester-rel">'
+    cardsinnerHTML += '</div>'
+    cardsinnerHTML += '</a>';
+    document.querySelector(".invester-relation .Annual-Report .blue-pdfs").innerHTML += cardsinnerHTML
+}
+
+/**Get Unquiue values for Dropdown */
+function sortRenderdropdown(currentFolderNamesArray,drop) {
+
+    // Unique Values
+    const uniqueArray = Array.from(new Set(currentFolderNamesArray));
+
+    // Sort in descending order
+    const sortedArray = uniqueArray.sort((a, b) => customSort(a, b));
+
+    console.log("Sorted Array: " + sortedArray);
+
+    // Camel Case
+    const camelCaseArray = sortedArray.map(item => {
+        const camelCase = item.replace(/-([a-z])/g, (match, group) => group.toUpperCase());
+        return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
+    });
+
+    drop.querySelector(".dropdown_wep .dropdown-contnt").innerHTML = '';
+
+    // Render HTML For Dropdown on basis of data-dropdown-key attribute
+    camelCaseArray.forEach((currentValue, index) => {
+        let dropitems = '<li class=""><a>' + currentValue + '</a></li>';
+        drop.querySelector(".dropdown_wep .dropdown-contnt").innerHTML += dropitems;
+    });
+}
+/*Custom Sort For Descending  */
+function customSort(itemA, itemB) {
+    function extractValues(item) {
+        const regexYearRange = /(\d{4})-(\d{4})/;
+        const regexYear = /(\d{4})/;
+
+        const matchYearRange = item.match(regexYearRange);
+        const matchYear = item.match(regexYear);
+
+        if (matchYearRange) {
+            return [matchYearRange[1], matchYearRange[2]];
+        } else if (matchYear) {
+            return [matchYear[1], matchYear[1]];
+        } else {
+            return [];
+        }
+    }
+
+    function compareValues(valueA, valueB) {
+        return (valueA || '').localeCompare(valueB || '');
+    }
+
+    const [a1, a2] = extractValues(itemA);
+    const [b1, b2] = extractValues(itemB);
+
+    const yearComparison = compareValues(b1, a1);
+
+    return yearComparison !== 0 ? yearComparison : compareValues(b2, a2);
+}
+
