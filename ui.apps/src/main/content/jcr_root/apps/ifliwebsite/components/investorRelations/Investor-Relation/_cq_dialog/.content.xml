@@ -71,8 +71,8 @@
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                     name="./drop"
-                                                                    text="Check if dropdown placeholder needs to be visible"
-                                                                    value="false"/> 
+                                                                    text="Check if dropdown first option needs to be selected"
+                                                                    value="true"/> 
                                                             </items>
                                                         </column>
                                                     </items>
