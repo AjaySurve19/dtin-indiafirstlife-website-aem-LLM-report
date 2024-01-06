@@ -43,7 +43,15 @@
                         </goals>
                         <configuration>
                             <bnd><![CDATA[
-Import-Package: javax.annotation;version=0.0.0,*
+Import-Package: javax.annotation;version=0.0.0,com.opencsv.*,*
+Bundle-Category: IndiaFirst Life Insurance  Website 
+Export-Package:com.opencsv.*
+Embed-Dependency:opencsv
+Embed-Transitive:true
+Sling-Model-Packages:com.ifli.website.core.models
+-snapshot: ${tstamp;yyyyMMddHHmmssSSS}
+Bundle-DocURL:
+-plugin org.apache.sling.caconfig.bndplugin.ConfigurationClassScannerPlugin
                                 ]]></bnd>
                         </configuration>
                     </execution>
@@ -152,6 +160,10 @@ Import-Package: javax.annotation;version=0.0.0,*
             <groupId>xerces</groupId>
             <artifactId>xercesImpl</artifactId>
             <version>2.11.0</version>
+        </dependency>
+         <dependency>
+            <groupId>com.opencsv</groupId>
+            <artifactId>opencsv</artifactId>
         </dependency>
     </dependencies>
 </project>
