@@ -1,7 +1,8 @@
 import { apipdfDetail } from "./api";
 var pdfdetails;
-
+var staticcards;
 document.addEventListener('DOMContentLoaded', function () {
+    staticcards = document.querySelector(".invester-relation .Annual-Report").innerHTML;
     apipdfDetail();
 });
 
@@ -19,15 +20,20 @@ export function renderddropdown(resp) {
             rendercards(event, dropitem);
         });
     });
+    document.querySelectorAll(".invester-relation .medi-addr[data-click]").forEach(function(element){
+        let elementselect = element.getAttribute("data-click").trim();
+        if (elementselect == "true") { 
+            element.querySelector(".dropdown_wep .dropdown-contnt li").click();
+        }
+    })
 }
 
 
 /**Render HTML dropdown and compare dropdown and render cards */
 function rendercards(event, dropitem) {
-    document.querySelector(".invester-relation .Annual-Report .blue-pdfs").innerHTML = '';
-    var cards = pdfdetails;
-    cards = pdfdetails.responseJson;
-    var dropdown = document.querySelectorAll(".invester-relation .medi-addr[data-dropdown-key]");
+    document.querySelector(".invester-relation .Annual-Report").innerHTML = '';
+    let cards = pdfdetails.responseJson;
+    let dropdown = document.querySelectorAll(".invester-relation .medi-addr[data-dropdown-key]");
     if (dropdown.length == 1) {
         for (let i = 0; i < cards.length; i++) {
             let currentdrop = event.target.querySelector("a");
@@ -41,11 +47,11 @@ function rendercards(event, dropitem) {
             }
         }
     } else {
-        var selectedtarget = event.target.closest(".medi-addr").getAttribute("data-dropdown-key");
+        let selectedtarget = event.target.closest(".medi-addr").getAttribute("data-dropdown-key");
 
         if (event.target.closest(".medi-addr").nextElementSibling != null) {
-            var nextelement = event.target.closest(".medi-addr").nextElementSibling.getAttribute("data-dropdown-key");
-            var currentFolder = [];
+            let nextelement = event.target.closest(".medi-addr").nextElementSibling.getAttribute("data-dropdown-key");
+            let currentFolder = [];
             cards.map(function (item) {
                 if (item[selectedtarget] == event.target.closest(".dropdown-contnt").parentElement.querySelector("p").innerHTML) {
                     currentFolder.push(item[nextelement]);
@@ -84,10 +90,19 @@ function rendercards(event, dropitem) {
             }
          }
     }
+    document.querySelector(".invester-relation .Annual-Report").innerHTML += staticcards;
 }
-
+/**Render All Cards */
+export function renderAllcards(resp) { 
+    document.querySelector(".invester-relation .Annual-Report").innerHTML = '';
+    let  cards = resp.responseJson;
+    for (let i = 0; i < cards.length; i++) { 
+        rendercardsHTML(cards[i]);
+    }
+    document.querySelector(".invester-relation .Annual-Report").innerHTML += staticcards;
+}
 /*Cards HTML*/ 
-function rendercardsHTML(card) {
+export function rendercardsHTML(card) {
     let cardsinnerHTML = '';
     cardsinnerHTML = '<a href="' + card.url + '.coredownload.inline.pdf" class="Report-card" target="_blank">'
     cardsinnerHTML += '<div class="Report-par">'
@@ -97,7 +112,7 @@ function rendercardsHTML(card) {
     cardsinnerHTML += '<img src="/content/dam/ifliwebsite/icons/investor-relation-icons.svg" alt="invester-rel">'
     cardsinnerHTML += '</div>'
     cardsinnerHTML += '</a>';
-    document.querySelector(".invester-relation .Annual-Report .blue-pdfs").innerHTML += cardsinnerHTML
+    document.querySelector(".invester-relation .Annual-Report").innerHTML += cardsinnerHTML
 }
 
 /**Get Unquiue values for Dropdown */
@@ -130,28 +145,34 @@ function customSort(itemA, itemB) {
     function extractValues(item) {
         const regexYearRange = /(\d{4})-(\d{4})/;
         const regexYear = /(\d{4})/;
+        const regexMonthDay = /([a-zA-Z]+)-(\d{1,2})/;
 
         const matchYearRange = item.match(regexYearRange);
         const matchYear = item.match(regexYear);
+        const matchMonthDay = item.match(regexMonthDay);
 
         if (matchYearRange) {
-            return [matchYearRange[1], matchYearRange[2]];
+            return [parseInt(matchYearRange[1]), parseInt(matchYearRange[2]), 'year-range'];
         } else if (matchYear) {
-            return [matchYear[1], matchYear[1]];
+            return [parseInt(matchYear[1]), parseInt(matchYear[1]), 'year'];
+        } else if (matchMonthDay) {
+            return [0, parseInt(matchMonthDay[2]), 'month-day'];
         } else {
             return [];
         }
     }
 
     function compareValues(valueA, valueB) {
-        return (valueA || '').localeCompare(valueB || '');
+        if (valueA[2] !== valueB[2]) {
+            return valueA[2] === 'year' ? -1 : 1;
+        }
+
+        // If both are of the same type, compare their values
+        return valueB[0] - valueA[0] || valueB[1] - valueA[1];
     }
 
-    const [a1, a2] = extractValues(itemA);
-    const [b1, b2] = extractValues(itemB);
+    const valuesA = extractValues(itemA);
+    const valuesB = extractValues(itemB);
 
-    const yearComparison = compareValues(b1, a1);
-
-    return yearComparison !== 0 ? yearComparison : compareValues(b2, a2);
+    return compareValues(valuesA, valuesB);
 }
-
