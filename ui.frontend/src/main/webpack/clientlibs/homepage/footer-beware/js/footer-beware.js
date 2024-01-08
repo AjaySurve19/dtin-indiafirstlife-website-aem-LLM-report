@@ -3,7 +3,7 @@ $(document).ready(function () {
         $('.insurance-container .cmp-contentfragmentlist').slick({
             responsive: [
                 {
-                    breakpoint: 1024,
+                    breakpoint: 1025,
                     settings: {
                         dots: true,
                         infinite: false,
