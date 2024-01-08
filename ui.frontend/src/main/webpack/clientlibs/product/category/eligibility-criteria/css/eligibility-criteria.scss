@@ -10,6 +10,10 @@
         padding: 48px 0;
         align-items: flex-start;
         gap: 242px;
+        
+        @include tab{
+            gap: 40px;
+        }
 
         @include mobile {
             flex-wrap: wrap;
