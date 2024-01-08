@@ -68,8 +68,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (e.which === 8) {
         // Your code to handle Backspace key press
         console.log('Backspace key pressed!');
-        document.querySelector(".your-details-container").style.display="none";
-        document.querySelector(".select-btns-wrapper").style.display="none";
+        document.querySelector(".hidden-block").style.display="none";
+       
     }
 });
 
@@ -92,6 +92,7 @@ $("#fetchdetails-btn").click(function (event) {
   }
   else{
     document.querySelector(".hidden-block").style.display="none";
+    document.querySelector()
 
 
     

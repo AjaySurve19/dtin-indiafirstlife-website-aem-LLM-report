@@ -13,7 +13,7 @@
     height: 100%;
     background: rgba(0, 0, 0, 0.7);
     z-index: 9;
- 
+
 
     .ask-popup {
         .popup-content {
@@ -44,28 +44,26 @@
                 left: 0%;
             }
 
-            .askclosepopup {
-                position: absolute;
-                top: 10px;
-                right: 10px;
-                cursor: pointer;
-
-            }
-
-            .askpop-title {
+            .askTitle-cross {
                 display: flex;
+                justify-content: space-between;
                 align-items: center;
-                gap: 16px;
                 margin-bottom: 16px;
 
-                h3 {
-                    color: var(--Grays-Black, #221F20);
-                    font-family: $gotham-pro;
-                    font-size: rem(24px);
-                    font-style: normal;
-                    font-weight: map-get($font-weights, medium);
-                    line-height: 32px;
-                    letter-spacing: -0.48px;
+                .askpop-title {
+                    display: flex;
+                    align-items: center;
+                    gap: 16px;
+
+                    h3 {
+                        color: var(--Grays-Black, #221F20);
+                        font-family: $gotham-pro;
+                        font-size: rem(24px);
+                        font-style: normal;
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 32px;
+                        letter-spacing: -0.48px;
+                    }
                 }
             }
 
@@ -133,7 +131,7 @@
                         width: 100%;
 
                         &::after {
-                            content: url("/content/dam/ifliwebsite/icons/upload-black.svg");
+                            content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
                             position: absolute;
                             right: 2%;
                             width: 24px;
@@ -151,6 +149,7 @@
                             line-height: 16.24px;
                             letter-spacing: -0.2px;
                             cursor: pointer;
+
                             &::placeholder {
                                 font-size: 15px;
                             }
