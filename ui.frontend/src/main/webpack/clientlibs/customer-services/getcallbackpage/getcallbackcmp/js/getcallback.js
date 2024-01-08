@@ -3,32 +3,33 @@ import {isFormValid} from "../../../../navigationifl/header/js/validation";
 
 var imgElement = document.querySelector('.right-icon-place');
 
-imgElement.addEventListener('click', function (event) {
-  // Clear the input value
-  imgElement.style.display = 'none';
+if (imgElement != null) {
+  imgElement.addEventListener('click', function (event) {
+    // Clear the input value
+    imgElement.style.display = 'none';
 
-  var triggerthis = imgElement.getAttribute('data-id');
-  document.getElementById(triggerthis).value = '';
-});
-
+    var triggerthis = imgElement.getAttribute('data-id');
+    document.getElementById(triggerthis).value = '';
+  });
+}
 
 // Get all elements with the class "policy-email"
 var emailElements = document.querySelectorAll(".policy-email");
-
-// Iterate through the NodeList and add the input event listener to each element
-emailElements.forEach(function (emailElement) {
-  emailElement.addEventListener("input", function (event) {
-    // Check if the input has a value
-    if (emailElement.value.trim() !== '') {
-      imgElement.style.display = 'block'; // Display the cross image
-      var eventId = event.target.getAttribute('id');
-      imgElement.setAttribute('data-id', eventId);
-    } else {
-      imgElement.style.display = 'none';  // Hide the cross image
-    }
+if (emailElements.length > 0) {
+  // Iterate through the NodeList and add the input event listener to each element
+  emailElements.forEach(function (emailElement) {
+    emailElement.addEventListener("input", function (event) {
+      // Check if the input has a value
+      if (emailElement.value.trim() !== '') {
+        imgElement.style.display = 'block'; // Display the cross image
+        var eventId = event.target.getAttribute('id');
+        imgElement.setAttribute('data-id', eventId);
+      } else {
+        imgElement.style.display = 'none';  // Hide the cross image
+      }
+    });
   });
-});
-
+}
 
 //tab-functionality
 
@@ -91,10 +92,7 @@ $("#fetchdetails-btn").click(function (event) {
   
   }
   else{
-    document.querySelector(".hidden-block").style.display="none";
-
-
-    
+    document.querySelector(".hidden-block").style.display="none";    
   }
 })
 });

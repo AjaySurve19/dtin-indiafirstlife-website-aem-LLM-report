@@ -23,15 +23,17 @@
         </div>
         <div class="cust-name-contact">
             <label for="name">${properties.namelabel}</label>
-            <input type="text" id="name" name="name" placeholder="${properties.nameplaceholder}">
+            <input type="text" id="name" data-validation="fullname"  name="name" placeholder="${properties.nameplaceholder}">
+            <span class="error-txt"></span>
         </div>
         <div class="cust-name-contact">
             <label for="contact">${properties.phonelabel}</label>
-            <input type="text" id="contact" name="contact" placeholder="${properties.phoneplaceholder}">
+            <input type="text" id="contact" name="contact" data-validation="mobileNo" maxlength="10" placeholder="${properties.phoneplaceholder}">
+            <span class="error-txt"></span>
         </div>
     </div>
     <div class="action-container">
-        <button class="call-back">${properties.blueaskbtn}</button>
-        <button class="time-slot">${properties.whiteaskbtn}</button>
+        <button class="call-back" data-sly-test="${properties.blueaskbtn}">${properties.blueaskbtn}</button>
+        <button class="time-slot" data-sly-test="${properties.whiteaskbtn}">${properties.whiteaskbtn}</button>
     </div>
 </form>
