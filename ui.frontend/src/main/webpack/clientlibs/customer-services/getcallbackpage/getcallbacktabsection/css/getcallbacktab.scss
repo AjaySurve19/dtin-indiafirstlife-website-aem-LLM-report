@@ -20,7 +20,7 @@
 
 
         .get-back-tab {
-            max-width: 518px;
+            max-width: 511px;
             width: 100%;
             @include mobile{
                 max-width: unset;
@@ -406,14 +406,14 @@
                     font-size: rem(16px);
                     font-weight: 400;
                     line-height: 18.56px;
-                    margin-top: 32px;
+                   
                     text-align: center;
                     width: 100%;
                     border: none;
                     cursor: pointer;
 
                     @include mobile {
-                        margin-top: 16px;
+                        
                     }
 
                 }
@@ -442,6 +442,7 @@
                 width: 100%;
                 max-height: 572px;
                 height: 100%;
+                
 
                 .cmp-image__image {
                     max-width: 735px;
