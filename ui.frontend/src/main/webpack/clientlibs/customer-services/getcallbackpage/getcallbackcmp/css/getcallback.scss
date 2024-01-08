@@ -199,7 +199,7 @@
                         position: relative;
                         cursor: pointer;
                         &::after {
-                            content: url("/content/dam/ifliwebsite/icons/calender-img.svg");
+                            content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
                             display: block;
                             height: 24px;
                             width: 24px;
@@ -460,11 +460,13 @@
                 display: flex;
                 gap: 16px;
                 margin-top: 32px;
+                margin-bottom: 40px;
               
 
                 @include mobile {
                     margin-top: 16px;
                     margin-bottom: 24px;
+                    width: 100%;
                 }
 
 
@@ -486,6 +488,7 @@
                     @include mobile {
                         padding: 12px 24px;
                         font-size: rem(14px);
+                        width: 100%;
                     }
                 }
 
@@ -517,6 +520,7 @@
                 margin: 32px 0px;
                 @include mobile{
                     margin: 0px;
+                    margin: 16px 0px;
                 }
 
                 .feedback-title {
@@ -551,10 +555,12 @@
                         letter-spacing: -0.2px;
                         border: none;
                         outline: none;
+                     
 
                         &::placeholder {
                             // align-items: flex-start;
                             letter-spacing: -0.2px;
+                            color: #898587;
                         }
 
                     }
@@ -572,6 +578,10 @@
                 display: flex;
                 gap: 12px;
                 align-items: center;
+                @include mobile{
+                    margin-top: 16px;
+                    margin-bottom: 16px;
+                }
 
                 .feeback-checkbox {
                     border-radius: 4px;
