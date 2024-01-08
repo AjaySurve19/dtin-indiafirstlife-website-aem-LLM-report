@@ -132,13 +132,10 @@ const cliArray = [
   { name: "askexpert", module: "customerService" },
   { name: "popup", module: "customerService" },
   { name: "branchlocator", module: "customerService" },
-  
   { name: "investorRelations", module: "investorRelations" },
   { name: 'learnoviewbannerfilterorange', module: 'learnOverview' },
-
-
-
-
+  { name: 'UnclaimedAmount', module: 'UnclaimedAmount' },
+  { name: 'UnclaimedAmountPolicy', module: 'UnclaimedAmountPolicy' },
 ]
 
 const libsArr = []
