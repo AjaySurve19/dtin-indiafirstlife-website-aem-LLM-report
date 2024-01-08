@@ -9,6 +9,7 @@ public class IFLIComponentConstants {
     public static final String GETBACKTAB_COMPONENT="/apps/ifliwebsite/components/customer-services/getcallbkpage/get-back-tab";
     public static final String POPUPTHANKYOU_COMPONENT="/apps/ifliwebsite/components/customer-services/getcallbkpage/popup-thankyou";
     public static final String LEARNBANNERFILTER_COMPONENT="/apps/ifliwebsite/components/learnoverview/learnbannerfilter";
+    public static final String LEARNOVERVIEWCARD="/apps/ifliwebsite/components/learnoverview/learnoverviewcard";
 
 
 
