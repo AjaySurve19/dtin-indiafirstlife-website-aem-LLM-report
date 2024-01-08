@@ -52,7 +52,7 @@
 
             @include mobile {
                 flex-direction: column;
-                gap: 16px;
+                gap: 20px;
             }
 
            
@@ -138,6 +138,7 @@
                 display: flex;
                 flex-direction: column;
                 gap: 8px;
+                position: relative;
 
                 @include mobile {
                     width: 100%;
@@ -164,7 +165,7 @@
                     border-radius: 8px;
                     border: 1px solid var(--Grays-Gray-100, #DEDCDD);
                     background: var(--Grays-White, #FFF);
-                    color: var(--Grays-Gray-500, #898587);
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-style: normal;
@@ -175,10 +176,19 @@
                         color: var(--Grays-Gray-500, #898587);
                         font-family: $gotham-pro;
                         font-size: rem(14px);
+                        color: var(--Grays-Gray-500, #898587);
                         font-style: normal;
                         font-weight: map-get($font-weights, medium);
                         line-height: 16.24px;
                         letter-spacing: -0.2px;
+                    }
+                }
+
+                .error-txt{
+                    position: absolute;
+                    bottom: -20px;
+                    @include mobile {
+                        bottom: -15px;
                     }
                 }
 
