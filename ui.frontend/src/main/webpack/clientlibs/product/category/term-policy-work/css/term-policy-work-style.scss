@@ -30,6 +30,11 @@
             flex-direction: column;
             gap: 40px;
 
+            @include tab {
+                width: 100%;
+                padding: 24px;
+            }
+
             @include mobile {
                 width: 100%;
                 padding: 24px 16px;
@@ -77,6 +82,10 @@
                     flex-wrap: wrap;
                     justify-content: space-between;
                     gap: 16px;
+                    
+                    @include tab{
+                        flex-direction: column;
+                    }
 
                     li::before {
                         background: url('/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg') 50% no-repeat;
@@ -131,6 +140,10 @@
             align-items: flex-end;
             gap: 24px;
             align-self: stretch;
+
+            @include tab {
+                display: none;
+            }
 
             @include mobile {
                 display: none;

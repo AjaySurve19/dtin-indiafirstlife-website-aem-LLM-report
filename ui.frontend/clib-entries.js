@@ -63,6 +63,8 @@ const commonComponents = {
   popup: SOURCE_ROOT + '/clientlibs/customer-service/popup/main.ts',
   branchlocator: SOURCE_ROOT + '/clientlibs/customer-service/branch-locator/main.ts',
   investorRelations: SOURCE_ROOT + '/clientlibs/investorRelations/main.ts',
+  UnclaimedAmount: SOURCE_ROOT + '/clientlibs/UnclaimedAmount/main.ts',
+  UnclaimedAmountPolicy: SOURCE_ROOT + '/clientlibs/UnclaimedAmountPolicy/main.ts',
 
 }
 
