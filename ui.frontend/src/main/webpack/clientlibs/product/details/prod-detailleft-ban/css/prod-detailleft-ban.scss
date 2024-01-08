@@ -34,7 +34,11 @@
             >.cmp-container {
                 display: flex;
                 flex-direction: column;
-                gap: 109px;;
+                gap: 109px;
+
+                @include tab{
+                    gap: 32px;
+                }
 
                 @include mobile {
                     gap: 32px;
@@ -189,7 +193,8 @@
                                 left: 79%;
 
                                 @include tab {
-                                    // left: 69%;
+                                    left: auto;
+                                    right: 95px;
                                 }
 
                                 &:before {
@@ -219,6 +224,7 @@
                     
 
                         .teaser {
+                            margin-right: 16px;
                             .cmp-teaser {
                                 display: flex;
                                 flex-direction: column-reverse;
@@ -227,7 +233,7 @@
                                 background: var(--grays-white, #FFF);
                                 padding: 24px;
                                 gap: 16px;
-                                margin-right: 16px;
+                                // margin-right: 16px;
 
                                 .cmp-teaser__content {
                                     display: flex;
