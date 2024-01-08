@@ -30,6 +30,9 @@
             max-width: 520px;
             height: 100%;
 
+            @include tab{
+                max-width: initial;
+            }
             @include mobile {
                 width: 100%;
                 max-width: initial;
@@ -123,6 +126,10 @@
                         }
                     }
 
+                    @include tab{
+                        padding: 24px;
+                    }
+
                     @include mobile {
                         width: 100%;
                         flex-direction: column;
@@ -181,6 +188,7 @@
 
             @include tab {
                 line-height: 24px;
+                display: none;
             }
 
             @include mobile {

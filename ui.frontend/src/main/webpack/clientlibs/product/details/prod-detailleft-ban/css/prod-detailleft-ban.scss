@@ -34,7 +34,11 @@
             >.cmp-container {
                 display: flex;
                 flex-direction: column;
-                gap: 109px;;
+                gap: 109px;
+
+                @include tab{
+                    gap: 32px;
+                }
 
                 @include mobile {
                     gap: 32px;
@@ -154,6 +158,11 @@
 
 
                     .cmp-container {
+                        .slick-list{
+                            @include tab{
+                                margin: 0px -8px;
+                            }
+                        }
                         @include mobile {
                             .slick-list{
                                 margin-right: -16px;
@@ -189,7 +198,8 @@
                                 left: 79%;
 
                                 @include tab {
-                                    // left: 69%;
+                                    left: auto;
+                                    right: 95px;
                                 }
 
                                 &:before {
@@ -228,6 +238,9 @@
                                 padding: 24px;
                                 gap: 16px;
                                 margin-right: 16px;
+                                @include tab{
+                                    margin: 0px 8px;
+                                }
 
                                 .cmp-teaser__content {
                                     display: flex;

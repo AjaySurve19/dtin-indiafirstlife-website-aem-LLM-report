@@ -29,10 +29,10 @@
                         <input type="text"
                             class="policy-email email-id   cs-tabs-none cs-mobTab-${tablistList.count} ${tablist.check?'':'dsp-none'}"
                             placeholder="${tablist.inputplace}" id="emailInput-${tablistList.count}"
-                            maxlength="${tablist.maxlengthvalid}" data-validation="${tablist.dataattribute}" />
+                            maxlength="${tablist.maxlengthvalid}" data-validation="${tablist.dataattribute}"data-key="${tablist.datakey}" />
                     </sly>
 
-                    <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.png" alt="right-icon-placeholder"
+                    <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
                         class="right-icon-place">
                     <span class="error-txt"></span>
                 </div>
@@ -42,7 +42,7 @@
         <div class="bdate-wrapper">
             <label for="" class="policy-dateofbirth">${model.dateofbirthlabel}</label>
             <div class="calender-wrapper">
-                <input class="calender-input" id="cal-inp" type="text" value="05/08/2023">
+                <input class="calender-input" id="cal-inp" type="text" value="05/08/2023" data-key="${properties.calenderdatakey}">
                 <!-- <img src="/content/dam/ifliwebsite/icons/policy-cal-img.png" alt="policy calender img"
                     class="policy-cal-img"> -->
 
@@ -90,12 +90,12 @@
                 <div class="dropdown_wrap">
                     <sly data-sly-list.inputlist="${model.getInputFields.inputFieldList}">
                         <sly data-sly-test="${inputlistList.count==1}">
-                            <p class="selectedText ">${inputlist.concerndropdownlabel}</p>
+                            <p class="selectedText " data-key="${card.concerncategorydatakey}">${inputlist.concerndropdownlabel}</p>
                         </sly>
                     </sly>
                     <ul class="dropdown-content dsp-none">
                         <sly data-sly-list.inputlist="${model.getInputFields.inputFieldList}">
-                            <li data-value="${inputlist.concerndropdownvalue}"><a>${inputlist.concerndropdownvalue}</a>
+                            <li data-value="${inputlist.concerndropdownvalue}" data-key="card.concerncategorydatakey"><a>${inputlist.concerndropdownvalue}</a>
                             </li>
                                     <!-- <li data-value="hindi"><a>select 2</a></li> -->
                         </sly>
