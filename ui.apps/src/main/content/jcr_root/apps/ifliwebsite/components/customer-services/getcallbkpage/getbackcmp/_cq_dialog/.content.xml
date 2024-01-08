@@ -62,6 +62,11 @@
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel="add maxlength for the Input Field"
                                             name="./maxlengthvalid"/>
+                                             <datakey
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="add data key"
+                                            name="./datakey"/>
                                     </items>
                                 </column>
                             </items>
@@ -102,6 +107,12 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Date Of Birth Label"
                         name="./dateofbirthlabel"/>
+                        <calenderdatakey
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="add key for date"
+                        name="./calenderdatakey"/>
+
                     <fetchdetailsbtn
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -132,6 +143,12 @@
                                             fieldDescription="Category label"
                                             fieldLabel="Category label"
                                             name="./concerndropdownlabel"/>
+                                             <concerncategorydatakey
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldDescription="Category label"
+                                            fieldLabel="Concern category dropdown data key"
+                                            name="./concerncategorydatakey"/>
                                         <concerndropdown
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
