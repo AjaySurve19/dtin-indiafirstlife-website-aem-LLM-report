@@ -99,11 +99,16 @@
                     line-height: 20px;
                     text-transform: uppercase;
 
+                    @include tab {
+                        padding-bottom: 20px;
+                    }
+
                     @include mobile {
                         // grid-template-columns: 100%;
                         font-size: rem(12px);
                         line-height: 16px;
                         letter-spacing: -0.1px;
+                        padding-bottom: 24px;
                     }
 
                     p {
@@ -171,11 +176,18 @@
                             padding-bottom: 24px;
                             padding-top: 16px;
 
+                            @include tab {
+                                padding-bottom: 16px;
+                                padding-top: 8px;
+                            }
+
                             @include mobile {
                                 grid-column: 1/3;
                                 grid-row: 3/3;
                                 width: 100%;
                                 max-width: 252px;
+                                padding-bottom: 24px;
+                                padding-top: 16px;
                             }
 
                             .cmp-contentfragment__element-value {
@@ -264,6 +276,10 @@
                             grid-column: 1/4;
                             grid-row: 4/4;
                             padding: 40px 0;
+
+                            @include tab {
+                                padding: 24px 0;
+                            }
 
                             @include mobile {
                                 grid-column: 1/3;
@@ -384,8 +400,10 @@
                             width: 100%;
                             max-width: 302px;
                             margin-left: 24px;
-
-                            // @include tab {}
+                            
+                            @include tab {
+                                margin-left: 16px;
+                            }
 
                             @include mobile {
                                 grid-column: 2/2;
@@ -521,6 +539,10 @@
                     display: flex;
                     justify-content: flex-end;
                     padding-top: 40px;
+
+                    @include tab{
+                        padding-top: 24px;
+                    }
 
                     @include mobile {
                         position: initial;
