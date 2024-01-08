@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
+    jcr:description="This custom component unclaimed amount policy"
+    jcr:primaryType="cq:Component"
+    jcr:title="Unclaimed Amount Policy Component"
+    componentGroup="IndiaFirst Life Insurance | Website - Content"/>

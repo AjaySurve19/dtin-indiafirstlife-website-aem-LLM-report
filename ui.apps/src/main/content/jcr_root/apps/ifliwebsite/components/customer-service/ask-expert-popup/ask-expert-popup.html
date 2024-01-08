@@ -2,10 +2,15 @@
 <div class="askexpert-open" id="askopenpopup">
     <div class="ask-popup">
         <div class="popup-content">
-            <span class="askclosepopup" id="askclosepopup">&times;</span>
-            <div class=askpop-title>
-                <img src="${properties.askexpertpopupimg}" alt="askchat-img">
-                <h3>${properties.askexperpopupttitle}</h3>
+            <div class="askTitle-cross">
+                <div class=askpop-title>
+                    <img src="${properties.askexpertpopupimg}" alt="askchat-img">
+                    <h3>${properties.askexperpopupttitle}</h3>
+                </div>
+                <div>
+                    <img src="${properties.askexpertpopupcrossimage}" alt="cross"
+                        id="askclosepopup">
+                </div>
             </div>
             <p>${properties.askexperpopupdescription}</p>
             <form>
@@ -20,7 +25,9 @@
                     <sly data-sly-list.item="${resource.children}">
                         <sly data-sly-test="${item.name=='askpopupslot'}">
                             <sly data-sly-list.slot="${item.children}">
-                                    <input type="text" class="${slot.slotcheck?'select':''}" data-class="cs-mobTab-${slot.count}"  id="time"  placeholder="${slot.selectslot}" readonly>
+                                <input type="text" class="${slot.slotcheck?'select':''}"
+                                    data-class="cs-mobTab-${slot.count}" id="time" placeholder="${slot.selectslot}"
+                                    readonly>
                             </sly>
                         </sly>
                     </sly>
@@ -29,4 +36,4 @@
             </form>
         </div>
     </div>
-</div> 
+</div>
