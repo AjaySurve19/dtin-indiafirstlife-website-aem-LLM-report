@@ -1,25 +1,26 @@
 // popup
-const popup = document.getElementById('askopenpopup');
-const closeBtn = document.getElementById('askclosepopup');
-const timeSlotBtn = document.querySelector('#bookslotbtn');
+// const popup = document.getElementById('askopenpopup');
+// const closeBtn = document.getElementById('askclosepopup');
+// const timeSlotBtn = document.querySelector('#bookslotbtn');
+// if (timeSlotBtn != null) {
+//     timeSlotBtn.addEventListener('click', function (event) {
+//         event.preventDefault(); // Prevent the default form submission behavior
+//         popup.style.display = 'block';
+//         document.body.style.overflow = 'hidden'; // Disable scrolling
+//     });
+// }
 
-timeSlotBtn.addEventListener('click', function (event) {
-    event.preventDefault(); // Prevent the default form submission behavior
-    popup.style.display = 'block';
-    document.body.style.overflow = 'hidden'; // Disable scrolling
-});
+// closeBtn.addEventListener('click', function () {
+//     popup.style.display = 'none';
+//     document.body.style.overflow = 'auto'; // Enable scrolling
+// });
 
-closeBtn.addEventListener('click', function () {
-    popup.style.display = 'none';
-    document.body.style.overflow = 'auto'; // Enable scrolling
-});
-
-popup.addEventListener('click', function (event) {
-    if (event.target === popup) {
-        popup.style.display = 'none';
-        document.body.style.overflow = 'auto'; // Enable scrolling
-    }
-});
+// popup.addEventListener('click', function (event) {
+//     if (event.target === popup) {
+//         popup.style.display = 'none';
+//         document.body.style.overflow = 'auto'; // Enable scrolling
+//     }
+// });
 
 
 // slot-booking click 

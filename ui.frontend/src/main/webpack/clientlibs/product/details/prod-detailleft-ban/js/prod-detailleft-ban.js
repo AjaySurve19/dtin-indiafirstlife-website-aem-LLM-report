@@ -6,9 +6,9 @@ $('.banner-left-carousel >.cmp-container').slick({
     arrows: true,
     responsive: [
         {
-            breakpoint: 1024,
+            breakpoint: 1025,
             settings: {
-                slidesToShow: 2,
+                slidesToShow: 3,
                 slidesToScroll: 1,
                 infinite: false,
                 dots: true
