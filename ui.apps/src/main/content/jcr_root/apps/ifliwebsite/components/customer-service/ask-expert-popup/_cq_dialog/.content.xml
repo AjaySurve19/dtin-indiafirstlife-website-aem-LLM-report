@@ -24,6 +24,12 @@
                         fieldDescription="Askexpert Title"
                         fieldLabel="Askexpert Title"
                         name="./askexperpopupttitle"/>
+                    <askexpertpopup-crossimage
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                        fieldDescription="Askexpert cross Image"
+                        fieldLabel="Askexpert cross Image"
+                        name="./askexpertpopupcrossimage"/>
                     <askexpertpopup-description
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
