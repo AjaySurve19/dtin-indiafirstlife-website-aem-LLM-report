@@ -8,7 +8,7 @@ $(document).ready(function () {
                         dots: true,
                         infinite: false,
                         speed: 300,
-                        slidesToShow: 3.1,
+                        slidesToShow: 2.1,
                         arrows: false,
                         slidesToScroll: 1
                     }
