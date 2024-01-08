@@ -5,7 +5,8 @@
         }
         var apiConfig = {
             "mediacenter":"/api/assets/ifliwebsite/in/en/pdf.json",
-            "claimCenterPDF": "/api/assets/"
+            "claimCenterPDF": "/api/assets/",
+            "apipdfDetail":"/content/ifliwebsite/in/fetchassets.json"
         }
         return {
             apiConfig: apiConfig,

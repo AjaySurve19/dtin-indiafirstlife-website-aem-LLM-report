@@ -1,0 +1,45 @@
+{
+  "getbacktabdata": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "ifliwebsite/components/claimpages/claim-banner-form",
+    "formtitle": "formtitle",
+    "reasonforcallbacklabeltext": "reasonforcallbacklabeltext",
+    "fullnamelabel": "Full Name",
+    "fullnamevalue": "Add First Name",
+    "datavalidatefullname": "fullname",
+    "mobilenolabel": "Mobile Number",
+    "mobilenovalue": "Add Mobile Number",
+    "mobilevaluemaxlen": "10",
+    "datavalidatemobile": "mobileNo",
+    "emaillabel": "E-mail Address",
+    "emailvalue": "Add E-mail Address",
+    "datavalidateemail": "emailaddressValidation",
+    "genderlabel": "Gender",
+    "reasonforcallbacklabel": "Reason for call back",
+    "feedbackcategorylabel": "feedbackcategorylabel",
+    "feedbackcategorycomment": "feedbackcategorycomment",
+    "feedbackcheckboxtxt": "feedbackcheckboxtxt",
+    "gendermulti": {
+      "jcr:primaryType": "nt:unstructured",
+      "item0": {
+        "genderdropdownlabel": "Male",
+        "genderdropdownvalue": "male"
+      },
+      "item1": {
+        "genderdropdownlabel": "Female",
+        "genderdropdownvalue": "female"
+      }
+    },
+    "reasonforcallmulti": {
+      "jcr:primaryType": "nt:unstructured",
+      "item0": {
+        "resonlabel": "Reason 1",
+        "reasondropdownvalue": "reason 1"
+      },
+      "item1": {
+        "resonlabel": "Reason 2",
+        "reasondropdownvalue": "reason 2"
+      }
+    }
+  }
+}
