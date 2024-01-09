@@ -1,5 +1,5 @@
 import { branchapi } from "./api"
-import { initMap } from "./map-init";
+import { filterCard } from "./render";
 /**Overflow to the cards Section */
 export function toggleOverflow() {
   //---1 for scroll on desktop
@@ -47,49 +47,7 @@ function selectedCity() {
   let city = document.querySelector(".input-dropdown .dropdown_container .dropdown_wrap #Cities").previousElementSibling.innerText;
   filterCard(state, city);
 }
-/**Filter cards on basis of state and city */
-function filterCard(state, city) {
-  const selectedState = state.toLowerCase();
-  const selectedCity = city.toLowerCase();
-  const card = document.querySelectorAll(".branchlocatorcard-map .branchlocator-card .card");
-  const map = {
-    "data": {
-      "branchLocatorList": {
-        "items": []
-      }
-    }
-  }
-  card.forEach(c => {
-    const stateUL = c.getAttribute("data-stateUL").toLowerCase();
-    const cityUL = c.getAttribute("data-cityUL").toLowerCase();
-   
-    if ((selectedCity === cityUL && selectedState == stateUL) || (selectedState === stateUL && selectedCity == '')) {
-      if ((selectedCity === cityUL && selectedState == stateUL) || (selectedState === stateUL && selectedCity == '')) {
-        map.data.branchLocatorList.items.push({
-          "state": c.getAttribute('data-stateUL'),
-          "city": c.getAttribute('data-cityUL'),
-          "lat": c.querySelector(".btn").getAttribute("data-lat"),
-          "lng": c.querySelector(".btn").getAttribute("data-long")
-        });
-        c.style.display = "block"; // Show the matching card
-      } else {
-        c.style.display = "none"; // Hide non-matching city card
-      }
-    } else if (selectedState.includes("select") || selectedState == '') { 
-      map.data.branchLocatorList.items.push({
-        "state": c.getAttribute('data-stateUL'),
-        "city": c.getAttribute('data-cityUL'),
-        "lat": c.querySelector(".btn").getAttribute("data-lat"),
-        "lng": c.querySelector(".btn").getAttribute("data-long")
-      });
-      c.style.display = "block";
-    } else {
-      c.style.display = "none"; // Hide non-matching state card
-    }
-  });
 
-  initMap(map)
-}
 /**State Dropdown click */
 export function dropdownclick(event, citiesByState) {
   const citiesDropdown = document.querySelector(".input-dropdown .dropdown_container .dropdown_wrap #Cities");

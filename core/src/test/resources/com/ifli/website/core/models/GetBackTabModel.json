@@ -1,7 +1,7 @@
 {
   "getbacktabdata": {
     "jcr:primaryType": "nt:unstructured",
-    "sling:resourceType": "ifliwebsite/components/claimpages/claim-banner-form",
+    "sling:resourceType": "ifliwebsite/components/customer-services/getcallbkpage/get-back-tab",
     "formtitle": "formtitle",
     "reasonforcallbacklabeltext": "reasonforcallbacklabeltext",
     "fullnamelabel": "Full Name",

@@ -1,0 +1,10 @@
+{
+  "learnoverviewcarddata": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "ifliwebsite/components/learnoverview/learnoverviewcard",
+    "title": "Blogs",
+    "blogCategory": "",
+    "buttonText": "View All",
+    "buttonIcon": "/content/dam/ifliwebsite/icons/arrow-right-circle.svg"
+  }
+}
