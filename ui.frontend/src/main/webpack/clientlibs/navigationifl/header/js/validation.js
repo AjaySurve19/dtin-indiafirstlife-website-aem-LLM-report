@@ -264,31 +264,70 @@ function notEmptyValidation(event) {
     }
 }
 // mobile number validation
+
+// function mobileNumberValidation(event) {
+//     //GET ALL ELEMENTS
+//     // debugger
+//     var _obj = returnValidationElements(event);
+//     var currentElement = _obj.ele;
+//     var currentValue = _obj.value;
+//     var fvc = _obj.fvc;
+//     _obj.value=currentValue.replace(/\D/g, '');
+//     currentValue=currentValue.replace(/\D/g, '');
+//     var pattern = /^[0]?[6789]\d{9}$/;
+//     if (currentValue !== "") {
+//         if (currentValue.length != 10) {
+//             $(currentElement).find(".error-txt").addClass("d-block");
+//             $(currentElement)
+//                 .find(".error-txt")
+//                 .text("Please enter valid mobile number");
+//             fvc.classList.remove("valid");
+//             fvc.querySelector("input").classList.add("error-active");
+//         } else if (!pattern.test(currentValue)) {
+//             $(currentElement).find(".error-txt").addClass("d-block");
+//             $(currentElement)
+//                 .find(".error-txt")
+//                 .text("Please enter valid mobile number");
+//             fvc.classList.remove("valid");
+//             fvc.querySelector("input").classList.add("error-active");
+//         } else {
+//             $(currentElement).find(".error-txt").text("");
+//             $(currentElement).find(".error-txt").removeClass("d-block");
+//             fvc.querySelector("input").classList.remove("error-active");
+//             fvc.classList.add("valid");
+//         }
+//     } else {
+//         $(currentElement).find(".error-txt").addClass("d-block");
+//         $(currentElement).find(".error-txt").text("Please enter mobile number");
+//         fvc.classList.remove("valid");
+//         fvc.querySelector("input").classList.add("error-active");
+//     }
+// }
 function mobileNumberValidation(event) {
-    //GET ALL ELEMENTS
-    // debugger
+    // GET ALL ELEMENTS
     var _obj = returnValidationElements(event);
     var currentElement = _obj.ele;
     var currentValue = _obj.value;
     var fvc = _obj.fvc;
 
+    // Remove non-numeric characters from the input value 
+    var numericValue = currentValue.replace(/\D/g, '');
+
     var pattern = /^[0]?[6789]\d{9}$/;
-    if (currentValue !== "") {
-        if (currentValue.length != 10) {
+
+    if (numericValue !== "") {
+        if (numericValue.length != 10 || !pattern.test(numericValue)) {
+            // Clear the input value if it doesn't meet the criteria
+            _obj.ele.value = '';
+
             $(currentElement).find(".error-txt").addClass("d-block");
-            $(currentElement)
-                .find(".error-txt")
-                .text("Please enter valid mobile number");
-            fvc.classList.remove("valid");
-            fvc.querySelector("input").classList.add("error-active");
-        } else if (!pattern.test(currentValue)) {
-            $(currentElement).find(".error-txt").addClass("d-block");
-            $(currentElement)
-                .find(".error-txt")
-                .text("Please enter valid mobile number");
+            $(currentElement).find(".error-txt").text("Please enter a valid 10-digit mobile number");
             fvc.classList.remove("valid");
             fvc.querySelector("input").classList.add("error-active");
         } else {
+            // Set the cleaned numeric value as the input value
+            _obj.ele.value = numericValue;
+
             $(currentElement).find(".error-txt").text("");
             $(currentElement).find(".error-txt").removeClass("d-block");
             fvc.querySelector("input").classList.remove("error-active");
@@ -301,6 +340,21 @@ function mobileNumberValidation(event) {
         fvc.querySelector("input").classList.add("error-active");
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Notification Number validation
 
@@ -346,6 +400,7 @@ function notificationNumberValidation(event) {
         fvc.classList.remove("valid");
     }
 }
+
 
 // ClientID validation
 
