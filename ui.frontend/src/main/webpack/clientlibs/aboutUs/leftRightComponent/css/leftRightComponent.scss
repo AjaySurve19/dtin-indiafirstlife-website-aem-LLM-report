@@ -553,6 +553,11 @@
       font-weight: map-get($font-weights, regular);
       line-height: 24px;
       text-decoration-line: underline;
+      @include mobile{
+        font-size: rem(16px);
+        letter-spacing: -0.3px;
+        line-height: 25.6px;
+      }
     }
   }
 }

@@ -108,7 +108,7 @@
 
                   @include mobile {
                     font-size: rem(14px);
-                    line-height: 20.72px;
+                    line-height: 19.6px;
                   }
                 }
               }
@@ -232,6 +232,10 @@
               //   @include mobile {
               //     display: none;
               //   }
+
+              @include mobile{
+                height: 375px;
+              }
             }
           }
         }
