@@ -19,7 +19,7 @@ export function rendercityDropdown(resp) {
     const uniqueStates = Object.keys(citiesByState);
     const sortedStates = uniqueStates.sort((a, b) => a.localeCompare(b)).map(state => {
         const words = state.split(' ');
-        const camelCaseState = words.map(word => word.charAt(0).toUpperCase()+ word.slice(1).toLowerCase()).join(' ');
+        const camelCaseState = words.map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ');
         return camelCaseState;
     });
     let statedrop = '';
@@ -29,12 +29,22 @@ export function rendercityDropdown(resp) {
     document.querySelector(".bldropdown-title #states").innerHTML += statedrop;
     document.querySelector(".input-dropdown .dropdown_container .dropdown_wrap #states").addEventListener("click", function (event) { dropdownclick(event, citiesByState) });
 }
-
+var branchdata, apiresp;
 /**Render Cards HTML */
 export function rendercards(resp) {
-    let branchdata = resp.data.branchLocatorList.items;
+    if (apiresp == null || apiresp == '') {
+        apiresp = resp.data.branchLocatorList.items;
+        branchdata = resp.data.branchLocatorList.items
+    } else {
+        branchdata = resp.data.branchLocatorList.items;
+    }
     var cardshtml = '';
-
+    if ($(window).width() <= 767) {
+        if ($('.branchlocator-card').hasClass('slick-initialized')) {
+            $('.branchlocator-card').slick('unslick');
+        }
+    }
+    document.querySelector(".branchlocatorcard-map .branchlocator-card").innerHTML = '';
     for (let j = 0; j < branchdata.length; j++) {
         cardshtml += '<div class="card" data-stateUL="' + (branchdata[j].hasOwnProperty('state') ? branchdata[j].state : '') + '" ' +
             'data-cityUL="' + (branchdata[j].hasOwnProperty('city') ? branchdata[j].city : '') + '">';
@@ -61,7 +71,7 @@ export function rendercards(resp) {
             '</p></div>';
         cardshtml += '<div>';
         cardshtml += '<img src="/content/dam/ifliwebsite/icons/locator-sym.svg" alt="locator-sym">';
-        cardshtml += '<span class="time-dist distance"></span>';
+        cardshtml += '<span class="time-dist distance">' + (branchdata[j].hasOwnProperty('distance') ? branchdata[j].distance : '') + '</span>';
         cardshtml += '</div>';
         cardshtml += '</div>';
         cardshtml += '</div>';
@@ -109,7 +119,6 @@ export function rendercards(resp) {
             card.style.border = "1px solid #19417A";
         });
     });
-
     // Initialize on page load
     initSlick();
 
@@ -126,7 +135,7 @@ document.querySelector(".branch-locator .locateme").addEventListener("click", fu
             const currentLat = position.coords.latitude;
             const currentLng = position.coords.longitude;
 
-            locatecards(currentLat,currentLng);
+            locatecards(currentLat, currentLng);
         });
     } else {
         console.log("Geolocation is not supported by this browser.");
@@ -156,29 +165,59 @@ function locatecards(currentLat, currentLng) {
     const cards = document.querySelectorAll(".branchlocatorcard-map .branchlocator-card .card");
     const map = {
         "data": {
-          "branchLocatorList": {
-            "items": []
-          }
+            "branchLocatorList": {
+                "items": []
+            }
         }
-      }
-    cards.forEach(card => {
-        const cardLat = parseFloat(card.querySelector(".btn").getAttribute('data-lat'));
-        const cardLng = parseFloat(card.querySelector(".btn").getAttribute('data-long'));
+    }
+    apiresp.forEach(card => {
+        const cardLat = parseFloat(card.lat);
+        const cardLng = parseFloat(card.lng);
         const distance = calculateDistance(currentLat, currentLng, cardLat, cardLng);
 
         if (distance < document.querySelector("#radius").value) {
-            map.data.branchLocatorList.items.push({
-                "state": card.getAttribute('data-stateUL'),
-                "city": card.getAttribute('data-cityUL'),
-                "lat": card.querySelector(".btn").getAttribute("data-lat"),
-                "lng": card.querySelector(".btn").getAttribute("data-long")
-              });
-            card.querySelector(".distance").innerHTML = distance.toFixed(2) + "km";
-            card.style.display = 'block';
-
-        } else {
-            card.style.display = 'none';
+            card['distance'] = distance.toFixed(2) + "km";
+            map.data.branchLocatorList.items.push(card)
         }
     });
+    const customSort = (a, b) => {
+        const getNumericDistance = (location) => parseFloat(location.distance.replace('km', '').trim());
+
+        const distanceA = getNumericDistance(a);
+        const distanceB = getNumericDistance(b);
+
+        return distanceA - distanceB;
+    };
+
+    // Sort the array using the custom sorting function
+    map.data.branchLocatorList.items=map.data.branchLocatorList.items.sort(customSort);
+    rendercards(map)
     initMap(map);
+}
+
+/**Filter cards on basis of state and city */
+export function filterCard(state, city) {
+    const selectedState = state.toLowerCase();
+    const selectedCity = city.toLowerCase();
+    const map = {
+        "data": {
+            "branchLocatorList": {
+                "items": []
+            }
+        }
+    }
+    apiresp.forEach(c => {
+        const stateUL = c.state.toLowerCase();
+        const cityUL = c.city.toLowerCase();
+
+        if ((selectedCity === cityUL && selectedState == stateUL) || (selectedState === stateUL && selectedCity == '')) {
+            if ((selectedCity === cityUL && selectedState == stateUL) || (selectedState === stateUL && selectedCity == '')) {
+                map.data.branchLocatorList.items.push(c);
+            }
+        } else if (selectedState.includes("select") || selectedState == '') {
+            map.data.branchLocatorList.items.push(c)
+        }
+    });
+    rendercards(map);
+    initMap(map)
 }
