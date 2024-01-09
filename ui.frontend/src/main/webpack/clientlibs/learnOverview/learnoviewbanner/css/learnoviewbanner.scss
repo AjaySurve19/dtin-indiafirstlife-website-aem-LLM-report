@@ -405,7 +405,7 @@
   .learnoview-imgwrapper {
     width: 100%;
     @include tab{
-      display: none;
+      // display: none;
     }
 
     .cmp-container {
