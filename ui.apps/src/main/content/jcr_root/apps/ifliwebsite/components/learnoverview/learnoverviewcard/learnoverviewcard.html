@@ -1,11 +1,12 @@
+<sly data-sly-use.model="${'com.ifli.website.core.models.LearnOverviewCardModel'}">
 <div class="learnOverview__cards_section box-container">
     <div class="heading_wrapper">
         <div class="learnOverview__cards_title">
-            <h2>${properties.title}</h2>
+            <h2>${model.title}</h2>
         </div>
         <div class="viewAll-btn">
-            <span class="viewAll-btn_text">${properties.buttonText}</span>
-            <img src="${properties.buttonIcon}" alt="arrow-right-circle">
+            <span class="viewAll-btn_text">${model.buttonText}</span>
+            <img src="${model.buttonIcon}" alt="arrow-right-circle">
         </div>
     </div>
     <div class="cards_wrapper">
@@ -105,8 +106,9 @@
     </div>
     <div class="mobile-viewAll-section">
         <div class="viewAll-btn">
-            <span class="viewAll-btn_text">${properties.buttonText}</span>
-            <img src="${properties.buttonIcon}" alt="arrow-right-circle">
+            <span class="viewAll-btn_text">${model.buttonText}</span>            
+            <img src="${model.buttonIcon}" alt="arrow-right-circle">
         </div>
     </div>
 </div>
+</sly>

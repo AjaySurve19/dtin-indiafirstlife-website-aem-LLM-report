@@ -1,7 +1,7 @@
 {
   "popupthankyoudata": {
     "jcr:primaryType": "nt:unstructured",
-    "sling:resourceType": "ifliwebsite/components/claimpages/claim-form-cards",
+    "sling:resourceType": "ifliwebsite/components/customer-services/getcallbkpage/popup-thankyou",
     "popupimg": "/content/dam/ifliwebsite/icons/arrow-right-circle.svg",
     "popuptitle": "Thank for your valuable feedback",
     "popupdescrip": "Your insights play a crucial role in helping us improve and enhance our services."
