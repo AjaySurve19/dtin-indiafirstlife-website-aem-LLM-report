@@ -28,7 +28,13 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldDescription="Locate Me btn"
                         fieldLabel="Locate Me btn"
-                        name="./lctmebtn"/>                    
+                        name="./lctmebtn"/>
+                    <radius
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Locate Me Button radius"
+                        fieldLabel="Locate Me Button radius"
+                        name="./radius"/>                      
                 </items>
             </column>
         </items>
