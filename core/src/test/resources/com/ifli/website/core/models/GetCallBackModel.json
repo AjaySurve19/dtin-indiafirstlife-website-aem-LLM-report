@@ -1,7 +1,7 @@
 {
   "getacallbackdata": {
     "jcr:primaryType": "nt:unstructured",
-    "sling:resourceType": "ifliwebsite/components/claimpages/claim-banner-form",
+    "sling:resourceType": "ifliwebsite/components/customer-services/getcallbkpage/getbackcmp",
     "hiddeninput": "Existing Form",
     "tabsmultifiled": {
       "jcr:primaryType": "nt:unstructured",
