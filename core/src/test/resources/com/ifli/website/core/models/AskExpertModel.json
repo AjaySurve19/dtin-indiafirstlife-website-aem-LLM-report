@@ -1,0 +1,30 @@
+{
+  "askexpertdata": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "ifliwebsite/components/customer-service/ask-expert",
+    "description": "description",
+    "askexpertimg": "askexpertimg",
+    "askexperttitle": "Ask an Expert",
+    "askexpertdescription": "Please let us know the following details so that we can arrange a call with the expert, rest assured, we will connect you with one as soon as possible.",
+    "genderlabel": "What’s your gender?",
+    "namelabel": "Name",
+    "nameplaceholder": "Your Name",
+    "phonelabel": "Mobile",
+    "phoneplaceholder": "+91 9999999999",
+    "blueaskbtn": "Get a call back",
+    "whiteaskbtn": "Book a time slot",
+    "askgendermultisection": {
+      "jcr:primaryType": "nt:unstructured",
+      "item0": {
+        "genderimg": "genderimg1",
+        "gendertext": "Male",
+        "gendercheck": "on"
+      },
+      "item1": {
+        "genderimg": "genderimg2",
+        "gendertext": "Female",
+        "gendercheck": "off"
+      }
+    }
+  }
+}

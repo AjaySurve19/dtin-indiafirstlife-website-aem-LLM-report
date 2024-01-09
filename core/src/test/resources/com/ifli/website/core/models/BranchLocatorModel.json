@@ -1,0 +1,10 @@
+{
+  "branchlocatordata": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "ifliwebsite/components/customer-service/branch-locator",
+    "title": "Locate Branch",
+    "selectlocation": "Mumbai",
+    "lctmebtn": "Locate",
+    "radius": "radius"
+  }
+}

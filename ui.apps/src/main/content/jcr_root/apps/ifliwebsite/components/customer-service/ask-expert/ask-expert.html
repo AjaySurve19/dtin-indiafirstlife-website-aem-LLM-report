@@ -1,39 +1,37 @@
+<sly data-sly-use.model="${'com.ifli.website.core.models.AskExpertModel'}">
 <div class="askexpert-title">
-    <img src="${properties.askexpertimg}" alt="askchat-img">
-    <h3>${properties.askexperttitle}</h3>
+    <img src="${model.askexpertimg}" alt="askchat-img">
+    <h3>${model.askexperttitle}</h3>
 </div>
 
-<p class="description">${properties.askexpertdescription}</p>
+<p class="description">${model.askexpertdescription}</p>
 <form id="myForm">
     <div class="form-inputs">
         <div class="gender-opt">
-            <label for="gender">${properties.genderlabel}</label>
+            <label for="gender">${model.genderlabel}</label>
             <div class="gender">
-                <sly data-sly-list.item="${resource.children}">
-                    <sly data-sly-test="${item.name=='askgendermultisection'}">
-                        <sly data-sly-list.card="${item.children}">
-                            <div class="${card.gendercheck?'selected':''}" data-class="cs-mobTab-${card.count}">
-                                <img src="${card.genderimg}" alt="male">
-                                <p>${card.gendertext}</p>
-                            </div>
-                        </sly>
-                    </sly>
+                <sly data-sly-list.card="${model.getGenderOptions.genderOptionsList}">
+                    <div class="${card.gendercheck?'selected':''}" data-class="cs-mobTab-${card.count}">
+                        <img src="${card.genderimg}" alt="male">
+                        <p>${card.gendertext}</p>
+                    </div>
                 </sly>
             </div>
         </div>
         <div class="cust-name-contact">
-            <label for="name">${properties.namelabel}</label>
-            <input type="text" id="name" data-validation="fullname"  name="name" placeholder="${properties.nameplaceholder}">
+            <label for="name">${model.namelabel}</label>
+            <input type="text" id="name" data-validation="fullname"  name="name" placeholder="${model.nameplaceholder}">
             <span class="error-txt"></span>
         </div>
         <div class="cust-name-contact">
-            <label for="contact">${properties.phonelabel}</label>
-            <input type="text" id="contact" name="contact" data-validation="mobileNo" maxlength="10" placeholder="${properties.phoneplaceholder}">
+            <label for="contact">${model.phonelabel}</label>
+            <input type="text" id="contact" name="contact" data-validation="mobileNo" maxlength="10" placeholder="${model.phoneplaceholder}">
             <span class="error-txt"></span>
         </div>
     </div>
     <div class="action-container">
-        <button class="call-back" data-sly-test="${properties.blueaskbtn}">${properties.blueaskbtn}</button>
-        <button class="time-slot" data-sly-test="${properties.whiteaskbtn}">${properties.whiteaskbtn}</button>
+        <button class="call-back" data-sly-test="${model.blueaskbtn}">${model.blueaskbtn}</button>
+        <button class="time-slot" data-sly-test="${model.whiteaskbtn}">${model.whiteaskbtn}</button>
     </div>
 </form>
+</sly>
