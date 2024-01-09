@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var allFaqs = document.querySelectorAll(".faq-component .cmp-contentfragment");
     allFaqs.forEach(function (element) {
-        element.addEventListener("click", function () {
+        element.querySelector(".cmp-contentfragment__title").addEventListener("click", function () {
             faqAccordion(element);
         });
     });
@@ -31,6 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (window.innerWidth < 767) {
                 currentFaqQue.style.padding = "0";
+                currentFaqQue.style.paddingRight = "24px";
                 currentFaqQue.style.marginTop = "8px";
                 currentFaqQue.style.marginBottom = "8px";
             }
@@ -40,6 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (window.innerWidth < 767) {
                 currentFaqQue.style.paddingTop = "16px";
+                currentFaqQue.style.paddingRight = "24px";
                 currentFaqQue.style.paddingBottom = "16px";
                 currentFaqQue.style.marginTop = "0";
                 currentFaqQue.style.marginBottom = "0";
