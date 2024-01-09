@@ -1,8 +1,9 @@
+<sly data-sly-use.model="${'com.ifli.website.core.models.QuickPayModel'}">
 <div class="quick_pay_wapper">
     <div class="left_side_container">
         <div class="headings_warpper">
-            <h2>${properties.title}</h2>
-            <p>${properties.description}</p>
+            <h2>${model.title}</h2>
+            <p>${model.description}</p>
         </div>
         <div class="left_side_wrapper">
             <div class="left_side_inputs">
@@ -62,3 +63,4 @@
         <img src="/content/dam/ifliwebsite/customer-service/images/quick-pay.png" alt="banner">
     </div>
 </div>
+</sly>
