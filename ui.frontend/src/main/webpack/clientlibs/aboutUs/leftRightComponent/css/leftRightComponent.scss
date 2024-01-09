@@ -428,6 +428,15 @@
 
     }
   }
+
+  &.tab-mob-fx-dr-clm-rvs {
+    .cmp-container {
+  
+      @include tab {
+        flex-direction: column-reverse;
+      }
+    }
+  }
 }
 
 .bg-orange {

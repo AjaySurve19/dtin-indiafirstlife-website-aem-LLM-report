@@ -1,7 +1,7 @@
 {
   "customtrackclaim": {
     "jcr:primaryType": "nt:unstructured",
-    "sling:resourceType": "ifliwebsite/components/claimpages/claim-form-cards",
+    "sling:resourceType": "ifliwebsite/components/claimpages/custom-track-claim",
     "pretitle": "Do you wish to invest your claim amount in our existing products?",
     "desc": "Talk to Expert",
     "desclink": "#"

@@ -202,7 +202,7 @@
 
         .unclaimed-policy-teaser-desc {
             display: flex;
-            padding: 24px;  
+            padding: 24px;
             flex-direction: column;
             align-items: center;
             gap: 24px;
@@ -210,7 +210,7 @@
             border-radius: 8px;
             background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
 
-            .cmp-teaser__content {
+            .cmp-text {
                 display: grid;
                 grid-template-columns: 100%;
                 flex-direction: column;
@@ -218,7 +218,7 @@
                 gap: 16px;
                 align-self: stretch;
 
-                .cmp-teaser__pretitle {
+                p {
                     grid-column: 1;
                     grid-row: 1;
                     color: $Aubergine;
@@ -233,9 +233,48 @@
                         font-size: rem(14px);
                         line-height: 16.24px;
                     }
+
+                    a {
+                        color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                        line-height: 18.56px;
+                        text-decoration-line: underline;
+
+                        @include mobile {
+                            font-size: rem(14px);
+                            line-height: 16.24px;
+                        }
+                    }
                 }
 
-                .cmp-teaser__title {
+                ol {
+                    padding-left: 16px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 8px;
+                    align-self: stretch;
+                    color: $Aubergine;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 22.4px;
+
+
+                    li::marker {
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, medium);
+                    }
+
+                    li {
+                        list-style: decimal;
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 22.4px;
+                    }
+                }
+
+                h5 {
                     grid-column: 1;
                     grid-row: 3;
                     color: $Aubergine;
@@ -246,37 +285,6 @@
                     letter-spacing: -0.2px;
                 }
 
-                .cmp-teaser__description {
-                    grid-column: 1;
-                    grid-row: 2;
-                    color: $Aubergine;
-                    font-family: $gotham-pro;
-                    font-size: rem(14px);
-                    font-weight: map-get($font-weights, regular);
-                    line-height: 22.4px;
-
-                    ol {
-                        padding-left: 16px;
-                        display: flex;
-                        flex-direction: column;
-                        align-items: flex-start;
-                        gap: 8px;
-                        align-self: stretch;
-
-                        li::marker {
-                            font-size: rem(14px);
-                            font-weight: map-get($font-weights, medium);
-                        }
-
-                        li {
-                            list-style: decimal;
-                            font-family: $gotham-pro;
-                            font-size: rem(14px);
-                            font-weight: map-get($font-weights, regular);
-                            line-height: 22.4px;
-                        }
-                    }
-                }
             }
 
             .cmp-teaser__image {
