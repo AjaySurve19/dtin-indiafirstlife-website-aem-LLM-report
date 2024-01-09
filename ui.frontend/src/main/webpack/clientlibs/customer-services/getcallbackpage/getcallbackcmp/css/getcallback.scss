@@ -8,7 +8,7 @@
             .cmp-tabs {
                 .cmp-tabs__tablist {
                     margin-top: 32px;
-                    gap: 48px;
+                    gap: 24px;
                     @include mobile{
                         margin-top: 24px;
                         padding-left: 24px;
@@ -22,7 +22,7 @@
                         font-weight: map-get($font-weights, medium);
                         line-height: 18.56px;
                         padding: 8px 0px;
-                        margin-right: 24px;
+                        
                         border-bottom: none;
                         @include mobile{
                             font-size: rem(14px);
@@ -472,7 +472,7 @@
 
                 .get-call-btn {
                     border: none;
-                    width: 251px;
+                    width: 380px;
                     height: 48px;
                     padding: 14px 24px;
                     color: $white-1;
@@ -597,7 +597,7 @@
                     font-weight: 400;
                     line-height: 25.6px;
                     letter-spacing: -0.3px;
-                    width: 100%;
+                    width: 95%;
 
                     @include mobile {
                         width: 85%;
