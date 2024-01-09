@@ -1,24 +1,14 @@
+<sly data-sly-use.model="${'com.ifli.website.core.models.KnowledgeCenterModel'}">
 <div class="knowledgecenter-main">
-
     <div class="knowledgecenter-heading">
         <div class="kldc-lhs">
-            <p class="kldc-title">${properties.text}</p>
+            <p class="kldc-title">${model.text}</p>
         </div>
         <div class="kldc-rhs">
             <div class="kldc-type">
 
-                <sly data-sly-list.blogtype="${resource.children}">
-
-                    <sly data-sly-test="${blogtype.name == 'blogtypeMultifield'}">
-
-                        <sly data-sly-list.blog="${blogtype.children}">
-
-                            <span class="${blogList.index == 0 ? 'active' : ''}">${blog.blogtext}</span>
-
-                        </sly>
-
-                    </sly>
-
+                <sly data-sly-list.blog="${model.getKCOptions.KCOptionsList}">
+                    <span class="${blogList.index == 0 ? 'active' : ''}">${blog.blogtext}</span>
                 </sly>
 
             </div>
@@ -78,3 +68,4 @@
     </a>
 </div>
 </div>
+</sly>
