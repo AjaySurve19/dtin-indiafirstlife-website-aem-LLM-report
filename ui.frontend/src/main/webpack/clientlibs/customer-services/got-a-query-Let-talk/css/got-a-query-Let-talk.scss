@@ -36,6 +36,10 @@
                 gap: 23px;
                 flex-wrap: wrap;
 
+                @include tab {
+                    gap: 16px;
+                }
+
                 @include mobile {
                     flex-direction: column;
                     align-items: flex-start;
@@ -58,9 +62,11 @@
                     background: $primary-white;
                     overflow: hidden;
                     word-wrap: break-word;
-                    @include tab{
-                        width: 31.7%;
+
+                    @include tab {
+                        width: 31.8%;
                     }
+
                     @include mobile {
                         width: 100%;
                         max-width: inherit;
@@ -169,6 +175,10 @@
                             font-weight: map-get($font-weights, medium);
                             line-height: 18.56px;
                             letter-spacing: -0.2px;
+
+                            @include tab {
+                                width: 100%;
+                            }
                         }
 
                         .underline {
@@ -179,6 +189,6 @@
             }
         }
 
-       
+
     }
 }
