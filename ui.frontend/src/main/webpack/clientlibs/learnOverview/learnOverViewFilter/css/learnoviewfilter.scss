@@ -9,6 +9,14 @@
   z-index: 2;
 }
 
+.learn-over-view-filter-cont.box-container.pd-16-32 {
+  padding: 16px 0;
+
+  @include mobile {
+    padding: 8px 0px 24px 0px;
+  }
+}
+
 .learno-filter-main-container {
   width: 100%;
   border-radius: 32px;
@@ -25,11 +33,13 @@
     scroll-snap-type: x mandatory;
     scroll-padding: 16px;
     height: 56px;
-    margin-top: 26px;
+    // margin-top: 26px;
     // border-radius: 32px 0px 0px 32px;
     border-radius: 0;
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none !important;  /* Firefox */
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none !important;
+    /* Firefox */
     scrollbar-width: initial;
   }
 
@@ -40,7 +50,7 @@
     scroll-snap-type: x mandatory;
     scroll-padding: 16px;
     height: 56px;
-    margin-top: 26px;
+    // margin-top: 26px;
     // border-radius: 32px 0px 0px 32px;
     border-radius: 0;
   }
