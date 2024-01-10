@@ -13,7 +13,9 @@ public class IFLIComponentConstants {
     public static final String BRANCHLOCATOR_COMPONENT="/apps/ifliwebsite/components/customer-service/branch-locator";
     public static final String QUICKPAY_COMPONENT="/apps/ifliwebsite/components/customer-service/quick-pay";
     public static final String LEARNBANNERFILTER_COMPONENT="/apps/ifliwebsite/components/learnoverview/learnbannerfilter";
-    public static final String LEARNOVERVIEWCARD="/apps/ifliwebsite/components/learnoverview/learnoverviewcard";
+    public static final String LEARNOVERVIEWCARD_COMPONENT="/apps/ifliwebsite/components/learnoverview/learnoverviewcard";
+    public static final String KNOWLEDGECENTER_COMPONENT="/apps/ifliwebsite/components/homepage/knowledgecenter";
+
 
 
 

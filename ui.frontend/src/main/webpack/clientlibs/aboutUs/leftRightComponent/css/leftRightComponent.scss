@@ -428,6 +428,15 @@
 
     }
   }
+
+  &.tab-mob-fx-dr-clm-rvs {
+    .cmp-container {
+  
+      @include tab {
+        flex-direction: column-reverse;
+      }
+    }
+  }
 }
 
 .bg-orange {
@@ -544,6 +553,11 @@
       font-weight: map-get($font-weights, regular);
       line-height: 24px;
       text-decoration-line: underline;
+      @include mobile{
+        font-size: rem(16px);
+        letter-spacing: -0.3px;
+        line-height: 25.6px;
+      }
     }
   }
 }
@@ -558,6 +572,12 @@
         font-weight: map-get($font-weights, regular);
         line-height: 24px;
         text-decoration-line: underline;
+        @include mobile{
+          font-size: rem(16px);
+          letter-spacing: -0.3px;
+          line-height: 25.6px;
+        }
+
       }
     }
   }

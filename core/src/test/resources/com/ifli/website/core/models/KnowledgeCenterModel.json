@@ -1,0 +1,16 @@
+{
+  "knowledgecenterdata": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "ifliwebsite/components/homepage/knowledgecenter",
+    "text": "Knowledge Center",
+    "blogtypeMultifield": {
+      "jcr:primaryType": "nt:unstructured",
+      "item0": {
+        "blogtext": "Blogs"
+      },
+      "item1": {
+        "blogtext": "Podcasts"
+      }
+    }
+  }
+}

@@ -8,12 +8,14 @@
     "https://.*\\.dev\\.workfront\\.tech:443", 
     "https://.*\\.payu\\.in",
     "https://.*\\.pelocal\\.com",
-    "https://.*\\.billdesk\\.io"
+    "https://.*\\.billdesk\\.io",
+    "https://.*\\apitest.payu.in"
   ],
   "allow.hosts": [
   "test.payu.in",
   "pguatweb.billdesk.io",
-  "uat-pg.pelocal.com"
+  "uat-pg.pelocal.com",
+  "apitest.payu.in"
 ],
   "allow.empty": true
 }
