@@ -472,7 +472,8 @@
 
                 .get-call-btn {
                     border: none;
-                    width: 380px;
+                    max-width: 380px;
+                    width: 100%;
                     height: 48px;
                     padding: 14px 24px;
                     color: $white-1;
@@ -502,7 +503,8 @@
                     font-weight: map-get($font-weights, medium);
                     line-height: 18.56px;
                     padding: 14px 24px;
-                    width: 251px;
+                    max-width: 380px;
+                    width: 100%;
                     height: 48px;
                     cursor: pointer;
                     background: transparent;
@@ -511,6 +513,7 @@
                     @include mobile {
                         padding: 12px 24px;
                         font-size: rem(14px);
+                        width: 100%;
                     }
 
                 }
@@ -519,7 +522,7 @@
             .feedback-section {
                 margin: 32px 0px;
                 @include mobile{
-                    margin: 0px;
+                   
                     margin: 16px 0px;
                 }
 
