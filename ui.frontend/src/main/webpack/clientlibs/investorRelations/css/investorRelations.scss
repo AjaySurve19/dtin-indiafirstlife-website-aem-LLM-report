@@ -80,6 +80,12 @@
             display: flex;
             align-items: center;
             flex: 1 0 0;
+            gap: 24px;
+
+            @include mobile {
+                flex-direction: column;
+                gap: 24px;
+            }
 
             .financial-year {
                 width: 50%;
@@ -90,6 +96,7 @@
 
                 @include mobile {
                     width: 100%;
+                    max-width: initial;
                 }
 
                 .medi-addr {
@@ -202,13 +209,18 @@
                 gap: 24px;
                 flex-wrap: wrap;
 
+                @include mobile {
+                    width: 100%;
+                    max-width: initial;
+                }
+
 
                 .Report-card {
                     display: flex;
                     width: 100%;
                     max-width: 302px;
                     min-height: 108px;
-                    padding: 16px;
+                    padding: 16px 24px;
                     align-items: center;
                     gap: 16px;
                     flex-shrink: 0;
@@ -222,7 +234,7 @@
 
                     .Report-par {
                         width: 100%;
-                        min-width: 218px;
+                        // min-width: 218px;
 
                         @include mobile {
                             min-width: initial;
