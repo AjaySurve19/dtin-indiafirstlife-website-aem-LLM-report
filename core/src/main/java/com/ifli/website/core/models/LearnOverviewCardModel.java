@@ -13,7 +13,7 @@ import org.apache.sling.models.annotations.injectorspecific.ValueMapValue;
         defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL,
         resourceType = LearnOverviewCardModel.COMPONENT_PATH)
 public class LearnOverviewCardModel implements LearnOverviewCardModelService {
-    protected static final String COMPONENT_PATH= IFLIComponentConstants.LEARNOVERVIEWCARD;
+    protected static final String COMPONENT_PATH= IFLIComponentConstants.LEARNOVERVIEWCARD_COMPONENT;
 
     @ValueMapValue
     private String title;
