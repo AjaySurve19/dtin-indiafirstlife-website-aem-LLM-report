@@ -35,6 +35,7 @@
                     justify-content: flex-start;
                     max-width: initial;
 
+
                 }
 
                 .Annual-Report {
@@ -97,6 +98,8 @@
                 @include mobile {
                     width: 100%;
                     max-width: initial;
+                    flex-direction: column;
+                    gap: 16px;
                 }
 
                 .medi-addr {
@@ -160,7 +163,7 @@
                                 position: absolute;
                                 background-color: #f9f9f9;
                                 box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-                                z-index: 2;
+                                z-index: 1;
                                 top: 42px;
                                 left: 0;
                                 width: 100%;
@@ -230,6 +233,7 @@
                     @include mobile {
                         max-width: initial;
                         min-height: 68px;
+                        padding: 16px;
                     }
 
                     .Report-par {

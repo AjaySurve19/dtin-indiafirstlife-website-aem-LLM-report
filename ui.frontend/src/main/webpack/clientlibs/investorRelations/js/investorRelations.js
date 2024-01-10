@@ -4,12 +4,9 @@ var dropdown = document.querySelectorAll(".dropdown_cont");
 if (dropdown.length > 0) {
   dropdown.forEach(function (element) {
     element.addEventListener("click", function (event) {
-      closeDropdown();
+      //closeDropdown();
       var selectContainer = event.target.querySelector(".dropdown-contnt");
-      selectContainer =
-        selectContainer != null
-          ? selectContainer
-          : event.target.nextElementSibling;
+      selectContainer = selectContainer != null ? selectContainer : event.target.nextElementSibling;
       if (
         selectContainer &&
         selectContainer.classList.contains("dropdown-contnt")
@@ -17,15 +14,13 @@ if (dropdown.length > 0) {
         if (selectContainer.classList.contains("dsp-block")) {
           selectContainer.classList.add("dsp-none");
           selectContainer.classList.remove("dsp-block");
-          event.target
-            .closest(".dropdown_cont")
-            .classList.remove("rotate_img");
+          event.target.closest(".dropdown_cont").classList.remove("rotate_img");
+          closeDropdown();
         } else {
           selectContainer.classList.add("dsp-block");
           selectContainer.classList.remove("dsp-none");
-          event.target
-            .closest(".dropdown_cont")
-            .classList.add("rotate_img");
+          event.target.closest(".dropdown_cont").classList.add("rotate_img");
+          closeDropdown(selectContainer);
         }
       }
     });
@@ -42,9 +37,7 @@ if (dropdownOptions.length > 0) {
       try {
         if (event.currentTarget.classList.contains("dropdown-contnt")) {
           if (event.currentTarget.querySelector(".active")) {
-            event.currentTarget
-              .querySelector(".active")
-              .classList.remove("active");
+            event.currentTarget.querySelector(".active").classList.remove("active");
           }
           if (event.target.tagName == "LI") {
             event.target.classList.add("active");
@@ -63,9 +56,7 @@ if (dropdownOptions.length > 0) {
         event.target.parentNode.classList.remove("dsp-block");
         event.target.parentNode.classList.add("dsp-none");
       }
-      event.target
-        .closest(".dropdown_cont")
-        .classList.remove("rotate_img");
+      event.target.closest(".dropdown_cont").classList.remove("rotate_img");
     });
   });
 }
@@ -77,14 +68,12 @@ document.addEventListener("click", function (event) {
   }
 });
 
-function closeDropdown() {
-  document
-    .querySelectorAll(".dropdown-contnt")
-    .forEach(function (dropdownContent) {
+function closeDropdown(selectContainer) {
+  document.querySelectorAll(".dropdown-contnt").forEach(function (dropdownContent) {
+    if (dropdownContent != selectContainer) {
       dropdownContent.classList.remove("dsp-block");
       dropdownContent.classList.add("dsp-none");
-      dropdownContent
-        .closest(".dropdown_cont")
-        .classList.remove("rotate_img");
+      dropdownContent.closest(".dropdown_cont").classList.remove("rotate_img");
+    }
     });
 }
