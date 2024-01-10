@@ -228,7 +228,13 @@
     }
 }
 .pd-24{
-padding: 24px 0;
+padding-top: 24px;
+padding-bottom: 24px;
+}
+.mob-mgtp-12{
+    @include mobile{
+        margin-top: 12px;
+    }
 }
 
 .error-txt {
