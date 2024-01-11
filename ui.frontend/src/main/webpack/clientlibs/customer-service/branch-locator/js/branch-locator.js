@@ -50,6 +50,7 @@ function selectedCity() {
 
 /**State Dropdown click */
 export function dropdownclick(event, citiesByState) {
+  // if(event.target.hasAttribute("data-value")){
   const citiesDropdown = document.querySelector(".input-dropdown .dropdown_container .dropdown_wrap #Cities");
 
   const selectedState = event.target.getAttribute("data-value").toLowerCase();
@@ -67,9 +68,9 @@ export function dropdownclick(event, citiesByState) {
     });
   }
   citiesDropdown.addEventListener("click", selectedCity);
-  filterCard(selectedState, '');
+  filterCard(selectedState, '');}
 
-}
+// }
 
 
 // js function for slick dots 
