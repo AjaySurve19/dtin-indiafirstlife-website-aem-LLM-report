@@ -1,7 +1,8 @@
 <div class="invester-relation">
-    <div class="financial-year">
-        <sly data-sly-list.item="${resource.children}">
-            <sly data-sly-test="${item.name=='cardMul'}">
+    <sly data-sly-list.item="${resource.children}">
+        <sly data-sly-test="${item.name=='cardMul'}">
+            <div class="financial-year">
+    
                 <sly data-sly-list.card="${item.children}">
                     <div class="medi-addr" data-dropdown-key="${card.key}" data-click="${card.drop?'true':'false'}">
                         <label class="add-label" for="hraId">${card.cardheading @context='html'}</label>
@@ -17,9 +18,10 @@
                         </div>
                     </div>
                 </sly>
-            </sly>
+    
+            </div>
         </sly>
-    </div>
+    </sly>
     <div class="Annual-Report ">
         <!--investor-relation-column investor-relation-row Class for multiple card
             investor-relation-row Class for single card -->
