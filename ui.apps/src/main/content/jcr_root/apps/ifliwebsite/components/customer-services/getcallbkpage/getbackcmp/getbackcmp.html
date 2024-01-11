@@ -1,135 +1,209 @@
 <sly data-sly-use.model="${'com.ifli.website.core.models.GetCallBackModel'}">
-<div class="getcallback-container">
-    <input type="hidden" value="${model.hiddeninput}">
-    <div class="getcalltabs">
-        <sly data-sly-list.tablist="${model.getButtonOptions.buttonOptionsList}">
-            <div class="getback-mobile-tab getcalltab mobile-tab ${tablist.check?'cs-active':''}"
-                data-class="cs-mobTab-${tablistList.count}">${tablist.multitab}</div>
-                    <!-- <div class="getback-email-tab getcalltab cs-active email-tab" data-class="cs-emailTab">${properties.secondtab}</div>
+    <div class="getcallback-container">
+        <input type="hidden" value="${model.hiddeninput}">
+        <div class="getcalltabs">
+            <sly data-sly-list.tablist="${model.getButtonOptions.buttonOptionsList}">
+                <div class="getback-mobile-tab getcalltab mobile-tab ${tablist.check?'cs-active':''}"
+                    data-class="cs-mobTab-${tablistList.count}">${tablist.multitab}</div>
+                <!-- <div class="getback-email-tab getcalltab cs-active email-tab" data-class="cs-emailTab">${properties.secondtab}</div>
         <div class="getback-policy-tab getcalltab policy-tab" data-class="cs-polTab">${properties.thirdtab}</div> -->
-        </sly>
-    </div>
+            </sly>
+        </div>
 
-    <div class="email-bdate-btn-wrapper">
-        <div class="email-date-wrapper">
-            <div class="email-wrapper">
-                <sly data-sly-list.tablist="${model.getButtonOptions.buttonOptionsList}">
-                    <label for="emailInput-${tablistList.count}" data-sly-test="${tablist.labeltext}"
-                        class="policylabel cs-mobTab-${tablistList.count} cs-tabs-none ${tablist.check?'':'dsp-none'}"
-                        id="input-${tablistList.count}">${tablist.labeltext}</label>
-                </sly>
-                <!-- <label for="mobileInput"  data-sly-test="${properties.emaillabel}" class="policylabel dsp-none cs-mobTab cs-tabs-none"
+        <div class="email-bdate-btn-wrapper">
+            <div class="email-date-wrapper">
+                <div class="email-wrapper">
+                    <sly data-sly-list.tablist="${model.getButtonOptions.buttonOptionsList}">
+                        <label for="emailInput-${tablistList.count}" data-sly-test="${tablist.labeltext}"
+                            class="policylabel cs-mobTab-${tablistList.count} cs-tabs-none ${tablist.check?'':'dsp-none'}"
+                            id="input-${tablistList.count}">${tablist.labeltext}</label>
+                    </sly>
+                    <!-- <label for="mobileInput"  data-sly-test="${properties.emaillabel}" class="policylabel dsp-none cs-mobTab cs-tabs-none"
                     id="mobileTab">${properties.emaillabel}</label>
                 <label for="policyInput" class="policylabel dsp-none cs-polTab cs-tabs-none"
                     id="policyTab">${properties.policylabel}</label> -->
 
-                <div class="input_wrapper">
+                    <div class="input_wrapper">
 
-                    <sly data-sly-list.tablist="${model.getButtonOptions.buttonOptionsList}">
-                        <input type="text"
-                            class="policy-email email-id   cs-tabs-none cs-mobTab-${tablistList.count} ${tablist.check?'':'dsp-none'}"
-                            placeholder="${tablist.inputplace}" id="emailInput-${tablistList.count}"
-                            maxlength="${tablist.maxlengthvalid}" data-validation="${tablist.dataattribute}"data-key="${tablist.datakey}" />
-                    </sly>
+                        <sly data-sly-list.tablist="${model.getButtonOptions.buttonOptionsList}">
+                            <input type="text"
+                                class="policy-email email-id   cs-tabs-none cs-mobTab-${tablistList.count} ${tablist.check?'':'dsp-none'}"
+                                placeholder="${tablist.inputplace}" id="emailInput-${tablistList.count}"
+                                maxlength="${tablist.maxlengthvalid}" data-validation="${tablist.dataattribute}"
+                                data-key="${tablist.datakey}" />
+                        </sly>
 
-                    <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
-                        class="right-icon-place">
-                    <span class="error-txt"></span>
+                        <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                            alt="right-icon-placeholder" class="right-icon-place">
+                        <span class="error-txt"></span>
+                    </div>
+
                 </div>
-
             </div>
-        </div>
-        <div class="bdate-wrapper">
-            <label for="" class="policy-dateofbirth">${model.dateofbirthlabel}</label>
-            <div class="calender-wrapper">
-                <input class="calender-input" id="cal-inp" type="text" value="05/08/2023" data-key="${properties.calenderdatakey}" readonly>
-                <!-- <img src="/content/dam/ifliwebsite/icons/policy-cal-img.png" alt="policy calender img"
+            <div class="bdate-wrapper">
+                <label for="" class="policy-dateofbirth">${model.dateofbirthlabel}</label>
+                <div class="calender-wrapper">
+                    <input class="calender-input" id="cal-inp" type="text" value="05/08/2023"
+                        data-key="${properties.calenderdatakey}" readonly>
+                    <!-- <img src="/content/dam/ifliwebsite/icons/policy-cal-img.png" alt="policy calender img"
                     class="policy-cal-img"> -->
 
+                </div>
             </div>
+
+            <button class="fetch-details-btn" id="fetchdetails-btn">${model.fetchdetailsbtn}</button>
+
+
         </div>
+        <p class="fetcheddata">We fetched the details for the mail id <span class="fetchemailid"> eshwari@gmail.com
+            </span></p>
 
-        <button class="fetch-details-btn" id="fetchdetails-btn">${model.fetchdetailsbtn}</button>
 
-    </div>
+        <div class="hidden-block">
+            <div class="your-details-container">
+                <!-- <label for="" class="your-details-label">YOUR DETAILS</label> -->
+                    <!-- 1 -->
+                <div class="yourdetails-fetchborder-wrapper">
+                    <div class="your-details-data">
+                        <input type="radio" class="datacheckip">
 
-    <div class="hidden-block">
-        <div class="your-details-container">
-            <label for="" class="your-details-label">YOUR DETAILS</label>
-            <div class="your-details-data">
-                <div class="policy-no-wrapper">
-                    <label for="" class="policy-no-label"> Policy Number</label>
-                    <p class="policy-no-value">20499586</p>
+                        <div class="data-wrapper">
+                            <div class="policy-no-wrapper">
+                                <label for="" class="policy-no-label"> Policy Number</label>
+                                <p class="policy-no-value">20499586</p>
+                            </div>
+                            <div class="policy-planname-wrapper policy-no-wrapper">
+                                <label for="" class="policy-no-label"> Plan Name</label>
+                                <p class="policy-no-value">IndiaFirst Life Radiance Smart Invest Plan</p>
+                            </div>
+                            <div class="policy-holder-wrapper policy-no-wrapper">
+                                <label for="" class="policy-no-label"> Policy Holder</label>
+                                <p class="policy-no-value">Rahul Das</p>
+                            </div>
+
+                            <div class="policy-Mobile-wrapper policy-no-wrapper">
+                                <label for="" class="policy-no-label"> Mobile</label>
+                                <p class="policy-no-value">9382323044</p>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="fetchdataborder"></div>
                 </div>
-                <div class="policy-planname-wrapper policy-no-wrapper">
-                    <label for="" class="policy-no-label"> Plan Name</label>
-                    <p class="policy-no-value">IndiaFirst Life Radiance Smart Invest Plan</p>
-                </div>
-                <div class="policy-holder-wrapper policy-no-wrapper">
-                    <label for="" class="policy-no-label"> Policy Holder</label>
-                    <p class="policy-no-value">Rahul Das</p>
+                <!-- 2 -->
+                <div class="yourdetails-fetchborder-wrapper">
+                    <div class="your-details-data">
+                        <input type="radio" class="datacheckip">
+
+                        <div class="data-wrapper">
+                            <div class="policy-no-wrapper">
+                                <label for="" class="policy-no-label"> Policy Number</label>
+                                <p class="policy-no-value">20499586</p>
+                            </div>
+                            <div class="policy-planname-wrapper policy-no-wrapper">
+                                <label for="" class="policy-no-label"> Plan Name</label>
+                                <p class="policy-no-value">IndiaFirst Life Radiance Smart Invest Plan</p>
+                            </div>
+                            <div class="policy-holder-wrapper policy-no-wrapper">
+                                <label for="" class="policy-no-label"> Policy Holder</label>
+                                <p class="policy-no-value">Rahul Das</p>
+                            </div>
+
+                            <div class="policy-Mobile-wrapper policy-no-wrapper">
+                                <label for="" class="policy-no-label"> Mobile</label>
+                                <p class="policy-no-value">9382323044</p>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="fetchdataborder"></div>
                 </div>
 
-                <div class="policy-Mobile-wrapper policy-no-wrapper">
-                    <label for="" class="policy-no-label"> Mobile</label>
-                    <p class="policy-no-value">9382323044</p>
-                </div>
+                <!-- 3 -->
+                <div class="yourdetails-fetchborder-wrapper">
+                    <div class="your-details-data">
+                        <input type="radio" class="datacheckip">
 
-                <div class="policy-email-idwrapper policy-no-wrapper">
-                    <label for="" class="policy-no-label"> Email ID</label>
-                    <p class="policy-no-value">eshawari@gmail.com</p>
+                        <div class="data-wrapper">
+                            <div class="policy-no-wrapper">
+                                <label for="" class="policy-no-label"> Policy Number</label>
+                                <p class="policy-no-value">20499586</p>
+                            </div>
+                            <div class="policy-planname-wrapper policy-no-wrapper">
+                                <label for="" class="policy-no-label"> Plan Name</label>
+                                <p class="policy-no-value">IndiaFirst Life Radiance Smart Invest Plan</p>
+                            </div>
+                            <div class="policy-holder-wrapper policy-no-wrapper">
+                                <label for="" class="policy-no-label"> Policy Holder</label>
+                                <p class="policy-no-value">Rahul Das</p>
+                            </div>
+
+                            <div class="policy-Mobile-wrapper policy-no-wrapper">
+                                <label for="" class="policy-no-label"> Mobile</label>
+                                <p class="policy-no-value">9382323044</p>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="fetchdataborder"></div>
                 </div>
+                
+
 
 
             </div>
-        </div>
 
-        <div class="select-btns-wrapper">
-            <label for="" class="reason-for-label mb-8">${model.reasonforcallbacklabeltext}</label>
-            <div class="dropdown_container select-concern-catergory">
-                <div class="dropdown_wrap">
-                    <sly data-sly-list.inputlist="${model.getInputFields.inputFieldList}">
-                        <sly data-sly-test="${inputlistList.count==1}">
-                            <p class="selectedText " data-key="${card.concerncategorydatakey}">${inputlist.concerndropdownlabel}</p>
-                        </sly>
-                    </sly>
-                    <ul class="dropdown-content dsp-none">
+            <div class="select-btns-wrapper">
+                <label for="" class="reason-for-label mb-8">${model.reasonforcallbacklabeltext}</label>
+                <div class="dropdown_container select-concern-catergory">
+                    <div class="dropdown_wrap">
                         <sly data-sly-list.inputlist="${model.getInputFields.inputFieldList}">
-                            <li data-value="${inputlist.concerndropdownvalue}" data-key="card.concerncategorydatakey"><a>${inputlist.concerndropdownvalue}</a>
-                            </li>
-                                    <!-- <li data-value="hindi"><a>select 2</a></li> -->
+                            <sly data-sly-test="${inputlistList.count==1}">
+                                <p class="selectedText " data-key="${card.concerncategorydatakey}">
+                                    ${inputlist.concerndropdownlabel}</p>
+                            </sly>
                         </sly>
-                    </ul>
+                        <ul class="dropdown-content dsp-none">
+                            <sly data-sly-list.inputlist="${model.getInputFields.inputFieldList}">
+                                <li data-value="${inputlist.concerndropdownvalue}"
+                                    data-key="card.concerncategorydatakey"><a>${inputlist.concerndropdownvalue}</a>
+                                </li>
+                                <!-- <li data-value="hindi"><a>select 2</a></li> -->
+                            </sly>
+                        </ul>
+                    </div>
                 </div>
             </div>
-        </div>
-        <!-- feedback section  -->
-        <div class="feedback-section">
-            <p class="feedback-title">${model.feedbackcategorylabel}</p>
-            <div class="comment-wrapper" data-sly-test="${model.feedbackcategorycomment}">
+            <!-- feedback section  -->
+            <div class="feedback-section">
+                <p class="feedback-title">${model.feedbackcategorylabel}</p>
+                <div class="comment-wrapper" data-sly-test="${model.feedbackcategorycomment}">
 
-                <!-- <input type="textarea"  class="feedback-comment" rows="4" cols="50"  placeholder="${properties.feedbackcategorycomment}"> -->
-                <textarea dtaa type="textarea" class="feedback-comment" rows="4" cols="50"
-                    placeholder="${model.feedbackcategorycomment}"></textarea>
+                    <!-- <input type="textarea"  class="feedback-comment" rows="4" cols="50"  placeholder="${properties.feedbackcategorycomment}"> -->
+                    <textarea dtaa type="textarea" class="feedback-comment" rows="4" cols="50"
+                        placeholder="${model.feedbackcategorycomment}"></textarea>
+                </div>
+
+            </div>
+            <form action="" class="feedback-check" data-sly-test="${model.feedbackcheckboxtxt}" data>
+                <input type="checkbox" id="vehicle1" class="feeback-checkbox" name="vehicle1" value="">
+                <label for="feed" class="feedback-text">${model.feedbackcheckboxtxt}</label><br>
+            </form>
+
+            <!-- feedback section end  -->
+
+            <div class="getcall-bookslot-wrapper">
+                <button class="get-call-btn" data-sly-test="${model.getbackbtn}"
+                    id="getcallbtn">${model.getbackbtn}</button>
+                <button class="book-time-btn" data-sly-test="${model.bookslotbtn}"
+                    id="bookslotbtn">${model.bookslotbtn}</button>
             </div>
 
         </div>
-        <form action="" class="feedback-check" data-sly-test="${model.feedbackcheckboxtxt}" data>
-            <input type="checkbox" id="vehicle1" class="feeback-checkbox" name="vehicle1" value="">
-            <label for="feed" class="feedback-text">${model.feedbackcheckboxtxt}</label><br>
-        </form>
 
-        <!-- feedback section end  -->
-
-        <div class="getcall-bookslot-wrapper">
-            <button class="get-call-btn" data-sly-test="${model.getbackbtn}"
-                id="getcallbtn">${model.getbackbtn}</button>
-            <button class="book-time-btn" data-sly-test="${model.bookslotbtn}"
-                id="bookslotbtn">${model.bookslotbtn}</button>
-        </div>
 
     </div>
-
-
-</div>
 </sly>
