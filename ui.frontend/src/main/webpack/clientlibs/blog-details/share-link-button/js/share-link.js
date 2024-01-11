@@ -45,7 +45,13 @@ sharelinks.forEach(function (element) {
         event.stopPropagation();
         var iconclicked = event.currentTarget.getAttribute("data-share-medium");
         var link = window.location.href;
-        var title = document.querySelector(".blog-banner__left .cmp-title__text").innerHTML;
+        var title;
+        if(document.querySelector(".blog-banner__left .cmp-title__text")){
+            title = document.querySelector(".blog-banner__left .cmp-title__text").innerHTML;
+        }
+        else{
+            title = document.querySelector(".podcast_details-leftContainer .podcast_titleDesc .podcast_title").innerHTML;
+        }
         var urlToRedirect;
         if (iconclicked == "copylink") {
             if ( event.currentTarget.querySelector("p").innerText!= "Copied!") {

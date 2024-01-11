@@ -7,8 +7,14 @@ try{
     var learnCardReadAll = document.querySelectorAll('.share-link .share-link__wrapper .share-link__button');
     learnCardReadAll.forEach(function (btn) {    
         btn.addEventListener('click', function(e){
-        var ctaTitle = e.currentTarget.closest(".blog-banner__left").querySelector(".ifl-title .cmp-title__text").innerText.trim();
-        var componentName = "blog banner";
+            if(e.currentTarget.closest(".blog-banner__left")){
+                var ctaTitle = e.currentTarget.closest(".blog-banner__left").querySelector(".ifl-title .cmp-title__text").innerText.trim();
+                var componentName = "blog banner";
+            }
+            else if(e.currentTarget.closest(".podcast_details-leftContainer")){
+                var ctaTitle = e.currentTarget.closest(".podcast_details-leftContainer").querySelector(".podcast_titleDesc .podcast_title").innerText.trim();
+                var componentName = "podcast";
+            }
         var productId='';
         shareInitiate(ctaTitle,componentName,productId);
         });
@@ -31,10 +37,12 @@ try{
         else{
             var iconName = e.currentTarget.dataset.shareMedium.trim().toLowerCase();
         }
-        var ctaTitle = e.currentTarget.closest(".blog-banner__left").querySelector(".ifl-title .cmp-title__text").innerText.trim();
-        var componentName = "blog banner";
-        var productId='';
-        socialmediaiconClick(iconName,ctaTitle,componentName,productId);
+        if(e.currentTarget.closest(".blog-banner__left")){
+            var ctaTitle = e.currentTarget.closest(".blog-banner__left").querySelector(".ifl-title .cmp-title__text").innerText.trim();
+            var componentName = "blog banner";
+            var productId='';
+            socialmediaiconClick(iconName,ctaTitle,componentName,productId);
+        }
         });
     });
 } catch(error){

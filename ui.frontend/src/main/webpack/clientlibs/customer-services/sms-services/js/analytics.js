@@ -1,0 +1,20 @@
+import { tabInteraction } from '../../../analytics/js/data-layer';
+
+//Register Claim Banner Continue Button Analytics Start
+
+try{
+    var registerClaimTabs = document.querySelectorAll('.sms-services-container  .sms-service-tabs .cmp-tabs__tablist .cmp-tabs__tab');
+    registerClaimTabs.forEach(function(element){
+        element.addEventListener('click', function(e){
+                var tabTitle = e.currentTarget.innerText.trim();
+                var ctaTitle = e.currentTarget.closest(".sms-services-container").querySelector(".sms-services-container .cmp-text").innerText.trim();
+                var componentName = "sms services tabs";
+                var productId='';
+                tabInteraction(tabTitle,ctaTitle,componentName,productId);
+        });
+    });
+} catch(error){
+    console.log('Element not found', error);
+}
+
+//Register Claim Banner Continue Button Analytics End
