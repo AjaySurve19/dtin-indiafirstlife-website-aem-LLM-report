@@ -57,11 +57,6 @@ function rendercards(event, dropitem) {
                     currentFolder.push(item[nextelement]);
                 }
             });
-            cards.sort((a, b) => {
-                const headingA = a.heading || ""; // Default to an empty string if "heading" is undefined
-                const headingB = b.heading || ""; // Default to an empty string if "heading" is undefined
-                return headingA.localeCompare(headingB);
-            })
             event.target.closest(".medi-addr").nextElementSibling .querySelector(".selectedTex").innerHTML = event.target.closest(".medi-addr").nextElementSibling.querySelector(".add-label").innerHTML;
             sortRenderdropdown(currentFolder, event.target.closest(".medi-addr").nextElementSibling);
             for (let i = 0; i < cards.length; i++) {
@@ -100,12 +95,7 @@ function rendercards(event, dropitem) {
 /**Render All Cards */
 export function renderAllcards(resp) { 
     document.querySelector(".invester-relation .Annual-Report").innerHTML = '';
-    let cards = resp.responseJson;
-    cards.sort((a, b) => {
-        const headingA = a.heading || ""; // Default to an empty string if "heading" is undefined
-        const headingB = b.heading || ""; // Default to an empty string if "heading" is undefined
-        return headingA.localeCompare(headingB);
-    })
+    let  cards = resp.responseJson;
     for (let i = 0; i < cards.length; i++) { 
         rendercardsHTML(cards[i]);
     }
@@ -135,7 +125,13 @@ function sortRenderdropdown(currentFolderNamesArray,drop) {
     const sortedArray = uniqueArray.sort((a, b) => customSort(a, b));
 
     console.log("Sorted Array: " + sortedArray);
+   
 
+    sortedArray.sort((a, b) => {
+        const monthOrder = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        return monthOrder.indexOf(a.charAt(0).toUpperCase() + a.slice(1)) - monthOrder.indexOf(b.charAt(0).toUpperCase() + b.slice(1));
+    });
+    
     // Camel Case
     const camelCaseArray = sortedArray.map(item => {
         const camelCase = item.replace(/-([a-z])/g, (match, group) => group.toUpperCase());
