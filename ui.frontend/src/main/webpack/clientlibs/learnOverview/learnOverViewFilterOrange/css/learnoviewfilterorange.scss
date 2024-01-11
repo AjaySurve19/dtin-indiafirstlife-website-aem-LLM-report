@@ -14,11 +14,13 @@
     width: 100%;
     border-radius: 32px;
     background: none;
-    padding: 16px;
+    padding: 8px 0;
     display: flex;
     gap: 16px;
     position: relative;
-
+    &::-webkit-scrollbar{
+      display: none;
+    }
     @include tab {
       padding: 10px 16px;
       overflow-x: auto;

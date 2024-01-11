@@ -125,7 +125,13 @@ function sortRenderdropdown(currentFolderNamesArray,drop) {
     const sortedArray = uniqueArray.sort((a, b) => customSort(a, b));
 
     console.log("Sorted Array: " + sortedArray);
+   
 
+    sortedArray.sort((a, b) => {
+        const monthOrder = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        return monthOrder.indexOf(a.charAt(0).toUpperCase() + a.slice(1)) - monthOrder.indexOf(b.charAt(0).toUpperCase() + b.slice(1));
+    });
+    
     // Camel Case
     const camelCaseArray = sortedArray.map(item => {
         const camelCase = item.replace(/-([a-z])/g, (match, group) => group.toUpperCase());
