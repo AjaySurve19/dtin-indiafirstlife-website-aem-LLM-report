@@ -311,7 +311,7 @@
                             position: relative;
 
                             &::after{
-                                content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+                                 content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
                                 display: block;
                                 height: 24px;
                                 width: 24px;
@@ -340,6 +340,10 @@
                                 }
 
 
+                            }
+                            .datecalimg{
+                                height: 24px;
+                                width: 24px;
                             }
 
                         }
