@@ -9,7 +9,7 @@
         <sly
             data-sly-list.total="${[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20] @begin=0}">
            <sly data-sly-test="${totalList.count<=9}">
-                <div class="card">
+                <a href="#" class="card">
                     <div class="card_img-section card_video-section">
                         <img src="/content/dam/ifliwebsite/in/en/knowledge-center/blog/from-tds-to-self-assessment-tax-–-your-complete-guide/featured-image.jpg"
                             alt="card-image" class="card-img">
@@ -28,10 +28,10 @@
                             <button class="card_button-btn"><span class="card_button-text">Read More</span></button>
                         </div>
                     </div>
-                </div>
+                </a>
            </sly>
            <sly data-sly-test="${totalList.count>9}">
-            <div class="card" style="display: none;">
+            <a href="#" class="card" style="display: none;">
                 <div class="card_img-section card_video-section">
                     <img src="/content/dam/ifliwebsite/in/en/knowledge-center/blog/from-tds-to-self-assessment-tax-–-your-complete-guide/featured-image.jpg"
                         alt="card-image" class="card-img">
@@ -50,7 +50,7 @@
                         <button class="card_button-btn"><span class="card_button-text">Read More</span></button>
                     </div>
                 </div>
-            </div>
+            </a>
        </sly>
         </sly>
     </div>
