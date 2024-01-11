@@ -1,0 +1,35 @@
+{
+  "investorrelationdata": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "ifliwebsite/components/investorRelations/Investor-Relation",
+    "folderpath": "/content/dam/ifliwebsite/in/en/investor-relations",
+    "cardMul": {
+      "jcr:primaryType": "nt:unstructured",
+      "item0": {
+        "key": "currentfolder_name",
+        "cardheading": "Select Period",
+        "cardsubheading": "Select Period",
+        "drop": "on"
+      },
+      "item1": {
+        "key": "key",
+        "cardheading": "cardheading",
+        "cardsubheading": "cardsubheading",
+        "drop": "off"
+      }
+    },
+    "cardMulsection": {
+      "jcr:primaryType": "nt:unstructured",
+      "item0": {
+        "heading": "heading 1",
+        "contactdescriptionlink": "contactdescriptionlink 1",
+        "page": "page 1"
+      },
+      "item1": {
+        "heading": "heading 2",
+        "contactdescriptionlink": "contactdescriptionlink 2",
+        "page": "page 2"
+      }
+    }
+  }
+}
