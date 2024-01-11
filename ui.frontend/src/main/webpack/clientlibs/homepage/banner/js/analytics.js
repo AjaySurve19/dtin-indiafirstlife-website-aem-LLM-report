@@ -30,3 +30,23 @@ if (bannerButtons.length > 0) {
 }catch(err){
     console.error("Analytics Failed" + err.message);
 }
+
+//customer Service Right CTA Analytics Start
+
+try{
+    var registerDescCTA = document.querySelectorAll('.banner .customer-service-left__section  .button .cmp-button');
+    registerDescCTA.forEach(function(element){
+        element.addEventListener('click', function(e){
+                var bannerText = e.currentTarget.innerText.trim();
+                var bannerTitle = e.currentTarget.closest(".banner").querySelector(".title .cmp-title__text").innerText.trim();
+                var bannerPosition =0;
+                var componentName ="customer service left banner";
+                var productId='';
+                bannerInteraction(bannerText,bannerTitle,bannerPosition,componentName,productId)
+        });
+    });
+} catch(error){
+    console.log('Element not found', error);
+}
+
+//customer Service Right CTA Analytics End
