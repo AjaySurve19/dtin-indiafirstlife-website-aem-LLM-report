@@ -18,23 +18,23 @@ export function toggleOverflow() {
 }
 
 // Slick for cards data
-export function initSlick() {
-  if ($(window).width() <= 767) {
-    $('.branchlocator-card').slick({
-      slidesToShow: 1.1,
-      slidesToScroll: 1,
-      autoplay: true,
-      dots: true,
-      autoplaySpeed: 50000,
-      // Your other settings
-    });
-  } else {
-    // Destroy the Slick instance if it exists and the window width is larger
-    if ($('.slider').hasClass('slick-initialized')) {
-      $('.slider').slick('unslick');
-    }
-  }
-}
+// export function initSlick() {
+//   if ($(window).width() <= 767) {
+//     $('.branchlocator-card').slick({
+//       slidesToShow: 1.1,
+//       slidesToScroll: 1,
+//       autoplay: true,
+//       dots: true,
+//       autoplaySpeed: 50000,
+//       // Your other settings
+//     });
+//   } else {
+//     // Destroy the Slick instance if it exists and the window width is larger
+//     if ($('.slider').hasClass('slick-initialized')) {
+//       $('.slider').slick('unslick');
+//     }
+//   }
+// }
 
 /**API Call to fetch branch data from api */
 document.addEventListener("DOMContentLoaded", function () {
@@ -72,3 +72,80 @@ export function dropdownclick(event, citiesByState) {
 }
 
 
+// js function for slick dots 
+function setBoundries(slick, state) {
+  if (state === 'default') {
+    slick.find('ul.slick-dots li').eq(3).addClass('n-small-1');
+  }
+}
+
+// Slick Selector.
+var slickSlider = $('.branchlocator-card');
+var maxDots = 3;
+var transformXIntervalNext = -18;
+var transformXIntervalPrev = 18;
+
+slickSlider.on('init', function (event, slick) {
+  $(this).find('ul.slick-dots').wrap("<div class='slick-dots-container'></div>");
+  $(this).find('ul.slick-dots li').each(function (index) {
+    $(this).addClass('dot-index-' + index);
+  });
+  $(this).find('ul.slick-dots').css('transform', 'translateX(0)');
+  setBoundries($(this), 'default');
+});
+
+var transformCount = 0;
+slickSlider.on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+  var totalCount = $(this).find('.slick-dots li').length;
+  if (totalCount > maxDots) {
+    if (nextSlide > currentSlide) {
+      if ($(this).find('ul.slick-dots li.dot-index-' + nextSlide).hasClass('n-small-1')) {
+        if (!$(this).find('ul.slick-dots li:last-child').hasClass('n-small-1')) {
+          transformCount = transformCount + transformXIntervalNext;
+          $(this).find('ul.slick-dots li.dot-index-' + nextSlide).removeClass('n-small-1');
+          var nextSlidePlusOne = nextSlide + 1;
+          $(this).find('ul.slick-dots li.dot-index-' + nextSlidePlusOne).addClass('n-small-1');
+          $(this).find('ul.slick-dots').css('transform', 'translateX(' + transformCount + 'px)');
+          var pPointer = nextSlide - 3;
+          var pPointerMinusOne = pPointer - 1;
+          $(this).find('ul.slick-dots li').eq(pPointerMinusOne).removeClass('p-small-1');
+          $(this).find('ul.slick-dots li').eq(pPointer).addClass('p-small-1');
+        }
+      }
+    }
+    else {
+      if ($(this).find('ul.slick-dots li.dot-index-' + nextSlide).hasClass('p-small-1')) {
+        if (!$(this).find('ul.slick-dots li:first-child').hasClass('p-small-1')) {
+          transformCount = transformCount + transformXIntervalPrev;
+          $(this).find('ul.slick-dots li.dot-index-' + nextSlide).removeClass('p-small-1');
+          var nextSlidePlusOne = nextSlide - 1;
+          $(this).find('ul.slick-dots li.dot-index-' + nextSlidePlusOne).addClass('p-small-1');
+          $(this).find('ul.slick-dots').css('transform', 'translateX(' + transformCount + 'px)');
+          var nPointer = currentSlide + 3;
+          var nPointerMinusOne = nPointer - 1;
+          $(this).find('ul.slick-dots li').eq(nPointer).removeClass('n-small-1');
+          $(this).find('ul.slick-dots li').eq(nPointerMinusOne).addClass('n-small-1');
+        }
+      }
+    }
+  }
+});
+
+export function initSlick() {
+  if ($(window).width() <= 767) {
+    $('.branchlocator-card').slick({
+      slidesToShow: 1.15,
+      slidesToScroll: 1,
+      autoplay: false,
+      dots: true,
+      focusOnSelect: true,
+      infinite: false
+      // Your other settings
+    });
+  } else {
+    // Destroy the Slick instance if it exists and the window width is larger
+    if ($('.slider').hasClass('slick-initialized')) {
+      $('.slider').slick('unslick');
+    }
+  }
+}
