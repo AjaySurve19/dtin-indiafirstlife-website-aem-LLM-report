@@ -83,7 +83,8 @@ function nameValidation(event) {
     var currentElement = _obj.ele;
     var currentValue = _obj.value;
     var fvc = _obj.fvc;
-
+    currentValue = _obj.value.replaceAll(/[^A-Za-z\s]/g, '').replaceAll(/(\..*?)\..*/g, '$1');
+    event.currentTarget.value = currentValue;
     var pattern = /^[a-zA-Z\u00C0-\u017F'’ -]+$/;
     if (currentValue !== "" && currentValue != undefined) {
         if (currentValue.length < 3 || currentValue.length > 50) {
@@ -104,12 +105,13 @@ function nameValidation(event) {
             fvc.querySelector("input").classList.remove("error-active");
             fvc.classList.add("valid");
         }
-    } else {
-        $(currentElement).find(".error-txt").addClass("d-block");
-        $(currentElement).find(".error-txt").text("Please enter valid name");
-        fvc.querySelector("input").classList.add("error-active");
-        fvc.classList.remove("valid");
     }
+    // else {
+    //     $(currentElement).find(".error-txt").addClass("d-block");
+    //     $(currentElement).find(".error-txt").text("Please enter valid name");
+    //     fvc.querySelector("input").classList.add("error-active");
+    //     fvc.classList.remove("valid");
+    // }
 }
 
 // first name validation
@@ -265,44 +267,6 @@ function notEmptyValidation(event) {
 }
 // mobile number validation
 
-// function mobileNumberValidation(event) {
-//     //GET ALL ELEMENTS
-//     // debugger
-//     var _obj = returnValidationElements(event);
-//     var currentElement = _obj.ele;
-//     var currentValue = _obj.value;
-//     var fvc = _obj.fvc;
-//     _obj.value=currentValue.replace(/\D/g, '');
-//     currentValue=currentValue.replace(/\D/g, '');
-//     var pattern = /^[0]?[6789]\d{9}$/;
-//     if (currentValue !== "") {
-//         if (currentValue.length != 10) {
-//             $(currentElement).find(".error-txt").addClass("d-block");
-//             $(currentElement)
-//                 .find(".error-txt")
-//                 .text("Please enter valid mobile number");
-//             fvc.classList.remove("valid");
-//             fvc.querySelector("input").classList.add("error-active");
-//         } else if (!pattern.test(currentValue)) {
-//             $(currentElement).find(".error-txt").addClass("d-block");
-//             $(currentElement)
-//                 .find(".error-txt")
-//                 .text("Please enter valid mobile number");
-//             fvc.classList.remove("valid");
-//             fvc.querySelector("input").classList.add("error-active");
-//         } else {
-//             $(currentElement).find(".error-txt").text("");
-//             $(currentElement).find(".error-txt").removeClass("d-block");
-//             fvc.querySelector("input").classList.remove("error-active");
-//             fvc.classList.add("valid");
-//         }
-//     } else {
-//         $(currentElement).find(".error-txt").addClass("d-block");
-//         $(currentElement).find(".error-txt").text("Please enter mobile number");
-//         fvc.classList.remove("valid");
-//         fvc.querySelector("input").classList.add("error-active");
-//     }
-// }
 function mobileNumberValidation(event) {
     // GET ALL ELEMENTS
     var _obj = returnValidationElements(event);
@@ -311,50 +275,30 @@ function mobileNumberValidation(event) {
     var fvc = _obj.fvc;
 
     // Remove non-numeric characters from the input value 
-    var numericValue = currentValue.replace(/\D/g, '');
-
+    var numericValue = currentValue.replaceAll(/[^0-9]/g, '').replaceAll(/(\..*?)\..*/g, '$1');
+    event.currentTarget.value = numericValue;
     var pattern = /^[0]?[6789]\d{9}$/;
 
     if (numericValue !== "") {
         if (numericValue.length != 10 || !pattern.test(numericValue)) {
-            // Clear the input value if it doesn't meet the criteria
-            _obj.ele.value = '';
-
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").text("Please enter a valid 10-digit mobile number");
             fvc.classList.remove("valid");
             fvc.querySelector("input").classList.add("error-active");
         } else {
-            // Set the cleaned numeric value as the input value
-            _obj.ele.value = numericValue;
-
             $(currentElement).find(".error-txt").text("");
             $(currentElement).find(".error-txt").removeClass("d-block");
             fvc.querySelector("input").classList.remove("error-active");
             fvc.classList.add("valid");
         }
-    } else {
+    }
+    if (numericValue !== "" && currentValue == "") { 
         $(currentElement).find(".error-txt").addClass("d-block");
         $(currentElement).find(".error-txt").text("Please enter mobile number");
         fvc.classList.remove("valid");
         fvc.querySelector("input").classList.add("error-active");
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // Notification Number validation
 
@@ -364,7 +308,6 @@ function notificationNumberValidation(event) {
     var currentElement = _obj.ele;
     var currentValue = _obj.value;
     var fvc = _obj.fvc;
-
     var pattern = /^[a-zA-Z]{1}[0-9]{12,}$/;
     var letterpattern = /^[a-zA-Z]{1}/;
     if (currentValue !== "" && currentValue != undefined) {

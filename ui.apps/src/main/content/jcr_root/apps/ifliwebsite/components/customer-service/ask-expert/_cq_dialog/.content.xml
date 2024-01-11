@@ -61,6 +61,12 @@
                                             fieldDescription="Add Img path"
                                             fieldLabel="ADD Img path"
                                             name="./genderimg"/>
+                                        <genderimgsecond
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                            fieldDescription="ADD Img Second Image"
+                                            fieldLabel="ADD Img Second Image"
+                                            name="./genderimgsecond"/>
                                         <gendertext
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
