@@ -1,10 +1,11 @@
-import { ctaInteraction } from '../../../analytics/js/data-layer';
+import { podcastPlay } from '../../../analytics/js/data-layer';
+import { podcastClick } from '../../../analytics/js/data-layer';
 
 //Podcast play Button CTA Analytics Start
 
 try{
-    var podcastPlay = document.querySelectorAll('.podcast_details-leftContainer .podcast_audio #playPause');
-    podcastPlay.forEach(function(element){
+    var podcastPlayButton = document.querySelectorAll('.podcast_details-leftContainer .podcast_audio #playPause');
+    podcastPlayButton.forEach(function(element){
         element.addEventListener('click', function(e){
                 var ctaText = "play icon";
                 var podcastName = e.currentTarget.closest(".podcast_details-leftContainer").querySelector(".podcast_titleDesc .podcast_title").innerText.trim();
@@ -20,22 +21,22 @@ try{
 
 //Podcast play Button CTA Analytics End
 
-//Podcast Share Button Analytics Start
+//Podcast Previous Episode Analytics Start
 
 try{
-    var podcastShareButton = document.querySelectorAll('.podcast_details-leftContainer .podcast_audio #playPause');
-    podcastShareButton.forEach(function(element){
+    var podcastPrevEp = document.querySelectorAll('.podcast_details-rightContainer .previous_podcast-wrapper .podcast_card');
+    podcastPrevEp.forEach(function(element){
         element.addEventListener('click', function(e){
-                var ctaText = "play icon";
-                var podcastName = e.currentTarget.closest(".podcast_details-leftContainer").querySelector(".podcast_titleDesc .podcast_title").innerText.trim();
-                var ctaTitle = e.currentTarget.closest(".podcast_details-wrapper").querySelector(".podcast_details-title").innerText.trim();
-                var componentName = "podcast";
+                var ctaText = e.currentTarget.querySelector(".podcast_card-content .podcast_id").innerText.trim();
+                var podcastName = e.currentTarget.querySelector(".podcast_card-content .podcast_title").innerText.trim();
+                var ctaTitle = e.currentTarget.closest(".podcast_details-rightContainer").querySelector(".podcast_details-right_title").innerText.trim();
+                var componentName = "previous podcast";
                 var productId='';
-                podcastPlay(ctaText,podcastName,ctaTitle,componentName,productId);
+                podcastClick(ctaText,podcastName,ctaTitle,componentName,productId);
         });
     });
 } catch(error){
     console.log('Element not found', error);
 }
 
-//Podcast Share Button Analytics End
+//Podcast Previous Episode Analytics EndpodcastClick
