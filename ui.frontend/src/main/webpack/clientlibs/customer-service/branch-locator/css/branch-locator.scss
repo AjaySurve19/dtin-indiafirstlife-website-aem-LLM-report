@@ -6,10 +6,12 @@
     .bldropdown-title {
         display: flex;
         align-items: center;
+        padding-top: 32px;
 
         @include mobile {
             flex-direction: column;
             gap: 20px;
+            padding-top: 0px;
         }
 
         .bl-title {
@@ -17,6 +19,8 @@
 
             @include mobile {
                 width: 100%;
+                padding-top: 24px;
+                padding-bottom: 4px;
             }
 
             h3 {
@@ -50,6 +54,9 @@
                 line-height: 19.6px;
                 letter-spacing: -0.2px;
                 margin-bottom: 8px;
+                @include mobile {
+                    margin-bottom: 16px;
+                }
             }
 
             .input-dropdown {
@@ -199,13 +206,14 @@
     }
 
     .branchlocatorcard-map {
-        margin: 40px 0px;
+        margin: 46px 0px;
         display: flex;
         gap: 24px;
 
         @include mobile {
             flex-direction: column;
             gap: unset;
+            margin-top: 24px;
 
         }
 
@@ -220,7 +228,7 @@
 
 
         .slick-track {
-            margin-left: 11%;
+            // margin-left: 11%;
         }
 
         .slick-list.draggable {
@@ -243,6 +251,69 @@
             width: 10px;
             height: 10px;
         }
+
+        .slick-dots-container {
+            width: 5.5rem;
+            overflow: hidden;
+            display: block;
+            padding: 0;
+            margin: 0.625rem auto;
+            height: 0.875rem;
+            position: relative;
+          }
+          
+          .slick-dots-container > ul {
+            padding: 0;
+            display: flex;
+            transition: all 0.25s;
+            position: relative;
+            margin: 0;
+            list-style: none;
+            transform: translateX(0);
+            align-items: center;
+            bottom: unset;
+            height: 100%;
+          }
+          
+          .slick-dots-container > ul li {
+            width: 0.625rem;
+            height: 0.625rem;
+            margin: 0 0.25rem;
+            background-color: #efd5d5;
+            border: none;
+            border-radius: 50%;
+          }
+          
+          .slick-dots-container > ul li button {
+            font-size: 0;
+            line-height: 0;
+            display: block;
+            width: 1.25rem;
+            height: 1.25rem;
+            padding: 0.3125rem;
+            cursor: pointer;
+            color: transparent;
+            border: 0;
+            outline: 0;
+            background: 0 0;
+          }
+          
+          .slick-dots-container > ul li.p-small-1,
+          .slick-dots-container > ul li.n-small-1 {
+            transform: scale(0.8);
+          }
+          
+          .slick-dots-container > ul li.slick-active {
+            transform: scale(1.3);
+            transform-origin: center;
+            background: #3498db;
+          }
+          
+          .slick-dots li button:before {
+            display: none;
+          }
+
+        
 
         .branchlocator-card {
             width: 35%;
@@ -268,10 +339,11 @@
                 margin-right: 6px;
 
                 @include mobile {
-                    margin-right: 16px;
+                    // margin-right: 16px;
+                    padding: 24px 16px;
                     width: 100%;
-                    height: 283px;
-                    margin-bottom: 25px;
+                    margin-right: 16px;
+                    // margin-bottom: 25px;
                 }
 
                 .inside-card {
@@ -321,15 +393,28 @@
                             div:nth-child(1) {
                                 display: flex;
                                 gap: 4px;
-
                                 @include mobile {
                                     flex-direction: column;
+                                }
+
+                                
+                                p:nth-child(1) {
+                                    width: 22%;
+                                    @include mobile {
+                                        width: unset;
+                                    }
                                 }
                             }
 
                             div:nth-child(2) {
                                 display: flex;
                                 align-items: center;
+
+                                img {
+                                    width: 11px;
+                                    height: 16px;
+                                }
+
                             }
                         }
                     }
@@ -346,7 +431,7 @@
 
                             span:nth-child(1) {
                                 img {
-                                    width: 28p;
+                                    width: 28px;
                                     height: 28px;
                                 }
                             }
@@ -370,7 +455,7 @@
 
                                 img {
                                     height: 32px;
-                                    height: 32px;
+                                    width: 32px;
                                 }
                             }
                         }

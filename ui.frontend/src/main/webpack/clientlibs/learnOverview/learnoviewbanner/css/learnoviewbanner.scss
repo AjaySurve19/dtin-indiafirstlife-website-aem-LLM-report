@@ -74,7 +74,7 @@
                 line-height: 64.96px;
                 max-width: 520px;
                 width: auto;
-                margin-bottom: 24px;
+                margin-bottom: 48px;
 
                 @include tab {
                   font-size: 40px;
@@ -86,7 +86,7 @@
                   min-width: 343px;
                   font-size: rem(28px);
                   line-height: 30.24px;
-                  margin-bottom: 12px;
+                  margin-bottom: 24px;
                 }
               }
 
@@ -108,8 +108,7 @@
                   line-height: 25.6px;
 
                   @include mobile {
-                    font-size: rem(14px);
-                    line-height: 19.6px;
+                    line-height: 20.72px;
                   }
                 }
               }
