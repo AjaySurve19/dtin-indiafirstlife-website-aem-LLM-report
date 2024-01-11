@@ -66,12 +66,14 @@ export function rendercards(resp) {
 
         cardshtml += '<div class="time-loction">';
         cardshtml += '<div class="time-days">';
-        cardshtml += '<div><p>Working:</p><p class="time-dist">' +
+        cardshtml += '<div><p>Working hours:</p><p class="time-dist">' +
             (branchdata[j].hasOwnProperty('work_timings') ? branchdata[j].work_timings : '') +
             '</p></div>';
         cardshtml += '<div>';
+        if(branchdata[j].hasOwnProperty('distance')){
         cardshtml += '<img src="/content/dam/ifliwebsite/icons/locator-sym.svg" alt="locator-sym">';
         cardshtml += '<span class="time-dist distance">' + (branchdata[j].hasOwnProperty('distance') ? branchdata[j].distance : '') + '</span>';
+        }
         cardshtml += '</div>';
         cardshtml += '</div>';
         cardshtml += '</div>';

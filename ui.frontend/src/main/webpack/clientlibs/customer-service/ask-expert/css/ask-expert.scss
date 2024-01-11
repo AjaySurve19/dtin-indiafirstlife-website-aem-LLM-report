@@ -3,7 +3,8 @@
 @import './../../../common/common-style/css/color';
 
 .ask-expert {
-    margin: 56px 0px;
+    margin-top: 64px;
+    margin-bottom: 24px;
 
     .askexpert-title {
         display: flex;
@@ -194,8 +195,7 @@
 
             .call-back {
                 display: flex;
-                height: 48px;
-                padding: 0px 24px;
+                padding: 14px 24px;
                 justify-content: center;
                 align-items: center;
                 border-radius: 100px;
@@ -211,8 +211,7 @@
 
             .time-slot {
                 display: flex;
-                height: 48px;
-                padding: 0px 24px;
+                padding: 14px 24px;
                 justify-content: center;
                 align-items: center;
                 border-radius: 100px;
