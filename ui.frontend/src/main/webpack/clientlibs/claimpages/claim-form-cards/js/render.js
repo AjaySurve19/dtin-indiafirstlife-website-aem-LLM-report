@@ -1,3 +1,5 @@
+import { ctaInteraction } from '../../../analytics/js/data-layer';
+
 export function ClaimFormHtmlTemplate(loopCard, searchBtnClick) {
     var claimCenterPdfWrapper = document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active');
     claimCenterPdfWrapper.querySelector('.claimCenterWrapper_pdf').innerHTML = "";
@@ -20,6 +22,7 @@ export function ClaimFormHtmlTemplate(loopCard, searchBtnClick) {
     if (claimCenterPdfWrapper.querySelectorAll('.claimCenterWrapper_pdf .card_wrapper').length == 0) {
         claimCenterPdfWrapper.querySelector('.claimCenterWrapper_pdf').innerHTML = '<p>No records found</p>';
     }
+    cardAnalyticsCall();
 }
 
 /* Call renderCenterPdfCard on search Button Click Start */
@@ -67,3 +70,25 @@ function renderCenterPdfCard(pdfData) {
     return centerPdfCardHTML;
 }
 /* render Center Pdf Card End */
+function cardAnalyticsCall(){
+    //Download Claim Card Analytics Start
+
+try{
+    var downloadClaimCard = document.querySelectorAll('.claim_card_container .card_row_wrapper .card_wrapper a');
+    downloadClaimCard.forEach(function(element){
+        element.addEventListener('click', function(e){
+            if(e.target.value != ''){
+                var ctaText = "download documents";
+                var ctaTitle = e.currentTarget.innerText.trim();
+                var componentName = "download claim form";
+                var productId='';
+                ctaInteraction(ctaText,ctaTitle,componentName,productId);
+            }
+        });
+    });
+} catch(error){
+    console.log('Element not found', error);
+}
+
+//Download Claim Card Analytics End
+}
