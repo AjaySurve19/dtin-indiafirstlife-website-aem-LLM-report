@@ -1,0 +1,12 @@
+{
+  "podcastlistingdata": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "ifliwebsite/components/podcast/podcastlisting",
+    "title": "Podcasts",
+    "blogCategory": "blogCategory",
+    "totalcards": "totalcards",
+    "visible": "visible",
+    "count": "3",
+    "loadmorecta": "Load More"
+  }
+}
