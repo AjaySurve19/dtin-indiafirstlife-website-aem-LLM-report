@@ -7,47 +7,55 @@
         .tabs {
             .cmp-tabs {
                 .cmp-tabs__tablist {
-                    margin-top: 32px;
-                    gap: 24px;
+                  margin-top: 8px;
+                  
                     @include mobile{
                         margin-top: 24px;
-                        padding-left: 24px;
-                        padding-right: 24px;
+                        display: flex;
+                        width: 100%;
+                       
                     }
                   
                     .cmp-tabs__tab {
-                        color: $Eclipse;
+                        color:$Aubergine;
                         font-family: $gotham-pro;
                         font-size: rem(16px);
-                        font-weight: map-get($font-weights, medium);
+                        font-weight: map-get($font-weights, regular);
                         line-height: 18.56px;
-                        padding: 8px 0px;
+                        padding: 17px 24px 16px 24px;
                         
                         border-bottom: none;
                         @include mobile{
-                            font-size: rem(14px);
+                            font-size: rem(16px);
                            margin-right: 0px;
+                          width: 50%;
+
 
                         }
 
                     }
 
                     .cmp-tabs__tab--active {
-                        color: $honorable-blue;
-                        padding: 8px 0px;
-                        border-bottom: 2px solid $honorable-blue;
+                        color:$Aubergine;
+                        padding: 17px 24px 16px 24px;
+                        border-bottom: 3px solid $pumpkin;
+                        border-radius: 8px 8px 1px 1px;
+                        background: var(--Brand-orange-True-Orange, #FFEFE4);
+                        font-weight: map-get($font-weights, medium);
+
+
+
                     }
                 }
             }
         }
-
 
         .getcallback-container {
           
             .getcalltabs {
                 display: flex;
                 gap: 8px;
-                margin: 32px 0px;
+                margin: 24px 0px 32px 0px;
 
                 @include mobile {
                     padding-left: 8px;
@@ -247,6 +255,26 @@
                         margin-bottom: 24px;
                     }
                 }
+              
+            }
+            .fetcheddata{
+                color: var(--Grays-Gray-600, #757172);
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: map-get($font-weights, regular);
+                line-height: 25.6px;
+                margin: 32px 0px;
+                @include mobile{
+                     margin: 32px 0px 24px 0px;
+                }
+                .fetchemailid{
+                    color: $Aubergine;
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 25.6px;
+
+                }
             }
 
             .hidden-block{
@@ -255,11 +283,12 @@
 
                 
             .your-details-container {
-                padding: 16px;
-                margin: 24px 0px;
+                padding: 32px 16px;
+                margin: 0px;
+                margin-bottom: 16px;
                 display: flex;
                 flex-direction: column;
-                gap: 24px;
+               
                 border-radius: 8px;
                 background: var(--Grays-Gray-50, #F4F3F4);
               
@@ -280,79 +309,115 @@
                     text-transform: uppercase;
                 }
 
-                .your-details-data {
-                    display: flex;
+                .yourdetails-fetchborder-wrapper{
 
-                    @include mobile {
-                        display: block;
-                    }
-
-                    .policy-no-wrapper {
-                        width: 20.6%;
-
+                    .your-details-data {
+                        display: flex;
+                        align-items: center;
+    
                         @include mobile {
+                           
+                            align-items: unset;
+                        }
+                        .datacheckip{
+                            height: 16px;
+                            width: 16px;
+                            fill: var(--Grays-White, #FFF);
+                            stroke-width: 4px;
+                            stroke: var(--Brand-orange-True-Orange, #F26E10);
+                            margin-right: 16px;
+                            @include mobile{
+                                margin-top: 15px;
+                            }
+                        }
+
+                        .data-wrapper{
                             width: 100%;
-                            margin-top: 24px;
-                        }
+                            display: flex;
+                            @include mobile{
+                                display: block;
+                            }
 
-                        .policy-no-label {
-                            color: $Aubergine;
-                            font-family: $gotham-pro;
-                            font-size: rem(14px);
-                            font-weight: map-get($font-weights, regular);
-                            line-height: 22.4px;
-
+                            .policy-no-wrapper {
+                                width: 21.2%;
+        
+                                @include mobile {
+                                    width: 100%;
+                                    
+                                }
+        
+                                .policy-no-label {
+                                    color: $Aubergine;
+                                    font-family: $gotham-pro;
+                                    font-size: rem(14px);
+                                    font-weight: map-get($font-weights, regular);
+                                    line-height: 22.4px;
+        
+                                }
+        
+                                .policy-no-value {
+                                    color: $Aubergine;
+                                    font-family: $gotham-pro;
+                                    font-size: rem(14px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 16.24px;
+                                    margin-top: 8px;
+                                }
+                            }
+        
+                            .policy-planname-wrapper {
+                                width: 31.6%;
+        
+                                @include mobile {
+                                    width: 100%;
+                                    margin-top: 24px;
+                                }
+        
+                            }
+        
+                            .policy-holder-wrapper {
+                                width: 23.4%;
+        
+                                @include mobile {
+                                    width: 100%;
+                                    margin-top: 24px;
+                                }
+        
+                            }
+        
+                            .policy-Mobile-wrapper {
+                                width: 23.3%;
+        
+                                @include mobile {
+                                    width: 100%;
+                                    margin-top: 24px;
+                                }
+                            }
+        
+                            .policy-email-idwrapper {
+                                width: 16.2%;
+        
+                                @include mobile {
+                                    width: 100%;
+                                    margin-top: 24px;
+                                }
+        
+                            }
                         }
-
-                        .policy-no-value {
-                            color: $Aubergine;
-                            font-family: $gotham-pro;
-                            font-size: rem(14px);
-                            font-weight: map-get($font-weights, medium);
-                            line-height: 16.24px;
-                            margin-top: 8px;
-                        }
+    
+                      
+                     
                     }
-
-                    .policy-planname-wrapper {
-                        width: 30.8%;
-
-                        @include mobile {
-                            width: 100%;
-                            margin-top: 24px;
-                        }
-
-                    }
-
-                    .policy-holder-wrapper {
-                        width: 16.2%;
-
-                        @include mobile {
-                            width: 100%;
-                            margin-top: 24px;
-                        }
-
-                    }
-
-                    .policy-Mobile-wrapper {
-                        width: 16.2%;
-
-                        @include mobile {
-                            width: 100%;
-                            margin-top: 24px;
-                        }
-                    }
-
-                    .policy-email-idwrapper {
-                        width: 16.2%;
-
-                        @include mobile {
-                            width: 100%;
-                            margin-top: 24px;
-                        }
-
+                    .fetchdataborder{
+                        stroke-width: 1px;
+                        stroke: var(--Grays-Gray-300, #B3B0B1);
+                        width: 100%;
+                        border-bottom: 1px solid #B3B0B1;
+                        margin: 16px 0px;
                     }
                 }
+
+              
             }
 
 
