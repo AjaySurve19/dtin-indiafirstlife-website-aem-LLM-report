@@ -120,21 +120,21 @@
     <div class="name-mobile-wrapper tabmt">
         <div class="name-wrapper">
             <label for="full-Name" class="fullname-label mobile-mt16">${properties.fullnamelabel}</label>
-            <input type="text" id="full-Name" class="addname-value" placeholder="${properties.fullnamevalue}"
+            <input type="text" id="full-Name" data-key="${properties.fullnamedatakey}" class="addname-value" placeholder="${properties.fullnamevalue}"
                 data-validation="${properties.datavalidatefullname}">
             <span class="error-txt"></span>
 
         </div>
         <div class="mobileno-wrapper name-wrapper">
             <label for="mobile-No" class="fullname-label mobile-mt16">${properties.mobilenolabel}</label>
-            <input type="text" id="mobile-No" class="addname-value" placeholder="${properties.mobilenovalue}"
+            <input type="text" id="mobile-No" class="addname-value" data-key="${properties.mobiledatakey}" placeholder="${properties.mobilenovalue}"
                 data-validation="${properties.datavalidatemobile}" maxlength="${properties.mobilevaluemaxlen}">
             <span class="error-txt"></span>
         </div>
 
         <div class="name-wrapper">
             <label for="email-value" class="fullname-label mobile-mt16">${properties.emaillabel}</label>
-            <input type="text" id="email-value" class="addname-value" placeholder="${properties.emailvalue}"
+            <input type="text" id="email-value" class="addname-value" data-key="${properties.emaildatakey}" placeholder="${properties.emailvalue}"
                 data-validation="${properties.datavalidateemail}">
             <span class="error-txt"></span>
         </div>
@@ -151,7 +151,7 @@
                         <sly data-sly-test="${item.name=='gendermulti'}">
                             <sly data-sly-list.card="${item.children}">
                                 <sly data-sly-test="${cardList.count==1}">
-                                    <p class="selectedText "> ${card.genderdropdownlabel}</p>
+                                    <p class="selectedText " data-key="${properties.reasonforcalldatakey}"> ${card.genderdropdownlabel}</p>
                                 </sly>
                             </sly>
                         </sly>
@@ -174,7 +174,7 @@
         <div class="bdate-wrapper mobileno-wrapper">
             <label for="" class="fullname-label">${properties.calenderlabel}</label>
             <div class="dateofb-wrapper">
-                <input type="text" id="datecalender" class="dateofbirth" value="05/08/2023" readonly>
+                <input type="text" id="datecalender" data-key="${properties.calenderdatakey}" class="dateofbirth" value="05/08/2023" readonly>
                 <!-- <img src="/content/dam/ifliwebsite/icons/calender-24img.svg" alt="" class="datecalimg"> -->
 
             </div>
@@ -214,8 +214,8 @@
 
 
 <div class="booktime-getcall-wrapper">
-    <button class="submit-feedback-btn" id="submit-feedback-btn">${properties.getcallbtn}</button>
-    <button class="book-time-btn" id="boottimeslot">${properties.booktime}</button>
+    <button class="submit-feedback-btn" id="submit-feedback-btn" data-key="${properties.submitdatakey}">${properties.getcallbtn}</button>
+    <button class="book-time-btn" id="boottimeslot" data-key="${properties.booktimedatakey}">${properties.booktime}</button>
 </div>
 
 
