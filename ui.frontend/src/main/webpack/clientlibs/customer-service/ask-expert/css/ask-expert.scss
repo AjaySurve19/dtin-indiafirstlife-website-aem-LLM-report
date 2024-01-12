@@ -5,6 +5,9 @@
 .ask-expert {
     margin-top: 64px;
     margin-bottom: 24px;
+    @include mobile {
+        margin-top: 56px;
+    }
 
     .askexpert-title {
         display: flex;
