@@ -115,11 +115,13 @@ public class GetCallBackModelTest {
         ArrayList<Map> newArrayList = (ArrayList) newMap.get("inputFieldList");
         String[] concerndropdownlabel = new String[]{"Category 1", "Category 2"};
         String[] concerndropdownvalue = new String[]{"category 1", "category 2"};
+        String[] concerncategorydatakey = new String[]{"key 1", "key 2"};
 
         for (int i = 0; i < newArrayList.size(); ++i) {
             Map<String, String> objectMap = (Map) newArrayList.get(i);
             Assert.assertEquals(concerndropdownlabel[i], (String) objectMap.get("concerndropdownlabel"));
             Assert.assertEquals(concerndropdownvalue[i], (String) objectMap.get("concerndropdownvalue"));
+            Assert.assertEquals(concerncategorydatakey[i], (String) objectMap.get("concerncategorydatakey"));
         }
     }
 
@@ -153,5 +155,40 @@ public class GetCallBackModelTest {
         Assert.assertEquals("Book a time slot", actual);
     }
 
+    @Test
+    void getCalenderdatakeyTest() {
+        String actual = getCallBackModel.getCalenderdatakey();
+        Assert.assertEquals("calenderdatakey", actual);
+    }
+
+    @Test
+    void getFetchbtnkeyTest() {
+        String actual = getCallBackModel.getFetchbtnkey();
+        Assert.assertEquals("fetchbtnkey", actual);
+    }
+
+    @Test
+    void getReasondatakeyTest() {
+        String actual = getCallBackModel.getReasondatakey();
+        Assert.assertEquals("reasondatakey", actual);
+    }
+
+    @Test
+    void getPolicynodatakeyTest() {
+        String actual = getCallBackModel.getPolicynodatakey();
+        Assert.assertEquals("policynodatakey", actual);
+    }
+
+    @Test
+    void getBtndatakeyTest() {
+        String actual = getCallBackModel.getBtndatakey();
+        Assert.assertEquals("btndatakey", actual);
+    }
+
+    @Test
+    void getBooktimedatakeyTest() {
+        String actual = getCallBackModel.getBooktimedatakey();
+        Assert.assertEquals("booktimedatakey", actual);
+    }
 
 }
