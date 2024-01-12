@@ -6,7 +6,9 @@
         var apiConfig = {
             "mediacenter":"/api/assets/ifliwebsite/in/en/pdf.json",
             "claimCenterPDF": "/api/assets/",
-            "apipdfDetail":"/content/ifliwebsite/in/fetchassets.json"
+            "apipdfDetail":"/content/ifliwebsite/in/fetchassets.json",
+            "tokenization":"https://uatgcpapi.indiafirstlife.com/api_sf_tokenization/oauth/token",
+            "leadCreation":"https://uatgcpapi.indiafirstlife.com/api_leadcreation_crm_sf"
         }
         return {
             apiConfig: apiConfig,
