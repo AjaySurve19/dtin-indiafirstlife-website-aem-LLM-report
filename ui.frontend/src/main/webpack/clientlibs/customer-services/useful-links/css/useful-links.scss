@@ -334,6 +334,13 @@
                 }
             }
         }
+        .teaser-img-none {
+            .cmp-teaser {
+                .cmp-teaser__image {
+                    display: none;
+                }
+            }
+        }
     }
 }
 
@@ -341,12 +348,11 @@
 
 .banner-customer-serv {
     .banner-left-texts {
-        margin-top: 72px;
+        margin-top: 40px;
         margin-bottom: 24px;
 
         @include mobile {
             margin-top: 24px;
-            margin-bottom: 16px;
         }
 
         p {
