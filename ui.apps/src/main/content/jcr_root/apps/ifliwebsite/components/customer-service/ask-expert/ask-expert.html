@@ -12,8 +12,8 @@
             <div class="gender">
                 <sly data-sly-list.card="${model.getGenderOptions.genderOptionsList}">
                     <div class="${card.gendercheck?'selected':''}" data-class="cs-mobTab-${card.count}">
-                        <img class="grey-img" src="${card.genderimg}" alt="male">
-                        <img class="white-img" src="${card.genderimgsecond}" alt="male">
+                        <img class="grey-img" src="${card.genderimg}" alt="male">  <!--Grey Image -->
+                        <img class="white-img" src="${card.genderimgsecond}" alt="male"><!--White  Image -->
                         <p>${card.gendertext}</p>
                     </div>
                 </sly>
