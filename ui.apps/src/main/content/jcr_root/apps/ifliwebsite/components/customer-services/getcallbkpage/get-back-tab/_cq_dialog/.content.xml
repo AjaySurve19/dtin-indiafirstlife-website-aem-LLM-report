@@ -16,11 +16,7 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Form Title"
                         name="./formtitle"/>
-                    <reasonforcallbacklabeltext
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="reason for call back label text"
-                        name="./reasonforcallbacklabeltext"/>
+                  
                     <fullnamelabel
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -107,6 +103,11 @@
                             </items>
                         </field>
                     </Genderdownmultissection>
+                      <calenderlabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Calender Label"
+                        name="./calenderlabel"/>
                     <reasonforcallbacklabel
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -136,7 +137,7 @@
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldDescription="reason value"
-                                            fieldLabel="reasonn value"
+                                            fieldLabel="Reason value"
                                             name="./reasondropdownvalue"/>
                                     </items>
                                 </column>
@@ -158,6 +159,18 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Feedbackcategory checkbox text"
                         name="./feedbackcheckboxtxt"/>
+
+                     <getcallbackbtn
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Get a call Back Button"
+                        name="./getcallbtn"/>   
+                    <booktime
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Book A Time Slot Button"
+                        name="./booktime"/>       
+
                 </items>
             </column>
         </items>
