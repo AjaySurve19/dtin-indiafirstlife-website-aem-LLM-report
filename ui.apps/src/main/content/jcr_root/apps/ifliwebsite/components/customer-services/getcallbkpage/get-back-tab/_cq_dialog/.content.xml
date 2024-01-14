@@ -27,6 +27,12 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Full Name Value"
                         name="./fullnamevalue"/>
+                         <fullnamedatakey
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Full Name Value Data key"
+                        name="./fullnamedatakey"/>
+
                          <datavalidatefullname
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -42,6 +48,11 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Mobille No Value"
                         name="./mobilenovalue"/>
+                         <mobiledatakey
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Mobille No Value Data key"
+                        name="./mobiledatakey"/>
                          <mobilevaluemaxlen
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -62,6 +73,11 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Email value"
                         name="./emailvalue"/>
+                          <emaildatakey
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Email value data key"
+                        name="./emaildatakey"/>
                         <datavalidateemail
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -108,11 +124,22 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Calender Label"
                         name="./calenderlabel"/>
+                         <calenderdatakey
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Calender Data key"
+                        name="./calenderdatakey"/>
+
                     <reasonforcallbacklabel
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="reason for call back label"
                         name="./reasonforcallbacklabel"/>
+                         <reasonforcalldatakey
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="reason for call back data key"
+                        name="./reasonforcalldatakey"/>
                     <reasonforcallmulti
                         jcr:primaryType="nt:unstructured"
                         jcr:title="select concern category Multifield"
@@ -164,12 +191,24 @@
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Get a call Back Button"
-                        name="./getcallbtn"/>   
+                        name="./getcallbtn"/>  
+                         <getcalldatakey
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Get a call Back Button"
+                        name="./submitdatakey"/>  
+
                     <booktime
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Book A Time Slot Button"
-                        name="./booktime"/>       
+                        name="./booktime"/>    
+                         <booktimedatakey
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Book A Time Slot Data key"
+                        name="./booktimedatakey"/>    
+
 
                 </items>
             </column>
