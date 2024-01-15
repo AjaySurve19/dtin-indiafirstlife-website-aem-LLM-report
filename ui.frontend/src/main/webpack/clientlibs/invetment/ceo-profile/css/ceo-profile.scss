@@ -1,0 +1,119 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
+.investment-title{
+    .cmp-title{
+       .cmp-title__text{
+           color: $Aubergine;
+           font-family: $gotham-pro;
+           font-size: rem(28px);
+           font-weight: map-get($font-weights, medium);
+           line-height: 30.24px ; /* 30.24px */
+           padding: 24px 0;
+           @include mobile{
+              
+               font-size: rem(24px);
+               line-height:  25.92px; /* 25.92px */
+               padding: 12px 0;
+           }
+
+        }
+    }
+}
+
+.ceo-profile {
+    padding: 24px 0;
+
+    @include mobile {
+        padding: 12px 0 24px;
+    }
+
+    .cmp-container {
+        gap: 32px;
+        padding: 0;
+        .teaser {
+            flex-basis: 100%;
+
+            .cmp-teaser {
+                gap: 80px;
+
+                @include mobile {
+                    gap: 16px;
+                }
+
+                .cmp-teaser__content {
+                    .cmp-teaser__pretitle {
+                        color:$Aubergine;
+                        font-family: $gotham-pro;
+                        font-size: rem(28px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 30.24px;
+
+                        @include mobile {
+                            font-size: rem(24px);
+                            line-height: 25.92px;
+                            /* 25.92px */
+                        }
+
+                        /* 30.24px */
+                    }
+
+                    .cmp-teaser__action-container {
+                        padding: 14px 0;
+                        margin-top: 24px;
+                        @include mobile{
+                            padding: 0;
+                            margin-top: 16px;
+                        }
+
+                        .cmp-teaser__action-link {
+                            border-radius: 100px;
+                            border: 0.4px solid #757172;
+                            color: #1C2945;
+                            font-family: $gotham-pro;
+                            font-size: rem(16px);
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 18.56px;
+                            padding: 14px 24px;
+                            /* 18.56px */
+                            @include mobile{
+                            display: block;
+                            width: 100%;
+                            text-align: center;
+                            }
+                        }
+                    }
+                }
+
+            }
+
+            .cmp-teaser__picture-wrap {
+                .cmp-teaser__picture {
+                    margin-bottom: 16px;
+                }
+
+                p {
+                    color: $Aubergine;
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 18.56px;
+                    letter-spacing: -0.2px;
+                    margin-bottom: 4px;
+                }
+
+                p {
+                    span {
+                        color: $Aubergine;
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 19.6px;
+                        letter-spacing: -0.2px;
+                    }
+                }
+
+            }
+        }
+    }
+}

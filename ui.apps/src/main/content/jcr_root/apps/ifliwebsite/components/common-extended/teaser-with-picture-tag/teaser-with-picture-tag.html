@@ -19,12 +19,15 @@
       <sly data-sly-call="${descriptionTemplate.description @ teaser=teaser}"></sly>
       <sly data-sly-call="${actionsTemplate.actions @ teaser=teaser}"></sly>
     </div>
+    <div class="cmp-teaser__picture-wrap">
     <picture class="cmp-teaser__picture" data-video-link="${properties.videoLink}">
       <source media="(min-width: 1024px)" srcset="${properties.fileReference}">
       <source media="(min-width: 768px) and (max-width: 1023px)" srcset="${properties.tabImage}">
       <source media="(max-width: 767px)" srcset="${properties.mobileImage}">
       <img src="${properties.fileReference}" alt="${properties.alt}">
     </picture>
+    <div data-sly-test.para="${properties.rte}">${properties.rte @ context='html'}</div>
+    </div>
   </a>
 </div>
 <sly data-sly-call="${templates.placeholder @ isEmpty=!hasContent, classAppend='cmp-teaser'}"></sly>

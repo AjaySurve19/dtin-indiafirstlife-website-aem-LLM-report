@@ -65,6 +65,7 @@ const commonComponents = {
   investorRelations: SOURCE_ROOT + '/clientlibs/investorRelations/main.ts',
   UnclaimedAmount: SOURCE_ROOT + '/clientlibs/UnclaimedAmount/main.ts',
   UnclaimedAmountPolicy: SOURCE_ROOT + '/clientlibs/UnclaimedAmountPolicy/main.ts',
+  ceoprofile : SOURCE_ROOT + '/clientlibs/invetment/ceo-profile/main.ts',
 
 }
 
