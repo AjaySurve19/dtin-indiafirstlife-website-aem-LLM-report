@@ -43,17 +43,25 @@
       "jcr:primaryType": "nt:unstructured",
       "item0": {
         "concerndropdownlabel": "Category 1",
-        "concerndropdownvalue": "category 1"
+        "concerndropdownvalue": "category 1",
+        "concerncategorydatakey": "key 1"
       },
       "item1": {
         "concerndropdownlabel": "Category 2",
-        "concerndropdownvalue": "category 2"
+        "concerndropdownvalue": "category 2",
+        "concerncategorydatakey": "key 2"
       }
     },
     "feedbackcategorylabel": "feedbackcategorylabel",
     "feedbackcategorycomment": "feedbackcategorycomment",
     "feedbackcheckboxtxt": "feedbackcheckboxtxt",
     "getbackbtn": "Get a call back",
-    "bookslotbtn": "Book a time slot"
+    "bookslotbtn": "Book a time slot",
+    "calenderdatakey": "calenderdatakey",
+    "fetchbtnkey": "fetchbtnkey",
+    "reasondatakey": "reasondatakey",
+    "policynodatakey": "policynodatakey",
+    "btndatakey": "btndatakey",
+    "booktimedatakey": "booktimedatakey"
   }
 }
