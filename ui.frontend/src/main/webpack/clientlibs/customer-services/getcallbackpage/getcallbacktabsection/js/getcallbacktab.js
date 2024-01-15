@@ -1,6 +1,9 @@
-import { isFormValid } from "../../../../navigationifl/header/js/validation";
+document.addEventListener('DOMContentLoaded', function () {
+    calenderInitialization();
+    closePopupEvent();    
+});
 
-$(document).ready(function () {
+function calenderInitialization(){
     var currentDate = new Date();
 
     var airDatepicker = new AirDatepicker('#datecalender', {
@@ -52,22 +55,17 @@ $(document).ready(function () {
     });
 
     airDatepicker.init();
+}
 
-    $('.submit-feedback-btn').on('click', function (event) {
-        var form = $(event.target).closest('.getcallback-tab-section');
-        console.log(form);
+export function openThankYouPopup() {
+    document.querySelector('.popup-thankyou').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
 
-        var formValidation = isFormValid(form);
-        if (formValidation) {
-            $('.popup-thankyou').css('display', 'block');
-            $('body').css('overflow', 'hidden');
-        } else {
-            console.log("Form is not valid");
-        }
+function closePopupEvent(){
+    let closePopupIcon = document.getElementById('close-thank-you');
+    closePopupIcon.addEventListener('click', function () {
+        document.querySelector('.popup-thankyou').style.display = 'none';
+        document.body.style.overflow = 'auto';
     });
-
-    $('#close-thank-you').on('click', function () {
-        $('.popup-thankyou').css('display', 'none');
-        $('body').css('overflow', 'auto');
-    });
-});
+}

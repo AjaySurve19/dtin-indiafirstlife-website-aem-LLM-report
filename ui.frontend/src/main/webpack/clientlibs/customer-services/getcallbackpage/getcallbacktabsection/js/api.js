@@ -1,3 +1,22 @@
+import { isFormValid } from "../../../../navigationifl/header/js/validation";
+import { openThankYouPopup } from "../js/getcallbacktab"
+
+document.addEventListener('DOMContentLoaded', function () {
+    let callBackButton = document.querySelector('.getcallback-tab-section .submit-feedback-btn')
+    callBackButton.addEventListener('click', function (event) {
+        var form = $(event.target).closest('.getcallback-tab-section');
+        console.log(form);
+
+        var formValidation = isFormValid(form);
+        if (formValidation) {
+            getTokenizationApiIFLI();
+        } else {
+            console.log("Form is not valid");
+        }
+
+    })
+});
+
 /* Tocken API Call Start */
 
 export function getTokenizationApiIFLI() {
@@ -5,62 +24,69 @@ export function getTokenizationApiIFLI() {
     var data = "grant_type=client_credentials";
 
     var xhr = new XMLHttpRequest();
-    //xhr.withCredentials = true;
 
     xhr.addEventListener("readystatechange", function () {
         if (this.readyState === 4) {
-            console.log(this.responseText);
+            var access_token = JSON.parse(this.responseText).access_token;
+            getLeadCreationApi(access_token);
         }
     });
 
     xhr.open("POST", apiUrl);
     xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
     xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-    // WARNING: Cookies will be stripped away by the browser before sending the request.
-    xhr.setRequestHeader("Cookie", "incap_ses_706_2901796=hy7iIloIEC6AUgPQYDjMCdkYoWUAAAAAZ3rChpeUjgaDd1s7FDFgpg==; visid_incap_2901796=2NKMY3ylQCKfepzvS5XXJEFpbWUAAAAAQUIPAAAAAACGxx/FQthPrq7vBAIGnss0; visid_incap_3029640=YpSR7fY4RgaFxyX4yq5D27y0gmUAAAAAQUIPAAAAAADPOlzRb4H9OWt0YuLP5/PW; incap_ses_706_2901796=nYdNFr2ghSM6RBrQYDjMCRs3oWUAAAAA6n0hEGybO81CBxSOnF7RTg==");
 
     xhr.send(data);
-
 }
 
-/* Tocken API Call End */
+/* Token API Call End */
 
 
 /* Lead Creation API Call */
-export function getLeadCreationApi() {
+export function getLeadCreationApi(access_token) {
 
-    var formData = {};
-    var requestData = generateLeadCreationRequest(formData);
+    var requestData = generateLeadCreationRequest();
     var requestJson = {
         "requestJson": requestData,
         "headerJson": {
-            "Authorization": "Bearer " + bearerToken
+            "Authorization": "Bearer " + access_token
         }
     }
 
     let apiUrl = apiConfig.leadCreation
     callPostAPI(apiUrl, requestJson).then(function (resp) {
-        if (resp.readyState === 4) {
-            console.log(this.responseText);
+        if (resp.statusCode == 200 && resp.responseJson.IsSuccess == true) {
+            openThankYouPopup();
         }
     }).catch(function (err) {
-        reject(err)
+        console.error(err);
     });
 }
 
-function generateLeadCreationRequest(formData) {
+function generateLeadCreationRequest() {
     var req = {};
-    var arr = [full, moble]
+
+    var divsWithDataAttributes = document.querySelectorAll('.getcallback-tab-section [data-key]');
+
+    divsWithDataAttributes.forEach(function (input) {
+
+        var dataKey = input.getAttribute('data-key');
+        if (input.value || input.innerText) {
+            var inputValue = input.value ? input.value : input.innerText;
+            if (dataKey && inputValue) {
+                req[dataKey] = inputValue;
+            }
+        }
+
+        console.log("Data Attribute: " + dataKey);
+    });
+    console.log(req);
+
     var obj = {};
     req.source = "Portal",
-        req.DOB = "27/10/1995",
-        req.emailid = "karthi87604@orbitinnovations.com",
-        req.firstname = "Karthik",
         req.middlename = "",
-        req.lastname = "Ram",
-        req.mobileNumber = "9578451352",
-        req.income = 20000,
-        req.gender = "Male",
+        req.lastname = "Ram"
+    req.income = 20000,
         req.AnnualSavingsRequiredforCRM = "",
         req.applicationno = "",
         req.benefitoptions = "",
@@ -86,7 +112,6 @@ function generateLeadCreationRequest(formData) {
         req.utm_campaign = "",
         req.utm_content = "",
         req.utm_medium = "",
-        req.VisitorID = "",
-        req.comment = "comment"
+        req.VisitorID = ""
     return req;
 }
