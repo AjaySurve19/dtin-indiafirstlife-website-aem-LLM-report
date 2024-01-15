@@ -1,0 +1,38 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
+
+.sms-services-container {
+                .cmp-tabs{
+                    .cmp-tabs__tabpanel{
+                        .faq-component {
+                            
+                            .cmp-tabs__tab {
+                                
+                              
+                                border-radius:unset;
+                                background:  #FFF;
+                                color:  #221F20;
+                                
+                                font-weight: map-get($font-weights, regular);
+                              
+        
+                                @include mobile {
+                                    padding: 20px 16px;
+                                }
+                            }
+        
+                            .cmp-tabs__tab--active {
+                                background: unset;
+                                border-bottom: unset;
+                                font-weight: map-get($font-weights, bold);
+                            }
+                        }
+                    }
+                    
+                }
+                
+
+
+            
+}
