@@ -52,7 +52,7 @@
             }
 
             .card-data {
-                width: 32%;
+                width: calc((100% - 48px) / 3);
                 
                 @include tab{
                     width: 48%;
