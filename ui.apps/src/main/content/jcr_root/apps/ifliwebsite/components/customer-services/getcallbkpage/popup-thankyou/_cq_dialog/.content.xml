@@ -21,6 +21,12 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                         fieldLabel="Popup Image for MObile View"
                         name="./popupimgmob"/>
+                         <popuptitleimg
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                        fieldLabel="Popup Image title IMG"
+                        name="./popuptitleimg"/>
+
                     <popuptitle
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
