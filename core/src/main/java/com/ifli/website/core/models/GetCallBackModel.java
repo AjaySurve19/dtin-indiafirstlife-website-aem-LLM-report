@@ -80,6 +80,24 @@ public class GetCallBackModel implements GetCallBackModelService {
     @ValueMapValue
     private String reasonforcallbacklabeltext;
 
+    @ValueMapValue
+    private String calenderdatakey;
+
+    @ValueMapValue
+    private String fetchbtnkey;
+
+    @ValueMapValue
+    private String reasondatakey;
+
+    @ValueMapValue
+    private String policynodatakey;
+
+    @ValueMapValue
+    private String btndatakey;
+
+    @ValueMapValue
+    private String booktimedatakey;
+
     /* Multifield Input Field Start */
     @ChildResource(name = "concernmulti",injectionStrategy = InjectionStrategy.OPTIONAL) @Default
     private List<Resource> inputFieldList;
@@ -213,5 +231,29 @@ public class GetCallBackModel implements GetCallBackModelService {
     @Override
     public String getBookslotbtn() {
         return bookslotbtn;
+    }
+
+    public String getCalenderdatakey() {
+        return calenderdatakey;
+    }
+
+    public String getFetchbtnkey() {
+        return fetchbtnkey;
+    }
+
+    public String getReasondatakey() {
+        return reasondatakey;
+    }
+
+    public String getPolicynodatakey() {
+        return policynodatakey;
+    }
+
+    public String getBtndatakey() {
+        return btndatakey;
+    }
+
+    public String getBooktimedatakey() {
+        return booktimedatakey;
     }
 }
