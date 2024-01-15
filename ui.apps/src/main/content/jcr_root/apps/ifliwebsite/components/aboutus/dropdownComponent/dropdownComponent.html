@@ -1,9 +1,10 @@
+<sly data-sly-use.model="${'com.ifli.website.core.models.DropdownComponentModel'}">
 <div class="years_dropdown_section">
     <div class="year-dropdown">
-        <label>${properties.label}</label>
+        <label>${model.label}</label>
         <div class="dropdown_container">
             <div class="dropdown_wrap">
-                <p class="selectedText">${properties.selected}</p>
+                <p class="selectedText">${model.selected}</p>
                 <ul class="dropdown-content dsp-none">
 
                 </ul>
@@ -11,20 +12,17 @@
         </div>
     </div>
     <div class="year-dropdown">
-        <label>${properties.label}</label>
+        <label>${model.label}</label>
         <div class="dropdown_container">
             <div class="dropdown_wrap">
-                <p class="selectedText">${properties.selected}</p>
-                <sly data-sly-list="${resource.children}">
-                    <sly data-sly-test="${item.name=='tabs'}">
-                        <ul class="dropdown-content dsp-none">
-                            <sly data-sly-list.tabs="${item.children}">
-                                <li data-value="${tabs.tab}"><a>${tabs.tab}</a></li>
-                            </sly>
-                        </ul>
+                <p class="selectedText">${model.selected}</p>
+                <ul class="dropdown-content dsp-none">
+                    <sly data-sly-list.tabs="${model.getDropdownOptions.dropdownOptionsList}">
+                        <li data-value="${tabs.tab}"><a>${tabs.tab}</a></li>
                     </sly>
-                </sly>
+                </ul>
             </div>
         </div>
     </div>
 </div>
+</sly>
