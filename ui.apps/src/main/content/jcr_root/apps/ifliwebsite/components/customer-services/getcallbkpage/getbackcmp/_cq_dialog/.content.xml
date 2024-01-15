@@ -118,11 +118,24 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="fetch Details Button"
                         name="./fetchdetailsbtn"/>
+                        <fetchbuttondatakey
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="fetch button data key"
+                        name="./fetchbtnkey"/>
+
+                         <policynodatakey
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="fetch button data key"
+                        name="./policynodatakey"/>
+
                     <reasonforcallbacklabeltext
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="reason for call back label text"
                         name="./reasonforcallbacklabeltext"/>
+
                     <dropdownmultissection
                         jcr:primaryType="nt:unstructured"
                         jcr:title="select concern category Multifield"
@@ -143,7 +156,7 @@
                                             fieldDescription="Category label"
                                             fieldLabel="Category label"
                                             name="./concerndropdownlabel"/>
-                                             <concerncategorydatakey
+                                            <concerncategorydatakey
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldDescription="Category label"
@@ -180,11 +193,16 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Get Call Back Button"
                         name="./getbackbtn"/>
-                    <bookslotbtn
+                        <getacallbtndatakey
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="Book a SLot Btn"
-                        name="./bookslotbtn"/>
+                        fieldLabel="Get Call Back Button Data Key"
+                        name="./btndatakey"/>
+                    <bookslotbtndatakey
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Book a SLot Btn Data key"
+                        name="./booktimedatakey"/>
                 </items>
             </column>
         </items>
