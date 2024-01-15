@@ -26,6 +26,10 @@
         max-width: 80pc;
         position: relative;
 
+        @media screen and  (max-width:1366px) and (min-width:1025px) {
+            max-width: 93%;
+        }
+        
         @include mobile {
             margin: initial;
             max-width: inherit;

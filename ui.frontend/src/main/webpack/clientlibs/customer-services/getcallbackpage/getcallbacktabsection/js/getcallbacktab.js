@@ -69,3 +69,34 @@ function closePopupEvent(){
         document.body.style.overflow = 'auto';
     });
 }
+
+
+//book time slot
+const popup = document.getElementById('askopenpopup');
+const closeBtn = document.getElementById('askclosepopup');
+const timeSlotBtn = document.querySelector('#boottimeslot');
+
+timeSlotBtn.addEventListener('click', function (event) {
+    event.preventDefault(); // Prevent the default form submission behavior
+    var form = $(event.target).closest('.getcallback-tab-section');
+
+    var formValidation = isFormValid(form);
+    if (formValidation) {
+      popup.style.display = 'block';
+      document.body.style.overflow = 'hidden'
+    }// Disable scrolling
+});
+
+closeBtn.addEventListener('click', function () {
+    popup.style.display = 'none';
+    document.body.style.overflow = 'auto'; // Enable scrolling
+});
+
+popup.addEventListener('click', function (event) {
+    if (event.target === popup) {
+        popup.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Enable scrolling
+    }
+});
+
+
