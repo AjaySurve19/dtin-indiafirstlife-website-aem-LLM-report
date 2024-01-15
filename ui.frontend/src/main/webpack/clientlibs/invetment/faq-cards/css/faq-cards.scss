@@ -11,6 +11,9 @@
                 }
                 .cmp-tabs {
                     gap: 60px;
+                    @include mobile{
+                        gap: 24px;
+                    }
 
                     .cmp-tabs__tablist {
                         flex-basis: 34.6%;
@@ -35,6 +38,7 @@
 
                 .faq-cards {
                     .teaser-with-picture-tag {
+                        margin-bottom: 8px;
                         @include mobile {
                             padding-top: 0;
                             padding-left: 0;
@@ -110,6 +114,8 @@
                             .cmp-teaser__picture-wrap {
                                 padding-left: 32px;
                                 width: 35%;
+                                display: flex;
+                                align-items: center;
 
                                 @include mobile {
                                     width: 100%;
@@ -126,6 +132,7 @@
                                     @include mobile {
                                         display: flex;
                                         gap: 12px;
+                                        align-items: center;
                                     }
 
                                     p {
