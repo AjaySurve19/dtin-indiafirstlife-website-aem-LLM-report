@@ -25,7 +25,7 @@ export function setmaxlength(fieldtype, inputfield) {
             inputfield.setAttribute("maxlength", "8")
             break;
         case 'applicationNumber':
-            inputfield.setAttribute("maxlength", "15")
+            inputfield.setAttribute("maxlength", "9")
             break;
     }
 }
@@ -182,18 +182,25 @@ function applicationNoValidation(event) {
     var currentValue = _obj.value;
     var fvc = _obj.fvc;
 
-    var pattern = /^[0-9]{15,}$/;
+    var pattern = /^[A-Z]{1}[0-9]{8,}$/;
+    var letterpattern = /^[a-zA-Z]{1}/;
     if (currentValue !== "" && currentValue != undefined) {
-        if (currentValue.length != 15) {
+        if (currentValue.length != 9) {
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").removeClass("d-none");
-            $(currentElement).find(".error-txt").text("Field should contain 15 Numeric Characters");
+            $(currentElement).find(".error-txt").text("Please enter valid application number");
             fvc.querySelector("input").classList.add("error-active");
             fvc.classList.remove("valid");
-        } else if (!pattern.test(currentValue)) {
+        }else if (!letterpattern.test(currentValue)) { 
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").removeClass("d-none");
-            $(currentElement).find(".error-txt").text("Field should contain 15 Numeric Characters");
+            $(currentElement).find(".error-txt").text("First letter should be alphabet");
+            fvc.querySelector("input").classList.add("error-active");
+            fvc.classList.remove("valid");
+        }  else if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter valid application number");
             fvc.querySelector("input").classList.add("error-active");
             fvc.classList.remove("valid");
         } else {
