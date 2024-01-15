@@ -7,24 +7,30 @@
 .banner {
     .cmp-container {
         gap: unset;
+
         .banner__right {
             height: 100%;
+
             @include tab {
                 height: unset;
             }
+
             @include mobile {
                 height: unset;
             }
         }
+
         .banner__right .slick-dots {
             display: none;
         }
 
         .prod-detl-banleft {
             width: 43%;
+
             @include tab {
                 width: 100%;
             }
+
             @include mobile {
                 width: 100%;
                 margin-top: 20px;
@@ -36,7 +42,7 @@
                 flex-direction: column;
                 gap: 109px;
 
-                @include tab{
+                @include tab {
                     gap: 32px;
                 }
 
@@ -69,19 +75,21 @@
                                         font-weight: map-get($font-weights, medium);
                                         line-height: normal;
                                         width: 144px;
+
                                         @include mobile {
                                             font-size: 12px;
                                         }
                                     }
 
                                     .cmp-teaser__description {
-                                        h2{
+                                        h2 {
                                             color: var(--grays-black, #221F20);
                                             font-family: $gotham-pro;
                                             font-size: 28px;
                                             font-style: normal;
                                             font-weight: map-get($font-weights, medium);
                                             line-height: 30px;
+
                                             @include mobile {
                                                 line-height: 24px;
                                                 font-size: 24px;
@@ -158,13 +166,14 @@
 
 
                     .cmp-container {
-                        .slick-list{
-                            @include tab{
+                        .slick-list {
+                            @include tab {
                                 margin: 0px -8px;
                             }
                         }
+
                         @include mobile {
-                            .slick-list{
+                            .slick-list {
                                 margin-right: -16px;
                             }
 
@@ -185,48 +194,50 @@
                                 }
                             }
                         }
+
                         button.slick-next.slick-arrow.slick-disabled {
                             opacity: 0.25;
                         }
+
                         button.slick-prev.slick-arrow.slick-disabled {
-                            opacity: 0.25;   
+                            opacity: 0.25;
                         }
-                     
-                            .slick-prev {
-                                position: absolute;
-                                top: -54px;
-                                left: 79%;
 
-                                @include tab {
-                                    left: auto;
-                                    right: 95px;
-                                }
+                        .slick-prev {
+                            position: absolute;
+                            top: -54px;
+                            left: 79%;
 
-                                &:before {
-                                    content: url(/content/dam/ifliwebsite/icons/left-arrow-btn.png);
-                                    opacity: unset;
-                                    display: block;
-                                    width: 40px;
-                                    height: 40px;
-                                }
-                                
+                            @include tab {
+                                left: auto;
+                                right: 95px;
                             }
-                            
 
-                            .slick-next {
-                                position: absolute;
-                                top: -54px;
-                                right: 39px;
-
-                                &:before {
-                                    content: url(/content/dam/ifliwebsite/icons/right-arrow-btn.png);
-                                    opacity: unset;
-                                    display: block;
-                                    width: 40px;
-                                    height: 40px;
-                                }
+                            &:before {
+                                content: url(/content/dam/ifliwebsite/icons/left-arrow-btn.png);
+                                opacity: unset;
+                                display: block;
+                                width: 40px;
+                                height: 40px;
                             }
-                    
+
+                        }
+
+
+                        .slick-next {
+                            position: absolute;
+                            top: -54px;
+                            right: 39px;
+
+                            &:before {
+                                content: url(/content/dam/ifliwebsite/icons/right-arrow-btn.png);
+                                opacity: unset;
+                                display: block;
+                                width: 40px;
+                                height: 40px;
+                            }
+                        }
+
 
                         .teaser {
                             .cmp-teaser {
@@ -238,7 +249,8 @@
                                 padding: 24px;
                                 gap: 16px;
                                 margin-right: 16px;
-                                @include tab{
+
+                                @include tab {
                                     margin: 0px 8px;
                                 }
 

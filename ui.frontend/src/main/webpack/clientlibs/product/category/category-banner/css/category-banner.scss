@@ -30,9 +30,10 @@
             max-width: 520px;
             height: 100%;
 
-            @include tab{
+            @include tab {
                 max-width: initial;
             }
+
             @include mobile {
                 width: 100%;
                 max-width: initial;
@@ -57,7 +58,7 @@
             .cmp-teaser__title {
                 color: $Aubergine;
                 font-family: $gotham-pro;
-                font-size: rem(48px);
+                font-size: rem(46px);
                 font-weight: map-get($font-weights, medium);
                 line-height: 55px;
                 padding-bottom: 16px;
@@ -126,7 +127,7 @@
                         }
                     }
 
-                    @include tab{
+                    @include tab {
                         padding: 24px;
                     }
 
@@ -202,7 +203,8 @@
                 .cmp-image__image {
                     width: 100%;
                     max-width: 712px;
-                    max-height: 572px;
+                    // max-height: 572px;
+                    max-height: 450px;
                 }
             }
         }

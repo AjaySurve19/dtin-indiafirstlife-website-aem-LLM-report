@@ -3,8 +3,9 @@
 @import "../../../common/common-style/css/responsive";
 
 .learnoview-maincontainer {
-  
-  @include mobile{
+  margin-top: 10px;
+
+  @include mobile {
     margin-top: 24px;
     margin-top: 0px;
   }
@@ -19,10 +20,12 @@
     display: flex;
     justify-content: space-between;
     gap: 48px;
-    @include tab{
+
+    @include tab {
       flex-direction: column-reverse;
-      gap:32px;
+      gap: 32px;
     }
+
     @include mobile {
       flex-direction: column-reverse;
       gap: 32px;
@@ -30,9 +33,10 @@
 
     .learnoview-txt-wrapper {
       width: 73%;
-      margin-top: 32px;
+      // margin-top: 32px;
+      margin-top: 0px;
 
-      @include tab{
+      @include tab {
         width: 100%;
         margin-top: 0px;
       }
@@ -64,7 +68,7 @@
 
                 @include mobile {
                   margin-bottom: 12px;
-                
+
                   margin-top: 0px;
                 }
               }
@@ -177,7 +181,7 @@
 
               &::placeholder {
                 font-family: $gotham-pro;
-                
+
                 font-weight: map-get($font-weights, regular);
                 line-height: 16.24px;
                 letter-spacing: -0.2px;
@@ -229,7 +233,8 @@
             img {
               max-width: 712px;
               width: 100%;
-              max-height: 572px;
+              // max-height: 572px;
+              max-height: 450px;
               height: 100%;
 
               @include tab {
@@ -239,7 +244,7 @@
                 height: 100%;
               }
 
-              @include mobile{
+              @include mobile {
                 width: 100%;
                 min-height: 208px;
               }
@@ -333,6 +338,10 @@
               }
             }
           }
+
+          .cmp-teaser__image {
+            display: none;
+          }
         }
       }
 
@@ -415,7 +424,8 @@
 
   .learnoview-imgwrapper {
     width: 100%;
-    @include tab{
+
+    @include tab {
       // display: none;
     }
 
