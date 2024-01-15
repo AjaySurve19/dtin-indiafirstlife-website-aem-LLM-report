@@ -185,16 +185,16 @@
 
             <div class="dropdown_container select-concern-catergory gender-select">
                 <div class="dropdown_wrap">
-                    <sly data-sly-list.item="${resource.children}">
-                        <sly data-sly-test="${item.name=='gendermulti'}">
+                    <!-- <sly data-sly-list.item="${resource.children}">
+                        <sly data-sly-test="${item.name=='reasonforcallmulti'}">
                             <sly data-sly-list.card="${item.children}">
-                                <sly data-sly-test="${cardList.count==1}">
+                                <sly data-sly-test="${cardList.count==1}"> -->
 
-                                    <p class="selectedText "> ${card.resonlabel}</p>
-                                </sly>
+                                    <p class="selectedText ">${properties.reasonlabeldefault}</p>
+                                <!-- </sly>
                             </sly>
                         </sly>
-                    </sly>
+                    </sly> -->
                     <ul class="dropdown-content dsp-none">
                         <sly data-sly-list.item="${resource.children}">
                             <sly data-sly-test="${item.name=='reasonforcallmulti'}">
