@@ -1,11 +1,12 @@
+<sly data-sly-use.model="${'com.ifli.website.core.models.PodcastlistingModel'}">
 <div class="podcastlisting__cards_section box-container">
     <div class="heading_wrapper">
         <div class="learnOverview__cards_title">
-            <h2>${properties.title}</h2>
+            <h2>${model.title}</h2>
         </div>
     </div>
     <div class="cards_wrapper">
-       <sly data-sly-set.countcards="${properties.totalcards @context='number'}">
+       <sly data-sly-set.countcards="${model.totalcards @context='number'}">
         <sly
             data-sly-list.total="${[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20] @begin=0}">
            <sly data-sly-test="${totalList.count<=9}">
@@ -54,8 +55,9 @@
        </sly>
         </sly>
     </div>
-    <div class="load-more-wrap" data-sly-test="${properties.loadmorecta}">
-        <button class="load-morebtn">${properties.loadmorecta}</button></div>
+    <div class="load-more-wrap" data-sly-test="${model.loadmorecta}">
+        <button class="load-morebtn">${model.loadmorecta}</button></div>
 </div>
 
-<input type="hidden" value="${properties.count}" class="podcastload">
+<input type="hidden" value="${model.count}" class="podcastload">
+</sly>

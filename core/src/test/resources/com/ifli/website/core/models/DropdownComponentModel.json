@@ -1,0 +1,17 @@
+{
+  "downloadcomponentdata": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "ifliwebsite/components/aboutus/dropdownComponent",
+    "label": "Select Year",
+    "selected": "2023",
+    "tabs": {
+      "jcr:primaryType": "nt:unstructured",
+      "item0": {
+        "tab": "2023"
+      },
+      "item1": {
+        "tab": "2022"
+      }
+    }
+  }
+}
