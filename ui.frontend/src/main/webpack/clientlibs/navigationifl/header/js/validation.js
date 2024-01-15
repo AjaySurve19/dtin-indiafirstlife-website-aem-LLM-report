@@ -105,13 +105,12 @@ function nameValidation(event) {
             fvc.querySelector("input").classList.remove("error-active");
             fvc.classList.add("valid");
         }
+    }else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Please enter valid name");
+        fvc.querySelector("input").classList.add("error-active");
+        fvc.classList.remove("valid");
     }
-    // else {
-    //     $(currentElement).find(".error-txt").addClass("d-block");
-    //     $(currentElement).find(".error-txt").text("Please enter valid name");
-    //     fvc.querySelector("input").classList.add("error-active");
-    //     fvc.classList.remove("valid");
-    // }
 }
 
 // first name validation
@@ -299,7 +298,7 @@ function mobileNumberValidation(event) {
             fvc.classList.add("valid");
         }
     }
-    if (numericValue !== "" && currentValue == "") { 
+    if (numericValue == "" && currentValue == "") { 
         $(currentElement).find(".error-txt").addClass("d-block");
         $(currentElement).find(".error-txt").text("Please enter mobile number");
         fvc.classList.remove("valid");
@@ -518,7 +517,7 @@ function emailaddressValidation(event) {
     } else {
       $(currentElement).find(".error-txt").addClass("d-block");
       $(currentElement).find(".error-txt").text("Please enter valid e-mail id");
-      fvc.querySelector("input").classList.remove("error-active");
+      fvc.querySelector("input").classList.add("error-active");
       fvc.classList.remove("valid");
     }
   }
