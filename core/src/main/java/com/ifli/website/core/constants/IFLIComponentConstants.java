@@ -16,6 +16,7 @@ public class IFLIComponentConstants {
     public static final String LEARNOVERVIEWCARD_COMPONENT="/apps/ifliwebsite/components/learnoverview/learnoverviewcard";
     public static final String KNOWLEDGECENTER_COMPONENT="/apps/ifliwebsite/components/homepage/knowledgecenter";
     public static final String DROPDOWN_COMPONENT="/apps/ifliwebsite/components/aboutus/dropdownComponent";
+    public static final String PODCASTLISTING_COMPONENT="/apps/ifliwebsite/components/podcast/podcastlisting";
     public static final String INVESTORRELATION_COMPONENT="/apps/ifliwebsite/components/investorRelations/Investor-Relation";
 
 
