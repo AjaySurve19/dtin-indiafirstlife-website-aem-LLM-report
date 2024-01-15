@@ -2,6 +2,11 @@ import { isFormValid } from "../../../../navigationifl/header/js/validation";
 import { openThankYouPopup } from "../js/getcallbacktab"
 
 document.addEventListener('DOMContentLoaded', function () {
+    newUserCallBackClick();
+    bookCallClick();
+});
+
+function newUserCallBackClick() {
     let callBackButton = document.querySelector('.getcallback-tab-section .submit-feedback-btn')
     callBackButton.addEventListener('click', function (event) {
         var form = $(event.target).closest('.getcallback-tab-section');
@@ -9,17 +14,33 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var formValidation = isFormValid(form);
         if (formValidation) {
-            getTokenizationApiIFLI();
+            callTokenizationApiIFLI();
         } else {
             console.log("Form is not valid");
         }
 
     })
-});
+}
+
+function bookCallClick() {
+    let bookCallButton = document.querySelector('.askexpert-open #book-now-btn') 
+    bookCallButton.addEventListener('click', function (event) {
+        var form = $(event.target).closest('.getcallback-tab-section');
+        var bookCallData = event;
+
+        var formValidation = isFormValid(form);
+        if (formValidation) {
+            callTokenizationApiIFLI(bookCallData);
+        } else {
+            console.log("Form is not valid");
+        }
+
+    })
+}
 
 /* Tocken API Call Start */
 
-export function getTokenizationApiIFLI() {
+export function callTokenizationApiIFLI(bookCallData) {
     let apiUrl = apiConfig.tokenization;
     var data = "grant_type=client_credentials";
 
@@ -28,7 +49,7 @@ export function getTokenizationApiIFLI() {
     xhr.addEventListener("readystatechange", function () {
         if (this.readyState === 4) {
             var access_token = JSON.parse(this.responseText).access_token;
-            getLeadCreationApi(access_token);
+            getLeadCreationApi(access_token , bookCallData);
         }
     });
 
@@ -43,9 +64,12 @@ export function getTokenizationApiIFLI() {
 
 
 /* Lead Creation API Call */
-export function getLeadCreationApi(access_token) {
+export function getLeadCreationApi(access_token , bookCallData) {
 
     var requestData = generateLeadCreationRequest();
+    if(bookCallData){
+        requestData = updateGenerateLeadCreationRequest(requestData , bookCallData);
+    }
     var requestJson = {
         "requestJson": requestData,
         "headerJson": {
@@ -114,4 +138,13 @@ function generateLeadCreationRequest() {
         req.utm_medium = "",
         req.VisitorID = ""
     return req;
+}
+
+function updateGenerateLeadCreationRequest(requestData , bookCallData){
+    console.log(requestData);
+    var bookDate = bookCallData.target.closest(".popup-content").querySelector(".pick-date .datecal").value;
+    var timeSlot = bookCallData.target.closest(".popup-content").querySelector(".book-slot .select").getAttribute("placeholder");
+    requestData.comment = requestData.comment + " " + bookDate + " " + timeSlot;
+
+    return requestData;
 }
