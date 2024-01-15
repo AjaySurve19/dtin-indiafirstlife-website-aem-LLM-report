@@ -5,6 +5,9 @@
 .ask-expert {
     margin-top: 64px;
     margin-bottom: 24px;
+    @include mobile {
+        margin-top: 56px;
+    }
 
     .askexpert-title {
         display: flex;
@@ -54,7 +57,7 @@
             @include mobile {
                 flex-direction: column;
                 gap: 16px;
-                // padding-right: 16px;
+                padding-right: 16px;
             }
 
 
@@ -123,8 +126,7 @@
                         align-items: center;
                         gap: 4px;
                         flex: 1 0 0;
-
-
+                        cursor: pointer;
 
                         p {
                             color: var(--Grays-Black, #221F20);
@@ -180,7 +182,7 @@
                     border-radius: 8px;
                     border: 1px solid var(--Grays-Gray-100, #DEDCDD);
                     background: var(--Grays-White, #FFF);
-                    color: var(--Grays-Gray-500, #221F20);
+                    color: var(--Grays-Gray-500, #221F20);//colr added
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-style: normal;
@@ -227,6 +229,7 @@
                 font-weight: map-get($font-weights, medium);
                 line-height: 18.56px;
                 border: none;
+                cursor: pointer;
 
                 @include mobile {
                     padding: 0px 24px;
@@ -249,6 +252,7 @@
                 font-style: normal;
                 font-weight: map-get($font-weights, medium);
                 line-height: 18.56px;
+                cursor: pointer;
 
                 @include mobile {
                     padding: 0px 24px;

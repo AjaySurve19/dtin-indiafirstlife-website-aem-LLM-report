@@ -44,22 +44,23 @@
                 <label for="" class="policy-dateofbirth">${model.dateofbirthlabel}</label>
                 <div class="calender-wrapper">
                     <input class="calender-input" id="cal-inp" type="text" value="05/08/2023"
-                        data-key="${properties.calenderdatakey}" readonly>
+                        data-key="${model.calenderdatakey}" readonly>
                     <!-- <img src="/content/dam/ifliwebsite/icons/policy-cal-img.png" alt="policy calender img"
                     class="policy-cal-img"> -->
 
                 </div>
             </div>
 
-            <button class="fetch-details-btn" id="fetchdetails-btn">${model.fetchdetailsbtn}</button>
+            <button class="fetch-details-btn" data-key="${model.fetchbtnkey}" id="fetchdetails-btn">${model.fetchdetailsbtn}</button>
 
 
         </div>
-        <p class="fetcheddata">We fetched the details for the mail id <span class="fetchemailid"> eshwari@gmail.com
-            </span></p>
+       
 
 
         <div class="hidden-block">
+            <p class="fetcheddata">We fetched the details for the mail id <span class="fetchemailid"> eshwari@gmail.com
+            </span></p>
             <div class="your-details-container">
                 <!-- <label for="" class="your-details-label">YOUR DETAILS</label> -->
                     <!-- 1 -->
@@ -67,10 +68,10 @@
                     <div class="your-details-data">
                         <input type="radio" class="datacheckip">
 
-                        <div class="data-wrapper">
+                        <div class="data-wrapper" data-key="${model.reasondatakey}">
                             <div class="policy-no-wrapper">
                                 <label for="" class="policy-no-label"> Policy Number</label>
-                                <p class="policy-no-value">20499586</p>
+                                <p class="policy-no-value" data-key="${model.policynodatakey}">20499586</p>
                             </div>
                             <div class="policy-planname-wrapper policy-no-wrapper">
                                 <label for="" class="policy-no-label"> Plan Name</label>
@@ -162,7 +163,7 @@
                     <div class="dropdown_wrap">
                         <sly data-sly-list.inputlist="${model.getInputFields.inputFieldList}">
                             <sly data-sly-test="${inputlistList.count==1}">
-                                <p class="selectedText " data-key="${card.concerncategorydatakey}">
+                                <p class="selectedText " data-key="${inputlist.concerncategorydatakey}">
                                     ${inputlist.concerndropdownlabel}</p>
                             </sly>
                         </sly>
@@ -196,9 +197,9 @@
             <!-- feedback section end  -->
 
             <div class="getcall-bookslot-wrapper">
-                <button class="get-call-btn" data-sly-test="${model.getbackbtn}"
+                <button class="get-call-btn" data-key="${model.btndatakey}" data-sly-test="${model.getbackbtn}"
                     id="getcallbtn">${model.getbackbtn}</button>
-                <button class="book-time-btn" data-sly-test="${model.bookslotbtn}"
+                <button class="book-time-btn" data-key="${model.booktimedatakey}" data-sly-test="${model.bookslotbtn}"
                     id="bookslotbtn">${model.bookslotbtn}</button>
             </div>
 
