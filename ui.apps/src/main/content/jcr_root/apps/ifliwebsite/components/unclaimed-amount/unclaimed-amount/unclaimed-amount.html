@@ -2,21 +2,33 @@
     <form action="#" class="unclm-form">
         <div class="unclaimed-amount-sec">
             <div class="unclaimed-cnt">
-                <label class="add-label" for="hraId">I am a</label>
+                <label class="add-label" for="hraId">${properties.lifeassured}</label>
                 <div class="dropdown_container">
                     <div class="dropdown_wrap">
-                        <p class="selectedText">Group</p>
+                        <sly data-sly-list="${resource.children}">
+                            <sly data-sly-test="${item.name=='tabs'}">
+                                 <sly data-sly-list.life="${item.children}">
+                                    <sly data-sly-test="${lifeList.count==1}">
+                                        <p class="selectedText">${life.type}</p>
+                                    </sly>
+                                 </sly>
+                            </sly>
+                        </sly>
                         <ul class="dropdown-content life-assured-dropdown dsp-none">
-                            <li class="" data-claimtype="Individual"><a>Group1</a></li>
-                            <li class=""><a>Group2</a></li>
-                            <li class=""><a>Group3</a></li>
+                            <sly data-sly-list="${resource.children}">
+                                <sly data-sly-test="${item.name=='tabs'}">
+                                     <sly data-sly-list.life="${item.children}">
+                                        <li data-lifetype="${life.key}"><a>${life.type}</a></li>
+                                     </sly>
+                                </sly>
+                            </sly>
                         </ul>
                     </div>
                 </div>
                 <p class="input-error "></p>
             </div>
-            <div class="unclaimed-cnt">
-                <label class="add-label img-icn" for="date">Date of Commencement<span>*</span> <img class="label-img" src="/content/dam/ifliwebsite/icons/conjtion-icon.svg"> </label>
+            <div class="unclaimed-cnt" data-sly-test="${properties.date}">
+                <label class="add-label img-icn" for="date">${properties.date} <img class="label-img" src="/content/dam/ifliwebsite/icons/conjtion-icon.svg"> </label>
                 <div class="add-control">
                     <input class="add-input date-pick" type="date" autocomplete="off" placeholder="30/12/2023"
                         value="2023-06-01" min="2001-04-01" max="2090-12-30" required="">
@@ -25,36 +37,33 @@
             </div>
         </div>
         <div class="unclaimed-amount-sec">
-            <div class="unclaimed-cnt">
-                <label class="add-label" for="hraId">Master Policy Number</label>
+            <div class="unclaimed-cnt" data-sly-test="${properties.policy}">
+                <label class="add-label" for="policy">${properties.policy}</label>
                 <div class="add-control">
-                    <input class="add-input" type="text" autocomplete="off" placeholder="234758497" value="">
-                    <!-- <span></span> -->
+                    <input class="add-input" type="text" id="policy" autocomplete="off" placeholder="${properties.policyplace}" >
+                    <span class="error-txt"></span>
                 </div>
-                <p class="input-error "></p>
             </div>
-            <div class="unclaimed-cnt">
-                <label class="add-label" for="hraId">PAN No. </label>
+            <div class="unclaimed-cnt" data-sly-test="${properties.pan}">
+                <label class="add-label" for="pan">${properties.pan}</label>
                 <div class="add-control">
-                    <input class="add-input" type="text" autocomplete="off" placeholder="ABYPD1212J" value="">
-                    <!-- <span></span> -->
+                    <input class="add-input" id="pan" type="text" autocomplete="off" placeholder="${properties.panplace}">
+                    <span class="error-txt"></span>
                 </div>
-                <p class="input-error "></p>
             </div>
         </div>
-        <div class="unclaimed-amount-sec">
+        <div class="unclaimed-amount-sec" data-sly-test="${properties.borrow}">
             <div class="unclaimed-cnt">
-                <label class="add-label" for="hraId">Borrower/ Member/ Company Name</label>
+                <label class="add-label" for="hraId">${properties.borrow}</label>
                 <div class="add-control">
-                    <input class="add-input" type="text" autocomplete="off" placeholder="IndiaFirst Life" value="">
-                    <!-- <span></span> -->
+                    <input class="add-input" type="text" autocomplete="off" placeholder="${properties.borrowplace}">
+                    <span class="error-txt"></span>
                 </div>
-                <p class="input-error "></p>
             </div>
 
         </div>
-        <div class="unclaimed-amount-btn">
-            <a href="#" class="unclaimed-cnt">Log In</a>
+        <div class="unclaimed-amount-btn" data-sly-test="${properties.cta}">
+            <a  class="unclaimed-cnt">${properties.cta}</a>
         </div>
     </form>
 </div>
