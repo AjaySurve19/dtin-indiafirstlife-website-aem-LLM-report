@@ -1,0 +1,189 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
+
+.investment-tab-container {
+    .cmp-tabs {
+        .cmp-tabs__tabpanel {
+            .faq-component {
+                @include mobile {
+                    margin-bottom: 0;
+                }
+
+                .cmp-tabs {
+                    gap: 60px;
+
+                    @include mobile {
+                        gap: 24px;
+                    }
+
+                    .cmp-tabs__tablist {
+                        flex-basis: 34.6%;
+                    }
+                }
+
+                .cmp-tabs__tab {
+
+
+                    // border-radius: unset !important;
+
+                    @include mobile {
+                        padding: 20px 16px;
+                    }
+
+                }
+
+                // .cmp-tabs__tab--active {
+                //     background: unset !important;
+                //     border-bottom: unset !important;
+                //     font-size: rem(20px);
+                //     font-weight: map-get($font-weights, medium);
+                //     line-height: 23.2px;
+                //     /* 23.2px */
+                // }
+
+                .faq-cards {
+                    .teaser-with-picture-tag {
+                        margin-bottom: 8px;
+
+                        @include mobile {
+                            padding-top: 0;
+                            padding-left: 0;
+                        }
+
+                        >.cmp-teaser {
+                            display: flex;
+                            padding: 24px;
+                            border-radius: 12px;
+                            background: #F1F3FC;
+
+                            @include mobile {
+                                flex-direction: column;
+                                padding: 16px;
+                            }
+
+                            .cmp-teaser__content {
+                                flex-direction: column-reverse;
+                                padding-right: 32px;
+                                border-right: 1px solid #DEDCDD;
+                                gap: 13px;
+
+                                @include mobile {
+                                    border-right: 0;
+                                    border-bottom: 1px solid #DEDCDD;
+                                    padding-right: 0;
+                                    padding-bottom: 16px;
+                                }
+
+                                .cmp-teaser__description {
+                                    display: flex;
+                                    justify-content: space-between;
+
+                                    @include mobile {
+                                        gap: 4px;
+                                        flex-direction: column;
+                                    }
+
+                                    p {
+                                        font-family: $gotham-pro;
+
+                                        &:first-child {
+                                            color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+
+                                            font-size: rem(16px);
+                                            font-weight: map-get($font-weights, medium);
+                                            line-height: 18.56px;
+                                            /* 18.56px */
+                                        }
+
+                                        &:last-child {
+                                            color: var(--Grays-Black, #221F20);
+                                            font-size: rem(12px);
+                                            font-weight: map-get($font-weights, bold);
+                                            line-height: 16px;
+                                            /* 133.333% */
+                                            letter-spacing: -0.1px;
+                                        }
+                                    }
+                                }
+
+                                .cmp-teaser__pretitle {
+                                    color: #4D4B4C;
+                                    font-family: $gotham-pro;
+                                    font-size: rem(14px);
+                                    font-style: normal;
+                                    font-weight: map-get($font-weights, regular);
+                                    line-height: 19.6px;
+                                    /* 19.6px */
+                                    letter-spacing: -0.2px;
+                                }
+                            }
+
+                            .cmp-teaser__picture-wrap {
+                                padding-left: 32px;
+                                width: 35%;
+                                display: flex;
+                                align-items: center;
+
+                                @include mobile {
+                                    width: 100%;
+
+                                    padding-left: 0;
+                                    padding-top: 16px;
+                                }
+
+                                .cmp-teaser__picture {
+                                    display: none;
+                                }
+
+                                div {
+                                    @include mobile {
+                                        display: flex;
+                                        gap: 12px;
+                                        align-items: center;
+                                    }
+
+                                    p {
+                                        color: #19417A;
+                                        font-family: $gotham-pro;
+                                        font-size: rem(12px);
+                                        font-weight: map-get($font-weights, regular);
+                                        line-height: 16px;
+                                        /* 133.333% */
+                                        letter-spacing: -0.1px;
+
+                                        @include mobile {}
+                                    }
+
+                                    p {
+                                        .equity-per {
+                                            color: #F26E10;
+                                            font-family: $gotham-pro;
+                                            font-size: rem(24px);
+                                            font-weight: map-get($font-weights, medium);
+                                            line-height: 25.92px;
+                                            padding-bottom: 12px;
+
+                                            @include mobile {
+                                                font-size: 24px;
+                                                line-height: 25.92px;
+                                                /* 25.92px */
+                                            }
+                                        }
+
+                                    }
+                                }
+
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+
+
+
+
+}
