@@ -25,29 +25,13 @@
 
 // slot-booking click 
 document.addEventListener('DOMContentLoaded', function() {
-    const slotsDivs = document.querySelectorAll('.book-slot #time')
-    slotsDivs.forEach(div => {
-        div.addEventListener('click', function() {
-            // Remove the 'selected' class from all elements
-            slotsDivs.forEach(div => {
-                div.classList.remove('select');
-            });
-
-            // Add the 'selected' class to the clicked element's parent div
-            this.classList.add('select');
-
-            // Retrieve the selected gender
-            const selectedslot = this.textContent.trim().toLowerCase();
-            console.log('Selected slot:', selectedslot);
-            // Add your logic here, like updating a form field or performing other actions
-        });
-    });
+    calenderInitaializeBookTimePopup();
+    bookTimeSlotsEvent();    
+    bookCallButtonEvent();
 });
 
-
-
-// calender
-document.addEventListener('DOMContentLoaded', function () {
+/* Calender Start */
+function calenderInitaializeBookTimePopup(){
     var currentDate = new Date();
     var airDatepicker = new AirDatepicker('#caldate', {
       position({$datepicker, $target, $pointer, done}) { 
@@ -102,13 +86,34 @@ document.addEventListener('DOMContentLoaded', function () {
       minDate: currentDate,
   });
   airDatepicker.init();
-  
-  });
-  
+}
+/* Calender End */
 
-  
-//book a call btn popup
-document.addEventListener('DOMContentLoaded', function() {
+/* Book Time Slots Start */
+function bookTimeSlotsEvent(){
+    const bookTimeSlots = document.querySelectorAll('.book-slot .bookTime');
+    bookTimeSlots.forEach(function(div) {
+        div.addEventListener('click', function() {
+            /* Remove the 'selected' class from all elements */
+            bookTimeSlots.forEach(function(div) {
+                div.classList.remove('select');
+            });
+            
+            /* Add select to clicked slot */
+            this.classList.add('select');
+
+            /* Enable Book Call Button */
+            var bookCallButton = document.querySelector('.askexpert-open #book-now-btn');
+            if(bookCallButton.disabled){
+                bookCallButton.disabled = false;
+            }
+        });
+    });
+}
+/* Book Time Slots End */
+
+/* book a call btn popup Start */
+function bookCallButtonEvent(){
     const getcallBtn = document.getElementById('book-now-btn');
     const closeThankYouBtn = document.getElementById('close-thank-you');
     const thankYouPopup = document.querySelector('.popup-thankyou');
@@ -127,4 +132,5 @@ document.addEventListener('DOMContentLoaded', function() {
         thankYouPopup.style.display = 'none';
         document.body.style.overflow = 'auto';
     });
-});
+}
+/* book a call btn popup End */ 

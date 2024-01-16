@@ -73,6 +73,33 @@
                             </column>
                         </items>
                     </analytics>
+                    <sitemapSeo
+                        cq:showOnCreate="{Boolean}true"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Sitemap SEO"
+                        sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                        overflow="inherit">
+                        <items jcr:primaryType="nt:unstructured">
+                            <column
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <priority
+                                        jcr:primaryType="nt:unstructured"
+                                        jcr:title="Priority"
+                                        sling:resourceType="granite/ui/components/foundation/form/textfield"
+                                        fieldLabel="priority"
+                                        name="./priority"/>
+                                    <sitefrequency
+                                        jcr:primaryType="nt:unstructured"
+                                        jcr:title="Site Frequency"
+                                        sling:resourceType="granite/ui/components/foundation/form/textfield"
+                                        fieldLabel="frequency"
+                                        name="./freq"/>
+                                </items>
+                            </column>
+                        </items>
+                    </sitemapSeo>
                 </items>
             </tabs>
         </items>
