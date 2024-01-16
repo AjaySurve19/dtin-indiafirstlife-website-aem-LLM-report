@@ -1,0 +1,80 @@
+/* Biz JS */
+var req = {}; 
+export function generateLeadCreationRequest() {
+    var inputFieldsWithDataAttributes = document.querySelectorAll('.getcallback-tab-section [data-key]');
+
+    inputFieldsWithDataAttributes.forEach(function (input) {
+
+        var dataKey = input.getAttribute('data-key');
+        if (input.value || input.innerText) {
+            var inputValue = input.value ? input.value : input.innerText;
+            if (dataKey && inputValue) {
+                if(dataKey == "fullname"){
+                    splitFullName(inputValue);
+                }else{
+                    req[dataKey] = inputValue;
+                }
+            }
+            
+        }
+
+    });
+
+    req.source = "Portal",
+    req.middlename = req.middlename ? req.middlename : "",
+    req.lastname = req.lastname ? req.lastname : "",
+    req.income = 20000,
+    req.AnnualSavingsRequiredforCRM = "",
+    req.applicationno = "",
+    req.benefitoptions = "",
+    req.city = "Chennai",
+    req.DeductionUnder80C = "",
+    req.DND = true,
+    req.isCustomerOnPortal = false,
+    req.IsHNI = false,
+    req.IsNRI = false,
+    req.leadForm = "",
+    req.NetGapinRetirementCorpus = "",
+    req.Newsletter = true,
+    req.paymentfrequency = "",
+    req.pincode = "",
+    req.premium = "",
+    req.premiumfrequency = "",
+    req.productname = "",
+    req.quoteid = "",
+    req.rapidLeadId = "",
+    req.staffDetails = "",
+    req.state = "",
+    req.sumAssuredAmount = "",
+    req.utm_campaign = "",
+    req.utm_content = "",
+    req.utm_medium = "",
+    req.VisitorID = ""
+    return req;
+}
+
+export function updateGenerateLeadCreationRequest(requestData , bookCallData){
+    var bookDate = bookCallData.target.closest(".popup-content").querySelector(".pick-date .datecal").value;
+    var timeSlot = bookCallData.target.closest(".popup-content").querySelector(".book-slot .select").getAttribute("placeholder");
+    
+    requestData.comment = requestData.comment + " " + bookDate + " " + timeSlot;
+
+    return requestData;
+}
+
+function splitFullName(fullName) {
+    const nameArray = fullName.split(' ');
+    const lengthNameArray = nameArray.length;
+ 
+    if (lengthNameArray == 1) {
+      req.firstname = nameArray[0];
+    } else if (lengthNameArray == 2) {
+        req.firstname = nameArray[0];
+        req.lastname = nameArray[1];
+    } else {
+        req.firstname = nameArray[0];
+        req.middlename = nameArray.slice(1, lengthNameArray - 1).join(' ');
+        req.lastname = nameArray[lengthNameArray - 1];
+    }
+  
+  }
