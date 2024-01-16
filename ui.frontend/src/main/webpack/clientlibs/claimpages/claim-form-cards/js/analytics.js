@@ -2,7 +2,7 @@ import { tabInteraction } from '../../../analytics/js/data-layer';
 import { filterAppy } from '../../../analytics/js/data-layer';
 import { inputfieldInteraction } from '../../../analytics/js/data-layer';
 import { internalSearch } from '../../../analytics/js/data-layer';
-// import { ctaInteraction } from '../../../analytics/js/data-layer';
+import { ctaInteraction } from '../../../analytics/js/data-layer';
 
 //Download Claim Tab Analytics Start
 
@@ -82,23 +82,24 @@ try{
 
 //Download Claim Search Button Analytics End
 
-// //Download Claim Card Analytics Start
+//Download Claim Card Analytics Start
+export function cardAnalyticsCall(){
+    try{
+        var downloadClaimCard = document.querySelectorAll('.claim_card_container .card_row_wrapper .card_wrapper a');
+        downloadClaimCard.forEach(function(element){
+            element.addEventListener('click', function(e){
+                if(e.target.value != ''){
+                    var ctaText = "download documents";
+                    var ctaTitle = e.currentTarget.innerText.trim();
+                    var componentName = "download claim form";
+                    var productId='';
+                    ctaInteraction(ctaText,ctaTitle,componentName,productId);
+                }
+            });
+        });
+    } catch(error){
+        console.log('Element not found', error);
+    }
+}
 
-// try{
-//     var downloadClaimCard = document.querySelectorAll('.claim_card_container .card_row_wrapper .card_wrapper a');
-//     downloadClaimCard.forEach(function(element){
-//         element.addEventListener('click', function(e){
-//             if(e.target.value != ''){
-//                 var ctaText = "download documents";
-//                 var ctaTitle = e.currentTarget.innerText.trim();
-//                 var componentName = "download claim form";
-//                 var productId='';
-//                 ctaInteraction(ctaText,ctaTitle,componentName,productId);
-//             }
-//         });
-//     });
-// } catch(error){
-//     console.log('Element not found', error);
-// }
-
-// //Download Claim Card Analytics End
+//Download Claim Card Analytics End
