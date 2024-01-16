@@ -46,6 +46,10 @@
                     align-self: stretch;
                     background: var(--Grays-White, #FFF);
                     // margin-bottom: 32px;
+                    @include mobile{
+                        overflow-x: scroll;
+                        flex-wrap: nowrap;
+                    }
 
                     .cmp-tabs__tab {
                         display: flex;
@@ -62,6 +66,7 @@
 
                         @include mobile {
                             padding: 20px 16px;
+                            flex: none;
                         }
                     }
 
@@ -79,6 +84,7 @@
                             font-size: rem(20px);
                             font-weight: map-get($font-weights, medium);
                             line-height: 23.2px;
+                            border-radius: unset;
 
                             /* 23.2px */
                             @include mobile {
