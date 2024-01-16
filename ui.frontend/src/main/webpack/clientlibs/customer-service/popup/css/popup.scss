@@ -18,7 +18,8 @@
     .ask-popup {
         .popup-content {
             position: absolute;
-            width: 31.7%;
+            max-width: 486px;
+            width: 100%;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
@@ -33,6 +34,7 @@
             border-radius: 16px;
 
             @include mobile {
+                max-width: unset;
                 width: 100%;
                 border-bottom-right-radius: 0px;
                 border-bottom-left-radius: 0px;
@@ -42,7 +44,33 @@
                 top: unset;
                 bottom: 0%;
                 left: 0%;
+                border-radius: 24px;
             }
+          
+                .mobtab-img-wrapper{
+                 
+                  
+                    @include mobile{
+                        display: block;
+                       
+                    }
+                .popup-mob-img{
+                    height: 4px;
+                    width: 24px;
+                    display: none;
+
+                    @include mobile{
+                        display: block;
+                        margin: auto;
+                        margin-bottom: 38px;
+                        margin-top: 22px;
+                       
+                    }
+
+                }
+
+            }
+          
 
             .askTitle-cross {
                 display: flex;
@@ -55,6 +83,14 @@
                     align-items: center;
                     gap: 16px;
 
+
+                    img{
+                        @include mobile{
+                            width: 40px;
+                            height: 40px;
+                        }
+                    }
+
                     h3 {
                         color: var(--Grays-Black, #221F20);
                         font-family: $gotham-pro;
@@ -65,17 +101,29 @@
                         letter-spacing: -0.48px;
                     }
                 }
+                .popup-wrapper{
+                    @include mobile{
+                        display: none;
+                    }
+                    .close-popup-icon{
+
+                    }
+                }
             }
 
             p {
                 color: var(--Grays-Black, #221F20);
-                font-family: Gotham Pro;
+                font-family: $gotham-pro;
                 font-size: rem(14px);
                 font-style: normal;
                 font-weight: 400;
                 line-height: 19.6px;
                 letter-spacing: -0.2px;
-                margin-bottom: 16px;
+                margin-bottom: 32px;
+                @include mobile{
+                    margin-bottom: 0px;
+                    margin-bottom: 24px;
+                }
             }
 
             form {
@@ -84,12 +132,13 @@
 
                 input {
                     display: flex;
-                    padding: 10px 12px;
+                    padding: 14px 12px;
                     align-items: center;
                     gap: 8px;
                     border-radius: 8px;
                     border: 1px solid var(--Grays-Gray-100, #DEDCDD);
                     background: var(--Grays-White, #FFF);
+                    height: 44px;
 
                     &::placeholder {
                         color: var(--Grays-Black, #221F20);
@@ -154,7 +203,7 @@
                             right: 2%;
                             width: 24px;
                             height: 24px;
-                            top: 6px;
+                            top: 9px;
                         }
 
                         input.datecal {
@@ -167,6 +216,7 @@
                             line-height: 16.24px;
                             letter-spacing: -0.2px;
                             cursor: pointer;
+                            height: 44px;
 
                             &::placeholder {
                                 font-size: 15px;
@@ -184,12 +234,24 @@
                     margin-bottom: 16px;
 
                     input {
-                        width: 48%;
+                        max-width: 211px;
+                        width: 100%;
+                        padding:14px 12px;
+                        height: 44px;
+                        font-size: rem(14px);
+                        line-height: 16.24px;
+                        letter-spacing: -0.2px;
+
+
                         text-align: center;
                         cursor: pointer;
 
+
                         @include mobile {
-                            width: 46.3%;
+                            max-width: 155px;
+                            width: 100%;
+
+                            
                         }
                     }
 
