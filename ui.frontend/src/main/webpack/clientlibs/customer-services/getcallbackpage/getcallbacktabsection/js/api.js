@@ -1,0 +1,53 @@
+import { generateLeadCreationRequest , updateGenerateLeadCreationRequest } from "../js/biz"
+import { openThankYouPopup } from "../js/getcallbacktab"
+
+/* Tocken API Call Start */
+
+export function callTokenizationApiIFLI(bookCallData) {
+    let apiUrl = apiConfig.tokenization;
+    var data = "grant_type=client_credentials";
+
+    var xhr = new XMLHttpRequest();
+
+    xhr.addEventListener("readystatechange", function () {
+        if (this.readyState === 4) {
+            var access_token = JSON.parse(this.responseText).access_token;
+            getLeadCreationApi(access_token , bookCallData);
+        }
+    });
+
+    xhr.open("POST", apiUrl);
+    xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
+    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+
+    xhr.send(data);
+}
+
+/* Token API Call End */
+
+
+/* Lead Creation API Call */
+function getLeadCreationApi(access_token , bookCallData) {
+
+    var requestData = generateLeadCreationRequest();
+    if(bookCallData){
+        requestData = updateGenerateLeadCreationRequest(requestData , bookCallData);
+    }
+    var requestJson = {
+        "requestJson": requestData,
+        "headerJson": {
+            "Authorization": "Bearer " + access_token
+        }
+    }
+
+    let apiUrl = apiConfig.leadCreation
+    callPostAPI(apiUrl, requestJson).then(function (resp) {
+        if (resp.statusCode == 200 && resp.responseJson.IsSuccess == true) {
+            openThankYouPopup();
+        }else{
+            console.log("Something went Wrong...");
+        }
+    }).catch(function (err) {
+        console.error(err);
+    });
+}

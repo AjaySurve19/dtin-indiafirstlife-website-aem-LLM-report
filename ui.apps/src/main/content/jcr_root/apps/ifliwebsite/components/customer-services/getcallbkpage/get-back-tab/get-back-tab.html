@@ -151,7 +151,7 @@
                         <sly data-sly-test="${item.name=='gendermulti'}">
                             <sly data-sly-list.card="${item.children}">
                                 <sly data-sly-test="${cardList.count==1}">
-                                    <p class="selectedText " data-key="${properties.reasonforcalldatakey}"> ${card.genderdropdownlabel}</p>
+                                    <p class="selectedText" data-key="${properties.genderdatakey}"> ${card.genderdropdownlabel}</p>
                                 </sly>
                             </sly>
                         </sly>
@@ -160,8 +160,7 @@
                         <sly data-sly-list.item="${resource.children}">
                             <sly data-sly-test="${item.name=='gendermulti'}">
                                 <sly data-sly-list.card="${item.children}">
-                                    <li data-value="english"><a>${card.genderdropdownvalue}</a></li>
-                                    <li data-value="hindi"><a>Female</a></li>
+                                    <li data-value="${card.genderdropdownvalue}"><a>${card.genderdropdownlabel}</a></li>
                                 </sly>
                             </sly>
                         </sly>
@@ -190,7 +189,7 @@
                             <sly data-sly-list.card="${item.children}">
                                 <sly data-sly-test="${cardList.count==1}"> -->
 
-                                    <p class="selectedText ">${properties.reasonlabeldefault}</p>
+                                    <p class="selectedText " data-key="${properties.reasonforcalldatakey}">${properties.reasonlabeldefault}</p>
                                 <!-- </sly>
                             </sly>
                         </sly>
@@ -199,7 +198,7 @@
                         <sly data-sly-list.item="${resource.children}">
                             <sly data-sly-test="${item.name=='reasonforcallmulti'}">
                                 <sly data-sly-list.card="${item.children}">
-                                    <li data-value="${card.genderdropdownvalue}"><a>${card.reasondropdownvalue}</a></li>
+                                    <li data-value="${card.resonlabel}"><a>${card.reasondropdownvalue}</a></li>
 
 
                                 </sly>
