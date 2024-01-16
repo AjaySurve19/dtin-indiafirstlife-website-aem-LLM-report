@@ -67,6 +67,7 @@ const commonComponents = {
   UnclaimedAmountPolicy: SOURCE_ROOT + '/clientlibs/UnclaimedAmountPolicy/main.ts',
   ceoprofile : SOURCE_ROOT + '/clientlibs/invetment/ceo-profile/main.ts',
   faqcards : SOURCE_ROOT + '/clientlibs/invetment/faq-cards/main.ts',
+  careersCards: SOURCE_ROOT + '/clientlibs/aboutUs/careersCards/main.ts',
 
 }
 

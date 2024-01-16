@@ -138,6 +138,7 @@ const cliArray = [
   { name: 'UnclaimedAmountPolicy', module: 'UnclaimedAmountPolicy' },
   { name: 'ceoprofile', module: 'Investment' },
   { name: 'faqcards', module: 'Investment' },
+  { name: 'careersCards', module:'aboutus'},
 ]
 
 const libsArr = []
