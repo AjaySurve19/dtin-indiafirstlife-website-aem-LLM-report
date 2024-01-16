@@ -829,6 +829,11 @@
 
         .cmp-container {
             gap: 24px;
+            align-items: flex-start;
         }
     }
+}
+
+.banner .banner__right .video-card .cmp-teaser .cmp-teaser__picture-wrap {
+    width: 100%;
 }

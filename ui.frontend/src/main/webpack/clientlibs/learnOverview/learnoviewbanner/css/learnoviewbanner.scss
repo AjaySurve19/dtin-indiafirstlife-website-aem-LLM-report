@@ -232,11 +232,14 @@
 
         .image {
           .cmp-image {
+            text-align: right;
+
             img {
               max-width: 712px;
-              width: 100%;
+              // width: 100%;
               // max-height: 572px;
               max-height: 450px;
+              object-fit: contain;
               height: 100%;
 
               @include tab {
@@ -347,65 +350,71 @@
         }
       }
 
-      .button-container{
-        .cmp-container{
+      .button-container {
+        .cmp-container {
           display: flex;
-          gap: 24px;  
-          @include mobile{
+          gap: 24px;
+
+          @include mobile {
             gap: 16px;
             flex-direction: column;
           }
-          .button-whitebg{
-            .cmp-button{
-                border-radius: 100px;
-                border: 0.4px solid  #757172;
-                color: #1C2945;
-                padding: 14.5px 24px;
-                background: none;
-                @include mobile{
-                  max-width: unset;
-                  width: 100%;
-                }
-                .cmp-button__text{
-                  font-family: $gotham-pro; 
-                  font-size: rem(16px);
-                  font-weight: map-get($font-weights, medium);
-                  line-height: 18.56px; 
-                }
-              }
-          }
-           
-          .button-bluebg{
-              background: #19417A;
-              max-width: 239px;
-              width: 100%;
+
+          .button-whitebg {
+            .cmp-button {
               border-radius: 100px;
-              border: none;
+              border: 0.4px solid #757172;
+              color: #1C2945;
               padding: 14.5px 24px;
-              text-align: center;
-              display: flex;
-              justify-content: center;
-              align-items: center;
-              @include mobile{
+              background: none;
+
+              @include mobile {
                 max-width: unset;
                 width: 100%;
               }
-            .cmp-button{
-              background: none;
-              border: none;
-              color: #FFF;
-              
-              
-              .cmp-button__text{
+
+              .cmp-button__text {
                 font-family: $gotham-pro;
                 font-size: rem(16px);
                 font-weight: map-get($font-weights, medium);
-                line-height: 18.56px; 
+                line-height: 18.56px;
+              }
+            }
+          }
+
+          .button-bluebg {
+            background: #19417A;
+            max-width: 239px;
+            width: 100%;
+            border-radius: 100px;
+            border: none;
+            padding: 14.5px 24px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            @include mobile {
+              max-width: unset;
+              width: 100%;
+            }
+
+            .cmp-button {
+              background: none;
+              border: none;
+              color: #FFF;
+
+
+              .cmp-button__text {
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 18.56px;
               }
             }
           }
         }
-        
+
       }
 
       .learnosearchcmp {

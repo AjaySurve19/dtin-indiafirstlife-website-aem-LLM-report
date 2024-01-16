@@ -40,7 +40,7 @@
             >.cmp-container {
                 display: flex;
                 flex-direction: column;
-                gap: 109px;
+                gap: 60px;
 
                 @include tab {
                     gap: 32px;
@@ -152,6 +152,14 @@
                                             }
                                         }
                                     }
+
+                                    .cmp-teaser__image {
+                                        display: none;
+                                    }
+                                }
+
+                                .cmp-teaser__image {
+                                    display: none;
                                 }
                             }
                         }
@@ -205,7 +213,7 @@
 
                         .slick-prev {
                             position: absolute;
-                            top: -54px;
+                            top: -45px;
                             left: 79%;
 
                             @include tab {
@@ -226,7 +234,7 @@
 
                         .slick-next {
                             position: absolute;
-                            top: -54px;
+                            top: -45px;
                             right: 39px;
 
                             &:before {

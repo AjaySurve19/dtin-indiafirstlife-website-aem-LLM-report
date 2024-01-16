@@ -24,7 +24,7 @@
     &__left {
         width: 42.7%;
 
-        @include tab{
+        @include tab {
             width: 100%;
         }
 
@@ -59,7 +59,7 @@
                 .cmp-title {
                     .cmp-title__text {
 
-                        @include tab{
+                        @include tab {
                             margin-bottom: 0px;
                         }
 
@@ -161,14 +161,18 @@
                 @include mobile {
                     gap: 24px;
                 }
+                h5{
+                    display: none;
+                }
             }
         }
     }
 
     &__right {
         width: 58%;
+        height: 480px;
 
-        @include tab{
+        @include tab {
             display: none;
         }
 
