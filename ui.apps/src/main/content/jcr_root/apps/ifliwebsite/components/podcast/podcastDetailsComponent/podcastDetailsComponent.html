@@ -2,10 +2,26 @@
 
     <div class="podcast_details-title">
         <h2>${pageProperties.podcastepisode}</h2>
+        <sly data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}">
+        </sly>
     </div>
+
+
 
     <div class="podcast_details-flex">
         <div class="podcast_details-leftContainer">
+            <div class="podcast_titleDesc">
+                <p class="podcast_title">${pageProperties.podcasttitle}</p>
+            </div>
+            <ul class="podcast-info">   
+                <li class="info-list">${pageProperties.poddesc}</li>
+                <li class="info-list">•  ${'dd MMM yyy' @ format=pageProperties.podcastdate } </li>
+                <li class="info-list">• 397 Views</li>
+            </ul>
+            <sly
+                data-sly-resource="${'podcast' @resourceType='/apps/ifliwebsite/components/container',decorationTagName='div'}">
+            </sly>
+
             <div class="podcast_thumbnail">
                 <!-- <img src="/content/dam/ifliwebsite/product-images/podcast-thumbnail.png" alt="podcast thumbnail"> -->
                 <picture>
@@ -20,7 +36,8 @@
                 </div>
                 <div class="play-pause-btn" id="playPause">
                     <img class="play" src="/content/dam/ifliwebsite/product-images/play-button.svg" alt="play-button">
-                    <img class="pause" src="/content/dam/ifliwebsite/product-images/pause-button.svg" alt="pause-button">
+                    <img class="pause" src="/content/dam/ifliwebsite/product-images/pause-button.svg"
+                        alt="pause-button">
                 </div>
 
                 <div class="controls">
@@ -47,17 +64,14 @@
                 </div>
 
                 <audio crossorigin id="audioPlayer">
-                    <source src="${pageProperties.podcastaudio}"
-                        type="audio/mpeg">
+                    <source src="${pageProperties.podcastaudio}" type="audio/mpeg">
                 </audio>
             </div>
-            <div class="podcast_titleDesc">
+            <!-- <div class="podcast_titleDesc">
                 <p class="podcast_title">${pageProperties.podcasttitle}</p>
                 <p class="podcast_Desc">${pageProperties.poddesc}</p>
-            </div>
-            <sly
-                data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/container'}">
-            </sly>
+            </div> -->
+
         </div>
         <div class="podcast_details-rightContainer">
             <div class="podcast_details-right_title">

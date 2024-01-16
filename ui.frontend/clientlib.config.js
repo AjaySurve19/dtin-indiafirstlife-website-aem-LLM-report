@@ -136,6 +136,9 @@ const cliArray = [
   { name: 'learnoviewbannerfilterorange', module: 'learnOverview' },
   { name: 'UnclaimedAmount', module: 'UnclaimedAmount' },
   { name: 'UnclaimedAmountPolicy', module: 'UnclaimedAmountPolicy' },
+  { name: 'ceoprofile', module: 'Investment' },
+  { name: 'faqcards', module: 'Investment' },
+  { name: 'careersCards', module:'aboutus'},
 ]
 
 const libsArr = []
