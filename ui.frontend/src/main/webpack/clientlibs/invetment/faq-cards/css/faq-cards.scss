@@ -6,12 +6,14 @@
     .cmp-tabs {
         .cmp-tabs__tabpanel {
             .faq-component {
-                @include mobile{
+                @include mobile {
                     margin-bottom: 0;
                 }
+
                 .cmp-tabs {
                     gap: 60px;
-                    @include mobile{
+
+                    @include mobile {
                         gap: 24px;
                     }
 
@@ -23,7 +25,7 @@
                 .cmp-tabs__tab {
 
 
-                    border-radius: unset !important;
+                    // border-radius: unset !important;
 
                     @include mobile {
                         padding: 20px 16px;
@@ -31,14 +33,19 @@
 
                 }
 
-                .cmp-tabs__tab--active {
-                    background: unset !important;
-                    border-bottom: unset !important;
-                }
+                // .cmp-tabs__tab--active {
+                //     background: unset !important;
+                //     border-bottom: unset !important;
+                //     font-size: rem(20px);
+                //     font-weight: map-get($font-weights, medium);
+                //     line-height: 23.2px;
+                //     /* 23.2px */
+                // }
 
                 .faq-cards {
                     .teaser-with-picture-tag {
                         margin-bottom: 8px;
+
                         @include mobile {
                             padding-top: 0;
                             padding-left: 0;
@@ -71,7 +78,8 @@
                                 .cmp-teaser__description {
                                     display: flex;
                                     justify-content: space-between;
-                                    @include mobile{
+
+                                    @include mobile {
                                         gap: 4px;
                                         flex-direction: column;
                                     }
@@ -143,9 +151,8 @@
                                         line-height: 16px;
                                         /* 133.333% */
                                         letter-spacing: -0.1px;
-                                        @include mobile{
 
-                                        }
+                                        @include mobile {}
                                     }
 
                                     p {
