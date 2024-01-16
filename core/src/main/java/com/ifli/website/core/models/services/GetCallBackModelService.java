@@ -23,4 +23,11 @@ public interface GetCallBackModelService {
     String getFeedbackcheckboxtxt();
     String getGetbackbtn();
     String getBookslotbtn();
+
+    String getCalenderdatakey();
+    String getFetchbtnkey();
+    String getReasondatakey();
+    String getPolicynodatakey();
+    String getBtndatakey();
+    String getBooktimedatakey();
 }
