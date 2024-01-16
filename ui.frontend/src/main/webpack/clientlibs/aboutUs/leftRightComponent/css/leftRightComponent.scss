@@ -159,6 +159,13 @@
                 line-height: 20.72px;
                 letter-spacing: -0.3px;
               }
+              .cmp-button{
+                span{
+                  font-weight: map-get($font-weights, medium);
+
+                }
+
+              }
             }
           }
 
