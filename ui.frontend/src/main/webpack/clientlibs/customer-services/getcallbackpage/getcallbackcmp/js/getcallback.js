@@ -168,11 +168,28 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 //get a call back btn popup
+// document.addEventListener('DOMContentLoaded', function () {
+//   const getcallBtn = document.getElementById('getcallbtn');
+//   const closeThankYouBtn = document.querySelectorAll('.cross-img-popup');
+//   const thankYouPopup = document.querySelector('.popup-thankyou');
+
+
+//   getcallBtn.addEventListener('click', function (event) {
+//     event.preventDefault();
+
+//     thankYouPopup.style.display = 'block';
+//     document.body.style.overflow = 'hidden';
+//   });
+
+//   closeThankYouBtn.addEventListener('click', function () {
+//     thankYouPopup.style.display = 'none';
+//     document.body.style.overflow = 'auto';
+//   });
+// });
 document.addEventListener('DOMContentLoaded', function () {
   const getcallBtn = document.getElementById('getcallbtn');
-  const closeThankYouBtn = document.getElementById('close-thank-you');
+  const closeThankYouBtn = document.querySelectorAll('.cross-img-popup');
   const thankYouPopup = document.querySelector('.popup-thankyou');
-
 
   getcallBtn.addEventListener('click', function (event) {
     event.preventDefault();
@@ -181,11 +198,14 @@ document.addEventListener('DOMContentLoaded', function () {
     document.body.style.overflow = 'hidden';
   });
 
-  closeThankYouBtn.addEventListener('click', function () {
-    thankYouPopup.style.display = 'none';
-    document.body.style.overflow = 'auto';
+  closeThankYouBtn.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      thankYouPopup.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    });
   });
 });
+
 
 
 // book slot btn
