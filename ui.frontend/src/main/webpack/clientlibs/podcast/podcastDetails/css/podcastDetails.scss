@@ -16,9 +16,13 @@
 
   .podcast_details-title {
     margin-bottom: 23.85px;
+    display: flex;
+    gap: 354px;
 
     @include mobile() {
-      margin-bottom: 16px;
+      margin-bottom: 8px;
+      gap: 0px;
+      justify-content: space-between;
     }
 
     h2 {
@@ -39,6 +43,7 @@
     display: flex;
     align-items: flex-start;
     gap: 24px;
+    padding-top: 40px;
 
     @include tab{
       flex-direction: column;
@@ -49,6 +54,7 @@
       flex-direction: column;
       align-items: center;
       gap: 0;
+      padding-top: 16px;
     }
 
     .podcast_details-leftContainer {
@@ -57,8 +63,8 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 24px;
-
+    
+     
       @include tab{
         max-width: none;
       }
@@ -68,11 +74,104 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 16px;
-        padding-bottom: 32px;
+        gap: 0px;
+        padding-bottom: 24px;
         border-bottom: 1px solid #dedcdd;
       }
+      .podcast_titleDesc {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+
+        .podcast_title {
+          color: #221f20;
+          font-family: $gotham-pro;
+          font-size: rem(16px);
+          font-weight: map-get($font-weights, medium);
+          line-height: 18.56px;
+          margin-bottom: 8px;
+
+          @include mobile() {
+            font-size: rem(14px);
+            line-height: 16.24px;
+            letter-spacing: -0.2px;
+          }
+        }
+        .podcast_Desc {
+          color: #757172;
+          font-family: $gotham-pro;
+          font-size: rem(12px);
+          font-weight: map-get($font-weights, regular);
+          line-height: 16px;
+          letter-spacing: -0.1px;
+
+          @include mobile() {
+            font-size: rem(12px);
+          }
+        }
+      }
+      .podcast-info{
+        display: flex;
+        gap: 5px;
+        margin-bottom: 16px;
+
+        .info-list{
+          color: #757172;
+          font-family: $gotham-pro;
+          font-size: rem(12px);
+          font-weight: map-get($font-weights, regular);
+          line-height: 16px;
+          letter-spacing: -0.1px;
+        }
+      }
+
+      .readmore-btn-wrapper{
+     
+        #container-486ddf4d88 {
+          margin-bottom: 24px;
+          @include mobile{
+            margin-bottom: 16px;
+          }
+          .readmore-text{
+            .cmp-text{
+              font-size: rem(12px);
+              p{
+                color: $Aubergine;
+                font-family: $gotham-pro;
+                font-size: ren(12px);
+                font-weight: map-get($font-weights, regular);
+                line-height: 16px;
+                letter-spacing: -0.1px;
+             
+        
+                  .cmp-button{
+                    background: transparent;
+                    border: none;
+                    .cmp-button__text{
+                      color: #19417A;
+                    font-family: $gotham-pro;
+                    font-size: rem(12px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 16px;
+                    letter-spacing: -0.1px;
+                    text-decoration-line: underline;
+        
+                    }
+                  }
+                
+              }
+            }
+          }
+        
+        }
+      }
+     
       .podcast_thumbnail{
+        margin-bottom: 24px;
+        @include mobile{
+          margin-bottom: 16px;
+        }
         @include tab{
           width: 100%;
         }
@@ -271,6 +370,7 @@
           font-size: rem(16px);
           font-weight: map-get($font-weights, medium);
           line-height: 18.56px;
+          margin-bottom: 8px;
 
           @include mobile() {
             font-size: rem(14px);
@@ -314,7 +414,7 @@
 
       @include mobile() {
         max-width: 100%;
-        padding-top: 32px;
+        padding-top: 24px;
       }
 
       .podcast_details-right_title h2 {
@@ -336,6 +436,11 @@
         align-items: flex-start;
         gap: 16px;
         margin-top: 16px;
+
+        @include mobile{
+          gap: 24px;
+        }
+      
 
         .podcast_card {
           display: flex;
