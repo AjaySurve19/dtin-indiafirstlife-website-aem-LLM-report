@@ -55,5 +55,14 @@
     }
 </style>
 
-
+<!-- Analytics Page Data Call Start -->
+<sly data-sly-use.data="${'com.ifli.website.core.models.AnalyticsModel'}">
+    <input type="hidden" id="name" value="${data.name}">
+    <input type="hidden" id="siteSection" value="${data.siteSection}">
+    <input type="hidden" id="pageType" value="${data.pagetype}">
+    <input type="hidden" id="siteSubSection" value="${data.siteSubSection}">
+    <input type="hidden" id="pageURL" value="${data.pageURL}">
+    <input type="hidden" id="pathName" value="${data.pathName}">
+  </sly>
+  <!-- Analytics Page Data Call End -->
 <sly data-sly-resource="${'contexthub' @ resourceType='granite/contexthub/components/contexthub'}" />
