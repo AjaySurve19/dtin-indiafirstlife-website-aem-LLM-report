@@ -31,10 +31,17 @@ if (emailElements.length > 0) {
   });
 }
 
-//tab-functionality
-
-
 document.addEventListener('DOMContentLoaded', function () {
+    tabFunctionality();
+    policyEmailKeydownEvent();
+    fetchDetailsClick();
+    calenderInitializationExistingUser();
+    getCallBackClickExistingUser();
+    bookSlot();
+});
+
+//tab-functionality
+function tabFunctionality(){
   var getCallTabs = document.querySelectorAll('.getcalltab');
   getCallTabs.forEach(function (tab) {
     tab.addEventListener('click', function (event) {
@@ -81,65 +88,64 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   });
+}
 
-
+function policyEmailKeydownEvent(){
   // Assuming you want to capture the Backspace key press within a specific element with class "my-input"
-  $('.policy-email').on('keydown', function (e) {
+  document.querySelector('.policy-email').addEventListener('keydown', function (e) {
     // Check if the key pressed is the Backspace key (key code 8)
     if (e.which === 8) {
       // Your code to handle Backspace key press
       // console.log('Backspace key pressed!');
       document.querySelector(".hidden-block").style.display = "none";
-      var fetchbutton= document.querySelector('.fetch-details-btn')
+      var fetchbutton = document.querySelector('.fetch-details-btn');
       fetchbutton.style.backgroundColor = '#19417A';
-
-
     }
   });
+}
 
-  $("#fetchdetails-btn").click(function (event) {
-
-    
- var fetchbtn= document.querySelector('.fetch-details-btn')
- fetchbtn.style.backgroundColor = '#DEDCDD';
- // Activate only the first radio button and uncheck others in the same group
- var radioButtons = document.querySelectorAll('[name="choice1"]');
- radioButtons[0].checked = true;
-
- for (var i = 1; i < radioButtons.length; i++) {
-   radioButtons[i].checked = false;
- }
+function fetchDetailsClick(){
+  document.getElementById("fetchdetails-btn").addEventListener('click', function (event) {
+    var fetchbtn = document.querySelector('.fetch-details-btn');
+    fetchbtn.style.backgroundColor = '#DEDCDD';
+  
+    // Activate only the first radio button and uncheck others in the same group
+    var radioButtons = document.querySelectorAll('[name="choice1"]');
+    radioButtons[0].checked = true;
+  
+    for (var i = 1; i < radioButtons.length; i++) {
+      radioButtons[i].checked = false;
+    }
+  
     var form = $(this).parent();
     //console.log(form)
     // var formvaldation = isFormValid(form);
-    //find parent
-    var mainparent = $(this).closest(".getcallback-container");
-
-    //find inputs that are not hidden
-    var visibleInput = mainparent.find(".email-bdate-btn-wrapper .input_wrapper .policy-email:not(.dsp-none)");
-    console.log(visibleInput)
-
-    var formvaldation = isFormValid(form);
-    if (formvaldation) {
-
+    // Find parent
+    var mainparent = this.closest(".getcallback-container");
+  
+    // Find inputs that are not hidden
+    var visibleInput = mainparent.querySelectorAll(".email-bdate-btn-wrapper .input_wrapper .policy-email:not(.dsp-none)");
+    console.log(visibleInput);
+  
+    var formvalidation = isFormValid(form);
+  
+    if (formvalidation) {
       document.querySelector(".hidden-block").style.display = "block";
-    }
-    else {
-      form.find(".email-date-wrapper input").each(function () {
-        if (this.classList.contains("dsp-none") && this.classList.contains("error-active")) {
-          this.classList.remove("error-active")
+    } else {
+      form.querySelectorAll(".email-date-wrapper input").forEach(function (input) {
+        if (input.classList.contains("dsp-none") && input.classList.contains("error-active")) {
+          input.classList.remove("error-active");
         } else {
-          this.classList.add("error-active")
+          input.classList.add("error-active");
         }
       });
       document.querySelector(".hidden-block").style.display = "none";
     }
-  })
-});
-
+  });
+}
 
 // calender
-document.addEventListener('DOMContentLoaded', function () {
+function calenderInitializationExistingUser(){
   var currentDate = new Date();
   var airDatepicker = new AirDatepicker('#cal-inp', {
     position({ $datepicker, $target, $pointer, done }) {
@@ -195,29 +201,11 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   airDatepicker.init();
 
-});
+}
 
 
 //get a call back btn popup
-document.addEventListener('DOMContentLoaded', function () {
-  const getcallBtn = document.getElementById('getcallbtn');
-  const closeThankYouBtn = document.querySelectorAll('.cross-img-popup');
-  const thankYouPopup = document.querySelector('.popup-thankyou');
-
-
-  getcallBtn.addEventListener('click', function (event) {
-    event.preventDefault();
-
-    thankYouPopup.style.display = 'block';
-    document.body.style.overflow = 'hidden';
-  });
-
-  closeThankYouBtn.addEventListener('click', function () {
-    thankYouPopup.style.display = 'none';
-    document.body.style.overflow = 'auto';
-  });
-});
-document.addEventListener('DOMContentLoaded', function () {
+function getCallBackClickExistingUser(){
   const getcallBtn = document.getElementById('getcallbtn');
   const closeThankYouBtn = document.querySelectorAll('.cross-img-popup');
   const thankYouPopup = document.querySelector('.popup-thankyou');
@@ -235,37 +223,39 @@ document.addEventListener('DOMContentLoaded', function () {
       document.body.style.overflow = 'auto';
     });
   });
-});
-
+}
 
 
 // book slot btn
-const popup = document.getElementById('askopenpopup');
-const closeBtn = document.getElementById('askclosepopup');
-const timeSlotBtn = document.querySelector('#bookslotbtn');
-
-timeSlotBtn.addEventListener('click', function (event) {
-  event.preventDefault(); // Prevent the default form submission behavior
-  var form = $(event.target).closest('.getcallback-tab-section');
-
-  var formValidation = isFormValid(form);
-  if (formValidation) {
-    popup.style.display = 'block';
-    document.body.style.overflow = 'hidden'
-  } // Disable scrolling
-});
-
-closeBtn.addEventListener('click', function () {
-  popup.style.display = 'none';
-  document.body.style.overflow = 'auto'; // Enable scrolling
-});
-
-popup.addEventListener('click', function (event) {
-  if (event.target === popup) {
+function bookSlot(){
+  const popup = document.getElementById('askopenpopup');
+  const closeBtn = document.getElementById('askclosepopup');
+  const timeSlotBtn = document.querySelector('#bookslotbtn');
+  
+  timeSlotBtn.addEventListener('click', function (event) {
+    event.preventDefault(); // Prevent the default form submission behavior
+    var form = $(event.target).closest('.getcallback-tab-section');
+  
+    var formValidation = isFormValid(form);
+    if (formValidation) {
+      popup.style.display = 'block';
+      document.body.style.overflow = 'hidden'
+    } // Disable scrolling
+  });
+  
+  closeBtn.addEventListener('click', function () {
     popup.style.display = 'none';
     document.body.style.overflow = 'auto'; // Enable scrolling
-  }
-});
+  });
+  
+  popup.addEventListener('click', function (event) {
+    if (event.target === popup) {
+      popup.style.display = 'none';
+      document.body.style.overflow = 'auto'; // Enable scrolling
+    }
+  });
+}
+
 
 
 
