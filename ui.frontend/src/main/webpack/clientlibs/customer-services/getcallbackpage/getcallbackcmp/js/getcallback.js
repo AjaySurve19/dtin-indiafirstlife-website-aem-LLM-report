@@ -39,11 +39,28 @@ document.addEventListener('DOMContentLoaded', function () {
   getCallTabs.forEach(function (tab) {
     tab.addEventListener('click', function (event) {
 
+      //remove span value from inactive tabs
+      var removespanvalue =document.querySelector('.error-txt');
+      removespanvalue.innerHTML='';
+
+      //remove input value form inactive tabs
+      var removeinputvalue = document.querySelector('.policy-email');
+      removeinputvalue.value='';
+
+      //remove error class from inputs
+      removeinputvalue.classList.remove('error-active');
+
+      //remove input cross icon 
+      var removecrossicon =document.querySelector('.right-icon-place');
+      removecrossicon.style.display="none";
+
+
       //remove the active from others
       var getcalltabs = document.querySelectorAll('.getcalltab');
       getcalltabs.forEach(function (col) {
         col.style.backgroundColor = "transparent";
       });
+      
       var dataClass = event.target.getAttribute('data-class');
       event.target.style.backgroundColor = "#E4F5FC";
 
@@ -78,6 +95,15 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   $("#fetchdetails-btn").click(function (event) {
+
+    
+ // Activate only the first radio button and uncheck others in the same group
+ var radioButtons = document.querySelectorAll('[name="choice1"]');
+ radioButtons[0].checked = true;
+
+ for (var i = 1; i < radioButtons.length; i++) {
+   radioButtons[i].checked = false;
+ }
     var form = $(this).parent();
     //console.log(form)
     // var formvaldation = isFormValid(form);
