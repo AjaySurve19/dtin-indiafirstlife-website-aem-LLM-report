@@ -1,6 +1,15 @@
 import { isFormValid } from "../../../../navigationifl/header/js/validation";
+import { callTokenizationApiIFLI } from "../js/api";
 
-$(document).ready(function () {
+document.addEventListener('DOMContentLoaded', function () {
+    calenderInitialization();
+    newUserCallBackClick();
+    newUserBookCallClick();
+    closePopupEvent();
+    bookTimeEvent();
+});
+
+function calenderInitialization() {
     var currentDate = new Date();
 
     var airDatepicker = new AirDatepicker('#datecalender', {
@@ -52,51 +61,84 @@ $(document).ready(function () {
     });
 
     airDatepicker.init();
+}
 
-    $('.submit-feedback-btn').on('click', function (event) {
+function closePopupEvent() {
+    let closePopupIcon = document.getElementById('close-thank-you');
+    closePopupIcon.addEventListener('click', function () {
+        document.querySelector('.popup-thankyou').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    });
+}
+
+/* Open Thank You Pop up on Lead creation success */
+export function openThankYouPopup() {
+    document.querySelector('.popup-thankyou').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+} 
+
+function bookTimeEvent() {
+    //book time slot
+    const timeSlotBtn = document.querySelector('#boottimeslot');
+    const bookTimeSlotPopup = document.getElementById('askopenpopup');
+    const closeBookTimeSlotPopupBtn = document.getElementById('askclosepopup');    
+
+    /* New user form Book Time Button Click Start */
+    timeSlotBtn.addEventListener('click', function (event) {
+        event.preventDefault(); // Prevent the default form submission behavior
+        var form = $(event.target).closest('.getcallback-tab-section');
+
+        var formValidation = isFormValid(form);
+        if (formValidation) {
+            bookTimeSlotPopup.style.display = 'block';
+            document.body.style.overflow = 'hidden'
+        }// Disable scrolling
+    });
+    
+    /* Book Time Popup Button Click Start */
+    bookTimeSlotPopup.addEventListener('click', function (event) {
+        if (event.target === bookTimeSlotPopup) {
+            bookTimeSlotPopup.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Enable scrolling
+        }
+    });
+
+    /* Book Time Popup Close Button Click Start */
+    closeBookTimeSlotPopupBtn.addEventListener('click', function () {
+        bookTimeSlotPopup.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Enable scrolling
+    });
+
+}
+
+function newUserCallBackClick() {
+    let callBackButton = document.querySelector('.getcallback-tab-section .submit-feedback-btn')
+    callBackButton.addEventListener('click', function (event) {
         var form = $(event.target).closest('.getcallback-tab-section');
         console.log(form);
 
         var formValidation = isFormValid(form);
         if (formValidation) {
-            $('.popup-thankyou').css('display', 'block');
-            $('body').css('overflow', 'hidden');
+            callTokenizationApiIFLI();
         } else {
             console.log("Form is not valid");
         }
-    });
 
-    $('#close-thank-you').on('click', function () {
-        $('.popup-thankyou').css('display', 'none');
-        $('body').css('overflow', 'auto');
-    });
-});
+    })
+}
 
+function newUserBookCallClick() {
+    let bookCallButton = document.querySelector('.askexpert-open #book-now-btn'); 
+    bookCallButton.addEventListener('click', function (event) {
+        var form = $(event.target).closest('.getcallback-tab-section');
+        var bookCallData = event;
 
-//book time slot
-const popup = document.getElementById('askopenpopup');
-const closeBtn = document.getElementById('askclosepopup');
-const timeSlotBtn = document.querySelector('#boottimeslot');
+        var formValidation = isFormValid(form);
+        if (formValidation) {
+            callTokenizationApiIFLI(bookCallData);
+        } else {
+            console.log("Form is not valid");
+        }
 
-timeSlotBtn.addEventListener('click', function (event) {
-    event.preventDefault(); // Prevent the default form submission behavior
-    var form = $(event.target).closest('.getcallback-tab-section');
-
-    var formValidation = isFormValid(form);
-    if (formValidation) {
-      popup.style.display = 'block';
-      document.body.style.overflow = 'hidden'
-    }// Disable scrolling
-});
-
-closeBtn.addEventListener('click', function () {
-    popup.style.display = 'none';
-    document.body.style.overflow = 'auto'; // Enable scrolling
-});
-
-popup.addEventListener('click', function (event) {
-    if (event.target === popup) {
-        popup.style.display = 'none';
-        document.body.style.overflow = 'auto'; // Enable scrolling
-    }
-});
+    })
+}

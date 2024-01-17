@@ -1,3 +1,4 @@
+import { claimContinueButtonAnalytics } from "../js/analytics";
 import {setmaxlength} from "../../../navigationifl/header/js/validation";
 import {isFormValid} from "../../../navigationifl/header/js/validation";
 import { validationobj } from "../../../navigationifl/header/js/validation";
@@ -90,6 +91,7 @@ $("#trackButton").click(function (event) {
             document.querySelector(".claim-banner-form__main-container #something").classList.remove("error-active");
             sessionStorage.setItem("trackclaim", JSON.stringify(reqObj))
             trackdarapitoken();
+            claimContinueButtonAnalytics();
         } 
     } else { 
         if (document.querySelector(".track-basis .dropdown_wrap p").getAttribute("data-validation-datatype") == "defaultext") {
