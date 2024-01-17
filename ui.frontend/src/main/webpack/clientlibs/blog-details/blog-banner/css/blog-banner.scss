@@ -161,7 +161,8 @@
                 @include mobile {
                     gap: 24px;
                 }
-                h5{
+
+                h5 {
                     display: none;
                 }
             }
@@ -170,7 +171,10 @@
 
     &__right {
         width: 58%;
-        height: 480px;
+
+        @include laptop {
+            height: 480px;
+        }
 
         @include tab {
             display: none;

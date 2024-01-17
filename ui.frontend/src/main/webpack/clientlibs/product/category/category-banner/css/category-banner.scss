@@ -185,7 +185,7 @@
             width: 100%;
             text-align: right;
             max-width: 756px;
-            height: 572px;
+            // height: 572px;
 
             @include tab {
                 line-height: 24px;
@@ -203,8 +203,12 @@
                 .cmp-image__image {
                     width: 100%;
                     max-width: 712px;
-                    // max-height: 572px;
-                    max-height: 450px;
+                    max-height: 572px;
+
+                    // max-height: 450px;
+                    @include laptop {
+                        max-height: 450px;
+                    }
                 }
             }
         }
