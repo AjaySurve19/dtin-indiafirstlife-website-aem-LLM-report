@@ -278,8 +278,9 @@
             align-self: stretch;
             border-radius: 16px;
             background: var(--brand-orange-orange-50, #FFEFE4);
-            max-width: 416px;
-            min-width: 416px;
+            // max-width: 416px;
+            // min-width: 416px;
+            max-width: 33%;
             max-height: 64px;
 
             @include tab {
