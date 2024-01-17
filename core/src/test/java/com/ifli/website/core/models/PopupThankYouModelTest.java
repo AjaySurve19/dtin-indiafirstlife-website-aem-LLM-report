@@ -39,4 +39,14 @@ public class PopupThankYouModelTest {
         String actual = popupThankYouModel.getPopupdescrip();
         Assert.assertEquals("Your insights play a crucial role in helping us improve and enhance our services.", actual);
     }
+    @Test
+    void getPopupimgmobTest() {
+        String actual = popupThankYouModel.getPopupimgmob();
+        Assert.assertEquals("/content/dam/ifliwebsite/icons/mobile-line.svg", actual);
+    }
+    @Test
+    void getPopuptitleimgTest() {
+        String actual = popupThankYouModel.getPopuptitleimg();
+        Assert.assertEquals("/content/dam/ifliwebsite/icons/thankyou-click.svg", actual);
+    }
 }
