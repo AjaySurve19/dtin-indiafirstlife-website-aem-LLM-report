@@ -85,6 +85,8 @@
 
 
                     img{
+                        width: 40px;
+                        height: 40px;
                         @include mobile{
                             width: 40px;
                             height: 40px;
@@ -102,10 +104,13 @@
                     }
                 }
                 .popup-wrapper{
+                    
                     @include mobile{
                         display: none;
                     }
                     .close-popup-icon{
+                        height: 32px;
+                        width: 32px;
 
                     }
                 }

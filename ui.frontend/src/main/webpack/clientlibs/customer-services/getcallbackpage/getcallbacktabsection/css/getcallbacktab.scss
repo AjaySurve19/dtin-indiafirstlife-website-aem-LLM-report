@@ -343,6 +343,9 @@
                                 @include mobile{
                                     margin-bottom: 24px;
                                 }
+                                &::placeholder{
+                                    color: var(--Grays-Gray-500, #898587);
+                                }
 
 
                             }
