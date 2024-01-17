@@ -18,11 +18,13 @@
     margin-bottom: 23.85px;
     display: flex;
     gap: 354px;
+    align-items: center;
 
     @include mobile() {
       margin-bottom: 8px;
       gap: 0px;
       justify-content: space-between;
+      align-items: center;
     }
 
     h2 {
