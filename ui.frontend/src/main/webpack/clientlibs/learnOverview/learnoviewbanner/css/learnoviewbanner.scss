@@ -269,8 +269,6 @@
 
   .learnoview-txt-wrapper {
     .cmp-container {
-      // display: unset;
-
       .teaser {
         .cmp-teaser {
           .cmp-teaser__content {
@@ -342,9 +340,14 @@
         .cmp-container{
           display: flex;
           gap: 24px;  
+          margin-top: 74px;
+          @include tab{
+            margin-top: 24px;
+          }
           @include mobile{
             gap: 16px;
             flex-direction: column;
+            margin-top: 24px;
           }
           .button-whitebg{
             .cmp-button{
