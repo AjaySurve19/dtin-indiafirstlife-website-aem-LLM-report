@@ -88,8 +88,11 @@ document.addEventListener('DOMContentLoaded', function () {
     // Check if the key pressed is the Backspace key (key code 8)
     if (e.which === 8) {
       // Your code to handle Backspace key press
-      console.log('Backspace key pressed!');
+      // console.log('Backspace key pressed!');
       document.querySelector(".hidden-block").style.display = "none";
+      var fetchbutton= document.querySelector('.fetch-details-btn')
+      fetchbutton.style.backgroundColor = '#19417A';
+
 
     }
   });
@@ -97,6 +100,8 @@ document.addEventListener('DOMContentLoaded', function () {
   $("#fetchdetails-btn").click(function (event) {
 
     
+ var fetchbtn= document.querySelector('.fetch-details-btn')
+ fetchbtn.style.backgroundColor = '#DEDCDD';
  // Activate only the first radio button and uncheck others in the same group
  var radioButtons = document.querySelectorAll('[name="choice1"]');
  radioButtons[0].checked = true;
