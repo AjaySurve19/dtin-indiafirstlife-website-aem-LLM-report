@@ -83,7 +83,7 @@ function calenderInitaializeBookTimePopup(){
            timeFormat: 'hh:mm aa',
           firstDay: 0
       },
-      maxDate: currentDate,
+      minDate: currentDate,
   });
   airDatepicker.init();
 }

@@ -13,6 +13,7 @@
                         margin-top: 24px;
                         display: flex;
                         width: 100%;
+                        padding: 8px 0px;
                        
                     }
                   
@@ -234,6 +235,9 @@
 
 
 
+                        }
+                        .air-datepicker-global-container{
+                            z-index: 1;
                         }
                       
                        
@@ -629,6 +633,7 @@
                         }
 
                         .dropdown-content {
+                            z-index: 1;
                             .active {
                                 background: #FFEFE4;
                             }
