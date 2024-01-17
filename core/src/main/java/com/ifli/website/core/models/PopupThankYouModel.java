@@ -24,6 +24,12 @@ public class PopupThankYouModel implements PopupThankYouModelService {
     @ValueMapValue
     private String popupdescrip;
 
+    @ValueMapValue
+    private String popupimgmob;
+
+    @ValueMapValue
+    private String popuptitleimg;
+
     @Override
     public String getPopupimg() {
         return popupimg;
@@ -37,5 +43,13 @@ public class PopupThankYouModel implements PopupThankYouModelService {
     @Override
     public String getPopupdescrip() {
         return popupdescrip;
+    }
+
+    public String getPopupimgmob() {
+        return popupimgmob;
+    }
+
+    public String getPopuptitleimg() {
+        return popuptitleimg;
     }
 }
