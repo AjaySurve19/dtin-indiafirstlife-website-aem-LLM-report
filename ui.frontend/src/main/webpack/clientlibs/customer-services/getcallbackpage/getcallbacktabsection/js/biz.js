@@ -20,14 +20,14 @@ export function generateLeadCreationRequest() {
 
     });
 
-    req.source = "Portal",
+    req.source = "Website",
     req.middlename = req.middlename ? req.middlename : "",
     req.lastname = req.lastname ? req.lastname : "",
-    req.income = 20000,
+    req.income = "",
     req.AnnualSavingsRequiredforCRM = "",
     req.applicationno = "",
     req.benefitoptions = "",
-    req.city = "Chennai",
+    req.city = "",
     req.DeductionUnder80C = "",
     req.DND = true,
     req.isCustomerOnPortal = false,
