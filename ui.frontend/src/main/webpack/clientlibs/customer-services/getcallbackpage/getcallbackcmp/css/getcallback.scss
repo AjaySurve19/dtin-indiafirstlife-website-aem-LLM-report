@@ -617,8 +617,11 @@
                     line-height: 16.24px;
                     letter-spacing: -0.2px;
                     height: 44px;
+                    max-width: 444px;
+                    width: 100%;
 
                     @include mobile {
+                        max-width: unset;
                         width: 100%;
                     }
 
