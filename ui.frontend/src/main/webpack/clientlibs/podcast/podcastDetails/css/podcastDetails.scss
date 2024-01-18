@@ -141,7 +141,7 @@
               p{
                 color: $Aubergine;
                 font-family: $gotham-pro;
-                font-size: ren(12px);
+                font-size: ren(14px);
                 font-weight: map-get($font-weights, regular);
                 line-height: 16px;
                 letter-spacing: -0.1px;
@@ -154,7 +154,7 @@
                       color: #19417A;
                     font-family: $gotham-pro;
                     font-size: rem(12px);
-                    font-weight: map-get($font-weights, regular);
+                    font-weight: map-get($font-weights, medium);
                     line-height: 16px;
                     letter-spacing: -0.1px;
                     text-decoration-line: underline;

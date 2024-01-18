@@ -332,11 +332,10 @@
                     border-radius: 8px;
                     background: var(--Grays-Gray-50, #F4F3F4);
 
-
                     @include mobile {
                         margin: 0px;
-                        margin-bottom: 24px;
-
+                        margin-bottom: 16px;
+                    
 
 
                     }
@@ -766,7 +765,7 @@
                 }
 
                 .feedback-section {
-                    margin: 32px 0px;
+                    margin: 24px 0px; 
 
                     @include mobile {
 

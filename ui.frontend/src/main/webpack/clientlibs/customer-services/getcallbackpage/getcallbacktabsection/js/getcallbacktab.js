@@ -142,3 +142,35 @@ function newUserBookCallClick() {
 
     })
 }
+
+
+var imgElements = document.querySelectorAll('.getcallback-tab-section .right-icon-place');
+
+imgElements.forEach(function (imgElement) {
+  imgElement.addEventListener('click', function (event) {
+    // Clear the input value
+    imgElement.style.display = 'none';
+
+    var triggerthis = imgElement.getAttribute('data-id');
+    document.getElementById(triggerthis).value = '';
+  });
+});
+
+
+var emailElements = document.querySelectorAll(".addname-value");
+if (emailElements.length > 0) {
+  // Iterate through the NodeList and add the input event listener to each element
+  emailElements.forEach(function (emailElement) {
+    emailElement.addEventListener("input", function (event) {
+      // Check if the input has a value
+       if (emailElement.value.trim() !== '') {
+        event.target.nextElementSibling.style.display = 'block'; // Display the cross image
+        var eventId = event.target.getAttribute('id');
+        
+        event.target.nextElementSibling.setAttribute('data-id', eventId);
+      } else {
+        event.target.nextElementSibling.style.display = 'none';  // Hide the cross image
+      }
+    });
+  });
+}
