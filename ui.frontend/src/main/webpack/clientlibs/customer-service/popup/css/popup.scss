@@ -209,6 +209,7 @@
                             width: 24px;
                             height: 24px;
                             top: 9px;
+                            z-index: -1;
                         }
 
                         input.datecal {
@@ -222,6 +223,7 @@
                             letter-spacing: -0.2px;
                             cursor: pointer;
                             height: 44px;
+                            background: transparent;
 
                             &::placeholder {
                                 font-size: 15px;
