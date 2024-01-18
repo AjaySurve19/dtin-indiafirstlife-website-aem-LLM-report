@@ -4,15 +4,9 @@
 @import "../../../common/common-style/css/responsive";
 
 .left_right_section {
-  &.pd-80 {
-    .cmp-container {
-      
-
-      @include mobile() {
-        margin-top: 24px;
-      }
-    }
-  }
+ 
+   
+  
 
   &.pd-48 {
     .cmp-container {
@@ -82,6 +76,7 @@
       flex-direction: column;
       background: #fff;
       gap: 32px;
+      margin-top: 24px;
     }
 
     .left_container {

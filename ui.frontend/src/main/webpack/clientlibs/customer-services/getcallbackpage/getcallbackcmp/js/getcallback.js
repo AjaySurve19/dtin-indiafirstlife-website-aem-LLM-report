@@ -23,6 +23,13 @@ if (emailElements.length > 0) {
       if (emailElement.value.trim() !== '') {
         imgElement.style.display = 'block'; // Display the cross image
         var eventId = event.target.getAttribute('id');
+        if(event.currentTarget.value.length==event.currentTarget.maxLength&&document.querySelector(".email-bdate-btn-wrapper .input_wrapper .error-txt").innerHTML!=''){
+          this.classList.remove("error-active");
+        }else if (document.querySelector(".email-bdate-btn-wrapper .input_wrapper .error-txt").innerHTML!='') {
+          this.classList.add("error-active");
+        }else{
+          this.classList.remove("error-active");
+        } 
         imgElement.setAttribute('data-id', eventId);
       } else {
         imgElement.style.display = 'none';  // Hide the cross image
@@ -40,27 +47,38 @@ document.addEventListener('DOMContentLoaded', function () {
     tab.addEventListener('click', function (event) {
 
       //remove span value from inactive tabs
-      var removespanvalue =document.querySelector('.error-txt');
-      removespanvalue.innerHTML='';
+      var removespanvalue = document.querySelector('.error-txt');
+      removespanvalue.innerHTML = '';
+
+      //change btn color
+
 
       //remove input value form inactive tabs
-      var removeinputvalue = document.querySelector('.policy-email');
-      removeinputvalue.value='';
-
-      //remove error class from inputs
-      removeinputvalue.classList.remove('error-active');
-
+      var removeinputvalue = document.querySelectorAll('.policy-email');
+      removeinputvalue.forEach(function (removeElement) {
+        removeElement.value = '';
+        if (removeElement.classList.contains("error-active")) {
+          removeElement.classList.remove('error-active');
+        }
+      })
+      document.querySelector(".calender-wrapper input").value = '';
+      if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
+        document.querySelector(".calender-wrapper input").classList.remove("error-active");
+        document.querySelector(".calender-wrapper span").innerHTML='';  
+      }
       //remove input cross icon 
-      var removecrossicon =document.querySelector('.right-icon-place');
-      removecrossicon.style.display="none";
+      var removecrossicon = document.querySelector('.right-icon-place');
+      removecrossicon.style.display = "none";
 
+      var letfetchbutton = document.querySelector('.fetch-details-btn')
+      letfetchbutton.style.backgroundColor = '#19417A';
 
       //remove the active from others
       var getcalltabs = document.querySelectorAll('.getcalltab');
       getcalltabs.forEach(function (col) {
         col.style.backgroundColor = "transparent";
       });
-      
+
       var dataClass = event.target.getAttribute('data-class');
       event.target.style.backgroundColor = "#E4F5FC";
 
@@ -90,29 +108,32 @@ document.addEventListener('DOMContentLoaded', function () {
       // Your code to handle Backspace key press
       // console.log('Backspace key pressed!');
       document.querySelector(".hidden-block").style.display = "none";
-      var fetchbutton= document.querySelector('.fetch-details-btn')
+      var fetchbutton = document.querySelector('.fetch-details-btn')
       fetchbutton.style.backgroundColor = '#19417A';
-
+      if (document.querySelector(".email-bdate-btn-wrapper .input_wrapper .error-txt").innerHTML!=''){
+        e.currentTarget.classList.add("error-active");
+      }else{
+        e.currentTarget.classList.remove("error-active");
+      }
 
     }
   });
 
   $("#fetchdetails-btn").click(function (event) {
 
-    
- var fetchbtn= document.querySelector('.fetch-details-btn')
- fetchbtn.style.backgroundColor = '#DEDCDD';
- // Activate only the first radio button and uncheck others in the same group
- var radioButtons = document.querySelectorAll('[name="choice1"]');
- radioButtons[0].checked = true;
+    // Activate only the first radio button and uncheck others in the same group
+    var radioButtons = document.querySelectorAll('[name="choice1"]');
+    radioButtons[0].checked = true;
 
- for (var i = 1; i < radioButtons.length; i++) {
-   radioButtons[i].checked = false;
- }
+    for (var i = 1; i < radioButtons.length; i++) {
+      radioButtons[i].checked = false;
+    }
     var form = $(this).parent();
-    //console.log(form)
-    // var formvaldation = isFormValid(form);
-    //find parent
+    
+    var mainparent = $(this).closest(".getcallback-container");
+
+    var form = $(this).parent();
+    
     var mainparent = $(this).closest(".getcallback-container");
 
     //find inputs that are not hidden
@@ -123,14 +144,18 @@ document.addEventListener('DOMContentLoaded', function () {
     if (formvaldation) {
 
       document.querySelector(".hidden-block").style.display = "block";
+      var fetchbtn = document.querySelector('.fetch-details-btn')
+      fetchbtn.style.backgroundColor = '#DEDCDD';
     }
     else {
       form.find(".email-date-wrapper input").each(function () {
         if (this.classList.contains("dsp-none") && this.classList.contains("error-active")) {
           this.classList.remove("error-active")
-        } else {
-          this.classList.add("error-active")
         }
+        if (mainparent.find(".email-bdate-btn-wrapper .input_wrapper .error-txt")[0].innerHTML!='' &&(!this.classList.contains("dsp-none"))) {
+          this.classList.add("error-active")
+        }   
+
       });
       document.querySelector(".hidden-block").style.display = "none";
     }
@@ -176,7 +201,12 @@ document.addEventListener('DOMContentLoaded', function () {
         popper.destroy();
         done();
       }
-    },
+    },onSelect({date, formattedDate, datepicker}) {
+      if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
+        document.querySelector(".calender-wrapper input").classList.remove("error-active");
+        document.querySelector(".calender-wrapper span").innerHTML='';  
+      }
+  },
     autoClose: true,
     // buttons: ['today', 'clear'],
     locale: {
@@ -201,7 +231,7 @@ document.addEventListener('DOMContentLoaded', function () {
 //get a call back btn popup
 document.addEventListener('DOMContentLoaded', function () {
   const getcallBtn = document.getElementById('getcallbtn');
-  const closeThankYouBtn = document.querySelectorAll('.cross-img-popup');
+  //const closeThankYouBtn = document.querySelectorAll('.cross-img-popup');
   const thankYouPopup = document.querySelector('.popup-thankyou');
 
 
@@ -212,10 +242,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.body.style.overflow = 'hidden';
   });
 
-  closeThankYouBtn.addEventListener('click', function () {
-    thankYouPopup.style.display = 'none';
-    document.body.style.overflow = 'auto';
-  });
+
 });
 document.addEventListener('DOMContentLoaded', function () {
   const getcallBtn = document.getElementById('getcallbtn');
