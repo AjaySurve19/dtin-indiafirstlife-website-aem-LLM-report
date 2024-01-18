@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
 //popup
 const myform = document.getElementById('myForm');
 const popup = document.getElementById('askopenpopup');
-const closeBtn = document.getElementById('askclosepopup');
+const closeBtn = document.querySelectorAll('.close-popup-icon');
 const timeSlotBtn = document.querySelector('.ask-expert .time-slot');
 if (timeSlotBtn != null) {
     timeSlotBtn.addEventListener('click', function (event) {
@@ -40,11 +40,13 @@ if (timeSlotBtn != null) {
 
     });
 }
-
-closeBtn.addEventListener('click', function () {
-    popup.style.display = 'none';
-    document.body.style.overflow = 'auto'; // Enable scrolling
+closeBtn.forEach(div => {
+    div.addEventListener('click', function () {
+        popup.style.display = 'none';
+    document.body.style.overflow = 'auto'; // Enable scrolling 
+    });
 });
+
 
 popup.addEventListener('click', function (event) {
     if (event.target === popup) {

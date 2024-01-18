@@ -42,9 +42,10 @@
             </div>
             <div class="bdate-wrapper">
                 <label for="" class="policy-dateofbirth">${model.dateofbirthlabel}</label>
-                <div class="calender-wrapper">
-                    <input class="calender-input" id="cal-inp" type="text" placeholder="DD/MM/YYYY"
+                <div class="calender-wrapper input_wrapper">
+                    <input class="calender-input" id="cal-inp" type="text" placeholder="DD/MM/YYYY" data-validation="notEmpty"
                         data-key="${model.calenderdatakey}" readonly>
+                        <span class="error-txt"></span>
                     <!-- <img src="/content/dam/ifliwebsite/icons/policy-cal-img.png" alt="policy calender img"
                     class="policy-cal-img"> -->
 
@@ -209,9 +210,9 @@
             <!-- feedback section end  -->
 
             <div class="getcall-bookslot-wrapper">
-                <button class="get-call-btn feedback-btn" data-key="${model.btndatakey}" data-sly-test="${model.getbackbtn}"
+                <button class="get-call-btn mwunset" data-key="${model.btndatakey}" data-sly-test="${model.getbackbtn}"
                     id="getcallbtn">${model.getbackbtn}</button>
-                <button class="book-time-btn" data-key="${model.booktimedatakey}" data-sly-test="${model.bookslotbtn}"
+                <button class="book-time-btn  mwunset" data-key="${model.booktimedatakey}" data-sly-test="${model.bookslotbtn}"
                     id="bookslotbtn">${model.bookslotbtn}</button>
             </div>
 
