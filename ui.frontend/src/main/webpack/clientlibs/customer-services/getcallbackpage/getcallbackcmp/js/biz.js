@@ -48,17 +48,67 @@ function changeDobFormate(dob) {
 /* createcase request Start */
 
 export function generateCreateCaseRequest(){
+
+    var allPolicyDetails = document.querySelectorAll('.getcallback-container .hidden-block .your-details-data .radio-button__input');
+    var inputFields = document.querySelectorAll('.getcallback-container .input_wrapper input');
+    let activeTab = "";
+    let inputValue = "";
+
+    inputFields.forEach(function(eachField){
+        if(!eachField.classList.contains('dsp-none')){
+            activeTab = eachField.getAttribute('data-key');
+            inputValue = eachField.value;
+        }
+    })
+    allPolicyDetails.forEach(function(eachPolicy){
+        if(eachPolicy.checked){
+            var parentPolicyDetailsCard = eachPolicy.closest('.your-details-data');
+            if(activeTab == "policyNumber"){
+                createCaseRequest.policyNumber = inputValue;
+            }else{
+                createCaseRequest.policyNumber = (parentPolicyDetailsCard.querySelector('.policy-no-wrapper p')).innerText
+            }        
+            if(activeTab == "mobileNumber"){
+                createCaseRequest.mobile = inputValue;
+            }else{
+                (parentPolicyDetailsCard.querySelector('.policy-Mobile-wrapper p')).innerText
+            }     
+            if(activeTab == "emailId"){
+                createCaseRequest.email = inputValue;
+            }else{
+                createCaseRequest.email = (parentPolicyDetailsCard.querySelector('.policy-email-wrapper p')).innerText
+            }
+            
+        }
+    })
     
+    var comment = document.querySelector('.select-concern-catergory .dropdown-content .active') ? document.querySelector('.select-concern-catergory .dropdown-content .active').innerText.trim() : "";
     createCaseRequest.source = 'Portal',
     createCaseRequest.channel = 'Customer Portal',
-    createCaseRequest.comments = 'Need to update the email id',
-    createCaseRequest.email = 'akshay.gavkar@teknopoint.in',
-    createCaseRequest.mobile = '9619829368',
-    createCaseRequest.policyNumber = '10161776',
-    createCaseRequest.caseSubType = 'Policy Loan repayment',
-    createCaseRequest.caseType = 'Policy Servicing',
-    createCaseRequest.category = 'Internal Process'
+    createCaseRequest.comments = comment,
+    createCaseRequest.email = createCaseRequest.email ? createCaseRequest.email : "",
+    createCaseRequest.mobile = createCaseRequest.mobile ? createCaseRequest.mobile : "",
+    createCaseRequest.policyNumber = createCaseRequest.policyNumber ? createCaseRequest.policyNumber : "";
+    if(document.querySelector('.getcallback-container .getcall-bookslot-wrapper .get-call-btn [data-key]') == 'getCallBack'){
+        createCaseRequest.caseSubType = 'Call Back Connect',
+        createCaseRequest.caseType = 'Call Back',
+        createCaseRequest.category = 'Query'
+    }else{
+        createCaseRequest.caseSubType = 'Feedback',
+        createCaseRequest.caseType = 'Feedback',
+        createCaseRequest.category = 'Query'
+    }
+    
 
     return createCaseRequest;
       
+}
+
+export function updateCreateCaseRequest(createCaseRequest , bookCallData){
+    var bookDate = bookCallData.target.closest(".popup-content").querySelector(".pick-date .datecal").value;
+    var timeSlot = bookCallData.target.closest(".popup-content").querySelector(".book-slot .select").getAttribute("placeholder");
+    
+    createCaseRequest.comments = createCaseRequest.comments + " " + bookDate + " " + timeSlot;
+
+    return createCaseRequest;
 }

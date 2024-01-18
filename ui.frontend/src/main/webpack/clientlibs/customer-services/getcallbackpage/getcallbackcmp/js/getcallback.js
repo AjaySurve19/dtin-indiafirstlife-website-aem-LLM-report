@@ -1,5 +1,5 @@
 import { isFormValid } from "../../../../navigationifl/header/js/validation";
-
+import { callTokenizationGetCustomerDetails , callTokenizationCreateCaseApi } from "../js/api"
 
 var imgElement = document.querySelector('.right-icon-place');
 
@@ -39,7 +39,9 @@ if (emailElements.length > 0) {
 }
 
 //tab-functionality
-
+document.addEventListener('DOMContentLoaded' , function(){
+  existingUserBookCallClick();
+})
 
 document.addEventListener('DOMContentLoaded', function () {
   var getCallTabs = document.querySelectorAll('.getcalltab');
@@ -142,8 +144,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var formvaldation = isFormValid(form);
     if (formvaldation) {
-
-      document.querySelector(".hidden-block").style.display = "block";
+      callTokenizationGetCustomerDetails();
       var fetchbtn = document.querySelector('.fetch-details-btn')
       fetchbtn.style.backgroundColor = '#DEDCDD';
     }
@@ -229,7 +230,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 //get a call back btn popup
-document.addEventListener('DOMContentLoaded', function () {
+/* document.addEventListener('DOMContentLoaded', function () {
   const getcallBtn = document.getElementById('getcallbtn');
   //const closeThankYouBtn = document.querySelectorAll('.cross-img-popup');
   const thankYouPopup = document.querySelector('.popup-thankyou');
@@ -243,7 +244,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
 
-});
+}); */
 document.addEventListener('DOMContentLoaded', function () {
   const getcallBtn = document.getElementById('getcallbtn');
   const closeThankYouBtn = document.querySelectorAll('.cross-img-popup');
@@ -251,9 +252,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   getcallBtn.addEventListener('click', function (event) {
     event.preventDefault();
-
-    thankYouPopup.style.display = 'block';
-    document.body.style.overflow = 'hidden';
+    callTokenizationCreateCaseApi();
+    /* thankYouPopup.style.display = 'block';
+    document.body.style.overflow = 'hidden'; */
   });
 
   closeThankYouBtn.forEach(function (btn) {
@@ -264,7 +265,11 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
-
+export function openThankYouPopup(){
+  const thankYouPopup = document.querySelector('.popup-thankyou');
+  thankYouPopup.style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
 
 // book slot btn
 const popup = document.getElementById('askopenpopup');
@@ -293,6 +298,22 @@ popup.addEventListener('click', function (event) {
     document.body.style.overflow = 'auto'; // Enable scrolling
   }
 });
+
+function existingUserBookCallClick() {
+  let bookCallButton = document.querySelector('.askexpert-open #book-now-btn'); 
+  bookCallButton.addEventListener('click', function (event) {
+      var form = $(event.target).closest('.getcallback-tab-section');
+      var bookCallData = event;
+
+      var formValidation = isFormValid(form);
+      if (formValidation) {
+        callTokenizationCreateCaseApi(bookCallData);
+      } else {
+          console.log("Form is not valid");
+      }
+
+  })
+}
 
 
 

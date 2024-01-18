@@ -307,7 +307,7 @@ function renderPolicyDetailsCard(customerDetails, policyDetail) {
     
 
     if (activeTab != 'emailId') {
-        policyDetailsCardHTML += '<div class="policy-Mobile-wrapper policy-no-wrapper">'   +
+        policyDetailsCardHTML += '<div class="policy-email-wrapper policy-no-wrapper">'   +
         '                       <label for="" class="policy-no-label"> Email Id</label>'   +
         '                       <p class="policy-no-value">'+ emailID +'</p>'   +
         '                   </div>'

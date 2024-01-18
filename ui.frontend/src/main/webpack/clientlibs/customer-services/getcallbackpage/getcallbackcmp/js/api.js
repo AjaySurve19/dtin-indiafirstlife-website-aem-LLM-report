@@ -1,5 +1,5 @@
 import { generateGetCustomerDetailsRequest } from "../js/biz";
-import { generateCreateCaseRequest } from "../js/biz"
+import { generateCreateCaseRequest , updateCreateCaseRequest } from "../js/biz"
 import { openThankYouPopup } from "../js/getcallback"
 import { customerPolicyDetailsHtmlTemplate } from "../js/render"
 
@@ -58,7 +58,7 @@ function callGetCustomerDetailsApi(access_token) {
 
 
 /* Token createcase API Call Start */
-export function callTokenizationCreateCaseApi() {
+export function callTokenizationCreateCaseApi(bookCallData) {
     let apiUrl = apiConfig.tokenization;
     var data = "grant_type=client_credentials";
 
@@ -67,7 +67,7 @@ export function callTokenizationCreateCaseApi() {
     xhr.addEventListener("readystatechange", function () {
         if (this.readyState === 4) {
             var access_token = JSON.parse(this.responseText).access_token;
-            callCreateCaseApi(access_token);
+            callCreateCaseApi(access_token , bookCallData);
         }
     });
 
@@ -79,9 +79,12 @@ export function callTokenizationCreateCaseApi() {
 }
 
 /* createcase API Call */
-function callCreateCaseApi(access_token) {
+function callCreateCaseApi(access_token , bookCallData) {
 
     var requestData = generateCreateCaseRequest();
+    if(bookCallData){
+        requestData = updateCreateCaseRequest(requestData , bookCallData);
+    }
 
     var requestJson = {
         "requestJson": requestData,
