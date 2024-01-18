@@ -10,7 +10,7 @@
             </sly>
         </div>
 
-        <div class="email-bdate-btn-wrapper">
+        <div class="email-bdate-btn-wrapper fetch-details-form">
             <div class="email-date-wrapper">
                 <div class="email-wrapper">
                     <sly data-sly-list.tablist="${model.getButtonOptions.buttonOptionsList}">
@@ -55,12 +55,11 @@
 
 
         </div>
-       
+        <span class="error-txt getcustomerdetails-error">Something went wrong. Please try again later.</span>
 
 
         <div class="hidden-block">
-            <p class="fetcheddata">We fetched the details for the mail id <span class="fetchemailid"> eshwari@gmail.com
-            </span></p>
+            <p class="fetcheddata"></p>
             <div class="your-details-container">
                 <!-- <label for="" class="your-details-label">YOUR DETAILS</label> -->
                     <!-- 1 -->
@@ -214,7 +213,7 @@
                 <button class="book-time-btn" data-key="${model.booktimedatakey}" data-sly-test="${model.bookslotbtn}"
                     id="bookslotbtn">${model.bookslotbtn}</button>
             </div>
-
+            <span class="error-txt createcaseapi-error">Something went wrong. Please try again later.</span>
         </div>
 
 

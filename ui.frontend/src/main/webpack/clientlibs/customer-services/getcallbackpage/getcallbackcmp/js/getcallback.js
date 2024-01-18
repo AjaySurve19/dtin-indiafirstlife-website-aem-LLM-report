@@ -1,5 +1,5 @@
 import { isFormValid } from "../../../../navigationifl/header/js/validation";
-
+import { callTokenizationGetCustomerDetails , callTokenizationCreateCaseApi } from "../js/api"
 
 var imgElement = document.querySelector('.right-icon-place');
 
@@ -130,7 +130,7 @@ function fetchDetailsClick(){
     var formvalidation = isFormValid(form);
   
     if (formvalidation) {
-      document.querySelector(".hidden-block").style.display = "block";
+      callTokenizationGetCustomerDetails();
     } else {
       form.querySelectorAll(".email-date-wrapper input").forEach(function (input) {
         if (input.classList.contains("dsp-none") && input.classList.contains("error-active")) {
@@ -212,9 +212,8 @@ function getCallBackClickExistingUser(){
 
   getcallBtn.addEventListener('click', function (event) {
     event.preventDefault();
-
-    thankYouPopup.style.display = 'block';
-    document.body.style.overflow = 'hidden';
+    callTokenizationCreateCaseApi();
+    //openThankYouPopup();
   });
 
   closeThankYouBtn.forEach(function (btn) {
@@ -223,6 +222,12 @@ function getCallBackClickExistingUser(){
       document.body.style.overflow = 'auto';
     });
   });
+}
+
+export function openThankYouPopup(){
+  const thankYouPopup = document.querySelector('.popup-thankyou');
+  thankYouPopup.style.display = 'block';
+  document.body.style.overflow = 'hidden';
 }
 
 
