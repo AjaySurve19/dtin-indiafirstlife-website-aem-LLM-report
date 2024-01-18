@@ -19,6 +19,10 @@
 
                     .cmp-tabs__tablist {
                         flex-basis: 34.6%;
+
+                        @include mobile {
+                            max-width: 750px;
+                        }
                     }
                 }
 
@@ -178,11 +182,12 @@
                         }
                     }
                 }
-                >.cmp-container{
+
+                >.cmp-container {
                     display: flex;
                     gap: 48px;
                     flex-direction: column;
-                    
+
                 }
             }
         }
