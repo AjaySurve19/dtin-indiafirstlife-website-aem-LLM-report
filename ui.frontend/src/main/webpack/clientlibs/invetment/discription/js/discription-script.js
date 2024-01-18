@@ -1,7 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
-  /* Container class=read-more-button
-    Text component class =read_para
-    In Id of button author Read-Less*/
+  /*For text component read more only in Mobile View
+    Container: mobile-read-more
+    text: read-para
+    Button:read-function*/
   if (window.matchMedia("(max-width: 767px)").matches) {
     var content = document.querySelectorAll(".mobile-read-more");
     var wordCountLimit = 64;
@@ -69,7 +70,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     
   }
-  
+    /*For Teaserwith picture tag component read more only in Mobile View
+      Teaser class: mobile_teaser_read_more
+      For Teaserwith picture tag component read more in Both  Mobile and Desktop View
+      Teaser class: teaser_read_more
+    */
   if (window.matchMedia("(max-width: 767px)").matches) {
     if (document.querySelectorAll(".mobile_teaser_read_more") != null) {
       let cfclass = document.querySelectorAll(".mobile_teaser_read_more");
