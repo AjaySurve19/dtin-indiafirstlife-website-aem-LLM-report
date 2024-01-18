@@ -261,23 +261,7 @@ a:not([href]) {
     cursor: auto;
 }
 
-.discription {
-    color: $Aubergine;
-    font-family: $gotham-pro;
-    font-size: rem(16px);
-    font-weight: map-get($font-weights, regular);
-    line-height: 25.6px;
-    /* 25.6px */
-    letter-spacing: -0.3px;
 
-    @include mobile {
-        font-size: rem(14px);
-        font-weight: map-get($font-weights, regular);
-        line-height: 19.6px;
-        /* 19.6px */
-        letter-spacing: -0.2px;
-    }
-}
 
 // discription left with text right with bullets
 .desc-left-right {

@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function() {
 /* Calender Start */
 function calenderInitaializeBookTimePopup(){
     var currentDate = new Date();
-    var airDatepicker = new AirDatepicker('#caldate', {
+    var airDatepickers = new AirDatepicker('#caldate', {
       position({$datepicker, $target, $pointer, done}) { 
         let popper = Popper.createPopper($target, $datepicker, {
             placement: 'bottom',
@@ -85,7 +85,7 @@ function calenderInitaializeBookTimePopup(){
       },
       minDate: currentDate,
   });
-  airDatepicker.init();
+  airDatepickers.init();
 }
 /* Calender End */
 
