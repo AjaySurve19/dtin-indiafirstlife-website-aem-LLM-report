@@ -284,18 +284,21 @@ timeSlotBtn.addEventListener('click', function (event) {
   if (formValidation) {
     popup.style.display = 'block';
     document.body.style.overflow = 'hidden'
+    $('#air-datepicker-global-container').addClass('z-index-max')
   } // Disable scrolling
 });
 
 closeBtn.addEventListener('click', function () {
   popup.style.display = 'none';
   document.body.style.overflow = 'auto'; // Enable scrolling
+  $('#air-datepicker-global-container').removeClass('z-index-max')
 });
 
 popup.addEventListener('click', function (event) {
   if (event.target === popup) {
     popup.style.display = 'none';
     document.body.style.overflow = 'auto'; // Enable scrolling
+    $('#air-datepicker-global-container').removeClass('z-index-max')
   }
 });
 
@@ -308,8 +311,17 @@ function existingUserBookCallClick() {
       var formValidation = isFormValid(form);
       if (formValidation) {
         callTokenizationCreateCaseApi(bookCallData);
-      } else {
-          console.log("Form is not valid");
+      }else {
+        form.find(".datecal-wrapper input").each(function () {
+          if (this.classList.contains("dsp-none") && this.classList.contains("error-active")) {
+            this.classList.remove("error-active")
+          }
+          if (mainparent.find(".datecal-wrapper .input_wrapper .error-txt")[0].innerHTML!='' &&(!this.classList.contains("dsp-none"))) {
+            this.classList.add("error-active")
+          }   
+  
+        });
+        document.querySelector(".hidden-block").style.display = "none";
       }
 
   })
