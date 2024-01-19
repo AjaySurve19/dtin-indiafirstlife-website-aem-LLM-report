@@ -34,15 +34,18 @@
 
     .cmp-container {
         gap: 32px;
-        padding: 24px 0;
 
-        >div {
-            @include mobile {
-                display: flex;
-                flex-direction: column;
-                gap: 32px;
-            }
+        @include mobile {
+            padding: 24px 0;
         }
+
+        // >div {
+        //     @include mobile {
+        //         display: flex;
+        //         flex-direction: column;
+        //         gap: 32px;
+        //     }
+        // }
 
         .teaser {
             flex-basis: 100%;
@@ -141,8 +144,11 @@
                 }
 
                 .cmp-teaser__picture {
-                    margin-bottom: 0;
-                    justify-content: initial;
+                    margin-bottom: 16px;
+
+                    @include mobile {
+                        justify-content: inherit;
+                    }
 
                     img {
                         width: 302px;
