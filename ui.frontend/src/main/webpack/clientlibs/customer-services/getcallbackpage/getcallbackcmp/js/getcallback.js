@@ -291,6 +291,7 @@ if(timeSlotBtn){
   
     var formValidation = isFormValid(form);
     if (formValidation) {
+      popup.setAttribute('data-key' ,event.target.getAttribute("data-key"));
       popup.style.display = 'block';
       document.body.style.overflow = 'hidden';
       $('#air-datepicker-global-container').addClass('z-index-max')
@@ -327,7 +328,9 @@ function existingUserBookCallClick() {
 
       var formValidation = isFormValid(form);
       if (formValidation) {
-        callTokenizationCreateCaseApi(bookCallData);
+        if((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonExistingUser'){
+          callTokenizationCreateCaseApi(bookCallData);
+        }
       }else {
         form.find(".datecal-wrapper input").each(function () {
           if (this.classList.contains("dsp-none") && this.classList.contains("error-active")) {
