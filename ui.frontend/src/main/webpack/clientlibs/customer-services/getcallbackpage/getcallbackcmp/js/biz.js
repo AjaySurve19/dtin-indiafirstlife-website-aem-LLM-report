@@ -71,7 +71,7 @@ export function generateCreateCaseRequest(){
             if(activeTab == "mobileNumber"){
                 createCaseRequest.mobile = inputValue;
             }else{
-                (parentPolicyDetailsCard.querySelector('.policy-Mobile-wrapper p')).innerText
+                createCaseRequest.mobile = (parentPolicyDetailsCard.querySelector('.policy-Mobile-wrapper p')).innerText
             }     
             if(activeTab == "emailId"){
                 createCaseRequest.email = inputValue;
