@@ -1,21 +1,25 @@
 @import '../../../common/common-style/css/color';
 @import '../../../common/common-style/css/responsive';
 @import '../../../common/common-style/css/fonts';
-.investment-title{
-    .cmp-title{
-       .cmp-title__text{
-           color: $Aubergine;
-           font-family: $gotham-pro;
-           font-size: rem(28px);
-           font-weight: map-get($font-weights, medium);
-           line-height: 30.24px ; /* 30.24px */
-           padding: 24px 0;
-           @include mobile{
-              
-               font-size: rem(24px);
-               line-height:  25.92px; /* 25.92px */
-               padding: 12px 0;
-           }
+
+.investment-title {
+    .cmp-title {
+        .cmp-title__text {
+            color: $Aubergine;
+            font-family: $gotham-pro;
+            font-size: rem(28px);
+            font-weight: map-get($font-weights, medium);
+            line-height: 30.24px;
+            /* 30.24px */
+            padding: 24px 0;
+
+            @include mobile {
+
+                font-size: rem(24px);
+                line-height: 25.92px;
+                /* 25.92px */
+                padding: 12px 0;
+            }
 
         }
     }
@@ -30,7 +34,19 @@
 
     .cmp-container {
         gap: 32px;
-        padding: 0;
+
+        @include mobile {
+            padding: 24px 0;
+        }
+
+        // >div {
+        //     @include mobile {
+        //         display: flex;
+        //         flex-direction: column;
+        //         gap: 32px;
+        //     }
+        // }
+
         .teaser {
             flex-basis: 100%;
 
@@ -57,12 +73,13 @@
 
                     //     /* 30.24px */
                     // }
-                    .cmp-teaser__description{
+                    .cmp-teaser__description {
                         line-height: 19.6px;
-                        .cmp-teaser__action-link{
+
+                        .cmp-teaser__action-link {
                             @include mobile {
                                 display: inline-block;
-                                color:  #19417A;
+                                color: #19417A;
                                 font-family: $gotham-pro;
                                 font-size: rem(14px);
                                 font-weight: map-get($font-weights, medium);
@@ -70,7 +87,7 @@
                             }
                         }
                     }
-                    
+
                     // .cmp-teaser__action-container {
                     //     padding: 14px 0;
                     //     margin-top: 24px;
@@ -99,9 +116,10 @@
                 }
 
             }
-            #cio-speak{
+
+            #cio-speak {
                 .cmp-teaser__pretitle {
-                    color:$Aubergine;
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(28px);
                     font-weight: map-get($font-weights, medium);
@@ -119,16 +137,24 @@
 
             .cmp-teaser__picture-wrap {
                 max-width: 302px;
+
                 // max-height: 200px;
-                @include mobile{
+                @include mobile {
                     width: 100%;
                 }
+
                 .cmp-teaser__picture {
                     margin-bottom: 16px;
-                    img{
+
+                    @include mobile {
+                        justify-content: inherit;
+                    }
+
+                    img {
                         width: 302px;
                         height: 200px;
-                        @include mobile{
+
+                        @include mobile {
                             width: 100%;
                             height: 172px;
                         }
@@ -158,15 +184,14 @@
 
             }
         }
+
         .mobile_teaser_read_more {
             .cmp-teaser {
                 .cmp-teaser__content {
                     .cmp-teaser__action-container {
                         display: none;
-                        .cmp-teaser__description{
-                            
-                        }
-                        
+
+
                     }
 
                 }
