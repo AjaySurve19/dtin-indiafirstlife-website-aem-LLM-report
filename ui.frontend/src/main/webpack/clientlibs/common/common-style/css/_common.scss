@@ -274,17 +274,19 @@ a:not([href]) {
         font-size: rem(14px);
         font-weight: map-get($font-weights, regular);
         line-height: 19.6px;
-        /* 19.6px */
         letter-spacing: -0.2px;
+        padding-top: 24px;
     }
 }
 
 // discription left with text right with bullets
 .desc-left-right {
     padding-bottom: 40px;
-    @include mobile{
+
+    @include mobile {
         padding-bottom: 24px;
     }
+
     .cmp-container {
         display: flex;
         gap: 80px;
@@ -312,20 +314,23 @@ a:not([href]) {
         }
 
         .desc-right {
-           
+
             color: #221F20;
             font-family: $gotham-pro;
             font-size: rem(14px);
             font-weight: map-get($font-weights, regular);
             line-height: 20.72px;
-            ul{
+
+            ul {
                 display: flex;
                 flex-direction: column;
                 gap: 16px;
-                li{
+
+                li {
                     position: relative;
                     padding-left: 36px;
-                    &:before{
+
+                    &:before {
                         background: url('/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg');
                         background-position: 50%;
                         background-size: contain;
@@ -338,7 +343,7 @@ a:not([href]) {
                     }
                 }
             }
-            
+
         }
     }
 

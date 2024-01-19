@@ -36,6 +36,14 @@
         gap: 32px;
         padding: 0;
 
+        >div {
+            @include mobile {
+                display: flex;
+                flex-direction: column;
+                gap: 32px;
+            }
+        }
+
         .teaser {
             flex-basis: 100%;
 
