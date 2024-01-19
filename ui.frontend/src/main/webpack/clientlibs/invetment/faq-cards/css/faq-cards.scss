@@ -143,11 +143,14 @@
                                     display: none;
                                 }
 
-                                div {
+                                >div {
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: 12px;
+                                    align-items: center;
+
                                     @include mobile {
-                                        display: flex;
-                                        gap: 12px;
-                                        align-items: center;
+                                        flex-direction: initial;
                                     }
 
                                     p {
@@ -185,7 +188,7 @@
                         }
                     }
 
-                   
+
                 }
 
                 >.cmp-container {

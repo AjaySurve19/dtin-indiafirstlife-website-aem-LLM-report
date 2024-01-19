@@ -38,14 +38,17 @@
         @include mobile {
             padding: 24px 0;
         }
-
-        // >div {
-        //     @include mobile {
-        //         display: flex;
-        //         flex-direction: column;
-        //         gap: 32px;
-        //     }
-        // }
+        >div .teaser {
+            @include mobile {
+                padding-top: 32px;
+            }
+        }
+        >div .teaser:nth-child(1) {
+            @include mobile {
+                padding-top: 0px;
+            }
+        }
+        
 
         .teaser {
             flex-basis: 100%;
@@ -54,7 +57,7 @@
                 gap: 24px;
 
                 @include mobile {
-                    gap: 16px;
+                    gap: 0;
                 }
 
                 .cmp-teaser__content {
@@ -141,6 +144,7 @@
                 // max-height: 200px;
                 @include mobile {
                     width: 100%;
+                    max-width: initial;
                 }
 
                 .cmp-teaser__picture {
