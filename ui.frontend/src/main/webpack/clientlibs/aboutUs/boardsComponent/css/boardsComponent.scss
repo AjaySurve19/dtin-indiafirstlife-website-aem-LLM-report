@@ -189,19 +189,28 @@
         }
 
         .cmp-teaser__picture {
+
           display: flex;
+
           // width: 302px;
           // height: 200px;
+          @include mobile {
+            width: 100%;
+          }
 
           justify-content: center;
           align-items: center;
 
           img {
+            // width: 100%;
             display: flex;
             // width: 302px;
             // height: 200px;
             justify-content: center;
             align-items: center;
+            @include mobile{
+              width: 100%;
+            }
           }
         }
 
@@ -267,4 +276,3 @@
 
 // container
 // full with profile card
-

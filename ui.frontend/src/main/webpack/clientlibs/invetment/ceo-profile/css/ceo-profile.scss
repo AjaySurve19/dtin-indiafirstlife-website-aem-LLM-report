@@ -1,21 +1,25 @@
 @import '../../../common/common-style/css/color';
 @import '../../../common/common-style/css/responsive';
 @import '../../../common/common-style/css/fonts';
-.investment-title{
-    .cmp-title{
-       .cmp-title__text{
-           color: $Aubergine;
-           font-family: $gotham-pro;
-           font-size: rem(28px);
-           font-weight: map-get($font-weights, medium);
-           line-height: 30.24px ; /* 30.24px */
-           padding: 24px 0;
-           @include mobile{
-              
-               font-size: rem(24px);
-               line-height:  25.92px; /* 25.92px */
-               padding: 12px 0;
-           }
+
+.investment-title {
+    .cmp-title {
+        .cmp-title__text {
+            color: $Aubergine;
+            font-family: $gotham-pro;
+            font-size: rem(28px);
+            font-weight: map-get($font-weights, medium);
+            line-height: 30.24px;
+            /* 30.24px */
+            padding: 24px 0;
+
+            @include mobile {
+
+                font-size: rem(24px);
+                line-height: 25.92px;
+                /* 25.92px */
+                padding: 12px 0;
+            }
 
         }
     }
@@ -31,6 +35,7 @@
     .cmp-container {
         gap: 32px;
         padding: 0;
+
         .teaser {
             flex-basis: 100%;
 
@@ -61,7 +66,8 @@
                     .cmp-teaser__action-container {
                         padding: 14px 0;
                         margin-top: 24px;
-                        @include mobile{
+
+                        @include mobile {
                             padding: 0;
                             margin-top: 16px;
                         }
@@ -75,20 +81,22 @@
                             font-weight: map-get($font-weights, regular);
                             line-height: 18.56px;
                             padding: 14px 24px;
+
                             /* 18.56px */
-                            @include mobile{
-                            display: block;
-                            width: 100%;
-                            text-align: center;
+                            @include mobile {
+                                display: block;
+                                width: 100%;
+                                text-align: center;
                             }
                         }
                     }
                 }
 
             }
-            #cio-speak{
+
+            #cio-speak {
                 .cmp-teaser__pretitle {
-                    color:$Aubergine;
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(28px);
                     font-weight: map-get($font-weights, medium);
@@ -105,6 +113,8 @@
             }
 
             .cmp-teaser__picture-wrap {
+                width: 100%;
+
                 .cmp-teaser__picture {
                     margin-bottom: 16px;
                 }

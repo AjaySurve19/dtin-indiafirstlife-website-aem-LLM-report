@@ -1,41 +1,51 @@
 @import './../../../common/common-style/css/responsive';
 @import './../../../common/common-style/css/fonts';
 @import './../../../common/common-style/css/color';
-.income_tax_calc.container{
-        .rsip-container{
-            .income-tax-calcultor-container{
-                @include mobile{
-                    box-shadow: unset!important;
-                }
-                .income-tax-calcultor-container_cal-right{
-                    @include mobile{
-                        margin-top: -5px;
-                        border-radius: 8px;
-                    }
 
-                }
+.income_tax_calc.container {
+    .rsip-container {
+        .income-tax-calcultor-container {
+            @include mobile {
+                box-shadow: unset !important;
             }
 
+            .income-tax-calcultor-container_cal-right {
+                @include mobile {
+                    margin-top: -5px;
+                    border-radius: 8px;
+                }
+
+            }
         }
 
-    
+    }
+
+
 
 }
-body{
+
+body {
     background: unset !important;
 }
-.paid-up-calculator-container{
+
+.paid-up-calculator-container {
     .date-picker-container {
-        .react-date-picker-ctn{
+        .react-date-picker-ctn {
             z-index: 1;
         }
     }
 }
-.income-tax-calcultor-container{
-    .basic-retirement-details-container_accordion{
-        @include mobile{
+
+.income-tax-calcultor-container {
+    .basic-retirement-details-container_accordion {
+        @include mobile {
             padding: 24px 16px 24px
         }
     }
 }
 
+.income_tax_calc .cmp-container .ppf-calcultor-container {
+    @include mobile {
+        padding: 24px 16px 24px;
+    }
+}
