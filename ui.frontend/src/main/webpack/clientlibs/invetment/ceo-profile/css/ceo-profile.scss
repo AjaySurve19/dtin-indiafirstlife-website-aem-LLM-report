@@ -119,10 +119,15 @@
                     //     // }
                     // }
                 }
+                
 
             }
 
             #cio-speak {
+                @include mobile{
+                    gap: 16px;
+
+                }
                 .cmp-teaser__pretitle {
                     color: $Aubergine;
                     font-family: $gotham-pro;
@@ -203,5 +208,6 @@
                 }
             }
         }
+        
     }
 }
