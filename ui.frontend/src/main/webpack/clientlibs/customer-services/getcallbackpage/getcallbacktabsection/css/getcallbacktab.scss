@@ -188,7 +188,7 @@
                             line-height: 16.24px;
                             letter-spacing: -0.2px;
                             height: 44px;
-                            z-index: 1;
+                            z-index: 2;
                             @include mobile{
                              
                             }
@@ -324,7 +324,7 @@
                             display: flex;
                             align-items: center;
                             position: relative;
-                            z-index: -1;
+                            
 
                             &::after{
                                  content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
@@ -362,6 +362,10 @@
                                 }
 
 
+                            }
+                            .error-txt{
+                                position: absolute;
+                                top: 46px;
                             }
                             .datecalimg{
                                 height: 24px;
@@ -425,7 +429,7 @@
                             line-height: 16.24px;
                             letter-spacing: -0.2px;
                             height: 44px;
-                            z-index: 1;
+                            z-index: 2;
 
                             @include mobile {
                                 width: 100%;
