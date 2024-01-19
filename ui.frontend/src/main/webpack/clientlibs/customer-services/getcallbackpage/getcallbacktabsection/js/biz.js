@@ -21,6 +21,7 @@ export function generateLeadCreationRequest() {
     });
 
     req.source = "Website",
+    req.DOB = req.DOB ? req.DOB : "",
     req.middlename = req.middlename ? req.middlename : "",
     req.lastname = req.lastname ? req.lastname : "",
     req.income = "",

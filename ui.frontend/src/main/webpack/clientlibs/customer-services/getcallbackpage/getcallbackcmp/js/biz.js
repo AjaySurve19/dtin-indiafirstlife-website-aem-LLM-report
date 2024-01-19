@@ -2,6 +2,7 @@ var customerDetailsRequest = {};
 var createCaseRequest = {};
 /* getcustomerdetails request Start */
 export function generateGetCustomerDetailsRequest() {
+    customerDetailsRequest = {};
     var inputFieldsWithDataAttributes = document.querySelectorAll('.fetch-details-form [data-key]');
 
     inputFieldsWithDataAttributes.forEach(function (input) {
