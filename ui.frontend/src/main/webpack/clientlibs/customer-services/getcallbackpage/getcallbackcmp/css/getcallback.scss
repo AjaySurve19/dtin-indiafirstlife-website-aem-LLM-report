@@ -859,7 +859,9 @@
 
             }
 
-
+            .getcustomerdetails-error , .createcaseapi-error{
+                display: none;
+            }
         }
     }
 }
