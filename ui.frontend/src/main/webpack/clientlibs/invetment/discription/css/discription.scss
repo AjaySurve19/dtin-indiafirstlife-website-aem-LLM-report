@@ -23,7 +23,8 @@
     .cmp-button {
         display: none;
         @include mobile{
-            font-size: rem(14px);
+        display: inline-block;
+        font-size: rem(14px);
         font-weight: map-get($font-weights, medium);
         line-height: 19.6px;
         text-decoration-line: underline;

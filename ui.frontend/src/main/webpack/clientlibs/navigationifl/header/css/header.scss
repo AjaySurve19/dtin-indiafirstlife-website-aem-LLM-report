@@ -8,6 +8,9 @@
     @include tab{
         height: 100px;
     }
+    @include mobile{
+        height: 112px;
+    }
 }
 
 .header_container{
