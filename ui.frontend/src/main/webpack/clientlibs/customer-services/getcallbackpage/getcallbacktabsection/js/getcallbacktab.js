@@ -131,12 +131,22 @@ function newUserCallBackClick() {
             var form = $(event.target).closest('.getcallback-tab-section');
             console.log(form);
 
-            var formValidation = isFormValid(form);
-            if (formValidation) {
-                callTokenizationApiIFLI();
-            } else {
-                console.log("Form is not valid");
-            }
+        var formValidation = isFormValid(form);
+        if (formValidation) {
+            callTokenizationApiIFLI();
+        } else {
+            console.log("Form is not valid");
+            form.find(".email-gender-wrapper input").each(function () {
+                if (this.classList.contains("dsp-none") && this.classList.contains("error-active")) {
+                    this.classList.remove("error-active")
+                }
+                if (mainparent.find(".email-gender-wrapper .input_wrapper .error-txt")[0].innerHTML != '' && (!this.classList.contains("dsp-none"))) {
+                    this.classList.add("error-active")
+                }
+
+            });
+            document.querySelector(".hidden-block").style.display = "none";
+        }
 
         })
     }
