@@ -140,7 +140,7 @@ function newUserCallBackClick() {
                 if (this.classList.contains("dsp-none") && this.classList.contains("error-active")) {
                     this.classList.remove("error-active")
                 }
-                if (mainparent.find(".email-gender-wrapper .input_wrapper .error-txt")[0].innerHTML != '' && (!this.classList.contains("dsp-none"))) {
+                if (form.find(".email-gender-wrapper .dateofb-wrapper .error-txt")[0].innerHTML != '' && (!this.classList.contains("dsp-none"))) {
                     this.classList.add("error-active")
                 }
 
@@ -202,3 +202,30 @@ if (emailElements.length > 0) {
         });
     });
 }
+
+let cmpTabs = document.querySelectorAll('.cmp-tabs__tab');
+Array.from(cmpTabs).forEach(function (eleTab) {
+  eleTab.addEventListener('click', function (e) {
+    //remove span value from inactive tabs
+    var removespanvalue = document.querySelector('.error-txt');
+    removespanvalue.innerHTML = '';
+    
+    var removeinputvalue = document.querySelectorAll('.addname-value, .dateofbirth');
+    removeinputvalue.forEach(function (removeElement) {
+      removeElement.value = '';
+      removeElement.classList.remove('error-active');
+      let datecalander = document.getElementById('datecalender'); 
+      datecalander.nextElementSibling.classList.remove('d-block')
+      datecalander.nextElementSibling.innerHTML = ""
+      datecalander.classList.remove('error-active')
+      
+      // Check if the next sibling exists before trying to remove the class
+      var nextSibling = removeElement.nextElementSibling.nextElementSibling;
+      if (nextSibling) {
+        nextSibling.className = nextSibling.className.replace('d-block', '');
+        nextSibling.innerHTML = '';
+      }
+    });
+    
+  })
+})

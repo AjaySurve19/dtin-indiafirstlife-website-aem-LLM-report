@@ -7,9 +7,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     bookNowBtn.addEventListener('click', function (event) {
         event.preventDefault();
-        bookNowPopup.style.display = 'none';
-        thankYouPopup.style.display = 'block';
-        document.body.style.overflow = 'hidden';
+        if (!$(this).parent().find('input').hasClass('error-active')) {
+            bookNowPopup.style.display = 'none';
+            thankYouPopup.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        } else {
+            bookNowPopup.style.display = 'block';
+        }
     });
 
     closeThankYouBtn.addEventListener('click', function () {
