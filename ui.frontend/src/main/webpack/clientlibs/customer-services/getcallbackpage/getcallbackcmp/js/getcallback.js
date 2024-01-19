@@ -45,62 +45,65 @@ document.addEventListener('DOMContentLoaded' , function(){
 
 document.addEventListener('DOMContentLoaded', function () {
   var getCallTabs = document.querySelectorAll('.getcalltab');
-  getCallTabs.forEach(function (tab) {
-    tab.addEventListener('click', function (event) {
-
-      //remove span value from inactive tabs
-      var removespanvalue = document.querySelector('.error-txt');
-      removespanvalue.innerHTML = '';
-
-      //change btn color
-
-
-      //remove input value form inactive tabs
-      var removeinputvalue = document.querySelectorAll('.policy-email');
-      removeinputvalue.forEach(function (removeElement) {
-        removeElement.value = '';
-        if (removeElement.classList.contains("error-active")) {
-          removeElement.classList.remove('error-active');
+  if(getCallTabs.length > 0){
+    getCallTabs.forEach(function (tab) {
+      tab.addEventListener('click', function (event) {
+  
+        //remove span value from inactive tabs
+        var removespanvalue = document.querySelector('.error-txt');
+        removespanvalue.innerHTML = '';
+  
+        //change btn color
+  
+  
+        //remove input value form inactive tabs
+        var removeinputvalue = document.querySelectorAll('.policy-email');
+        removeinputvalue.forEach(function (removeElement) {
+          removeElement.value = '';
+          if (removeElement.classList.contains("error-active")) {
+            removeElement.classList.remove('error-active');
+          }
+        })
+        document.querySelector(".calender-wrapper input").value = '';
+        if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
+          document.querySelector(".calender-wrapper input").classList.remove("error-active");
+          document.querySelector(".calender-wrapper span").innerHTML='';  
         }
-      })
-      document.querySelector(".calender-wrapper input").value = '';
-      if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
-        document.querySelector(".calender-wrapper input").classList.remove("error-active");
-        document.querySelector(".calender-wrapper span").innerHTML='';  
-      }
-      //remove input cross icon 
-      var removecrossicon = document.querySelector('.right-icon-place');
-      removecrossicon.style.display = "none";
-
-      var letfetchbutton = document.querySelector('.fetch-details-btn')
-      letfetchbutton.style.backgroundColor = '#19417A';
-
-      //remove the active from others
-      var getcalltabs = document.querySelectorAll('.getcalltab');
-      getcalltabs.forEach(function (col) {
-        col.style.backgroundColor = "transparent";
+        //remove input cross icon 
+        var removecrossicon = document.querySelector('.right-icon-place');
+        removecrossicon.style.display = "none";
+  
+        var letfetchbutton = document.querySelector('.fetch-details-btn')
+        letfetchbutton.style.backgroundColor = '#19417A';
+  
+        //remove the active from others
+        var getcalltabs = document.querySelectorAll('.getcalltab');
+        getcalltabs.forEach(function (col) {
+          col.style.backgroundColor = "transparent";
+        });
+  
+        var dataClass = event.target.getAttribute('data-class');
+        event.target.style.backgroundColor = "#E4F5FC";
+  
+        //we need to find data-class according to our dataClass
+        var csAllTabs = document.querySelectorAll('.cs-tabs-none');
+        csAllTabs.forEach(function (col) {
+          col.classList.add('dsp-none');
+  
+        });
+        var collector = document.querySelectorAll('.' + dataClass);
+        collector.forEach(function (col) {
+          col.classList.remove('dsp-none');
+  
+        });
+  
+        if (document.querySelector(".hidden-block").style.display == "block") {
+          document.querySelector(".hidden-block").style.display = "none";
+        }
       });
-
-      var dataClass = event.target.getAttribute('data-class');
-      event.target.style.backgroundColor = "#E4F5FC";
-
-      //we need to find data-class according to our dataClass
-      var csAllTabs = document.querySelectorAll('.cs-tabs-none');
-      csAllTabs.forEach(function (col) {
-        col.classList.add('dsp-none');
-
-      });
-      var collector = document.querySelectorAll('.' + dataClass);
-      collector.forEach(function (col) {
-        col.classList.remove('dsp-none');
-
-      });
-
-      if (document.querySelector(".hidden-block").style.display == "block") {
-        document.querySelector(".hidden-block").style.display = "none";
-      }
     });
-  });
+  }
+  
 
 
   // Assuming you want to capture the Backspace key press within a specific element with class "my-input"
@@ -250,19 +253,24 @@ document.addEventListener('DOMContentLoaded', function () {
   const closeThankYouBtn = document.querySelectorAll('.cross-img-popup');
   const thankYouPopup = document.querySelector('.popup-thankyou');
 
-  getcallBtn.addEventListener('click', function (event) {
-    event.preventDefault();
-    callTokenizationCreateCaseApi();
-    /* thankYouPopup.style.display = 'block';
-    document.body.style.overflow = 'hidden'; */
-  });
-
+  if(getcallBtn){
+    getcallBtn.addEventListener('click', function (event) {
+      event.preventDefault();
+      callTokenizationCreateCaseApi();
+      /* thankYouPopup.style.display = 'block';
+      document.body.style.overflow = 'hidden'; */
+    });
+  }
+  
+if(closeThankYouBtn){
   closeThankYouBtn.forEach(function (btn) {
     btn.addEventListener('click', function () {
       thankYouPopup.style.display = 'none';
       document.body.style.overflow = 'auto';
     });
   });
+
+}
 });
 
 export function openThankYouPopup(){
@@ -276,35 +284,44 @@ const popup = document.getElementById('askopenpopup');
 const closeBtn = document.getElementById('askclosepopup');
 const timeSlotBtn = document.querySelector('#bookslotbtn');
 
-timeSlotBtn.addEventListener('click', function (event) {
-  event.preventDefault(); // Prevent the default form submission behavior
-  var form = $(event.target).closest('.getcallback-tab-section');
+if(timeSlotBtn){
+  timeSlotBtn.addEventListener('click', function (event) {
+    event.preventDefault(); // Prevent the default form submission behavior
+    var form = $(event.target).closest('.getcallback-tab-section');
+  
+    var formValidation = isFormValid(form);
+    if (formValidation) {
+      popup.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+      $('#air-datepicker-global-container').addClass('z-index-max')
+    } // Disable scrolling
+  });
+}
 
-  var formValidation = isFormValid(form);
-  if (formValidation) {
-    popup.style.display = 'block';
-    document.body.style.overflow = 'hidden'
-    $('#air-datepicker-global-container').addClass('z-index-max')
-  } // Disable scrolling
-});
-
-closeBtn.addEventListener('click', function () {
-  popup.style.display = 'none';
-  document.body.style.overflow = 'auto'; // Enable scrolling
-  $('#air-datepicker-global-container').removeClass('z-index-max')
-});
-
-popup.addEventListener('click', function (event) {
-  if (event.target === popup) {
+if(closeBtn){
+  closeBtn.addEventListener('click', function () {
     popup.style.display = 'none';
     document.body.style.overflow = 'auto'; // Enable scrolling
-    $('#air-datepicker-global-container').removeClass('z-index-max')
-  }
-});
+    $('#air-datepicker-global-container').removeClass('z-index-max');
+  });
+}
+
+if(popup){
+  popup.addEventListener('click', function (event) {
+    if (event.target === popup) {
+      popup.style.display = 'none';
+      document.body.style.overflow = 'auto'; // Enable scrolling
+      $('#air-datepicker-global-container').removeClass('z-index-max');
+    }
+  });
+}
+
+
 
 function existingUserBookCallClick() {
   let bookCallButton = document.querySelector('.askexpert-open #book-now-btn'); 
-  bookCallButton.addEventListener('click', function (event) {
+  if(bookCallButton){
+    bookCallButton.addEventListener('click', function (event) {
       var form = $(event.target).closest('.getcallback-tab-section');
       var bookCallData = event;
 
@@ -323,8 +340,8 @@ function existingUserBookCallClick() {
         });
         document.querySelector(".hidden-block").style.display = "none";
       }
-
-  })
+    });
+  }  
 }
 
 

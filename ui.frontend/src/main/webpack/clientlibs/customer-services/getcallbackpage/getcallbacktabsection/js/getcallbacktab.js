@@ -12,63 +12,68 @@ document.addEventListener('DOMContentLoaded', function () {
 function calenderInitialization() {
     var currentDate = new Date();
 
-    var airDatepicker = new AirDatepicker('#datecalender', {
-        position({ $datepicker, $target, $pointer, done }) {
-            let popper = Popper.createPopper($target, $datepicker, {
-                placement: 'bottom',
-                modifiers: [
-                    {
-                        name: 'flip',
-                        options: {
-                            padding: {
-                                top: 10
-                            },
-                            'z-index': 200
+    if (document.querySelector('#datecalender')) {
+        var airDatepicker = new AirDatepicker('#datecalender', {
+            position({ $datepicker, $target, $pointer, done }) {
+                let popper = Popper.createPopper($target, $datepicker, {
+                    placement: 'bottom',
+                    modifiers: [
+                        {
+                            name: 'flip',
+                            options: {
+                                padding: {
+                                    top: 10
+                                },
+                                'z-index': 200
+                            }
+                        },
+                        {
+                            name: 'offset',
+                            options: {
+                                offset: [0, 10]
+                            }
+                        },
+                        {
+                            name: 'arrow',
+                            options: {
+                                element: $pointer
+                            }
                         }
-                    },
-                    {
-                        name: 'offset',
-                        options: {
-                            offset: [0, 10]
-                        }
-                    },
-                    {
-                        name: 'arrow',
-                        options: {
-                            element: $pointer
-                        }
-                    }
-                ]
-            });
+                    ]
+                });
 
-            return function completeHide() {
-                popper.destroy();
-                done();
-            }
-        },
-        autoClose: true,
-        locale: {
-            days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-            daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-            daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
-            months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-            monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-            dateFormat: 'dd/MM/yyyy',
-            timeFormat: 'hh:mm aa',
-            firstDay: 0
-        },
-        maxDate: currentDate,
-    });
+                return function completeHide() {
+                    popper.destroy();
+                    done();
+                }
+            },
+            autoClose: true,
+            locale: {
+                days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+                daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+                months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+                monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                dateFormat: 'dd/MM/yyyy',
+                timeFormat: 'hh:mm aa',
+                firstDay: 0
+            },
+            maxDate: currentDate,
+        });
 
-    airDatepicker.init();
+        airDatepicker.init();
+    }
+
 }
 
 function closePopupEvent() {
     let closePopupIcon = document.getElementById('close-thank-you');
-    closePopupIcon.addEventListener('click', function () {
-        document.querySelector('.popup-thankyou').style.display = 'none';
-        document.body.style.overflow = 'auto';
-    });
+    if(closePopupIcon){
+        closePopupIcon.addEventListener('click', function () {
+            document.querySelector('.popup-thankyou').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+    }
 }
 
 /* Open Thank You Pop up on Lead creation success */
@@ -84,38 +89,47 @@ function bookTimeEvent() {
     const closeBookTimeSlotPopupBtn = document.getElementById('askclosepopup');
 
     /* New user form Book Time Button Click Start */
-    timeSlotBtn.addEventListener('click', function (event) {
-        event.preventDefault(); // Prevent the default form submission behavior
-        var form = $(event.target).closest('.getcallback-tab-section');
-
-        var formValidation = isFormValid(form);
-        if (formValidation) {
-            bookTimeSlotPopup.style.display = 'block';
-            document.body.style.overflow = 'hidden'
-        }// Disable scrolling
-    });
+    if(timeSlotBtn){
+        timeSlotBtn.addEventListener('click', function (event) {
+            event.preventDefault(); // Prevent the default form submission behavior
+            var form = $(event.target).closest('.getcallback-tab-section');
+    
+            var formValidation = isFormValid(form);
+            if (formValidation) {
+                bookTimeSlotPopup.style.display = 'block';
+                document.body.style.overflow = 'hidden'
+            }// Disable scrolling
+        });
+    }
+    
 
     /* Book Time Popup Button Click Start */
-    bookTimeSlotPopup.addEventListener('click', function (event) {
-        if (event.target === bookTimeSlotPopup) {
-            bookTimeSlotPopup.style.display = 'none';
-            document.body.style.overflow = 'auto'; // Enable scrolling
-        }
-    });
+    if(bookTimeSlotPopup){
+        bookTimeSlotPopup.addEventListener('click', function (event) {
+            if (event.target === bookTimeSlotPopup) {
+                bookTimeSlotPopup.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Enable scrolling
+            }
+        });
+    }
+    
 
     /* Book Time Popup Close Button Click Start */
-    closeBookTimeSlotPopupBtn.addEventListener('click', function () {
-        bookTimeSlotPopup.style.display = 'none';
-        document.body.style.overflow = 'auto'; // Enable scrolling
-    });
+    if(closeBookTimeSlotPopupBtn){
+        closeBookTimeSlotPopupBtn.addEventListener('click', function () {
+            bookTimeSlotPopup.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Enable scrolling
+        });
+    }    
 
 }
 
 function newUserCallBackClick() {
-    let callBackButton = document.querySelector('.getcallback-tab-section .submit-feedback-btn')
-    callBackButton.addEventListener('click', function (event) {
-        var form = $(event.target).closest('.getcallback-tab-section');
-        console.log(form);
+    let callBackButton = document.querySelector('.getcallback-tab-section .submit-feedback-btn');
+    if (callBackButton) {
+        callBackButton.addEventListener('click', function (event) {
+            var form = $(event.target).closest('.getcallback-tab-section');
+            console.log(form);
 
         var formValidation = isFormValid(form);
         if (formValidation) {
@@ -134,23 +148,27 @@ function newUserCallBackClick() {
             document.querySelector(".hidden-block").style.display = "none";
         }
 
-    })
+        })
+    }
 }
 
 function newUserBookCallClick() {
     let bookCallButton = document.querySelector('.askexpert-open #book-now-btn');
-    bookCallButton.addEventListener('click', function (event) {
-        var form = $(event.target).closest('.getcallback-tab-section');
-        var bookCallData = event;
+    if(bookCallButton){
+        bookCallButton.addEventListener('click', function (event) {
+            var form = $(event.target).closest('.getcallback-tab-section');
+            var bookCallData = event;
+    
+            var formValidation = isFormValid(form);
+            if (formValidation) {
+                callTokenizationApiIFLI(bookCallData);
+            } else {
+                console.log("Form is not valid");
+            }
+    
+        })
+    }
 
-        var formValidation = isFormValid(form);
-        if (formValidation) {
-            callTokenizationApiIFLI(bookCallData);
-        } else {
-            console.log("Form is not valid");
-        }
-
-    })
 }
 
 
