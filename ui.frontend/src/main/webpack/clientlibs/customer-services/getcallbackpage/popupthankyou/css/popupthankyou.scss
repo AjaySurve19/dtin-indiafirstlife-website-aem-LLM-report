@@ -132,17 +132,17 @@
                     display: flex;
                     justify-content: end;
                     cursor: pointer;
-                    height: 24px;
-                    width: 24px;
+                    height: 32px;
+                    width: 32px;
 
                     @include mobile {
                         justify-content: center;
 
                     }
                     .cross-img-popup{
-                        margin-top: -16px;
-                        height: 24px;
-                        width: 24px;
+                      
+                        height: 32px;
+                        width: 32px;
 
                         @include mobile{
                             display: none;

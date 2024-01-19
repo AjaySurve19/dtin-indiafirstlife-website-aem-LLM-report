@@ -20,9 +20,8 @@
         line-height: 30.24px;
 
         @include mobile() {
-          color: #000;
-          font-size: rem(20px);
-          line-height: 21.6px;
+          font-size: rem(24px);
+          line-height: 25.92px;
         }
       }
     }

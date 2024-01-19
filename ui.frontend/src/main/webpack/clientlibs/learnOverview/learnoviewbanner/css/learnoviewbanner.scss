@@ -123,6 +123,13 @@
                 }
               }
             }
+            .cmp-teaser__image{
+              .cmp-image{
+                @include mobile{
+                  display: none;
+                }
+              }
+            }
           }
 
           &.mg-t32 {
