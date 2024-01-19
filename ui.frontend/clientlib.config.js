@@ -140,6 +140,8 @@ const cliArray = [
   { name: 'faqcards', module: 'Investment' },
   { name: 'discription', module: 'Investment' },
   { name: 'careersCards', module:'aboutus'},
+  { name: 'careersGreatPlaceToWork', module:'aboutus'},
+
 ]
 
 const libsArr = []
