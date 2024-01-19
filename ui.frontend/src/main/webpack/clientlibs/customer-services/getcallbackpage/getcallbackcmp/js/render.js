@@ -7,20 +7,19 @@ export function customerPolicyDetailsHtmlTemplate(getCustomerDetailsResponse) {
 
     var customerDetails = getCustomerDetailsResponse.clientDetailsResponse[0];
     var policyDetailsObj = getCustomerDetailsResponse.getPolicySummaryResponse;
-    policyDetailsObj.forEach(function (policyDetail) {
-        customerPolicyDetailsWrapper.querySelector('.your-details-container').innerHTML += renderPolicyDetailsCard(customerDetails, policyDetail);
+    policyDetailsObj.forEach(function (policyDetail, index) {
+        customerPolicyDetailsWrapper.querySelector('.your-details-container').innerHTML += renderPolicyDetailsCard(index, customerDetails, policyDetail);
     });
 
 }
 
 /* render Center Pdf Card Start */
-function renderPolicyDetailsCard(customerDetails, policyDetail) {
+function renderPolicyDetailsCard(index, customerDetails, policyDetail) {
 
     var inputFields = document.querySelectorAll('.getcallback-container .input_wrapper input');
     let activeTab = "";
     document.querySelector('.fetcheddata').innerHTML = "";
 
-    //var activeTab = document.querySelector('.getcallback-container .getcalltabs .cs-active').getAttribute('data-key');
     let policyHolderName = customerDetails.firstName + " " + customerDetails.lastName;
     let mobileNumber = customerDetails.mobileNumber;
     let emailID = customerDetails.emailID;
@@ -47,12 +46,21 @@ function renderPolicyDetailsCard(customerDetails, policyDetail) {
 
     var policyDetailsCardHTML = '<div class="yourdetails-fetchborder-wrapper">'  +
     '           <div class="your-details-data">' +
-    '               <label class="radio-button datacheckip">'   +
-    '               <input type="radio" class="radio-button__input" id="choice1-1" name="choice1">'   +
-    '               <span class="radio-button__control"></span>'   +
+    '               <label class="radio-button datacheckip">';
+
+    /* make 1st policy details radio button active */
+    if(index == 0){
+        policyDetailsCardHTML += '<input type="radio" class="radio-button__input" id="choice1-1" checked name="choice1">'
+    }else{
+        policyDetailsCardHTML +=  '<input type="radio" class="radio-button__input" id="choice1-1" name="choice1">'
+    }
+    
+    policyDetailsCardHTML += '<span class="radio-button__control"></span>'   +
     '               </label>'   +
 
     '               <div class="data-wrapper">';
+
+    /* add policy number coloumn */
     if (activeTab != 'policyNumber') {
     policyDetailsCardHTML += '<div class="policy-no-wrapper">'   +
     '                       <label for="" class="policy-no-label"> Policy Number</label>'   +
@@ -70,6 +78,7 @@ function renderPolicyDetailsCard(customerDetails, policyDetail) {
     '                       <p class="policy-no-value">'+ policyHolderName +'</p>'   +
     '                   </div>';
 
+    /* add mobile number coloumn */
     if (activeTab != 'mobileNumber') {
         policyDetailsCardHTML += '<div class="policy-Mobile-wrapper policy-no-wrapper">'   +
         '                       <label for="" class="policy-no-label"> Mobile</label>'   +
@@ -77,7 +86,7 @@ function renderPolicyDetailsCard(customerDetails, policyDetail) {
         '                   </div>'
     }
     
-
+    /* add email id coloumn */
     if (activeTab != 'emailId') {
         policyDetailsCardHTML += '<div class="policy-email-wrapper policy-no-wrapper">'   +
         '                       <label for="" class="policy-no-label"> Email Id</label>'   +
