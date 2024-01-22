@@ -38,7 +38,8 @@
 
                     span::after {
                         content: url(/content/dam/ifliwebsite/icons/breadcrumb-arrow.svg);
-
+                        position: relative;
+                        top: 1px;
                         @include mobile {
                             display: none;
                         }
