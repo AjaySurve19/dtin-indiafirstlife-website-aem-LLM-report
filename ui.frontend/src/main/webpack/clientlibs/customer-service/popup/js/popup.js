@@ -27,7 +27,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     calenderInitaializeBookTimePopup();
     bookTimeSlotsEvent();    
-    bookCallButtonEvent();
+    /* bookCallButtonEvent(); */
 });
 
 /* Calender Start */
@@ -84,6 +84,12 @@ function calenderInitaializeBookTimePopup(){
           firstDay: 0
       },
       minDate: currentDate,
+      onSelect: function (formattedDate, date, inst) {
+        if(formattedDate != ''){
+            document.querySelector(".datecal-wrapper input").classList.remove("error-active");
+            document.querySelector(".datecal-wrapper span").innerHTML = '';
+        }
+    }
   });
   airDatepickers.init();
 }

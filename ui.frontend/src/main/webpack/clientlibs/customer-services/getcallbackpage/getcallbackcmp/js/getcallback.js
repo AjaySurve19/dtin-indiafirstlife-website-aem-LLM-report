@@ -333,7 +333,7 @@ function existingUserBookCallClick() {
   let bookCallButton = document.querySelector('.askexpert-open #book-now-btn');
   if (bookCallButton) {
     bookCallButton.addEventListener('click', function (event) {
-      var form = $(event.target).closest('form')
+      var form = $(event.target).closest('.askexpert-open').find('form');
       var bookCallData = event;
 
       var formValidation = isFormValid(form);
@@ -346,12 +346,12 @@ function existingUserBookCallClick() {
           if (this.classList.contains("dsp-none") && this.classList.contains("error-active")) {
             this.classList.remove("error-active")
           }
-          if (form.find(".datecal-wrapper .input_wrapper .error-txt")[0].innerHTML != '' && (!this.classList.contains("dsp-none"))) {
+          if (form.find(".datecal-wrapper .error-txt").text() != '' && (!this.classList.contains("dsp-none"))) {
             this.classList.add("error-active")
           }
 
         });
-        document.querySelector(".hidden-block").style.display = "none";
+        /* document.querySelector(".hidden-block").style.display = "none"; */
       }
     });
   }
@@ -377,5 +377,22 @@ Array.from(cmpTabs).forEach(function (eleTab) {
         document.querySelector(".calender-wrapper input").classList.remove("error-active");
         document.querySelector(".calender-wrapper span").innerHTML='';  
       }
+
+      if (document.querySelector(".hidden-block").style.display == "block") {
+        document.querySelector(".hidden-block").style.display = "none";
+      }
+      var fetchbutton = document.querySelector('.fetch-details-btn');
+      if(fetchbutton){
+        fetchbutton.style.backgroundColor = '#19417A';
+      }   
+      
+      //remove cross icon from inputs
+      var removeIcons = document.querySelectorAll('.getcallback-tab-section .right-icon-place');
+
+      if(removeIcons.length > 0){
+        removeIcons.forEach(function(icon) {
+          icon.style.display = 'none';
+        });
+      }      
   })
 })
