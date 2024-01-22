@@ -11,6 +11,10 @@ if (imgElement != null) {
     var triggerthis = imgElement.getAttribute('data-id');
     document.getElementById(triggerthis).value = '';
     document.querySelector(".hidden-block").style.display = "none";
+    var fetchbutton = document.querySelector('.fetch-details-btn');
+    if(fetchbutton){
+      fetchbutton.style.backgroundColor = '#19417A';
+    }      
   });
 }
 
