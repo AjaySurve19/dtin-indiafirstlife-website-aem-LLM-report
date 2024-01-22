@@ -16,7 +16,7 @@ export function customerPolicyDetailsHtmlTemplate(getCustomerDetailsResponse) {
 /* render Center Pdf Card Start */
 function renderPolicyDetailsCard(index, customerDetails, policyDetail) {
 
-    var inputFields = document.querySelectorAll('.getcallback-container .input_wrapper input');
+    var inputFields = document.querySelectorAll('.getcallback-container .email-wrapper .input_wrapper input');
     let activeTab = "";
     document.querySelector('.fetcheddata').innerHTML = "";
 
@@ -41,7 +41,7 @@ function renderPolicyDetailsCard(index, customerDetails, policyDetail) {
     }
 
     if(activeTab == "emailId"){
-        document.querySelector('.fetcheddata').innerHTML += 'We fetched the details for the Email Id <span class="fetchemailid">' + mobileNumber + '</span>'
+        document.querySelector('.fetcheddata').innerHTML += 'We fetched the details for the Email Id <span class="fetchemailid">' + emailID + '</span>'
     }
 
     var policyDetailsCardHTML = '<div class="yourdetails-fetchborder-wrapper">'  +
