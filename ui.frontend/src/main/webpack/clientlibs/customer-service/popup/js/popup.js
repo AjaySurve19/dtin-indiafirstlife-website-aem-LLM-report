@@ -27,7 +27,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     calenderInitaializeBookTimePopup();
     bookTimeSlotsEvent();    
-    bookCallButtonEvent();
+    /* bookCallButtonEvent(); */
 });
 
 /* Calender Start */
