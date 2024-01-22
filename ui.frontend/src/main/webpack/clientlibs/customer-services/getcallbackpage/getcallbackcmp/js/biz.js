@@ -54,6 +54,7 @@ export function generateCreateCaseRequest(){
     var inputFields = document.querySelectorAll('.getcallback-container .input_wrapper input');
     let activeTab = "";
     let inputValue = "";
+    let getCallBackButton = document.querySelector('.getcallback-container .getcall-bookslot-wrapper .get-call-btn');
 
     inputFields.forEach(function(eachField){
         if(!eachField.classList.contains('dsp-none')){
@@ -90,7 +91,7 @@ export function generateCreateCaseRequest(){
     createCaseRequest.email = createCaseRequest.email ? createCaseRequest.email : "",
     createCaseRequest.mobile = createCaseRequest.mobile ? createCaseRequest.mobile : "",
     createCaseRequest.policyNumber = createCaseRequest.policyNumber ? createCaseRequest.policyNumber : "";
-    if(document.querySelector('.getcallback-container .getcall-bookslot-wrapper .get-call-btn [data-key]') == 'getCallBack'){
+    if(getCallBackButton && getCallBackButton.getAttribute('data-key') == 'getCallBack'){
         createCaseRequest.caseSubType = 'Call Back Connect',
         createCaseRequest.caseType = 'Call Back',
         createCaseRequest.category = 'Query'
