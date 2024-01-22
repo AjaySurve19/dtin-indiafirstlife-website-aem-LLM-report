@@ -377,5 +377,22 @@ Array.from(cmpTabs).forEach(function (eleTab) {
         document.querySelector(".calender-wrapper input").classList.remove("error-active");
         document.querySelector(".calender-wrapper span").innerHTML='';  
       }
+
+      if (document.querySelector(".hidden-block").style.display == "block") {
+        document.querySelector(".hidden-block").style.display = "none";
+      }
+      var fetchbutton = document.querySelector('.fetch-details-btn');
+      if(fetchbutton){
+        fetchbutton.style.backgroundColor = '#19417A';
+      }   
+      
+      //remove cross icon from inputs
+      var removeIcons = document.querySelectorAll('.getcallback-tab-section .right-icon-place');
+
+      if(removeIcons.length > 0){
+        removeIcons.forEach(function(icon) {
+          icon.style.display = 'none';
+        });
+      }      
   })
 })

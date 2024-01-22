@@ -232,9 +232,11 @@ Array.from(cmpTabs).forEach(function (eleTab) {
       //remove cross icon from inputs
       var removeIcons = document.querySelectorAll('.input_wrapper .right-icon-place');
 
-      removeIcons.forEach(function(icon) {
-          icon.style.display = 'none';
-      });
+      if(removeIcons.length > 0){
+        removeIcons.forEach(function(icon) {
+            icon.style.display = 'none';
+        });
+      }
       
       // Check if the next sibling exists before trying to remove the class
       var nextSibling = removeElement.nextElementSibling.nextElementSibling;
