@@ -53,6 +53,9 @@
                         margin-left: -16px;
                         padding-left: 16px;
                     }
+                    &::-webkit-scrollbar{
+                        display: none;
+                    }
 
                     .cmp-tabs__tab {
                         display: flex;
