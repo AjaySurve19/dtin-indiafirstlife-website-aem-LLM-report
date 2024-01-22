@@ -51,7 +51,7 @@ function changeDobFormate(dob) {
 export function generateCreateCaseRequest(){
 
     var allPolicyDetails = document.querySelectorAll('.getcallback-container .hidden-block .your-details-data .radio-button__input');
-    var inputFields = document.querySelectorAll('.getcallback-container .input_wrapper input');
+    var inputFields = document.querySelectorAll('.getcallback-container .email-wrapper .input_wrapper input');
     let activeTab = "";
     let inputValue = "";
     let getCallBackButton = document.querySelector('.getcallback-container .getcall-bookslot-wrapper .get-call-btn');

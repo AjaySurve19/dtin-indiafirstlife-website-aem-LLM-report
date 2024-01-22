@@ -394,5 +394,9 @@ Array.from(cmpTabs).forEach(function (eleTab) {
           icon.style.display = 'none';
         });
       }      
+      let apiError = document.querySelector('.getcallback-tab-section .api-error');      
+      if(apiError && apiError.style.display == 'block'){
+        apiError.style.display = 'none';
+      }
   })
 })
