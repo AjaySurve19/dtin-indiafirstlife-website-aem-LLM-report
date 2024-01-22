@@ -99,6 +99,7 @@ function bookTimeEvent() {
                 bookTimeSlotPopup.setAttribute('data-key' ,event.target.getAttribute("data-key"));
                 bookTimeSlotPopup.style.display = 'block';
                 document.body.style.overflow = 'hidden'
+                $('#air-datepicker-global-container').addClass('z-index-max')
             }// Disable scrolling
         });
     }
@@ -110,6 +111,7 @@ function bookTimeEvent() {
             if (event.target === bookTimeSlotPopup) {
                 bookTimeSlotPopup.style.display = 'none';
                 document.body.style.overflow = 'auto'; // Enable scrolling
+                
             }
         });
     }
@@ -120,6 +122,8 @@ function bookTimeEvent() {
         closeBookTimeSlotPopupBtn.addEventListener('click', function () {
             bookTimeSlotPopup.style.display = 'none';
             document.body.style.overflow = 'auto'; // Enable scrolling
+            $('#air-datepicker-global-container').removeClass('z-index-max');
+            
         });
     }    
 
