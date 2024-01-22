@@ -96,6 +96,7 @@ function bookTimeEvent() {
     
             var formValidation = isFormValid(form);
             if (formValidation) {
+                bookTimeSlotPopup.setAttribute('data-key' ,event.target.getAttribute("data-key"));
                 bookTimeSlotPopup.style.display = 'block';
                 document.body.style.overflow = 'hidden'
             }// Disable scrolling
@@ -161,7 +162,9 @@ function newUserBookCallClick() {
     
             var formValidation = isFormValid(form);
             if (formValidation) {
-                callTokenizationApiIFLI(bookCallData);
+                if((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonNewUser'){
+                    callTokenizationApiIFLI(bookCallData);
+                }
             } else {
                 console.log("Form is not valid");
             }
