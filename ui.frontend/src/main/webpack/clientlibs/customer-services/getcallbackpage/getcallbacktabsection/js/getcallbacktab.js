@@ -241,6 +241,10 @@ Array.from(cmpTabs).forEach(function (eleTab) {
             icon.style.display = 'none';
         });
       }
+      let apiError = document.querySelector('.getcallback-container .getcustomerdetails-error');
+      if(apiError && apiError.style.display == 'block'){
+        apiError.style.display = 'none';
+      }
       
       // Check if the next sibling exists before trying to remove the class
       var nextSibling = removeElement.nextElementSibling.nextElementSibling;
