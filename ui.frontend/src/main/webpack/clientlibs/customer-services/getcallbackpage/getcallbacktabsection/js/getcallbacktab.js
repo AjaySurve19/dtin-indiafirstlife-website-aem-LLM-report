@@ -214,13 +214,21 @@ Array.from(cmpTabs).forEach(function (eleTab) {
     removespanvalue.innerHTML = '';
     
     var removeinputvalue = document.querySelectorAll('.addname-value, .dateofbirth');
-    removeinputvalue.forEach(function (removeElement) {
-      removeElement.value = '';
+        removeinputvalue.forEach(function (removeElement) {
+        removeElement.value = '';
+
       removeElement.classList.remove('error-active');
       let datecalander = document.getElementById('datecalender'); 
       datecalander.nextElementSibling.classList.remove('d-block')
       datecalander.nextElementSibling.innerHTML = ""
       datecalander.classList.remove('error-active')
+
+      //remove cross icon from inputs
+      var removeIcons = document.querySelectorAll('.input_wrapper .right-icon-place');
+
+      removeIcons.forEach(function(icon) {
+          icon.style.display = 'none';
+      });
       
       // Check if the next sibling exists before trying to remove the class
       var nextSibling = removeElement.nextElementSibling.nextElementSibling;
