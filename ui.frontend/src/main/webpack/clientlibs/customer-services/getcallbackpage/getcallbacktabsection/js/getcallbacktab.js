@@ -59,6 +59,12 @@ function calenderInitialization() {
                 firstDay: 0
             },
             maxDate: currentDate,
+            onSelect: function (formattedDate, date, inst) {
+                if(formattedDate != ''){
+                    document.querySelector(".dateofb-wrapper input").classList.remove("error-active");
+                    document.querySelector(".dateofb-wrapper span").innerHTML = '';
+                }
+            }
         });
 
         airDatepicker.init();
