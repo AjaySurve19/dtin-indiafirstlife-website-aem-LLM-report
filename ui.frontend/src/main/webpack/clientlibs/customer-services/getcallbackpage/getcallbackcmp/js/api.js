@@ -42,8 +42,16 @@ function callGetCustomerDetailsApi(access_token) {
     let apiError = document.querySelector('.getcallback-container .getcustomerdetails-error');
     callPostAPI(apiUrl, requestJson).then(function (resp) {
         if (resp.statusCode == 200 && resp.responseJson.success == 'true') {
-            customerPolicyDetailsHtmlTemplate(resp.responseJson);
-            document.querySelector(".hidden-block").style.display = "block";
+            if(!resp.responseJson.getPolicySummaryResponse){
+                apiError.textContent = resp.responseJson.message;
+                apiError.style.display = 'block';
+            }else{
+                customerPolicyDetailsHtmlTemplate(resp.responseJson);
+                document.querySelector(".hidden-block").style.display = "block";
+                if(apiError.style.display == 'block'){
+                    apiError.style.display = 'none';
+                }
+            }            
         } else {
             if (resp.responseJson.error) {
                 apiError.textContent = resp.responseJson.error;
