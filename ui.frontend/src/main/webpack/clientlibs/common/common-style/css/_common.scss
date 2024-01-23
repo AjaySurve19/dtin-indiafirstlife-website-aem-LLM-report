@@ -261,6 +261,10 @@ a:not([href]) {
     cursor: auto;
 }
 
+button{
+    cursor: pointer;
+}
+
 .discription {
     color: $Aubergine;
     font-family: $gotham-pro;
