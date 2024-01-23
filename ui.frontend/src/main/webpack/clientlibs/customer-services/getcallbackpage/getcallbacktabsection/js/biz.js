@@ -65,7 +65,7 @@ export function updateGenerateLeadCreationRequest(requestData , bookCallData){
 }
 
 function splitFullName(fullName) {
-    const nameArray = fullName.split(' ');
+    const nameArray = fullName.trimEnd().split(' ');
     const lengthNameArray = nameArray.length;
  
     if (lengthNameArray == 1) {
