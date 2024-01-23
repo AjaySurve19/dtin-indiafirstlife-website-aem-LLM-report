@@ -1,5 +1,6 @@
 import { isFormValid } from "../../../../navigationifl/header/js/validation";
 import { callTokenizationApiIFLI } from "../js/api";
+import { clearBookTimePopupValues } from "../../../../customer-service/popup/js/popup";
 
 document.addEventListener('DOMContentLoaded', function () {
     calenderInitialization();
@@ -128,6 +129,8 @@ function bookTimeEvent() {
         closeBookTimeSlotPopupBtn.addEventListener('click', function () {
             bookTimeSlotPopup.style.display = 'none';
             document.body.style.overflow = 'auto'; // Enable scrolling
+            /* clear inputs Book a time Popup */
+            clearBookTimePopupValues(); 
             $('#air-datepicker-global-container').removeClass('z-index-max');
             
         });
@@ -167,7 +170,7 @@ function newUserBookCallClick() {
     let bookCallButton = document.querySelector('.askexpert-open #book-now-btn');
     if(bookCallButton){
         bookCallButton.addEventListener('click', function (event) {
-            var form = $(event.target).closest('.getcallback-tab-section');
+            var form = $(event.target).closest('.askexpert-open').find('form');
             var bookCallData = event;
     
             var formValidation = isFormValid(form);

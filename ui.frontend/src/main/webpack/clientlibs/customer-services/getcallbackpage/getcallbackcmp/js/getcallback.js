@@ -1,5 +1,6 @@
 import { isFormValid } from "../../../../navigationifl/header/js/validation";
-import { callTokenizationGetCustomerDetails, callTokenizationCreateCaseApi } from "../js/api"
+import { callTokenizationGetCustomerDetails, callTokenizationCreateCaseApi } from "../js/api";
+import { clearBookTimePopupValues } from "../../../../customer-service/popup/js/popup";
 
 var imgElement = document.querySelector('.right-icon-place');
 
@@ -11,6 +12,10 @@ if (imgElement != null) {
     var triggerthis = imgElement.getAttribute('data-id');
     document.getElementById(triggerthis).value = '';
     document.querySelector(".hidden-block").style.display = "none";
+    var fetchbutton = document.querySelector('.fetch-details-btn');
+    if(fetchbutton){
+      fetchbutton.style.backgroundColor = '#19417A';
+    }      
   });
 }
 
@@ -313,6 +318,8 @@ if (closeBtn) {
   closeBtn.addEventListener('click', function () {
     popup.style.display = 'none';
     document.body.style.overflow = 'auto'; // Enable scrolling
+    /* clear inputs Book a time Popup */
+    clearBookTimePopupValues(); 
     $('#air-datepicker-global-container').removeClass('z-index-max');
   });
 }
@@ -351,6 +358,15 @@ function existingUserBookCallClick() {
           }
 
         });
+        var count = 0;
+        document.querySelectorAll('.book-slot .bookTime').forEach(function (div) {
+          if (div.classList.contains("select")) {
+            count++;
+          }
+        });
+        if (count == 0) {
+          document.querySelector(".ask-popup .bookslot-error").innerText = "Please select the time slot";
+        }
         /* document.querySelector(".hidden-block").style.display = "none"; */
       }
     });
@@ -378,6 +394,9 @@ Array.from(cmpTabs).forEach(function (eleTab) {
         document.querySelector(".calender-wrapper span").innerHTML='';  
       }
 
+      /* clear inputs Book a time Popup */
+      clearBookTimePopupValues();      
+
       if (document.querySelector(".hidden-block").style.display == "block") {
         document.querySelector(".hidden-block").style.display = "none";
       }
@@ -399,4 +418,4 @@ Array.from(cmpTabs).forEach(function (eleTab) {
         apiError.style.display = 'none';
       }
   })
-})
+});

@@ -1,7 +1,9 @@
 import { generateGetCustomerDetailsRequest } from "../js/biz";
-import { generateCreateCaseRequest , updateCreateCaseRequest } from "../js/biz"
-import { openThankYouPopup } from "../js/getcallback"
-import { customerPolicyDetailsHtmlTemplate } from "../js/render"
+import { generateCreateCaseRequest , updateCreateCaseRequest } from "../js/biz";
+import { openThankYouPopup } from "../js/getcallback";
+import { customerPolicyDetailsHtmlTemplate } from "../js/render";
+import { clearBookTimePopupValues } from "../../../../customer-service/popup/js/popup";
+import { closeBookTimePopup } from "../../../../customer-service/popup/js/popup";
 
 /* Token getcustomerdetails API Call Start */
 export function callTokenizationGetCustomerDetails() {
@@ -41,8 +43,16 @@ function callGetCustomerDetailsApi(access_token) {
     let apiError = document.querySelector('.getcallback-container .getcustomerdetails-error');
     callPostAPI(apiUrl, requestJson).then(function (resp) {
         if (resp.statusCode == 200 && resp.responseJson.success == 'true') {
-            customerPolicyDetailsHtmlTemplate(resp.responseJson);
-            document.querySelector(".hidden-block").style.display = "block";
+            if(!resp.responseJson.getPolicySummaryResponse){
+                apiError.textContent = resp.responseJson.message;
+                apiError.style.display = 'block';
+            }else{
+                customerPolicyDetailsHtmlTemplate(resp.responseJson);
+                document.querySelector(".hidden-block").style.display = "block";
+                if(apiError.style.display == 'block'){
+                    apiError.style.display = 'none';
+                }
+            }            
         } else {
             if (resp.responseJson.error) {
                 apiError.textContent = resp.responseJson.error;
@@ -98,6 +108,12 @@ function callCreateCaseApi(access_token , bookCallData) {
     callPostAPI(apiUrl, requestJson).then(function (resp) {
         if (resp.statusCode == 200 && resp.responseJson.hasOwnProperty('success')) {
             openThankYouPopup();
+            /* Close Book time Popup */
+            if(bookCallData){
+                closeBookTimePopup();
+            }
+            /* clear inputs Book a time Popup */
+            clearBookTimePopupValues(); 
             if(apiError.style.display == 'block'){
                 apiError.style.display = 'none';
             }

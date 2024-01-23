@@ -1,5 +1,5 @@
 // after selecting time slot display thank you popup
-document.addEventListener('DOMContentLoaded', function() {
+/* document.addEventListener('DOMContentLoaded', function() {
     const bookNowBtn = document.getElementById('book-now-btn');
     const closeThankYouBtn = document.getElementById('close-thank-you');
     const thankYouPopup = document.querySelector('.popup-thankyou');
@@ -20,5 +20,5 @@ document.addEventListener('DOMContentLoaded', function() {
         thankYouPopup.style.display = 'none';
         document.body.style.overflow = 'auto';
     });
-}); 
+});  */
 

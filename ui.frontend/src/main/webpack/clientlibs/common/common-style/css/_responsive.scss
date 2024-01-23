@@ -1,6 +1,6 @@
 $mobile : 767px;
 $tab : 1024px;
-$laptop:1366px;
+$laptop: 1400px;
 
 @mixin mobile {
     @media (max-width: $mobile) {
