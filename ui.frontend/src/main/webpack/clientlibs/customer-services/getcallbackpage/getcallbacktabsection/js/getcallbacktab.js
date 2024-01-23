@@ -1,5 +1,6 @@
 import { isFormValid } from "../../../../navigationifl/header/js/validation";
 import { callTokenizationApiIFLI } from "../js/api";
+import { clearBookTimePopupValues } from "../../../../customer-service/popup/js/popup";
 
 document.addEventListener('DOMContentLoaded', function () {
     calenderInitialization();
@@ -128,6 +129,8 @@ function bookTimeEvent() {
         closeBookTimeSlotPopupBtn.addEventListener('click', function () {
             bookTimeSlotPopup.style.display = 'none';
             document.body.style.overflow = 'auto'; // Enable scrolling
+            /* clear inputs Book a time Popup */
+            clearBookTimePopupValues(); 
             $('#air-datepicker-global-container').removeClass('z-index-max');
             
         });
