@@ -191,6 +191,7 @@ document.addEventListener('DOMContentLoaded', function () {
 // calender
 document.addEventListener('DOMContentLoaded', function () {
   var currentDate = new Date();
+  if (document.querySelector('#cal-inp')) {
   var airDatepicker = new AirDatepicker('#cal-inp', {
     position({ $datepicker, $target, $pointer, done }) {
       let popper = Popper.createPopper($target, $datepicker, {
@@ -249,7 +250,7 @@ document.addEventListener('DOMContentLoaded', function () {
     maxDate: currentDate,
   });
   airDatepicker.init();
-
+  }
 });
 
 
