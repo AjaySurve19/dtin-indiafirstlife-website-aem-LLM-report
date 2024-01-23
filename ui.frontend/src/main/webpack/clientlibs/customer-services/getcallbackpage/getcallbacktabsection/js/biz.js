@@ -5,17 +5,18 @@ export function generateLeadCreationRequest() {
 
     inputFieldsWithDataAttributes.forEach(function (input) {
 
-        var dataKey = input.getAttribute('data-key');
-        if (input.value || input.innerText) {
-            var inputValue = input.value ? input.value : input.innerText;
-            if (dataKey && inputValue) {
-                if(dataKey == "fullname"){
-                    splitFullName(inputValue);
-                }else{
-                    req[dataKey] = inputValue;
-                }
+        if(input.tagName != 'BUTTON'){
+            var dataKey = input.getAttribute('data-key');
+            if (input.value || input.innerText) {
+                var inputValue = input.value ? input.value : input.innerText;
+                if (dataKey && inputValue) {
+                    if(dataKey == "fullname"){
+                        splitFullName(inputValue);
+                    }else{
+                        req[dataKey] = inputValue;
+                    }
+                }                
             }
-            
         }
 
     });

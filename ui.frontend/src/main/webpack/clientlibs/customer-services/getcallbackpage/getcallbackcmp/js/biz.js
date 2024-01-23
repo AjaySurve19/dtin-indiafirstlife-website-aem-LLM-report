@@ -7,14 +7,16 @@ export function generateGetCustomerDetailsRequest() {
 
     inputFieldsWithDataAttributes.forEach(function (input) {
         if (!input.classList.contains('dsp-none')) {
-            var dataKey = input.getAttribute('data-key');
-            if (input.value || input.innerText) {
-                if (dataKey == 'dob') {
-                    var formattedDob = changeDobFormate(input.value);
-                    customerDetailsRequest[dataKey] = formattedDob;
-                } else {
-                    var inputValue = input.value ? input.value : input.innerText;
-                    customerDetailsRequest[dataKey] = inputValue;
+            if(input.tagName != 'BUTTON'){
+                var dataKey = input.getAttribute('data-key');
+                if (input.value || input.innerText) {
+                    if (dataKey == 'dob') {
+                        var formattedDob = changeDobFormate(input.value);
+                        customerDetailsRequest[dataKey] = formattedDob;
+                    } else {
+                        var inputValue = input.value ? input.value : input.innerText;
+                        customerDetailsRequest[dataKey] = inputValue;
+                    }
                 }
             }
         }
