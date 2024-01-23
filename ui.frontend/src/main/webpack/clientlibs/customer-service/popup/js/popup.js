@@ -107,7 +107,7 @@ function bookTimeSlotsEvent(){
             
             /* Add select to clicked slot */
             this.classList.add('select');
-
+            document.querySelector(".ask-popup .bookslot-error").innerText = "";
             /* Enable Book Call Button */
             var bookCallButton = document.querySelector('.askexpert-open #book-now-btn');
             if(bookCallButton.disabled){
@@ -141,6 +141,12 @@ function bookCallButtonEvent(){
 }
 /* book a call btn popup End */ 
 
+/* Close Book Time Popup */
+export function closeBookTimePopup(){
+    var closeBookcall = document.getElementById('askopenpopup');
+    closeBookcall.style.display = 'none';
+    document.body.style.overflow = 'hidden';
+}
 /* clear popup values function */
 export function clearBookTimePopupValues() {
     var bookTimePopupInputs = document.querySelectorAll('.askexpert-open input');
@@ -157,4 +163,5 @@ export function clearBookTimePopupValues() {
         }
       });
     }
+    document.querySelector(".ask-popup .bookslot-error").innerText = "";
 }

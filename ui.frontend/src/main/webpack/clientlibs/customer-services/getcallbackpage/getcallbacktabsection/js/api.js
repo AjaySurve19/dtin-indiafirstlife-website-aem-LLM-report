@@ -1,6 +1,7 @@
 import { generateLeadCreationRequest , updateGenerateLeadCreationRequest } from "../js/biz"
 import { openThankYouPopup } from "../js/getcallbacktab";
 import { clearBookTimePopupValues } from "../../../../customer-service/popup/js/popup";
+import { closeBookTimePopup } from "../../../../customer-service/popup/js/popup";
 
 /* Tocken API Call Start */
 
@@ -46,6 +47,10 @@ function getLeadCreationApi(access_token , bookCallData) {
     callPostAPI(apiUrl, requestJson).then(function (resp) {
         if (resp.statusCode == 200 && resp.responseJson.IsSuccess == true) {
             openThankYouPopup();
+            /* Close Book time Popup */
+            if(bookCallData){
+                closeBookTimePopup();
+            }
             /* clear inputs Book a time Popup */
             clearBookTimePopupValues(); 
             if(apiError.style.display == 'block'){

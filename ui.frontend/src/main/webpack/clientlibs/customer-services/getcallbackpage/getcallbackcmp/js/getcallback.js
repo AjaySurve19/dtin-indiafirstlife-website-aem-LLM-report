@@ -358,6 +358,15 @@ function existingUserBookCallClick() {
           }
 
         });
+        var count = 0;
+        document.querySelectorAll('.book-slot .bookTime').forEach(function (div) {
+          if (div.classList.contains("select")) {
+            count++;
+          }
+        });
+        if (count == 0) {
+          document.querySelector(".ask-popup .bookslot-error").innerText = "Please select the time slot";
+        }
         /* document.querySelector(".hidden-block").style.display = "none"; */
       }
     });
