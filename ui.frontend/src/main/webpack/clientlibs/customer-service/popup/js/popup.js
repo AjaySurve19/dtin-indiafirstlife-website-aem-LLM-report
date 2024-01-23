@@ -109,10 +109,10 @@ function bookTimeSlotsEvent(){
             this.classList.add('select');
             document.querySelector(".ask-popup .bookslot-error").innerText = "";
             /* Enable Book Call Button */
-            var bookCallButton = document.querySelector('.askexpert-open #book-now-btn');
+            /* var bookCallButton = document.querySelector('.askexpert-open #book-now-btn');
             if(bookCallButton.disabled){
                 bookCallButton.disabled = false;
-            }
+            } */
         });
     });
 }
