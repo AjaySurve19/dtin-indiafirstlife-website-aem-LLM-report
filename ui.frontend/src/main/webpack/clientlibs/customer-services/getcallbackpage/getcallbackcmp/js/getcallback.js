@@ -112,6 +112,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
         });
 
+        let apiError = document.querySelector('.getcallback-container .getcustomerdetails-error');
+        if(apiError && apiError.style.display == 'block'){
+          apiError.style.display = 'none';
+        }
+        /* hide customer policy details block */
         if (document.querySelector(".hidden-block").style.display == "block") {
           document.querySelector(".hidden-block").style.display = "none";
         }
