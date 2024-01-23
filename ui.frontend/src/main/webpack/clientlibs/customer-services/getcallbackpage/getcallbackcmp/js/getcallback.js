@@ -112,6 +112,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
         });
 
+        /* Hide API Error */
+        let apiError = document.querySelector('.getcallback-container .getcustomerdetails-error');
+        if(apiError && apiError.style.display == 'block'){
+          apiError.style.display = 'none';
+        }
+        /* hide customer policy details block */
         if (document.querySelector(".hidden-block").style.display == "block") {
           document.querySelector(".hidden-block").style.display = "none";
         }
@@ -185,6 +191,7 @@ document.addEventListener('DOMContentLoaded', function () {
 // calender
 document.addEventListener('DOMContentLoaded', function () {
   var currentDate = new Date();
+  if (document.querySelector('#cal-inp')) {
   var airDatepicker = new AirDatepicker('#cal-inp', {
     position({ $datepicker, $target, $pointer, done }) {
       let popper = Popper.createPopper($target, $datepicker, {
@@ -243,7 +250,7 @@ document.addEventListener('DOMContentLoaded', function () {
     maxDate: currentDate,
   });
   airDatepicker.init();
-
+  }
 });
 
 
