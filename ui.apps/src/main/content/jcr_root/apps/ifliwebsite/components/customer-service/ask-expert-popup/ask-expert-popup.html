@@ -33,10 +33,12 @@
                         <input type="text" class="${slot.slotcheck?'select':''} bookTime"
                             data-class="cs-mobTab-${slot.count}" placeholder="${slot.selectslot}"
                             readonly>
+                           
                     </sly>
+                    
                 </div>
                 <span class="error-txt bookslot-error"></span>
-                <input type="submit" value="${model.booknowslot}" id="book-now-btn">
+                <button class="booknow-btn"  id="book-now-btn">${model.booknowslot}</button>
             </form>
         </div>
     </div>
