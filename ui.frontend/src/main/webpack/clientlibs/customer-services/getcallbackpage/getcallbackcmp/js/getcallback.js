@@ -112,6 +112,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         });
 
+        /* Hide API Error */
         let apiError = document.querySelector('.getcallback-container .getcustomerdetails-error');
         if(apiError && apiError.style.display == 'block'){
           apiError.style.display = 'none';
