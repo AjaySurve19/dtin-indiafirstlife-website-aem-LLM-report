@@ -113,6 +113,7 @@
                     .close-popup-icon{
                         height: 32px;
                         width: 32px;
+                        cursor: pointer;
 
                     }
                 }
@@ -174,6 +175,7 @@
                     font-size: rem(16px);
                     font-style: normal;
                     line-height: 18.56px;
+                    cursor: pointer;
                     @include mobile{
                         height: 40px;
                         font-size: rem(14px);
