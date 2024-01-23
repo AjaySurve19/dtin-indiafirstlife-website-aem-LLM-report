@@ -1,7 +1,8 @@
 import { generateGetCustomerDetailsRequest } from "../js/biz";
-import { generateCreateCaseRequest , updateCreateCaseRequest } from "../js/biz"
-import { openThankYouPopup } from "../js/getcallback"
-import { customerPolicyDetailsHtmlTemplate } from "../js/render"
+import { generateCreateCaseRequest , updateCreateCaseRequest } from "../js/biz";
+import { openThankYouPopup } from "../js/getcallback";
+import { customerPolicyDetailsHtmlTemplate } from "../js/render";
+import { clearBookTimePopupValues } from "../../../../customer-service/popup/js/popup";
 
 /* Token getcustomerdetails API Call Start */
 export function callTokenizationGetCustomerDetails() {
@@ -98,6 +99,8 @@ function callCreateCaseApi(access_token , bookCallData) {
     callPostAPI(apiUrl, requestJson).then(function (resp) {
         if (resp.statusCode == 200 && resp.responseJson.hasOwnProperty('success')) {
             openThankYouPopup();
+            /* clear inputs Book a time Popup */
+            clearBookTimePopupValues(); 
             if(apiError.style.display == 'block'){
                 apiError.style.display = 'none';
             }

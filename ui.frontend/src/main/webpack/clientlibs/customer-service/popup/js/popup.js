@@ -140,3 +140,21 @@ function bookCallButtonEvent(){
     });
 }
 /* book a call btn popup End */ 
+
+/* clear popup values function */
+export function clearBookTimePopupValues() {
+    var bookTimePopupInputs = document.querySelectorAll('.askexpert-open input');
+    if (bookTimePopupInputs.length > 0) {
+      bookTimePopupInputs.forEach(function (eachInput) {
+        if (eachInput.type != 'submit') {
+          eachInput.value = '';
+          if (eachInput.classList.contains("error-active")) {
+            eachInput.classList.remove('error-active');
+          }
+          if (eachInput.classList.contains("select")) {
+            eachInput.classList.remove('select');
+          }
+        }
+      });
+    }
+}
