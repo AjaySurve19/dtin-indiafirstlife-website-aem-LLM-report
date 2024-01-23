@@ -170,6 +170,7 @@ function newUserBookCallClick() {
     let bookCallButton = document.querySelector('.askexpert-open #book-now-btn');
     if(bookCallButton){
         bookCallButton.addEventListener('click', function (event) {
+            event.preventDefault();
             var form = $(event.target).closest('.askexpert-open').find('form');
             var bookCallData = event;
     
