@@ -177,7 +177,7 @@
                     <div class="dropdown_wrap">
                         <sly data-sly-list.inputlist="${model.getInputFields.inputFieldList}">
                             <sly data-sly-test="${inputlistList.count==1}">
-                                <p class="selectedText " data-key="${inputlist.concerncategorydatakey}">
+                                <p class="selectedText " data-default="${inputlist.concerndropdownlabel}"  data-key="${inputlist.concerncategorydatakey}">
                                     ${inputlist.concerndropdownlabel}</p>
                             </sly>
                         </sly>
