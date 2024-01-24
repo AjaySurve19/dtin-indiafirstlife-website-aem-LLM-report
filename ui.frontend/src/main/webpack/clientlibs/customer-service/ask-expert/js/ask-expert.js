@@ -1,5 +1,6 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { callTokenizationApiLeadCreation } from "../js/api";
+import { selectTimeSlotValidation } from "../../popup/js/popup"
 //select gender 
 document.addEventListener('DOMContentLoaded', function () {
     genderSelectionEvent();
@@ -114,6 +115,7 @@ function branchLocatorBookCallClick() {
   
         var formValidation = isFormValid(form);
         if (formValidation) {
+          selectTimeSlotValidation();
           if ((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonBranchLocator') {
             callTokenizationApiLeadCreation(bookCallData);
           }
@@ -127,15 +129,7 @@ function branchLocatorBookCallClick() {
             }
   
           });
-          var count = 0;
-          document.querySelectorAll('.book-slot .bookTime').forEach(function (div) {
-            if (div.classList.contains("select")) {
-              count++;
-            }
-          });
-          if (count == 0) {
-            document.querySelector(".ask-popup .bookslot-error").innerText = "Please select the time slot";
-          }
+          selectTimeSlotValidation();
           /* document.querySelector(".hidden-block").style.display = "none"; */
         }
       });
