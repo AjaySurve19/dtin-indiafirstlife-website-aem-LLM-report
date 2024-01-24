@@ -27,6 +27,7 @@ export function generateLeadCreationRequest() {
         req.middlename = req.middlename ? req.middlename : "",
         req.lastname = req.lastname ? req.lastname : "",
         req.comment = req.comment ? req.comment : "",
+        req.emailid = req.emailid ? req.emailid : "",
         req.income = "",
         req.AnnualSavingsRequiredforCRM = "",
         req.applicationno = "",
