@@ -220,6 +220,7 @@
                             right: 3%;
                             margin-left: 8px;
                             position: absolute;
+                            cursor: pointer;
 
                             @include mobile {
                                 top: 10px;
@@ -239,6 +240,7 @@
                             background: transparent;
                             height: 44px;
                             border-radius: 8px;
+                            cursor: pointer;
 
                             &::placeholder{
                                 color: var(--Grays-Gray-500, #898587);
@@ -293,6 +295,9 @@
                     }
                 }
 
+            }
+            .error-txt{
+                position: absolute;
             }
 
             .fetcheddata {
@@ -838,6 +843,7 @@
                         background: var(--Brand-Light-Blue-Light-Blue-500, #258EC9);
                         height: 24px;
                         width: 24px;
+                        cursor: pointer;
                     }
 
                     .feedback-text {

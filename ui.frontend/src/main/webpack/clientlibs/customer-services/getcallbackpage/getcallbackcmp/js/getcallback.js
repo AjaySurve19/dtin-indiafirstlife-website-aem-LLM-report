@@ -13,9 +13,9 @@ if (imgElement != null) {
     document.getElementById(triggerthis).value = '';
     document.querySelector(".hidden-block").style.display = "none";
     var fetchbutton = document.querySelector('.fetch-details-btn');
-    if(fetchbutton){
+    if (fetchbutton) {
       fetchbutton.style.backgroundColor = '#19417A';
-    }      
+    }
   });
 }
 
@@ -27,6 +27,7 @@ if (emailElements.length > 0) {
     emailElement.addEventListener("input", function (event) {
       // Check if the input has a value
       if (emailElement.value.trim() !== '') {
+       
         imgElement.style.display = 'block'; // Display the cross image
         var eventId = event.target.getAttribute('id');
         if (event.currentTarget.value.length == event.currentTarget.maxLength && document.querySelector(".email-bdate-btn-wrapper .input_wrapper .error-txt").innerHTML != '') {
@@ -36,6 +37,9 @@ if (emailElements.length > 0) {
         } else {
           this.classList.remove("error-active");
         }
+        //if(document.querySelector(".getcallback-container .input_wrapper").classList.contains(".valid")){
+          
+        //}
         imgElement.setAttribute('data-id', eventId);
       } else {
         imgElement.style.display = 'none';  // Hide the cross image
@@ -63,6 +67,22 @@ document.addEventListener('DOMContentLoaded', function () {
   if (getCallTabs.length > 0) {
     getCallTabs.forEach(function (tab) {
       tab.addEventListener('click', function (event) {
+
+        if(document.querySelector('.feedback-comment')!=null){
+          //remove feedback comment
+         document.querySelector('.feedback-comment').value = "";
+        }
+
+
+        //remove feedback  checkbox
+        if( document.querySelector('#vehicle1')!=null){
+        var remfeedbackcheck = document.querySelector('#vehicle1');
+        remfeedbackcheck.checked = false;}
+
+        if(document.querySelector('.getcallback-container .select-concern-catergory .selectedText')!=null){
+        //remove feedback dropdown
+          document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+        }
 
         //remove span value from inactive tabs
         var removespanvalue = document.querySelector('.error-txt');
@@ -112,6 +132,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
         });
 
+        /* Hide API Error */
+        let apiError = document.querySelector('.getcallback-container .getcustomerdetails-error');
+        if (apiError && apiError.style.display == 'block') {
+          apiError.style.display = 'none';
+        }
+        /* hide customer policy details block */
         if (document.querySelector(".hidden-block").style.display == "block") {
           document.querySelector(".hidden-block").style.display = "none";
         }
@@ -185,65 +211,66 @@ document.addEventListener('DOMContentLoaded', function () {
 // calender
 document.addEventListener('DOMContentLoaded', function () {
   var currentDate = new Date();
-  var airDatepicker = new AirDatepicker('#cal-inp', {
-    position({ $datepicker, $target, $pointer, done }) {
-      let popper = Popper.createPopper($target, $datepicker, {
-        placement: 'bottom',
-        modifiers: [
-          {
-            name: 'flip',
-            options: {
-              // fallbackPlacements: ['top', 'bottom'],
-              padding: {
-                top: 10
-              },
-              'z-index': 200
+  if (document.querySelector('#cal-inp')) {
+    var airDatepicker = new AirDatepicker('#cal-inp', {
+      position({ $datepicker, $target, $pointer, done }) {
+        let popper = Popper.createPopper($target, $datepicker, {
+          placement: 'bottom',
+          modifiers: [
+            {
+              name: 'flip',
+              options: {
+                // fallbackPlacements: ['top', 'bottom'],
+                padding: {
+                  top: 10
+                },
+                'z-index': 200
+              }
+            },
+            {
+              name: 'offset',
+              options: {
+                offset: [0, 10]
+              }
+            },
+            {
+              name: 'arrow',
+              options: {
+                element: $pointer
+              }
             }
-          },
-          {
-            name: 'offset',
-            options: {
-              offset: [0, 10]
-            }
-          },
-          {
-            name: 'arrow',
-            options: {
-              element: $pointer
-            }
-          }
-        ]
-      })
+          ]
+        })
 
 
-      return function completeHide() {
-        popper.destroy();
-        done();
-      }
-    }, onSelect({ date, formattedDate, datepicker }) {
-      if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
-        document.querySelector(".calender-wrapper input").classList.remove("error-active");
-        document.querySelector(".calender-wrapper span").innerHTML = '';
-      }
-    },
-    autoClose: true,
-    // buttons: ['today', 'clear'],
-    locale: {
-      days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-      daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
-      months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-      monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-      // today: 'Today',
-      // clear: 'Clear',
-      dateFormat: 'dd/MM/yyyy',
-      timeFormat: 'hh:mm aa',
-      firstDay: 0
-    },
-    maxDate: currentDate,
-  });
-  airDatepicker.init();
-
+        return function completeHide() {
+          popper.destroy();
+          done();
+        }
+      }, onSelect({ date, formattedDate, datepicker }) {
+        if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
+          document.querySelector(".calender-wrapper input").classList.remove("error-active");
+          document.querySelector(".calender-wrapper span").innerHTML = '';
+        }
+      },
+      autoClose: true,
+      // buttons: ['today', 'clear'],
+      locale: {
+        days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+        months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        // today: 'Today',
+        // clear: 'Clear',
+        dateFormat: 'dd/MM/yyyy',
+        timeFormat: 'hh:mm aa',
+        firstDay: 0
+      },
+      maxDate: currentDate,
+    });
+    airDatepicker.init();
+  }
 });
 
 
@@ -306,7 +333,7 @@ if (timeSlotBtn) {
 
     var formValidation = isFormValid(form);
     if (formValidation) {
-      popup.setAttribute('data-key' ,event.target.getAttribute("data-key"));
+      popup.setAttribute('data-key', event.target.getAttribute("data-key"));
       popup.style.display = 'block';
       document.body.style.overflow = 'hidden';
       $('#air-datepicker-global-container').addClass('z-index-max')
@@ -319,7 +346,7 @@ if (closeBtn) {
     popup.style.display = 'none';
     document.body.style.overflow = 'auto'; // Enable scrolling
     /* clear inputs Book a time Popup */
-    clearBookTimePopupValues(); 
+    clearBookTimePopupValues();
     $('#air-datepicker-global-container').removeClass('z-index-max');
   });
 }
@@ -345,10 +372,10 @@ function existingUserBookCallClick() {
 
       var formValidation = isFormValid(form);
       if (formValidation) {
-        if((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonExistingUser'){
+        if ((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonExistingUser') {
           callTokenizationCreateCaseApi(bookCallData);
         }
-      }else {
+      } else {
         form.find(".datecal-wrapper input").each(function () {
           if (this.classList.contains("dsp-none") && this.classList.contains("error-active")) {
             this.classList.remove("error-active")
@@ -358,6 +385,15 @@ function existingUserBookCallClick() {
           }
 
         });
+        var count = 0;
+        document.querySelectorAll('.book-slot .bookTime').forEach(function (div) {
+          if (div.classList.contains("select")) {
+            count++;
+          }
+        });
+        if (count == 0) {
+          document.querySelector(".ask-popup .bookslot-error").innerText = "Please select the time slot";
+        }
         /* document.querySelector(".hidden-block").style.display = "none"; */
       }
     });
@@ -371,42 +407,42 @@ Array.from(cmpTabs).forEach(function (eleTab) {
     //remove span value from inactive tabs
     var removespanvalue = document.querySelector('.error-txt');
     removespanvalue.innerHTML = '';
-    
+
     var removeinputvalue = document.querySelectorAll('.policy-email');
-      removeinputvalue.forEach(function (removeElement) {
-        removeElement.value = '';
-        if (removeElement.classList.contains("error-active")) {
-          removeElement.classList.remove('error-active');
-        }
-      })
-      document.querySelector(".calender-wrapper input").value = '';
-      if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
-        document.querySelector(".calender-wrapper input").classList.remove("error-active");
-        document.querySelector(".calender-wrapper span").innerHTML='';  
+    removeinputvalue.forEach(function (removeElement) {
+      removeElement.value = '';
+      if (removeElement.classList.contains("error-active")) {
+        removeElement.classList.remove('error-active');
       }
+    })
+    document.querySelector(".calender-wrapper input").value = '';
+    if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
+      document.querySelector(".calender-wrapper input").classList.remove("error-active");
+      document.querySelector(".calender-wrapper span").innerHTML = '';
+    }
 
-      /* clear inputs Book a time Popup */
-      clearBookTimePopupValues();      
+    /* clear inputs Book a time Popup */
+    clearBookTimePopupValues();
 
-      if (document.querySelector(".hidden-block").style.display == "block") {
-        document.querySelector(".hidden-block").style.display = "none";
-      }
-      var fetchbutton = document.querySelector('.fetch-details-btn');
-      if(fetchbutton){
-        fetchbutton.style.backgroundColor = '#19417A';
-      }   
-      
-      //remove cross icon from inputs
-      var removeIcons = document.querySelectorAll('.getcallback-tab-section .right-icon-place');
+    if (document.querySelector(".hidden-block").style.display == "block") {
+      document.querySelector(".hidden-block").style.display = "none";
+    }
+    var fetchbutton = document.querySelector('.fetch-details-btn');
+    if (fetchbutton) {
+      fetchbutton.style.backgroundColor = '#19417A';
+    }
 
-      if(removeIcons.length > 0){
-        removeIcons.forEach(function(icon) {
-          icon.style.display = 'none';
-        });
-      }      
-      let apiError = document.querySelector('.getcallback-tab-section .api-error');      
-      if(apiError && apiError.style.display == 'block'){
-        apiError.style.display = 'none';
-      }
+    //remove cross icon from inputs
+    var removeIcons = document.querySelectorAll('.getcallback-tab-section .right-icon-place');
+
+    if (removeIcons.length > 0) {
+      removeIcons.forEach(function (icon) {
+        icon.style.display = 'none';
+      });
+    }
+    let apiError = document.querySelector('.getcallback-tab-section .api-error');
+    if (apiError && apiError.style.display == 'block') {
+      apiError.style.display = 'none';
+    }
   })
 });

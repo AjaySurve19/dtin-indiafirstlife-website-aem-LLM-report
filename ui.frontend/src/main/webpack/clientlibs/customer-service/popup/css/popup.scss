@@ -113,6 +113,7 @@
                     .close-popup-icon{
                         height: 32px;
                         width: 32px;
+                        cursor: pointer;
 
                     }
                 }
@@ -159,7 +160,7 @@
 
                 }
 
-                input[type="submit"] {
+                .booknow-btn {
                     display: flex;
                     height: 48px;
                     padding: 0px 24px;
@@ -174,6 +175,10 @@
                     font-size: rem(16px);
                     font-style: normal;
                     line-height: 18.56px;
+                    text-align: center;
+                    cursor: pointer;
+                    border: none;
+                    margin-top: 16px;
                     @include mobile{
                         height: 40px;
                         font-size: rem(14px);
@@ -240,7 +245,7 @@
                     display: flex;
                     flex-wrap: wrap;
                     gap: 16px;
-                    margin-bottom: 16px;
+                   
 
                     input {
                         max-width: 211px;

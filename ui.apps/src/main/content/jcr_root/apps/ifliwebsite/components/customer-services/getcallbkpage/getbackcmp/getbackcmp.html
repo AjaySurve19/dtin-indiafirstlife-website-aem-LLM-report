@@ -36,6 +36,8 @@
                         <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
                             alt="right-icon-placeholder" class="right-icon-place">
                         <span class="error-txt"></span>
+                        <span class="error-txt getcustomerdetails-error">Something went wrong. Please try again later.</span>
+
                     </div>
 
                 </div>
@@ -56,7 +58,7 @@
 
 
         </div>
-        <span class="error-txt getcustomerdetails-error">Something went wrong. Please try again later.</span>
+       
 
 
         <div class="hidden-block customer-policy-details-block">
@@ -175,7 +177,7 @@
                     <div class="dropdown_wrap">
                         <sly data-sly-list.inputlist="${model.getInputFields.inputFieldList}">
                             <sly data-sly-test="${inputlistList.count==1}">
-                                <p class="selectedText " data-key="${inputlist.concerncategorydatakey}">
+                                <p class="selectedText " data-default="${inputlist.concerndropdownlabel}"  data-key="${inputlist.concerncategorydatakey}">
                                     ${inputlist.concerndropdownlabel}</p>
                             </sly>
                         </sly>

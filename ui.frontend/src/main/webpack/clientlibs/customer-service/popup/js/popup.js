@@ -33,65 +33,67 @@ document.addEventListener('DOMContentLoaded', function() {
 /* Calender Start */
 function calenderInitaializeBookTimePopup(){
     var currentDate = new Date();
-    var airDatepickers = new AirDatepicker('#caldate', {
-      position({$datepicker, $target, $pointer, done}) { 
-        let popper = Popper.createPopper($target, $datepicker, {
-            placement: 'bottom',
-            modifiers: [
-                {
-                    name: 'flip',
-                    options: {
-                      // fallbackPlacements: ['top', 'bottom'],
-                        padding: {
-                            top:10
-                        },
-                        'z-index': 200
-                    }
-                },
-                {
-                    name: 'offset',
-                    options: {
-                        offset: [0, 10]
-              }
-                },
-                {
-                    name: 'arrow',
-                    options: {
-                        element: $pointer
-                    }
+    if (document.querySelector('#caldate')) {
+        var airDatepickers = new AirDatepicker('#caldate', {
+        position({$datepicker, $target, $pointer, done}) { 
+            let popper = Popper.createPopper($target, $datepicker, {
+                placement: 'bottom',
+                modifiers: [
+                    {
+                        name: 'flip',
+                        options: {
+                        // fallbackPlacements: ['top', 'bottom'],
+                            padding: {
+                                top:10
+                            },
+                            'z-index': 200
+                        }
+                    },
+                    {
+                        name: 'offset',
+                        options: {
+                            offset: [0, 10]
                 }
-            ]
-        })
-  
-  
-        return function completeHide() {
-            popper.destroy();
-            done();
-  }    
-  },
-      autoClose: true,
-      // buttons: ['today', 'clear'],
-      locale: {
-          days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-          daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-          daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
-          months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-          monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-          // today: 'Today',
-          // clear: 'Clear',
-          dateFormat: 'dd/MM/yyyy',
-           timeFormat: 'hh:mm aa',
-          firstDay: 0
-      },
-      minDate: currentDate,
-      onSelect: function (formattedDate, date, inst) {
-        if(formattedDate != ''){
-            document.querySelector(".datecal-wrapper input").classList.remove("error-active");
-            document.querySelector(".datecal-wrapper span").innerHTML = '';
+                    },
+                    {
+                        name: 'arrow',
+                        options: {
+                            element: $pointer
+                        }
+                    }
+                ]
+            })
+    
+    
+            return function completeHide() {
+                popper.destroy();
+                done();
+    }    
+    },
+        autoClose: true,
+        // buttons: ['today', 'clear'],
+        locale: {
+            days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+            months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+            monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            // today: 'Today',
+            // clear: 'Clear',
+            dateFormat: 'dd/MM/yyyy',
+            timeFormat: 'hh:mm aa',
+            firstDay: 0
+        },
+        minDate: currentDate,
+        onSelect: function (formattedDate, date, inst) {
+            if(formattedDate != ''){
+                document.querySelector(".datecal-wrapper input").classList.remove("error-active");
+                document.querySelector(".datecal-wrapper span").innerHTML = '';
+            }
         }
+    });
+    airDatepickers.init();
     }
-  });
-  airDatepickers.init();
 }
 /* Calender End */
 
@@ -107,12 +109,12 @@ function bookTimeSlotsEvent(){
             
             /* Add select to clicked slot */
             this.classList.add('select');
-
+            document.querySelector(".ask-popup .bookslot-error").innerText = "";
             /* Enable Book Call Button */
-            var bookCallButton = document.querySelector('.askexpert-open #book-now-btn');
+            /* var bookCallButton = document.querySelector('.askexpert-open #book-now-btn');
             if(bookCallButton.disabled){
                 bookCallButton.disabled = false;
-            }
+            } */
         });
     });
 }
@@ -141,6 +143,12 @@ function bookCallButtonEvent(){
 }
 /* book a call btn popup End */ 
 
+/* Close Book Time Popup */
+export function closeBookTimePopup(){
+    var closeBookcall = document.getElementById('askopenpopup');
+    closeBookcall.style.display = 'none';
+    document.body.style.overflow = 'hidden';
+}
 /* clear popup values function */
 export function clearBookTimePopupValues() {
     var bookTimePopupInputs = document.querySelectorAll('.askexpert-open input');
@@ -155,6 +163,14 @@ export function clearBookTimePopupValues() {
             eachInput.classList.remove('select');
           }
         }
+        if(eachInput.classList.contains('datecal')){
+            if (eachInput.closest('.datecal-wrapper').querySelector('.error-txt') && (eachInput.closest('.datecal-wrapper').querySelector('.error-txt')).innerText != '') {
+                (eachInput.closest('.datecal-wrapper').querySelector('.error-txt')).innerText = '';
+            }
+        }
       });
     }
+    if(document.querySelector(".ask-popup .bookslot-error")){
+        document.querySelector(".ask-popup .bookslot-error").innerText = "";
+    }   
 }

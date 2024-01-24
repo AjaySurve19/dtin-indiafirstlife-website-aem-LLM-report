@@ -87,13 +87,14 @@ function nameValidation(event) {
     event.currentTarget.value = currentValue;
     let pattern = /^[a-zA-Z]+ [a-zA-Z]+$/;
     if (currentValue !== "" && currentValue != undefined) {
-        if (currentValue.length < 3 || currentValue.length > 50) {
-            $(currentElement).find(".error-txt").addClass("d-block");
-            $(currentElement).find(".error-txt").removeClass("d-none");
-            $(currentElement).find(".error-txt").text("Please enter valid name");
-            fvc.querySelector("input").classList.add("error-active");
-            fvc.classList.remove("valid");
-        } else if (!pattern.test(currentValue)) {
+        // if (currentValue.length < 3 || currentValue.length > 50) {
+        //     $(currentElement).find(".error-txt").addClass("d-block");
+        //     $(currentElement).find(".error-txt").removeClass("d-none");
+        //     $(currentElement).find(".error-txt").text("Please enter valid name");
+        //     fvc.querySelector("input").classList.add("error-active");
+        //     fvc.classList.remove("valid");
+        // } else 
+        if (!pattern.test(currentValue.trimEnd())) {
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").removeClass("d-none");
             $(currentElement).find(".error-txt").text("Please enter valid name");
@@ -507,17 +508,17 @@ function emailaddressValidation(event) {
         $(currentElement).find(".error-txt").addClass("d-block");
         $(currentElement).find(".error-txt").text("Please enter valid e-mail id");
         fvc.classList.remove("valid");
-        fvc.querySelector("input").classList.add("error-active");
+        event.currentTarget.classList.add("error-active");
       } else {
         $(currentElement).find(".error-txt").text("");
         $(currentElement).find(".error-txt").removeClass("d-block");
         fvc.classList.add("valid");
-        fvc.querySelector("input").classList.remove("error-active");
+        event.currentTarget.classList.remove("error-active");
       }
     } else {
       $(currentElement).find(".error-txt").addClass("d-block");
       $(currentElement).find(".error-txt").text("Please enter valid e-mail id");
-      fvc.querySelector("input").classList.add("error-active");
+      event.currentTarget.classList.add("error-active");
       fvc.classList.remove("valid");
     }
   }
