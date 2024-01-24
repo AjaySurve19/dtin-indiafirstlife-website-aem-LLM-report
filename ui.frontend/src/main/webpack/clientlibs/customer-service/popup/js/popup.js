@@ -163,9 +163,14 @@ export function clearBookTimePopupValues() {
             eachInput.classList.remove('select');
           }
         }
+        if(eachInput.classList.contains('datecal')){
+            if (eachInput.closest('.datecal-wrapper').querySelector('.error-txt') && (eachInput.closest('.datecal-wrapper').querySelector('.error-txt')).innerText != '') {
+                (eachInput.closest('.datecal-wrapper').querySelector('.error-txt')).innerText = '';
+            }
+        }
       });
     }
     if(document.querySelector(".ask-popup .bookslot-error")){
         document.querySelector(".ask-popup .bookslot-error").innerText = "";
-    }    
+    }   
 }
