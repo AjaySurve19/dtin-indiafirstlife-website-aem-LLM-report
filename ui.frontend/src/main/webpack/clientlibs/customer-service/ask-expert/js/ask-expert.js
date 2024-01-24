@@ -115,10 +115,12 @@ function branchLocatorBookCallClick() {
   
         var formValidation = isFormValid(form);
         if (formValidation) {
-          selectTimeSlotValidation();
-          if ((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonBranchLocator') {
-            callTokenizationApiLeadCreation(bookCallData);
-          }
+          var isTimeSlotSelected = selectTimeSlotValidation();
+          if(isTimeSlotSelected){
+            if ((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonBranchLocator') {
+                callTokenizationApiLeadCreation(bookCallData);
+              }
+          }          
         } else {
           form.find(".datecal-wrapper input").each(function () {
             if (this.classList.contains("dsp-none") && this.classList.contains("error-active")) {

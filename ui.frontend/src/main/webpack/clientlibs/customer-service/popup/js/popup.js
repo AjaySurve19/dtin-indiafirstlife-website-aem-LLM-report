@@ -211,10 +211,13 @@ export function selectTimeSlotValidation() {
     let count = 0;
     document.querySelectorAll('.book-slot .bookTime').forEach(function (div) {
         if (div.classList.contains("select")) {
-            count++;
-        }
+            count++;            
+        }        
     });
     if (count == 0) {
         document.querySelector(".ask-popup .bookslot-error").innerText = "Please select the time slot";
+        return false;
     }
+
+    return true;
 }
