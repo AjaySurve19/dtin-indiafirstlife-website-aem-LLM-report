@@ -519,7 +519,7 @@ function emailaddressValidation(event) {
       $(currentElement).find(".error-txt").addClass("d-block");
       $(currentElement).find(".error-txt").text("Please enter valid e-mail id");
       event.currentTarget.classList.add("error-active");
-      event.currentTarget.remove("valid");
+      fvc.classList.remove("valid");
     }
   }
   
