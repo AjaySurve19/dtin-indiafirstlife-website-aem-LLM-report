@@ -177,6 +177,21 @@ document.addEventListener('DOMContentLoaded', function () {
       } else {
         e.currentTarget.classList.remove("error-active");
       }
+      if(document.querySelector('.feedback-comment')!=null){
+        //remove feedback comment
+       document.querySelector('.feedback-comment').value = "";
+      }
+  
+  
+      //remove feedback  checkbox
+      if( document.querySelector('#vehicle1')!=null){
+      var remfeedbackcheck = document.querySelector('#vehicle1');
+      remfeedbackcheck.checked = false;}
+  
+      if(document.querySelector('.getcallback-container .select-concern-catergory .selectedText')!=null){
+      //remove feedback dropdown
+        document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+      }
 
     }
   });
