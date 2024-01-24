@@ -27,7 +27,7 @@ if (emailElements.length > 0) {
     emailElement.addEventListener("input", function (event) {
       // Check if the input has a value
       if (emailElement.value.trim() !== '') {
-        this.classList.remove("error-active");
+       
         imgElement.style.display = 'block'; // Display the cross image
         var eventId = event.target.getAttribute('id');
         if (event.currentTarget.value.length == event.currentTarget.maxLength && document.querySelector(".email-bdate-btn-wrapper .input_wrapper .error-txt").innerHTML != '') {
