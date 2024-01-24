@@ -271,6 +271,14 @@ Array.from(cmpTabs).forEach(function (eleTab) {
             icon.style.display = 'none';
         });
       }
+      if(document.querySelector('.get-back-tab .reasonforcall-wrapper .gender-select .selectedText')!=null){
+        //remove feedback dropdown
+          document.querySelector('.get-back-tab  .reasonforcall-wrapper .gender-select .selectedText').innerHTML=document.querySelector('.get-back-tab .reasonforcall-wrapper .gender-select .selectedText').getAttribute("data-default")
+        }
+        if(document.querySelector('.getcallback-container .select-concern-catergory .selectedText')!=null){
+            //remove feedback dropdown
+              document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+            }
       let apiError = document.querySelector('.getcallback-container .getcustomerdetails-error');
       if(apiError && apiError.style.display == 'block'){
         apiError.style.display = 'none';

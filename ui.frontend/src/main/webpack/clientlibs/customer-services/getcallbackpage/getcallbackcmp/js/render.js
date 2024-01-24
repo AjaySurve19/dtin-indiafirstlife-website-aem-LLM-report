@@ -9,6 +9,7 @@ export function customerPolicyDetailsHtmlTemplate(getCustomerDetailsResponse) {
     var policyDetailsObj = getCustomerDetailsResponse.getPolicySummaryResponse;
     policyDetailsObj.forEach(function (policyDetail, index) {
         customerPolicyDetailsWrapper.querySelector('.your-details-container').innerHTML += renderPolicyDetailsCard(index, customerDetails, policyDetail);
+        radiobuttonclick();
     });
 
 }
@@ -103,6 +104,7 @@ function renderPolicyDetailsCard(index, customerDetails, policyDetail) {
 }
 /* render Center Pdf Card End */
 
+function radiobuttonclick(){
 document.querySelectorAll(".your-details-container .radio-button__input").forEach(function (tab) {
     tab.addEventListener('click', function (event) {
         if(document.querySelector('.feedback-comment')!=null){
@@ -113,5 +115,12 @@ document.querySelectorAll(".your-details-container .radio-button__input").forEac
             //remove feedback dropdown
               document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
             }
+              //remove feedback  checkbox
+        if( document.querySelector('#vehicle1')!=null){
+            var remfeedbackcheck = document.querySelector('#vehicle1');
+            remfeedbackcheck.checked = false;}
+        
+
     })
 })
+}
