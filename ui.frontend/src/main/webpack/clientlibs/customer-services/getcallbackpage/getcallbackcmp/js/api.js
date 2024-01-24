@@ -46,6 +46,10 @@ function callGetCustomerDetailsApi(access_token) {
             if(!resp.responseJson.getPolicySummaryResponse){
                 apiError.textContent = resp.responseJson.message;
                 apiError.style.display = 'block';
+                // var fetchbutton = document.querySelector('.fetch-details-btn');
+                // if (fetchbutton) {
+                //   fetchbutton.style.backgroundColor = '#19417A';
+                // }
             }else{
                 customerPolicyDetailsHtmlTemplate(resp.responseJson);
                 document.querySelector(".hidden-block").style.display = "block";
@@ -60,6 +64,10 @@ function callGetCustomerDetailsApi(access_token) {
             } else {
                 apiError.style.display = 'block';
             }
+            // var fetchbutton = document.querySelector('.fetch-details-btn');
+            // if (fetchbutton) {
+            //   fetchbutton.style.backgroundColor = '#19417A';
+            // }
         }
     }).catch(function (err) {
         console.error(err);
