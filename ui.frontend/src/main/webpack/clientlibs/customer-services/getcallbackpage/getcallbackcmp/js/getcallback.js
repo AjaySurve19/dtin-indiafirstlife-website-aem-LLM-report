@@ -372,8 +372,18 @@ function existingUserBookCallClick() {
 
       var formValidation = isFormValid(form);
       if (formValidation) {
-        if ((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonExistingUser') {
-          callTokenizationCreateCaseApi(bookCallData);
+        var count = 0;
+        document.querySelectorAll('.book-slot .bookTime').forEach(function (div) {
+          if (div.classList.contains("select")) {
+            count++;
+          }
+        });
+        if (count == 0) {
+          document.querySelector(".ask-popup .bookslot-error").innerText = "Please select the time slot";
+        } else {
+          if ((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonExistingUser') {
+            callTokenizationCreateCaseApi(bookCallData);
+          }
         }
       } else {
         form.find(".datecal-wrapper input").each(function () {

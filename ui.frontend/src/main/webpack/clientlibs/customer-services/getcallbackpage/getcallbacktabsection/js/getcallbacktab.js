@@ -176,7 +176,16 @@ function newUserBookCallClick() {
     
             var formValidation = isFormValid(form);
             if (formValidation) {
-                if((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonNewUser'){
+                let count = 0;
+                document.querySelectorAll('.book-slot .bookTime').forEach(function (div) {
+                    if (div.classList.contains("select")) {
+                      count++;
+                    }
+                });
+                if (count == 0) {
+                    document.querySelector(".ask-popup .bookslot-error").innerText = "Please select the time slot";
+                }
+                if ((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonNewUser' && (count=!0)) {
                     callTokenizationApiIFLI(bookCallData);
                 }
             } else {
@@ -189,7 +198,7 @@ function newUserBookCallClick() {
                     }
           
                   });
-                  var count = 0;
+                  let count = 0;
                   document.querySelectorAll('.book-slot .bookTime').forEach(function (div) {
                     if (div.classList.contains("select")) {
                       count++;

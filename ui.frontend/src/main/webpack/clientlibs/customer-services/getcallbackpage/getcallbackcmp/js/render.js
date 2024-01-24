@@ -102,3 +102,16 @@ function renderPolicyDetailsCard(index, customerDetails, policyDetail) {
     return policyDetailsCardHTML;
 }
 /* render Center Pdf Card End */
+
+document.querySelectorAll(".your-details-container .radio-button__input").forEach(function (tab) {
+    tab.addEventListener('click', function (event) {
+        if(document.querySelector('.feedback-comment')!=null){
+            //remove feedback comment
+           document.querySelector('.feedback-comment').value = "";
+        }
+        if(document.querySelector('.getcallback-container .select-concern-catergory .selectedText')!=null){
+            //remove feedback dropdown
+              document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+            }
+    })
+})
