@@ -176,7 +176,16 @@ function newUserBookCallClick() {
     
             var formValidation = isFormValid(form);
             if (formValidation) {
-                if((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonNewUser'){
+                let count = 0;
+                document.querySelectorAll('.book-slot .bookTime').forEach(function (div) {
+                    if (div.classList.contains("select")) {
+                      count++;
+                    }
+                });
+                if (count == 0) {
+                    document.querySelector(".ask-popup .bookslot-error").innerText = "Please select the time slot";
+                }
+                if ((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonNewUser' && (count=!0)) {
                     callTokenizationApiIFLI(bookCallData);
                 }
             } else {
@@ -189,7 +198,7 @@ function newUserBookCallClick() {
                     }
           
                   });
-                  var count = 0;
+                  let count = 0;
                   document.querySelectorAll('.book-slot .bookTime').forEach(function (div) {
                     if (div.classList.contains("select")) {
                       count++;
@@ -262,6 +271,14 @@ Array.from(cmpTabs).forEach(function (eleTab) {
             icon.style.display = 'none';
         });
       }
+      if(document.querySelector('.get-back-tab .reasonforcall-wrapper .gender-select .selectedText')!=null){
+        //remove feedback dropdown
+          document.querySelector('.get-back-tab  .reasonforcall-wrapper .gender-select .selectedText').innerHTML=document.querySelector('.get-back-tab .reasonforcall-wrapper .gender-select .selectedText').getAttribute("data-default")
+        }
+        if(document.querySelector('.getcallback-container .select-concern-catergory .selectedText')!=null){
+            //remove feedback dropdown
+              document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+            }
       let apiError = document.querySelector('.getcallback-container .getcustomerdetails-error');
       if(apiError && apiError.style.display == 'block'){
         apiError.style.display = 'none';

@@ -40,6 +40,7 @@ function bookTimePopupEvent() {
             if (formvaldation) {
                 popup.style.display = 'block';
                 document.body.style.overflow = 'hidden'; // Disable scrolling
+                $('#air-datepicker-global-container').addClass('z-index-max')
             }
 
 
@@ -50,6 +51,7 @@ function bookTimePopupEvent() {
             div.addEventListener('click', function () {
                 popup.style.display = 'none';
                 document.body.style.overflow = 'auto'; // Enable scrolling 
+                $('#air-datepicker-global-container').removeClass('z-index-max')
             });
         });
     }

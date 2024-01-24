@@ -157,7 +157,7 @@
                         <sly data-sly-test="${item.name=='gendermulti'}">
                             <sly data-sly-list.card="${item.children}">
                                 <sly data-sly-test="${cardList.count==1}">
-                                    <p class="selectedText" data-key="${properties.genderdatakey}"> ${card.genderdropdownlabel}</p>
+                                    <p class="selectedText" data-default="${card.genderdropdownlabel}" data-key="${properties.genderdatakey}"> ${card.genderdropdownlabel}</p>
                                 </sly>
                             </sly>
                         </sly>
@@ -196,7 +196,7 @@
                             <sly data-sly-list.card="${item.children}">
                                 <sly data-sly-test="${cardList.count==1}"> -->
 
-                                    <p class="selectedText " data-key="${properties.reasonforcalldatakey}">${properties.reasonlabeldefault}</p>
+                                <p class="selectedText " data-default="${properties.reasonlabeldefault}" data-key="${properties.reasonforcalldatakey}">${properties.reasonlabeldefault}</p>
                                 <!-- </sly>
                             </sly>
                         </sly>
