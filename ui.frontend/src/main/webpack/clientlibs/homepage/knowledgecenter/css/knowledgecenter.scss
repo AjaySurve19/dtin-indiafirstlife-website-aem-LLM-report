@@ -4,14 +4,17 @@
 @import "../../../common/common-style/css/reset";
 
 .knowledgecenter-main {
-  // margin-bottom: 79px;
-  // margin-top: 79px;
+  // // margin-bottom: 79px;
+  // // margin-top: 79px;
 
   .knowledgecenter-heading {
     display: flex;
     justify-content: space-between;
     margin-bottom: 34px;
     align-items: flex-start;
+    @include laptop{
+      margin-bottom: 24px;
+    }
 
     @include mobile {
       flex-direction: column;
@@ -172,12 +175,18 @@
 
     .kldc-card-head {
       margin-bottom: 23px;
+      @include laptop{
+        margin-bottom: 16px;
+      }
 
       img {
         // max-width: 411px;
         max-height: 270px;
         border-radius: 8px;
         width: 100%;
+        @include laptop{
+          max-height: 240px;
+        }
 
         @include mobile {
           max-height: 125px;
@@ -244,6 +253,9 @@
         font-size: rem(16px);
         // margin-bottom: 12px;
         line-height: 18.56px;
+        @include laptop{
+          padding: 10px 24px;
+        }
 
         @include mobile {
           margin-bottom: 0;

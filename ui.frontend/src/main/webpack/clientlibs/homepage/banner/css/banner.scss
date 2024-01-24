@@ -7,6 +7,11 @@
     // margin-top: 20px;
     // margin-bottom: 32px;
 
+    @include laptop {
+        margin-top: 12px;
+        // margin-top: 0px;
+    }
+
     @include tab {
         // margin-top: 10px;
     }
@@ -50,6 +55,11 @@
             margin-bottom: 8px;
             margin-top: 32px;
 
+            @include laptop {
+                margin-bottom: 32px;
+                margin-top: 24px;
+            }
+
             .cmp-text {
                 @include tab {
                     display: flex;
@@ -60,7 +70,7 @@
                 }
 
             }
-            
+
 
             @include mobile {
                 margin-top: 16px;
@@ -101,14 +111,16 @@
                 }
             }
         }
-        .banner-left-desc-text{
+
+        .banner-left-desc-text {
             p {
                 color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(18px);
-                font-weight: map-get($font-weights , regular );
+                font-weight: map-get($font-weights , regular);
                 line-height: 24px;
                 margin-bottom: 40px;
+
                 @include mobile {
                     font-size: rem(16px);
                     line-height: 22px;
@@ -120,18 +132,16 @@
         .banner-cards {
             margin-bottom: 40px;
 
-            // change the tab view
-            // @include mobile {
+            @include laptop {
+                margin-bottom: 40px;
+            }
+
+            // @include tab {
             //     margin-bottom: 0px;
             // }
-            @include tab {
-                margin-bottom: 0px;
-            }
 
 
             .cmp-container {
-                // display: grid;
-                // grid-template-columns: repeat(2,1fr);
                 display: flex;
                 flex-wrap: wrap;
                 gap: 15px 12px;
@@ -230,6 +240,10 @@
                         padding: 12px 16px;
                         align-items: center;
 
+                        @include laptop {
+                            padding: 8px 16px;
+                        }
+
                         &::after {
                             content: url('/content/dam/ifliwebsite/icons/banner-arrow.png');
                             position: absolute;
@@ -238,6 +252,10 @@
                             height: 24px;
                             right: 16px;
                             top: 33%;
+
+                            @include laptop {
+                                right: 8px;
+                            }
 
                             // @include tab {
                             //     display: none;
@@ -276,7 +294,7 @@
                         font-size: rem(14px);
                         font-style: normal;
                         font-weight: map-get($font-weights, medium); //Figma : 400
-                        line-height: 32px;
+                        line-height: 16.24px;
                         letter-spacing: -0.28px;
 
                         @include tab {
@@ -312,6 +330,10 @@
             padding: 20px 24px;
             border-radius: 12px;
             background: $PaleCornflower-Blue;
+
+            @include laptop {
+                padding: 14px 24px;
+            }
 
             // change to the tab view 
             // @include mobile {
@@ -367,7 +389,8 @@
             .title {
                 margin-top: 32px;
                 margin-bottom: 48px;
-                @include mobile{
+
+                @include mobile {
                     margin-top: 0;
                     margin-bottom: 12px;
                 }
@@ -420,7 +443,8 @@
                     border-radius: 100px;
                     background: $honorable-blue;
                     border: none;
-                    @include mobile{
+
+                    @include mobile {
                         padding: 12px 24px;
                         max-width: none;
                     }
@@ -554,6 +578,8 @@
                 }
 
                 .banner-play-btn {
+
+
                     .cmp-teaser__picture::before {
                         content: url('/content/dam/ifliwebsite/icons/play-button.svg');
                         position: absolute;
@@ -563,7 +589,13 @@
                         top: 25%;
                         left: 50%;
                         cursor: pointer;
+
+                        @include laptop {
+                            width: 40px;
+                            height: 40px;
+                        }
                     }
+
                 }
 
                 .image {
@@ -610,22 +642,27 @@
                     }
 
                     &.banner-play-btn {
-                        .cmp-teaser__picture::before {
-                            content: url('/content/dam/ifliwebsite/icons/play-button.svg');
-                            position: absolute;
-                            display: block;
-                            width: 80px;
-                            height: 80px;
-                            top: 25%;
-                            left: 50%;
-                            cursor: pointer;
-                            @include  mobile{
-                                content: url('/content/dam/ifliwebsite/icons/play-button-mob.svg');
-                                top: 72px;
-                                left: 144px;
-                                width: 56px;
-                                height: 56px;
+                        .cmp-teaser__picture-wrap {
+                            width: 100%;
+
+                            .cmp-teaser__picture::before {
+                                content: url('/content/dam/ifliwebsite/icons/play-button.svg');
+                                position: absolute;
                                 display: block;
+                                width: 80px;
+                                height: 80px;
+                                top: 25%;
+                                left: 50%;
+                                cursor: pointer;
+
+                                @include mobile {
+                                    content: url('/content/dam/ifliwebsite/icons/play-button-mob.svg');
+                                    top: 72px;
+                                    left: 144px;
+                                    width: 56px;
+                                    height: 56px;
+                                    display: block;
+                                }
                             }
                         }
                     }
@@ -642,6 +679,10 @@
                         align-items: center;
                         padding: 40px 160px;
                         padding-right: 108px;
+
+                        @include laptop {
+                            padding: 14px 100px;
+                        }
 
                         @include mobile {
                             background: #F3F6FD; //
@@ -661,11 +702,12 @@
                         font-weight: map-get($font-weights, medium);
                         line-height: 13.92px;
                         margin-top: 8px;
-                        @include mobile{
+
+                        @include mobile {
                             font-size: rem(12px);
                             font-style: normal;
                             font-weight: map-get($font-weights, regular);
-                            
+
                         }
                     }
 
@@ -702,6 +744,11 @@
                             font-weight: map-get($font-weights, medium); //figma : 400
                             line-height: 34.56px;
 
+                            @include laptop {
+                                font-size: rem(28px);
+                                line-height: 30.56px;
+                            }
+
                             @include mobile {
                                 color: $Aubergine;
                                 font-size: rem(20px);
@@ -715,6 +762,10 @@
                         gap: 16px;
                         padding: 16px 0 24px 0;
                         border-bottom: 1px solid #D3D3D3; //
+
+                        @include laptop {
+                            padding: 12px 0 16px 0;
+                        }
 
                         @include mobile {
                             gap: 10px;
@@ -758,20 +809,31 @@
                             width: 100%;
                             max-height: 292px;
                             height: 100%;
+
+                            @include laptop {
+                                max-height: 270px;
+                            }
                         }
                     }
                 }
             }
         }
     }
-    &.customer-services-banner__main-container{
-        @include mobile{
+
+    &.customer-services-banner__main-container {
+        @include mobile {
             // border-bottom: 1px solid #DEDCDD;
             padding: 24px 16px;
             margin-bottom: 16px;
         }
-        .cmp-container{
+
+        .cmp-container {
             gap: 24px;
+            align-items: flex-start;
         }
     }
+}
+
+.banner .banner__right .video-card .cmp-teaser .cmp-teaser__picture-wrap {
+    width: 100%;
 }
