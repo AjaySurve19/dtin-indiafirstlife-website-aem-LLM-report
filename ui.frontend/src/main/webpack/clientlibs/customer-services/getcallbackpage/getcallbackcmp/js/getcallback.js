@@ -27,7 +27,7 @@ if (emailElements.length > 0) {
     emailElement.addEventListener("input", function (event) {
       // Check if the input has a value
       if (emailElement.value.trim() !== '') {
-        this.classList.remove("error-active");
+       
         imgElement.style.display = 'block'; // Display the cross image
         var eventId = event.target.getAttribute('id');
         if (event.currentTarget.value.length == event.currentTarget.maxLength && document.querySelector(".email-bdate-btn-wrapper .input_wrapper .error-txt").innerHTML != '') {
@@ -374,8 +374,18 @@ function existingUserBookCallClick() {
 
       var formValidation = isFormValid(form);
       if (formValidation) {
-        if ((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonExistingUser') {
-          callTokenizationCreateCaseApi(bookCallData);
+        var count = 0;
+        document.querySelectorAll('.book-slot .bookTime').forEach(function (div) {
+          if (div.classList.contains("select")) {
+            count++;
+          }
+        });
+        if (count == 0) {
+          document.querySelector(".ask-popup .bookslot-error").innerText = "Please select the time slot";
+        } else {
+          if ((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonExistingUser') {
+            callTokenizationCreateCaseApi(bookCallData);
+          }
         }
       } else {
         form.find(".datecal-wrapper input").each(function () {
