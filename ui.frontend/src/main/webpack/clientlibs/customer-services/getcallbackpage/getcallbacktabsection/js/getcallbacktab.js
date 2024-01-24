@@ -180,7 +180,24 @@ function newUserBookCallClick() {
                     callTokenizationApiIFLI(bookCallData);
                 }
             } else {
-                console.log("Form is not valid");
+                form.find(".datecal-wrapper input").each(function () {
+                    if (this.classList.contains("dsp-none") && this.classList.contains("error-active")) {
+                      this.classList.remove("error-active")
+                    }
+                    if (form.find(".datecal-wrapper .error-txt").text() != '' && (!this.classList.contains("dsp-none"))) {
+                      this.classList.add("error-active")
+                    }
+          
+                  });
+                  var count = 0;
+                  document.querySelectorAll('.book-slot .bookTime').forEach(function (div) {
+                    if (div.classList.contains("select")) {
+                      count++;
+                    }
+                  });
+                  if (count == 0) {
+                    document.querySelector(".ask-popup .bookslot-error").innerText = "Please select the time slot";
+                  }
             }
     
         })
