@@ -508,18 +508,18 @@ function emailaddressValidation(event) {
         $(currentElement).find(".error-txt").addClass("d-block");
         $(currentElement).find(".error-txt").text("Please enter valid e-mail id");
         fvc.classList.remove("valid");
-        fvc.querySelector("input").classList.add("error-active");
+        event.currentTarget.classList.add("error-active");
       } else {
         $(currentElement).find(".error-txt").text("");
         $(currentElement).find(".error-txt").removeClass("d-block");
         fvc.classList.add("valid");
-        fvc.querySelector("input").classList.remove("error-active");
+        event.currentTarget.classList.remove("error-active");
       }
     } else {
       $(currentElement).find(".error-txt").addClass("d-block");
       $(currentElement).find(".error-txt").text("Please enter valid e-mail id");
-      fvc.querySelector("input").classList.add("error-active");
-      fvc.classList.remove("valid");
+      event.currentTarget.classList.add("error-active");
+      event.currentTarget.remove("valid");
     }
   }
   
