@@ -2,7 +2,6 @@ import { generateGetCustomerDetailsRequest } from "../js/biz";
 import { generateCreateCaseRequest , updateCreateCaseRequest } from "../js/biz";
 import { openThankYouPopup } from "../js/getcallback";
 import { customerPolicyDetailsHtmlTemplate } from "../js/render";
-import { clearBookTimePopupValues } from "../../../../customer-service/popup/js/popup";
 import { closeBookTimePopup } from "../../../../customer-service/popup/js/popup";
 
 /* Token getcustomerdetails API Call Start */
@@ -113,7 +112,7 @@ function callCreateCaseApi(access_token , bookCallData) {
                 closeBookTimePopup();
             }
             /* clear inputs Book a time Popup */
-            clearBookTimePopupValues(); 
+            /* clearBookTimePopupValues();  */
             if(apiError.style.display == 'block'){
                 apiError.style.display = 'none';
             }

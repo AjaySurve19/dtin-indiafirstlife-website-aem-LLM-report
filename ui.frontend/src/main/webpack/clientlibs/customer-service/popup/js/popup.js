@@ -177,6 +177,8 @@ export function closeBookTimePopup() {
     var closeBookcall = document.getElementById('askopenpopup');
     closeBookcall.style.display = 'none';
     document.body.style.overflow = 'hidden';
+    /* clear inputs Book a time Popup */
+    clearBookTimePopupValues();
 }
 /* clear popup values function */
 export function clearBookTimePopupValues() {
