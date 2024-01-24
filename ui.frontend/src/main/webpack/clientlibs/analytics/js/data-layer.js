@@ -811,15 +811,16 @@ export function pdfcardClick(pdfTitle,tabTitle,componentName,productId){
 }
 
 //when user click on continue button on track claim form
-export function trackclaimContinue(lifeassuredType, trackBasis, trackbasisNo,dob,componentName,productId){
+export function trackclaimContinue(lifeassuredType,masterpolicyNo, trackBasis, trackbasisNo,dob,componentName,productId){
     window.adobeDataLayer.push({
         "event":"trackclaimContinue",
         "data":{
             "lifeassuredType":lifeassuredType,
+            "masterpolicyNo":masterpolicyNo,
             "trackBasis":trackBasis,
             "trackbasisNo":trackbasisNo,
             "dob":dob,
-            "componentName":componentName   
+            "componentName":componentName  
         },
         "product":{
             "productId":productId

@@ -1,5 +1,8 @@
+import { inputfieldInteraction } from '../../../analytics/js/data-layer';
 document.addEventListener('DOMContentLoaded', function () {
+    var firstExecution = true;
     var currentDate = new Date();
+    if (document.querySelector('#dobInput')) {
     var airDatepicker = new AirDatepicker('#dobInput', {
       position({$datepicker, $target, $pointer, done}) { 
         let popper = Popper.createPopper($target, $datepicker, {
@@ -36,6 +39,19 @@ document.addEventListener('DOMContentLoaded', function () {
             done();
   }    
   },
+    onSelect({date, formattedDate, datepicker}) {
+        // datepicker.preventDefault();
+        if(datepicker.$el.closest(".input_wrapper") && firstExecution){
+            var fieldName = datepicker.$el.closest(".input_wrapper").querySelector(".input_label").innerText.trim();
+            var componentName = "claim banner form";
+            var productId='';
+            inputfieldInteraction(fieldName,componentName,productId);
+            firstExecution= false;
+        }
+        else{
+            firstExecution= true;
+        }
+    },
       autoClose: true,
       // buttons: ['today', 'clear'],
       locale: {
@@ -53,7 +69,7 @@ document.addEventListener('DOMContentLoaded', function () {
       maxDate: currentDate,
   });
   airDatepicker.init();
-
+    }
   });
 
 

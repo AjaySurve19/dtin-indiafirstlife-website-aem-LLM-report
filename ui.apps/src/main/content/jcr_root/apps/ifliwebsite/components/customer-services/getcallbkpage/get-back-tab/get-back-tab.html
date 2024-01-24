@@ -122,6 +122,8 @@
             <label for="full-Name" class="fullname-label mobile-mt16">${properties.fullnamelabel}</label>
             <input type="text" id="full-Name" data-key="${properties.fullnamedatakey}" class="addname-value" placeholder="${properties.fullnamevalue}"
                 data-validation="${properties.datavalidatefullname}">
+                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                alt="right-icon-placeholder" class="right-icon-place">
             <span class="error-txt"></span>
 
         </div>
@@ -129,6 +131,8 @@
             <label for="mobile-No" class="fullname-label mobile-mt16">${properties.mobilenolabel}</label>
             <input type="text" id="mobile-No" class="addname-value" data-key="${properties.mobiledatakey}" placeholder="${properties.mobilenovalue}"
                 data-validation="${properties.datavalidatemobile}" maxlength="${properties.mobilevaluemaxlen}">
+                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                alt="right-icon-placeholder" class="right-icon-place">
             <span class="error-txt"></span>
         </div>
 
@@ -136,6 +140,8 @@
             <label for="email-value" class="fullname-label mobile-mt16">${properties.emaillabel}</label>
             <input type="text" id="email-value" class="addname-value" data-key="${properties.emaildatakey}" placeholder="${properties.emailvalue}"
                 data-validation="${properties.datavalidateemail}">
+                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                alt="right-icon-placeholder" class="right-icon-place">
             <span class="error-txt"></span>
         </div>
 
@@ -151,7 +157,7 @@
                         <sly data-sly-test="${item.name=='gendermulti'}">
                             <sly data-sly-list.card="${item.children}">
                                 <sly data-sly-test="${cardList.count==1}">
-                                    <p class="selectedText " data-key="${properties.reasonforcalldatakey}"> ${card.genderdropdownlabel}</p>
+                                    <p class="selectedText" data-key="${properties.genderdatakey}"> ${card.genderdropdownlabel}</p>
                                 </sly>
                             </sly>
                         </sly>
@@ -160,8 +166,7 @@
                         <sly data-sly-list.item="${resource.children}">
                             <sly data-sly-test="${item.name=='gendermulti'}">
                                 <sly data-sly-list.card="${item.children}">
-                                    <li data-value="english"><a>${card.genderdropdownvalue}</a></li>
-                                    <li data-value="hindi"><a>Female</a></li>
+                                    <li data-value="${card.genderdropdownvalue}"><a>${card.genderdropdownlabel}</a></li>
                                 </sly>
                             </sly>
                         </sly>
@@ -174,7 +179,8 @@
         <div class="bdate-wrapper mobileno-wrapper">
             <label for="" class="fullname-label">${properties.calenderlabel}</label>
             <div class="dateofb-wrapper">
-                <input type="text" id="datecalender" data-key="${properties.calenderdatakey}" class="dateofbirth" value="05/08/2023" readonly>
+                <input type="text" id="datecalender" data-key="${properties.calenderdatakey}" data-validation="notEmpty" class="dateofbirth" placeholder="DD/MM/YYYY" readonly>
+                <span class="error-txt"></span>
                 <!-- <img src="/content/dam/ifliwebsite/icons/calender-24img.svg" alt="" class="datecalimg"> -->
 
             </div>
@@ -190,7 +196,7 @@
                             <sly data-sly-list.card="${item.children}">
                                 <sly data-sly-test="${cardList.count==1}"> -->
 
-                                    <p class="selectedText ">${properties.reasonlabeldefault}</p>
+                                    <p class="selectedText " data-key="${properties.reasonforcalldatakey}">${properties.reasonlabeldefault}</p>
                                 <!-- </sly>
                             </sly>
                         </sly>
@@ -199,7 +205,7 @@
                         <sly data-sly-list.item="${resource.children}">
                             <sly data-sly-test="${item.name=='reasonforcallmulti'}">
                                 <sly data-sly-list.card="${item.children}">
-                                    <li data-value="${card.genderdropdownvalue}"><a>${card.reasondropdownvalue}</a></li>
+                                    <li data-value="${card.resonlabel}"><a>${card.reasondropdownvalue}</a></li>
 
 
                                 </sly>
@@ -214,7 +220,8 @@
 
 <div class="booktime-getcall-wrapper">
     <button class="submit-feedback-btn" id="submit-feedback-btn" data-key="${properties.submitdatakey}">${properties.getcallbtn}</button>
-    <button class="book-time-btn" id="boottimeslot" data-key="${properties.booktimedatakey}">${properties.booktime}</button>
+    <button class="book-time-btn" type="button" id="boottimeslot" data-key="${properties.booktimedatakey}">${properties.booktime}</button>
 </div>
+<span class="error-txt api-error">Something went wrong. Please try again later.</span>
 </div>
 </div>

@@ -516,3 +516,8 @@
         }  
     }    
 }
+.investment-tab-container .read-function{
+    @include mobile {
+        margin-top: 0;
+    }
+}

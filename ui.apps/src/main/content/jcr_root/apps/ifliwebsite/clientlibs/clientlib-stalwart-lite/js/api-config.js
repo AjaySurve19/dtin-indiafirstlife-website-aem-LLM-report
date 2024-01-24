@@ -6,7 +6,12 @@
         var apiConfig = {
             "mediacenter":"/api/assets/ifliwebsite/in/en/pdf.json",
             "claimCenterPDF": "/api/assets/",
-            "apipdfDetail":"/content/ifliwebsite/in/fetchassets.json"
+            "apipdfDetail":"/content/ifliwebsite/in/fetchassets.json",
+            "tokenization":"https://uatgcpapi.indiafirstlife.com/api_sf_tokenization/oauth/token",
+            "leadCreation":"https://uatgcpapi.indiafirstlife.com/api_leadcreation_crm_sf/",
+            "createcase_sf":"https://uatgcpapi.indiafirstlife.com/api_createcase_sf/",
+            "tokenizationGetCustomerDetails":"https://uatgcpapi.indiafirstlife.com/getcustomerdetails/oauth/token/",
+            "getCustomerDetails":"https://uatgcpapi.indiafirstlife.com/getcustomerdetails/"
         }
         return {
             apiConfig: apiConfig,

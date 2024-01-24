@@ -3,13 +3,18 @@
 <div class="askexpert-open" id="askopenpopup">
     <div class="ask-popup">
         <div class="popup-content">
+            <div class="mobtab-img-wrapper">
+            <img src="/content/dam/iflibuyonline/images/mobile-line.svg" alt="" class="close-popup-icon popup-mob-img">
+            <!-- <img src="/content/dam/ifliwebsite/icons/mob-line.png" alt="" class="close-popup-icon popup-mob-img"> -->
+
+            </div>
             <div class="askTitle-cross">
                 <div class=askpop-title>
                     <img src="${model.askexpertpopupimg}" alt="askchat-img">
                     <h3>${model.askexperpopupttitle}</h3>
                 </div>
-                <div>
-                    <img src="${model.askexpertpopupcrossimage}" alt="cross"
+                <div class="popup-wrapper">
+                    <img src="${model.askexpertpopupcrossimage}" class="close-popup-icon" alt="cross"
                         id="askclosepopup">
                 </div>
             </div>
@@ -18,18 +23,22 @@
                 <div class="pick-date">
                     <label class="pickdate-title" for="date">${model.askexperpopupcalendarlabel}</label>
                     <div class="datecal-wrapper">
-                        <input placeholder="05/08/2023" type="text" id="caldate" class="datecal">
+                        <input placeholder="DD/MM/YYYY" type="text" id="caldate" data-validation="notEmpty" class="datecal" readonly>
+                        <span class="error-txt"></span>
                     </div>
                 </div>
 
                 <div class="book-slot">
                     <sly data-sly-list.slot="${model.getAskPopupsLotOptions.askPopupsLotOptionsList}">
-                        <input type="text" class="${slot.slotcheck?'select':''}"
-                            data-class="cs-mobTab-${slot.count}" id="time" placeholder="${slot.selectslot}"
+                        <input type="text" class="${slot.slotcheck?'select':''} bookTime"
+                            data-class="cs-mobTab-${slot.count}" placeholder="${slot.selectslot}"
                             readonly>
+                           
                     </sly>
+                    
                 </div>
-                <input type="submit" value="${model.booknowslot}" id="book-now-btn">
+                <span class="error-txt bookslot-error"></span>
+                <button class="booknow-btn"  id="book-now-btn">${model.booknowslot}</button>
             </form>
         </div>
     </div>

@@ -1,4 +1,4 @@
-import { ctaInteraction } from '../../../analytics/js/data-layer';
+import { cardAnalyticsCall } from '../js/analytics';
 
 export function ClaimFormHtmlTemplate(loopCard, searchBtnClick) {
     var claimCenterPdfWrapper = document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active');
@@ -6,7 +6,7 @@ export function ClaimFormHtmlTemplate(loopCard, searchBtnClick) {
     loopCard.forEach(function (renderEle) {
         var categoryValue = claimCenterPdfWrapper.querySelector('.search_section .selectedText').textContent.trim();
         categoryValue = categoryValue.toLowerCase();
-        var catValPdf = renderEle.properties.metadata.cat.toLowerCase();
+        var catValPdf = renderEle.properties.metadata.hasOwnProperty('cat') ? renderEle.properties.metadata.cat.toLowerCase() : "";
         var categoryFlag = categoryValue == catValPdf ? true : false;
 
         if (searchBtnClick) {
@@ -29,8 +29,8 @@ export function ClaimFormHtmlTemplate(loopCard, searchBtnClick) {
 function callRenderCardOnSearch(renderEle, categoryFlag) {
     var claimCenterPdfWrapper = document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active');
     var serachText = claimCenterPdfWrapper.querySelector('.search_section .search_wrapper input').value.trim();
-    var cardDescription = renderEle.properties.metadata.desc.toLowerCase();
-    var cardHeading = renderEle.properties.metadata.heading.toLowerCase();
+    var cardDescription = renderEle.properties.metadata.hasOwnProperty('desc') ? renderEle.properties.metadata.desc.toLowerCase() : "";
+    var cardHeading = renderEle.properties.metadata.hasOwnProperty('heading') ? renderEle.properties.metadata.heading.toLowerCase() : "";
     const serachTextArray = serachText.split(" ");
     var searchTextPdf;
     serachTextArray.forEach(function (word) {
@@ -51,15 +51,15 @@ function renderCenterPdfCard(pdfData) {
         '                       <a href="' + pdfLink + '.coredownload.inline.pdf" target="_blank">' +
         '                           <div class="card">' +
         '                               <div class="card_heading_download">' +
-        '                                   <h2>' + pdfData.properties.metadata.heading + '</h2>' +
+        '                                   <h2>' + (pdfData.properties.metadata.hasOwnProperty('heading') ? pdfData.properties.metadata.heading : "") + '</h2>' +
         '                                   <div class="img_wrap">' +
         '                                       <img src="/content/dam/ifliwebsite/customer-service/icons/download-icon.svg" alt="">' +
         '                                   </div>' +
         '                               </div>';
 
-    if (pdfData.properties.metadata.desc) {
+    if (pdfData.properties.metadata.hasOwnProperty('desc')) {
         centerPdfCardHTML += '<div class="card_description">' +
-            '                           <p>' + pdfData.properties.metadata.desc + '</p>' +
+            '                           <p>' +  pdfData.properties.metadata.desc + '</p>' +
             '                  </div>'
     }
 
@@ -70,25 +70,3 @@ function renderCenterPdfCard(pdfData) {
     return centerPdfCardHTML;
 }
 /* render Center Pdf Card End */
-function cardAnalyticsCall(){
-    //Download Claim Card Analytics Start
-
-try{
-    var downloadClaimCard = document.querySelectorAll('.claim_card_container .card_row_wrapper .card_wrapper a');
-    downloadClaimCard.forEach(function(element){
-        element.addEventListener('click', function(e){
-            if(e.target.value != ''){
-                var ctaText = "download documents";
-                var ctaTitle = e.currentTarget.innerText.trim();
-                var componentName = "download claim form";
-                var productId='';
-                ctaInteraction(ctaText,ctaTitle,componentName,productId);
-            }
-        });
-    });
-} catch(error){
-    console.log('Element not found', error);
-}
-
-//Download Claim Card Analytics End
-}

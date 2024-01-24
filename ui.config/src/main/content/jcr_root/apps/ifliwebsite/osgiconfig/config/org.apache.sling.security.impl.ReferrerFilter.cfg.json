@@ -9,13 +9,17 @@
     "https://.*\\.payu\\.in",
     "https://.*\\.pelocal\\.com",
     "https://.*\\.billdesk\\.io",
-    "https://.*\\apitest.payu.in"
+    "https://.*\\apitest.payu.in",
+    "https://.*\\billdesk.com"
   ],
   "allow.hosts": [
   "test.payu.in",
   "pguatweb.billdesk.io",
   "uat-pg.pelocal.com",
-  "apitest.payu.in"
+  "apitest.payu.in",
+  "payu.in",
+  "billdesk.com",
+  "uat.billdesk.com"
 ],
   "allow.empty": true
 }
