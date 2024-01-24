@@ -3,8 +3,8 @@
 @import './../../../common/common-style/css/color';
 
 .company-info {
-    padding-top: 16px;
-    padding-bottom: 24px;
+    // padding-top: 16px;
+    // padding-bottom: 24px;
 
     // background: $kodama-white;
     @include mobile {
@@ -12,7 +12,7 @@
     }
 
     .cmp-container {
-        padding: 16px 0px 20px 0px;
+        // padding: 16px 0px 20px 0px;
         @include mobile{
             background: none !important;
         }

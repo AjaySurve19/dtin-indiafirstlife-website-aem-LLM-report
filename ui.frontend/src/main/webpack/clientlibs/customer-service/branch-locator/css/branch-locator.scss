@@ -6,12 +6,12 @@
     .bldropdown-title {
         display: flex;
         align-items: center;
-        padding-top: 32px;
+        // padding-top: 32px;
 
         @include mobile {
             flex-direction: column;
             gap: 24px;
-            padding-top: 48px;
+            // padding-top: 48px;
         }
 
         .bl-title {
@@ -204,7 +204,7 @@
     }
 
     .branchlocatorcard-map {
-        margin: 46px 0px;
+        margin-top: 46px;
         display: flex;
         gap: 24px;
 

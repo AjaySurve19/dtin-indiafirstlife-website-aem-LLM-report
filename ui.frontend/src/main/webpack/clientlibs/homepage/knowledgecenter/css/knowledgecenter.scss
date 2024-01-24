@@ -132,7 +132,7 @@
     // max-height: 446px;
     display: flex;
     column-gap: 24px;
-    margin-bottom: 24px;
+    // margin-bottom: 24px;
     .slick-list {
       @include tab{
         margin: 0 -8px;
@@ -242,7 +242,7 @@
         border: 0.4px solid var(--grays-gray-600, #757172);
         font-weight: 500;
         font-size: rem(16px);
-        margin-bottom: 12px;
+        // margin-bottom: 12px;
         line-height: 18.56px;
 
         @include mobile {

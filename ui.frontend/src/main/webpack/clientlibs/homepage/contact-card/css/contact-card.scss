@@ -10,12 +10,12 @@
         width: 100%;
         flex-wrap: wrap;
         gap: 16px;
-        margin-bottom: 51px;
+        // margin-bottom: 51px;
         &::before {
             display: none;
         }
         @include mobile{
-            margin-bottom: 40px;
+            // margin-bottom: 40px;
             // justify-content: center; 
         }
 

@@ -3,10 +3,10 @@
 @import './../../../common/common-style/css/color';
 
 .blog-banner {
-    margin-bottom: 48px;
+    // margin-bottom: 48px;
 
     @include mobile {
-        margin-bottom: 24px;
+        // margin-bottom: 24px;
     }
 
     >.cmp-container {
@@ -14,10 +14,10 @@
         // justify-content: space-between;
         align-items: flex-start;
         gap: 48px;
-        margin: 16px 0px;
+        // margin: 16px 0px;
 
         @include mobile {
-            margin: 24px 0px;
+            // margin: 24px 0px;
         }
     }
 
