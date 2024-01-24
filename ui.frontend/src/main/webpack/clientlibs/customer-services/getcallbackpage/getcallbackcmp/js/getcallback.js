@@ -188,9 +188,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var formvaldation = isFormValid(form);
     if (formvaldation) {
-      callTokenizationGetCustomerDetails();
       var fetchbtn = document.querySelector('.fetch-details-btn')
       fetchbtn.style.backgroundColor = '#DEDCDD';
+      callTokenizationGetCustomerDetails();
     }
     else {
       form.find(".email-date-wrapper input").each(function () {
@@ -432,7 +432,14 @@ Array.from(cmpTabs).forEach(function (eleTab) {
       document.querySelector(".calender-wrapper input").classList.remove("error-active");
       document.querySelector(".calender-wrapper span").innerHTML = '';
     }
-
+    if (document.querySelector('.get-back-tab .gender-select .selectedText') != null) {
+      //remove feedback dropdown
+      document.querySelector('.get-back-tab .gender-select .selectedText').innerHTML = document.querySelector('.get-back-tab .gender-select .selectedText').getAttribute("data-default")
+    }
+    if (document.querySelector('.getcallback-container .select-concern-catergory .selectedText') != null) {
+      //remove feedback dropdown
+      document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML = document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+    }
     /* clear inputs Book a time Popup */
     clearBookTimePopupValues();
 
