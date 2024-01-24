@@ -27,6 +27,7 @@ if (emailElements.length > 0) {
     emailElement.addEventListener("input", function (event) {
       // Check if the input has a value
       if (emailElement.value.trim() !== '') {
+       
         imgElement.style.display = 'block'; // Display the cross image
         var eventId = event.target.getAttribute('id');
         if (event.currentTarget.value.length == event.currentTarget.maxLength && document.querySelector(".email-bdate-btn-wrapper .input_wrapper .error-txt").innerHTML != '') {
@@ -36,6 +37,9 @@ if (emailElements.length > 0) {
         } else {
           this.classList.remove("error-active");
         }
+        //if(document.querySelector(".getcallback-container .input_wrapper").classList.contains(".valid")){
+          
+        //}
         imgElement.setAttribute('data-id', eventId);
       } else {
         imgElement.style.display = 'none';  // Hide the cross image
@@ -64,16 +68,21 @@ document.addEventListener('DOMContentLoaded', function () {
     getCallTabs.forEach(function (tab) {
       tab.addEventListener('click', function (event) {
 
-
-        //remove feedback comment
-        document.querySelector('.feedback-comment').value = "";
+        if(document.querySelector('.feedback-comment')!=null){
+          //remove feedback comment
+         document.querySelector('.feedback-comment').value = "";
+        }
 
 
         //remove feedback  checkbox
-
+        if( document.querySelector('#vehicle1')!=null){
         var remfeedbackcheck = document.querySelector('#vehicle1');
-        remfeedbackcheck.checked = false;
+        remfeedbackcheck.checked = false;}
 
+        if(document.querySelector('.getcallback-container .select-concern-catergory .selectedText')!=null){
+        //remove feedback dropdown
+          document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+        }
 
         //remove span value from inactive tabs
         var removespanvalue = document.querySelector('.error-txt');
