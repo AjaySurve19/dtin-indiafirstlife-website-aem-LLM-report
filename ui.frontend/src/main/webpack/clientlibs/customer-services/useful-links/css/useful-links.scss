@@ -274,18 +274,19 @@
             padding: 20px 16px;
             align-items: center;
             gap: 7px;
-            flex: 1 0 0;
+            // flex: 1 0 0;
             align-self: stretch;
             border-radius: 16px;
             background: var(--brand-orange-orange-50, #FFEFE4);
             // max-width: 416px;
             // min-width: 416px;
-            max-width: 33%;
+            max-width: 32.7%;
             max-height: 64px;
 
             @include tab {
-                max-width: 315px;
-                min-width: 312px;
+                // max-width: 315px;
+                // min-width: 312px;    
+                max-width: 32.4%;
             }
 
             @media screen and (max-width: 768px) {
