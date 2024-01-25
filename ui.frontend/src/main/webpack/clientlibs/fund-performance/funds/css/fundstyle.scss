@@ -1,0 +1,52 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.ifl-fund-performance {
+    font-family: $gotham-pro;
+
+    .fp-Input {
+        display: flex;
+        gap:24px;
+        .input_wrapper {
+            .input_label {
+                color: $Aubergine;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights, regular);
+                line-height: 19.6px;
+                letter-spacing: -0.2px;
+                margin-bottom: 8px;
+            }
+            .funds-drp{
+                .dropdown_container {
+                    justify-content: left;
+                    max-width: 411px;
+                    width: 100%;
+
+                    &::after {
+                        position: absolute;
+                        right: 0;
+                        height: 24px;
+                        width: 24px;
+                        margin-right: 16px;
+                    }
+
+                    li {
+                        padding: 14px 16px;
+                        height: 44px;
+                        display: flex;
+                        align-items: center;
+                        font-size: rem(16px);
+                        line-height: 25.6px;
+                        letter-spacing: -0.3px;
+                        font-weight: map-get($font-weights, regular);
+
+                        &:hover {
+                            background: var(--Brand-orange-Orange-50, #FFEFE4);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
