@@ -15,6 +15,7 @@
                 font-weight: map-get($font-weights, regular);
                 line-height: 19.6px;
                 letter-spacing: -0.2px;
+                display: block;
                 margin-bottom: 8px;
             }
             .funds-drp{
@@ -42,7 +43,7 @@
                         font-weight: map-get($font-weights, regular);
 
                         &:hover {
-                            background: var(--Brand-orange-Orange-50, #FFEFE4);
+                            background:#FFEFE4;
                         }
                     }
                 }
