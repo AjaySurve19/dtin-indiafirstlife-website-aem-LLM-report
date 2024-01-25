@@ -17,6 +17,10 @@
 
     .teaser {
       width: 40%;
+      
+      @include laptop{
+        width: 65%;
+      }
 
       @include mobile {
         width: 100%;

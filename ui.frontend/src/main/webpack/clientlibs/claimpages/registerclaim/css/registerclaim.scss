@@ -175,6 +175,9 @@
                         margin-top: 52px;
                         padding-bottom: 16px;
                         border-bottom: 0.4px solid $Lily;
+                        @include laptop{
+                            margin-top: 25px;
+                        }
 
                         @include tab {
                             margin-bottom: 10px;

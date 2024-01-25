@@ -35,6 +35,9 @@
       width: 73%;
       // margin-top: 32px;
       margin-top: 0px;
+      @include laptop{
+        width: 100%;
+      }
 
       @include tab {
         width: 100%;
@@ -84,6 +87,10 @@
                 max-width: 520px;
                 width: auto;
                 margin-bottom: 48px;
+                @include laptop{
+                  margin-bottom: 20px;
+                  max-width: unset;
+                }
 
                 @include tab {
                   font-size: 40px;
@@ -375,6 +382,9 @@
           display: flex;
           gap: 24px;  
           margin-top: 74px;
+          @include laptop{
+            margin-top: 35px;
+          }
           @include tab{
             margin-top: 24px;
           }
