@@ -130,7 +130,7 @@
 
       .readmore-btn-wrapper{
      
-        #container-486ddf4d88 {
+        .cmp-container{
           margin-bottom: 24px;
           @include mobile{
             margin-bottom: 16px;
@@ -171,16 +171,32 @@
      
       .podcast_thumbnail{
         margin-bottom: 24px;
+        max-width: 629px;
+        height: 269px;
+        width: 100%;
         @include mobile{
           margin-bottom: 16px;
+          height: 146px;
         }
         @include tab{
           width: 100%;
         }
         img{
+          border-radius: 16px;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
           @include tab{
             width: 100%;
+            height: 100%;
+
           }
+          @include mobile{
+            width: 100%;
+           
+            border-radius: 8px;
+          }
+          
         }
       }
 

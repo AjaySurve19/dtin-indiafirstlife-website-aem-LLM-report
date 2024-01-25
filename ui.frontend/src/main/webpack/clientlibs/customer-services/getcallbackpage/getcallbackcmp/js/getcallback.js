@@ -8,6 +8,21 @@ if (imgElement != null) {
   imgElement.addEventListener('click', function (event) {
     // Clear the input value
     imgElement.style.display = 'none';
+    if(document.querySelector('.feedback-comment')!=null){
+      //remove feedback comment
+     document.querySelector('.feedback-comment').value = "";
+    }
+
+
+    //remove feedback  checkbox
+    if( document.querySelector('#vehicle1')!=null){
+    var remfeedbackcheck = document.querySelector('#vehicle1');
+    remfeedbackcheck.checked = false;}
+
+    if(document.querySelector('.getcallback-container .select-concern-catergory .selectedText')!=null){
+    //remove feedback dropdown
+      document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+    }
 
     var triggerthis = imgElement.getAttribute('data-id');
     document.getElementById(triggerthis).value = '';
@@ -67,6 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (getCallTabs.length > 0) {
     getCallTabs.forEach(function (tab) {
       tab.addEventListener('click', function (event) {
+
 
         if(document.querySelector('.feedback-comment')!=null){
           //remove feedback comment
@@ -161,6 +177,21 @@ document.addEventListener('DOMContentLoaded', function () {
       } else {
         e.currentTarget.classList.remove("error-active");
       }
+      if(document.querySelector('.feedback-comment')!=null){
+        //remove feedback comment
+       document.querySelector('.feedback-comment').value = "";
+      }
+  
+  
+      //remove feedback  checkbox
+      if( document.querySelector('#vehicle1')!=null){
+      var remfeedbackcheck = document.querySelector('#vehicle1');
+      remfeedbackcheck.checked = false;}
+  
+      if(document.querySelector('.getcallback-container .select-concern-catergory .selectedText')!=null){
+      //remove feedback dropdown
+        document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+      }
 
     }
   });
@@ -188,9 +219,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var formvaldation = isFormValid(form);
     if (formvaldation) {
-      callTokenizationGetCustomerDetails();
       var fetchbtn = document.querySelector('.fetch-details-btn')
       fetchbtn.style.backgroundColor = '#DEDCDD';
+      callTokenizationGetCustomerDetails();
     }
     else {
       form.find(".email-date-wrapper input").each(function () {
@@ -430,7 +461,14 @@ Array.from(cmpTabs).forEach(function (eleTab) {
       document.querySelector(".calender-wrapper input").classList.remove("error-active");
       document.querySelector(".calender-wrapper span").innerHTML = '';
     }
-
+    if (document.querySelector('.get-back-tab .gender-select .selectedText') != null) {
+      //remove feedback dropdown
+      document.querySelector('.get-back-tab .gender-select .selectedText').innerHTML = document.querySelector('.get-back-tab .gender-select .selectedText').getAttribute("data-default")
+    }
+    if (document.querySelector('.getcallback-container .select-concern-catergory .selectedText') != null) {
+      //remove feedback dropdown
+      document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML = document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+    }
     /* clear inputs Book a time Popup */
     clearBookTimePopupValues();
 
@@ -448,6 +486,8 @@ Array.from(cmpTabs).forEach(function (eleTab) {
     if (removeIcons.length > 0) {
       removeIcons.forEach(function (icon) {
         icon.style.display = 'none';
+      
+
       });
     }
     let apiError = document.querySelector('.getcallback-tab-section .api-error');
