@@ -1,63 +1,58 @@
 <sly data-sly-use.model="${'com.ifli.website.core.models.PodcastlistingModel'}">
-<div class="podcastlisting__cards_section box-container">
-    <div class="heading_wrapper">
-        <div class="learnOverview__cards_title">
-            <h2>${model.title}</h2>
+    <div class="podcastlisting__cards_section box-container">
+        <div class="heading_wrapper">
+            <div class="learnOverview__cards_title">
+                <h2>${model.title}</h2>
+            </div>
+        </div>
+        <div class="cards_wrapper">
+            <sly
+                data-sly-use.precontents="${'com.ifli.website.core.models.PodcastDetailsModel' @ count='',identifier='',page='/content/ifliwebsite/in/en/podcast',currentPage=''}">
+                <sly data-sly-list.podcastdata="${precontents.getPodcastDetails['podcast']}">
+                    <sly data-sly-test="${podcastdataList.index < 9}">
+                        <a href="${podcastdata['url']}.html" class="card">
+                            <div class="card_img-section card_video-section">
+                                <img src="${podcastdata['podcastimage']}"
+                                    alt="card-image" class="card-img">
+                            </div>
+                            <div class="card_content-section">
+                                <div class="card-tag">
+                                    <span class="tag-text">${podcastdata['podcastepisode']}</span>
+                                </div>
+                                <span class="card_title">${podcastdata['podcasttitle']}</span>
+                                <div class="card-details">
+                                    <span>${podcastdata['poddesc']} </span>
+                                    <span>•  ${podcastdata['podcastdate']}</span>
+                                    <span>• 397 Views</span>
+                                </div>
+                            </div>
+                        </a>
+                    </sly>
+                    <sly data-sly-test="${podcastdataList.count > 9}">
+                        <a href="${podcastdata['url']}.html" class="card" style="display: none;">
+                            <div class="card_img-section card_video-section">
+                                <img src="${podcastdata['podcastimage']}"
+                                    alt="card-image" class="card-img">
+                            </div>
+                            <div class="card_content-section">
+                                <div class="card-tag">
+                                    <span class="tag-text">${podcastdata['podcastepisode']}</span>
+                                </div>
+                                <span class="card_title">${podcastdata['podcasttitle']}</span>
+                                <div class="card-details">
+                                    <span>${podcastdata['poddesc']} </span>
+                                    <span>•  ${podcastdata['podcastdate']}</span>
+                                    <span>• 397 Views</span>
+                                </div>
+                            </div>
+                        </a>
+                    </sly>
+            </sly>
+        </div>
+        <div class="load-more-wrap" data-sly-test="${model.loadmorecta}">
+            <button class="load-morebtn">${model.loadmorecta}</button>
         </div>
     </div>
-    <div class="cards_wrapper">
-       <sly data-sly-set.countcards="${model.totalcards @context='number'}">
-        <sly
-            data-sly-list.total="${[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20] @begin=0}">
-           <sly data-sly-test="${totalList.count<=9}">
-                <a href="#" class="card">
-                    <div class="card_img-section card_video-section">
-                        <img src="/content/dam/ifliwebsite/in/en/knowledge-center/blog/from-tds-to-self-assessment-tax-–-your-complete-guide/featured-image.jpg"
-                            alt="card-image" class="card-img">
-                    </div>
-                    <div class="card_content-section">
-                        <div class="card-tag">
-                            <span class="tag-text">Episode #11</span>
-                        </div>
-                        <span class="card_title">How are Fintech start-ups changing the way we handle money?</span>
-                        <div class="card-details">
-                            <span>Munish Bhardwaj </span>
-                            <span>• 22 Aug 2023</span>
-                            <span>• 397 Views</span>
-                        </div>
-                        <div class="card-button">
-                            <button class="card_button-btn"><span class="card_button-text">Read More</span></button>
-                        </div>
-                    </div>
-                </a>
-           </sly>
-           <sly data-sly-test="${totalList.count>9}">
-            <a href="#" class="card" style="display: none;">
-                <div class="card_img-section card_video-section">
-                    <img src="/content/dam/ifliwebsite/in/en/knowledge-center/blog/from-tds-to-self-assessment-tax-–-your-complete-guide/featured-image.jpg"
-                        alt="card-image" class="card-img">
-                </div>
-                <div class="card_content-section">
-                    <div class="card-tag">
-                        <span class="tag-text">Episode #11</span>
-                    </div>
-                    <span class="card_title">How are Fintech start-ups changing the way we handle money?</span>
-                    <div class="card-details">
-                        <span>Munish Bhardwaj </span>
-                        <span>• 22 Aug 2023</span>
-                        <span>• 397 Views</span>
-                    </div>
-                    <div class="card-button">
-                        <button class="card_button-btn"><span class="card_button-text">Read More</span></button>
-                    </div>
-                </div>
-            </a>
-       </sly>
-        </sly>
-    </div>
-    <div class="load-more-wrap" data-sly-test="${model.loadmorecta}">
-        <button class="load-morebtn">${model.loadmorecta}</button></div>
-</div>
 
-<input type="hidden" value="${model.count}" class="podcastload">
+    <input type="hidden" value="${model.count}" class="podcastload">
 </sly>
