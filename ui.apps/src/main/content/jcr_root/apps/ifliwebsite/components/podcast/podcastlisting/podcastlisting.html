@@ -7,13 +7,14 @@
         </div>
         <div class="cards_wrapper">
             <sly
-                data-sly-use.precontents="${'com.ifli.website.core.models.PodcastDetailsModel' @ count='',identifier='',page='/content/ifliwebsite/in/en/podcast',currentPage=''}">
+                    data-sly-list.podcatpage="${properties.podCategory ? properties.podCategory : '/content/ifliwebsite/in/en/podcast'} ">
+            <sly
+                data-sly-use.precontents="${'com.ifli.website.core.models.PodcastDetailsModel' @ count='',identifier='',page=podcatpage,currentPage=''}">
                 <sly data-sly-list.podcastdata="${precontents.getPodcastDetails['podcast']}">
                     <sly data-sly-test="${podcastdataList.index < 9}">
                         <a href="${podcastdata['url']}.html" class="card">
                             <div class="card_img-section card_video-section">
-                                <img src="${podcastdata['podcastimage']}"
-                                    alt="card-image" class="card-img">
+                                <img src="${podcastdata['podcastimage']}" alt="card-image" class="card-img">
                             </div>
                             <div class="card_content-section">
                                 <div class="card-tag">
@@ -22,7 +23,7 @@
                                 <span class="card_title">${podcastdata['podcasttitle']}</span>
                                 <div class="card-details">
                                     <span>${podcastdata['poddesc']} </span>
-                                    <span>•  ${podcastdata['podcastdate']}</span>
+                                    <span>• ${podcastdata['podcastdate']}</span>
                                     <span>• 397 Views</span>
                                 </div>
                             </div>
@@ -31,8 +32,7 @@
                     <sly data-sly-test="${podcastdataList.count > 9}">
                         <a href="${podcastdata['url']}.html" class="card" style="display: none;">
                             <div class="card_img-section card_video-section">
-                                <img src="${podcastdata['podcastimage']}"
-                                    alt="card-image" class="card-img">
+                                <img src="${podcastdata['podcastimage']}" alt="card-image" class="card-img">
                             </div>
                             <div class="card_content-section">
                                 <div class="card-tag">
@@ -41,12 +41,14 @@
                                 <span class="card_title">${podcastdata['podcasttitle']}</span>
                                 <div class="card-details">
                                     <span>${podcastdata['poddesc']} </span>
-                                    <span>•  ${podcastdata['podcastdate']}</span>
+                                    <span>• ${podcastdata['podcastdate']}</span>
                                     <span>• 397 Views</span>
                                 </div>
                             </div>
                         </a>
                     </sly>
+                </sly>
+            </sly>
             </sly>
         </div>
         <div class="load-more-wrap" data-sly-test="${model.loadmorecta}">
