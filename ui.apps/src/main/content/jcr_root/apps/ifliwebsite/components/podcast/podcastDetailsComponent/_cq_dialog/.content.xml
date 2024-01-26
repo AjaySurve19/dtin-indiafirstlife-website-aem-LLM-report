@@ -32,27 +32,10 @@
                                             <podcast_thubmail
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                fieldLabel="Enter Thumbmail for podcast"
-                                                rootPath="/content/dam/"
-                                                name="./podcast_thubmail"/>
-                                            <podcast_thubmail_mobile
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                fieldLabel="Enter Thumbmail for podcast for mobile"
-                                                rootPath="/content/dam/"
-                                                name="./podcast_thubmail_mobile"/>
-                                            <podcast_title
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldDescription="Enter podcast title here"
-                                                fieldLabel="Enter podcast title here"
-                                                name="./podcast_title"/>
-                                            <podcast_desc
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldDescription="Enter podcast desc here"
-                                                fieldLabel="Enter podcast desc here"
-                                                name="./podcast_desc"/>
+                                                fieldLabel="Enter Page Path for podcast category Page"
+                                                rootPath="/content/ifliwebsite"
+                                                name="./podcast_path"/>
+                                            
                                         </items>
                                     </column>
                                 </items>
