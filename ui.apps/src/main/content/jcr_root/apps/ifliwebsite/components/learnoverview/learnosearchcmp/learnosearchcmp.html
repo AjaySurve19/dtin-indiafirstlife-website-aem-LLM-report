@@ -1,6 +1,7 @@
 
 <div class="learno-ipbtn-wrapper" >
-    <input class="learn-bannersearch-input" type="text" placeholder="Type in a topic you need">
-    <button type="submit" class="learnoview-bannerbtn">Search</button>
+    <input class="learn-bannersearch-input" type="text" placeholder="${properties.searchplaceholder ? properties.searchplaceholder : 'Type in a topic you need'}">
+    <button type="submit" class="learnoview-bannerbtn">${properties.searchbuttonTxt ? properties.searchbuttonTxt : 'Search'}</button>
+    <input type="hidden" class="learn-searchfield" value="${properties.selectblog}">
 </div>
 
