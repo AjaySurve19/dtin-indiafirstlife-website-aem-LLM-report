@@ -55,19 +55,22 @@
             gap:8px;
             .cmp-teaser__title {
                 // margin: 2px 0px 0px 0px;
-                color: $dark-blue;
-                font-family: $gotham-pro;
-                font-size: rem(18px);
-                font-weight: map-get($font-weights, medium);
-                line-height: 24px;
-    
-                @include mobile{
+              
+                .cmp-teaser__title-link{
+                    color: $dark-blue;
+                    font-family: $gotham-pro;
                     font-size: rem(18px);
                     font-weight: map-get($font-weights, medium);
-                    line-height: 32px;
-                    color:$dark-blue !important;
-                    pointer-events: none;
-                    text-decoration: none;
+                    line-height: 24px;
+        
+                    @include mobile{
+                        font-size: rem(18px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 32px;
+                        color:$dark-blue !important;
+                        pointer-events: none;
+                        text-decoration: none;
+                    }
                 }
             }
             .cmp-teaser__description {

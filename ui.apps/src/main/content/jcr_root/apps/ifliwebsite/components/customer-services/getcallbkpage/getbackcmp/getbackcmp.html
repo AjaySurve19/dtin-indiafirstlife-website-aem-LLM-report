@@ -10,7 +10,7 @@
             </sly>
         </div>
 
-        <div class="email-bdate-btn-wrapper">
+        <div class="email-bdate-btn-wrapper fetch-details-form">
             <div class="email-date-wrapper">
                 <div class="email-wrapper">
                     <sly data-sly-list.tablist="${model.getButtonOptions.buttonOptionsList}">
@@ -36,15 +36,18 @@
                         <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
                             alt="right-icon-placeholder" class="right-icon-place">
                         <span class="error-txt"></span>
+                        <span class="error-txt getcustomerdetails-error">Something went wrong. Please try again later.</span>
+
                     </div>
 
                 </div>
             </div>
             <div class="bdate-wrapper">
                 <label for="" class="policy-dateofbirth">${model.dateofbirthlabel}</label>
-                <div class="calender-wrapper">
-                    <input class="calender-input" id="cal-inp" type="text" value="05/08/2023"
+                <div class="calender-wrapper input_wrapper">
+                    <input class="calender-input" id="cal-inp" type="text" placeholder="DD/MM/YYYY" data-validation="notEmpty"
                         data-key="${model.calenderdatakey}" readonly>
+                        <span class="error-txt"></span>
                     <!-- <img src="/content/dam/ifliwebsite/icons/policy-cal-img.png" alt="policy calender img"
                     class="policy-cal-img"> -->
 
@@ -58,9 +61,8 @@
        
 
 
-        <div class="hidden-block">
-            <p class="fetcheddata">We fetched the details for the mail id <span class="fetchemailid"> eshwari@gmail.com
-            </span></p>
+        <div class="hidden-block customer-policy-details-block">
+            <p class="fetcheddata"></p>
             <div class="your-details-container">
                 <!-- <label for="" class="your-details-label">YOUR DETAILS</label> -->
                     <!-- 1 -->
@@ -175,7 +177,7 @@
                     <div class="dropdown_wrap">
                         <sly data-sly-list.inputlist="${model.getInputFields.inputFieldList}">
                             <sly data-sly-test="${inputlistList.count==1}">
-                                <p class="selectedText " data-key="${inputlist.concerncategorydatakey}">
+                                <p class="selectedText " data-default="${inputlist.concerndropdownlabel}"  data-key="${inputlist.concerncategorydatakey}">
                                     ${inputlist.concerndropdownlabel}</p>
                             </sly>
                         </sly>
@@ -209,12 +211,12 @@
             <!-- feedback section end  -->
 
             <div class="getcall-bookslot-wrapper">
-                <button class="get-call-btn" data-key="${model.btndatakey}" data-sly-test="${model.getbackbtn}"
+                <button class="get-call-btn mwunset" data-key="${model.btndatakey}" data-sly-test="${model.getbackbtn}"
                     id="getcallbtn">${model.getbackbtn}</button>
-                <button class="book-time-btn" data-key="${model.booktimedatakey}" data-sly-test="${model.bookslotbtn}"
+                <button class="book-time-btn  mwunset" data-key="${model.booktimedatakey}" data-sly-test="${model.bookslotbtn}"
                     id="bookslotbtn">${model.bookslotbtn}</button>
             </div>
-
+            <span class="error-txt createcaseapi-error">Something went wrong. Please try again later.</span>
         </div>
 
 

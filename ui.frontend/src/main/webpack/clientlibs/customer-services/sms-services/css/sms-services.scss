@@ -49,6 +49,12 @@
                     @include mobile{
                         overflow-x: scroll;
                         flex-wrap: nowrap;
+                        margin-right: -16px;
+                        margin-left: -16px;
+                        padding-left: 16px;
+                    }
+                    &::-webkit-scrollbar{
+                        display: none;
                     }
 
                     .cmp-tabs__tab {

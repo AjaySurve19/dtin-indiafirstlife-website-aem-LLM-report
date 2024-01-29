@@ -5,29 +5,31 @@ export function generateLeadCreationRequest() {
 
     inputFieldsWithDataAttributes.forEach(function (input) {
 
-        var dataKey = input.getAttribute('data-key');
-        if (input.value || input.innerText) {
-            var inputValue = input.value ? input.value : input.innerText;
-            if (dataKey && inputValue) {
-                if(dataKey == "fullname"){
-                    splitFullName(inputValue);
-                }else{
-                    req[dataKey] = inputValue;
-                }
+        if(input.tagName != 'BUTTON'){
+            var dataKey = input.getAttribute('data-key');
+            if (input.value || input.innerText) {
+                var inputValue = input.value ? input.value : input.innerText;
+                if (dataKey && inputValue) {
+                    if(dataKey == "fullname"){
+                        splitFullName(inputValue);
+                    }else{
+                        req[dataKey] = inputValue;
+                    }
+                }                
             }
-            
         }
 
     });
 
-    req.source = "Portal",
+    req.source = "Website",
+    req.DOB = req.DOB ? req.DOB : "",
     req.middlename = req.middlename ? req.middlename : "",
     req.lastname = req.lastname ? req.lastname : "",
-    req.income = 20000,
+    req.income = "",
     req.AnnualSavingsRequiredforCRM = "",
     req.applicationno = "",
     req.benefitoptions = "",
-    req.city = "Chennai",
+    req.city = "",
     req.DeductionUnder80C = "",
     req.DND = true,
     req.isCustomerOnPortal = false,
@@ -63,7 +65,7 @@ export function updateGenerateLeadCreationRequest(requestData , bookCallData){
 }
 
 function splitFullName(fullName) {
-    const nameArray = fullName.split(' ');
+    const nameArray = fullName.trimEnd().split(' ');
     const lengthNameArray = nameArray.length;
  
     if (lengthNameArray == 1) {

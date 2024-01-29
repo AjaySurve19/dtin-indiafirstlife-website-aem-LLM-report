@@ -1,0 +1,37 @@
+@import "../../../common/common-style/css/reset";
+@import "../../../common/common-style/css/color";
+@import "../../../common/common-style/css/fonts";
+@import "../../../common/common-style/css/responsive";
+
+.great-place-to-work-container{
+  margin-top: 24px;
+  margin-bottom: 16px;
+  @include mobile{
+    margin-top: 32px;
+    margin-bottom: 32px;
+  }
+  .cmp-teaser__title{
+    width: 50%;
+    color: var(--Grays-Black, #221F20);
+    font-family: $gotham-pro;
+    font-size: rem(40px);
+    font-weight: map-get($font-weights, medium);
+    line-height: 46.4px; /* 116% */
+    margin-bottom: 24px;
+    @include tab{
+      width: 70%;
+    }
+    @include mobile{
+      font-size: rem(24px);
+      width: 100%;
+      margin-bottom: 32px;
+      line-height: 25.92px;
+    }
+  }
+  .cmp-teaser__picture{
+    img{
+      border-radius: 16px;
+      width: 100%;
+    }   
+  }
+}

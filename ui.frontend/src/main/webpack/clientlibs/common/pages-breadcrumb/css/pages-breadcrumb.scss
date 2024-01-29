@@ -30,6 +30,7 @@
                         letter-spacing: -0.2px;
                         display: flex;
                         gap: 8px;
+                        align-items: center;
 
                         @include mobile {
                             display: none;
@@ -38,7 +39,8 @@
 
                     span::after {
                         content: url(/content/dam/ifliwebsite/icons/breadcrumb-arrow.svg);
-
+                        position: relative;
+                        top: 2px;
                         @include mobile {
                             display: none;
                         }

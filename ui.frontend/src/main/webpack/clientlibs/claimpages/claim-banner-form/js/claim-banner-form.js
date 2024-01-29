@@ -2,6 +2,7 @@ import { inputfieldInteraction } from '../../../analytics/js/data-layer';
 document.addEventListener('DOMContentLoaded', function () {
     var firstExecution = true;
     var currentDate = new Date();
+    if (document.querySelector('#dobInput')) {
     var airDatepicker = new AirDatepicker('#dobInput', {
       position({$datepicker, $target, $pointer, done}) { 
         let popper = Popper.createPopper($target, $datepicker, {
@@ -68,7 +69,7 @@ document.addEventListener('DOMContentLoaded', function () {
       maxDate: currentDate,
   });
   airDatepicker.init();
-
+    }
   });
 
 

@@ -18,11 +18,13 @@
     margin-bottom: 23.85px;
     display: flex;
     gap: 354px;
+    align-items: center;
 
     @include mobile() {
       margin-bottom: 8px;
       gap: 0px;
       justify-content: space-between;
+      align-items: center;
     }
 
     h2 {
@@ -128,7 +130,7 @@
 
       .readmore-btn-wrapper{
      
-        #container-486ddf4d88 {
+        .cmp-container{
           margin-bottom: 24px;
           @include mobile{
             margin-bottom: 16px;
@@ -139,7 +141,7 @@
               p{
                 color: $Aubergine;
                 font-family: $gotham-pro;
-                font-size: ren(12px);
+                font-size: ren(14px);
                 font-weight: map-get($font-weights, regular);
                 line-height: 16px;
                 letter-spacing: -0.1px;
@@ -152,7 +154,7 @@
                       color: #19417A;
                     font-family: $gotham-pro;
                     font-size: rem(12px);
-                    font-weight: map-get($font-weights, regular);
+                    font-weight: map-get($font-weights, medium);
                     line-height: 16px;
                     letter-spacing: -0.1px;
                     text-decoration-line: underline;
@@ -169,16 +171,32 @@
      
       .podcast_thumbnail{
         margin-bottom: 24px;
+        max-width: 629px;
+        height: 269px;
+        width: 100%;
         @include mobile{
           margin-bottom: 16px;
+          height: 146px;
         }
         @include tab{
           width: 100%;
         }
         img{
+          border-radius: 16px;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
           @include tab{
             width: 100%;
+            height: 100%;
+
           }
+          @include mobile{
+            width: 100%;
+           
+            border-radius: 8px;
+          }
+          
         }
       }
 

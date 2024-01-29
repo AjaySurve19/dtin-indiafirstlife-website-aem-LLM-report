@@ -1,44 +1,65 @@
 @import '../../../common/common-style/css/color';
 @import '../../../common/common-style/css/responsive';
 @import '../../../common/common-style/css/fonts';
-.investment-title{
-    .cmp-title{
-       .cmp-title__text{
-           color: $Aubergine;
-           font-family: $gotham-pro;
-           font-size: rem(28px);
-           font-weight: map-get($font-weights, medium);
-           line-height: 30.24px ; /* 30.24px */
-           padding: 24px 0;
-           @include mobile{
-              
-               font-size: rem(24px);
-               line-height:  25.92px; /* 25.92px */
-               padding: 12px 0;
-           }
+
+.investment-title {
+    .cmp-title {
+        .cmp-title__text {
+            color: $Aubergine;
+            font-family: $gotham-pro;
+            font-size: rem(28px);
+            font-weight: map-get($font-weights, medium);
+            line-height: 30.24px;
+            /* 30.24px */
+            // padding: 24px 0;
+            padding-bottom: 16px;
+
+            @include mobile {
+
+                font-size: rem(24px);
+                line-height: 25.92px;
+                /* 25.92px */
+                // padding: 12px 0;
+                padding-bottom: 0px;
+            }
 
         }
     }
 }
 
 .ceo-profile {
-    padding: 24px 0;
+    // padding: 24px 0;
 
     @include mobile {
-        padding: 12px 0 24px;
+        // padding: 12px 0 24px;
     }
 
     .cmp-container {
         gap: 32px;
-        padding: 0;
+
+        @include mobile {
+            padding: 24px 0;
+        }
+        >div .teaser {
+            @include mobile {
+                padding-top: 32px;
+            }
+        }
+        >div .teaser:nth-child(1) {
+            @include mobile {
+                padding-top: 0px;
+            }
+        }
+        
+
         .teaser {
             flex-basis: 100%;
 
             .cmp-teaser {
-                gap: 80px;
+                gap: 24px;
 
                 @include mobile {
-                    gap: 16px;
+                    gap: 0;
                 }
 
                 .cmp-teaser__content {
@@ -57,38 +78,58 @@
 
                     //     /* 30.24px */
                     // }
-
-                    .cmp-teaser__action-container {
-                        padding: 14px 0;
-                        margin-top: 24px;
-                        @include mobile{
-                            padding: 0;
-                            margin-top: 16px;
-                        }
+                    .cmp-teaser__description {
+                        line-height: 19.6px;
 
                         .cmp-teaser__action-link {
-                            border-radius: 100px;
-                            border: 0.4px solid #757172;
-                            color: #1C2945;
-                            font-family: $gotham-pro;
-                            font-size: rem(16px);
-                            font-weight: map-get($font-weights, regular);
-                            line-height: 18.56px;
-                            padding: 14px 24px;
-                            /* 18.56px */
-                            @include mobile{
-                            display: block;
-                            width: 100%;
-                            text-align: center;
+                            @include mobile {
+                                display: inline-block;
+                                color: #19417A;
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, medium);
+                                // line-height: 116%;
                             }
                         }
                     }
+
+                    // .cmp-teaser__action-container {
+                    //     padding: 14px 0;
+                    //     margin-top: 24px;
+                    //     @include mobile{
+                    //         padding: 0;
+                    //         margin-top: 16px;
+                    //     }
+
+                    //     // .cmp-teaser__action-link {
+                    //     //     border-radius: 100px;
+                    //     //     border: 0.4px solid #757172;
+                    //     //     color: #1C2945;
+                    //     //     font-family: $gotham-pro;
+                    //     //     font-size: rem(16px);
+                    //     //     font-weight: map-get($font-weights, regular);
+                    //     //     line-height: 18.56px;
+                    //     //     padding: 14px 24px;
+                    //     //     /* 18.56px */
+                    //     //     @include mobile{
+                    //     //     display: block;
+                    //     //     width: 100%;
+                    //     //     text-align: center;
+                    //     //     }
+                    //     // }
+                    // }
                 }
+                
 
             }
-            #cio-speak{
+
+            #cio-speak {
+                @include mobile{
+                    gap: 16px;
+
+                }
                 .cmp-teaser__pretitle {
-                    color:$Aubergine;
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(28px);
                     font-weight: map-get($font-weights, medium);
@@ -105,8 +146,30 @@
             }
 
             .cmp-teaser__picture-wrap {
+                max-width: 302px;
+
+                // max-height: 200px;
+                @include mobile {
+                    width: 100%;
+                    max-width: initial;
+                }
+
                 .cmp-teaser__picture {
                     margin-bottom: 16px;
+
+                    @include mobile {
+                        justify-content: inherit;
+                    }
+
+                    img {
+                        width: 302px;
+                        height: 200px;
+
+                        @include mobile {
+                            width: 100%;
+                            height: 172px;
+                        }
+                    }
                 }
 
                 p {
@@ -132,5 +195,19 @@
 
             }
         }
+
+        .mobile_teaser_read_more {
+            .cmp-teaser {
+                .cmp-teaser__content {
+                    .cmp-teaser__action-container {
+                        display: none;
+
+
+                    }
+
+                }
+            }
+        }
+        
     }
 }

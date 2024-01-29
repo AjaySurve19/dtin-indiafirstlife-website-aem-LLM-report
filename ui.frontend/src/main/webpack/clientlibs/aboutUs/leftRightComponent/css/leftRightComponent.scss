@@ -4,15 +4,9 @@
 @import "../../../common/common-style/css/responsive";
 
 .left_right_section {
-  &.pd-80 {
-    .cmp-container {
-      padding: 80px 0;
 
-      @include mobile() {
-        padding: 32px 0;
-      }
-    }
-  }
+
+
 
   &.pd-48 {
     .cmp-container {
@@ -78,9 +72,11 @@
     width: 100%;
 
     @include mobile() {
+      gap: 16px;
       flex-direction: column;
       background: #fff;
-      // gap: 32px;
+      gap: 16px;
+      margin-top: 24px;
     }
 
     .left_container {
@@ -129,12 +125,31 @@
     .right_container {
       flex-basis: 51%;
 
+
       .cmp-container {
         display: unset;
         padding: 0;
 
+        .custom-image-with-picture {
+
+          img {
+            width: 628px;
+            height: 272px;
+
+            @include mobile {
+              width: 100%;
+              height: 100%;
+            }
+          }
+
+        }
+
         .text {
           margin-bottom: 24px;
+
+          @include mobile {
+            
+          }
 
           &:last-child {
             margin-bottom: 0px;
@@ -154,13 +169,14 @@
               @include mobile() {
                 color: #3b3939;
                 font-family: $gotham-pro;
-                font-size: rem(14px);
+                font-size: rem(16px);
                 font-weight: map-get($font-weights, regular);
                 line-height: 20.72px;
                 letter-spacing: -0.3px;
               }
-              .cmp-button{
-                span{
+
+              .cmp-button {
+                span {
                   font-weight: map-get($font-weights, medium);
 
                 }
@@ -202,12 +218,14 @@
                 font-weight: map-get($font-weights, medium);
                 line-height: 30.24px;
 
+
                 @include mobile() {
                   color: #000;
                   font-family: $gotham-pro;
-                  font-size: rem(20px);
+                  font-size: rem(24px);
                   font-weight: map-get($font-weights, medium);
-                  line-height: 21.6px;
+                  line-height: 25.92px;
+                  margin-bottom: 24px;
                 }
               }
             }
@@ -516,13 +534,18 @@
         }
       }
     }
+
+   
   }
 }
 
 .border_bottom {
-  .cmp-container {
     border-bottom: 1px solid #dedcdd;
-  }
+    @include mobile{
+    border-bottom: 1px solid #dedcdd;
+
+
+    }
 }
 
 .image {
@@ -559,21 +582,48 @@
     .cmp-button__text {
       color: $honorable-blue;
       font-family: $gotham-pro;
-      font-size: rem(18px);
-      font-weight: map-get($font-weights, regular);
-      line-height: 24px;
+      font-size: rem(14px);
+      font-weight: map-get($font-weights, medium);
+      line-height: 19.6px;
       text-decoration-line: underline;
+      cursor: pointer;
 
-      @include mobile {
-        font-size: rem(16px);
-        letter-spacing: -0.3px;
-        line-height: 25.6px;
-      }
+      // @include mobile {
+      //   font-size: rem(16px);
+      //   letter-spacing: -0.3px;
+      //   line-height: 25.6px;
+      // }
     }
   }
 }
 
 .right_container {
+  .cmp-container {
+    .custom-image-with-picture image {
+      max-width: 628px;
+      max-height: 272px;
+
+      img {
+        width: 100%;
+        height: 100%;
+
+        @include mobile {
+          max-width: 100%;
+          max-height: 100%;
+        }
+      }
+
+    }
+
+    .text {
+      .cmp-text {
+        p {
+          // font-size: rem(16px) !important;
+        }
+      }
+    }
+  }
+
   .text {
     p {
       span {
