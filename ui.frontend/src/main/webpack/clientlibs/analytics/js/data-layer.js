@@ -541,14 +541,15 @@ export function chatbotInitiate(applicationId,productId){
 }
 
 //this function will fire when user click on any cta on ask an expert popup
-export function askanexpertctaClick(ctaText,mobileNo,gender,applicationId,productId){
+export function askanexpertctaClick(ctaText,mobileNo,gender,applicationId,productId,componentName){
     window.adobeDataLayer.push({
         "event":"askanexpertctaClick",
         "data":{
             "ctaText":ctaText,
             "mobileNo":mobileNo,
             "gender":gender,
-            "applicationId":applicationId
+            "applicationId":applicationId,
+            "componentName":componentName
         },
         "product":{
             "productId":productId
@@ -853,6 +854,37 @@ export function podcastPlay(ctaText,podcastName,ctaTitle,componentName,productId
             "podcastName":podcastName,
             "ctaTitle":ctaTitle,
             "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+
+//when user selects for any branch
+export function branchLocator(state,city,productId){
+    window.adobeDataLayer.push({
+        "event":"branchLocator",
+        "data":{
+            "state":state,
+            "city":city   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user click on any document to download it
+export function downloadDocument(documentTitle,selectedMonth,selectedYear,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"downloadDocument",
+        "data":{
+            "documentTitle":documentTitle,
+            "selectedMonth":selectedMonth,
+            "selectedYear":selectedYear,
+            "componentName":componentName  
         },
         "product":{
             "productId":productId

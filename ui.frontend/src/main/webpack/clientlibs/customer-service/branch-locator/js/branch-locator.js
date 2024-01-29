@@ -1,5 +1,6 @@
 import { branchapi } from "./api"
 import { filterCard } from "./render";
+import { branchLocatorAnalyticsDropdown,branchLocatorAnalytics } from "./analytics"; 
 /**Overflow to the cards Section */
 export function toggleOverflow() {
   //---1 for scroll on desktop
@@ -66,8 +67,13 @@ export function dropdownclick(event, citiesByState) {
       li.textContent = city;
       citiesDropdown.appendChild(li);
     });
-  }
-  citiesDropdown.addEventListener("click", selectedCity);
+      branchLocatorAnalyticsDropdown(event.currentTarget);
+    }
+    citiesDropdown.addEventListener("click", function(ele){
+      selectedCity();
+      branchLocatorAnalyticsDropdown(ele.currentTarget);
+      branchLocatorAnalytics(ele);
+  });
   filterCard(selectedState, '');}
 
 // }
