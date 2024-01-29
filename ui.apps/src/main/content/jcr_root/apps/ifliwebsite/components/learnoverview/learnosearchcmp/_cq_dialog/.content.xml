@@ -82,6 +82,12 @@
                                                         value="blogs"/>
                                                 </items>
                                             </selectblog>
+                                            <pagesearchpath
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                fieldLabel="Enter Page Path"
+                                                name="./pageSearchPath"
+                                                rootPath="/content/ifliwebsite/in/en/"/>
                                         </items>
                                     </column>
                                 </items>
