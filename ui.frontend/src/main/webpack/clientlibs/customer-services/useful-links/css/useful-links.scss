@@ -283,7 +283,8 @@
             max-height: 64px;
 
             @include laptop {
-                min-width: 400px;
+                max-width: 416px;
+                min-width: 402px;
             }
 
             @include tab {
