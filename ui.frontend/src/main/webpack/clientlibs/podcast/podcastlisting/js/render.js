@@ -7,11 +7,19 @@ export function podcastCardsHtmlTemplate(allCardsData) {
 
     });
 
+    /* search result empty */
     if (podcastCardsWrapper.querySelectorAll('.card').length == 0) {
         podcastCardsWrapper.innerHTML = '<p>No records found</p>';
     }
+
+    /* hide cards and load more show hide */
     if (podcastCardsWrapper.querySelectorAll('.card').length > 9) {
         document.querySelector('.podcastlisting__cards_section .load-more-wrap').style.display = 'flex';
+        podcastCardsWrapper.querySelectorAll('.card').forEach(function(eachElement, index){
+            if(index > 8){
+                eachElement.style.display = 'none';
+            }
+        });        
     }else{
         document.querySelector('.podcastlisting__cards_section .load-more-wrap').style.display = 'none';
     }
@@ -28,6 +36,7 @@ function callRenderPodcastCardOnSearch(eachCardData) {
     serachTextArray.forEach(function (word) {
         searchTextPdf = (podcasttitle).includes(word.toLowerCase()) || (poddesc).includes(word.toLowerCase());
     });
+    /* checks is searched text is present or not */
     if (searchTextPdf) {
         podcastCardsWrapper.innerHTML += renderPodcastCards(eachCardData);
     }
@@ -36,9 +45,7 @@ function callRenderPodcastCardOnSearch(eachCardData) {
 
 /* render Podcast Card Start */
 function renderPodcastCards(cardData) {
-    console.log(cardData);
-    var mobpodcastimage = cardData.mobpodcastimage ? cardData.mobpodcastimage : "";
-    var podcastaudio = cardData.podcastaudio ? cardData.podcastaudio : "";
+    
     var podcastdate = cardData.podcastdate ? cardData.podcastdate : "";
     var podcastepisode = cardData.podcastepisode ? cardData.podcastepisode : "";
     var podcastimage = cardData.podcastimage ? cardData.podcastimage : "";
