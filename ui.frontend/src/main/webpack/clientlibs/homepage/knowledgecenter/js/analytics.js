@@ -34,8 +34,8 @@ try {
                 var ctaText = event.target.textContent.trim();
                 var ctaTitle = event.target.closest('.kldc-card').querySelector('.kldc-card-title').textContent.trim();
                 var knowledgecentercbtn = event.target.closest(".kldc-card-body").querySelector(".chip-text").textContent.trim();
-
-                knowledgecenterInteraction(tabTitle,ctaText,ctaTitle,knowledgecentercbtn,' ');
+                var componentName = 'knowledge center';
+                knowledgecenterInteraction(tabTitle,ctaText,ctaTitle,knowledgecentercbtn,componentName);
             });
         });
     }

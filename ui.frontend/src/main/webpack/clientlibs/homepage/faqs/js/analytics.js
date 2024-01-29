@@ -2,7 +2,7 @@
 import { ctaInteraction } from '../../../analytics/js/data-layer';
 import { widgetInteraction } from '../../../analytics/js/data-layer';
 import { faqClick } from '../../../analytics/js/data-layer';
-let onloadFAQDAClick = false;
+// let onloadFAQDAClick = false;
 try {
     var viewAllCta = document.querySelector(".faq-component .cmp-teaser__description");
     var faqTabs = document.querySelectorAll(".faq-component .tabs .cmp-tabs__tab");
@@ -31,12 +31,12 @@ try {
     if (faqQues.length > 0) {
         faqQues.forEach(function (element) {
             element.addEventListener('click', function (event) {
-                if (!onloadFAQDAClick) {
-                    onloadFAQDAClick = true;
-                    return;
-                }
+                // if (!onloadFAQDAClick) {
+                //     onloadFAQDAClick = true;
+                //     return;
+                // }
                 var ctaText = event.target.textContent.trim();
-                var ctaTitle = document.querySelector('.faq-component .cmp-tabs__tab--active') ? document.querySelector('.faq-component .cmp-tabs__tab--active').textContent.trim() : '';
+                var ctaTitle = event.target.closest('.cmp-tabs').querySelector('.cmp-tabs__tablist .cmp-tabs__tab--active') ? event.target.closest('.cmp-tabs').querySelector('.cmp-tabs__tablist .cmp-tabs__tab--active').textContent.trim() : '';
                 faqClick(ctaText, ctaTitle, 'faq component', '');
             });
         });
