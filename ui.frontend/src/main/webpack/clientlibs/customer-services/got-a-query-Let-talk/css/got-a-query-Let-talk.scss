@@ -62,6 +62,9 @@
                     background: $primary-white;
                     overflow: hidden;
                     word-wrap: break-word;
+                    @include laptop{
+                        width: 31.11%; 
+                    }
 
                     @include tab {
                         width: 31.8%;

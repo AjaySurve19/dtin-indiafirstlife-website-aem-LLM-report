@@ -282,6 +282,10 @@
             min-width: 416px;
             max-height: 64px;
 
+            @include laptop {
+                min-width: 400px;
+            }
+
             @include tab {
                 max-width: 315px;
                 min-width: 312px;
@@ -334,6 +338,7 @@
                 }
             }
         }
+
         .teaser-img-none {
             .cmp-teaser {
                 .cmp-teaser__image {
