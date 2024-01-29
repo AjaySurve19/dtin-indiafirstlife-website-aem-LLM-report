@@ -1,6 +1,8 @@
-import { callPodcastSearchAPI } from './api'
+import { callPodcastSearchAPI } from './api';
+import {podcastCardsHtmlTemplate } from './render'
 
 document.addEventListener('DOMContentLoaded', function () {
+    clearLocalStoragePodcastData();
     loadMoreButtonClickEvent();
     searchButtonClickEvent();
 });
@@ -40,7 +42,21 @@ function searchButtonClickEvent() {
     var searchButton = document.querySelector('.learno-ipbtn-wrapper .learnoview-bannerbtn');
     if (searchButton) {
         searchButton.addEventListener('click', function () {
-            callPodcastSearchAPI();
+            var podcastCardData = JSON.parse(localStorage.getItem('podcastData'));
+            if(podcastCardData != undefined && podcastCardData != "" && podcastCardData != null){
+                podcastCardsHtmlTemplate(podcastCardData);
+            }else{
+                callPodcastSearchAPI();
+            }
+            
         });
+    }
+}
+
+/* Clear Local Storage podcastData*/
+function clearLocalStoragePodcastData(){
+    var podcastCardData = JSON.parse(localStorage.getItem('podcastData'));
+    if(podcastCardData != undefined && podcastCardData != "" && podcastCardData != null){
+        localStorage.removeItem('podcastData');
     }
 }
