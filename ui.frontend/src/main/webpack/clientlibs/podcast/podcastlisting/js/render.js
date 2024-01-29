@@ -1,0 +1,71 @@
+export function podcastCardsHtmlTemplate(allCardsData) {
+    var podcastCardsWrapper = document.querySelector('.podcastlisting__cards_section .cards_wrapper');
+    podcastCardsWrapper.innerHTML = "";
+    allCardsData.forEach(function (eachCardData) {
+        
+        callRenderPodcastCardOnSearch(eachCardData);
+
+    });
+
+    if (podcastCardsWrapper.querySelectorAll('.card').length == 0) {
+        podcastCardsWrapper.innerHTML = '<p>No records found</p>';
+    }
+    if (podcastCardsWrapper.querySelectorAll('.card').length > 9) {
+        document.querySelector('.podcastlisting__cards_section .load-more-wrap').style.display = 'flex';
+    }else{
+        document.querySelector('.podcastlisting__cards_section .load-more-wrap').style.display = 'none';
+    }
+}
+
+/* Call renderPodcastCards on search Button Click Start */
+function callRenderPodcastCardOnSearch(eachCardData) {
+    var podcastCardsWrapper = document.querySelector('.podcastlisting__cards_section .cards_wrapper');
+    var podcasttitle = eachCardData.podcasttitle.toLowerCase();
+    var poddesc = eachCardData.poddesc.toLowerCase();
+    var serachText = document.querySelector('.learno-ipbtn-wrapper .learn-bannersearch-input').value.trim();
+    const serachTextArray = serachText.split(" ");
+    var searchTextPdf;
+    serachTextArray.forEach(function (word) {
+        searchTextPdf = (podcasttitle).includes(word.toLowerCase()) || (poddesc).includes(word.toLowerCase());
+    });
+    if (searchTextPdf) {
+        podcastCardsWrapper.innerHTML += renderPodcastCards(eachCardData);
+    }
+}
+/* Call renderPodcastCards on search Button Click End */
+
+/* render Podcast Card Start */
+function renderPodcastCards(cardData) {
+    console.log(cardData);
+    var mobpodcastimage = cardData.mobpodcastimage ? cardData.mobpodcastimage : "";
+    var podcastaudio = cardData.podcastaudio ? cardData.podcastaudio : "";
+    var podcastdate = cardData.podcastdate ? cardData.podcastdate : "";
+    var podcastepisode = cardData.podcastepisode ? cardData.podcastepisode : "";
+    var podcastimage = cardData.podcastimage ? cardData.podcastimage : "";
+    var podcasttitle = cardData.podcasttitle ? cardData.podcasttitle : "";
+    var poddesc = cardData.poddesc ? cardData.poddesc : "";
+    var url = cardData.url ? cardData.url : "";
+
+    var podcastCardHTML = '<a href="'+ url +'.html" class="card">' +
+    '       <div class="card_img-section card_video-section">' +
+    '           <img src="'+ podcastimage +'" alt="card-image" class="card-img">' +
+    '       </div>' +
+    '       <div class="card_content-section">' +
+    '           <div class="card-tag">' +
+    '               <span class="tag-text">'+ podcastepisode +'</span>' +
+    '           </div>' +
+    '           <span class="card_title">' + podcasttitle + '</span>' +
+    '           <div class="card-details">' +
+    '               <span>'+ poddesc +'</span>' +
+    '               <span>• '+ podcastdate +'</span>' +
+    '               <span>• 397 Views</span>' +
+    '           </div>' +
+    '           <div class="card-button">' +
+    '               <button class="card_button-btn"><span class="card_button-text">Read More</span></button>' +
+    '           </div>' +
+    '       </div>' +
+    '    </a>';
+
+    return podcastCardHTML;
+}
+/* render Podcast Card End */

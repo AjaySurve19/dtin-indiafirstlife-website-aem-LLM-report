@@ -11,7 +11,8 @@
             "leadCreation":"https://uatgcpapi.indiafirstlife.com/api_leadcreation_crm_sf/",
             "createcase_sf":"https://uatgcpapi.indiafirstlife.com/api_createcase_sf/",
             "tokenizationGetCustomerDetails":"https://uatgcpapi.indiafirstlife.com/getcustomerdetails/oauth/token/",
-            "getCustomerDetails":"https://uatgcpapi.indiafirstlife.com/getcustomerdetails/"
+            "getCustomerDetails":"https://uatgcpapi.indiafirstlife.com/getcustomerdetails/",
+            "podcastSearch":"/content/ifliwebsite/in/podcast.json"
         }
         return {
             apiConfig: apiConfig,
