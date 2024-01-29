@@ -86,3 +86,36 @@ function closeDropdown(selectContainer) {
     }
   });
 }
+
+// Header
+$('.submenu-list-evt').on('click', function () {
+  $(this).toggleClass('active').next('.deskhumb-drop-suboption-div').toggleClass('dsp-none');
+})
+
+$('.login-customer-evt').on('click', function (e) {
+  e.stopPropagation();
+  $(this).toggleClass('open');
+  $('.login-customer-submenu-evt').toggleClass('dsp-none');
+})
+
+$('.login-dropdwn-evt li').on('click', function (e) {
+  e.stopPropagation();
+})
+
+$('.toggle-mob-menu-evt').on('click', function () {
+  $('.mobile_menu_container').removeClass('dsp-none');
+  $('.sticky-nav-footer-container').addClass('dsp-none');
+})
+
+$('.mobile-menu-close-evt').on('click', function () {
+  $('.mobile_menu_container').addClass('dsp-none');
+  $('.sticky-nav-footer-container').removeClass('dsp-none');
+})
+
+$('.mobile-menu-back-evt').on('click', function () {
+  $(this).parents('.mobile_menu_submenu-evt').addClass('dsp-none');
+})
+
+$('.mobile_menu_submenu-toggle-evt').on('click', function () {
+  $(this).next('.mobile_menu_submenu-evt').toggleClass('dsp-none');
+})
