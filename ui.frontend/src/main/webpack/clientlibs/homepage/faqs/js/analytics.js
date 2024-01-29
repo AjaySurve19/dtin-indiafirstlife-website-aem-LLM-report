@@ -36,7 +36,7 @@ try {
                     return;
                 }
                 var ctaText = event.target.textContent.trim();
-                var ctaTitle = document.querySelector('.faq-component .cmp-tabs__tab--active').textContent.trim();
+                var ctaTitle = event.target.closest('.cmp-tabs').querySelector('.cmp-tabs__tablist .cmp-tabs__tab--active').textContent.trim();
                 faqClick(ctaText, ctaTitle, 'faq component', '');
             });
         });
