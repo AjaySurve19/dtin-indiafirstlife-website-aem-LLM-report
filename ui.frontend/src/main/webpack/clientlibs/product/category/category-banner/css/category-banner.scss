@@ -7,10 +7,10 @@
     width: 100%;
 
     >.cmp-container {
-        margin: 16px 0;
+        // margin: 16px 0;
 
         @include mobile {
-            margin: 24px 0;
+            // margin: 24px 0;
         }
 
     }
@@ -23,16 +23,24 @@
         display: flex;
         gap: 24px;
         width: 100%;
+        @include laptop{
+            gap: 40px;
+        }
 
         .cmp-teaser__content {
             // width: 41%;
             width: 100%;
             max-width: 520px;
             height: 100%;
+            @include laptop{
+                width: 70%;
+                max-width: unset;
+            }
 
-            @include tab{
+            @include tab {
                 max-width: initial;
             }
+
             @include mobile {
                 width: 100%;
                 max-width: initial;
@@ -57,10 +65,13 @@
             .cmp-teaser__title {
                 color: $Aubergine;
                 font-family: $gotham-pro;
-                font-size: rem(48px);
+                font-size: rem(46px);
                 font-weight: map-get($font-weights, medium);
                 line-height: 55px;
                 padding-bottom: 16px;
+                @include laptop{
+                    padding-bottom: 10px;
+                }
 
                 @include mobile {
                     font-size: 28px;
@@ -98,6 +109,10 @@
                     justify-content: space-between;
                     gap: 16px;
                     padding-bottom: 56px;
+                    @include laptop{
+                        gap: 10px;
+                        padding-bottom: 20px;
+                    }
 
                     li::before {
                         background: url('/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg') 50% no-repeat;
@@ -126,7 +141,7 @@
                         }
                     }
 
-                    @include tab{
+                    @include tab {
                         padding: 24px;
                     }
 
@@ -184,8 +199,11 @@
             width: 100%;
             text-align: right;
             max-width: 756px;
-            height: 572px;
-
+            // height: 572px;
+            @include laptop{
+                max-width: unset;
+                width: unset;
+            }
             @include tab {
                 line-height: 24px;
                 display: none;
@@ -203,6 +221,12 @@
                     width: 100%;
                     max-width: 712px;
                     max-height: 572px;
+
+                    // max-height: 450px;
+                    @include laptop {
+                        object-fit: contain;
+    max-height: 546px 
+                    }
                 }
             }
         }

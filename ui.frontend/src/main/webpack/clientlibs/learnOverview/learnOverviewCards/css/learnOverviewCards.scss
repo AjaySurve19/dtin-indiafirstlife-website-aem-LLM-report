@@ -5,20 +5,20 @@
 
 .learnOverview__cards_section {
   display: flex;
-  padding: 48px 0;
+  // padding: 48px 0;
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
   background: #fff;
 
   @include tab() {
-    padding: 24px;
+    padding: 0 24px;
   }
 
   @include mobile() {
     border-bottom: 1px solid #dedcdd;
     align-items: center;
-    padding: 16px;
+    padding: 0 16px;
   }
 
   .heading_wrapper {

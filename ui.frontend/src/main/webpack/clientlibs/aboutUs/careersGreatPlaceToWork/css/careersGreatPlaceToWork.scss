@@ -4,11 +4,11 @@
 @import "../../../common/common-style/css/responsive";
 
 .great-place-to-work-container{
-  margin-top: 24px;
-  margin-bottom: 16px;
+  // margin-top: 24px;
+  // margin-bottom: 16px;
   @include mobile{
-    margin-top: 32px;
-    margin-bottom: 32px;
+    // margin-top: 32px;
+    // margin-bottom: 32px;
   }
   .cmp-teaser__title{
     width: 50%;
