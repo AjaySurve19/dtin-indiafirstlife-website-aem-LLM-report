@@ -14,7 +14,7 @@
     width: 100%;
     border-radius: 32px;
     background: none;
-    padding: 8px 0;
+    // padding: 8px 0;
     display: flex;
     gap: 16px;
     position: relative;
@@ -22,7 +22,7 @@
       display: none;
     }
     @include tab {
-      padding: 10px 16px;
+      padding: 0 16px;
       overflow-x: auto;
       overflow-y: hidden;
       scroll-snap-type: x mandatory;
@@ -36,7 +36,7 @@
     }
 
     @include mobile {
-      padding: 10px 16px;
+      padding: 0 16px;
       overflow-x: auto;
       overflow-y: hidden;
       scroll-snap-type: x mandatory;
