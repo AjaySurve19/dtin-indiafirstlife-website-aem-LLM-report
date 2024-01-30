@@ -106,7 +106,9 @@ document.addEventListener("DOMContentLoaded", function () {
     item.addEventListener('mouseout', function () {
       item.classList.remove('active');
       content.classList.remove('show');
-      navbarOverlay.classList.add('dsp-none');
+      if(!$('.menu-image').hasClass('turnImg')) {
+        navbarOverlay.classList.add('dsp-none');
+      }
     });
 
     content.addEventListener('mouseover', function () {
@@ -118,7 +120,9 @@ document.addEventListener("DOMContentLoaded", function () {
     content.addEventListener('mouseout', function () {
       item.classList.remove('active');
       content.classList.remove('show');
-      navbarOverlay.classList.add('dsp-none');
+      if(!$('.menu-image').hasClass('turnImg')) {
+        navbarOverlay.classList.add('dsp-none');
+      }
     });
   });
   // hover navbar js end
