@@ -144,6 +144,7 @@ const cliArray = [
   { name: 'funds', module:'fundperformance'},
   {name: 'customblogbanner' ,module:'blogdetailscomponents'},
   {name: 'newsletterinfo' ,module:'blogdetailscomponents'},
+  {name: 'downloadSurrenderForm',module:'customerService'},
 
 
 ]

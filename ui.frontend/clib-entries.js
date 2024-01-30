@@ -71,6 +71,7 @@ const commonComponents = {
   discription: SOURCE_ROOT + '/clientlibs/invetment/discription/main.ts',
   careersGreatPlaceToWork: SOURCE_ROOT + '/clientlibs/aboutUs/careersGreatPlaceToWork/main.ts',
   funds: SOURCE_ROOT + '/clientlibs/fund-performance/funds/main.ts',
+  downloadSurrenderForm: SOURCE_ROOT + '/clientlibs/customer-service/download-surrender-form/main.ts',
 
 
 }
