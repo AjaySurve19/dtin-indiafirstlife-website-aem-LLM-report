@@ -225,7 +225,7 @@
     }
 
     .claim_card_container {
-        padding: 24px 0;
+        padding: 24px 0 0 0;
         /* display: flex;
         flex-direction: column;
         align-items: flex-start;
@@ -233,7 +233,7 @@
         align-self: stretch; */
 
         @include mobile{
-            padding: 16px 0;
+            padding: 16px 0 0 0;
         }
 
         .card_row_wrapper {

@@ -1,8 +1,11 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
+import { callTokenizationApiLeadCreation } from "../js/api";
+import { selectTimeSlotValidation } from "../../popup/js/popup"
 //select gender 
 document.addEventListener('DOMContentLoaded', function () {
     genderSelectionEvent();
     bookTimePopupEvent();
+    branchLocatorBookCallClick();
 });
 
 function genderSelectionEvent() {
@@ -38,6 +41,7 @@ function bookTimePopupEvent() {
             let formvaldation = isFormValid(form);
             event.preventDefault(); // Prevent the default form submission behavior
             if (formvaldation) {
+                popup.setAttribute('data-key', event.target.getAttribute("data-key"));
                 popup.style.display = 'block';
                 document.body.style.overflow = 'hidden'; // Disable scrolling
                 $('#air-datepicker-global-container').addClass('z-index-max')
@@ -46,7 +50,9 @@ function bookTimePopupEvent() {
 
         });
     }
-    if (closeBtn.length > 0) {
+
+    /* Commented as added in popup.js */
+/*     if (closeBtn.length > 0) {
         closeBtn.forEach(div => {
             div.addEventListener('click', function () {
                 popup.style.display = 'none';
@@ -63,7 +69,7 @@ function bookTimePopupEvent() {
                 document.body.style.overflow = 'auto'; // Enable scrolling
             }
         });
-    }
+    } */
 
 }
 if (document.querySelector('.ask-expert .call-back') != null) {
@@ -75,10 +81,17 @@ if (document.querySelector('.ask-expert .call-back') != null) {
         event.preventDefault();
 
         if (formvaldation) {
-            thankYouPopup.style.display = 'block';
-            document.body.style.overflow = 'hidden';
+            callTokenizationApiLeadCreation();
+            /* thankYouPopup.style.display = 'block';
+            document.body.style.overflow = 'hidden'; */
         }
     });
+}
+
+/* Open Thank You Pop up on Lead creation success */
+export function openThankYouPopup() {
+    document.querySelector('.popup-thankyou').style.display = 'block';
+    document.body.style.overflow = 'hidden';
 }
 
 if(document.querySelector(".popup-thankyou") != null){
@@ -93,3 +106,34 @@ if(document.querySelector(".popup-thankyou") != null){
     });
 }
 
+function branchLocatorBookCallClick() {
+    let bookCallButton = document.querySelector('.askexpert-open #book-now-btn');
+    if (bookCallButton) {
+      bookCallButton.addEventListener('click', function (event) {
+        var form = $(event.target).closest('.askexpert-open').find('form');
+        var bookCallData = event;
+  
+        var formValidation = isFormValid(form);
+        if (formValidation) {
+          var isTimeSlotSelected = selectTimeSlotValidation();
+          if(isTimeSlotSelected){
+            if ((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonBranchLocator') {
+                callTokenizationApiLeadCreation(bookCallData);
+              }
+          }          
+        } else {
+          form.find(".datecal-wrapper input").each(function () {
+            if (this.classList.contains("dsp-none") && this.classList.contains("error-active")) {
+              this.classList.remove("error-active")
+            }
+            if (form.find(".datecal-wrapper .error-txt").text() != '' && (!this.classList.contains("dsp-none"))) {
+              this.classList.add("error-active")
+            }
+  
+          });
+          selectTimeSlotValidation();
+          /* document.querySelector(".hidden-block").style.display = "none"; */
+        }
+      });
+    }
+  }

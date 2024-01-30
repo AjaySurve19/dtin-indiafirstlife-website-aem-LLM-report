@@ -1,0 +1,157 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.custom-blog-banner {
+    width: 100%;
+
+    .sub-blog-section {
+        padding: 40px 0px;
+        border-bottom: 1px solid #C8C6C7;
+        display: flex;
+        gap: 40px;
+        @include mobile{
+            flex-direction: column;
+            gap: 24px;
+            padding: 24px 0px;
+        }
+
+        .banner-left-sec {
+            max-width: 620px;
+            width: 100%;
+            @include mobile{
+                max-width: unset;
+                width: 100%;
+            }
+
+            .banner-text {
+                color: $Aubergine;
+                font-family: $gotham-pro;
+                font-size: rem(56px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 64.96px;
+
+                @include mobile {
+                    font-size: rem(28px);
+                    line-height: 30.24px;
+
+                }
+            }
+
+            .options-container {
+                display: flex;
+                gap: 8px;
+                margin: 32px 0px;
+                @include mobile{
+                    margin: 24px 0px;   
+                }
+
+                .banner-option {
+                    width: auto;
+                    padding: 4px 12px;
+                    border-radius: 24px;
+                    background: var(--Grays-Gray-50, #F4F3F4);
+                    display: flex;
+                    gap: 8px;
+
+                    .option-img {
+                        width: 20px;
+                        height: 20px;
+
+                    }
+
+                    .option-text {
+                        color: $honorable-blue;
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 19.6px;
+                        letter-spacing: -0.2px;
+
+                    }
+                }
+            }
+
+            .btn-views-wrapper {
+                display: flex;
+                gap: 16px;
+                align-items: center;
+                .share-link__wrapper{
+                    .share-link__button{
+                       
+                    }
+                }
+
+                .list-wrapper {
+                    display: flex;
+                    gap: 5px;
+                    @include mobile{
+                        gap: 0px;
+                    }
+                    .listofli {
+                        color: $Eclipse;
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 22.4px;
+                        @include mobile{
+                            line-height: 20px;
+                        }
+                    }
+
+                }
+            }
+        }
+
+        .banner-right-sec {
+            max-width: 620px;
+            width: 100%;
+            @include mobile{
+                max-width: unset;
+                width: 100%;
+            }
+
+            .banner-right-text {
+                color: var(--Grays-Black, #221F20);
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: map-get($font-weights, regular);
+                line-height: 25.6px;
+                letter-spacing: -0.3px;
+                @include mobile{
+                    font-size: rem(14px);
+                    line-height:  20.72px;
+                }
+
+            }
+        }
+    }
+
+
+}
+.custom-blog-bannerbg{
+   margin: 40px 0px;
+ 
+    @include mobile{
+       margin: 24px 0px;
+       
+    }
+    .cmp-image{
+        .cmp-image__picture{
+            img{
+                max-width: 1280px;
+                width: 100%;
+
+
+
+                @include mobile{
+                    margin-bottom: 24px;
+                    // max-width: unset;
+                    // min-width: 343px;
+                    // width: 100%;
+                    // height: 217px;
+                }
+            }
+        }
+    }
+}

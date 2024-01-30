@@ -14,11 +14,11 @@
         max-width: 1280px;
         margin: 0 auto;
         width: 100%;
-        padding-top: 48px;
+        // padding-top: 48px;
 
         @include mobile {
             width: 100%;
-            padding-top: 32px;
+            // padding-top: 32px;
         }
 
         .title {
@@ -45,7 +45,7 @@
             .cmp-container {
                 display: flex;
                 gap: 24px;
-                margin-bottom: 32px;
+                // margin-bottom: 32px;
 
                 @include tab {
                     gap: 16px;
@@ -162,7 +162,7 @@
 
             .cmp-container {
                 margin: 0px;
-                padding-bottom: 48px;
+                // padding-bottom: 48px;
                 gap: 16px;
 
                 .teaser {
