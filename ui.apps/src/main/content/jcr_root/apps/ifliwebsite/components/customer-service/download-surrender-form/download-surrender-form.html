@@ -1,14 +1,51 @@
-<div class="surrender_form_Wrapper">
+<!-- <div class="surrender_form_Wrapper">
     <div class="surrender_form_headings">
         <div class="surrender_form_title"
-        data-sly-resource="${'surrender-form-title' @resourceType='/apps/ifliwebsite/components/title'}">
+            data-sly-resource="${'surrender-form-title' @resourceType='/apps/ifliwebsite/components/title'}">
+        </div>
+        <div class="surrender_form_description"
+            data-sly-resource="${'surrender-form-description' @resourceType='/apps/ifliwebsite/components/text',decorationTagName='div'}">
+        </div>
     </div>
-    <div class="surrender_form_description"
-        data-sly-resource="${'surrender-form-description' @resourceType='/apps/ifliwebsite/components/text',decorationTagName='div'}">
-    </div>
-    </div>    
-
     <div class="surrender_form_inputs">
-        
+
     </div>
+</div> -->
+<div class="surrender-form-wrapper">
+    <div class="surrender-form-headings">
+        <h4>Download Surrender Form</h4>
+        <p>Swiftly and easily manage your insurance policy right here.</p>
+    </div>
+    <form action="" class="surrender-form">
+        <div class="sur-form-wrrp">
+            <div class="policy-number-wrapper">
+                <div class="policy-wrapper">
+                    <label for="policyInput-1" class="policylabel">Mobile</label>
+                    <div class="input_wrapper">
+                        <input type="text" class="policynm " placeholder="Enter Mobile Number" maxlength="10"
+                            data-validation="mobileNo">
+                        <!-- <span class="error-txt"></span> -->
+                    </div>
+                </div>
+            </div>
+            <div class="dob-wrapper">
+                <label for="" class="policy-dateofbirth">Enter Date of Birth</label>
+                <div class="calender-wrapper input_wrap">
+                    <input class="calender-input" type="text" placeholder="DD/MM/YYYY" data-validation="notEmpty">
+                    <!-- <span class="error-txt"></span> -->
+                </div>
+            </div>
+            <div class="Mobile-number-wrapper">
+                <div class="Mobile-wrapper">
+                    <label for="MobileInput-1" class="Mobilelabel">Mobile</label>
+                    <div class="input_wrapper">
+                        <input type="text" class="Mobilenm" placeholder="Enter Mobile Number" maxlength="10"
+                            data-validation="mobileNo">
+                        <!-- <span class="error-txt"></span> -->
+                    </div>
+                </div>
+            </div>
+            <button class="sent-otp-btn" id="fetchdetails-btn">Send OTP</button>
+        </div>
+    </form>
 </div>
