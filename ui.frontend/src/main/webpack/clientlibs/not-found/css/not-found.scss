@@ -58,8 +58,8 @@
                             color: var(--brand-dark-blue-dark-blue-1000, #1C2945);
                             font-size: 16px;
                             line-height: 18px; 
-                            max-width: 186px;
-                            font-weight: 700;
+                            max-width: max-content;
+                            font-weight: 500;
                             width: 100%;
                             @include mobile{
                                 margin-top: 0px;

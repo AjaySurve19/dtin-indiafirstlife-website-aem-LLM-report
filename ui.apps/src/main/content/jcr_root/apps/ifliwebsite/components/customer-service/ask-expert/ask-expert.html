@@ -8,7 +8,7 @@
 <form id="myForm">
     <div class="form-inputs">
         <div class="gender-opt">
-            <label for="gender">${model.genderlabel}</label>
+            <label for="gender" data-key="${properties.genderDatakey}">${model.genderlabel}</label>
             <div class="gender">
                 <sly data-sly-list.card="${model.getGenderOptions.genderOptionsList}">
                     <div class="${card.gendercheck?'selected':''}" data-class="cs-mobTab-${card.count}">
@@ -21,18 +21,20 @@
         </div>
         <div class="cust-name-contact">
             <label for="name">${model.namelabel}</label>
-            <input type="text" id="name" data-validation="fullname"  name="name" placeholder="${model.nameplaceholder}">
+            <input type="text" id="name" data-validation="fullname" data-key="${properties.nameDatakey}"  name="name" placeholder="${model.nameplaceholder}">
             <span class="error-txt"></span>
         </div>
         <div class="cust-name-contact">
             <label for="contact">${model.phonelabel}</label>
-            <input type="text" id="contact" name="contact" data-validation="mobileNo" maxlength="10" placeholder="${model.phoneplaceholder}">
+            <input type="text" id="contact" name="contact" data-validation="mobileNo" data-key="${properties.phoneDatakey}" maxlength="10" placeholder="${model.phoneplaceholder}">
             <span class="error-txt"></span>
         </div>
     </div>
     <div class="action-container">
-        <button class="call-back" data-sly-test="${model.blueaskbtn}">${model.blueaskbtn}</button>
-        <button class="time-slot" data-sly-test="${model.whiteaskbtn}">${model.whiteaskbtn}</button>
+        <button class="call-back" data-key="${properties.blueaskbtnDatakey}" data-sly-test="${model.blueaskbtn}">${model.blueaskbtn}</button>
+        <button class="time-slot" data-key="${properties.whiteaskbtnDatakey}" data-sly-test="${model.whiteaskbtn}">${model.whiteaskbtn}</button>
     </div>
+    <span class="error-txt api-error">Something went wrong. Please try again later.</span>
 </form> 
 </sly> 
+

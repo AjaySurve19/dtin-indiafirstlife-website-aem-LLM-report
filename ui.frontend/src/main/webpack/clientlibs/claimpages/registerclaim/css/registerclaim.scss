@@ -10,7 +10,7 @@
         justify-content: space-between;
         gap: 133px;
         align-items: center;
-        padding-top: 16px;
+        // padding-top: 16px;
 
         @include tab {
             display: block;
@@ -175,6 +175,9 @@
                         margin-top: 52px;
                         padding-bottom: 16px;
                         border-bottom: 0.4px solid $Lily;
+                        @include laptop{
+                            margin-top: 25px;
+                        }
 
                         @include tab {
                             margin-bottom: 10px;
@@ -225,7 +228,7 @@
                     height: 100%;
 
                     img {
-                        max-height: 344px;
+                        max-height: 255px;
                         height: 100%;
                         // max-width: 723px;
                         width: 100%;

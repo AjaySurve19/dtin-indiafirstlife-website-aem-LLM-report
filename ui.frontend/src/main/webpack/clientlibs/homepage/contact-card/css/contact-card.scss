@@ -10,18 +10,19 @@
         width: 100%;
         flex-wrap: wrap;
         gap: 16px;
-        margin-bottom: 51px;
+        // margin-bottom: 51px;
         &::before {
             display: none;
         }
         @include mobile{
-            margin-bottom: 40px;
+            // margin-bottom: 40px;
             // justify-content: center; 
         }
 
     }
     .conCard {
         max-width: 416px;
+        max-width: 32.4%;
         min-height: 80px;
         color: $primary-black;
         padding: 20px 16px;
@@ -29,8 +30,11 @@
         border-radius: 24px;
         box-sizing: border-box;
         width: 100%;
-    
+     @include tab {
+        max-width: 48.5%;
+     }
         @include mobile{
+            max-width: 100%;
             width: 100%;
             min-height: unset;
             padding: 16px;
