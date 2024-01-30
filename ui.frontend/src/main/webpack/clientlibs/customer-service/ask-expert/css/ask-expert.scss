@@ -3,10 +3,10 @@
 @import './../../../common/common-style/css/color';
 
 .ask-expert {
-    margin-top: 64px;
-    margin-bottom: 24px;
+    // margin-top: 64px;
+    // margin-bottom: 24px;
     @include mobile {
-        margin-top: 56px;
+        // margin-top: 56px;
     }
 
     .askexpert-title {
@@ -155,6 +155,7 @@
                 display: flex;
                 flex-direction: column;
                 gap: 8px;
+                position: relative;
 
                 @include mobile {
                     width: 100%;
@@ -198,10 +199,19 @@
                         color: var(--Grays-Gray-500, #898587);
                         font-family: $gotham-pro;
                         font-size: rem(14px);
+                        color: var(--Grays-Gray-500, #898587);
                         font-style: normal;
                         font-weight: map-get($font-weights, medium);
                         line-height: 16.24px;
                         letter-spacing: -0.2px;
+                    }
+                }
+
+                .error-txt{
+                    position: absolute;
+                    bottom: -20px;
+                    @include mobile {
+                        bottom: -15px;
                     }
                 }
 

@@ -105,17 +105,24 @@
                             column-gap: 40px;
                             justify-content: center;
                             align-items: center;
+                            
 
                             @include mobile {
                                 justify-content: space-between;
+                                max-width: 343px;
+                                width: 100%;
                             }
 
-                            a {
+                           
                                 img {
-                                    width: 24px;
-                                    height: 24px;
+                                    width: 32px;
+                                    height: 32px;
+                                    @include mobile{
+                                        width: 24px;
+                                        height: 24px;
+                                    }
                                 }
-                            }
+                            
                         }
                     }
                 }
