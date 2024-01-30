@@ -41,6 +41,12 @@
                         fieldDescription="gender Label"
                         fieldLabel="gender label"
                         name="./genderlabel"/>
+                    <gender-datakey
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="gender datakey"
+                        fieldLabel="gender datakey"
+                        name="./genderDatakey"/>
                     <askgendermultisection
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Askgender Multifield"
@@ -96,6 +102,12 @@
                         fieldDescription="Enter Placeholder"
                         fieldLabel="Enter Placeholder"
                         name="./nameplaceholder"/>
+                    <name-datakey
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter name datakey"
+                        fieldLabel="Enter name datakey"
+                        name="./nameDatakey"/>
                     <phone-label
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -108,18 +120,36 @@
                         fieldDescription="Enter Placeholder"
                         fieldLabel="Enter Placeholder"
                         name="./phoneplaceholder"/>
+                    <phone-datakey
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter phone datakey"
+                        fieldLabel="Enter phone datakey"
+                        name="./phoneDatakey"/>
                     <blue-askbtn
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldDescription="blue ask button"
                         fieldLabel="blue ask button"
                         name="./blueaskbtn"/>
+                    <blueaskbtndatakey
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="blue ask button datakey"
+                        fieldLabel="blue ask button datakey"
+                        name="./blueaskbtnDatakey"/>
                     <white-askbtn
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldDescription="White ask button"
                         fieldLabel="White ask button"
                         name="./whiteaskbtn"/>
+                    <whiteaskbtndatakey
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="White ask button datakey"
+                        fieldLabel="White ask button datakey"
+                        name="./whiteaskbtnDatakey"/>
                 </items>
             </column>
         </items>
