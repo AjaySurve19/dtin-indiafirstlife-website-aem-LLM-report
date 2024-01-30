@@ -141,6 +141,9 @@ const cliArray = [
   { name: 'discription', module: 'Investment' },
   { name: 'careersCards', module:'aboutus'},
   { name: 'careersGreatPlaceToWork', module:'aboutus'},
+  {name: 'customblogbanner' ,module:'blogdetailscomponents'},
+  {name: 'newsletterinfo' ,module:'blogdetailscomponents'},
+
 
 ]
 
