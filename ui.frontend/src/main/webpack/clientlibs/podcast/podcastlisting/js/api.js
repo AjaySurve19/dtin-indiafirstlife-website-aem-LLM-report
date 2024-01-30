@@ -8,6 +8,7 @@ export function callPodcastSearchAPI(){
         let apiUrl = apiConfig.podcastSearch + '?pagepath=' + pagePath + '&count=&identifier=&currentPage=';
         callGetAPI(apiUrl, requestObj).then(function (response) {
             var getResponseData = response.responseJson.result;
+            localStorage.setItem('podcastData', JSON.stringify(getResponseData));
             podcastCardsHtmlTemplate(getResponseData);
         }).catch(function (error) {
             console.log(error);
