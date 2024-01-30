@@ -21,6 +21,11 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Policy Placeholder"
                         name="./policyPlaceholder"/>
+                    <policydatavalidation
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Policy Data Validation"
+                        name="./policyDatavalidation"/>
                     <policydatakey
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -36,6 +41,11 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Date Of Birth Placeholder"
                         name="./dateofbirthPlaceholder"/>
+                    <dateofbirthdatavalidation
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Date Of Birth Data Validation"
+                        name="./dateofbirthDatavalidation"/>
                     <dateofbirthdatakey
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -51,6 +61,11 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Mobile Number Placeholder"
                         name="./mobilePlaceholder"/>
+                    <mobileDatavalidation
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Mobile Number Data Validation"
+                        name="./mobileDatavalidation"/>
                     <mobileDatakey
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
