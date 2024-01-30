@@ -1,6 +1,5 @@
 import { generateLeadCreationRequest , updateGenerateLeadCreationRequest } from "../js/biz"
 import { openThankYouPopup } from "../js/getcallbacktab";
-import { clearBookTimePopupValues } from "../../../../customer-service/popup/js/popup";
 import { closeBookTimePopup } from "../../../../customer-service/popup/js/popup";
 
 /* Tocken API Call Start */
@@ -52,7 +51,7 @@ function getLeadCreationApi(access_token , bookCallData) {
                 closeBookTimePopup();
             }
             /* clear inputs Book a time Popup */
-            clearBookTimePopupValues(); 
+            /* clearBookTimePopupValues();  */
             if(apiError.style.display == 'block'){
                 apiError.style.display = 'none';
             }

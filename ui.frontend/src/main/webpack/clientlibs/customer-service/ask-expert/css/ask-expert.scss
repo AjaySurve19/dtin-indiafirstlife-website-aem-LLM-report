@@ -273,6 +273,11 @@
             }
         }
     }
+
+    .api-error{
+        display: none;
+        line-height: 30px;
+    }
 }
 .air-datepicker-global-container{
     &.z-index-max  {

@@ -354,7 +354,7 @@ export function openThankYouPopup() {
 
 // book slot btn
 const popup = document.getElementById('askopenpopup');
-const closeBtn = document.getElementById('askclosepopup');
+//const closeBtn = document.getElementById('askclosepopup');
 const timeSlotBtn = document.querySelector('#bookslotbtn');
 
 if (timeSlotBtn) {
@@ -372,17 +372,19 @@ if (timeSlotBtn) {
   });
 }
 
-if (closeBtn) {
+/* Commented as added in popup.js */
+/* if (closeBtn) {
   closeBtn.addEventListener('click', function () {
     popup.style.display = 'none';
     document.body.style.overflow = 'auto'; // Enable scrolling
-    /* clear inputs Book a time Popup */
+    // clear inputs Book a time Popup
     clearBookTimePopupValues();
     $('#air-datepicker-global-container').removeClass('z-index-max');
   });
-}
+} */
 
-if (popup) {
+/* Commented as added in popup.js */
+/* if (popup) {
   popup.addEventListener('click', function (event) {
     if (event.target === popup) {
       popup.style.display = 'none';
@@ -390,7 +392,7 @@ if (popup) {
       $('#air-datepicker-global-container').removeClass('z-index-max');
     }
   });
-}
+} */
 
 
 
