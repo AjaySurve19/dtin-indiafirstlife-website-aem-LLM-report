@@ -1,6 +1,7 @@
 /**Render Dropdown */
-import { dropdownclick, toggleOverflow, initSlick } from "./branch-locator"
-import { initMap, markerclick } from "./map-init"
+import { dropdownclick, toggleOverflow, initSlick } from "./branch-locator";
+import { branchLocatorCardAnalytics } from "./analytics";
+import { initMap, markerclick } from "./map-init";
 var citiesByState = {};
 /**Render State Dropdown in Alphabetical order */
 export function rendercityDropdown(resp) {
@@ -96,13 +97,19 @@ export function rendercards(resp) {
     document.querySelector(".branchlocatorcard-map .branchlocator-card").innerHTML = cardshtml;
     // Add event listeners to buttons
     document.querySelectorAll('.branchlocator-card .card .btn').forEach(function (button) {
-        button.addEventListener('click', function () {
+        button.addEventListener('click', function (element) {
             var latitude = parseFloat(this.getAttribute('data-lat'));
             var longitude = parseFloat(this.getAttribute('data-long'));
             var cityName = this.innerText;
             markerclick(cityName, latitude, longitude);
+            branchLocatorCardAnalytics(element,true);
         });
-    })
+    });
+    document.querySelectorAll('.branchlocator-card .card .phone-btn .img-phone').forEach(function (button) {
+        button.addEventListener('click', function(element){
+            branchLocatorCardAnalytics(element,false);
+        });
+    });
     toggleOverflow(); // Check initially
     window.addEventListener('resize', toggleOverflow); // Check on window resize
     //--3 click on on branch locator card chnage the background

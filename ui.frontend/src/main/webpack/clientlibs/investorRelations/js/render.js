@@ -1,6 +1,9 @@
 import { apipdfDetail } from "./api";
+import { downloadPdfAnalytics } from "./analytics";
+import { downloadPdfFilterAnalytics } from "./analytics";
 var pdfdetails;
 var staticcards;
+var analyticsFlag=false;
 document.addEventListener('DOMContentLoaded', function () {
     staticcards = document.querySelector(".invester-relation .Annual-Report").innerHTML;
     apipdfDetail();
@@ -24,8 +27,16 @@ export function renderddropdown(resp) {
         let elementselect = element.getAttribute("data-click").trim();
         if (elementselect == "true") { 
             element.querySelector(".dropdown_wep .dropdown-contnt li").click();
+            if(element.dataset.dropdownKey == 'currentfolder_name' ){
+                analyticsFlag = true;
+            }
         }
-    })
+    });
+    document.querySelectorAll(".investor-relation-column .financial-year [data-dropdown-key=\"parent_folder_name\"] .dropdown_cont .dropdown_wep .dropdown-contnt li").forEach(function (e) {
+        e.addEventListener("click", function (event) {
+            downloadPdfFilterAnalytics(event);
+        });
+    });
 }
 
 
@@ -96,6 +107,18 @@ function rendercards(event, dropitem) {
          }
     }
     document.querySelector(".invester-relation .Annual-Report").innerHTML += staticcards;
+    document.querySelectorAll(".invester-relation .Annual-Report .Report-card").forEach(function(element){
+        element.addEventListener("click",function(event){
+            downloadPdfAnalytics(event);
+        });
+    });
+    document.querySelectorAll(".investor-relation-column .financial-year [data-dropdown-key=\"currentfolder_name\"] .dropdown_cont .dropdown_wep .dropdown-contnt li").forEach(function (e) {
+        e.addEventListener("click", function (event) {
+            if(analyticsFlag){
+                downloadPdfFilterAnalytics(event);
+            }
+        });
+    });
 }
 /**Render All Cards */
 export function renderAllcards(resp) { 
@@ -110,6 +133,11 @@ export function renderAllcards(resp) {
         rendercardsHTML(cards[i]);
     }
     document.querySelector(".invester-relation .Annual-Report").innerHTML += staticcards;
+    document.querySelectorAll(".invester-relation .Annual-Report .Report-card").forEach(function(element){
+        element.addEventListener("click",function(event){
+            downloadPdfAnalytics(event);
+        });
+    });
 }
 /*Cards HTML*/ 
 export function rendercardsHTML(card) {
