@@ -10,7 +10,7 @@ try {
             element.addEventListener('click', function (event) {
                 var bannerText = event.target.textContent.trim();
                 var bannerTitle = event.target.closest(".teaser").querySelector(".cmp-teaser__description h2").textContent.trim().replace(/\n/g, ' ');
-                bannerInteraction(bannerText, bannerTitle, '0/1/2…', 'product page left banner', '');
+                bannerInteraction(bannerText, bannerTitle, '0', 'product page left banner', '');
             });
         });
     }

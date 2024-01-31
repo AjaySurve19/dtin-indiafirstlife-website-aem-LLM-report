@@ -2,7 +2,7 @@
 import { ctaInteraction } from '../../../analytics/js/data-layer';
 
 try {
-    var readMoreButton = document.querySelectorAll('.why_choose_section .left_right_section .right_container .button_withIcon button');
+    var readMoreButton = document.querySelectorAll('.why_choose_section .left_right_section .right_container .button_withIcon .cmp-button');
 
     if (readMoreButton.length > 0) {
         readMoreButton.forEach(function (element) {
