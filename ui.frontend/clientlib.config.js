@@ -143,6 +143,7 @@ const cliArray = [
   { name: 'careersGreatPlaceToWork', module:'aboutus'},
   {name: 'customblogbanner' ,module:'blogdetailscomponents'},
   {name: 'newsletterinfo' ,module:'blogdetailscomponents'},
+  {name: 'downloadSurrenderForm',module:'customerService'},
 
 
 ]

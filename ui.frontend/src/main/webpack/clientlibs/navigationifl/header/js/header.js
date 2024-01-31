@@ -91,6 +91,7 @@ function closeDropdown(selectContainer) {
 // JavaScript for handling hover and showing dropdown menu
 document.addEventListener("DOMContentLoaded", function () {
   const hoverItems = document.querySelectorAll('.hover-trigger');
+  const navbarOverlay = document.getElementById('navbar-overlay-evt');
 
   hoverItems.forEach(item => {
     const contentId = item.id + '-drop';
@@ -99,21 +100,29 @@ document.addEventListener("DOMContentLoaded", function () {
     item.addEventListener('mouseover', function () {
       item.classList.add('active');
       content.classList.add('show');
+      navbarOverlay.classList.remove('dsp-none');
     });
 
     item.addEventListener('mouseout', function () {
       item.classList.remove('active');
       content.classList.remove('show');
+      if(!$('.menu-image').hasClass('turnImg')) {
+        navbarOverlay.classList.add('dsp-none');
+      }
     });
 
     content.addEventListener('mouseover', function () {
       item.classList.add('active');
       content.classList.add('show');
+      navbarOverlay.classList.remove('dsp-none');
     });
 
     content.addEventListener('mouseout', function () {
       item.classList.remove('active');
       content.classList.remove('show');
+      if(!$('.menu-image').hasClass('turnImg')) {
+        navbarOverlay.classList.add('dsp-none');
+      }
     });
   });
   // hover navbar js end
@@ -126,6 +135,7 @@ document.addEventListener("DOMContentLoaded", function () {
   desktopHamburger.addEventListener('click', function () {
     // Toggle active class for the hamburger icon
     desktopHamburger.classList.toggle("turnImg");
+    navbarOverlay.classList.toggle('dsp-none');
 
     // Change the image source based on the active class
     if (desktopHamburger.classList.contains("turnImg")) {
@@ -198,4 +208,16 @@ $('.mobile-menu-back-evt').on('click', function () {
 
 $('.mobile_menu_submenu-toggle-evt').on('click', function () {
   $(this).next('.mobile_menu_submenu-evt').toggleClass('dsp-none');
+})
+
+$('#navbar-overlay-evt').on('click', function () {
+  $(this).addClass('dsp-none');
+  $('.desktopHumburger').removeClass('hidden');
+  if ($('.turnImg').hasClass('turnImg')) {
+    $('.menu-image').attr('src', '/content/dam/ifliwebsite/header/menu.svg')
+    $('.menu-image').removeClass('turnImg');
+  } else {
+    $('.menu-image').attr('src', '/content/dam/ifliwebsite/header/discard-dark.png')
+    $('.menu-image').addClass('turnImg');
+  }
 })
