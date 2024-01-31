@@ -11,7 +11,8 @@ try {
             element.addEventListener('click', function (event) {
                 var planName = event.target.closest(".cmp-contentfragment").querySelector(".cmp-contentfragment__title").textContent.trim();
                 var planType = event.target.closest(".cmp-contentfragment").querySelector(".cmp-contentfragment__element--dropdownField .cmp-contentfragment__element-value").textContent.trim();
-                calculatepremiumClick(planName, planType, 'most loved insurance plans', ' ');
+                var componentName = event.currentTarget.closest(".ifl-insurance-plans") ? event.currentTarget.closest(".ifl-insurance-plans").querySelector(".ifl-title .cmp-title").innerText.trim() : "most loved insurance plans";
+                calculatepremiumClick(planName, planType, componentName, ' ');
             });
         });
     }
@@ -21,7 +22,8 @@ try {
             element.addEventListener('click', function (event) {
                 var planName = event.target.closest(".cmp-contentfragment").querySelector(".cmp-contentfragment__title").textContent.trim();
                 var planType = event.target.closest(".cmp-contentfragment").querySelector(".cmp-contentfragment__element--dropdownField .cmp-contentfragment__element-value").textContent.trim();
-                learnmoreClick(planName, planType, 'most loved insurance plans', ' ');
+                var componentName = event.currentTarget.closest(".ifl-insurance-plans") ? event.currentTarget.closest(".ifl-insurance-plans").querySelector(".ifl-title .cmp-title").innerText.trim() : "most loved insurance plans";
+                learnmoreClick(planName, planType, componentName, ' ');
             });
         });
     }

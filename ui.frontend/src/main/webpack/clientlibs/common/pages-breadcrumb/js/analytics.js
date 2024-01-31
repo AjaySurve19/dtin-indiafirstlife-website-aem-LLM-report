@@ -1,3 +1,5 @@
+import {ctaInteraction} from "./../../../analytics/js/data-layer";
+
 // Breadcrumb analytics START
 
 try{

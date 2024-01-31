@@ -7,7 +7,7 @@ try{
     contactUsCTA.forEach(function(element){
         element.addEventListener('click', function(e){
                 var ctaText = e.currentTarget.innerText.trim();
-                var ctaTitle = e.currentTarget.closest(".got-a-query-container").querySelector(".got-a-query-container .cmp-text").innerText.trim();
+                var ctaTitle = e.currentTarget.closest(".got-a-query-container").querySelector(".got-a-query-container .cmp-text") ? e.currentTarget.closest(".got-a-query-container").querySelector(".got-a-query-container .cmp-text").innerText.trim() : '';
                 var componentName = "got a query section";
                 var productId='';
                 ctaInteraction(ctaText,ctaTitle,componentName,productId);

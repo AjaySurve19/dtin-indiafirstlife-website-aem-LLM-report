@@ -35,9 +35,11 @@ try {
                 //     onloadFAQDAClick = true;
                 //     return;
                 // }
-                var ctaText = event.target.textContent.trim();
-                var ctaTitle = event.target.closest('.cmp-tabs').querySelector('.cmp-tabs__tablist .cmp-tabs__tab--active') ? event.target.closest('.cmp-tabs').querySelector('.cmp-tabs__tablist .cmp-tabs__tab--active').textContent.trim() : '';
-                faqClick(ctaText, ctaTitle, 'faq component', '');
+                if(event.currentTarget.querySelector(".cmp-contentfragment__title.negative")){
+                    var ctaText = event.target.textContent.trim();
+                    var ctaTitle = event.target.closest('.cmp-tabs') ? event.target.closest('.cmp-tabs').querySelector('.cmp-tabs__tablist .cmp-tabs__tab--active').textContent.trim() : '';
+                    faqClick(ctaText, ctaTitle, 'faq component', '');
+                }
             });
         });
     }
