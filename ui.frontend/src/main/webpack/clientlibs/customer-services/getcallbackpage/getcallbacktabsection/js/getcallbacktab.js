@@ -113,7 +113,8 @@ function bookTimeEvent() {
     
 
     /* Book Time Popup Button Click Start */
-    if(bookTimeSlotPopup){
+    /* Commented as added in popup.js */
+   /*  if(bookTimeSlotPopup){
         bookTimeSlotPopup.addEventListener('click', function (event) {
             if (event.target === bookTimeSlotPopup) {
                 bookTimeSlotPopup.style.display = 'none';
@@ -121,20 +122,21 @@ function bookTimeEvent() {
                 
             }
         });
-    }
+    } */
     
 
     /* Book Time Popup Close Button Click Start */
-    if(closeBookTimeSlotPopupBtn){
+    /* Commented as added in popup.js */
+   /*  if(closeBookTimeSlotPopupBtn){
         closeBookTimeSlotPopupBtn.addEventListener('click', function () {
             bookTimeSlotPopup.style.display = 'none';
             document.body.style.overflow = 'auto'; // Enable scrolling
-            /* clear inputs Book a time Popup */
+            // clear inputs Book a time Popup
             clearBookTimePopupValues(); 
             $('#air-datepicker-global-container').removeClass('z-index-max');
             
         });
-    }    
+    }   */  
 
 }
 

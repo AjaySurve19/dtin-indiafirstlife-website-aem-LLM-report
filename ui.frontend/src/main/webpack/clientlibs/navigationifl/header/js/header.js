@@ -87,7 +87,97 @@ function closeDropdown(selectContainer) {
   });
 }
 
-// Header
+// hover navbar js start
+// JavaScript for handling hover and showing dropdown menu
+document.addEventListener("DOMContentLoaded", function () {
+  const hoverItems = document.querySelectorAll('.hover-trigger');
+  const navbarOverlay = document.getElementById('navbar-overlay-evt');
+
+  hoverItems.forEach(item => {
+    const contentId = item.id + '-drop';
+    const content = document.getElementById(contentId);
+
+    item.addEventListener('mouseover', function () {
+      item.classList.add('active');
+      content.classList.add('show');
+      navbarOverlay.classList.remove('dsp-none');
+    });
+
+    item.addEventListener('mouseout', function () {
+      item.classList.remove('active');
+      content.classList.remove('show');
+      if(!$('.menu-image').hasClass('turnImg')) {
+        navbarOverlay.classList.add('dsp-none');
+      }
+    });
+
+    content.addEventListener('mouseover', function () {
+      item.classList.add('active');
+      content.classList.add('show');
+      navbarOverlay.classList.remove('dsp-none');
+    });
+
+    content.addEventListener('mouseout', function () {
+      item.classList.remove('active');
+      content.classList.remove('show');
+      if(!$('.menu-image').hasClass('turnImg')) {
+        navbarOverlay.classList.add('dsp-none');
+      }
+    });
+  });
+  // hover navbar js end
+
+
+  // desktop humburger after clicking of humburger show the drop down content start
+  var desktopHamburger = document.querySelector(".header_desktop .top_header_wrapper .menu_sec .menu_wrap .menu-image");
+  var desktopHumburgerContent = document.querySelector(".desktopHumburger");
+
+  desktopHamburger.addEventListener('click', function () {
+    // Toggle active class for the hamburger icon
+    desktopHamburger.classList.toggle("turnImg");
+    navbarOverlay.classList.toggle('dsp-none');
+
+    // Change the image source based on the active class
+    if (desktopHamburger.classList.contains("turnImg")) {
+      desktopHamburger.src = "/content/dam/ifliwebsite/header/discard-dark.png";
+    } else {
+      desktopHamburger.src = "/content/dam/ifliwebsite/header/menu.svg";
+    }
+
+    // Toggle visibility of the desktopHumburgerContent
+    desktopHumburgerContent.classList.toggle("hidden");
+  });
+  // desktop humburger after clicking of humburger show the drop down content end
+
+  //Option open after opening the humburger start
+  var dropdownBtn = document.getElementById("dropdown-btn");
+      var dropdownContent = document.getElementById("dropdown-content");
+
+      dropdownBtn.addEventListener("click", function () {
+        if (dropdownContent.classList.contains("show")) {
+          dropdownContent.classList.remove("show");
+          dropdownBtn.innerText = "+";
+        } else {
+          dropdownContent.classList.add("show");
+          dropdownBtn.innerText = "-";
+        }
+      });
+
+      // Close the dropdown if the user clicks outside of it
+      window.addEventListener("click", function (event) {
+        if (!event.target.matches('#dropdown-btn')) {
+          if (dropdownContent.classList.contains("show")) {
+            dropdownContent.classList.remove("show");
+            dropdownBtn.innerText = "+";
+          }
+        }
+      });
+      //Option open after opening the humburger end
+  
+});
+
+
+// Header click events
 $('.submenu-list-evt').on('click', function () {
   $(this).toggleClass('active').next('.deskhumb-drop-suboption-div').toggleClass('dsp-none');
 })
@@ -118,4 +208,16 @@ $('.mobile-menu-back-evt').on('click', function () {
 
 $('.mobile_menu_submenu-toggle-evt').on('click', function () {
   $(this).next('.mobile_menu_submenu-evt').toggleClass('dsp-none');
+})
+
+$('#navbar-overlay-evt').on('click', function () {
+  $(this).addClass('dsp-none');
+  $('.desktopHumburger').removeClass('hidden');
+  if ($('.turnImg').hasClass('turnImg')) {
+    $('.menu-image').attr('src', '/content/dam/ifliwebsite/header/menu.svg')
+    $('.menu-image').removeClass('turnImg');
+  } else {
+    $('.menu-image').attr('src', '/content/dam/ifliwebsite/header/discard-dark.png')
+    $('.menu-image').addClass('turnImg');
+  }
 })

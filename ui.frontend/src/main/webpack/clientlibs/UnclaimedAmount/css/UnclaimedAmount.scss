@@ -422,6 +422,14 @@
                 display: flex;
                 align-items: flex-end;
                 justify-content: center;
+
+                .image {
+                    .cmp-image {
+                        img {
+                            height: 480px;
+                        }
+                    }
+                }
             }
         }
     }

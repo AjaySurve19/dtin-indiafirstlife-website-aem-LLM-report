@@ -8,10 +8,9 @@
     width: 100%;
     float: unset !important;
 
-    // @media (max-width:1300px) {
-    //     // max-width: 87%;
-    //     padding: 0 50px;
-    // }
+    @media screen and  (max-width:1366px) and (min-width:1025px) {
+        max-width: 93%;
+    }
 
     @include tab {
         padding: 0 24px;
@@ -48,7 +47,7 @@
         font-weight: 500;
         line-height: 34.56px;
         letter-spacing: -0.8px;
-        margin-bottom: 24px;
+        // margin-bottom: 24px;
 
         @include mobile {
             font-size: rem(24px);
@@ -156,15 +155,13 @@
             font-family: $gotham-pro;
             font-size: rem(16px);
             font-style: normal;
-            font-weight: map-get($font-weights, medium); //given: regular(400)
+            font-weight: map-get($font-weights, medium); 
             line-height: 32px;
-            /* 200% */
             letter-spacing: -0.2px;
 
             &::after {
                 content: "";
                 background: url('/content/dam/ifliwebsite/icons/arrow-button-right-mobile.png');
-                // position: absolute;
                 display: block;
                 width: 32px;
                 height: 32px;
@@ -228,6 +225,19 @@
 
     @include mobile {
         padding-top: 32px;
+    }
+}
+.pd-16{
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+.pd-24{
+padding-top: 24px;
+padding-bottom: 24px;
+}
+.mob-mgtp-12{
+    @include mobile{
+        margin-top: 12px;
     }
 }
 
