@@ -4,8 +4,8 @@ import { socialmediaiconClick } from '../../../analytics/js/data-layer';
 // Share Link Button Toggle analytics START
 
 try{
-    var learnCardReadAll = document.querySelectorAll('.share-link .share-link__wrapper .share-link__button');
-    learnCardReadAll.forEach(function (btn) {    
+    var shareBtnToggle = document.querySelectorAll('.share-link .share-link__wrapper .share-link__button');
+    shareBtnToggle.forEach(function (btn) {    
         btn.addEventListener('click', function(e){
             if(e.currentTarget.closest(".blog-banner__left")){
                 var ctaTitle = e.currentTarget.closest(".blog-banner__left").querySelector(".ifl-title .cmp-title__text").innerText.trim();
@@ -28,8 +28,8 @@ try{
 // Share Link Button Link analytics START
 
 try{
-    var learnCardReadAll = document.querySelectorAll('.share-link .share-link__wrapper .share-link__popup .share-link__popup-links');
-    learnCardReadAll.forEach(function (btn) {    
+    var shareBtnLink = document.querySelectorAll('.share-link .share-link__wrapper .share-link__popup .share-link__popup-links');
+    shareBtnLink.forEach(function (btn) {    
         btn.addEventListener('click', function(e){
         if(e.currentTarget.dataset.shareMedium == "copylink"){
             var iconName = 'copy';
