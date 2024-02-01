@@ -247,11 +247,13 @@
         }
 
         .mobile-wrap {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding-bottom: 8px;
+            @include mobile {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding-bottom: 8px;
+            }
 
             span {
                 text-align: center;
@@ -471,6 +473,8 @@
                 .cancel-btn {
                     @include mobile {
                         display: flex;
+                        align-items: center;
+                        justify-content: center;
                         border-radius: 100px;
                         border: 0.4px solid var(--Grays-Gray-600, #757172);
                         color: var(--Brand-Dark-Blue-Dark-Blue-1000, #1C2945);
@@ -485,7 +489,7 @@
                 }
             }
 
-            p {
+            .face-issues {
                 width: 100%;
                 display: flex;
                 justify-content: center;
@@ -498,6 +502,10 @@
                 line-height: 24px;
                 gap: 5px;
 
+                @include mobile {
+                    display: none;
+                }
+
                 a {
                     color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
                     font-family: $gotham-pro;
@@ -508,11 +516,6 @@
                 }
             }
 
-            .face-issues {
-                @include mobile {
-                    display: none;
-                }
-            }
         }
     }
 }
@@ -546,7 +549,7 @@
         opacity: 1;
 
         @include mobile {
-            max-width: 500px;
+            max-width: 800px;
             width: 100%;
             padding: 24px 24px 32px 24px;
             align-items: flex-start;
