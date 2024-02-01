@@ -75,6 +75,10 @@ document.addEventListener('click', function (event) {
   if (!event.target.closest('.dropdown_container')) {
     closeDropdown();
   }
+  if ($(event.target).hasClass("notif_img_evt") || $(event.target).parents().hasClass("notificication_wrapper-evt")) {
+  } else {
+    $('.notificication_wrapper-evt').addClass('dsp-none');
+  }
 });
 
 function closeDropdown(selectContainer) {
@@ -220,4 +224,8 @@ $('#navbar-overlay-evt').on('click', function () {
     $('.menu-image').attr('src', '/content/dam/ifliwebsite/header/discard-dark.png')
     $('.menu-image').addClass('turnImg');
   }
+})
+
+$('.notif_img_evt').on('click', function () {
+  $('.notificication_wrapper-evt').toggleClass('dsp-none')
 })
