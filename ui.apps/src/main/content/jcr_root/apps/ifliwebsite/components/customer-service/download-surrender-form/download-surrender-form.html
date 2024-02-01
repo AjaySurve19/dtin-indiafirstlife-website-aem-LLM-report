@@ -30,7 +30,7 @@
                 <label for="" class="policy-dob policylabel">Enter Date of Birth</label>
                 <div class="calender-wrapper input_wrapper">
                     <input class="calender-input policynm" id="cal-inp" type="text" placeholder="DD/MM/YYYY"
-                        data-validation="notEmpty" readonly="">
+                        data-validation="notEmpty" data-key="${model.calenderdatakey}" readonly>
                     <span class="error-txt"></span>
                 </div>
             </div>
@@ -52,9 +52,10 @@
 
 <div class="surrender-otp-popup" id="popup">
     <div class="otp-popup form-popup">
+        <div class="mobile-wrap dsp-none"><span></span></div>
         <div class="otp-heading">
             <h6>Verify OTP code</h6>
-            <p>A 6 digit code sent to your Mobile Number +91 98802 15501 <a href="#">edit</a></p>
+            <p>A 6 digit code sent to your Mobile Number <span>+91 98802 15501</span> <a href="#">edit</a></p>
         </div>
         <div class="sur-frm-wrps">
             <div class="otp-validation">
@@ -68,20 +69,25 @@
                     <li>6</li>
                 </ul>
                 <span class="error-pop">Wrong code</span>
+                <div class="error-pop-mob dsp-none">OTP will expire in <span>60 sec</span>. Did not receive OTP? <a
+                        href="#">Resend</a></div>
             </div>
             <div class="otp-btn">
-                <button class="verify-btn" id="verify-otp-btn">Verify OPT</button>
+                <button class=" cancel-btn dsp-none">Cancel</button>
+                <button class="verify-btn " id="openPopupBtn">Verify OTP</button>
+                <!-- <button class="verify-btn" id="verify-otp-btn">Verify OPT</button> -->
 
             </div>
-            <p>Facing issues with signing in? <a href="#">Click here</a></p>
+            <p class="face-issues">Facing issues with signing in? <a href="#">Click here</a></p>
         </div>
     </div>
 </div>
 
-<div class="thnku-popup" id="popups">
+<div class="thnku-popup" id="popupreg">
     <div class="Succes-popup reg-Succes">
         <div class="close-pop">
-            <img src="" alt="">
+            <img class="close-btn" id="closePopupBtn" src="/content/dam/ifliwebsite/icons/discard-black.svg"
+                alt="closebtn">
         </div>
         <div class="regist-text">
             <h5>Registration Successful</h5>
