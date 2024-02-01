@@ -91,9 +91,13 @@ function closePopupEvent() {
                 var remfeedbackcheck = document.querySelector('#vehicle1');
                 remfeedbackcheck.checked = false;}
         
+                if(document.querySelector('.get-back-tab .reasonforcall-wrapper .gender-select .selectedText')!=null){
+                    //remove feedback dropdown
+                      document.querySelector('.get-back-tab  .reasonforcall-wrapper .gender-select .selectedText').innerHTML=document.querySelector('.get-back-tab .reasonforcall-wrapper .gender-select .selectedText').getAttribute("data-default")
+                }
                 if(document.querySelector('.getcallback-container .select-concern-catergory .selectedText')!=null){
-                //remove feedback dropdown
-                  document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+                        //remove feedback dropdown
+                          document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
                 }
         
                 //remove span value from inactive tabs
@@ -156,7 +160,9 @@ function closePopupEvent() {
                         });
                     }
                     })
-                }
+            }
+              /* clear inputs Book a time Popup */
+              clearBookTimePopupValues();
         });
     }
 }

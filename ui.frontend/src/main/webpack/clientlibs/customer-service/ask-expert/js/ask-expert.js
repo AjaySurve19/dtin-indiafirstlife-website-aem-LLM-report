@@ -103,6 +103,100 @@ if(document.querySelector(".popup-thankyou") != null){
             document.querySelector(".popup-thankyou").style.display = 'none';
             document.body.style.overflow = 'auto'; // Enable scrolling
         }
+        if (document.querySelectorAll(".your-details-container .your-details-data").length ==1 || document.querySelectorAll(".your-details-container .your-details-data")==null || document.querySelectorAll(".your-details-container")[0].style.display=='' ||document.querySelectorAll(".your-details-container")[0].style.display=='none') { 
+            if(document.querySelector('.feedback-comment')!=null){
+              //remove feedback comment
+             document.querySelector('.feedback-comment').value = "";
+            }
+    
+    
+            //remove feedback  checkbox
+            if( document.querySelector('#vehicle1')!=null){
+            var remfeedbackcheck = document.querySelector('#vehicle1');
+            remfeedbackcheck.checked = false;}
+    
+            if(document.querySelector('.get-back-tab .reasonforcall-wrapper .gender-select .selectedText')!=null){
+              //remove feedback dropdown
+                document.querySelector('.get-back-tab  .reasonforcall-wrapper .gender-select .selectedText').innerHTML=document.querySelector('.get-back-tab .reasonforcall-wrapper .gender-select .selectedText').getAttribute("data-default")
+            }
+            if(document.querySelector('.getcallback-container .select-concern-catergory .selectedText')!=null){
+                  //remove feedback dropdown
+                    document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+            }
+    
+            //remove span value from inactive tabs
+            var removespanvalue = document.querySelector('.error-txt');
+            removespanvalue.innerHTML = '';
+    
+            //change btn color
+    
+    
+            //remove input value form inactive tabs
+            var removeinputvalue = document.querySelectorAll('.policy-email');
+            removeinputvalue.forEach(function (removeElement) {
+              removeElement.value = '';
+              if (removeElement.classList.contains("error-active")) {
+                removeElement.classList.remove('error-active');
+              }
+            })
+            document.querySelector(".calender-wrapper input").value = '';
+            if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
+              document.querySelector(".calender-wrapper input").classList.remove("error-active");
+              document.querySelector(".calender-wrapper span").innerHTML = '';
+            }
+            //remove input cross icon 
+            var removecrossicon = document.querySelector('.right-icon-place');
+            removecrossicon.style.display = "none";
+    
+            var letfetchbutton = document.querySelector('.fetch-details-btn')
+            letfetchbutton.style.backgroundColor = '#19417A';
+            if (document.querySelector('.fetch-details-btn').hasAttribute('disabled')) { 
+              document.querySelector('.fetch-details-btn').removeAttribute('disabled')
+            }
+            /* Hide API Error */
+              let apiError = document.querySelector('.getcallback-container .getcustomerdetails-error');
+              if (apiError && apiError.style.display == 'block') {
+                apiError.style.display = 'none';
+              }
+              /* hide customer policy details block */
+              if (document.querySelector(".hidden-block").style.display == "block") {
+                document.querySelector(".hidden-block").style.display = "none";
+            }
+            var removespanvalue = document.querySelector('.error-txt');
+            removespanvalue.innerHTML = '';
+  
+            var removeinputvalue = document.querySelectorAll('.policy-email');
+            removeinputvalue.forEach(function (removeElement) {
+                removeElement.value = '';
+                if (removeElement.classList.contains("error-active")) {
+                removeElement.classList.remove('error-active');
+                }
+            })
+            if (document.querySelectorAll('.addname-value, .dateofbirth') != null) {
+              var removeinputvalue = document.querySelectorAll('.addname-value, .dateofbirth');
+              removeinputvalue.forEach(function (removeElement) {
+                removeElement.value = '';
+  
+                removeElement.classList.remove('error-active');
+                let datecalander = document.getElementById('datecalender');
+                datecalander.nextElementSibling.classList.remove('d-block')
+                datecalander.nextElementSibling.innerHTML = ""
+                datecalander.classList.remove('error-active')
+  
+                //remove cross icon from inputs
+                var removeIcons = document.querySelectorAll('.input_wrapper .right-icon-place');
+  
+                if (removeIcons.length > 0) {
+                  removeIcons.forEach(function (icon) {
+                    icon.style.display = 'none';
+                  });
+                }
+              })
+            }
+            
+            /* clear inputs Book a time Popup */
+            clearBookTimePopupValues();
+          }
     });
 }
 
