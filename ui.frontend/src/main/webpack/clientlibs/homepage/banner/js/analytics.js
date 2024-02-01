@@ -17,6 +17,7 @@ if (bannerCard.length > 0) {
 }
 
 if (bannerButtons.length > 0) {
+    if(!document.querySelector(".banner__right.productPageAnalytics")){
     bannerButtons.forEach(function (element) {
         element.addEventListener('click', function (event) {
             var bannerTitle = document.querySelector(".banner__right .video-card .cmp-teaser .cmp-teaser__description").textContent.trim().replace(/\n/g, ' ');
@@ -26,6 +27,7 @@ if (bannerButtons.length > 0) {
             bannerInteraction(bannerText,bannerTitle,bannerPosition,'home right slider banner',' ');
         });
     });
+}
 }
 }catch(err){
     console.error("Analytics Failed" + err.message);
