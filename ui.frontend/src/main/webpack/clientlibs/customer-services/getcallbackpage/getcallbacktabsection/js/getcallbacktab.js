@@ -90,10 +90,17 @@ function closePopupEvent() {
                 if( document.querySelector('#vehicle1')!=null){
                 var remfeedbackcheck = document.querySelector('#vehicle1');
                 remfeedbackcheck.checked = false;}
-        
+                if (document.querySelector('.get-back-tab .gender-select .selectedText') != null) {
+                    //remove feedback dropdown
+                    document.querySelector('.get-back-tab .gender-select .selectedText').innerHTML = document.querySelector('.get-back-tab .gender-select .selectedText').getAttribute("data-default")
+                }
+                if(document.querySelector('.get-back-tab .reasonforcall-wrapper .gender-select .selectedText')!=null){
+                    //remove feedback dropdown
+                      document.querySelector('.get-back-tab  .reasonforcall-wrapper .gender-select .selectedText').innerHTML=document.querySelector('.get-back-tab .reasonforcall-wrapper .gender-select .selectedText').getAttribute("data-default")
+                }
                 if(document.querySelector('.getcallback-container .select-concern-catergory .selectedText')!=null){
-                //remove feedback dropdown
-                  document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+                        //remove feedback dropdown
+                          document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
                 }
         
                 //remove span value from inactive tabs
@@ -150,13 +157,15 @@ function closePopupEvent() {
                     //remove cross icon from inputs
                     var removeIcons = document.querySelectorAll('.input_wrapper .right-icon-place');
 
-                    if (removeIcons.length > 0) {
-                        removeIcons.forEach(function (icon) {
-                        icon.style.display = 'none';
-                        });
-                    }
+                        if (removeIcons.length > 0) {
+                            removeIcons.forEach(function (icon) {
+                                icon.style.display = 'none';
+                            });
+                        }
                     })
-                }
+            }
+              /* clear inputs Book a time Popup */
+              clearBookTimePopupValues();
         });
     }
 }
