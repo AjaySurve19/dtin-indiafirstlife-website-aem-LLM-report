@@ -8,29 +8,39 @@ if (imgElement != null) {
   imgElement.addEventListener('click', function (event) {
     // Clear the input value
     imgElement.style.display = 'none';
-    if(document.querySelector('.feedback-comment')!=null){
+    if (document.querySelector('.feedback-comment') != null) {
       //remove feedback comment
-     document.querySelector('.feedback-comment').value = "";
+      document.querySelector('.feedback-comment').value = "";
     }
 
 
     //remove feedback  checkbox
-    if( document.querySelector('#vehicle1')!=null){
-    var remfeedbackcheck = document.querySelector('#vehicle1');
-    remfeedbackcheck.checked = false;}
-
-    if(document.querySelector('.getcallback-container .select-concern-catergory .selectedText')!=null){
-    //remove feedback dropdown
-      document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+    if (document.querySelector('#vehicle1') != null) {
+      var remfeedbackcheck = document.querySelector('#vehicle1');
+      remfeedbackcheck.checked = false;
     }
 
+    if (document.querySelector('.getcallback-container .select-concern-catergory .selectedText') != null) {
+      //remove feedback dropdown
+      document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML = document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+    }
+
+    let apiError = document.querySelector('.getcallback-tab-section .api-error');
+    if (apiError && apiError.style.display == 'block') {
+      apiError.style.display = 'none';
+    }
+     /* Hide API Error */
+     let apiErrors = document.querySelector('.getcallback-container .getcustomerdetails-error');
+     if (apiErrors && apiErrors.style.display == 'block') {
+      apiErrors.style.display = 'none';
+     }
     var triggerthis = imgElement.getAttribute('data-id');
     document.getElementById(triggerthis).value = '';
     document.querySelector(".hidden-block").style.display = "none";
     var fetchbutton = document.querySelector('.fetch-details-btn');
     if (fetchbutton) {
       fetchbutton.style.backgroundColor = '#19417A';
-      if (document.querySelector('.fetch-details-btn').hasAttribute('disabled')) { 
+      if (document.querySelector('.fetch-details-btn').hasAttribute('disabled')) {
         document.querySelector('.fetch-details-btn').removeAttribute('disabled')
       }
     }
@@ -45,7 +55,7 @@ if (emailElements.length > 0) {
     emailElement.addEventListener("input", function (event) {
       // Check if the input has a value
       if (emailElement.value.trim() !== '') {
-       
+
         imgElement.style.display = 'block'; // Display the cross image
         var eventId = event.target.getAttribute('id');
         if (event.currentTarget.value.length == event.currentTarget.maxLength && document.querySelector(".email-bdate-btn-wrapper .input_wrapper .error-txt").innerHTML != '') {
@@ -82,7 +92,7 @@ if (emailElements.length > 0) {
           apiError.style.display = 'none';
         }
         //if(document.querySelector(".getcallback-container .input_wrapper").classList.contains(".valid")){
-          
+
         //}
         imgElement.setAttribute('data-id', eventId);
       } else {
@@ -101,10 +111,10 @@ document.addEventListener('DOMContentLoaded', function () {
       document.querySelector(".hidden-block").style.display = "none";
       var fetchbutton = document.querySelector('.fetch-details-btn')
       fetchbutton.style.backgroundColor = '#19417A';
-      if (document.querySelector('.fetch-details-btn').hasAttribute('disabled')) { 
+      if (document.querySelector('.fetch-details-btn').hasAttribute('disabled')) {
         document.querySelector('.fetch-details-btn').removeAttribute('disabled')
       }
-      
+
     })
   }
 })
@@ -117,20 +127,21 @@ document.addEventListener('DOMContentLoaded', function () {
       tab.addEventListener('click', function (event) {
 
 
-        if(document.querySelector('.feedback-comment')!=null){
+        if (document.querySelector('.feedback-comment') != null) {
           //remove feedback comment
-         document.querySelector('.feedback-comment').value = "";
+          document.querySelector('.feedback-comment').value = "";
         }
 
 
         //remove feedback  checkbox
-        if( document.querySelector('#vehicle1')!=null){
-        var remfeedbackcheck = document.querySelector('#vehicle1');
-        remfeedbackcheck.checked = false;}
+        if (document.querySelector('#vehicle1') != null) {
+          var remfeedbackcheck = document.querySelector('#vehicle1');
+          remfeedbackcheck.checked = false;
+        }
 
-        if(document.querySelector('.getcallback-container .select-concern-catergory .selectedText')!=null){
-        //remove feedback dropdown
-          document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+        if (document.querySelector('.getcallback-container .select-concern-catergory .selectedText') != null) {
+          //remove feedback dropdown
+          document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML = document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
         }
 
         //remove span value from inactive tabs
@@ -159,7 +170,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var letfetchbutton = document.querySelector('.fetch-details-btn')
         letfetchbutton.style.backgroundColor = '#19417A';
-        if (document.querySelector('.fetch-details-btn').hasAttribute('disabled')) { 
+        if (document.querySelector('.fetch-details-btn').hasAttribute('disabled')) {
           document.querySelector('.fetch-details-btn').removeAttribute('disabled')
         }
 
@@ -213,20 +224,21 @@ document.addEventListener('DOMContentLoaded', function () {
       } else {
         e.currentTarget.classList.remove("error-active");
       }
-      if(document.querySelector('.feedback-comment')!=null){
+      if (document.querySelector('.feedback-comment') != null) {
         //remove feedback comment
-       document.querySelector('.feedback-comment').value = "";
+        document.querySelector('.feedback-comment').value = "";
       }
-  
-  
+
+
       //remove feedback  checkbox
-      if( document.querySelector('#vehicle1')!=null){
-      var remfeedbackcheck = document.querySelector('#vehicle1');
-      remfeedbackcheck.checked = false;}
-  
-      if(document.querySelector('.getcallback-container .select-concern-catergory .selectedText')!=null){
-      //remove feedback dropdown
-        document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+      if (document.querySelector('#vehicle1') != null) {
+        var remfeedbackcheck = document.querySelector('#vehicle1');
+        remfeedbackcheck.checked = false;
+      }
+
+      if (document.querySelector('.getcallback-container .select-concern-catergory .selectedText') != null) {
+        //remove feedback dropdown
+        document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML = document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
       }
 
     }
@@ -257,7 +269,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (formvaldation) {
       var fetchbtn = document.querySelector('.fetch-details-btn');
       fetchbtn.style.backgroundColor = '#DEDCDD';
-      fetchbtn.setAttribute('disabled','disabled')
+      fetchbtn.setAttribute('disabled', 'disabled')
       callTokenizationGetCustomerDetails();
     }
     else {
@@ -377,34 +389,35 @@ document.addEventListener('DOMContentLoaded', function () {
       btn.addEventListener('click', function () {
         thankYouPopup.style.display = 'none';
         document.body.style.overflow = 'auto';
-        if (document.querySelectorAll(".your-details-container .your-details-data").length ==1 || document.querySelectorAll(".your-details-container .your-details-data")==null || document.querySelectorAll(".your-details-container")[0].style.display=='' ||document.querySelectorAll(".your-details-container")[0].style.display=='none') { 
-          if(document.querySelector('.feedback-comment')!=null){
+        if (document.querySelectorAll(".your-details-container .your-details-data").length == 1 || document.querySelectorAll(".your-details-container .your-details-data") == null || document.querySelectorAll(".your-details-container")[0].style.display == '' || document.querySelectorAll(".your-details-container")[0].style.display == 'none') {
+          if (document.querySelector('.feedback-comment') != null) {
             //remove feedback comment
-           document.querySelector('.feedback-comment').value = "";
+            document.querySelector('.feedback-comment').value = "";
           }
-  
-  
+
+
           //remove feedback  checkbox
-          if( document.querySelector('#vehicle1')!=null){
-          var remfeedbackcheck = document.querySelector('#vehicle1');
-          remfeedbackcheck.checked = false;}
-  
-          if(document.querySelector('.get-back-tab .reasonforcall-wrapper .gender-select .selectedText')!=null){
+          if (document.querySelector('#vehicle1') != null) {
+            var remfeedbackcheck = document.querySelector('#vehicle1');
+            remfeedbackcheck.checked = false;
+          }
+          if (document.querySelector('.get-back-tab .gender-select .selectedText') != null) {
             //remove feedback dropdown
-              document.querySelector('.get-back-tab  .reasonforcall-wrapper .gender-select .selectedText').innerHTML=document.querySelector('.get-back-tab .reasonforcall-wrapper .gender-select .selectedText').getAttribute("data-default")
+            document.querySelector('.get-back-tab .gender-select .selectedText').innerHTML = document.querySelector('.get-back-tab .gender-select .selectedText').getAttribute("data-default")
           }
-          if(document.querySelector('.getcallback-container .select-concern-catergory .selectedText')!=null){
-                //remove feedback dropdown
-                  document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML=document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+          
+          if (document.querySelector('.getcallback-container .select-concern-catergory .selectedText') != null) {
+            //remove feedback dropdown
+            document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML = document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
           }
-  
+
           //remove span value from inactive tabs
           var removespanvalue = document.querySelector('.error-txt');
           removespanvalue.innerHTML = '';
-  
+
           //change btn color
-  
-  
+
+
           //remove input value form inactive tabs
           var removeinputvalue = document.querySelectorAll('.policy-email');
           removeinputvalue.forEach(function (removeElement) {
@@ -421,57 +434,64 @@ document.addEventListener('DOMContentLoaded', function () {
           //remove input cross icon 
           var removecrossicon = document.querySelector('.right-icon-place');
           removecrossicon.style.display = "none";
-  
+
           var letfetchbutton = document.querySelector('.fetch-details-btn')
           letfetchbutton.style.backgroundColor = '#19417A';
-          if (document.querySelector('.fetch-details-btn').hasAttribute('disabled')) { 
+          if (document.querySelector('.fetch-details-btn').hasAttribute('disabled')) {
             document.querySelector('.fetch-details-btn').removeAttribute('disabled')
           }
           /* Hide API Error */
-            let apiError = document.querySelector('.getcallback-container .getcustomerdetails-error');
-            if (apiError && apiError.style.display == 'block') {
-              apiError.style.display = 'none';
-            }
-            /* hide customer policy details block */
-            if (document.querySelector(".hidden-block").style.display == "block") {
-              document.querySelector(".hidden-block").style.display = "none";
+          let apiError = document.querySelector('.getcallback-container .getcustomerdetails-error');
+          if (apiError && apiError.style.display == 'block') {
+            apiError.style.display = 'none';
+          }
+          /* hide customer policy details block */
+          if (document.querySelector(".hidden-block").style.display == "block") {
+            document.querySelector(".hidden-block").style.display = "none";
           }
           var removespanvalue = document.querySelector('.error-txt');
           removespanvalue.innerHTML = '';
 
           var removeinputvalue = document.querySelectorAll('.policy-email');
           removeinputvalue.forEach(function (removeElement) {
-              removeElement.value = '';
-              if (removeElement.classList.contains("error-active")) {
+            removeElement.value = '';
+            if (removeElement.classList.contains("error-active")) {
               removeElement.classList.remove('error-active');
-              }
+            }
           })
-          if (document.querySelectorAll('.addname-value, .dateofbirth') != null) {
-            var removeinputvalue = document.querySelectorAll('.addname-value, .dateofbirth');
-            removeinputvalue.forEach(function (removeElement) {
-              removeElement.value = '';
+          var removeIcons = document.querySelectorAll('.getcallback-tab-section .right-icon-place');
 
-              removeElement.classList.remove('error-active');
-              let datecalander = document.getElementById('datecalender');
-              datecalander.nextElementSibling.classList.remove('d-block')
-              datecalander.nextElementSibling.innerHTML = ""
-              datecalander.classList.remove('error-active')
-
-              //remove cross icon from inputs
-              var removeIcons = document.querySelectorAll('.input_wrapper .right-icon-place');
-
-              if (removeIcons.length > 0) {
-                removeIcons.forEach(function (icon) {
-                  icon.style.display = 'none';
-                });
-              }
-            })
+          if (removeIcons.length > 0) {
+            removeIcons.forEach(function (icon) {
+              icon.style.display = 'none';
+            });
           }
-          
-          /* clear inputs Book a time Popup */
-          clearBookTimePopupValues();
-        }
-      });
+            if (document.querySelectorAll('.addname-value, .dateofbirth') != null) {
+              var removeinputvalue = document.querySelectorAll('.addname-value, .dateofbirth');
+              removeinputvalue.forEach(function (removeElement) {
+                removeElement.value = '';
+
+                removeElement.classList.remove('error-active');
+                let datecalander = document.getElementById('datecalender');
+                datecalander.nextElementSibling.classList.remove('d-block')
+                datecalander.nextElementSibling.innerHTML = ""
+                datecalander.classList.remove('error-active')
+
+                //remove cross icon from inputs
+                var removeIcons = document.querySelectorAll('.input_wrapper .right-icon-place');
+
+                if (removeIcons.length > 0) {
+                  removeIcons.forEach(function (icon) {
+                    icon.style.display = 'none';
+                  });
+                }
+              })
+            }
+
+            /* clear inputs Book a time Popup */
+            clearBookTimePopupValues();
+          }
+        });
     });
 
   }
@@ -611,7 +631,7 @@ Array.from(cmpTabs).forEach(function (eleTab) {
     var fetchbutton = document.querySelector('.fetch-details-btn');
     if (fetchbutton) {
       fetchbutton.style.backgroundColor = '#19417A';
-      if (document.querySelector('.fetch-details-btn').hasAttribute('disabled')) { 
+      if (document.querySelector('.fetch-details-btn').hasAttribute('disabled')) {
         document.querySelector('.fetch-details-btn').removeAttribute('disabled')
       }
     }
@@ -622,7 +642,7 @@ Array.from(cmpTabs).forEach(function (eleTab) {
     if (removeIcons.length > 0) {
       removeIcons.forEach(function (icon) {
         icon.style.display = 'none';
-      
+
 
       });
     }
