@@ -643,6 +643,14 @@
         background: #FFF;
         padding: 8px 0px;
         z-index: 99;
+        max-height: 500px;
+        overflow-y: auto;
+        &::-webkit-scrollbar {
+            width: 5px;
+        }
+        &::-webkit-scrollbar-thumb {
+            border-radius: 10px;
+          }
         @include tab {
             right: -128px;
             overflow-y: auto;
