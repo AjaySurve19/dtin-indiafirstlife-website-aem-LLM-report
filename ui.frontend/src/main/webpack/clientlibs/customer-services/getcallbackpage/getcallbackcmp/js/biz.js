@@ -87,8 +87,8 @@ export function generateCreateCaseRequest(){
     })
     
     var comment = document.querySelector('.select-concern-catergory .dropdown-content .active') ? document.querySelector('.select-concern-catergory .dropdown-content .active').innerText.trim() : "";
-    createCaseRequest.source = 'Portal',
-    createCaseRequest.channel = 'Customer Portal',
+    createCaseRequest.source = 'Website',
+    createCaseRequest.channel = 'Website',
     createCaseRequest.comments = comment,
     createCaseRequest.email = createCaseRequest.email ? createCaseRequest.email : "",
     createCaseRequest.mobile = createCaseRequest.mobile ? createCaseRequest.mobile : "",

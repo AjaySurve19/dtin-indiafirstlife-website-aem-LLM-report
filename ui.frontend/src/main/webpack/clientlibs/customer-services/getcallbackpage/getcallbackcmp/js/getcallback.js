@@ -52,6 +52,29 @@ if (emailElements.length > 0) {
         } else {
           this.classList.remove("error-active");
         }
+        if (document.querySelector(".hidden-block").style.display == "block") {
+          document.querySelector(".hidden-block").style.display = "none";
+        }
+        if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
+          document.querySelector(".calender-wrapper input").classList.remove("error-active");
+          document.querySelector(".calender-wrapper span").innerHTML = '';
+        }
+        if (document.querySelector('.get-back-tab .gender-select .selectedText') != null) {
+          //remove feedback dropdown
+          document.querySelector('.get-back-tab .gender-select .selectedText').innerHTML = document.querySelector('.get-back-tab .gender-select .selectedText').getAttribute("data-default")
+        }
+        if (document.querySelector('.getcallback-container .select-concern-catergory .selectedText') != null) {
+          //remove feedback dropdown
+          document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML = document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
+        }
+        var fetchbutton = document.querySelector('.fetch-details-btn');
+        if (fetchbutton) {
+          fetchbutton.style.backgroundColor = '#19417A';
+        }
+        let apiError = document.querySelector('.getcallback-tab-section .api-error');
+        if (apiError && apiError.style.display == 'block') {
+          apiError.style.display = 'none';
+        }
         //if(document.querySelector(".getcallback-container .input_wrapper").classList.contains(".valid")){
           
         //}
