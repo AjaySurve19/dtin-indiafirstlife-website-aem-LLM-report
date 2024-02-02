@@ -1,45 +1,35 @@
-<div class="custom-blog-banner">
-    <div class="sub-blog-section">
-        <div class="banner-left-sec">
+<sly data-sly-use.blogdetails="${'com.ifli.website.core.models.BlogDetailsPageModel' @ identifirepath=currentPage.path}">
+    <sly data-sly-list.details="${blogdetails.getBlogDetails['blogdetails']}">
+        <div class="custom-blog-banner">
+            <div class="sub-blog-section">
+                <div class="banner-left-sec">
 
-            <h1 class="banner-text">Ever heard of a salary post-retirement? Here’s how you can get one!</h1>
-            <div class="options-container">
-                <div class="banner-option">
-                    <img src="/content/dam/ifliwebsite/icons/finance.svg" alt="" class="option-img">
-                    <p class="option-text">Investment</p>
+                    <h1 class="banner-text">${details['blogtitle']}</h1>
+                    <div class="options-container">
+                        <sly data-sly-list.tags="${details['blogtags']}">
+                            <div class="banner-option">
+                                <img src="/content/dam/ifliwebsite/icons/finance.svg" alt="" class="option-img">
+                                <p class="option-text">${tags}</p>
+                            </div>
+                        </sly>
+                    </div>
+
+                    <div class="btn-views-wrapper">
+                        <sly
+                            data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}" />
+                        <ul class="list-wrapper">
+                            <li class="listofli">${details['authorName']}</li>
+                            <li class="listofli">${details['blog_date']}</li>
+                            <li class="listofli"> • 285 Views</li>
+                        </ul>
+
+                    </div>
 
                 </div>
-                <div class="banner-option">
-                    <img src="/content/dam/ifliwebsite/icons/finance.svg" alt="" class="option-img">
-                    <p class="option-text">Savings</p>
-
-                </div>
-                <div class="banner-option">
-                    <img src="/content/dam/ifliwebsite/icons/finance.svg" alt="" class="option-img">
-                    <p class="option-text">Tax</p>
-
+                <div class="banner-right-sec">
+                    <p class="banner-right-text">${details['blog_desc']}</p>
                 </div>
             </div>
-
-            <div class="btn-views-wrapper">
-                <sly
-                    data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}" />
-                <ul class="list-wrapper">
-                    <li class="listofli">IndiaFirst Life</li>
-                    <li class="listofli">• 29 Aug 2023</li>
-                    <li class="listofli"> • 285 Views</li>
-                </ul>
-
-            </div>
-
         </div>
-        <div class="banner-right-sec">
-            <p class="banner-right-text">Gone are the days when retirement meant bent backs, and a sad life confined to
-                the home. Today, retirement has evolved into something beautiful. In fact, today seniors are living it
-                up. Travelling, re-connecting with friends, and generally doing everything that they missed earlier due
-                to their responsibilities. They truly embody “YOLO” – You Only Live Once!
-                But to live this life, you need to be financially prepared. And the process starts much before
-                retirement.</p>
-        </div>
-    </div>
-</div>
+    </sly>
+</sly>
