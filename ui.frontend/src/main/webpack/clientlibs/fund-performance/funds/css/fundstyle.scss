@@ -649,6 +649,27 @@
                 }
             }
         }
+        .chart-table{
+            .filters-main{
+                display: flex;
+                align-items: flex-end;
+                .filters{
+                    display: flex;
+                }
+                .tabs{
+
+                }
+                .date-wrap{
+                    display: flex;
+                    .frm-date{
+
+                    }
+                    .to-date{
+
+                    }
+                }
+            }
+        }
     }
 
 }
