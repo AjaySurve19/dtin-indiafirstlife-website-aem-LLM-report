@@ -204,8 +204,6 @@ if(document.querySelector(".popup-thankyou") != null){
               })
             }
             
-            /* clear inputs Book a time Popup */
-            clearBookTimePopupValues();
           }
     });
 }
