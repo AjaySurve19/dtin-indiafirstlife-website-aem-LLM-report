@@ -253,6 +253,9 @@ document.addEventListener('DOMContentLoaded', function () {
     // for (var i = 1; i < radioButtons.length; i++) {
     //   radioButtons[i].checked = false;
     // }
+
+    //open ifl loder 
+
     var form = $(this).parent();
 
     var mainparent = $(this).closest(".getcallback-container");
@@ -270,6 +273,10 @@ document.addEventListener('DOMContentLoaded', function () {
       var fetchbtn = document.querySelector('.fetch-details-btn');
       fetchbtn.style.backgroundColor = '#DEDCDD';
       fetchbtn.setAttribute('disabled', 'disabled')
+      document.querySelector('.iflloader-section').style.display="block";
+      
+
+
       callTokenizationGetCustomerDetails();
     }
     else {

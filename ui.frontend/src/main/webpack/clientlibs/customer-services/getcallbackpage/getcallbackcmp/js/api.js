@@ -41,6 +41,11 @@ function callGetCustomerDetailsApi(access_token) {
     let apiUrl = apiConfig.getCustomerDetails;
     let apiError = document.querySelector('.getcallback-container .getcustomerdetails-error');
     callPostAPI(apiUrl, requestJson).then(function (resp) {
+        document.querySelector('.iflloader-section').style.display="none";
+      
+
+
+
         if (resp.statusCode == 200 && resp.responseJson.success == 'true') {
             if(!resp.responseJson.getPolicySummaryResponse){
                 apiError.textContent = resp.responseJson.message;
