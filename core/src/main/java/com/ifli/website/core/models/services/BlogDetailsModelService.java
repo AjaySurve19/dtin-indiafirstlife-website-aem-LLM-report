@@ -1,0 +1,10 @@
+package com.ifli.website.core.models.services;
+
+import org.apache.sling.api.resource.ResourceResolverFactory;
+
+import java.util.List;
+import java.util.Map;
+
+public interface BlogDetailsModelService {
+	Map<String, List<Object>> getBlogDetails(String currentPage,ResourceResolverFactory resourceResolverFactory);
+}
