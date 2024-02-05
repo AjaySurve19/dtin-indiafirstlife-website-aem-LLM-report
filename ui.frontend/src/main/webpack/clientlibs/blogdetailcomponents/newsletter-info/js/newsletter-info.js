@@ -34,7 +34,12 @@ const imgElement = document.querySelector('.right-icon-place');
 
 rightIconPlace.addEventListener('click', function() {
     // Hide the cross icon
-    rightIconPlace.style.display = 'none';
+    if(document.querySelector('.right-icon-place')!='')
+    
+    {  
+          rightIconPlace.style.display = 'none';
+        
+    }
 
     // Clear the content of the span element
     var getSpan = document.querySelector('.newsletter-head .validatespan');
