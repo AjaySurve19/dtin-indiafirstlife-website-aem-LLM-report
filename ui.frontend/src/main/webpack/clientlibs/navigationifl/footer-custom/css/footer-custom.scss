@@ -1,0 +1,239 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
+
+.footer-custom-container.box-container {
+    max-width: initial;
+}
+
+.footer-custom-container {
+    width: 100%;
+    background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+    color: var(--Grays-White, #FFF);
+
+    >.cmp-container {
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+
+        @include laptop {
+            max-width: 93%;
+        }
+
+        @include mobile {
+            max-width: 1280px;
+        }
+
+        .footer-cust-main {
+            width: 100%;
+            padding: 80px 0px;
+
+            @include mobile {
+                padding: 32px 0px;
+            }
+
+            .footer-heading {
+                width: 100%;
+                padding-bottom: 48px;
+
+                @include mobile {
+                    padding-bottom: 32px;
+                    border-bottom: solid 1px var(--Brand-Light-Blue-Light-Blue-200, #A1CBF1);
+
+                    // border: solid 1px var(--Brand-Light-Blue-Light-Blue-200, #A1CBF1);
+                    .fot-little::after {
+                        color: #fff;
+                        content: "+";
+                        font-family: Gotham Pro, sans-serif;
+                        font-size: 20px;
+                        height: 15px;
+                        position: absolute;
+                        right: 0px;
+                        top: 0px;
+                        width: 15px;
+                    }
+                }
+
+                .fot-little {
+                    position: relative;
+                    color: var(--Grays-White, #FFF);
+                    font-family: $gotham-pro;
+                    font-size: rem(20px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 23.2px;
+
+                    // @include mobile {
+                    //     display: none;
+                    // }
+
+
+                }
+
+                // .fot-little2 {
+                //     display: none;
+
+                //     @include mobile {
+                //         display: flex;
+                //         position: relative;
+                //         color: var(--Grays-White, #FFF);
+                //         font-family: $gotham-pro;
+                //         font-size: rem(20px);
+                //         font-weight: map-get($font-weights, medium);
+                //         line-height: 23.2px;
+                //     }
+                // }
+
+            }
+
+            .footer-top,
+            .footer-lv1,
+            .footer-lv2 {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 88px;
+
+                @include mobile {
+                    gap: 0;
+                }
+
+                .row {
+                    display: flex;
+                    width: 100%;
+                    align-items: flex-start;
+                    gap: 120px;
+                    flex-wrap: wrap;
+
+                    @include laptop {
+                        gap: 100px;
+                    }
+
+                    @include tab {
+                        gap: 50px;
+                    }
+
+                    @include mobile {
+                        gap: 0px;
+                        flex-direction: column;
+                    }
+
+                    .col-sm-3 {
+                        display: flex;
+                        max-width: 230px;
+                        width: 100%;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 4px;
+                        flex-shrink: 0;
+
+                        @include mobile {
+                            max-width: initial;
+                            padding: 32px 0;
+                            border-bottom: solid 1px var(--Brand-Light-Blue-Light-Blue-200, #A1CBF1);
+
+                            .fhd::after {
+                                color: #fff;
+                                content: "+";
+                                font-family: Gotham Pro, sans-serif;
+                                font-size: 20px;
+                                height: 15px;
+                                position: absolute;
+                                right: 0px;
+                                top: 0px;
+                                width: 15px;
+                            }
+                        }
+
+                        .fhd {
+                            position: relative;
+                            display: flex;
+                            // padding: 0px 27.559px 13px 0px;
+                            align-items: center;
+                            align-self: stretch;
+                            color: var(--Grays-White, #FFF);
+                            font-family: $gotham-pro;
+                            font-size: rem(16px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 18.56px;
+                            padding-bottom: 16px;
+
+
+                            @include mobile {
+                                font-size: rem(20px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 21.6px;
+                                padding: 0;
+                            }
+                        }
+
+                        .row-content {
+                            width: 100%;
+
+                            @include mobile {
+                                // display: none;
+                                overflow: hidden;
+                                transition: max-height 0.3s ease-out;
+                                padding-top: 32px;
+                            }
+
+                            .col {
+
+                                ul {
+                                    display: flex;
+                                    max-width: 221px;
+                                    width: 100%;
+                                    flex-direction: column;
+                                    align-items: flex-start;
+                                    gap: 4px;
+
+                                    @include mobile {
+                                        width: 100%;
+                                    }
+
+                                    li {
+                                        display: flex;
+                                        padding: 2px 0px;
+                                        align-items: center;
+                                        gap: 8px;
+                                        align-self: stretch;
+
+                                        a {
+                                            color: var(--Grays-White, #FFF);
+                                            font-family: $gotham-pro;
+                                            font-size: rem(14px);
+                                            font-weight: map-get($font-weights, regular);
+                                            line-height: 19.6px;
+                                            letter-spacing: -0.2px;
+                                        }
+
+                                    }
+                                }
+                            }
+                        }
+
+                        .panel {
+                            @include mobile {
+                                display: none;
+                            }
+                        }
+
+                        // .row-content.show {
+                        //     max-height: 500px;
+                        // }
+                        .active,
+                        .acrdn:hover {
+                            font-size: rem(22px);
+                        }
+                    }
+                }
+            }
+
+            // .Products {
+            //     @include mobile {
+            //         display: none;
+            //     }
+            // }
+        }
+    }
+}
