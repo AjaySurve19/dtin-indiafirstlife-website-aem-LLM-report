@@ -30,7 +30,7 @@ export function renderddropdown(resp) {
 
 
 /**Render HTML dropdown and compare dropdown and render cards */
-function rendercards(event, dropitem) {
+export function rendercards(event, dropitem) {
     document.querySelector(".download_period-wrapper .lowerLayer_flex").innerHTML = '';
     let cards = pdfdetails.responseJson;
 
@@ -69,18 +69,46 @@ function rendercards(event, dropitem) {
         });
     } else {
         for (let i = 0; i < cards.length; i++) {
-            let currentdrop = event.target.querySelector("a");
-            if (currentdrop == null) {
-                currentdrop = event.target.innerHTML;
-            } else {
-                currentdrop = event.target.querySelector("a").innerHTML;
+            /* Search Button Click */
+            if(event.target.closest(".input_wrapper").querySelector('#searchInput') && event.target.closest(".input_wrapper").querySelector('#searchInput').value != ''){
+            
+                let searchText = event.target.closest(".input_wrapper").querySelector('#searchInput').value.trim();
+                let selectedYearValue = event.target.closest('.download_period-wrapper').querySelector('.rightSideInput .input_wrapper[data-dropdown-key="parent_folder_name"] .selectedText').innerText;
+                let cardYearValue = cards[i]['parent_folder_name'];
+                let selectedMonthValue = event.target.closest('.download_period-wrapper').querySelector('.rightSideInput .input_wrapper[data-dropdown-key="currentfolder_name"] .selectedText').innerText.toLocaleLowerCase();
+                let cardMonthValue = cards[i]['currentfolder_name'].toLocaleLowerCase();
+                let cardHeading = cards[i].heading.toLocaleLowerCase();
+                
+                const searchTextArray = searchText.split(" ");
+                var searchTextPdf;
+                searchTextArray.forEach(function (word) {
+                    searchTextPdf = (cardHeading).includes(word.toLowerCase());
+                });
+                if (searchTextPdf && selectedYearValue == cardYearValue && (selectedMonthValue.includes(cardMonthValue) || selectedMonthValue == 'select month')) {
+                    rendercardsHTML(cards[i]);
+                }
+                
+            }else{
+                let currentdrop = event.target.querySelector("a");
+                if (currentdrop == null) {
+                    currentdrop = event.target.innerHTML;
+                } else {
+                    currentdrop = event.target.querySelector("a").innerHTML;
+                }
+                if (currentdrop.toLowerCase().trim() == cards[i][event.target.closest(".input_wrapper").getAttribute("data-dropdown-key").trim()]
+                    && event.target.closest(".input_wrapper").previousElementSibling.querySelector(".selectedText").innerHTML.toLowerCase().trim() ==
+                    cards[i][event.target.closest(".input_wrapper").previousElementSibling.getAttribute("data-dropdown-key").toLowerCase().trim()]) {
+                    rendercardsHTML(cards[i]);
+                }
             }
-            if (currentdrop.toLowerCase().trim() == cards[i][event.target.closest(".input_wrapper").getAttribute("data-dropdown-key").trim()]
-                && event.target.closest(".input_wrapper").previousElementSibling.querySelector(".selectedText").innerHTML.toLowerCase().trim() ==
-                cards[i][event.target.closest(".input_wrapper").previousElementSibling.getAttribute("data-dropdown-key").toLowerCase().trim()]) {
-                rendercardsHTML(cards[i]);
-            }
+            
         }
+    }
+
+    /* search button click no record found */
+    if(document.querySelectorAll('.about_tabs_wrapper .cmp-tabs__tabpanel--active .pdfCard_redirect').length == 0){
+        document.querySelector(".download_period-wrapper .lowerLayer_flex").innerHTML = '';
+        document.querySelector(".download_period-wrapper .lowerLayer_flex").innerHTML = "No records found";
     }
 
 }
