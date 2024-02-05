@@ -19,9 +19,9 @@
     <form action="" class="surrender-form">
         <div class="sur-form-wrrp">
             <div class="main-form-wrapper">
-                <label for="policyInput-1" class="policylabel">Mobile</label>
+                <label for="policyInput-1" class="policylabel">Policy Number</label>
                 <div class="input_wrapper">
-                    <input type="text" class="policynm " placeholder="Enter Mobile Number" maxlength="10"
+                    <input type="text" class="policynm " placeholder="Enter Policy Number" maxlength="10"
                         data-validation="mobileNo">
                     <!-- <span class="error-txt"></span> -->
                 </div>
@@ -29,20 +29,73 @@
             <div class="main-form-wrapper">
                 <label for="" class="policy-dob policylabel">Enter Date of Birth</label>
                 <div class="calender-wrapper input_wrapper">
-                    <input class="calender-input policynm" type="text" placeholder="DD/MM/YYYY"
-                        data-validation="notEmpty">
-                    <!-- <span class="error-txt"></span> -->
+                    <input class="calender-input policynm" id="cal-inp" type="text" placeholder="DD/MM/YYYY"
+                        data-validation="notEmpty" data-key="${model.calenderdatakey}" readonly>
+                    <span class="error-txt"></span>
                 </div>
             </div>
             <div class="main-form-wrapper">
-                <label for="MobileInput-1" class="Mobilelabel policylabel">Mobile</label>
+                <label for="MobileInput-1" class="Mobilelabel policylabel">Mobile Number</label>
                 <div class="input_wrapper">
                     <input type="text" class="Mobilenm policynm" placeholder="Enter Mobile Number" maxlength="10"
                         data-validation="mobileNo">
                     <!-- <span class="error-txt"></span> -->
                 </div>
             </div>
-            <button class="sent-otp-btn" id="fetchdetails-btn">Send OTP</button>
+            <button class="sent-otp-btn otp-btn" id="sent-otp-btn">Send OTP</button>
         </div>
     </form>
 </div>
+
+
+<!-- surrender-otp-popup-html-start -->
+
+<div class="surrender-otp-popup" id="popup">
+    <div class="otp-popup form-popup">
+        <div class="mobile-wrap dsp-none"><span></span></div>
+        <div class="otp-heading">
+            <h6>Verify OTP code</h6>
+            <p>A 6 digit code sent to your Mobile Number <span>+91 98802 15501</span> <a href="#">edit</a></p>
+        </div>
+        <div class="sur-frm-wrps">
+            <div class="otp-validation">
+                <p>Enter OTP</p>
+                <ul>
+                    <li>1</li>
+                    <li>2</li>
+                    <li>3</li>
+                    <li>4</li>
+                    <li>5</li>
+                    <li>6</li>
+                </ul>
+                <span class="error-pop">Wrong code</span>
+                <div class="error-pop-mob dsp-none">OTP will expire in <span>60 sec</span>. Did not receive OTP? <a
+                        href="#">Resend</a></div>
+            </div>
+            <div class="otp-btn">
+                <button class=" cancel-btn dsp-none">Cancel</button>
+                <button class="verify-btn " id="openPopupBtn">Verify OTP</button>
+                <!-- <button class="verify-btn" id="verify-otp-btn">Verify OPT</button> -->
+
+            </div>
+            <p class="face-issues">Facing issues with signing in? <a href="#">Click here</a></p>
+        </div>
+    </div>
+</div>
+
+<div class="thnku-popup" id="popupreg">
+    <div class="Succes-popup reg-Succes">
+        <div class="close-pop">
+            <img class="close-btn" id="closePopupBtn" src="/content/dam/ifliwebsite/icons/discard-black.svg"
+                alt="closebtn">
+        </div>
+        <div class="regist-text">
+            <h5>Registration Successful</h5>
+            <p>Registration Application No is <span>28490284</span></p>
+            <p>We have received your claim application. Let our team review and help you!</p>
+        </div>
+    </div>
+</div>
+
+
+<!-- surrender-otp-popup-html-end   -->

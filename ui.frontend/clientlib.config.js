@@ -144,6 +144,8 @@ const cliArray = [
   {name: 'customblogbanner' ,module:'blogdetailscomponents'},
   {name: 'newsletterinfo' ,module:'blogdetailscomponents'},
   {name: 'downloadSurrenderForm',module:'customerService'},
+  { name: "iflloader", module: "common" },
+  {name: 'footerCustom',module:'navigationifl'},
 
 
 ]
