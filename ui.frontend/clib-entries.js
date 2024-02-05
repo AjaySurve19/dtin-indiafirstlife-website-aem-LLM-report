@@ -72,6 +72,7 @@ const commonComponents = {
   careersGreatPlaceToWork: SOURCE_ROOT + '/clientlibs/aboutUs/careersGreatPlaceToWork/main.ts',
   downloadSurrenderForm: SOURCE_ROOT + '/clientlibs/customer-service/download-surrender-form/main.ts',
   iflloader: SOURCE_ROOT + '/clientlibs/common/components/clientlib-iflloader/main.ts',
+  footerCustom: SOURCE_ROOT + '/clientlibs/navigationifl/footer-custom/main.ts',
 
 
 }
