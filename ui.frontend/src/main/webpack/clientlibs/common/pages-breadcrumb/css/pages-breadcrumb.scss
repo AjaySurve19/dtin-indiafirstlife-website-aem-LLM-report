@@ -3,9 +3,9 @@
 @import './../../../common/common-style/css/color';
 
 .page-breadcrumb {
-    padding: 16px 0px;
-    padding: 0;
-    padding-top: 7px;
+    // padding: 16px 0px;
+    padding: 24px 0px;
+    // padding-top: 7px;
 
     @include tab {
         padding: 16px 24px;
