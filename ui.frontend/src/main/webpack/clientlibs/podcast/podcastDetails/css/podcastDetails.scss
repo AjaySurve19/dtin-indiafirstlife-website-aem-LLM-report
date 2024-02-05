@@ -15,7 +15,7 @@
   }
 
   .podcast_details-title {
-    margin-bottom: 23.85px;
+    margin-bottom: 16px;
     display: flex;
     gap: 354px;
     align-items: center;
@@ -45,7 +45,7 @@
     display: flex;
     align-items: flex-start;
     gap: 24px;
-    padding-top: 40px;
+    // padding-top: 40px;
 
     @include tab {
       flex-direction: column;
@@ -147,9 +147,9 @@
               p {
                 color: $Aubergine;
                 font-family: $gotham-pro;
-                font-size: ren(14px);
+                font-size: rem(14px);
                 font-weight: map-get($font-weights, regular);
-                line-height: 16px;
+                line-height: 20.72px;
                 letter-spacing: -0.1px;
 
 
@@ -294,11 +294,14 @@
             font-weight: map-get($font-weights, bold);
             line-height: 16px;
             letter-spacing: -0.1px;
+            width: 50px;
+            text-align: center;
 
             @include mobile() {
               font-size: rem(8px);
               line-height: 8.739px;
               letter-spacing: -0.055px;
+              width: 32px;
             }
           }
 

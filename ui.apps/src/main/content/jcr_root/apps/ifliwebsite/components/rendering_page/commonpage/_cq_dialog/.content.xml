@@ -191,6 +191,27 @@
                             </column>
                         </items>
                     </sitemapSeo>
+                    <website_schema
+                        cq:showOnCreate="{Boolean}true"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Website schema"
+                        sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                        overflow="inherit">
+                        <items jcr:primaryType="nt:unstructured">
+                            <column
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <orgschema
+                                        jcr:primaryType="nt:unstructured"
+                                        jcr:title="Website Schema"
+                                        sling:resourceType="granite/ui/components/foundation/form/textarea"
+                                        fieldLabel="orgschema"
+                                        name="./orgschema"/>
+                                </items>
+                            </column>
+                        </items>
+                    </website_schema>
                 </items>
             </tabs>
         </items>

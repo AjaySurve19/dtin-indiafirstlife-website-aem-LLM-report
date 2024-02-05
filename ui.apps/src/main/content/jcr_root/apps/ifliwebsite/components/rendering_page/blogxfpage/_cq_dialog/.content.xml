@@ -50,7 +50,6 @@
                                             jcr:primaryType="nt:unstructured"
                                             cq-msm-lockable="cq:tags"/>
                                     </cattags>
-                                    </tags>
                                     <authorName
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
