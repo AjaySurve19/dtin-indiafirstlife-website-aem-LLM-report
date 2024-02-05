@@ -174,13 +174,13 @@
 
 .years_dropdown_section {
   display: flex;
-  padding: 40px 0 0px;
+  // padding: 40px 0 0px;
   justify-content: space-between;
   align-items: flex-start;
   align-self: stretch;
 
   @include mobile() {
-    padding: 24px 0 0px 0;
+    // padding: 24px 0 0px 0;
   }
 
   .year-dropdown {
