@@ -1,4 +1,5 @@
 import { apipdfDetail } from "./api";
+import { toChangeDateFormate } from "./biz";
 
 var pdfdetails;
 document.addEventListener('DOMContentLoaded', function () {
@@ -49,6 +50,7 @@ function rendercards(event, dropitem) {
             return headingA.localeCompare(headingB);
         })
         //event.target.closest(".input_wrapper").querySelector(".selectedText").innerHTML = event.target.closest(".input_wrapper").querySelector(".input_label").innerHTML;
+        event.target.closest(".input_wrapper").nextElementSibling.querySelector(".selectedText").innerHTML = event.target.closest(".input_wrapper").nextElementSibling.querySelector(".input_label").innerHTML;
         sortRenderdropdown(currentFolder, event.target.closest(".input_wrapper").nextElementSibling);
         for (let i = 0; i < cards.length; i++) {
             let currentdrop = event.target.querySelector("a");
@@ -86,6 +88,7 @@ function rendercards(event, dropitem) {
 /*Cards HTML*/
 export function rendercardsHTML(card) {
     let cardsinnerHTML = '';
+    let publishDate = card.date ? toChangeDateFormate(card.date) : "";
 
     cardsinnerHTML = '<a href="' + card.url + '" class="pdfCard_redirect">' +
         '       <div class="pdfCards">' +
@@ -95,7 +98,7 @@ export function rendercardsHTML(card) {
         '           <div class="pdfCard_date">' +
         '               <img class="avatar" src="' + card.investorImage + '" alt="img">' +
         '               <div class="pdfCard_date-info">' +
-        '                   <span class="date">' + card.date + '</span>' +
+        '                   <span class="date">' + publishDate + '</span>' +
         '                   <span class="uname">' + card.name + '</span>' +
         '               </div>' +
         '           </div>' +
