@@ -146,7 +146,7 @@ const cliArray = [
   {name: 'downloadSurrenderForm',module:'customerService'},
   { name: "iflloader", module: "common" },
   {name: 'footerCustom',module:'navigationifl'},
-
+  {name: 'InsurancekiKitab',module:'InsurancekiKitab'},
 
 ]
 
