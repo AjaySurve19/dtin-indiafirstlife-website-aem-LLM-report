@@ -112,3 +112,20 @@
     </div>
 
 </div>
+<script type="application/ld+json"> 
+    { "@context": "https://schema.org/", 
+      "@type": "PodcastEpisode", 
+      "url": "${currentPage.path @context='scriptComment'}", 
+      "name": "${pageProperties.podcasttitle @context='scriptComment'}", 
+      "datePublished": "${'dd MMM yyy' @ format=pageProperties.podcastdate,context='scriptComment'}", 
+      "description": "${pageProperties.descdata @context='scriptComment'}", 
+      "associatedMedia": { 
+         "@type": "MediaObject", 
+         "contentUrl": "${pageProperties.podcastaudio  @context='scriptComment'}" }, 
+        "partOfSeries": { 
+        "@type": "PodcastSeries", 
+        "name": "${currentPage.parent.title @context='scriptComment'}", 
+        "url":"${currentPage.parent.path @context='scriptComment'}" 
+       } } 
+</script> 
+
