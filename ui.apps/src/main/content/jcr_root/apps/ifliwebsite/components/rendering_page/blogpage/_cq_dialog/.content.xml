@@ -121,8 +121,18 @@
                                     <poddesc
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
-                                        fieldLabel="Description for Podcast"
+                                        fieldLabel="Author Name for Podcast"
                                         name="./poddesc"
+                                        renderReadOnly="{Boolean}true"/>
+                                        <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            allowBulkEdit="{Boolean}true"
+                                            cq-msm-lockable="jcr:description"/>
+                                    <descdata
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
+                                        fieldLabel="Description for Podcast"
+                                        name="./descdata"
                                         renderReadOnly="{Boolean}true"/>
                                         <granite:data
                                             jcr:primaryType="nt:unstructured"
