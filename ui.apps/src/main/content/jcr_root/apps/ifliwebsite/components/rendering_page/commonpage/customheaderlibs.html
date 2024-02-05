@@ -5,6 +5,8 @@
 <!-- <link rel="icon" href="https://www.indiafirstlife.com/o/ifl-portal-theme/images/favicon.ico" type="image/x-icon" />
 <link rel="shortcut icon" href="https://www.indiafirstlife.com/o/ifl-portal-theme/images/favicon.ico"
     type="image/x-icon" /> -->
+
+<!--Meta Tags Start here -->
 <sly data-sly-list.metaTags="${resource.children}">
     <sly data-sly-test="${metaTags.name=='metaTags'}">
         <sly data-sly-list="${metaTags.children}">
@@ -12,6 +14,7 @@
         </sly>
     </sly>
 </sly>
+<!--Meta Tags Ends here -->
 <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Black.woff2" rel="preload"
     type="font/woff2">
 <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Bold.woff2" rel="preload"
@@ -75,4 +78,11 @@
     <input type="hidden" id="pathName" value="${data.pathName}">
   </sly>
   <!-- Analytics Page Data Call End -->
+
+  <sly data-sly-test="${pageProperties.orgschema}">
+    <script type="application/ld+json">${pageProperties.orgschema @context="scriptComment"} </script>
+ </sly>
+ <sly data-sly-test="${!pageProperties.orgschema}">
+    <script type="application/ld+json">${inheritedPageProperties.orgschema @context="scriptComment"} </script>
+ </sly> 
 <sly data-sly-resource="${'contexthub' @ resourceType='granite/contexthub/components/contexthub'}" />
