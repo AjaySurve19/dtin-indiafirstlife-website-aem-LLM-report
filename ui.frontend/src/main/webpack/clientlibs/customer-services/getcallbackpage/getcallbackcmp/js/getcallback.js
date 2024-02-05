@@ -273,7 +273,12 @@ document.addEventListener('DOMContentLoaded', function () {
       var fetchbtn = document.querySelector('.fetch-details-btn');
       fetchbtn.style.backgroundColor = '#DEDCDD';
       fetchbtn.setAttribute('disabled', 'disabled')
-      document.querySelector('.iflloader-section').style.display="block";
+      if(document.querySelector('.iflloader-section')!='')
+      {
+        document.querySelector('.iflloader-section').style.display="block";
+
+      }
+
       
 
 
