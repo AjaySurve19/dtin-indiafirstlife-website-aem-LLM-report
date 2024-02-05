@@ -308,9 +308,12 @@
         </div>
 
         <div class="chart-table">
+            <div class="main-title">
+                <p>NAV History</p>
+            </div>
             <div class="filters-main">
                 <ul class="filters"    >
-                    <li><p>Since Inception</p></li>
+                    <li class="active"><p>Since Inception</p></li>
                     <li><p>5 Years</p></li>
                     <li><p>3 Years</p></li>
                     <li><p>1 Year</p></li>
@@ -319,13 +322,13 @@
                 </ul>
 
                 <ul class="tabs">
-                    <li>
-                        <img class="white" src="" alt="">
+                    <li class="active c-tab" data-tab="graph">
+                        <img class="white" src="/content/dam/ifliwebsite/icons/chart-white.svg" alt="">
                         <img class="gray"  src="" alt="">
                     </li>
-                    <li>
+                    <li class="c-tab" data-tab="table">
                         <img class="white" src="" alt="">
-                        <img class="gray"  src="" alt="">
+                        <img class="gray"  src="/content/dam/ifliwebsite/icons/table-blue.svg" alt="">
                     </li>
                 </ul>
                 <div class="date-wrap">
@@ -347,6 +350,15 @@
         
                         </div>
                     </div>
+                </div>
+            </div>
+            <div class="tabs-data">
+                <div class="chart-data tab-content active" id="graph">
+                    <div id="chart"></div>
+
+                </div>
+                <div class="table tab-content" id="table">
+                    <p>this is table</p>
                 </div>
             </div>
         </div>

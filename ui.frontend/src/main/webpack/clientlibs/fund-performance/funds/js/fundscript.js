@@ -176,3 +176,27 @@ document.addEventListener('DOMContentLoaded', function () {
       }
   });
   
+
+
+
+// chart and tabs js
+$(document).ready(function() {
+    // Initial setup
+    // $(".tab:first").addClass("active");
+    // $(".tab-content:first").addClass("active");
+  
+    // Handle tab clicks
+    $(".c-tab").click(function() {
+      // Remove the 'active' class from all tabs and tab contents
+      $(".c-tab").removeClass("active");
+      $(".tab-content").removeClass("active");
+  
+      // Add the 'active' class to the clicked tab and corresponding tab content
+      var activeTab = $(this).attr("data-tab");
+      $("#" + activeTab).addClass("active");
+      $(this).addClass("active");
+    });
+  });
+  
+
+
