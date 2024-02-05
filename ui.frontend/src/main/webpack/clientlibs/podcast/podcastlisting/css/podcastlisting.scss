@@ -108,7 +108,7 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 24px;
-      justify-content: flex-end;
+      justify-content: flex-start;
 
       @include tab {
         max-width: calc(50% - 12px);

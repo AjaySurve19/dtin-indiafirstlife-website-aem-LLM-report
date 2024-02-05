@@ -58,12 +58,13 @@
                             align-items: center;
                             @include mobile{
                                 flex-direction: column;
-                                gap: 8px;
+                                gap: 16px;
                              
                             }
                             .input-wrapper{
                                 max-width: 237px;
                                     width: 100%;
+                                    position: relative;
                                     @include mobile{
                                         max-width: unset;
                                         width: 100%;
@@ -94,6 +95,13 @@
                                     }
     
         
+                                }
+                                .right-icon-place{
+                                    display: none;
+                                    position: absolute;
+                                    top: 11px;
+                                    right: 10px;
+                                    
                                 }
                                 span{
                                     position: absolute;
@@ -171,6 +179,7 @@
                                     font-size: rem(14px);
                                     line-height: 22.4px;
                                 }
+                              
 
                                 a {
                                     color: #19417A;
@@ -188,7 +197,8 @@
                                     font-size: rem(28px);
                                     font-weight: map-get($font-weights, medium);
                                     line-height: 30.24px;
-                                    margin: 32px 0px;
+                                    margin-bottom: 25px;
+                                 
                                     display: block;
 
                                     @include mobile{
@@ -196,8 +206,11 @@
                                         line-height: 21.6px;
                                     }
                                 }
+                              
+                              
 
                             }
+                           
 
                            
 
