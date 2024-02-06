@@ -98,6 +98,7 @@ const aboutUsComponent = {
   awardsCardComponent: SOURCE_ROOT + '/clientlibs/aboutUs/awardsCardComponent/main.ts',
   whyChooseComponent: SOURCE_ROOT + '/clientlibs/aboutUs/whyChooseComponent/main.ts',
   iconWithText: SOURCE_ROOT + '/clientlibs/aboutUs/iconWithText/main.ts',
+  halfImageHalfContent : SOURCE_ROOT + '/clientlibs/aboutUs/halfImageHalfContent/main.ts',
 }
 
 const podcastComponent = {
