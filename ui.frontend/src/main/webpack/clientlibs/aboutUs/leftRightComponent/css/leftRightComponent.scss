@@ -437,6 +437,13 @@
 
       .right_container {
         flex-basis: 60%;
+        .cmp-container{
+          .para_text{
+            li{
+              list-style-type: unset;
+            }
+          }
+        }
       }
     }
   }
