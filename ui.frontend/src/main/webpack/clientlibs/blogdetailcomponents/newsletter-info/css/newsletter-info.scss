@@ -477,6 +477,7 @@
 
 // Banner Image Shape
 .banner_image_shape {
+    overflow: hidden;
     .cmp-image__picture {
         position: relative;
 
@@ -511,6 +512,7 @@
         }
 
         img {
+            display: block;
             height: 572px;
             border-radius: 48px 48px 48px 170px;
             object-fit: cover;
