@@ -7,7 +7,8 @@
     .cmp-container {
         >.aem-Grid {
             display: flex;
-            @include mobile{
+
+            @include mobile {
                 flex-direction: column;
                 flex-direction: column-reverse;
             }
@@ -15,11 +16,13 @@
             .newsletter-left-section {
                 max-width: 411px;
                 width: 100%;
-                @include mobile{
+
+                @include mobile {
                     max-width: unset;
                     width: 100%;
                 }
-                .cmp-container{
+
+                .cmp-container {
                     position: sticky;
                     top: 108px;
 
@@ -31,14 +34,15 @@
                         padding: 24px;
                         border-radius: 16px;
                         background: #FFEFE4;
-                        @include mobile{
+
+                        @include mobile {
                             margin-top: 24px;
                             max-height: unset;
                             height: auto;
                         }
-    
+
                         .newsinfo-title {
-    
+
                             color: $Aubergine;
                             text-align: center;
                             font-family: $gotham-pro;
@@ -46,29 +50,34 @@
                             font-weight: map-get($font-weights, medium);
                             line-height: 24px;
                             margin-bottom: 24px;
-                            @include mobile{
+
+                            @include mobile {
                                 font-size: 16px;
                                 line-height: 22px;
                             }
                         }
-    
+
                         .input-btn-wrapper {
                             display: flex;
                             gap: 16px;
                             align-items: center;
-                            @include mobile{
+
+                            @include mobile {
                                 flex-direction: column;
                                 gap: 16px;
-                             
+
                             }
-                            .input-wrapper{
+
+                            .input-wrapper {
                                 max-width: 237px;
+                                width: 100%;
+                                position: relative;
+
+                                @include mobile {
+                                    max-width: unset;
                                     width: 100%;
-                                    position: relative;
-                                    @include mobile{
-                                        max-width: unset;
-                                        width: 100%;
-                                    }
+                                }
+
                                 .emailid-input {
                                     padding: 14px 12px;
                                     border-radius: 8px;
@@ -80,11 +89,12 @@
                                     font-weight: map-get($font-weights, medium);
                                     line-height: 16.24px;
                                     letter-spacing: -0.2px;
-                                    @include mobile{
-                                       
+
+                                    @include mobile {
+
                                         width: 100%;
                                     }
-        
+
                                     &::placeholder {
                                         color: var(--Grays-Gray-500, #898587);
                                         font-family: $gotham-pro;
@@ -93,23 +103,25 @@
                                         line-height: 16.24px;
                                         letter-spacing: -0.2px;
                                     }
-    
-        
+
+
                                 }
-                                .right-icon-place{
+
+                                .right-icon-place {
                                     display: none;
                                     position: absolute;
                                     top: 11px;
                                     right: 10px;
-                                    
+
                                 }
-                                span{
+
+                                span {
                                     position: absolute;
                                 }
                             }
-    
-                          
-    
+
+
+
                             .subscribe-btn {
                                 max-width: 118px;
                                 width: 100%;
@@ -123,20 +135,22 @@
                                 font-size: rem(14px);
                                 font-weight: map-get($font-weights, medium);
                                 line-height: 16.24px;
-                                @include mobile{
+
+                                @include mobile {
                                     max-width: unset;
                                     width: 100%;
                                 }
-    
+
                             }
                         }
-                        .validatespan{
+
+                        .validatespan {
                             color: green;
                         }
                     }
                 }
 
-              
+
 
             }
 
@@ -144,7 +158,8 @@
                 margin-left: 23px;
                 max-width: 864px;
                 width: 100%;
-                @include mobile{
+
+                @include mobile {
                     max-width: unset;
                     width: 100%;
                     margin-left: 0px;
@@ -159,8 +174,9 @@
                                 font-size: rem(32px);
                                 font-weight: map-get($font-weights, medium);
                                 line-height: 34.56px;
-                                margin-bottom:32px;
-                                @include mobile{
+                                margin-bottom: 32px;
+
+                                @include mobile {
                                     font-size: rem(24px);
                                     line-height: 25.92px;
                                 }
@@ -175,22 +191,25 @@
                                 line-height: 25.6px;
                                 font-size: rem(16px);
                                 margin-bottom: 25px;
-                                @include mobile{
+
+                                @include mobile {
                                     font-size: rem(14px);
                                     line-height: 22.4px;
                                 }
-                              
+
 
                                 a {
                                     color: #19417A;
                                     text-decoration-line: underline;
                                     cursor: pointer;
-                                    @include mobile{
+
+                                    @include mobile {
                                         font-size: rem(14px);
                                         line-height: 22.4px;
                                     }
 
                                 }
+
                                 b {
                                     color: #221F20;
                                     font-family: $gotham-pro;
@@ -198,72 +217,132 @@
                                     font-weight: map-get($font-weights, medium);
                                     line-height: 30.24px;
                                     margin-bottom: 25px;
-                                 
+
                                     display: block;
 
-                                    @include mobile{
+                                    @include mobile {
                                         font-size: rem(20px);
                                         line-height: 21.6px;
                                     }
                                 }
-                              
-                              
+
+
 
                             }
-                           
 
-                           
+
+
 
                             ul {
                                 padding-left: 24px;
+
                                 li {
-                                   
+
                                     color: #221F20;
                                     font-family: "Gotham Pro";
                                     font-weight: map-get($font-weights, regular);
                                     line-height: 25.6px;
                                     font-size: rem(16px);
                                     list-style-type: disc;
-                                    @include mobile{
+
+                                    @include mobile {
                                         font-size: rem(14px);
                                         line-height: 22.4px;
                                     }
-                                    &::marker{
+
+                                    &::marker {
                                         margin-left: 10px;
                                     }
                                 }
                             }
-                            h3{
+
+                            h3 {
                                 color: #221F20;
                                 font-family: $gotham-pro;
                                 font-size: rem(18px);
                                 font-weight: map-get($font-weights, medium);
                                 line-height: 24px;
-                                @include mobile{
+
+                                @include mobile {
                                     font-size: 16px;
                                     line-height: 22px;
                                 }
                             }
 
                         }
-                    }
-                    .custom-image-with-picture{
-                        .cmp-image{
-                            .cmp-image__picture{
-                                img{
-                                    max-width: 846px;
-                                    width: 100%;
-                                    margin: 32px 0px 40px 0px;
-                                    @include mobile{
 
+                        .tax-rate-table {
+                            border-radius: 24px;
+                            border: 2px solid #19417A;
+                            overflow: hidden;
+                            margin-bottom: 25px;
+                            @include mobile{
+                                min-width: 600px;
+                                overflow: unset;
+                                overflow-x: auto;
+                            }
+                            table {
+                                tbody {
+
+                                    tr {
+
+                                       
+
+                                        border-radius: 24px;
+                                        border-bottom: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #1C2945);
+                                        &:first-child {
+                                            background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                            border-radius: 24px;
+                                            border: none;
+                                            p{
+                                                color: #fff;
+                                                text-align: center;
+                                            }
+                                            td{
+                                              
+                                            }
+                                        }
+
+                                        td{
+                                            margin-left: 4px;
+                                            margin-right: 4px;
+                                            vertical-align: middle;
+                                            padding: 24px 16px;  
+                                            border: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #1C2945);
+                                            @include mobile{
+                                             
+                                            }
+                                            p{
+                                                margin: 0px;
+                                                &:first-child{
+                                                    
+                                                }
+                                            }
+
+                                        }
                                     }
                                 }
                             }
                         }
                     }
-                    .rightbold-text{
-                        .cmp-text{
-                            p{
+
+                    .custom-blog-bannerbg {
+                        .cmp-image {
+                            .cmp-image__picture {
+                                img {
+                                    max-width: 846px;
+                                    width: 100%;
+                                    margin: 32px 0px 40px 0px;
+
+                                    @include mobile {}
+                                }
+                            }
+                        }
+                    }
+
+                    .rightbold-text {
+                        .cmp-text {
+                            p {
                                 padding-left: 40px;
                                 border-left: 4px solid #221F20;
                                 color: var(--Grays-Black, #221F20);
@@ -271,7 +350,8 @@
                                 font-size: rem(20px);
                                 font-weight: map-get($font-weights, medium);
                                 line-height: 41.2px;
-                                @include mobile{
+
+                                @include mobile {
                                     font-size: rem(16px);
                                     line-height: 25.6px;
                                     padding-left: 24px;
@@ -279,23 +359,27 @@
                             }
                         }
                     }
-                    .typesoftax-section{
-                        .cmp-container{
-                           
-                            >.aem-Grid{
-                                .tax-section{
-                                    .cmp-container{
+
+                    .typesoftax-section {
+                        .cmp-container {
+
+                            >.aem-Grid {
+                                .tax-section {
+                                    .cmp-container {
                                         display: flex;
                                         gap: 24px;
                                         padding: 40px 24px;
-                                        @include mobile{
+
+                                        @include mobile {
                                             flex-direction: column;
                                         }
-                                        .left-content{
+
+                                        .left-content {
                                             max-width: 387px;
                                             width: 100%;
-                                            .cmp-text{
-                                                h2{
+
+                                            .cmp-text {
+                                                h2 {
                                                     margin: 0px;
                                                     margin-bottom: 24px;
                                                     color: var(--Grays-Black, #221F20);
@@ -303,67 +387,77 @@
                                                     font-size: rem(32px);
                                                     font-weight: map-get($font-weights, medium);
                                                     line-height: 34.56px;
-                                                    @include mobile{
+
+                                                    @include mobile {
                                                         font-size: rem(24);
                                                         line-height: 25.92px;
                                                     }
                                                 }
-                                                p{
+
+                                                p {
                                                     margin: 0px;
                                                 }
                                             }
 
 
                                         }
-                                        .right-content{
+
+                                        .right-content {
                                             max-width: 387px;
                                             width: 100%;
-                                            .cmp-text{
 
-                                                .directtax-text{
+                                            .cmp-text {
+
+                                                .directtax-text {
                                                     margin: 21px 0px;
                                                     color: var(--Grays-Black, #221F20);
                                                     font-family: $gotham-pro;
                                                     font-size: rem(20px);
                                                     font-weight: map-get($font-weights, medium);
-                                                    line-height: 23.2px; 
+                                                    line-height: 23.2px;
                                                     letter-spacing: -0.2px;
-                                                    @include mobile{
+
+                                                    @include mobile {
                                                         font-size: rem(14px);
                                                         line-height: 16.14px;
 
                                                     }
                                                 }
-                                                .tax-para{
+
+                                                .tax-para {
                                                     margin: 0px;
                                                     padding-bottom: 24px;
-                                                    &:last-child{
+
+                                                    &:last-child {
                                                         padding: 0px;
                                                     }
-                                                   
+
                                                 }
-                                                .indirecttax-text{
+
+                                                .indirecttax-text {
                                                     margin-top: 45px;
                                                     margin-bottom: 21px;
                                                     color: var(--Grays-Black, #221F20);
                                                     font-family: $gotham-pro;
                                                     font-size: rem(20px);
                                                     font-weight: map-get($font-weights, medium);
-                                                    line-height: 23.2px; 
+                                                    line-height: 23.2px;
                                                     letter-spacing: -0.2px;
-                                                    @include mobile{
+
+                                                    @include mobile {
                                                         font-size: rem(14px);
                                                         line-height: 16.14px;
                                                         margin-top: 24px;
                                                         margin-bottom: 24px;
 
                                                     }
-                                                 
+
 
                                                 }
-                                                .horizontal-line{
+
+                                                .horizontal-line {
                                                     border-bottom: 1px solid var(--Grays-Gray-100, #DEDCDD);
-                                                   
+
                                                     height: 1px;
                                                 }
                                             }
