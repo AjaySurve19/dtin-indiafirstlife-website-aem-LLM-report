@@ -6,7 +6,7 @@
     width: 100%;
 
     .sub-blog-section {
-        padding: 40px 0px;
+        padding-bottom: 40px;
         border-bottom: 1px solid #C8C6C7;
         display: flex;
         gap: 40px;
@@ -14,7 +14,7 @@
         @include mobile {
             flex-direction: column;
             gap: 24px;
-            padding: 24px 0px;
+            padding-bottom: 24px;
         }
 
         .banner-left-sec {
