@@ -148,6 +148,7 @@ const cliArray = [
   {name: 'footerCustom',module:'navigationifl'},
   {name: 'halfImageHalfContent',module:'aboutus'},
 
+  {name: 'InsurancekiKitab',module:'InsurancekiKitab'},
 
 ]
 
