@@ -36,7 +36,7 @@
 }
 
 .header_desktop {
-    background-color: #FFFFFF;
+    background-color: $primary-white;
     z-index: 15;
 
     @include tab() {
@@ -73,7 +73,7 @@
             .white-btn {
                 a {
                     border: 0.4px solid #B3B0B1;
-                    color: #221F20;
+                    color: $Aubergine;
                 }
             }
 
@@ -107,6 +107,10 @@
                 cursor: pointer;
             }
 
+            .search-image {
+                cursor: pointer;
+            }
+
         }
 
         // desktop click humburger start 
@@ -134,7 +138,7 @@
                 left: 1052px;
                 padding: 32px 16px 32px 16px;
                 gap: 24px;
-                background: #FFFFFF;
+                background: $primary-white;
                 display: flex;
                 flex-direction: column;
                 gap: 24px;
@@ -154,7 +158,7 @@
                 }
 
                 h3 {
-                    color: #221F20;
+                    color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(20px);
                     font-weight: map-get($font-weights, medium);
@@ -203,12 +207,12 @@
                             cursor: pointer;
                             &.active {
                                 font-weight: 500;
-                            }
-                            &.active .drop-plus{
-                                display: none;
-                            }
-                            &.active .drop-minus{
-                                display: block;
+                                .drop-plus{
+                                    display: none;
+                                }
+                                .drop-minus{
+                                    display: block;
+                                }
                             }
                         }
                         .deskhumb-drop-suboption-div {
@@ -278,7 +282,7 @@
 
                         a {
                             cursor: pointer;
-                            color: #221F20;
+                            color: $Aubergine;
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-style: normal;
@@ -313,7 +317,7 @@
                     padding-bottom: 8px;
 
                     p {
-                        color: #221F20;
+                        color: $Aubergine;
                         font-family: $gotham-pro;
                         font-size: rem(14px);
                         font-style: normal;
@@ -369,7 +373,7 @@
                             margin-bottom: 8px;
 
                             a {
-                                color: var(--Grays-Black, #221F20);
+                                color: var(--Grays-Black, $Aubergine);
                                 font-family: $gotham-pro;
                                 font-size: rem(14px);
                                 font-style: normal;
@@ -387,7 +391,7 @@
                                 margin-bottom: 16px;
 
                                 a {
-                                    color: var(--Grays-Black, #221F20);
+                                    color: $Aubergine;
                                     font-family: $gotham-pro;
                                     font-size: rem(14px);
                                     font-style: normal;
@@ -398,7 +402,7 @@
 
                             li {
                                 a {
-                                    color: var(--Grays-Black, #221F20);
+                                    color: $Aubergine;
                                     font-family: $gotham-pro;
                                     font-size: rem(14px);
                                     font-style: normal;
@@ -496,7 +500,7 @@
                             margin-bottom: 16px;
 
                             a {
-                                color: var(--Grays-Black, #221F20);
+                                color: $Aubergine;
                                 font-family: $gotham-pro;
                                 font-size: rem(14px);
                                 font-style: normal;
@@ -514,7 +518,7 @@
                                 margin-bottom: 8px;
 
                                 a {
-                                    color: var(--Grays-Black, #221F20);
+                                    color: $Aubergine;
                                     font-family: $gotham-pro;
                                     font-size: rem(14px);
                                     font-style: normal;
@@ -525,7 +529,7 @@
 
                             li {
                                 a {
-                                    color: var(--Grays-Black, #221F20);
+                                    color: $Aubergine;
                                     font-family: $gotham-pro;
                                     font-size: rem(14px);
                                     font-style: normal;
@@ -719,9 +723,9 @@
             }
             .notification_div-notif_content {
                 .notif_content-heading {
-                    color:  #221F20;
-                    font-family: "Gotham Pro";
-                    font-size: 14px;
+                    color:  $Aubergine;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
                     font-weight: 500;
                     line-height: 16.24px;
                     letter-spacing: -0.2px;
@@ -733,17 +737,17 @@
                     gap: 8px;
                     span {
                         color: #898587;
-                        font-family: "Gotham Pro";
-                        font-size: 12px;
+                        font-family: $gotham-pro;
+                        font-size: rem(12px);
                         font-weight: 400;
                         line-height: 16px;
                         letter-spacing: -0.1px;
                     }
                 }
                 .notif_content-description {
-                    color: #221F20;
-                    font-family: "Gotham Pro";
-                    font-size: 12px;
+                    color: $Aubergine;
+                    font-family: $gotham-pro;
+                    font-size: rem(12px);
                     font-weight: 400;
                     line-height: 16px;
                     letter-spacing: -0.1px;
@@ -754,12 +758,224 @@
     }
 }
 
+// Search
+.search-search_wrapper {
+    position: fixed;
+    background: $primary-white;
+    z-index: 999;
+    top: 0;
+    width: 100%;
+    left: 0;
+    box-shadow: 0px -10px 20px 0px;
+
+    >img {
+        display: block;
+    }
+
+    .search_wrapper-search_input_div {
+        display: flex;
+        align-items: center;
+        padding: 28px 64px;
+        border-bottom: 1px solid #9E9A9B;
+        max-width: 1440px;
+        margin: 0 auto;
+
+        @include tab {
+            padding: 18px 15px 20px;
+            border-bottom: 1px solid #D9E8FB;
+        }
+
+        .search_input_div-icon {
+            border-right: 1px solid #615D5F;
+            padding-right: 16px;
+            margin-right: 10px;
+        }
+
+        input {
+            font-size: rem(16px);
+            max-width: 800px;
+            width: 100%;
+            margin-right: 10px;
+
+            &::placeholder {
+                color: #9E9A9B;
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: 400;
+                line-height: 25.6px;
+                letter-spacing: -0.3px;
+            }
+        }
+
+        .search_input_div-close {
+            margin-left: auto;
+            cursor: pointer;
+        }
+    }
+
+    .search_wrapper-search_result_div {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 24px 64px 60px 102px;
+        max-width: 1440px;
+        margin: 0 auto;
+
+        @include tab {
+            padding: 24px 16px;
+        }
+
+        .search_result_div-default {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            
+            @include tab {
+                flex-direction: column;
+                justify-content: flex-start;
+                gap: 30px;
+                overflow-y: auto;
+                height: calc(100vh - 110px);
+            }
+
+            &.dsp-none {
+                display: none;
+            }
+
+            .search_result_div-popular_searches_div {
+                display: flex;
+
+                .popular_searches_div-popular_searches {
+                    .popular_searches-search_items {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 16px;
+                    }
+
+                    h3 {
+                        color: $Aubergine;
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: 500;
+                        line-height: 16.24px;
+                        letter-spacing: -0.2px;
+                        margin-bottom: 24px;
+                    }
+
+                    p {
+                        color: $Aubergine;
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: 400;
+                        line-height: 19.6px;
+                        letter-spacing: -0.2px;
+                        position: relative;
+                        width: max-content;
+                        cursor: pointer;
+
+                        &:hover {
+                            text-decoration: underline;
+
+                            &::before {
+                                content: url('/content/dam/ifliwebsite/icons/right-arrow-icon.svg');
+                                display: block;
+                                position: absolute;
+                                right: -16px;
+                                top: 2px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .search_result_div-popular_image_div {
+            display: flex;
+            gap: 15px;
+
+            @include tab {
+                flex-direction: column;
+            }
+
+            .popular_image_div-popular_image {
+                position: relative;
+                border-radius: 48px;
+                background: linear-gradient(180deg, rgba(0, 0, 0, 0.00) 0%, rgba(0, 0, 0, 0.60) 100%);
+                height: 174px;
+                @include tab {
+                    height: 124px;
+                    border-radius: 24px;
+                }
+
+                img {
+                    border-radius: 48px;
+                    width: 249px;
+                    height: 174px;
+                    @include tab {
+                        width: 100%;
+                        height: 124px;
+                        object-fit: cover;
+                        border-radius: 24px;
+                    }
+                }
+
+                span {
+                    color: #FFF;
+                    font-family: $gotham-pro;
+                    font-size: rem(20px);
+                    font-weight: 400;
+                    line-height: 23.2px;
+                    position: absolute;
+                    left: 31px;
+                    bottom: 31px;
+                    right: 31px;
+                    @include tab {
+                        font-size: rem(16px);
+                        left: 21px;
+                        bottom: 13px;
+                    }
+                }
+            }
+        }
+
+        .search_result_div-no_results {
+            padding: 116px 19px 100px;
+            @include tab {
+                padding: 22px 8px;
+                height: calc(100vh - 110px);
+            }
+
+            .no_results-heading {
+                color: $Aubergine;
+                font-family: $gotham-pro;
+                font-size: rem(40px);
+                font-weight: 500;
+                line-height: 46.4px;
+                margin-bottom: 24px;
+                @include tab {
+                    font-size: rem(20px);
+                }
+            }
+
+            .no_results-description {
+                color: #4D4B4C;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: 400;
+                line-height: 19.6px;
+                letter-spacing: -0.2px;
+            }
+        }
+    }
+}
+
+
 .header_mobile {
     display: none;
 
     @include tab {
         display: block;
-        background-color: #FFFFFF;
+        background-color: $primary-white;
         z-index: 15;
 
         .menu_sec {
@@ -787,7 +1003,7 @@
                 justify-content: center;
 
                 li {
-                    color: #221F20;
+                    color: $Aubergine;
                     text-align: center;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
@@ -882,7 +1098,7 @@
         display: inline-block;
 
         p {
-            color: #221F20;
+            color: $Aubergine;
             text-align: center;
             font-family: $gotham-pro;
             font-size: rem(14px);
@@ -907,7 +1123,7 @@
 
         li {
             a {
-                color: #221F20;
+                color: $Aubergine;
             }
 
             text-align: center;
@@ -1053,20 +1269,36 @@
         height: calc(100vh - 56px);
         overflow-y: auto;
         h3 {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
             color: $Aubergine;
             font-family: $gotham-pro;
             font-size: rem(20px);
             font-weight: map-get($font-weights, medium);
             line-height: 21.6px;
             margin-bottom: 32px;
+            &.active{
+                img[src="/content/dam/ifliwebsite/header/plus.svg"]{
+                    display: none;
+                }
+                img[src="/content/dam/ifliwebsite/header/minus.svg"]{
+                    display: block;
+                }
+            }
         }
     }
     .menu-main_plans {
         display: flex;
         flex-direction: column;
-        gap: 26px;
+        gap: 32px;
         max-height: calc(100vh - 56px);
         overflow-y: auto;
+        margin-top: 32px;
+        &.dsp-none {
+            display: none;
+        }
         &::-webkit-scrollbar-thumb {
             background: #F26E10 !important;
             border-radius: 50px;
@@ -1094,7 +1326,7 @@
             }
         }
         li a{
-            color: #221F20;
+            color: $Aubergine;
             font-family: $gotham-pro;
             font-size: rem(16px);
             font-weight: map-get($font-weights, regular);
@@ -1113,20 +1345,72 @@
         top: 0;
         height: 100vh;
         .menu-main_plans {
-            padding: 40px 16px 16px;
+            padding: 8px 16px 16px;
+            .view-more {
+                display: flex;
+                gap: 8px;
+                a {
+                    color: #19417A;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    line-height: 19.6px;
+                    letter-spacing: -0.2px;
+                }
+            }
         }
     }
     .menu-main_redirection-plans {
         display: flex;
         flex-direction: column;
         gap: 42px;
-        margin-top: 51px;
-        li {
-            a {
+        > li {
+            > a {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                color: #221F20;
+                gap: 10px;
+                color: $Aubergine;
+                font-family: $gotham-pro;
+                font-size: rem(20px);
+                font-weight: 500;
+                line-height: 21.6px;
+                &.active {
+                    img[src="/content/dam/ifliwebsite/header/plus.svg"]{
+                        display: none;
+                    }
+                    img[src="/content/dam/ifliwebsite/header/minus.svg"]{
+                        display: block;
+                    }
+                }
+            }
+            &.show-new {
+                >a span {
+                    position: relative;
+                    &::after {
+                        content: "New";
+                        display: block;
+                        width: max-content;
+                        padding: 2px 8px;
+                        color: #FFEFE4;
+                        font-family: $gotham-pro;
+                        font-size: rem(12px);
+                        line-height: 13.92px;
+                        border-radius: 24px;
+                        background: linear-gradient(126deg, #E16E38 -5.23%, #DA3832 117.52%);
+                        position: absolute;
+                        right: -50px;
+                        bottom: 2px;
+                    }
+                }
+            }
+        }
+        
+         .menu-main_plans {
+            >a {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(20px);
                 font-weight: map-get($font-weights, medium);
@@ -1163,7 +1447,7 @@
             align-items: center;
             justify-content: space-between;
             span {
-                color: #221F20;
+                color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(20px);
                 font-weight: map-get($font-weights, medium);
@@ -1179,7 +1463,33 @@
             top: 0;
             height: 100vh;
             .menu-main_plans {
-                padding: 40px 16px 16px;
+                > li {
+                    padding: 0px 16px;
+                }
+                .menu-main_plans-name {
+                    &.active {
+                        font-weight: bold;
+                        img[src="/content/dam/ifliwebsite/header/plus.svg"] {
+                            display: none;
+                        }
+                
+                        img[src="/content/dam/ifliwebsite/header/minus.svg"] {
+                            display: block;
+                        }
+                    }
+                }
+                .more-submenu_list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 15px;
+                    margin-top: 20px;
+                    a {
+                        font-size: rem(14px);
+                    }
+                    &.dsp-none {
+                        display: none;
+                    }
+                }
             }
         }
     }
@@ -1189,7 +1499,7 @@
         gap: 16px;
         margin-top: 48px;
         span {
-            color: #221F20;
+            color: $Aubergine;
             font-family: $gotham-pro;
             font-size: rem(14px);
             font-weight: map-get($font-weights, medium);
@@ -1253,12 +1563,3 @@
         }
     }
 }
-
-/* .header_relative {
-    position: relative;
-}
-
-.header_fixed {
-    position: fixed;
-    width: 100%;
-} */
