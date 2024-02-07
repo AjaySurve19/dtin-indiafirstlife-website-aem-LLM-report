@@ -1,15 +1,12 @@
 <div class="podcast_details-wrapper box-container">
 
     <div class="podcast_details-title">
-        <h2>${pageProperties.podcastepisode}</h2>
-        <div class="share-link" data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}">
+        <div class="podcast-episode__wrap">
+            <h2>${pageProperties.podcastepisode}</h2>
+            <div class="share-link" data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}">
+            </div>
         </div>
-    </div>
-
-
-
-    <div class="podcast_details-flex">
-        <div class="podcast_details-leftContainer">
+        <div class="podcast-title__wrap">
             <div class="podcast_titleDesc">
                 <p class="podcast_title">${pageProperties.podcasttitle}</p>
             </div>
@@ -18,6 +15,13 @@
                 <li class="info-list">•  ${'dd MMM yyy' @ format=pageProperties.podcastdate } </li>
                 <li class="info-list">• 397 Views</li>
             </ul>
+        </div>
+    </div>
+
+
+
+    <div class="podcast_details-flex">
+        <div class="podcast_details-leftContainer">
             <sly
                 data-sly-resource="${'podcast' @resourceType='/apps/ifliwebsite/components/container',decorationTagName='div'}">
             </sly>
