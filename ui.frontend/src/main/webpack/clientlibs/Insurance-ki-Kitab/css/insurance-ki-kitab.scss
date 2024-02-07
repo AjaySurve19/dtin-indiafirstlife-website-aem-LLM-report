@@ -1,0 +1,83 @@
+@import '../../common/common-style/css/color';
+@import '../../common/common-style/css/responsive';
+@import '../../common/common-style/css/fonts';
+
+.insurance-ki-kitab-container {
+    >.cmp-container {
+        display: flex;
+        align-items: center;
+        // gap: 157px;
+        justify-content: space-between;
+
+        .insurance-ki-kitab-image {
+            width: 100%;
+            max-width: 712px;
+
+            .cmp-image {
+                .cmp-image__picture {
+                    img {
+                        width: 100%;
+                    }
+                }
+            }
+        }
+
+        .insurance-ki-kitab-teaser-wpt {
+            width: 100%;
+            max-width: 411px;
+
+            .cmp-teaser {
+                width: 100%;
+                display: flex;
+                flex-direction: column-reverse;
+                align-items: flex-start;
+                gap: 24px;
+
+                .cmp-teaser__content {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 16px;
+                    align-self: stretch;
+
+                    .cmp-teaser__title {
+                        color: var(--IFL-Dark-blue, #00427E);
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-weight: 400;
+                        line-height: 25.6px;
+                        letter-spacing: -0.3px;
+                    }
+
+                    .cmp-teaser__description {
+                        p {
+                            a {
+                                display: flex;
+                                height: 48px;
+                                padding: 0px 24px;
+                                justify-content: center;
+                                align-items: center;
+                                border-radius: 100px;
+                                background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                color: var(--Flowkit-White, #FFF);
+                                font-family: "Gotham Pro";
+                                font-size: 16px;
+                                font-style: normal;
+                                font-weight: 400;
+                                line-height: 18.56px;
+                            }
+                        }
+                    }
+                }
+
+                .cmp-teaser__picture-wrap {
+                    .cmp-teaser__picture {
+                        img {
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

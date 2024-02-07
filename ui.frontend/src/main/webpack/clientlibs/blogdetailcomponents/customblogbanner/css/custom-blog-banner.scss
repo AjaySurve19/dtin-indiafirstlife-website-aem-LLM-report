@@ -6,20 +6,22 @@
     width: 100%;
 
     .sub-blog-section {
-        padding: 40px 0px;
+        padding-bottom: 40px;
         border-bottom: 1px solid #C8C6C7;
         display: flex;
         gap: 40px;
-        @include mobile{
+
+        @include mobile {
             flex-direction: column;
             gap: 24px;
-            padding: 24px 0px;
+            padding-bottom: 24px;
         }
 
         .banner-left-sec {
             max-width: 620px;
             width: 100%;
-            @include mobile{
+
+            @include mobile {
                 max-width: unset;
                 width: 100%;
             }
@@ -42,8 +44,9 @@
                 display: flex;
                 gap: 8px;
                 margin: 32px 0px;
-                @include mobile{
-                    margin: 24px 0px;   
+
+                @include mobile {
+                    margin: 24px 0px;
                 }
 
                 .banner-option {
@@ -76,25 +79,27 @@
                 display: flex;
                 gap: 16px;
                 align-items: center;
-                .share-link__wrapper{
-                    .share-link__button{
-                       
-                    }
+
+                .share-link__wrapper {
+                    .share-link__button {}
                 }
 
                 .list-wrapper {
                     display: flex;
                     gap: 5px;
-                    @include mobile{
+
+                    @include mobile {
                         gap: 0px;
                     }
+
                     .listofli {
                         color: $Eclipse;
                         font-family: $gotham-pro;
                         font-size: rem(14px);
                         font-weight: map-get($font-weights, regular);
                         line-height: 22.4px;
-                        @include mobile{
+
+                        @include mobile {
                             line-height: 20px;
                         }
                     }
@@ -106,7 +111,8 @@
         .banner-right-sec {
             max-width: 620px;
             width: 100%;
-            @include mobile{
+
+            @include mobile {
                 max-width: unset;
                 width: 100%;
             }
@@ -118,9 +124,10 @@
                 font-weight: map-get($font-weights, regular);
                 line-height: 25.6px;
                 letter-spacing: -0.3px;
-                @include mobile{
+
+                @include mobile {
                     font-size: rem(14px);
-                    line-height:  20.72px;
+                    line-height: 20.72px;
                 }
 
             }
@@ -129,22 +136,27 @@
 
 
 }
-.custom-blog-bannerbg{
-   margin: 40px 0px;
- 
-    @include mobile{
-       margin: 24px 0px;
-       
+
+
+
+
+.custom-image-with-picture {
+    margin: 40px 0px;
+
+    @include mobile {
+        margin: 24px 0px;
+
     }
-    .cmp-image{
-        .cmp-image__picture{
-            img{
+
+    .cmp-image {
+        .cmp-image__picture {
+            img {
                 max-width: 1280px;
                 width: 100%;
 
 
 
-                @include mobile{
+                @include mobile {
                     margin-bottom: 24px;
                     // max-width: unset;
                     // min-width: 343px;

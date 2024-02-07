@@ -30,6 +30,23 @@
 
             @include mobile {
                 padding: 32px 0px;
+                cursor: pointer;
+
+                .footer-heading::after {
+                    content: "";
+                    color: #fff;
+                    width: 24px;
+                    height: 24px;
+                    position: absolute;
+                    background: url('/content/dam/ifliwebsite/icons/white-plus-icons.svg') no-repeat;
+                    background-size: cover;
+                    right: 0px;
+                    top: 0px;
+                }
+
+                .footer-heading.active::after {
+                    background: url('/content/dam/ifliwebsite/icons/negative-white-icons.svg');
+                }
             }
 
             .footer-heading {
@@ -37,53 +54,28 @@
                 padding-bottom: 48px;
 
                 @include mobile {
+                    position: relative;
                     padding-bottom: 32px;
                     border-bottom: solid 1px var(--Brand-Light-Blue-Light-Blue-200, #A1CBF1);
-
-                    // border: solid 1px var(--Brand-Light-Blue-Light-Blue-200, #A1CBF1);
-                    .fot-little::after {
-                        color: #fff;
-                        content: "+";
-                        font-family: Gotham Pro, sans-serif;
-                        font-size: 20px;
-                        height: 15px;
-                        position: absolute;
-                        right: 0px;
-                        top: 0px;
-                        width: 15px;
-                    }
+                    cursor: pointer;
                 }
 
                 .fot-little {
-                    position: relative;
                     color: var(--Grays-White, #FFF);
                     font-family: $gotham-pro;
                     font-size: rem(20px);
                     font-weight: map-get($font-weights, medium);
                     line-height: 23.2px;
-
-                    // @include mobile {
-                    //     display: none;
-                    // }
-
-
                 }
 
-                // .fot-little2 {
-                //     display: none;
-
-                //     @include mobile {
-                //         display: flex;
-                //         position: relative;
-                //         color: var(--Grays-White, #FFF);
-                //         font-family: $gotham-pro;
-                //         font-size: rem(20px);
-                //         font-weight: map-get($font-weights, medium);
-                //         line-height: 23.2px;
-                //     }
-                // }
-
             }
+
+            // .footer-lv2 .row:last-child .col-sm-3:last-child {
+
+            //     @include mobile {
+            //         border: none;
+            //     }
+            // }
 
             .footer-top,
             .footer-lv1,
@@ -96,6 +88,29 @@
 
                 @include mobile {
                     gap: 0;
+                }
+
+                .fot-products {
+                    width: 100%;
+
+                    .accordion-content {
+
+                        @include mobile {
+                            display: none;
+                            overflow: hidden;
+                            transition: max-height 0.3s ease-out;
+                        }
+                    }
+
+                    .footer-lv1 {
+                        .row {
+                            .col-sm-3 {
+                                .fhd::after {
+                                    content: none;
+                                }
+                            }
+                        }
+                    }
                 }
 
                 .row {
@@ -130,18 +145,23 @@
                         @include mobile {
                             max-width: initial;
                             padding: 32px 0;
-                            border-bottom: solid 1px var(--Brand-Light-Blue-Light-Blue-200, #A1CBF1);
+                            gap: 0;
+                            // border-bottom: solid 1px var(--Brand-Light-Blue-Light-Blue-200, #A1CBF1);
 
                             .fhd::after {
+                                content: "";
                                 color: #fff;
-                                content: "+";
-                                font-family: Gotham Pro, sans-serif;
-                                font-size: 20px;
-                                height: 15px;
+                                width: 24px;
+                                height: 24px;
                                 position: absolute;
+                                background: url('/content/dam/ifliwebsite/icons/white-plus-icons.svg') no-repeat;
+                                background-size: cover;
                                 right: 0px;
-                                top: 0px;
-                                width: 15px;
+                                top: -4px;
+                            }
+
+                            .fhd.active::after {
+                                background: url('/content/dam/ifliwebsite/icons/negative-white-icons.svg');
                             }
                         }
 
@@ -160,10 +180,11 @@
 
 
                             @include mobile {
-                                font-size: rem(20px);
-                                font-weight: map-get($font-weights, medium);
-                                line-height: 21.6px;
+                                // font-size: rem(16px);
+                                // font-weight: map-get($font-weights, medium);
+                                // line-height: 18.56px;
                                 padding: 0;
+                                cursor: pointer;
                             }
                         }
 
@@ -189,6 +210,7 @@
 
                                     @include mobile {
                                         width: 100%;
+                                        max-width: initial;
                                     }
 
                                     li {
@@ -217,23 +239,26 @@
                                 display: none;
                             }
                         }
+                    }
+                }
+            }
 
-                        // .row-content.show {
-                        //     max-height: 500px;
-                        // }
-                        .active,
-                        .acrdn:hover {
-                            font-size: rem(22px);
+            .footer-lv2 {
+                .row {
+                    .col-sm-3 {
+                        @include mobile {
+                            border-bottom: solid 1px var(--Brand-Light-Blue-Light-Blue-200, #A1CBF1);
                         }
                     }
                 }
             }
 
-            // .Products {
-            //     @include mobile {
-            //         display: none;
-            //     }
-            // }
+            .footer-lv2 .row:last-child .col-sm-3:last-child {
+                @include mobile {
+                    border: none;
+                }
+            }
+
         }
     }
 }

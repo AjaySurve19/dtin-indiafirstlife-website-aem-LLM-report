@@ -1,94 +1,191 @@
-// document.addEventListener('DOMContentLoaded', function () {
-//     const rowContents = document.querySelectorAll('.row-content');
+// document.addEventListener("DOMContentLoaded", function () {
+//   const accordionHeaders = document.querySelectorAll(".accordion-header");
 
-//     rowContents.forEach((content) => {
-//         content.addEventListener('click', function () {
-//             content.classList.toggle('show');
+//   accordionHeaders.forEach((header, index) => {
+//     header.addEventListener("click", function () {
+//       toggleAccordion(this);
+//     });
+
+//     // Open the second accordion by default, and close the first accordion only on mobile view
+//     if (index === 0) {
+//       const content = header.nextElementSibling;
+//       content.style.display = "none";
+//       header.classList.remove("active"); // Remove the active class
+//     } else if (index === 1) {
+//       const content = header.nextElementSibling;
+//       content.style.display = "block";
+//       header.classList.add("active"); // Add the active class
+//     }
+//   });
+
+//   var acc = document.querySelectorAll(".acrdn");
+
+//   acc.forEach(function (item) {
+//     item.addEventListener("click", function () {
+//       acc.forEach(function (innerItem) {
+//         if (innerItem !== item) {
+//           innerItem.classList.remove("active");
+//           var panel = innerItem.nextElementSibling;
+//           panel.style.display = "none";
+//         }
+//       });
+
+//       item.classList.toggle("active");
+//       var panel = item.nextElementSibling;
+//       panel.style.display = panel.style.display === "block" ? "none" : "block";
+//     });
+//   });
+
+//   function toggleAccordion(element) {
+//     const content = element.nextElementSibling;
+
+//     // Toggle the 'show' class to hide or show content
+//     content.style.display =
+//       content.style.display === "none" || content.style.display === ""
+//         ? "block"
+//         : "none";
+
+//     // Toggle the 'active' class
+//     element.classList.toggle("active");
+
+//     // Close other open accordions
+//     const allAccordions = document.querySelectorAll(".accordion-content");
+//     allAccordions.forEach((accordion) => {
+//       if (accordion !== content && accordion.style.display !== "none") {
+//         accordion.style.display = "none";
+//       }
+//     });
+//   }
+// });
+
+// document.addEventListener("DOMContentLoaded", function () {
+//     const accordionHeaders = document.querySelectorAll(".accordion-header");
+
+//     accordionHeaders.forEach((header, index) => {
+//         header.addEventListener("click", function () {
+//             toggleAccordion(this);
+//         });
+
+//         // Open the second accordion by default, and close the first accordion only on mobile view
+//         if (index === 0 && isMobileView()) {
+//             const content = header.nextElementSibling;
+//             content.style.display = "none";
+//             header.classList.remove("active"); // Remove the active class
+//         } else if (index === 1 && isMobileView()) {
+//             const content = header.nextElementSibling;
+//             content.style.display = "block";
+//             header.classList.add("active"); // Add the active class
+//         }
+//     });
+
+//     var acc = document.querySelectorAll(".acrdn");
+
+//     acc.forEach(function (item) {
+//         item.addEventListener("click", function () {
+//             acc.forEach(function (innerItem) {
+//                 if (innerItem !== item) {
+//                     innerItem.classList.remove("active");
+//                     var panel = innerItem.nextElementSibling;
+//                     panel.style.display = "none";
+//                 }
+//             });
+
+//             item.classList.toggle("active");
+//             var panel = item.nextElementSibling;
+//             panel.style.display = panel.style.display === "block" ? "none" : "block";
 //         });
 //     });
-// });
 
-var acc = document.getElementsByClassName("acrdn");
-var i;
+//     function toggleAccordion(element) {
+//         const content = element.nextElementSibling;
 
-for (i = 0; i < acc.length; i++) {
-  acc[i].addEventListener("click", function () {
-    this.classList.toggle("active");
-    var panel = this.nextElementSibling;
-    if (panel.style.display === "block") {
-      panel.style.display = "none";
-    } else {
-      panel.style.display = "block";
-    }
-  });
-}
+//         // Toggle the 'show' class to hide or show content
+//         content.style.display =
+//             content.style.display === "none" || content.style.display === ""
+//                 ? "block"
+//                 : "none";
 
-var prolv = document.getElementsByClassName("life-insu");
-var i;
+//         // Toggle the 'active' class
+//         element.classList.toggle("active");
 
-for (i = 0; i < prolv.length; i++) {
-  prolv[i].addEventListener("click", function () {
-    this.classList.toggle("active");
-    var Products = this.nextElementSibling;
-    if (Products.style.display === "block") {
-      Products.style.display = "none";
-    } else {
-      Products.style.display = "block";
-    }
-  });
-}
-
-// document.addEventListener('DOMContentLoaded', function () {
-//     const categories = [
-//         {
-//             title: 'Terms Insurance',
-//             plans: [
-//                 'Life Plan Online',
-//                 'Guaranteed Protection Plan Online',
-//                 'Saral Jeevan Bima Plan',
-//                 '1 Crore Term Plan',
-//                 '2 Crore Term Plan',
-//                 '5 Crore Term Plan',
-//                 '75 Crore Term Plan',
-//                 '50 Crore Term Plan'
-//             ]
-//         },
-//         // Add more categories as needed
-//     ];
-
-//     function createAccordionItem(title, plans) {
-//         const accordionItem = document.createElement('li');
-//         const accordionTitle = document.createElement('a');
-//         accordionTitle.setAttribute('data-analytics', 'footer');
-//         accordionTitle.href = '#';
-//         accordionTitle.textContent = title;
-//         accordionItem.appendChild(accordionTitle);
-
-//         if (plans.length > 0) {
-//             const planList = document.createElement('ul');
-//             plans.forEach(plan => {
-//                 const planItem = document.createElement('li');
-//                 const planLink = document.createElement('a');
-//                 planLink.setAttribute('data-analytics', 'footer');
-//                 planLink.href = '#';
-//                 planLink.textContent = plan;
-//                 planItem.appendChild(planLink);
-//                 planList.appendChild(planItem);
-//             });
-//             accordionItem.appendChild(planList);
-//         }
-
-//         return accordionItem;
-//     }
-
-//     function renderCategories() {
-//         const termsInsuranceList = document.getElementById('termsInsuranceList');
-
-//         categories.forEach(category => {
-//             const accordionItem = createAccordionItem(category.title, category.plans);
-//             termsInsuranceList.appendChild(accordionItem);
+//         // Close other open accordions
+//         const allAccordions = document.querySelectorAll(".accordion-content");
+//         allAccordions.forEach((accordion) => {
+//             if (accordion !== content && accordion.style.display !== "none") {
+//                 accordion.style.display = "none";
+//             }
 //         });
 //     }
 
-//     renderCategories();
+//     function isMobileView() {
+//         return window.innerWidth <= 768; // Adjust the breakpoint as needed
+//     }
 // });
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    // Check if the current view is mobile
+    if (isMobileView()) {
+        const accordionHeaders = document.querySelectorAll(".accordion-header");
+
+        accordionHeaders.forEach((header, index) => {
+            header.addEventListener("click", function () {
+                toggleAccordion(this);
+            });
+
+            // Open the second accordion by default, and close the first accordion only on mobile view
+            if (index === 0) {
+                const content = header.nextElementSibling;
+                content.style.display = "none";
+                header.classList.remove("active"); // Remove the active class
+            } else if (index === 1) {
+                const content = header.nextElementSibling;
+                content.style.display = "block";
+                header.classList.add("active"); // Add the active class
+            }
+        });
+
+        var acc = document.querySelectorAll(".acrdn");
+
+        acc.forEach(function (item) {
+            item.addEventListener("click", function () {
+                acc.forEach(function (innerItem) {
+                    if (innerItem !== item && innerItem.classList.contains("active")) {
+                        innerItem.classList.remove("active");
+                        var panel = innerItem.nextElementSibling;
+                        panel.style.display = "none";
+                    }
+                });
+
+                item.classList.toggle("active");
+                var panel = item.nextElementSibling;
+                panel.style.display = panel.style.display === "block" ? "none" : "block";
+            });
+        });
+    }
+
+    function toggleAccordion(element) {
+        const content = element.nextElementSibling;
+
+        // Toggle the 'show' class to hide or show content
+        content.style.display =
+            content.style.display === "none" || content.style.display === ""
+                ? "block"
+                : "none";
+
+        // Toggle the 'active' class
+        element.classList.toggle("active");
+
+        // Close other open accordions
+        const allAccordions = document.querySelectorAll(".accordion-content");
+        allAccordions.forEach((accordion) => {
+            if (accordion !== content && accordion.style.display !== "none") {
+                accordion.style.display = "none";
+            }
+        });
+    }
+
+    function isMobileView() {
+        return window.innerWidth <= 768; // Adjust the breakpoint as needed
+    }
+});

@@ -73,6 +73,7 @@ const commonComponents = {
   downloadSurrenderForm: SOURCE_ROOT + '/clientlibs/customer-service/download-surrender-form/main.ts',
   iflloader: SOURCE_ROOT + '/clientlibs/common/components/clientlib-iflloader/main.ts',
   footerCustom: SOURCE_ROOT + '/clientlibs/navigationifl/footer-custom/main.ts',
+  InsurancekiKitab: SOURCE_ROOT + '/clientlibs/Insurance-ki-Kitab/main.ts',
 
 
 }
@@ -98,6 +99,7 @@ const aboutUsComponent = {
   awardsCardComponent: SOURCE_ROOT + '/clientlibs/aboutUs/awardsCardComponent/main.ts',
   whyChooseComponent: SOURCE_ROOT + '/clientlibs/aboutUs/whyChooseComponent/main.ts',
   iconWithText: SOURCE_ROOT + '/clientlibs/aboutUs/iconWithText/main.ts',
+  halfImageHalfContent : SOURCE_ROOT + '/clientlibs/aboutUs/halfImageHalfContent/main.ts',
 }
 
 const podcastComponent = {

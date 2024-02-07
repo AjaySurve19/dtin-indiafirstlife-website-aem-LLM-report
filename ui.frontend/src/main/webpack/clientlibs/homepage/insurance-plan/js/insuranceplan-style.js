@@ -49,32 +49,32 @@ $(document).ready(function () {
                 }
             ]
         });
-        // $('.insurance-container .cmp-container').slick({
-        //     responsive: [
-        //         {
-        //             breakpoint: 1024,
-        //             settings: {
-        //                 dots: true,
-        //                 infinite: false,
-        //                 speed: 300,
-        //                 slidesToShow: 2,
-        //                 arrows: false,
-        //                 slidesToScroll: 1
-        //             }
-        //         },
-        //         {
-        //             breakpoint: 768,
-        //             settings: {
-        //                 dots: true,
-        //                 infinite: false,
-        //                 speed: 300,
-        //                 slidesToShow: 1.02,
-        //                 arrows: false,
-        //                 slidesToScroll: 1
-        //             }
-        //         }
-        //     ]
-        // });
+        $('.insurance-container .cmp-container').slick({
+            responsive: [
+                {
+                    breakpoint: 1024,
+                    settings: {
+                        dots: true,
+                        infinite: false,
+                        speed: 300,
+                        slidesToShow: 2,
+                        arrows: false,
+                        slidesToScroll: 1
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        dots: true,
+                        infinite: false,
+                        speed: 300,
+                        slidesToShow: 1.02,
+                        arrows: false,
+                        slidesToScroll: 1
+                    }
+                }
+            ]
+        });
         
     }
 });
