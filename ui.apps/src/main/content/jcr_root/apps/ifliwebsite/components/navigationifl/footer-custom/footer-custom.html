@@ -16,18 +16,27 @@
                                             <sly data-sly-list.variabletwo="${variable.children}">
                                                 <div class="col-sm-3">
                                                     <!-- <p class="fhd">Terms Insurance</p> -->
-                                                    <p class="fhd">${variabletwo.subheading}</p>
+                                                    <p class="fhd"> <a data-sly-test="${variabletwo.urlsubheading}"
+                                                        data-sly-attribute.href="${variabletwo.urlsubheading}${variabletwo.externallink1?'':'.html'}"
+                                                            data-sly-attribute.target="${variabletwo.externallink1?'_blank':''}">${variabletwo.subheading}</a>
+                                                            <sly data-sly-test="${!variabletwo.urlsubheading}">${variabletwo.subheading} </sly>
+                                                    </p>
+
                                                     <div class="row-content">
                                                         <div class="col">
                                                             <ul>
-                                                                <sly data-sly-list.variable="${variabletwo.listChildren}">
-                                                                    <sly data-sly-test="${variable.name == 'listmultifield'}">
-                                                                        <sly data-sly-list.variablethree="${variable.children}">
+                                                                <sly
+                                                                    data-sly-list.variable="${variabletwo.listChildren}">
+                                                                    <sly
+                                                                        data-sly-test="${variable.name == 'listmultifield'}">
+                                                                        <sly
+                                                                            data-sly-list.variablethree="${variable.children}">
                                                                             <li>
                                                                                 <a data-sly-test="${variablethree.anchortext}"
-                                                                                    href="${variablethree.anchortext}">${variablethree.listtext}</a>
+                                                                                    href="${variablethree.anchortext}${variablethree.externallink?'':'.html'}"
+                                                                                    data-sly-attribute.target="${variablethree.externallink?'_blank':''}">${variablethree.listtext}</a>
                                                                             </li>
-                                                                           
+
                                                                         </sly>
                                                                     </sly>
                                                                 </sly>
@@ -57,7 +66,14 @@
                                 <sly data-sly-test="${variable.name == 'submultifield'}">
                                     <sly data-sly-list.variabletwo="${variable.children}">
                                         <div class="col-sm-3">
-                                            <p class="fhd acrdn">${variabletwo.subheading}</p>
+                                            <!-- <p class="fhd acrdn">${variabletwo.subheading}</p> -->
+
+                                            <p class="fhd"> <a data-sly-test="${variabletwo.urlsubheading}"
+                                                data-sly-attribute.href="${variabletwo.urlsubheading}${variabletwo.externallink1?'':'.html'}"
+                                                    data-sly-attribute.target="${variabletwo.externallink1?'_blank':''}">${variabletwo.subheading}</a>
+                                                    <sly data-sly-test="${!variabletwo.urlsubheading}">${variabletwo.subheading} </sly>
+                                            </p>
+
                                             <div class="row-content panel">
                                                 <div class="col">
                                                     <ul>
@@ -65,8 +81,11 @@
                                                             <sly data-sly-test="${variable.name == 'listmultifield'}">
                                                                 <sly data-sly-list.variablethree="${variable.children}">
                                                                     <li>
+                                                                        <!-- <a class="gotaquery-name ${cardmulsec.showUnderLine ? 'underline' : '' }" href="${cardmulsec.contactdescriptionlink}" target="_blank">${cardmulsec.contactdescription @context='html'}</a>  -->
+
                                                                         <a data-sly-test="${variablethree.anchortext}"
-                                                                            href="${variablethree.anchortext}">${variablethree.listtext}</a>
+                                                                            href="${variablethree.anchortext}${variablethree.externallink?'':'.html'}"
+                                                                            data-sly-attribute.target="${variablethree.externallink?'_blank':''}">${variablethree.listtext}</a>
                                                                     </li>
 
                                                                 </sly>
