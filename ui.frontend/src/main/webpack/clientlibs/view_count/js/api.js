@@ -11,9 +11,15 @@ function callcountapi(){
     }
     let apiUrl = apiConfig.viewCount;
     callPostAPI(apiUrl, requestJson).then(function (resp) {
-       console.log(resp)
+        //console.log(resp)
+        var views = resp.responseJson.result.count;
+        if (document.querySelectorAll(".podcast-info .info-list") != null) {
+            document.querySelectorAll(".podcast-info .info-list")[2].innerHTML = "• " + views + " Views";
+        } else if (document.querySelectorAll(".custom-blog-banner .list-wrapper .listofli") != null) {
+            document.querySelectorAll(".custom-blog-banner .list-wrapper .listofli")[2].innerHTML = "• " + views + " Views";
+        }
     })
 }
-document.addEventListener('DOMContentLoaded', function () { 
+window.addEventListener('load',function()  { 
     callcountapi();  
 })
