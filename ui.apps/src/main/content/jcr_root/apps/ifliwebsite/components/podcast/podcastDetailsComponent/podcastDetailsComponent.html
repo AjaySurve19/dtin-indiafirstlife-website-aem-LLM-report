@@ -13,7 +13,7 @@
             <ul class="podcast-info">   
                 <li class="info-list">${pageProperties.poddesc}</li>
                 <li class="info-list">•  ${'dd MMM yyy' @ format=pageProperties.podcastdate } </li>
-                <li class="info-list" data-sly-test="${pageProperties.viewcount}">• ${pageProperties.viewcount} Views</li>
+                <li class="info-list"><sly data-sly-test="${pageProperties.viewcount}">• ${pageProperties.viewcount} Views</sly></li>
             </ul>
         </div>
     </div>
@@ -105,7 +105,7 @@
                                 <div class="podcast_card-content">
                                     <span class="podcast_id">${podcastdata['podcastepisode']}</span>
                                     <p class="podcast_title">${podcastdata['podcasttitle']}</p>
-                                    <p class="podcast_desc">${podcastdata['poddesc']} • ${podcastdata['podcastdate']} • 397 Views</p>
+                                    <p class="podcast_desc">${podcastdata['poddesc']} • ${podcastdata['podcastdate']} • ${podcastdata['viewcount']} Views</p>
                                 </div>
                             </a>
                         </sly>
@@ -133,3 +133,4 @@
        } } 
 </script> 
 
+<input type="hidden" id="viewpagecountApi" value="${currentPage.path}">
