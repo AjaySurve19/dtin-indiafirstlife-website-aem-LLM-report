@@ -147,8 +147,9 @@ const cliArray = [
   { name: "iflloader", module: "common" },
   {name: 'footerCustom',module:'navigationifl'},
   {name: 'halfImageHalfContent',module:'aboutus'},
-
-  {name: 'InsurancekiKitab',module:'InsurancekiKitab'},
+  {name: 'InsurancekiKitabcomp',module:'InsuranceKiKitab'},
+  {name: 'indexpage',module:'InsuranceKiKitab'},
+  {name: 'accidentaldeathbenefit',module:'InsuranceKiKitab'},
 
 ]
 
