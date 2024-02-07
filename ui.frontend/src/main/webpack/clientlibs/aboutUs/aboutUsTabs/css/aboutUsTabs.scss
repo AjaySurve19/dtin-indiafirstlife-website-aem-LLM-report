@@ -229,4 +229,51 @@
       }
     }
   }
+  &.about-us-orange-tabs{
+    // margin-bottom: 8px;
+    
+    @include mobile{
+      // margin-bottom: 2px;
+    }
+    .cmp-tabs{
+      width: 100%;
+      .cmp-tabs__tablist{
+        align-items: flex-start;
+        background: var(--Grays-White,#fff);
+        display: flex;
+        padding: 24px 0 8px 0;
+        flex-wrap: wrap;
+        list-style: none;
+        @include mobile{
+          // padding: 16px 0;
+          border-bottom:1px solid #DEDCDD;
+          margin-bottom: 40px;
+        }
+        .cmp-tabs__tab {
+          background: var(--Grays-White,#fff);
+          border-radius: 8px 8px 1px 1px;
+          color: #221f20;
+          display: flex;
+          font-family: $gotham-pro;
+          font-size: rem(16px);
+          font-weight: map-get($font-weights, regular);
+          justify-content: center;
+          line-height: 18px;
+          padding: 17px 24px 16px;
+          @include mobile{
+            font-size: rem(14px);
+            padding: 16px 20px;
+          }
+          &.cmp-tabs__tab--active{
+            background: #FFEFE4;;
+            font-weight: map-get($font-weights, medium);
+            position: relative;
+            left: 0;
+            border-radius: 8px 8px 1px 1px;
+            border-bottom: 3px solid orange;
+          }
+        }
+      }
+    }
+  }
 }
