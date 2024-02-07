@@ -28,7 +28,7 @@
 
     @include mobile {
       flex-direction: column-reverse;
-      gap: 32px;
+      gap: 24px;
     }
 
     .learnoview-txt-wrapper {
@@ -268,6 +268,9 @@
             width: 100%;
             display: flex;
             justify-content: flex-end;
+            @include mobile{
+              
+            }
           }
 
           .cmp-image {
@@ -297,6 +300,12 @@
                 min-height: 208px;
               }
             }
+          }
+        }
+        .mobile-img-none{
+          @include mobile{
+
+            display: none;
           }
         }
 

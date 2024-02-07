@@ -53,8 +53,8 @@
 
             .card-data {
                 width: calc((100% - 48px) / 3);
-                
-                @include tab{
+
+                @include tab {
                     width: 48%;
                 }
 
@@ -75,6 +75,7 @@
                     border: 1px solid #DEDCDD;
                     background: $primary-white;
                     min-height: 206px;
+                    height: 100%;
                     gap: 24px;
 
                     @include tab {

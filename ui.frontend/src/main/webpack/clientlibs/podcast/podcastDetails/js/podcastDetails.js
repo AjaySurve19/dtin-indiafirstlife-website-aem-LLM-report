@@ -18,7 +18,7 @@ var currentlyDragged = null;
 let handleMethod = null;
 
 function handleMouseMove(event) {
-    if (event.target.getAttribute("data-direction")=="horizontal") {
+    if (event.currentTarget.getAttribute("data-direction")=="horizontal") {
         if (currentlyDragged) {
             updateSlider(event);
         }
@@ -26,7 +26,7 @@ function handleMouseMove(event) {
 }
 
 function handleMouseUp(event) {
-    if (event.target.getAttribute("data-direction")=="horizontal") {
+    if (event.currentTarget.getAttribute("data-direction")=="horizontal") {
         if (currentlyDragged) {
             currentlyDragged = null;
             window.removeEventListener('mousemove', handleMouseMove, false);
@@ -44,14 +44,15 @@ function handleMouseUp(event) {
 }
 
 
-//window.addEventListener('mouseup', handleMouseUp, false);
+sliders.addEventListener('mouseup', handleMouseUp, false);
 
-// window.addEventListener('mousedown', function (event) {
-//     if (!isDraggable(event.target)) return false;
+sliders.addEventListener('mousedown', function (event) {
+    if (!isDraggable(event.target)) return false;
 
-//     currentlyDragged = event.target;
-//     window.addEventListener('mousemove', handleMouseMove, false);
-// });
+    currentlyDragged = event.target;
+    sliders.addEventListener('mousemove', handleMouseMove, false);
+
+});
 
 playpauseBtn.addEventListener('click', togglePlay);
 player.addEventListener('timeupdate', updateProgress);
@@ -116,9 +117,11 @@ volumeBtn.addEventListener('click', function()  {
 volumeBtn.addEventListener("dblclick", function () {   
     if (player.muted == false) {
         player.muted = true;
+        player.volume=1;
         updateVolumeDisplay();
     } else { 
         player.muted = false;
+        player.volume = 0.1;
         updateVolumeDisplay();
     }
            
@@ -156,6 +159,12 @@ function updateVolumeDisplay() {
         volumeProgress.style.height = '0%'; // You may want to set this to the last known volume before muting
         volumeBtn.querySelector(".mute").style.display = 'block';
         volumeBtn.querySelector(".unmute").style.display = 'none';
+        if(player.volume!=1){
+            volumeProgress.style.height = player.volume * 100 + '%';
+            player.muted = false;
+            volumeBtn.querySelector(".mute").style.display = 'none';
+        volumeBtn.querySelector(".unmute").style.display = 'block';
+        }
     } else {
         // Audio is not muted, display volume level
         volumeProgress.style.height = player.volume * 100 + '%';
@@ -164,8 +173,11 @@ function updateVolumeDisplay() {
     }
     if (parseInt(volumeProgress.style.height) < 6) { 
         //volumeProgress.style.height = '0%'; // You may want to set this to the last known volume before muting
-        volumeBtn.querySelector(".mute").style.display = 'block';
-        volumeBtn.querySelector(".unmute").style.display = 'none';
+        if (player.muted == false) {
+            player.muted = true;
+            volumeBtn.querySelector(".mute").style.display = 'block';
+            volumeBtn.querySelector(".unmute").style.display = 'none';
+        }
     }
 }
 
@@ -391,19 +403,24 @@ document.addEventListener('DOMContentLoaded', function () {
       var originalText = paragraphElement ? paragraphElement.innerText : '';
       // Set your desired word count limit
       // Initialize content based on word count
-      truncateContent(originalText,paragraphElement);
-  
-      // Set data-original-text attribute when the page loads
-      readButton.setAttribute("data-original-text", readButton.innerText);
-      // Append the button HTML to the paragraph
-      paragraphElement.appendChild(paragraph.querySelector(".read-more-button .cmp-button").cloneNode(true));
-  
-      // Remove the button from the original location
-      paragraph.querySelector(".read-more-button .read-function").innerHTML = '';
-      // Add click event listener to the button
-      paragraphElement.querySelector(".cmp-button__text").addEventListener("click", function (event) {
-        toggleReadMore(event);
-      });
+      if(originalText.split(" ").length > wordCountLimit){
+        truncateContent(originalText,paragraphElement);
+    
+        // Set data-original-text attribute when the page loads
+        readButton.setAttribute("data-original-text", readButton.innerText);
+        // Append the button HTML to the paragraph
+        paragraphElement.appendChild(paragraph.querySelector(".read-more-button .cmp-button").cloneNode(true));
+    
+        // Remove the button from the original location
+        paragraph.querySelector(".read-more-button .read-function").innerHTML = '';
+        // Add click event listener to the button
+        paragraphElement.querySelector(".cmp-button__text").addEventListener("click", function (event) {
+            toggleReadMore(event);
+        });
+    }
+    else{
+        document.querySelector(".read-more-button .read-function").style.display = "none";
+    }
     })
   
   
