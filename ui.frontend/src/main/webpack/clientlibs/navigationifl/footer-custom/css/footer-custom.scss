@@ -186,6 +186,13 @@
                                 padding: 0;
                                 cursor: pointer;
                             }
+                            a{  color: var(--Grays-White, #FFF);
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 18.56px;
+
+                            }
                         }
 
                         .row-content {
