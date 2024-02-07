@@ -334,9 +334,10 @@
                 align-items: stretch !important;
                 padding-bottom: 2px;
                 margin: unset;
-                .slick-slide{
+
+                .slick-slide {
                     height: auto !important;
-                  }
+                }
             }
 
             .cards {
@@ -513,7 +514,7 @@
                     width: 32%;
 
                     @include mobile {
-                        margin-right:16px;
+                        margin-right: 16px;
                     }
 
                     .prod-img {
@@ -632,12 +633,13 @@
                         }
                     }
                 }
+
                 .slick-dots {
                     display: flex;
                     // gap: 16px;
                     justify-content: center;
                     bottom: -46px;
-    
+
                     li {
                         button {
                             &::before {
@@ -650,7 +652,7 @@
                             }
                         }
                     }
-    
+
                     li.slick-active {
                         button {
                             &::before {
@@ -663,8 +665,8 @@
                             }
                         }
                     }
-    
-    
+
+
                 }
             }
         }
@@ -760,9 +762,10 @@
                     border-radius: 12px;
                     background: $un-blue;
                     margin-right: 16px;
+                    height: 44px;
 
                     li {
-                        padding: 12px 20px;
+                        padding: 9px 20px;
                         cursor: pointer;
                     }
 
@@ -786,6 +789,7 @@
                     border-radius: 12px;
                     background: $un-blue;
                     gap: 8px;
+                    margin-right: 32px;
 
                     li {
                         cursor: pointer;
@@ -819,14 +823,45 @@
 
                 .date-wrap {
                     display: flex;
+                    gap: 16px;
 
-                    .frm-date {}
+                    label {
+                        color:$Aubergine;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights , regular );
+                        line-height: 19.6px;
+                        letter-spacing: -0.2px;
+                        margin-bottom: 8px;
+                        display: block;
+                    }
 
-                    .to-date {}
+                    .calender-wrapper {
+                        .calender-input {
+                            padding: 13px 16px;
+                            border-radius: 8px;
+                            border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                            background: var(--Grays-White, #FFF);
+                            font-size: 14px;
+                            font-style: normal;
+                            font-weight: 400;
+                            line-height: 16.24px;
+                            letter-spacing: -0.2px;
+                            height: 44px;
+                            // &::placeholder{
+
+                            // }
+
+                        }
+                    }
+
+
+
+
                 }
             }
 
             .tabs-data {
+               
                 .chart-data {
                     @media screen and (max-width: 769px) {
                         width: 343px;
