@@ -54,9 +54,24 @@
                                                                 fieldDescription="Footer sub Main Heading"
                                                                 fieldLabel="Footer  sub Main Heading"
                                                                 name="./subheading" />
+                                                            <Urlforsubheading
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                fieldDescription="Url for subheading"
+                                                                fieldLabel="Url for subheading"
+                                                                name="./urlsubheading" />
+                                                            <checkexternallink1
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                composite="{Boolean}true"
+                                                                fieldDescription="check if link is external"
+                                                                name="./externallink1"
+                                                                text="Check if link is external"
+                                                                value="{Boolean}true" />
 
-                                                                <!-- 3rd level multifield start -->
-                                                                <listmultifield
+
+                                                            <!-- 3rd level multifield start -->
+                                                            <listmultifield
                                                                 jcr:primaryType="nt:unstructured"
                                                                 jcr:title="Footer List Multifield"
                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
@@ -65,26 +80,35 @@
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
                                                                     name="./listmultifield">
-                                                                    <items jcr:primaryType="nt:unstructured">
+                                                                    <items
+                                                                        jcr:primaryType="nt:unstructured">
                                                                         <column
                                                                             jcr:primaryType="nt:unstructured"
                                                                             sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                            <items jcr:primaryType="nt:unstructured">
+                                                                            <items
+                                                                                jcr:primaryType="nt:unstructured">
                                                                                 <listtext
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                     fieldDescription="List Text"
                                                                                     fieldLabel="List Text"
-                                                                                    name="./listtext"/>
-                                                                                    <anchortext
+                                                                                    name="./listtext" />
+                                                                                <anchortext
                                                                                     jcr:primaryType="nt:unstructured"
-                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                                    fieldDescription="Anchor Text"
-                                                                                    fieldLabel="Anchor Text"
-                                                                                    name="./anchortext"/>
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                    fieldDescription="Enter Url for the page"
+                                                                                    fieldLabel="Enter Url for the page"
+                                                                                    name="./anchortext" />
+                                                                                <checkexternallink
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                    composite="{Boolean}true"
+                                                                                    fieldDescription="check if link is external"
+                                                                                    name="./externallink"
+                                                                                    text="Check if link is external"
+                                                                                    value="{Boolean}true" />
 
-                        
-                                        
+
                                                                             </items>
                                                                         </column>
                                                                     </items>
