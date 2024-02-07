@@ -48,7 +48,19 @@ function searchButtonClickEvent() {
             }else{
                 callPodcastSearchAPI();
             }
-            
+            if (window.matchMedia("(max-width: 767px)").matches) {
+                if (document.querySelector('#podcastcards') != null) {
+                    $('html, body').animate({
+                        'scrollTop': ($("#podcastcards").offset().top - 100)
+                    }, 500);
+                }
+            } else {
+                if (document.querySelector('#podcastcards') != null) {
+                    $('html, body').animate({
+                        'scrollTop': ($("#podcastcards").offset().top - 400)
+                    }, 500);
+                }
+            }
         });
     }
 }
