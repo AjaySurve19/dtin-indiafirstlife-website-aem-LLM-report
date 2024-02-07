@@ -3,211 +3,86 @@
         <sly data-sly-list.variable="${resource.listChildren}">
             <sly data-sly-test="${variable.name == 'mainmultifield'}">
                 <sly data-sly-list.variableone="${variable.children}">
-
                     <div class="fot-products">
-                        <div class="footer-heading accordion-header">
+                        <div class="footer-heading accordion-header" data-sly-test="${variableone.footermainheading}">
                             <!-- <p class="fot-little">Life Insurance Products</p> -->
                             <p class="fot-little">${variableone.footermainheading}</p>
                         </div>
-                        <div class="footer-lv1 accordion-content">
-
-                            <div class="row">
-                                <sly data-sly-list.variable="${variableone.listChildren}">
-                                    <sly data-sly-test="${variable.name == 'submultifield'}">
-                                        <sly data-sly-list.variabletwo="${variable.children}">
-
-                                            <div class="col-sm-3">
-                                                <!-- <p class="fhd">Terms Insurance</p> -->
-                                                <p class="fhd">${variabletwo.subheading}</p>
-
-
-                                                <div class="row-content">
-                                                    <sly data-sly-list.variable="${variabletwo.listChildren}">
-                                                        <sly data-sly-test="${variable.name == 'listmultifield'}">
-                                                            <sly data-sly-list.variablethree="${variable.children}">
-                                                                <div class="col">
-                                                                    <ul>
-                                                                        <!-- <li><a data-analytics="footer" href="#">Life Plan Online</a>
-                                                            </li> -->
-                                                                        <li><a data-analytics="footer"
-                                                                                href="#">${variablethree.listtext}</a>
-                                                                        </li>
-
-                                                                    </ul>
-                                                                </div>
-
-                                                            </sly>
-                                                        </sly>
-                                                    </sly>
-
+                        <sly data-sly-test="${variableone.footermainheading}">
+                            <div class="footer-lv1 accordion-content">
+                                <div class="row">
+                                    <sly data-sly-list.variable="${variableone.listChildren}">
+                                        <sly data-sly-test="${variable.name == 'submultifield'}">
+                                            <sly data-sly-list.variabletwo="${variable.children}">
+                                                <div class="col-sm-3">
+                                                    <!-- <p class="fhd">Terms Insurance</p> -->
+                                                    <p class="fhd">${variabletwo.subheading}</p>
+                                                    <div class="row-content">
+                                                        <div class="col">
+                                                            <ul>
+                                                                <sly data-sly-list.variable="${variabletwo.listChildren}">
+                                                                    <sly data-sly-test="${variable.name == 'listmultifield'}">
+                                                                        <sly data-sly-list.variablethree="${variable.children}">
+                                                                            <li>
+                                                                                <a data-sly-test="${variablethree.anchortext}"
+                                                                                    href="${variablethree.anchortext}">${variablethree.listtext}</a>
+                                                                            </li>
+                                                                           
+                                                                        </sly>
+                                                                    </sly>
+                                                                </sly>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                            </div>
+                                            </sly>
                                         </sly>
                                     </sly>
-                                </sly>
-
+                                </div>
                             </div>
-
+                        </sly>
+                    </div>
                 </sly>
             </sly>
         </sly>
     </div>
 
+    <sly data-sly-list.variable="${resource.listChildren}">
+        <sly data-sly-test="${variable.name == 'mainmultifield'}">
+            <sly data-sly-list.variableone="${variable.children}">
+                <sly data-sly-test="${!variableone.footermainheading}">
+                    <div class="footer-lv2">
+                        <div class="row">
+                            <sly data-sly-list.variable="${variableone.listChildren}">
+                                <sly data-sly-test="${variable.name == 'submultifield'}">
+                                    <sly data-sly-list.variabletwo="${variable.children}">
+                                        <div class="col-sm-3">
+                                            <p class="fhd acrdn">${variabletwo.subheading}</p>
+                                            <div class="row-content panel">
+                                                <div class="col">
+                                                    <ul>
+                                                        <sly data-sly-list.variable="${variabletwo.listChildren}">
+                                                            <sly data-sly-test="${variable.name == 'listmultifield'}">
+                                                                <sly data-sly-list.variablethree="${variable.children}">
+                                                                    <li>
+                                                                        <a data-sly-test="${variablethree.anchortext}"
+                                                                            href="${variablethree.anchortext}">${variablethree.listtext}</a>
+                                                                    </li>
 
-
-
-    <div class="footer-lv2">
-        <div class="row">
-            <div class="col-sm-3">
-                <p class="fhd acrdn">Group & Corporate Life Insurance Plans</p>
-                <div class="row-content panel">
-                    <div class="col">
-                        <ul>
-                            <li><a data-analytics="footer" href="#">Life Plan Online</a></li>
-                            <li><a data-analytics="footer" href="#">Guaranteed Protection Plan Online</a></li>
-                            <li><a data-analytics="footer" href="#">Saral Jeevan Bima Plan</a></li>
-                            <li><a data-analytics="footer" href="#">1 Crore Term Plan</a></li>
-                            <li><a data-analytics="footer" href="#">2 Crore Term Plan</a></li>
-                            <li><a data-analytics="footer" href="#">5 Crore Term Plan</a></li>
-                            <li><a data-analytics="footer" href="#">75 Crore Term Plan</a></li>
-                            <li><a data-analytics="footer" href="#">50 Crore Term Plan</a></li>
-                        </ul>
+                                                                </sly>
+                                                            </sly>
+                                                        </sly>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </sly>
+                                </sly>
+                            </sly>
+                        </div>
                     </div>
-                </div>
-            </div>
-            <div class="col-sm-3">
-                <p class="fhd acrdn">Tools & Calculators</p>
-                <div class="row-content panel">
-                    <div class="col">
-                        <ul>
-                            <li><a data-analytics="footer" href="#">Guarantee of Life Dreams Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Life Fortune Plus Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Guaranteed Income Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Mahajeevan Plus Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Cashback Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Mahajeevan Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Simple Benefit Plan</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="col-sm-3">
-                <p class="fhd acrdn">Company</p>
-                <div class="row-content panel">
-                    <div class="col">
-                        <ul>
-                            <li><a data-analytics="footer" href="#">Radiance Smart Invest Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Wealth Maximizer Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Money Balance Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Smart Saving Plan</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="col-sm-3">
-                <p class="fhd acrdn">Riders</p>
-                <div class="row-content panel">
-                    <div class="col">
-                        <ul>
-                            <li><a data-analytics="footer" href="#">Guarantee of Life Dreams Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Guaranteed Income Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Guaranteed Benefit Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Guaranteed Single Premium Plan</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-sm-3">
-                <p class="fhd acrdn">Important Information</p>
-                <div class="row-content panel">
-                    <div class="col">
-                        <ul>
-                            <li><a data-analytics="footer" href="#">Life Plan Online</a></li>
-                            <li><a data-analytics="footer" href="#">Guaranteed Protection Plan Online</a></li>
-                            <li><a data-analytics="footer" href="#">Saral Jeevan Bima Plan</a></li>
-                            <li><a data-analytics="footer" href="#">1 Crore Term Plan</a></li>
-                            <li><a data-analytics="footer" href="#">2 Crore Term Plan</a></li>
-                            <li><a data-analytics="footer" href="#">5 Crore Term Plan</a></li>
-                            <li><a data-analytics="footer" href="#">75 Crore Term Plan</a></li>
-                            <li><a data-analytics="footer" href="#">50 Crore Term Plan</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="col-sm-3">
-                <p class="fhd acrdn">Customer Service & support</p>
-                <div class="row-content panel">
-                    <div class="col">
-                        <ul>
-                            <li><a data-analytics="footer" href="#">Guarantee of Life Dreams Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Life Fortune Plus Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Guaranteed Income Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Mahajeevan Plus Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Cashback Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Mahajeevan Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Simple Benefit Plan</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="col-sm-3">
-                <p class="fhd acrdn">Knowledge Center</p>
-                <div class="row-content panel">
-                    <div class="col">
-                        <ul>
-                            <li><a data-analytics="footer" href="#">Radiance Smart Invest Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Wealth Maximizer Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Money Balance Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Smart Saving Plan</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="col-sm-3">
-                <p class="fhd acrdn">Agent & Partnership</p>
-                <div class="row-content panel">
-                    <div class="col">
-                        <ul>
-                            <li><a data-analytics="footer" href="#">Guarantee of Life Dreams Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Guaranteed Income Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Guaranteed Benefit Plan</a></li>
-                            <li><a data-analytics="footer" href="#">Guaranteed Single Premium Plan</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-sm-3">
-                <p class="fhd acrdn">Our Partners</p>
-                <div class="row-content panel">
-                    <div class="col">
-                        <ul>
-                            <li><a data-analytics="footer" href="#">Bank of Baroda</a></li>
-                            <li><a data-analytics="footer" href="#">Union Bank of India</a></li>
-                            <li><a data-analytics="footer" href="#">Carmel Point Investments India
-                                    Private Limited.</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="col-sm-3">
-                <p class="fhd acrdn">Other Links</p>
-                <div class="row-content panel">
-                    <div class="col">
-                        <ul>
-                            <li><a data-analytics="footer" href="#">Life Insurance Council</a></li>
-                            <li><a data-analytics="footer" href="#">IRDAI</a></li>
-                            <li><a data-analytics="footer" href="#">Goods and Services Tax (GST) Rates 2017</a></li>
-                            <li><a data-analytics="footer" href="#">Tenders</a></li>
-                            <li><a data-analytics="footer" href="#">Bima Bharosa</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
+                </sly>
+            </sly>
+        </sly>
+    </sly>
 </footer>

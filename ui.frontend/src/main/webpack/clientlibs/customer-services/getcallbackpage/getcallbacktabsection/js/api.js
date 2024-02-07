@@ -44,6 +44,11 @@ function getLeadCreationApi(access_token , bookCallData) {
     let apiUrl = apiConfig.leadCreation;
     let apiError = document.querySelector('.getcallback-tab-section .api-error');
     callPostAPI(apiUrl, requestJson).then(function (resp) {
+        if(  document.querySelector('.iflloader-section')!="")
+        {
+            document.querySelector('.iflloader-section').style.display="none";
+
+        }
         if (resp.statusCode == 200 && resp.responseJson.IsSuccess == true) {
             openThankYouPopup();
             /* Close Book time Popup */
