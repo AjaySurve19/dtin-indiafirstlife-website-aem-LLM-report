@@ -16,7 +16,7 @@ $(".fundslick").slick({
         {
             breakpoint: 768,
             settings: {
-                slidesToShow: 1.34,
+                slidesToShow: 1.18,
                 arrows: false,
                 dots:true,
                 slidesToScroll: 1
@@ -37,7 +37,7 @@ if (window.matchMedia("(max-width: 767px)").matches) {
             {
                 breakpoint: 768,
                 settings: {
-                    slidesToShow: 1.3,
+                    slidesToShow: 1.18,
                     arrows: false,
                     dots:true,
                     slidesToScroll: 1,

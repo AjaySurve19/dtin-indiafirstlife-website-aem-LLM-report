@@ -144,6 +144,7 @@
                         display: flex;
                         align-items: center;
                         gap: 5px;
+
                         @include mobile {
                             font-size: rem(12px);
                             line-height: 24px;
@@ -151,35 +152,39 @@
 
                     }
 
-                    .very-high{
+                    .very-high {
 
-                        &::before{
+                        &::before {
                             content: url("/content/dam/ifliwebsite/icons/very-high.svg");
                             width: 43px;
                             height: 27px;
                         }
                     }
-                    .high-risk{
-                        &::before{
+
+                    .high-risk {
+                        &::before {
                             content: url("/content/dam/ifliwebsite/icons/high-risk.svg");
                             width: 43px;
                             height: 27px;
                         }
                     }
-                    .v-low{
-                        &::before{
+
+                    .v-low {
+                        &::before {
                             content: url("/content/dam/ifliwebsite/icons/very-low.svg");
                             width: 43px;
                             height: 27px;
                         }
                     }
-                    .medium-risk{
-                        &::before{
+
+                    .medium-risk {
+                        &::before {
                             content: url("/content/dam/ifliwebsite/icons/medium-risk.svg");
                             width: 43px;
                             height: 27px;
                         }
                     }
+
                     .perform-level {
                         color: $Aubergine;
                         font-size: rem(12px);
@@ -279,7 +284,7 @@
             margin: 0 -12px;
 
             @include mobile {
-                margin: 0 -16px 24px -8px;
+                margin: 0 -16px 24px -0px;
 
             }
 
@@ -295,9 +300,10 @@
             .slick-prev {
 
                 right: 84px;
+                opacity: 1;
 
                 &:hover {
-                    opacity: inherit;
+                    opacity: 1;
                 }
 
                 &::before {
@@ -305,7 +311,7 @@
                     display: block;
                     height: 24px;
                     width: 24px;
-
+                    opacity: 1;
                 }
             }
 
@@ -314,14 +320,31 @@
                 // &::before {
 
                 opacity: 0.25;
+
                 // }
+                &:hover {
+                    opacity: 0.25;
+                }
+            }
+
+            .slick-track {
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                align-items: stretch !important;
+                padding-bottom: 2px;
+                margin: unset;
+                .slick-slide{
+                    height: auto !important;
+                  }
             }
 
             .cards {
                 margin: 0 12px;
 
                 @include mobile {
-                    margin: 0 8px;
+                    margin-right: 16px;
+                    margin-left: 0;
                 }
             }
 
@@ -481,7 +504,7 @@
 
                 @include mobile {
                     margin-right: -16px;
-                    margin-left: -16px;
+                    // margin-left: -16px;
                 }
 
                 .prod-card {
@@ -490,7 +513,7 @@
                     width: 32%;
 
                     @include mobile {
-                        margin: 0 16px;
+                        margin-right:16px;
                     }
 
                     .prod-img {
@@ -608,6 +631,40 @@
 
                         }
                     }
+                }
+                .slick-dots {
+                    display: flex;
+                    // gap: 16px;
+                    justify-content: center;
+                    bottom: -46px;
+    
+                    li {
+                        button {
+                            &::before {
+                                background-color: #F4F3F4;
+                                border-radius: 50%;
+                                width: 8px;
+                                height: 8px;
+                                content: "";
+                                opacity: .75;
+                            }
+                        }
+                    }
+    
+                    li.slick-active {
+                        button {
+                            &::before {
+                                content: "";
+                                width: 10px;
+                                height: 10px;
+                                background-color: #F26E10;
+                                border-radius: 50%;
+                                opacity: 1;
+                            }
+                        }
+                    }
+    
+    
                 }
             }
         }
@@ -731,6 +788,8 @@
                     gap: 8px;
 
                     li {
+                        cursor: pointer;
+
                         .white {
                             display: none;
                         }
@@ -768,12 +827,13 @@
             }
 
             .tabs-data {
-                .chart-data{
-                    @media screen and (max-width: 769px){
+                .chart-data {
+                    @media screen and (max-width: 769px) {
                         width: 343px;
                         overflow-x: scroll;
-                      }
+                    }
                 }
+
                 .tab-content {
                     display: none;
                 }
@@ -801,7 +861,7 @@
                                     color: #FFF;
                                     font-size: rem(18px);
                                     line-height: 24px;
-                                    font-weight: map-get($font-weights, medium );
+                                    font-weight: map-get($font-weights, medium);
                                 }
 
                                 td {
@@ -811,7 +871,7 @@
                                     font-size: rem(14px);
                                     line-height: 24px;
                                     color: $Aubergine;
-                                    font-weight: map-get($font-weights, regular );
+                                    font-weight: map-get($font-weights, regular);
                                     padding: 8px 0;
 
 
