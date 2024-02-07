@@ -1,0 +1,107 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/fonts';
+@import '../../../common/common-style/css/responsive';
+
+.insurance-ki-kitab-container {
+    padding-top: 16px;
+    padding-bottom: 16px;
+
+    >.cmp-container {
+        display: flex;
+        align-items: center;
+        // gap: 157px;
+        justify-content: space-between;
+
+        @include mobile {
+            flex-direction: column-reverse;
+            gap: 16px;
+        }
+
+        .insurance-ki-kitab-image {
+            width: 100%;
+            max-width: 712px;
+
+            // @include mobile {
+            //     padding-top: 16px;
+            // }
+
+            .cmp-image {
+                .cmp-image__picture {
+                    img {
+                        width: 100%;
+                    }
+                }
+            }
+        }
+
+        .insurance-ki-kitab-teaser-wpt {
+            width: 100%;
+            max-width: 411px;
+
+            @include mobile {
+                max-width: initial;
+                // padding-bottom: 16px;
+            }
+
+            .cmp-teaser {
+                width: 100%;
+                display: flex;
+                flex-direction: column-reverse;
+                align-items: flex-start;
+                gap: 24px;
+
+                .cmp-teaser__content {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 16px;
+                    align-self: stretch;
+
+                    .cmp-teaser__title {
+                        color: var(--IFL-Dark-blue, #00427E);
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 25.6px;
+                        letter-spacing: -0.3px;
+
+                        @include mobile {
+                            font-size: rem(14px);
+                        }
+                    }
+
+                    .cmp-teaser__description {
+                        p {
+                            a {
+                                display: flex;
+                                height: 48px;
+                                padding: 0px 24px;
+                                justify-content: center;
+                                align-items: center;
+                                border-radius: 100px;
+                                background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                color: var(--Flowkit-White, #FFF);
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 18.56px;
+
+                                @include mobile {
+                                    font-size: rem(14px);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .cmp-teaser__picture-wrap {
+                    .cmp-teaser__picture {
+                        img {
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

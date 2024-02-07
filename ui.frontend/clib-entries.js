@@ -73,8 +73,9 @@ const commonComponents = {
   downloadSurrenderForm: SOURCE_ROOT + '/clientlibs/customer-service/download-surrender-form/main.ts',
   iflloader: SOURCE_ROOT + '/clientlibs/common/components/clientlib-iflloader/main.ts',
   footerCustom: SOURCE_ROOT + '/clientlibs/navigationifl/footer-custom/main.ts',
-  InsurancekiKitab: SOURCE_ROOT + '/clientlibs/Insurance-ki-Kitab/main.ts',
-
+  InsurancekiKitabcomp: SOURCE_ROOT + '/clientlibs/InsuranceKiKitab/Insurance-ki-Kitab-comp/main.ts',
+  indexpage: SOURCE_ROOT + '/clientlibs/InsuranceKiKitab/index-page/main.ts',
+  accidentaldeathbenefit: SOURCE_ROOT + '/clientlibs/InsuranceKiKitab/accidental-death-benefit/main.ts',
 
 }
 
