@@ -13,7 +13,7 @@
             <ul class="podcast-info">   
                 <li class="info-list">${pageProperties.poddesc}</li>
                 <li class="info-list">•  ${'dd MMM yyy' @ format=pageProperties.podcastdate } </li>
-                <li class="info-list">• 397 Views</li>
+                <li class="info-list" data-sly-test="${pageProperties.viewcount}">• ${pageProperties.viewcount} Views</li>
             </ul>
         </div>
     </div>
