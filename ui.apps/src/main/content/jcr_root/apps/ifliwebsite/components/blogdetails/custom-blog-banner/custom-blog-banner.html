@@ -21,7 +21,7 @@
                         <ul class="list-wrapper">
                             <li class="listofli">${details['authorName']}</li>
                             <li class="listofli"> • ${details['blog_date']}</li>
-                            <li class="listofli"> • 285 Views</li>
+                            <li class="listofli" data-sly-test="${pageProperties.viewcount}"> • ${pageProperties.viewcount} Views</li>
                         </ul>
 
                     </div>
@@ -63,3 +63,4 @@
 
     </sly>
 </sly>
+<input type="hidden" id="viewpagecountApi" value="${currentPage.path}">

@@ -150,6 +150,7 @@ const cliArray = [
   {name: 'InsurancekiKitabcomp',module:'InsuranceKiKitab'},
   {name: 'indexpage',module:'InsuranceKiKitab'},
   {name: 'accidentaldeathbenefit',module:'InsuranceKiKitab'},
+  {name: 'viewcount',module:'viewcount'},
 
 ]
 
