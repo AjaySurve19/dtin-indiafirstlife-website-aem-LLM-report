@@ -47,7 +47,7 @@
                     <span>(SFIN:ULIF009010910EQUTY1FUND143)</span>
                 </div>
                 <div class="risklevel">
-                    <p class="v-high">Very High Risk</p>
+                    <p class="high-risk risk-factor">Very High Risk</p>
                     <span class="perform-level ">High Performing </span>
                 </div>
                 <div class="fund-data">
@@ -74,7 +74,7 @@
                     <span>(SFIN:ULIF009010910EQUTY1FUND143)</span>
                 </div>
                 <div class="risklevel">
-                    <p class="v-high">Very High Risk</p>
+                    <p class="high-risk risk-factor">very High Risk</p>
                 </div>
                 <div class="fund-data">
                     <ul>
@@ -100,7 +100,7 @@
                     <span>(SFIN:ULIF009010910EQUTY1FUND143)</span>
                 </div>
                 <div class="risklevel">
-                    <p class="v-high">Very High Risk</p>
+                    <p class="medium-risk risk-factor">medium Risk</p>
                 </div>
                 <div class="fund-data">
                     <ul>
@@ -126,7 +126,7 @@
                     <span>(SFIN:ULIF009010910EQUTY1FUND143)</span>
                 </div>
                 <div class="risklevel">
-                    <p class="v-high">Very High Risk</p>
+                    <p class="v-low risk-factor">Very Low Risk</p>
                 </div>
                 <div class="fund-data">
                     <ul>
@@ -152,7 +152,7 @@
                     <span>(SFIN:ULIF009010910EQUTY1FUND143)</span>
                 </div>
                 <div class="risklevel">
-                    <p class="v-high">Very High Risk</p>
+                    <p class="very-high risk-factor">Very very High Risk</p>
                 </div>
                 <div class="fund-data">
                     <ul>
@@ -332,7 +332,7 @@
                     </li>
                 </ul>
                 <div class="date-wrap">
-                    <div class="frm-date">
+                    <div class="frm-date-wrap">
                         <label for="frm-cal">From Date</label>
                         <div class="calender-wrapper input_wrapper">
                             <input class="calender-input" id="frm-cal" type="text" placeholder="DD/MM/YYYY" data-validation="notEmpty" data-key="dob" readonly="">
@@ -341,7 +341,7 @@
         
                         </div>
                     </div>
-                    <div class="to-date">
+                    <div class="to-date-wrap">
                         <label for="to-cal">To Date</label>
                         <div class="calender-wrapper input_wrapper">
                             <input class="calender-input" id="to-cal" type="text" placeholder="DD/MM/YYYY" data-validation="notEmpty" data-key="dob" readonly="">
@@ -353,12 +353,28 @@
                 </div>
             </div>
             <div class="tabs-data">
+                <p class="frm-to-date">Showing Data from <span class="frm-date">18/11/2009</span> - <span  class="to-date">22/12/2023</span></p>
                 <div class="chart-data tab-content active" id="graph">
+                    
                     <div id="chart"></div>
 
                 </div>
-                <div class="table tab-content" id="table">
-                    <p>this is table</p>
+                <div class=" tab-content" id="table">
+                    <div class="table">
+                        <table>
+                            <tr>
+                                <th>Date</th>
+                                <th>NAV (in Rs.)</th>
+                            </tr>
+                            <tr><td>23-06-23</td> <td>40.1609</td></tr>
+                            <tr><td>23-06-23</td> <td>40.1609</td></tr>
+                            <tr><td>23-06-23</td> <td>40.1609</td></tr>
+                            <tr><td>23-06-23</td> <td>40.1609</td></tr>
+                            <tr><td>23-06-23</td> <td>40.1609</td></tr>
+                            <tr><td>23-06-23</td> <td>40.1609</td></tr>
+                            <tr><td>23-06-23</td> <td>40.1609</td></tr>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>

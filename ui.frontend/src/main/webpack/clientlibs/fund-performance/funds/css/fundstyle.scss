@@ -135,7 +135,7 @@
                         padding: 16px;
                     }
 
-                    .v-high {
+                    .risk-factor {
                         color: $Aubergine;
                         font-size: rem(14px);
                         font-weight: map-get($font-weights, medium);
@@ -149,6 +149,35 @@
 
                     }
 
+                    .very-high{
+
+                        &::before{
+                            content: url("/content/dam/ifliwebsite/icons/very-high.svg");
+                            width: 43px;
+                            height: 27px;
+                        }
+                    }
+                    .high-risk{
+                        &::before{
+                            content: url("/content/dam/ifliwebsite/icons/high-risk.svg");
+                            width: 43px;
+                            height: 27px;
+                        }
+                    }
+                    .v-low{
+                        &::before{
+                            content: url("/content/dam/ifliwebsite/icons/very-low.svg");
+                            width: 43px;
+                            height: 27px;
+                        }
+                    }
+                    .medium-risk{
+                        &::before{
+                            content: url("/content/dam/ifliwebsite/icons/medium-risk.svg");
+                            width: 43px;
+                            height: 27px;
+                        }
+                    }
                     .perform-level {
                         color: $Aubergine;
                         font-size: rem(12px);
@@ -700,11 +729,14 @@
                     gap: 8px;
 
                     li {
-                        .white {display: none;}
+                        .white {
+                            display: none;
+                        }
 
                         .gray {
                             display: block;
-                            padding: 10px;;
+                            padding: 10px;
+                            ;
                         }
                     }
 
@@ -732,12 +764,61 @@
                     .to-date {}
                 }
             }
-            .tabs-data{
-                .tab-content{
+
+            .tabs-data {
+                .chart-data{
+                    @media screen and (max-width: 769px){
+                        width: 343px;
+                        overflow-x: scroll;
+                      }
+                }
+                .tab-content {
                     display: none;
                 }
-                .tab-content.active{
+
+                .tab-content.active {
                     display: block;
+
+                    table {
+                        width: 100%;
+                        border: 1px solid #19417A;
+                        border-radius: 16px;
+                        overflow: hidden;
+                        border-collapse: separate;
+
+                        tbody {
+                            border: 1px solid #19417A;
+                            border-collapse: separate;
+
+                            tr {
+                                border: 1px solid #19417A;
+
+                                th {
+                                    padding: 24px 0;
+                                    background: #19417A;
+                                    color: #FFF;
+                                    font-size: rem(18px);
+                                    line-height: 24px;
+                                    font-weight: map-get($font-weights, medium );
+                                }
+
+                                td {
+                                    width: 50%;
+                                    text-align: center;
+                                    border-top: 1px solid #19417A;
+                                    font-size: rem(14px);
+                                    line-height: 24px;
+                                    color: $Aubergine;
+                                    font-weight: map-get($font-weights, regular );
+                                    padding: 8px 0;
+
+
+                                }
+                            }
+                        }
+
+
+                    }
                 }
             }
         }
