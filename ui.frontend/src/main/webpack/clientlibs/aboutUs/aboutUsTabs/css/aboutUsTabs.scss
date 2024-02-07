@@ -241,11 +241,11 @@
         align-items: flex-start;
         background: var(--Grays-White,#fff);
         display: flex;
-        padding: 24px 0 8px 0;
+        padding: 8px 0 8px 0;
         flex-wrap: wrap;
         list-style: none;
         @include mobile{
-          // padding: 16px 0;
+          padding: 24px 0 8px;
           border-bottom:1px solid #DEDCDD;
           margin-bottom: 40px;
         }
@@ -259,7 +259,7 @@
           font-weight: map-get($font-weights, regular);
           justify-content: center;
           line-height: 18px;
-          padding: 17px 24px 16px;
+          padding: 17px 24px 16px 24px; 
           @include mobile{
             font-size: rem(14px);
             padding: 16px 20px;
@@ -271,6 +271,11 @@
             left: 0;
             border-radius: 8px 8px 1px 1px;
             border-bottom: 3px solid orange;
+            padding: 17px 24px 16px 24px;
+            @include mobile{
+              padding: 20px 16px;
+
+            }
           }
         }
       }
