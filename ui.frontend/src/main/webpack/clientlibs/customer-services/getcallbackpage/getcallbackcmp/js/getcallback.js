@@ -273,7 +273,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var fetchbtn = document.querySelector('.fetch-details-btn');
       fetchbtn.style.backgroundColor = '#DEDCDD';
       fetchbtn.setAttribute('disabled', 'disabled')
-      if(document.querySelector('.iflloader-section')!='')
+      if(document.querySelector('.iflloader-section')!='' && document.querySelector('.iflloader-section')!=null)
       {
         document.querySelector('.iflloader-section').style.display="block";
 
@@ -390,6 +390,11 @@ document.addEventListener('DOMContentLoaded', function () {
   if (getcallBtn) {
     getcallBtn.addEventListener('click', function (event) {
       event.preventDefault();
+      if(document.querySelector('.iflloader-section')!='' && document.querySelector('.iflloader-section')!=null)
+      {
+        document.querySelector('.iflloader-section').style.display="block";
+
+      }
       callTokenizationCreateCaseApi();
       /* thankYouPopup.style.display = 'block';
       document.body.style.overflow = 'hidden'; */

@@ -46,8 +46,8 @@ sharelinks.forEach(function (element) {
         var iconclicked = event.currentTarget.getAttribute("data-share-medium");
         var link = window.location.href;
         var title;
-        if(document.querySelector(".blog-banner__left .cmp-title__text")){
-            title = document.querySelector(".blog-banner__left .cmp-title__text").innerHTML;
+        if(document.querySelector(".custom-blog-banner .banner-text")){
+            title = document.querySelector(".custom-blog-banner .banner-text").innerHTML;
         }
         else{
             title = document.querySelector(".podcast_details-leftContainer .podcast_titleDesc .podcast_title").innerHTML;
