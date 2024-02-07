@@ -3,7 +3,6 @@
         <sly data-sly-list.variable="${resource.listChildren}">
             <sly data-sly-test="${variable.name == 'mainmultifield'}">
                 <sly data-sly-list.variableone="${variable.children}">
-
                     <div class="fot-products">
                         <div class="footer-heading accordion-header" data-sly-test="${variableone.footermainheading}">
                             <!-- <p class="fot-little">Life Insurance Products</p> -->
@@ -11,12 +10,10 @@
                         </div>
                         <sly data-sly-test="${variableone.footermainheading}">
                             <div class="footer-lv1 accordion-content">
-
                                 <div class="row">
                                     <sly data-sly-list.variable="${variableone.listChildren}">
                                         <sly data-sly-test="${variable.name == 'submultifield'}">
                                             <sly data-sly-list.variabletwo="${variable.children}">
-
                                                 <div class="col-sm-3">
                                                     <!-- <p class="fhd">Terms Insurance</p> -->
                                                     <p class="fhd">${variabletwo.subheading}</p>
@@ -30,10 +27,10 @@
                                                                                 <a data-sly-test="${variablethree.anchortext}"
                                                                                     href="${variablethree.anchortext}">${variablethree.listtext}</a>
                                                                             </li>
+                                                                           
                                                                         </sly>
                                                                     </sly>
                                                                 </sly>
-
                                                             </ul>
                                                         </div>
                                                     </div>
@@ -41,7 +38,6 @@
                                             </sly>
                                         </sly>
                                     </sly>
-
                                 </div>
                             </div>
                         </sly>
@@ -78,14 +74,11 @@
                                                         </sly>
                                                     </ul>
                                                 </div>
-
-
                                             </div>
                                         </div>
                                     </sly>
                                 </sly>
                             </sly>
-
                         </div>
                     </div>
                 </sly>

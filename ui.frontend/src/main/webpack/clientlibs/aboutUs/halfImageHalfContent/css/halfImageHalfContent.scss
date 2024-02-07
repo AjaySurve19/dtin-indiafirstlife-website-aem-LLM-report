@@ -30,10 +30,12 @@
       }
     }
     .cmp-teaser__description{
+      font-size: rem(16px);
       margin-top: 24px;
       line-height:25.6px;
       letter-spacing: -0.3px;
       @include mobile{
+        font-size: rem(14px);
         margin-top: 16px;
       }
     }

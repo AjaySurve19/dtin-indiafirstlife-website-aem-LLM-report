@@ -119,6 +119,11 @@ function callCreateCaseApi(access_token , bookCallData) {
     let apiUrl = apiConfig.createcase_sf;
     let apiError = document.querySelector('.getcallback-container .createcaseapi-error');
     callPostAPI(apiUrl, requestJson).then(function (resp) {
+        if(  document.querySelector('.iflloader-section')!="")
+        {
+            document.querySelector('.iflloader-section').style.display="none";
+
+        }
         if (resp.statusCode == 200 && resp.responseJson.hasOwnProperty('success')) {
             openThankYouPopup();
             /* Close Book time Popup */

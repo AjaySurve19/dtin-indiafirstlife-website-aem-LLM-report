@@ -390,6 +390,11 @@ document.addEventListener('DOMContentLoaded', function () {
   if (getcallBtn) {
     getcallBtn.addEventListener('click', function (event) {
       event.preventDefault();
+      if(document.querySelector('.iflloader-section')!='' && document.querySelector('.iflloader-section')!=null)
+      {
+        document.querySelector('.iflloader-section').style.display="block";
+
+      }
       callTokenizationCreateCaseApi();
       /* thankYouPopup.style.display = 'block';
       document.body.style.overflow = 'hidden'; */
