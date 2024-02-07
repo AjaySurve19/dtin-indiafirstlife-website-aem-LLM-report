@@ -20,26 +20,22 @@
                                                 <div class="col-sm-3">
                                                     <!-- <p class="fhd">Terms Insurance</p> -->
                                                     <p class="fhd">${variabletwo.subheading}</p>
-
-
                                                     <div class="row-content">
-                                                        <sly data-sly-list.variable="${variabletwo.listChildren}">
-                                                            <sly data-sly-test="${variable.name == 'listmultifield'}">
-                                                                <sly data-sly-list.variablethree="${variable.children}">
-                                                                    <div class="col">
-                                                                        <ul>
-                                                                            
-                                                                            <li><a  data-sly-test="${anchortext.variablethree.}"
-                                                                                    href="${anchortext.variablethree.}">${variablethree.listtext}</a>
+                                                        <div class="col">
+                                                            <ul>
+                                                                <sly data-sly-list.variable="${variabletwo.listChildren}">
+                                                                    <sly data-sly-test="${variable.name == 'listmultifield'}">
+                                                                        <sly data-sly-list.variablethree="${variable.children}">
+                                                                            <li>
+                                                                                <a data-sly-test="${variablethree.anchortext}"
+                                                                                    href="${variablethree.anchortext}">${variablethree.listtext}</a>
                                                                             </li>
-
-                                                                        </ul>
-                                                                    </div>
-
+                                                                        </sly>
+                                                                    </sly>
                                                                 </sly>
-                                                            </sly>
-                                                        </sly>
 
+                                                            </ul>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </sly>
@@ -67,20 +63,22 @@
                                         <div class="col-sm-3">
                                             <p class="fhd acrdn">${variabletwo.subheading}</p>
                                             <div class="row-content panel">
-                                                <sly data-sly-list.variable="${variabletwo.listChildren}">
-                                                    <sly data-sly-test="${variable.name == 'listmultifield'}">
-                                                        <sly data-sly-list.variablethree="${variable.children}">
-                                                            <div class="col">
-                                                                <ul>
-                                                                    <li><a data-sly-test="${anchortext.variablethree.}"
-                                                                            href="${anchortext.variablethree.}">${variablethree.listtext}</a>
+                                                <div class="col">
+                                                    <ul>
+                                                        <sly data-sly-list.variable="${variabletwo.listChildren}">
+                                                            <sly data-sly-test="${variable.name == 'listmultifield'}">
+                                                                <sly data-sly-list.variablethree="${variable.children}">
+                                                                    <li>
+                                                                        <a data-sly-test="${variablethree.anchortext}"
+                                                                            href="${variablethree.anchortext}">${variablethree.listtext}</a>
                                                                     </li>
-                                                                </ul>
-                                                            </div>
 
+                                                                </sly>
+                                                            </sly>
                                                         </sly>
-                                                    </sly>
-                                                </sly>
+                                                    </ul>
+                                                </div>
+
 
                                             </div>
                                         </div>
