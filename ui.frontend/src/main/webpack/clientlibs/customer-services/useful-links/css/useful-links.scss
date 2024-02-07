@@ -306,12 +306,14 @@
                 flex: 1 0 0;
                 flex-direction: row-reverse;
                 gap: 10px;
+                
 
                 .cmp-teaser__content {
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
                     flex: 1 0 0;
+                    gap: 16px;
 
                     .cmp-teaser__title {
                         color: $Aubergine;
@@ -323,6 +325,7 @@
 
                     .cmp-teaser__description {
                         p {
+                            display: flex;
                             img {
                                 width: 24px;
                                 height: 24px;
@@ -354,7 +357,7 @@
 
 .banner-customer-serv {
     .banner-left-texts {
-        margin-top: 40px;
+        // margin-top: 40px;
         margin-bottom: 24px;
 
         @include mobile {
@@ -426,4 +429,4 @@
 // }
 
 // .banner__left .banner-cards__item .cmp-teaser__link::after
-// customer-support-contact-us-css-end
+// customer-support-contact-us-css-end 
