@@ -40,7 +40,7 @@
             <div class="unclaimed-cnt" data-sly-test="${properties.policy}">
                 <label class="add-label" for="policy">${properties.policy}</label>
                 <div class="add-control">
-                    <input class="add-input" data-validation="policyNumber" type="text" id="policy" autocomplete="off" placeholder="${properties.policyplace}" >
+                    <input data-key="${properties.policyDatakey}" class="add-input" data-validation="policyNumber" type="text" id="policy" autocomplete="off" placeholder="${properties.policyplace}" >
                     <span class="error-txt"></span>
                 </div>
             </div>
@@ -65,5 +65,7 @@
         <div class="unclaimed-amount-btn" data-sly-test="${properties.cta}">
             <a  class="unclaimed-cnt">${properties.cta}</a>
         </div>
+
+        <span class="error-txt getpolicydetails-error"></span>
     </form>
 </div>

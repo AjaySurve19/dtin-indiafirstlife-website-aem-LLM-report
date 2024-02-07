@@ -1,3 +1,4 @@
+import { callGetPolicyDetailsIdhApi } from './api'
 // calender-js-start
 const dateControl = document.querySelector('input[type="date"]');
 dateControl.value = "2023-06-01";
@@ -13,8 +14,23 @@ function displayDatePickerIfBrowserDoesNotSupportDateType() {
   }
 }
 
-$(document).ready(function ($) {
+document.addEventListener('DOMContentLoaded', function () {
+  hidePolicyDetailsSection();
   displayDatePickerIfBrowserDoesNotSupportDateType();
+  loginButtonClickEvent();
 });
 
+function hidePolicyDetailsSection(){
+  document.querySelector('.unclaimed-amount-policy-container').classList.add('dsp-none');
+}
 // calender - js2 - end;
+/* Login Click */
+function loginButtonClickEvent(){
+  var loginButton = document.querySelector('.unclaimed-amount-container .unclaimed-amount-btn .unclaimed-cnt');
+  if(loginButton){
+    loginButton.addEventListener('click', function (event) {
+      callGetPolicyDetailsIdhApi();
+    });
+  }
+  
+}
