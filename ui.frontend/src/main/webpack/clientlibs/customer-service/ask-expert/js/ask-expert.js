@@ -41,12 +41,16 @@ function bookTimePopupEvent() {
             let formvaldation = isFormValid(form);
             event.preventDefault(); // Prevent the default form submission behavior
             if (formvaldation) {
+              if(  document.querySelector('.iflloader-section')!="")
+              {
+                  document.querySelector('.iflloader-section').style.display="none";
+      
+              }
                 popup.setAttribute('data-key', event.target.getAttribute("data-key"));
                 popup.style.display = 'block';
                 document.body.style.overflow = 'hidden'; // Disable scrolling
                 $('#air-datepicker-global-container').addClass('z-index-max')
             }
-
 
         });
     }
