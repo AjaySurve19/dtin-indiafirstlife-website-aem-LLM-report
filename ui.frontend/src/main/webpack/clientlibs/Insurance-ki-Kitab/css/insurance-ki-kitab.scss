@@ -6,17 +6,29 @@
     >.cmp-container {
         display: flex;
         align-items: center;
-        gap: 157px;
-        flex-direction: row-reverse;
+        // gap: 157px;
+        justify-content: space-between;
 
         .insurance-ki-kitab-image {
-            width: 50%;
+            width: 100%;
+            max-width: 712px;
+
+            .cmp-image {
+                .cmp-image__picture {
+                    img {
+                        width: 100%;
+                    }
+                }
+            }
         }
 
         .insurance-ki-kitab-teaser-wpt {
+            width: 100%;
+            max-width: 411px;
+
             .cmp-teaser {
+                width: 100%;
                 display: flex;
-                width: 411px;
                 flex-direction: column-reverse;
                 align-items: flex-start;
                 gap: 24px;
@@ -54,6 +66,14 @@
                                 font-weight: 400;
                                 line-height: 18.56px;
                             }
+                        }
+                    }
+                }
+
+                .cmp-teaser__picture-wrap {
+                    .cmp-teaser__picture {
+                        img {
+                            width: 100%;
                         }
                     }
                 }
