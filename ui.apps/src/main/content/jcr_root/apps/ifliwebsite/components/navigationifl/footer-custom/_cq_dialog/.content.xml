@@ -76,6 +76,13 @@
                                                                                     fieldDescription="List Text"
                                                                                     fieldLabel="List Text"
                                                                                     name="./listtext"/>
+                                                                                    <anchortext
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                    fieldDescription="Anchor Text"
+                                                                                    fieldLabel="Anchor Text"
+                                                                                    name="./anchortext"/>
+
                         
                                         
                                                                             </items>
