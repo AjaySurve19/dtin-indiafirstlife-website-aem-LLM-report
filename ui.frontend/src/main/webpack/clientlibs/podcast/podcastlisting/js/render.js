@@ -52,6 +52,11 @@ function renderPodcastCards(cardData) {
     var podcasttitle = cardData.podcasttitle ? cardData.podcasttitle : "";
     var poddesc = cardData.poddesc ? cardData.poddesc : "";
     var url = cardData.url ? cardData.url : "";
+    var viewcount="";
+    if (cardData.hasOwnProperty("viewcount")) {
+        viewcount=+cardData.viewcount ?  + cardData.viewcount + " Views" : "";
+    }
+       
 
     var podcastCardHTML = '<a href="'+ url +'.html" class="card">' +
     '       <div class="card_img-section card_video-section">' +
@@ -65,7 +70,7 @@ function renderPodcastCards(cardData) {
     '           <div class="card-details">' +
     '               <span>'+ poddesc +'</span>' +
     '               <span>• '+ podcastdate +'</span>' +
-    '               <span>• 397 Views</span>' +
+    '               <span>• '+ viewcount +'</span>' +
     '           </div>' +
     '           <div class="card-button">' +
     '               <button class="card_button-btn"><span class="card_button-text">Read More</span></button>' +
