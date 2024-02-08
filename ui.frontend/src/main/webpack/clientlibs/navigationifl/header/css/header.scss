@@ -647,18 +647,21 @@
         background: #FFF;
         padding: 8px 0px;
         z-index: 99;
-        max-height: 500px;
-        overflow-y: auto;
-        &::-webkit-scrollbar {
-            width: 5px;
+        .notificication_wrapper-inner {
+            max-height: 482px;
+            overflow-y: auto;
+            &::-webkit-scrollbar {
+                width: 5px;
+            }
+            &::-webkit-scrollbar-thumb {
+                border-radius: 10px;
+            }
+            @include tab {
+                max-height: 79vh;
+            }
         }
-        &::-webkit-scrollbar-thumb {
-            border-radius: 10px;
-          }
         @include tab {
             right: -128px;
-            overflow-y: auto;
-            max-height: 80vh;
             width: 359px;
         }
         &::before {
