@@ -68,100 +68,131 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-// calender
-// document.addEventListener("DOMContentLoaded", function () {
-//   var currentDate = new Date();
-//   if (document.querySelector("#cal-inp")) {
-//     var airDatepicker = new AirDatepicker("#cal-inp", {
-//       position: function ({ $datepicker, $target, $pointer, done }) {
-//         let popper = Popper.createPopper($target, $datepicker, {
-//           placement: "bottom",
-//           modifiers: [
-//             {
-//               name: "flip",
-//               options: {
-//                 padding: {
-//                   top: 10,
-//                 },
-//                 "z-index": 200,
-//               },
-//             },
-//             {
-//               name: "offset",
-//               options: {
-//                 offset: [0, 10],
-//               },
-//             },
-//             {
-//               name: "arrow",
-//               options: {
-//                 element: $pointer,
-//               },
-//             },
-//           ],
-//         });
+//calender
+document.addEventListener("DOMContentLoaded", function () {
+  var currentDate = new Date();
+  if (document.querySelector("#cal-inp")) {
+    var airDatepicker = new AirDatepicker("#cal-inp", {
+      position: function ({ $datepicker, $target, $pointer, done }) {
+        let popper = Popper.createPopper($target, $datepicker, {
+          placement: "bottom",
+          modifiers: [
+            {
+              name: "flip",
+              options: {
+                padding: {
+                  top: 10,
+                },
+                "z-index": 200,
+              },
+            },
+            {
+              name: "offset",
+              options: {
+                offset: [0, 10],
+              },
+            },
+            {
+              name: "arrow",
+              options: {
+                element: $pointer,
+              },
+            },
+          ],
+        });
 
-//         return function completeHide() {
-//           popper.destroy();
-//           done();
-//         };
-//       },
-//       onSelect: function ({ date, formattedDate, datepicker }) {
-//         var calendarInput = document.querySelector(".calender-wrapper input");
-//         if (calendarInput.classList.contains("error-active")) {
-//           calendarInput.classList.remove("error-active");
-//           document.querySelector(".calender-wrapper span").innerHTML = "";
-//         }
-//       },
-//       autoClose: true,
-//       // buttons: ['today', 'clear'],
-//       locale: {
-//         days: [
-//           "Sunday",
-//           "Monday",
-//           "Tuesday",
-//           "Wednesday",
-//           "Thursday",
-//           "Friday",
-//           "Saturday",
-//         ],
-//         daysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-//         daysMin: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
-//         months: [
-//           "January",
-//           "February",
-//           "March",
-//           "April",
-//           "May",
-//           "June",
-//           "July",
-//           "August",
-//           "September",
-//           "October",
-//           "November",
-//           "December",
-//         ],
-//         monthsShort: [
-//           "Jan",
-//           "Feb",
-//           "Mar",
-//           "Apr",
-//           "May",
-//           "Jun",
-//           "Jul",
-//           "Aug",
-//           "Sep",
-//           "Oct",
-//           "Nov",
-//           "Dec",
-//         ],
-//         dateFormat: "dd/MM/yyyy",
-//         timeFormat: "hh:mm aa",
-//         firstDay: 0,
-//       },
-//       maxDate: currentDate,
-//     });
+        return function completeHide() {
+          popper.destroy();
+          done();
+        };
+      },
+      onSelect: function ({ date, formattedDate, datepicker }) {
+        var calendarInput = document.querySelector(".calender-wrapper input");
+        if (calendarInput.classList.contains("error-active")) {
+          calendarInput.classList.remove("error-active");
+          document.querySelector(".calender-wrapper span").innerHTML = "";
+        }
+      },
+      autoClose: true,
+      // buttons: ['today', 'clear'],
+      locale: {
+        days: [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        daysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        daysMin: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+        months: [
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December",
+        ],
+        monthsShort: [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec",
+        ],
+        dateFormat: "dd/MM/yyyy",
+        timeFormat: "hh:mm aa",
+        firstDay: 0,
+      },
+      maxDate: currentDate,
+    });
 
-//     airDatepicker.init();
-//   }
-// });
+    airDatepicker.init();
+  }
+});
+
+
+
+var imgElement = document.querySelector('.right-icon-place');
+var inputElements = document.querySelectorAll('.policynm, .Mobilenm');
+
+// Functionality for clearing inputs and hiding the cross icon
+function clearInputAndHideCross() {
+  inputElements.forEach(function (inputElement) {
+    inputElement.value = '';
+  });
+  imgElement.style.display = 'none';
+}
+
+// Add click event listener to the cross icon
+if (imgElement !== null) {
+  imgElement.addEventListener('click', function (event) {
+    clearInputAndHideCross();
+  });
+}
+
+// Add input event listener to each input element
+inputElements.forEach(function (inputElement) {
+  inputElement.addEventListener('input', function (event) {
+    if (inputElement.value.trim() !== '') {
+      imgElement.style.display = 'block'; // Display the cross image
+    } else {
+      imgElement.style.display = 'none'; // Hide the cross image if input is empty
+    }
+  });
+});

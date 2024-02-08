@@ -19,30 +19,32 @@
     <form action="" class="surrender-form">
         <div class="sur-form-wrrp">
             <div class="main-form-wrapper">
-                <label for="policyInput-1" class="policylabel">Policy Number</label>
+                <label for="policyInput-1" class="policylabel">${properties.policyLabel}</label>
                 <div class="input_wrapper">
-                    <input type="text" class="policynm " placeholder="Enter Policy Number" maxlength="10"
-                        data-validation="mobileNo">
-                    <!-- <span class="error-txt"></span> -->
-                </div>
-            </div>
-            <div class="main-form-wrapper">
-                <label for="" class="policy-dob policylabel">Enter Date of Birth</label>
-                <div class="calender-wrapper input_wrapper">
-                    <input class="calender-input policynm" id="cal-inp" type="text" placeholder="DD/MM/YYYY"
-                        data-validation="notEmpty" data-key="${model.calenderdatakey}" readonly>
+                    <input type="text" class="policynm " placeholder="${properties.policyPlaceholder}" maxlength="10"
+                        data-validation="${properties.policyDatavalidation}" data-key="${properties.policyDatakey}">
+                    <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place">
                     <span class="error-txt"></span>
                 </div>
             </div>
             <div class="main-form-wrapper">
-                <label for="MobileInput-1" class="Mobilelabel policylabel">Mobile Number</label>
-                <div class="input_wrapper">
-                    <input type="text" class="Mobilenm policynm" placeholder="Enter Mobile Number" maxlength="10"
-                        data-validation="mobileNo">
-                    <!-- <span class="error-txt"></span> -->
+                <label for="" class="policy-dob policylabel">${properties.dateofbirthLabel}</label>
+                <div class="calender-wrapper input_wrapper">
+                    <input class="calender-input policynm" id="cal-inp" type="text" placeholder="DD/MM/YYYY"
+                        data-validation="notEmpty" data-key="${properties.dateofbirthDatakey}" readonly>
+                    <span class="error-txt"></span>
                 </div>
             </div>
-            <button class="sent-otp-btn otp-btn" id="sent-otp-btn">Send OTP</button>
+            <div class="main-form-wrapper">
+                <label for="MobileInput-1" class="Mobilelabel policylabel">${properties.mobileLabel}</label>
+                <div class="input_wrapper">
+                    <input type="text" class="Mobilenm policynm" data-validation="${properties.mobileDatavalidation}" data-key="${properties.mobileDatakey}" placeholder="${properties.mobilePlaceholder}" maxlength="10"
+                        data-validation="mobileNo">
+                        <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place">
+                    <span class="error-txt"></span>
+                </div>
+            </div>
+            <button class="sent-otp-btn otp-btn" id="sent-otp-btn">${properties.sendOtpButtonLabel}</button>
         </div>
     </form>
 </div>
