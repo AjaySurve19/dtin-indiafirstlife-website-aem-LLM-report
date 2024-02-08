@@ -16,7 +16,7 @@
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var D_IFL_Website_Workspace_ifl_website_ui_frontend_src_main_webpack_clientlibs_view_count_js_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./src/main/webpack/clientlibs/view_count/js/api.js */ \"./src/main/webpack/clientlibs/view_count/js/api.js\");\n/* harmony import */ var D_IFL_Website_Workspace_ifl_website_ui_frontend_src_main_webpack_clientlibs_view_count_js_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(D_IFL_Website_Workspace_ifl_website_ui_frontend_src_main_webpack_clientlibs_view_count_js_api_js__WEBPACK_IMPORTED_MODULE_0__);\n\r\n\n\n//# sourceURL=webpack://aem-maven-archetype/./src/main/webpack/clientlibs/view_count/main.ts?");
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var D_IFL_workspace_ifl_website_ui_frontend_src_main_webpack_clientlibs_view_count_js_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./src/main/webpack/clientlibs/view_count/js/api.js */ \"./src/main/webpack/clientlibs/view_count/js/api.js\");\n/* harmony import */ var D_IFL_workspace_ifl_website_ui_frontend_src_main_webpack_clientlibs_view_count_js_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(D_IFL_workspace_ifl_website_ui_frontend_src_main_webpack_clientlibs_view_count_js_api_js__WEBPACK_IMPORTED_MODULE_0__);\n\r\n\n\n//# sourceURL=webpack://aem-maven-archetype/./src/main/webpack/clientlibs/view_count/main.ts?");
 
 /***/ }),
 
