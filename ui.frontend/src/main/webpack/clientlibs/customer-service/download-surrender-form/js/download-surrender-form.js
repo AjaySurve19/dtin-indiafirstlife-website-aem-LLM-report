@@ -68,100 +68,147 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-// calender
-// document.addEventListener("DOMContentLoaded", function () {
-//   var currentDate = new Date();
-//   if (document.querySelector("#cal-inp")) {
-//     var airDatepicker = new AirDatepicker("#cal-inp", {
-//       position: function ({ $datepicker, $target, $pointer, done }) {
-//         let popper = Popper.createPopper($target, $datepicker, {
-//           placement: "bottom",
-//           modifiers: [
-//             {
-//               name: "flip",
-//               options: {
-//                 padding: {
-//                   top: 10,
-//                 },
-//                 "z-index": 200,
-//               },
-//             },
-//             {
-//               name: "offset",
-//               options: {
-//                 offset: [0, 10],
-//               },
-//             },
-//             {
-//               name: "arrow",
-//               options: {
-//                 element: $pointer,
-//               },
-//             },
-//           ],
-//         });
+//calender
+document.addEventListener("DOMContentLoaded", function () {
+  var currentDate = new Date();
+  if (document.querySelector("#cal-inp")) {
+    var airDatepicker = new AirDatepicker("#cal-inp", {
+      position: function ({ $datepicker, $target, $pointer, done }) {
+        let popper = Popper.createPopper($target, $datepicker, {
+          placement: "bottom",
+          modifiers: [
+            {
+              name: "flip",
+              options: {
+                padding: {
+                  top: 10,
+                },
+                "z-index": 200,
+              },
+            },
+            {
+              name: "offset",
+              options: {
+                offset: [0, 10],
+              },
+            },
+            {
+              name: "arrow",
+              options: {
+                element: $pointer,
+              },
+            },
+          ],
+        });
 
-//         return function completeHide() {
-//           popper.destroy();
-//           done();
-//         };
-//       },
-//       onSelect: function ({ date, formattedDate, datepicker }) {
-//         var calendarInput = document.querySelector(".calender-wrapper input");
-//         if (calendarInput.classList.contains("error-active")) {
-//           calendarInput.classList.remove("error-active");
-//           document.querySelector(".calender-wrapper span").innerHTML = "";
-//         }
-//       },
-//       autoClose: true,
-//       // buttons: ['today', 'clear'],
-//       locale: {
-//         days: [
-//           "Sunday",
-//           "Monday",
-//           "Tuesday",
-//           "Wednesday",
-//           "Thursday",
-//           "Friday",
-//           "Saturday",
-//         ],
-//         daysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-//         daysMin: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
-//         months: [
-//           "January",
-//           "February",
-//           "March",
-//           "April",
-//           "May",
-//           "June",
-//           "July",
-//           "August",
-//           "September",
-//           "October",
-//           "November",
-//           "December",
-//         ],
-//         monthsShort: [
-//           "Jan",
-//           "Feb",
-//           "Mar",
-//           "Apr",
-//           "May",
-//           "Jun",
-//           "Jul",
-//           "Aug",
-//           "Sep",
-//           "Oct",
-//           "Nov",
-//           "Dec",
-//         ],
-//         dateFormat: "dd/MM/yyyy",
-//         timeFormat: "hh:mm aa",
-//         firstDay: 0,
-//       },
-//       maxDate: currentDate,
-//     });
+        return function completeHide() {
+          popper.destroy();
+          done();
+        };
+      },
+      onSelect: function ({ date, formattedDate, datepicker }) {
+        var calendarInput = document.querySelector(".calender-wrapper input");
+        if (calendarInput.classList.contains("error-active")) {
+          calendarInput.classList.remove("error-active");
+          document.querySelector(".calender-wrapper span").innerHTML = "";
+        }
+      },
+      autoClose: true,
+      // buttons: ['today', 'clear'],
+      locale: {
+        days: [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        daysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        daysMin: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+        months: [
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December",
+        ],
+        monthsShort: [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec",
+        ],
+        dateFormat: "dd/MM/yyyy",
+        timeFormat: "hh:mm aa",
+        firstDay: 0,
+      },
+      maxDate: currentDate,
+    });
 
-//     airDatepicker.init();
-//   }
-// });
+    airDatepicker.init();
+  }
+});
+
+var imgElement = document.querySelector('.right-icon-place');
+var inputElement =document.querySelector('.policynm');
+var inputMob =document.querySelector('.Mobilenm')
+var mobinputImg =document.querySelector('.right-icon-img')
+
+
+//policy number input cross icon functionality
+if (imgElement != null) {
+  imgElement.addEventListener('click', function (event) {
+    inputElement.value='';
+       inputMob.value='';
+    
+    imgElement.style.display="none";
+
+
+  });
+}
+
+inputElement.addEventListener("input", function (event) {
+  // Check if the input has a value
+  if (inputElement.value.trim() !== '') {
+    imgElement.style.display = 'block'; // Display the cross image
+  } else {
+    imgElement.style.display = 'none'; // Hide the cross image if input is empty
+  }
+});
+
+
+//mobile number input cross icon functionality
+if (mobinputImg != null) {
+  mobinputImg.addEventListener('click', function (event) {
+    inputMob.value='';
+    mobinputImg.style.display="none";
+
+
+  });
+}
+
+inputMob.addEventListener("input", function (event) {
+  // Check if the input has a value
+  if (inputMob.value.trim() !== '') {
+    mobinputImg.style.display = 'block'; // Display the cross image
+  } else {
+    mobinputImg.style.display = 'none'; // Hide the cross image if input is empty
+  }
+});
