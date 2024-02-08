@@ -1,11 +1,20 @@
+<!-- <div class="surrender_form_Wrapper">
+    <div class="surrender_form_headings">
+        <div class="surrender_form_title"
+            data-sly-resource="${'surrender-form-title' @resourceType='/apps/ifliwebsite/components/title'}">
+        </div>
+        <div class="surrender_form_description"
+            data-sly-resource="${'surrender-form-description' @resourceType='/apps/ifliwebsite/components/text',decorationTagName='div'}">
+        </div>
+    </div>
+    <div class="surrender_form_inputs">
+
+    </div>
+</div> -->
 <div class="surrender-form-wrapper">
     <div class="surrender-form-headings">
-        <!-- <h4>Download Surrender Form</h4>
-        <p>Swiftly and easily manage your insurance policy right here.</p> -->
-        <div class="surrender_form_title" data-sly-resource="${'surrender-form-title' @resourceType='/apps/ifliwebsite/components/title'}">
-        </div>
-        <div class="surrender_form_description" data-sly-resource="${'surrender-form-description' @resourceType='/apps/ifliwebsite/components/text'}">
-        </div>
+        <h4>Download Surrender Form</h4>
+        <p>Swiftly and easily manage your insurance policy right here.</p>
     </div>
     <form action="" class="surrender-form">
         <div class="sur-form-wrrp">
@@ -28,10 +37,10 @@
             </div>
             <div class="main-form-wrapper">
                 <label for="MobileInput-1" class="Mobilelabel policylabel">${properties.mobileLabel}</label>
-                <div class="input_wrapper">
+                <div class="input_wrapper img-input">
                     <input type="text" class="Mobilenm policynm" data-validation="${properties.mobileDatavalidation}" data-key="${properties.mobileDatakey}" placeholder="${properties.mobilePlaceholder}" maxlength="10"
                         data-validation="mobileNo">
-                        <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place">
+                        <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-img">
                     <span class="error-txt"></span>
                 </div>
             </div>
