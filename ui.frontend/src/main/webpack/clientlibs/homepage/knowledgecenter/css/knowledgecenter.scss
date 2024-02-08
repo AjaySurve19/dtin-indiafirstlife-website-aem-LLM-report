@@ -258,7 +258,7 @@
         }
 
         @include mobile {
-          margin-bottom: 0;
+          margin-bottom: 1;
           font-size: rem(14px);
           min-width: 125px;
           display: flex;
