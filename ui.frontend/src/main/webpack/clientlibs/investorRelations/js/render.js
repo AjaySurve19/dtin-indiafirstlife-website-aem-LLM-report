@@ -53,7 +53,7 @@ function rendercards(event, dropitem) {
             } else {
                 currentdrop = event.target.querySelector("a").innerHTML;
             }
-            if (currentdrop.toLowerCase().trim() == cards[i][event.target.closest(".medi-addr").getAttribute("data-dropdown-key").trim()]) {
+            if (currentdrop.toLowerCase().trim().toLowerCase().replaceAll(" ","-") == cards[i][event.target.closest(".medi-addr").getAttribute("data-dropdown-key").trim()]) {
                 rendercardsHTML(cards[i]);
             }
         }
@@ -64,7 +64,7 @@ function rendercards(event, dropitem) {
             let nextelement = event.target.closest(".medi-addr").nextElementSibling.getAttribute("data-dropdown-key");
             let currentFolder = [];
             cards.map(function (item) {
-                if (item[selectedtarget] == event.target.closest(".dropdown-contnt").parentElement.querySelector("p").innerHTML) {
+                if (item[selectedtarget] == event.target.closest(".dropdown-contnt").parentElement.querySelector("p").innerHTML.toLowerCase().replaceAll(" ","-")) {
                     currentFolder.push(item[nextelement]);
                 }
             });
@@ -82,7 +82,7 @@ function rendercards(event, dropitem) {
                 } else {
                     currentdrop = event.target.querySelector("a").innerHTML;
                 }
-                if (currentdrop.toLowerCase().trim() == cards[i][event.target.closest(".medi-addr").getAttribute("data-dropdown-key").trim()]) {
+                if (currentdrop.toLowerCase().trim().toLowerCase().replaceAll(" ","-") == cards[i][event.target.closest(".medi-addr").getAttribute("data-dropdown-key").trim()]) {
                     rendercardsHTML(cards[i]);
                 }
             }
@@ -98,9 +98,9 @@ function rendercards(event, dropitem) {
                 } else {
                     currentdrop = event.target.querySelector("a").innerHTML;
                 }
-                if (currentdrop.toLowerCase().trim() == cards[i][event.target.closest(".medi-addr").getAttribute("data-dropdown-key").trim()]
-                    && event.target.closest(".medi-addr").previousElementSibling.querySelector(".selectedTex").innerHTML.toLowerCase().trim() ==
-                    cards[i][event.target.closest(".medi-addr").previousElementSibling.getAttribute("data-dropdown-key").toLowerCase().trim()]) {
+                if (currentdrop.toLowerCase().trim().replaceAll(" ","-") == cards[i][event.target.closest(".medi-addr").getAttribute("data-dropdown-key").trim()]
+                    && event.target.closest(".medi-addr").previousElementSibling.querySelector(".selectedTex").innerHTML.toLowerCase().trim().replaceAll(" ","-") ==
+                    cards[i][event.target.closest(".medi-addr").previousElementSibling.getAttribute("data-dropdown-key").toLowerCase().trim().replaceAll(" ","-")]) {
                     rendercardsHTML(cards[i]);
                 }
             }
@@ -162,7 +162,7 @@ function sortRenderdropdown(currentFolderNamesArray,drop) {
     // Sort in descending order
     const sortedArray = uniqueArray.sort((a, b) => customSort(a, b));
 
-    console.log("Sorted Array: " + sortedArray);
+    //console.log("Sorted Array: " + sortedArray);
    
 
     sortedArray.sort((a, b) => {
@@ -172,8 +172,10 @@ function sortRenderdropdown(currentFolderNamesArray,drop) {
     
     // Camel Case
     const camelCaseArray = sortedArray.map(item => {
-        const camelCase = item.replace(/-([a-z])/g, (match, group) => group.toUpperCase());
-        return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
+        const camelCase = item.replace(/(?<!\d)-(?!\d)/g, ' ') // Replace hyphens with spaces
+                               .toLowerCase() // Convert entire string to lowercase
+                               .replace(/(?:^|\s)\w/g, match => match.toUpperCase()); // Convert to title case
+        return camelCase;
     });
 
     drop.querySelector(".dropdown_wep .dropdown-contnt").innerHTML = '';
