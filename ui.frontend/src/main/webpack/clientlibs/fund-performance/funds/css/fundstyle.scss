@@ -755,6 +755,10 @@
             .filters-main {
                 display: flex;
                 align-items: end;
+                @include mobile{
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
 
                 .filters {
                     display: flex;
@@ -763,10 +767,23 @@
                     background: $un-blue;
                     margin-right: 16px;
                     height: 44px;
-
+                    @include mobile{
+                        overflow: scroll;
+                        width: 100%;
+                        height: auto;
+                        margin-bottom: 16px;
+                        margin-right: unset;
+                    }
                     li {
                         padding: 9px 20px;
                         cursor: pointer;
+                        p{
+
+                            @include mobile{
+                                width: max-content;
+
+                            }
+                        }
                     }
 
                     li.active {
@@ -826,9 +843,9 @@
                     gap: 16px;
 
                     label {
-                        color:$Aubergine;
+                        color: $Aubergine;
                         font-size: rem(14px);
-                        font-weight: map-get($font-weights , regular );
+                        font-weight: map-get($font-weights , regular);
                         line-height: 19.6px;
                         letter-spacing: -0.2px;
                         margin-bottom: 8px;
@@ -836,17 +853,29 @@
                     }
 
                     .calender-wrapper {
+                        padding: 13px 16px;
+                        border-radius: 8px;
+                        border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                        background: var(--Grays-White, #FFF);
+                        width: 232px;
+                        height: 44px;
+                        position: relative;
+
+                        &::after {
+                            content: url('/content/dam/ifliwebsite/icons/calender-24img.svg');
+                            right: 13px;
+                            position: absolute;
+                            top: 7px;
+                        }
+
                         .calender-input {
-                            padding: 13px 16px;
-                            border-radius: 8px;
-                            border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-                            background: var(--Grays-White, #FFF);
+
                             font-size: 14px;
                             font-style: normal;
                             font-weight: 400;
                             line-height: 16.24px;
                             letter-spacing: -0.2px;
-                            height: 44px;
+                            width: 100%;
                             // &::placeholder{
 
                             // }
@@ -861,7 +890,17 @@
             }
 
             .tabs-data {
-               
+                .frm-to-date {
+                    color: $Aubergine;
+                    font-size: rem(14px);
+                    font-style: normal;
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 16.24px;
+                    /* 16.24px */
+                    letter-spacing: -0.2px;
+                    padding-top: 48px;
+                }
+
                 .chart-data {
                     @media screen and (max-width: 769px) {
                         width: 343px;
@@ -875,6 +914,7 @@
 
                 .tab-content.active {
                     display: block;
+                    padding: 24px 0;
 
                     table {
                         width: 100%;
@@ -915,6 +955,19 @@
                         }
 
 
+                    }
+                }
+
+                .chart-disclaimer {
+                    color:  $Aubergine;
+                    font-size: 12px;
+                    font-style: normal;
+                    font-weight: map-get($font-weights , regular );
+                    line-height: 24px;
+
+                    /* 200% */
+                    span {
+                        font-weight: map-get($font-weights , bold );
                     }
                 }
             }
