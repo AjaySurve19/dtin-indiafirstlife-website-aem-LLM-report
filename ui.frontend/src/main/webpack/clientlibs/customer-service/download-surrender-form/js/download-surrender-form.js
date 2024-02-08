@@ -166,33 +166,49 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-
-
 var imgElement = document.querySelector('.right-icon-place');
-var inputElements = document.querySelectorAll('.policynm, .Mobilenm');
+var inputElement =document.querySelector('.policynm');
+var inputMob =document.querySelector('.Mobilenm')
+var mobinputImg =document.querySelector('.right-icon-img')
 
-// Functionality for clearing inputs and hiding the cross icon
-function clearInputAndHideCross() {
-  inputElements.forEach(function (inputElement) {
-    inputElement.value = '';
-  });
-  imgElement.style.display = 'none';
-}
 
-// Add click event listener to the cross icon
-if (imgElement !== null) {
+//policy number input cross icon functionality
+if (imgElement != null) {
   imgElement.addEventListener('click', function (event) {
-    clearInputAndHideCross();
+    inputElement.value='';
+       inputMob.value='';
+    
+    imgElement.style.display="none";
+
+
   });
 }
 
-// Add input event listener to each input element
-inputElements.forEach(function (inputElement) {
-  inputElement.addEventListener('input', function (event) {
-    if (inputElement.value.trim() !== '') {
-      imgElement.style.display = 'block'; // Display the cross image
-    } else {
-      imgElement.style.display = 'none'; // Hide the cross image if input is empty
-    }
+inputElement.addEventListener("input", function (event) {
+  // Check if the input has a value
+  if (inputElement.value.trim() !== '') {
+    imgElement.style.display = 'block'; // Display the cross image
+  } else {
+    imgElement.style.display = 'none'; // Hide the cross image if input is empty
+  }
+});
+
+
+//mobile number input cross icon functionality
+if (mobinputImg != null) {
+  mobinputImg.addEventListener('click', function (event) {
+    inputMob.value='';
+    mobinputImg.style.display="none";
+
+
   });
+}
+
+inputMob.addEventListener("input", function (event) {
+  // Check if the input has a value
+  if (inputMob.value.trim() !== '') {
+    mobinputImg.style.display = 'block'; // Display the cross image
+  } else {
+    mobinputImg.style.display = 'none'; // Hide the cross image if input is empty
+  }
 });
