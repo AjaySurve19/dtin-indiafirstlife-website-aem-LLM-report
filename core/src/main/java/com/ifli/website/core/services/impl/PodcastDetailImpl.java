@@ -57,7 +57,7 @@
 							PropertyIterator propertyIterator=node.getProperties();
 							while (propertyIterator.hasNext()) {
 								Property property = propertyIterator.nextProperty();
-								if (property.getName().contains("pod")) {
+								if (property.getName().contains("pod") || property.getName().contains("viewcount")) {
 									if (!property.isMultiple()) {
 										if(property.getName().contains("date")){
 											podcastDetail.put(property.getName(),dateConversion(property.getValue().getString()));
