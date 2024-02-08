@@ -253,3 +253,13 @@ $('.main-mobile_heading_evt').on('click', function () {
 $('.more-submenu_list_toggle_evt').on('click', function () {
   $(this).toggleClass('active').next('.more-submenu_list').toggleClass('dsp-none');
 })
+
+$('#header-search-evt').on('keyup', function () {
+  if($(this).val() != '') {
+    $('.search_result_div-typing_state').removeClass('dsp-none');
+    $('.search_result_div-popular_searches_div').addClass('dsp-none');
+  } else {
+    $('.search_result_div-typing_state').addClass('dsp-none');
+    $('.search_result_div-popular_searches_div').removeClass('dsp-none');
+  }
+})
