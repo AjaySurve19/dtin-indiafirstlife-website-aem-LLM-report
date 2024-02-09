@@ -86,8 +86,8 @@
     width: 100%;
     flex-wrap: wrap;
     display: flex;
-    column-gap: 23px;
-    row-gap: 32px;
+    column-gap: 24px;
+    row-gap: 40px;
     margin-bottom: 64px;
 
     @include mobile {
@@ -99,6 +99,9 @@
       // gap: 23px;
       background: #fff;
       margin-bottom: 32px;
+      column-gap: 16px;
+      row-gap: 32px;
+      
     }
 
     .card {
