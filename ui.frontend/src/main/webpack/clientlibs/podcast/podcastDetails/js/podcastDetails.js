@@ -29,14 +29,14 @@ function handleMouseUp(event) {
     if (event.currentTarget.getAttribute("data-direction")=="horizontal") {
         if (currentlyDragged) {
             currentlyDragged = null;
-            window.removeEventListener('mousemove', handleMouseMove, false);
+            // sliders.removeEventListener('mousemove', handleMouseMove, false);
         
             // Play from the updated currentTime after releasing the progress bar
             player.currentTime = player.duration * getCoefficient(event);
-            if (player.currentTime == 0) {
+            // if (player.currentTime == 0) {
                 // playpauseBtn.querySelector(".pause").style.display = 'none';
                 // playpauseBtn.querySelector(".play").style.display = 'block';
-            }
+            // }
             player.play();
         
         }
@@ -54,6 +54,10 @@ player.addEventListener("play",function(){
 
 
 sliders.addEventListener('mouseup', handleMouseUp, false);
+
+window.addEventListener('mouseup', function (event) {
+    sliders.removeEventListener('mousemove', handleMouseMove, false);
+});
 
 sliders.addEventListener('mousedown', function (event) {
     if (!isDraggable(event.target)) return false;
