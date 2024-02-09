@@ -54,6 +54,18 @@
 						Map<String, String> podcastDetail = new HashMap<>();
 
 							Node node = nodeIterator.nextNode();
+							StringBuffer viewcount=new StringBuffer();
+							viewcount.append("SELECT * FROM [nt:unstructured] AS s WHERE ISDESCENDANTNODE([/content/ifliwebsite/in/counts])");
+							viewcount.append("AND s.[pagePath]='"+node.getPath().replace("/jcr:content","")+"'");
+							Query viewquery = queryManager.createQuery(viewcount.toString(), Query.JCR_SQL2);
+							QueryResult viewqueryResult = viewquery.execute();
+							NodeIterator viewnodeIterator = viewqueryResult.getNodes();
+							while (viewnodeIterator.hasNext()) {
+								Node viewnode = viewnodeIterator.nextNode();
+								if(viewnode.hasProperty("viewcount")){
+									podcastDetail.put("viewcount",viewnode.getProperty("viewcount").getString());
+								}
+							}
 							PropertyIterator propertyIterator=node.getProperties();
 							while (propertyIterator.hasNext()) {
 								Property property = propertyIterator.nextProperty();
