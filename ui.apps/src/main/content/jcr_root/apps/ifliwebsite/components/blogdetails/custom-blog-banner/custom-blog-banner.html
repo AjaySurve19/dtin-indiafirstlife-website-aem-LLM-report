@@ -8,10 +8,10 @@
                     <h1 class="banner-text">${details['blogtitle']}</h1>
                     <div class="options-container">
                         <sly data-sly-list.tags="${details['blogtags']}">
-                            <div class="banner-option">
+                            <a class="banner-option">
                                 <img src="/content/dam/ifliwebsite/icons/finance.svg" alt="" class="option-img">
                                 <p class="option-text">${tags}</p>
-                            </div>
+                            </a>
                         </sly>
                     </div>
 
@@ -27,9 +27,9 @@
                     </div>
 
                 </div>
-                <div class="banner-right-sec">
+                <!-- <div class="banner-right-sec">
                     <p class="banner-right-text">${details['blog_desc']}</p>
-                </div>
+                </div> -->
             </div>
         </div>
 
