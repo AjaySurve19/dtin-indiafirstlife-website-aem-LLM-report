@@ -18,11 +18,11 @@
         }
 
         .banner-left-sec {
-           
+
             width: 100%;
 
             @include mobile {
-                
+
                 width: 100%;
             }
 
@@ -30,7 +30,7 @@
                 color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(56px);
-                font-weight: map-get($font-weights, bold);
+                font-weight: map-get($font-weights, medium);
                 line-height: 64.96px;
 
                 @include mobile {
@@ -82,6 +82,10 @@
 
                 .share-link__wrapper {
                     .share-link__button {}
+
+                    .share-link__popup {
+                        z-index: 10;
+                    }
                 }
 
                 .list-wrapper {
