@@ -20,12 +20,13 @@
         max-width: 1280px;
         width: 100%;
         height: max-content;
-        padding: 24px 0;
+        padding: 8px;
         justify-content: flex-start;
         align-items: center;
-        gap: 24px;
+        gap: 16px;
         border-radius: 48px;
         background: #edf4fd;
+
 
         @include mobile() {
           display: flex;
@@ -34,7 +35,7 @@
           align-items: center;
           gap: 24px;
           align-self: stretch;
-          border-radius: 32px;
+          border-radius: 0px;
           background: #edf4fd;
           flex-wrap: nowrap;
           overflow: scroll;
@@ -45,7 +46,7 @@
           display: flex;
           padding: 8px 12px;
           align-items: center;
-          gap: 8px;
+          // gap: 8px;
           color: $yankees-blue;
           font-family: $gotham-pro;
           font-size: rem(16px);
@@ -73,9 +74,9 @@
           &.cmp-tabs__tab--active {
             border: none;
             display: flex;
-            padding: 6px 12px;
+            padding: 8px 15px;
             align-items: center;
-            gap: 8px;
+            gap: 2.5px;
             border-radius: 40px;
             background: #c7e0f8;
             color: $yankees-blue;
@@ -281,4 +282,4 @@
       }
     }
   }
-}
+}  
