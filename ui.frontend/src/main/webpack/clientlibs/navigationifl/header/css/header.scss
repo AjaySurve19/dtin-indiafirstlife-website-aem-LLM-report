@@ -1358,6 +1358,9 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            img {
+                padding-left: 20px;
+            }
         }
     }
     .menu_plans-submenu-wrapper {
@@ -1392,12 +1395,15 @@
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                gap: 10px;
+                // gap: 10px;
                 color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(20px);
                 font-weight: 500;
                 line-height: 21.6px;
+                img {
+                    padding-left: 20px;
+                }
                 &.active {
                     img[src="/content/dam/ifliwebsite/header/plus.svg"]{
                         display: none;
