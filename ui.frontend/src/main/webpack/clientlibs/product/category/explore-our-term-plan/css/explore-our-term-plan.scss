@@ -9,12 +9,12 @@
     gap: 24px;
     background: var(--brand-orange-orange-50, #FFEFE4);
     max-width: initial;
-    padding-top: 48px;
-    padding-bottom: 48px;
+    // padding-top: 48px;
+    // padding-bottom: 48px;
 
     @include mobile {
-        padding-top: 40px;
-        padding-bottom: 40px;
+        // padding-top: 40px;
+        // padding-bottom: 40px;
         max-width: 80pc;
         margin: 0 auto;
         align-items: initial;

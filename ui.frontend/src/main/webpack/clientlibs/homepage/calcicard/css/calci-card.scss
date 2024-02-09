@@ -43,8 +43,14 @@
     }
 
     &__wrapper {
+        // width: 100%;
+        // display: inline-flex;
+        // justify-content: flex-start;
+
         >.cmp-container {
             margin-bottom: 0;
+            // display: flex;
+            // justify-content: flex-start;
 
             .slick-next {
                 position: absolute;
