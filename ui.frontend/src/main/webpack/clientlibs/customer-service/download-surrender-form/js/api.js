@@ -1,0 +1,169 @@
+import { generateGetCustomerDetailsRequest } from './biz';
+import { openOtpPopup } from './download-surrender-form';
+import { toGenerateOtpRequest } from './biz';
+
+/* Token getcustomerdetails API Call Start */
+// Attach click event listener to the button
+/* document.getElementById('yourButtonId').addEventListener('click', function() {
+    callTokenizationGetCustomerDetails()
+        .then(function(resp) {
+            console.log('Tokenization and customer details retrieval successful');
+            // Further actions after successful tokenization and customer details retrieval
+        })
+        .catch(function(error) {
+            console.error('Error:', error);
+            // Handle errors if necessary
+        });
+}); */
+
+// Modify callTokenizationGetCustomerDetails to return a promise
+export function callTokenizationGetCustomerDetails() {
+    return new Promise(function (resolve, reject) {
+        let apiUrl = apiConfig.tokenizationGetCustomerDetails;
+        var data = "grant_type=client_credentials";
+
+        var xhr = new XMLHttpRequest();
+
+        xhr.addEventListener("readystatechange", function () {
+            if (this.readyState === 4) {
+                if (this.status >= 200 && this.status < 300) {
+                    var access_token = JSON.parse(this.responseText).access_token;
+                    resolve(access_token); // Resolve the promise with access_token
+                } else {
+                    reject(new Error('Failed to retrieve access token')); // Reject the promise with an error
+                }
+            }
+        });
+
+        xhr.open("POST", apiUrl);
+        xhr.setRequestHeader("Authorization", "Basic ZDlhNmMyMjcwNmE4NDlmM2IxZmNiZWM2YTE0MjgxMjU6TkRkbU56SXdPVGd0Wm1Rd1pDMDBabVZqTFRreE1XWXRNRFV5WkRrM1ptSTNNMlEw");
+        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+
+        xhr.send(data);
+    })
+    .then(function (access_token) {
+        // After getting the access token, call the next function using the access token
+        return callGetCustomerDetailsApi(access_token);
+    })
+    .catch(function (error) {
+        console.error('Error in callTokenizationGetCustomerDetails:', error);
+        throw error; // Propagate the error further if needed
+    });
+}
+
+function callGetCustomerDetailsApi(access_token) {
+    return new Promise(function (resolve, reject) {
+        var requestData = generateGetCustomerDetailsRequest();
+
+        var requestJson = {
+            "requestJson": requestData,
+            "headerJson": {
+                "Authorization": "Bearer " + access_token,
+                "encryptedIsFalse": "true"
+            }
+        }
+
+        let apiUrl = apiConfig.getCustomerDetails;
+        let apiError = document.querySelector('.surrender-form .surrender-form-api-error');
+
+        callPostAPI(apiUrl, requestJson)
+            .then(function (resp) {
+                if (document.querySelector('.iflloader-section') !== null) {
+                    document.querySelector('.iflloader-section').style.display = "none";
+                }
+
+                if (resp.statusCode == 200 && resp.responseJson.success == 'true') {
+                    if (!resp.responseJson.getPolicySummaryResponse) {
+                        apiError.textContent = resp.responseJson.message;
+                        apiError.style.display = 'block';
+                    } else {
+                        // Call OTP token API here
+                        return callOtpTokenApi();
+                    }
+                    resolve(resp); // Resolve the promise here
+                } else {
+                    if (resp.responseJson.error) {
+                        apiError.textContent = resp.responseJson.error;
+                        apiError.style.display = 'block';
+                    } else {
+                        apiError.style.display = 'block';
+                    }
+                    reject(new Error("API request failed")); // Reject the promise here
+                }
+            })
+            .catch(function (err) {
+                console.error(err);
+                reject(err); // Reject the promise in case of an error
+            });
+    });
+}
+
+export function callOtpTokenApi() {
+    return new Promise(function (resolve, reject) {
+        let apiUrl = apiConfig.otpTokenApi;
+        var data = "grant_type=client_credentials";
+
+        var xhr = new XMLHttpRequest();
+
+        xhr.addEventListener("readystatechange", function () {
+            if (this.readyState === 4) {
+                if (this.status >= 200 && this.status < 300) {
+                    var access_token = JSON.parse(this.responseText).access_token;
+                    callGenerateOtpApi(access_token)
+                        .then(function (resp) {
+                            openOtpPopup();
+                            resolve(resp); // Resolve the promise here
+                        })
+                        .catch(function (err) {
+                            reject(err); // Reject the promise in case of an error
+                        });
+                } else {
+                    reject(new Error('Failed to call OTP Token API')); // Reject the promise with an error
+                }
+            }
+        });
+
+        xhr.open("POST", apiUrl);
+        xhr.setRequestHeader("Authorization", "Basic MGM2ZGZlN2UwNjBiNDcxNWFkYzQxZjYyNGJiOWNjODE6WmpabU5UTTJaVFF0TXpNMU55MDBZelEzTFRnelpqUXRPR1l5TnprelltTmhZbVJt");
+        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+
+        xhr.send(data);
+    });
+}
+
+function callGenerateOtpApi(access_token) {
+    return new Promise(function (resolve, reject) {
+        var requestData = toGenerateOtpRequest();
+
+        var requestJson = {
+            "requestJson": requestData,
+            "headerJson": {
+                "Authorization": "Bearer " + access_token,
+                /* "encryptedIsFalse": "true" */
+            }
+        };
+
+        let apiUrl = apiConfig.generateOtpApi;
+        let apiError = document.querySelector('.surrender-form .surrender-form-api-error');
+
+        callPostAPI(apiUrl, requestJson)
+            .then(function (resp) {
+                if (resp.statusCode == 200 && resp.responseJson.ESBOTP.ResponseStatus == 'SMS Successfully sent') {
+                    resolve(resp); // Resolve the promise here
+                } else {
+                    if (resp.responseJson.error) {
+                        apiError.textContent = resp.responseJson.error;
+                        apiError.style.display = 'block';
+                    } else {
+                        apiError.style.display = 'block';
+                    }
+                    reject(new Error("API request failed")); // Reject the promise here
+                }
+            })
+            .catch(function (err) {
+                console.error(err);
+                reject(err); // Reject the promise in case of an error
+            });
+    });
+}
+

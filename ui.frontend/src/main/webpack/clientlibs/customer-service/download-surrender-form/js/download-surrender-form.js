@@ -1,75 +1,74 @@
-const subscribe = document.querySelector(".otp-btn");
-const popup = document.getElementById("popup");
-const closeBtn = document.querySelector(".surrender-otp-popup");
-
-subscribe.addEventListener("click", function (event) {
-  event.preventDefault(); // Prevent the default form submission behavior
-
-  // Assuming you want to show the popup unconditionally
-  popup.style.display = "block";
-  document.body.style.overflow = "hidden"; // Disable scrolling
-});
-
-closeBtn.addEventListener("click", function () {
-  popup.style.display = "none";
-  document.body.style.overflow = "auto"; // Enable scrolling
-});
-
-popup.addEventListener("click", function (event) {
-  if (event.target === popup) {
-    popup.style.display = "none";
-    document.body.style.overflow = "auto"; // Enable scrolling
-  }
-});
-
-// let subscribes = document.querySelector(".verify-btn");
-// const popups = document.getElementById("popups");
-// const closeBtns = document.querySelector(".thnku-popup");
-
-// subscribe.addEventListener("click", function (event) {
-//   event.preventDefault(); // Prevent the default form submission behavior
-
-//   // Assuming you want to show the popup unconditionally
-//   popups.style.display = "block";
-//   document.body.style.overflow = "hidden"; // Disable scrolling
-// });
-
-// closeBtns.addEventListener("click", function () {
-//   popups.style.display = "none";
-//   document.body.style.overflow = "auto"; // Enable scrolling
-// });
-
-// popups.addEventListener("click", function (event) {
-//   if (event.target === popup) {
-//     popups.style.display = "none";
-//     document.body.style.overflow = "auto"; // Enable scrolling
-//   }
-// });
+import { callTokenizationGetCustomerDetails } from './api'
 document.addEventListener("DOMContentLoaded", function () {
-  var openPopupBtn = document.getElementById("openPopupBtn");
-  var closePopupBtn = document.getElementById("closePopupBtn");
-  var popup = document.getElementById("popupreg");
+  sendOtpButtonClickEvent();
+  closeOtpPopup();
+  verifyOtpPopupEvent();
+  dobCalenderInitialization();
+  crossIconFunctionalityEvents();
+});
+
+function sendOtpButtonClickEvent() {
+  const sendOtpButton = document.querySelector(".otp-btn");
+  if (sendOtpButton)
+    sendOtpButton.addEventListener("click", function (event) {
+      event.preventDefault(); // Prevent the default form submission behavior
+      callTokenizationGetCustomerDetails()
+        .then(function(resp) {
+            console.log('Tokenization and customer details retrieval successful');
+        })
+        .catch(function(error) {
+            console.error('Error:', error);
+        });
+    });
+}
+const otpPopup = document.getElementById("popup");
+export function openOtpPopup() {
+  if (otpPopup) {
+    otpPopup.style.display = "block";
+    document.body.style.overflow = "hidden"; // Disable scrolling
+  }
+}
+
+function closeOtpPopup() {
+  const closeOtpBtn = document.querySelector(".surrender-otp-popup");
+  closeOtpBtn.addEventListener("click", function () {
+    otpPopup.style.display = "none";
+    document.body.style.overflow = "auto"; // Enable scrolling
+  });
+
+  otpPopup.addEventListener("click", function (event) {
+    if (event.target === popup) {
+      popup.style.display = "none";
+      document.body.style.overflow = "auto"; // Enable scrolling
+    }
+  });
+}
+
+function verifyOtpPopupEvent() {
+  var openThankuPopupBtn = document.getElementById("openPopupBtn");
+  var closethankuPopupBtn = document.getElementById("closePopupBtn");
+  var thankYouPopup = document.getElementById("popupreg");
 
   // Open popup
-  openPopupBtn.addEventListener("click", function () {
-    popup.style.display = "flex";
+  openThankuPopupBtn.addEventListener("click", function () {
+    thankYouPopup.style.display = "flex";
   });
 
   // Close popup
-  closePopupBtn.addEventListener("click", function () {
-    popup.style.display = "none";
+  closethankuPopupBtn.addEventListener("click", function () {
+    thankYouPopup.style.display = "none";
   });
 
   // Close popup if user clicks outside of it
   window.addEventListener("click", function (event) {
-    if (event.target === popup) {
-      popup.style.display = "none";
+    if (event.target === thankYouPopup) {
+      thankYouPopup.style.display = "none";
     }
   });
-});
+}
 
 //calender
-document.addEventListener("DOMContentLoaded", function () {
+function dobCalenderInitialization() {
   var currentDate = new Date();
   if (document.querySelector("#cal-inp")) {
     var airDatepicker = new AirDatepicker("#cal-inp", {
@@ -164,51 +163,50 @@ document.addEventListener("DOMContentLoaded", function () {
 
     airDatepicker.init();
   }
-});
-
-var imgElement = document.querySelector('.right-icon-place');
-var inputElement =document.querySelector('.policynm');
-var inputMob =document.querySelector('.Mobilenm')
-var mobinputImg =document.querySelector('.right-icon-img')
-
-
-//policy number input cross icon functionality
-if (imgElement != null) {
-  imgElement.addEventListener('click', function (event) {
-    inputElement.value='';
-       inputMob.value='';
-    
-    imgElement.style.display="none";
-
-
-  });
 }
 
-inputElement.addEventListener("input", function (event) {
-  // Check if the input has a value
-  if (inputElement.value.trim() !== '') {
-    imgElement.style.display = 'block'; // Display the cross image
-  } else {
-    imgElement.style.display = 'none'; // Hide the cross image if input is empty
+function crossIconFunctionalityEvents() {
+  var imgElement = document.querySelector('.right-icon-place');
+  var inputElement = document.querySelector('.policynm');
+  var inputMob = document.querySelector('.Mobilenm');
+  var mobinputImg = document.querySelector('.right-icon-img');
+
+  /* policy number input cross icon functionality */
+  if (imgElement != null) {
+    imgElement.addEventListener('click', function (event) {
+      inputElement.value = '';
+      inputMob.value = '';
+      imgElement.style.display = "none";
+    });
   }
-});
 
+  if (inputElement) {
+    inputElement.addEventListener("input", function (event) {
+      // Check if the input has a value
+      if (inputElement.value.trim() !== '') {
+        imgElement.style.display = 'block'; // Display the cross image
+      } else {
+        imgElement.style.display = 'none'; // Hide the cross image if input is empty
+      }
+    });
+  }
 
-//mobile number input cross icon functionality
-if (mobinputImg != null) {
-  mobinputImg.addEventListener('click', function (event) {
-    inputMob.value='';
-    mobinputImg.style.display="none";
+  /* mobile number input cross icon functionality */
+  if (mobinputImg != null) {
+    mobinputImg.addEventListener('click', function (event) {
+      inputMob.value = '';
+      mobinputImg.style.display = "none";
+    });
+  }
 
+  if (inputMob) {
+    inputMob.addEventListener("input", function (event) {      
+      if (inputMob.value.trim() !== '') {     // Check if the input has a value
+        mobinputImg.style.display = 'block'; // Display the cross image
+      } else {
+        mobinputImg.style.display = 'none'; // Hide the cross image if input is empty
+      }
+    });
+  }
 
-  });
 }
-
-inputMob.addEventListener("input", function (event) {
-  // Check if the input has a value
-  if (inputMob.value.trim() !== '') {
-    mobinputImg.style.display = 'block'; // Display the cross image
-  } else {
-    mobinputImg.style.display = 'none'; // Hide the cross image if input is empty
-  }
-});
