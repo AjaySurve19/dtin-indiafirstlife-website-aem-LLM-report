@@ -8,8 +8,8 @@
     .sub-blog-section {
         padding-bottom: 40px;
         border-bottom: 1px solid #C8C6C7;
-        display: flex;
-        gap: 40px;
+        // display: flex;
+        // gap: 40px;
 
         @include mobile {
             flex-direction: column;
@@ -18,11 +18,11 @@
         }
 
         .banner-left-sec {
-            max-width: 620px;
+           
             width: 100%;
 
             @include mobile {
-                max-width: unset;
+                
                 width: 100%;
             }
 
@@ -30,7 +30,7 @@
                 color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(56px);
-                font-weight: map-get($font-weights, medium);
+                font-weight: map-get($font-weights, bold);
                 line-height: 64.96px;
 
                 @include mobile {
