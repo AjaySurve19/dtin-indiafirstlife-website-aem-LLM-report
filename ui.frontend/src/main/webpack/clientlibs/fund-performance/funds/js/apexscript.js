@@ -30,12 +30,12 @@ var series2 = [
 var options = {
   series: [
     {
-      name: 'Equity Fund',
+      name: 'Benchmark',
       type: 'line',
       data: series1
     },
     {
-      name: 'Benchmark',
+      name: 'Equity Fund',
       type: 'area',
       color: '#f4a537',
       data: series2
@@ -60,13 +60,13 @@ var options = {
           shade: 'dark',
           type: 'vertical',
           shadeIntensity: 0.9,
-          gradientToColors: ['#F26E10', '#19417A'],
+          gradientToColors: ['#F26E10', '#fff'],
           opacityFrom: 0.9,
           opacityTo: 0.1,
           stops: [0, 100],
           colorStops: [
             { offset: 0, color: '#F26E10' },
-            { offset: 100, color: '#19417A' }
+            { offset: 100, color: '#fff' }
           ]
         }
       },
