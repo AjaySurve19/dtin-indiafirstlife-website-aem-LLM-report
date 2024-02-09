@@ -874,7 +874,7 @@
                         margin-bottom: 24px;
                     }
 
-                    p {
+                    a {
                         color: $Aubergine;
                         font-family: $gotham-pro;
                         font-size: rem(14px);
@@ -902,6 +902,8 @@
 
             .search_result_div-typing_state {
                 .typing_state-search_item {
+                    display: block;
+                    color: #221F20;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-weight: 500;

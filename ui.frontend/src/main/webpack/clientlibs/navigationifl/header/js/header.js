@@ -249,6 +249,9 @@ $('.header-search-open-evt').on('click', function() {
 
 $('.search_input_div-close_evt').on('click', function () {
   $('.search-search_wrapper_evt').addClass('dsp-none');
+  $('#header-search-evt').val('');
+  $('.search_result_div-typing_state').addClass('dsp-none');
+  $('.search_result_div-popular_searches_div').removeClass('dsp-none');
 })
 
 $('.main-mobile_heading_toggle_evt').on('click', function (e) {
