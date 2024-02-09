@@ -4,6 +4,7 @@ import com.day.cq.commons.jcr.JcrConstants;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.ifli.website.core.services.ResourceHelper;
+import org.apache.jackrabbit.commons.JcrUtils;
 import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.SlingHttpServletResponse;
 import org.apache.sling.api.resource.LoginException;
@@ -40,6 +41,9 @@ public class PageViewCountApi extends SlingAllMethodsServlet {
 		Session session=null;
 		response.setContentType("application/json");
 			try {
+				resourceResolver = resourceHelper.getResourceResolver();
+				session=resourceResolver.adaptTo(Session.class);
+
 				String viewscount=null;
 				BufferedReader reader = request.getReader();
 				StringBuilder requestBody = new StringBuilder();
@@ -48,24 +52,29 @@ public class PageViewCountApi extends SlingAllMethodsServlet {
 					requestBody.append(line);
 				}
 
-
+				Node countroot=resourceResolver.getResource("/content/ifliwebsite/in/counts").adaptTo(Node.class);
 				JSONObject jsonObject = new JSONObject(requestBody.toString());
 
 				String path=jsonObject.getString("path").toString();
-				//String path = request.getResource().getValueMap().get("path").toString();
-				resourceResolver = resourceHelper.getResourceResolver();
-				session=resourceResolver.adaptTo(Session.class);
-				Node currentpage=resourceResolver.getResource(path).adaptTo(Node.class);
+				String page_title = path.substring(path.lastIndexOf("/")).replaceAll("/", "");
+				if (page_title.equals("")) {
+					String[] pageTitles = path.split("/");
+					page_title = pageTitles[pageTitles.length - 1];
+				}
 
-				if(	currentpage.getNode(JcrConstants.JCR_CONTENT).hasProperty("viewcount")){
-					int count= Integer.parseInt(currentpage.getNode(JcrConstants.JCR_CONTENT).getProperty("viewcount").getString());
+				//String path = request.getResource().getValueMap().get("path").toString();
+				if(countroot.hasNode(page_title)){
+					Node currentpage=resourceResolver.getResource(countroot.getPath()+"/"+page_title).adaptTo(Node.class);
+					int count= Integer.parseInt(currentpage.getProperty("viewcount").getString());
 					count++;
-					currentpage.getNode(JcrConstants.JCR_CONTENT).setProperty("viewcount",Integer.toString(count));
-					viewscount=currentpage.getNode(JcrConstants.JCR_CONTENT).getProperty("viewcount").getString();
+					currentpage.setProperty("viewcount",Integer.toString(count));
+					viewscount=currentpage.getProperty("viewcount").getString();
 					session.save();
 				}else {
+					Node newnode= JcrUtils.getOrCreateByPath(countroot.getPath()+"/"+page_title, JcrConstants.NT_UNSTRUCTURED,session);
+					newnode.setProperty("pagePath",path);
+					newnode.setProperty("viewcount","1");
 					viewscount="1";
-					currentpage.getNode(JcrConstants.JCR_CONTENT).setProperty("viewcount","1");
 					session.save();
 				}
 				if(!Objects.isNull(viewscount)){
