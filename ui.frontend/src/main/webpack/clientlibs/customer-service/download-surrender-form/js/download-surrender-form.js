@@ -1,4 +1,5 @@
-import { callTokenizationGetCustomerDetails } from './api'
+import { callTokenizationGetCustomerDetails } from './api';
+import { callValidateOtpApi } from './api';
 document.addEventListener("DOMContentLoaded", function () {
   dobCalenderInitialization();
   sendOtpButtonClickEvent();
@@ -147,7 +148,13 @@ function verifyOtpPopupEvent() {
   /* Open Thank You popup */
   if(openThankuPopupBtn){
     openThankuPopupBtn.addEventListener("click", function () {
-      thankYouPopup.style.display = "flex";
+      callValidateOtpApi()
+        .then(function(resp) {
+          openThankyouPopup();
+        })
+        .catch(function(error) {
+            console.error('Error:', error);
+        });
     });
   }
 
@@ -167,6 +174,15 @@ function verifyOtpPopupEvent() {
     });
   }
   
+}
+
+export function openThankyouPopup(){
+  /* Close Otp popup */
+  otpPopup.style.display = 'none';
+  document.body.style.overflow = 'auto';
+  /* open thank you popup */
+  var thankYouPopup = document.getElementById("popupreg");
+  thankYouPopup.style.display = "flex";
 }
 
 function crossIconFunctionalityEvents() {

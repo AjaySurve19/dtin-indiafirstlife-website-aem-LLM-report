@@ -1,22 +1,10 @@
 import { generateGetCustomerDetailsRequest } from './biz';
 import { openOtpPopup } from './download-surrender-form';
 import { toGenerateOtpRequest } from './biz';
+import { toGenerateValidateOtpRequest } from './biz';
 
+var otp_access_token;
 /* Token getcustomerdetails API Call Start */
-// Attach click event listener to the button
-/* document.getElementById('yourButtonId').addEventListener('click', function() {
-    callTokenizationGetCustomerDetails()
-        .then(function(resp) {
-            console.log('Tokenization and customer details retrieval successful');
-            // Further actions after successful tokenization and customer details retrieval
-        })
-        .catch(function(error) {
-            console.error('Error:', error);
-            // Handle errors if necessary
-        });
-}); */
-
-// Modify callTokenizationGetCustomerDetails to return a promise
 export function callTokenizationGetCustomerDetails() {
     return new Promise(function (resolve, reject) {
         let apiUrl = apiConfig.tokenizationGetCustomerDetails;
@@ -108,8 +96,8 @@ export function callOtpTokenApi() {
         xhr.addEventListener("readystatechange", function () {
             if (this.readyState === 4) {
                 if (this.status >= 200 && this.status < 300) {
-                    var access_token = JSON.parse(this.responseText).access_token;
-                    callGenerateOtpApi(access_token)
+                    otp_access_token = JSON.parse(this.responseText).access_token;
+                    callGenerateOtpApi(otp_access_token)
                         .then(function (resp) {
                             openOtpPopup();
                             resolve(resp); // Resolve the promise here
@@ -131,14 +119,14 @@ export function callOtpTokenApi() {
     });
 }
 
-function callGenerateOtpApi(access_token) {
+function callGenerateOtpApi(otp_access_token) {
     return new Promise(function (resolve, reject) {
         var requestData = toGenerateOtpRequest();
 
         var requestJson = {
             "requestJson": requestData,
             "headerJson": {
-                "Authorization": "Bearer " + access_token,
+                "Authorization": "Bearer " + otp_access_token,
                 /* "encryptedIsFalse": "true" */
             }
         };
@@ -149,21 +137,49 @@ function callGenerateOtpApi(access_token) {
         callPostAPI(apiUrl, requestJson)
             .then(function (resp) {
                 if (resp.statusCode == 200 && resp.responseJson.ESBOTP.ResponseStatus == 'SMS Successfully sent') {
-                    resolve(resp); // Resolve the promise here
+                    resolve(resp); /* Resolve the promise here */
                 } else {
-                    if (resp.responseJson.error) {
-                        apiError.textContent = resp.responseJson.error;
-                        apiError.style.display = 'block';
-                    } else {
-                        apiError.style.display = 'block';
-                    }
-                    reject(new Error("API request failed")); // Reject the promise here
+                    apiError.textContent = resp.responseJson.ESBOTP.ResponseStatus;
+                    apiError.style.display = 'block';
+                    reject(new Error("API request failed")); /* Reject the promise here */
                 }
             })
             .catch(function (err) {
                 console.error(err);
-                reject(err); // Reject the promise in case of an error
+                reject(err); /* Reject the promise in case of an error */
             });
     });
+}
+
+export function callValidateOtpApi(){
+    return new Promise(function (resolve, reject) {
+        var requestData = toGenerateValidateOtpRequest();
+
+        var requestJson = {
+            "requestJson": requestData,
+            "headerJson": {
+                "Authorization": "Bearer " + otp_access_token,
+                /* "encryptedIsFalse": "true" */
+            }
+        };
+
+        let apiUrl = apiConfig.validateOtpApi;
+        let apiError = document.querySelector('.otp-validation .error-pop');
+
+        callPostAPI(apiUrl, requestJson)
+            .then(function (resp) {
+                if (resp.statusCode == 200 && resp.responseJson.ESBOTP.ResponseStatus == 'OTP Validated Successfully') {               
+                    resolve(resp); /* Resolve the promise here */
+                } else {
+                    apiError.textContent = resp.responseJson.ESBOTP.ResponseStatus;
+                    apiError.style.display = 'block';
+                    reject(new Error("API request failed")); /* Reject the promise here */
+                }
+            })
+            .catch(function (err) {
+                console.error(err);
+                reject(err); /*  Reject the promise in case of an error */
+            });
+    }); 
 }
 
