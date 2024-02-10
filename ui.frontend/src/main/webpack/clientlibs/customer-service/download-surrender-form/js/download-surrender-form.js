@@ -1,73 +1,13 @@
 import { callTokenizationGetCustomerDetails } from './api'
 document.addEventListener("DOMContentLoaded", function () {
+  dobCalenderInitialization();
   sendOtpButtonClickEvent();
   closeOtpPopup();
-  verifyOtpPopupEvent();
-  dobCalenderInitialization();
+  verifyOtpPopupEvent();  
   crossIconFunctionalityEvents();
 });
 
-function sendOtpButtonClickEvent() {
-  const sendOtpButton = document.querySelector(".otp-btn");
-  if (sendOtpButton)
-    sendOtpButton.addEventListener("click", function (event) {
-      event.preventDefault(); // Prevent the default form submission behavior
-      callTokenizationGetCustomerDetails()
-        .then(function(resp) {
-            console.log('Tokenization and customer details retrieval successful');
-        })
-        .catch(function(error) {
-            console.error('Error:', error);
-        });
-    });
-}
-const otpPopup = document.getElementById("popup");
-export function openOtpPopup() {
-  if (otpPopup) {
-    otpPopup.style.display = "block";
-    document.body.style.overflow = "hidden"; // Disable scrolling
-  }
-}
-
-function closeOtpPopup() {
-  const closeOtpBtn = document.querySelector("#popup");
-  closeOtpBtn.addEventListener("click", function () {
-    otpPopup.style.display = "none";
-    document.body.style.overflow = "auto"; // Enable scrolling
-  });
-
-  otpPopup.addEventListener("click", function (event) {
-    if (event.target === popup) {
-      popup.style.display = "none";
-      document.body.style.overflow = "auto"; // Enable scrolling
-    }
-  });
-}
-
-function verifyOtpPopupEvent() {
-  var openThankuPopupBtn = document.getElementById("openPopupBtn");
-  var closethankuPopupBtn = document.getElementById("closePopupBtn");
-  var thankYouPopup = document.getElementById("popupreg");
-
-  // Open popup
-  openThankuPopupBtn.addEventListener("click", function () {
-    thankYouPopup.style.display = "flex";
-  });
-
-  // Close popup
-  closethankuPopupBtn.addEventListener("click", function () {
-    thankYouPopup.style.display = "none";
-  });
-
-  // Close popup if user clicks outside of it
-  window.addEventListener("click", function (event) {
-    if (event.target === thankYouPopup) {
-      thankYouPopup.style.display = "none";
-    }
-  });
-}
-
-//calender
+/* DOB calender Initialization */
 function dobCalenderInitialization() {
   var currentDate = new Date();
   if (document.querySelector("#cal-inp")) {
@@ -113,7 +53,7 @@ function dobCalenderInitialization() {
         }
       },
       autoClose: true,
-      // buttons: ['today', 'clear'],
+       /* buttons: ['today', 'clear'], */
       locale: {
         days: [
           "Sunday",
@@ -165,6 +105,70 @@ function dobCalenderInitialization() {
   }
 }
 
+function sendOtpButtonClickEvent() {
+  const sendOtpButton = document.querySelector(".otp-btn");
+  if (sendOtpButton)
+    sendOtpButton.addEventListener("click", function (event) {
+      event.preventDefault();
+      callTokenizationGetCustomerDetails()
+        .then(function(resp) {
+            console.log('Tokenization and customer details retrieval successful');
+        })
+        .catch(function(error) {
+            console.error('Error:', error);
+        });
+    });
+}
+const otpPopup = document.getElementById('popup');
+export function openOtpPopup() {
+  if (otpPopup) {
+    otpPopup.style.display = "block";
+    document.body.style.overflow = "hidden";  /* Disable scrolling */
+  }
+}
+
+/* OTP popup outside Click close popup Start */
+function closeOtpPopup() {  
+  if (otpPopup) {
+    otpPopup.addEventListener('click', function (event) {
+          if (event.target === otpPopup) {
+              otpPopup.style.display = 'none';
+              document.body.style.overflow = 'auto';  /* Enable scrolling */
+          }
+      });
+  }
+}
+
+function verifyOtpPopupEvent() {
+  var openThankuPopupBtn = document.getElementById("openPopupBtn");
+  var closethankuPopupBtn = document.getElementById("closePopupBtn");
+  var thankYouPopup = document.getElementById("popupreg");
+
+  /* Open Thank You popup */
+  if(openThankuPopupBtn){
+    openThankuPopupBtn.addEventListener("click", function () {
+      thankYouPopup.style.display = "flex";
+    });
+  }
+
+  /* Close popup thank you popup cross click*/
+  if(closethankuPopupBtn){
+    closethankuPopupBtn.addEventListener("click", function () {
+      thankYouPopup.style.display = "none";
+    });
+  }
+
+  /* Close popup if user clicks outside of it */
+  if(thankYouPopup){
+    thankYouPopup.addEventListener("click", function (event) {
+      if (event.target === thankYouPopup) {
+        thankYouPopup.style.display = "none";
+      }
+    });
+  }
+  
+}
+
 function crossIconFunctionalityEvents() {
   var imgElement = document.querySelector('.right-icon-place');
   var inputElement = document.querySelector('.policynm');
@@ -182,11 +186,11 @@ function crossIconFunctionalityEvents() {
 
   if (inputElement) {
     inputElement.addEventListener("input", function (event) {
-      // Check if the input has a value
+       /* Check if the input has a value */
       if (inputElement.value.trim() !== '') {
-        imgElement.style.display = 'block'; // Display the cross image
+        imgElement.style.display = 'block'; /* Display the cross image */
       } else {
-        imgElement.style.display = 'none'; // Hide the cross image if input is empty
+        imgElement.style.display = 'none'; /* Hide the cross image if input is empty */
       }
     });
   }
@@ -201,10 +205,10 @@ function crossIconFunctionalityEvents() {
 
   if (inputMob) {
     inputMob.addEventListener("input", function (event) {      
-      if (inputMob.value.trim() !== '') {     // Check if the input has a value
-        mobinputImg.style.display = 'block'; // Display the cross image
+      if (inputMob.value.trim() !== '') {      /* Check if the input has a value */
+        mobinputImg.style.display = 'block';  /* Display the cross image */
       } else {
-        mobinputImg.style.display = 'none'; // Hide the cross image if input is empty
+        mobinputImg.style.display = 'none';  /* Hide the cross image if input is empty */
       }
     });
   }
