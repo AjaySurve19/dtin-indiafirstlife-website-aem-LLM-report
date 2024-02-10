@@ -30,7 +30,7 @@ export function openOtpPopup() {
 }
 
 function closeOtpPopup() {
-  const closeOtpBtn = document.querySelector(".surrender-otp-popup");
+  const closeOtpBtn = document.querySelector("#popup");
   closeOtpBtn.addEventListener("click", function () {
     otpPopup.style.display = "none";
     document.body.style.overflow = "auto"; // Enable scrolling
