@@ -81,21 +81,42 @@
                             display: none;
                         }
 
-                        h4 {
+                        .surrender_form_title {
+                            .cmp-title__text {
+                                color: var(--Grays-Black, #221F20);
+                                font-family: $gotham-pro;
+                                font-size: rem(32px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 34.56px;
+                            }
+                        }
+
+                        .surrender_form_description {
+                            .surrender-form-description {
+                                p {
+                                    color: #000;
+                                    font-family: $gotham-pro;
+                                    font-size: rem(16px);
+                                    font-weight: map-get($font-weights, regular);
+                                    line-height: 18.56px;
+                                }
+                            }
+                        }
+                        /* h4 {
                             color: var(--Grays-Black, #221F20);
                             font-family: $gotham-pro;
                             font-size: rem(32px);
                             font-weight: map-get($font-weights, medium);
                             line-height: 34.56px;
-                        }
+                        } */
 
-                        p {
+                        /* p {
                             color: #000;
                             font-family: $gotham-pro;
                             font-size: rem(16px);
                             font-weight: map-get($font-weights, regular);
                             line-height: 18.56px;
-                        }
+                        } */
                     }
 
                     .surrender-form {
@@ -151,20 +172,45 @@
                                         height: 44px;
                                         border-radius: 8px;
                                         border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-                                        background: var(--Grays-White, #FFF);
+                                        background: transparent;
+                                        z-index: 1;
+                                    }
+                                    .right-icon-place{
+                                        position: absolute;
+                                        right: 2%;
+                                        top: 10px;
+                                        display: none;
+                                        z-index: 1;
+                                    }
+                                    .right-icon-img{
+                                        position: absolute;
+                                        right: 2%;
+                                        top: 10px;
+                                        display: none;
+                                        z-index: 1;
+
+
+                                    }
+                                    span{
+                                        position: absolute;
+                                        top: 45px;
                                     }
 
                                 }
+                               
+                                .calender-wrapper {
 
-                                .calender-wrapper::after {
-                                    content: url('/content/dam/ifliwebsite/icons/calender-gray-icons.svg');
-                                    display: block;
+
+                                    &::after{                                  
+                                    content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");                                   display: block;
                                     height: 24px;
                                     width: 24px;
                                     right: 3%;
                                     margin-left: 8px;
                                     position: absolute;
                                     cursor: pointer;
+                                    }
+
                                 }
                             }
 
