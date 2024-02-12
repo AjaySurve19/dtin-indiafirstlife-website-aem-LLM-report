@@ -1,0 +1,128 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
+
+.calculate-income-tax-for-fY-main-container {
+    >.cmp-container {
+        display: flex;
+        // padding: 40px 80px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 32px;
+        align-self: stretch;
+
+        .calculatefY-heading-text {
+            width: 100%;
+
+            .cmp-text {
+                display: flex;
+                padding: 16px 0px;
+                align-items: center;
+                gap: 264px;
+                align-self: stretch;
+
+                p {
+                    color: $Aubergine;
+                    font-family: $gotham-pro;
+                    font-size: rem(32px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 34.56px;
+                }
+            }
+        }
+
+        .calculatefY-tables-text {
+            width: 100%;
+
+            .cmp-text {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+
+                table {
+                    width: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: self-start;
+                }
+
+                thead {
+                    width: 100%;
+
+                    tr {
+                        width: 100%;
+                        display: flex;
+                        padding: 24px 16px;
+                        justify-content: space-around;
+                        align-items: center;
+                        gap: 8px;
+                        align-self: stretch;
+                        border-radius: 16px 16px 0px 0px;
+                        background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+
+                        th {
+                            width: 100%;
+                            max-width: 410px;
+                            color: $white-1;
+                            font-family: $gotham-pro;
+                            font-size: rem(18px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 24px;
+                        }
+                    }
+                }
+
+                tbody {
+                    width: 100%;
+                    border: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+
+                    tr {
+                        width: 100%;
+
+                        td {
+                            color: $Aubergine;
+                            text-align: center;
+                            font-size: rem(16px);
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 24px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .calculate-income-tax-for-fY-buttons-container {
+        >.cmp-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            align-self: stretch;
+
+            .calculatefY-buttons {
+                display: flex;
+                align-items: flex-start;
+                gap: 16px;
+                align-self: stretch;
+
+                .cmp-button {
+                    display: flex;
+                    height: 48px;
+                    padding: 0px 24px;
+                    justify-content: center;
+                    align-items: center;
+                    border-radius: 100px;
+                    border: 0.4px solid var(--Grays-Gray-600, #757172);
+
+                    .cmp-button__text {
+                        color: $yankees-blue;
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 18.56px;
+                    }
+                }
+            }
+        }
+    }
+}
