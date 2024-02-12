@@ -11,6 +11,10 @@
         gap: 32px;
         align-self: stretch;
 
+        @include mobile {
+            gap: 24px;
+        }
+
         .calculatefY-heading-text {
             width: 100%;
 
@@ -21,12 +25,21 @@
                 gap: 264px;
                 align-self: stretch;
 
+                @include mobile {
+                    padding: 0;
+                }
+
                 p {
                     color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(32px);
                     font-weight: map-get($font-weights, medium);
                     line-height: 34.56px;
+
+                    @include mobile {
+                        font-size: rem(24px);
+                        line-height: 25.92px;
+                    }
                 }
             }
         }
@@ -68,36 +81,83 @@
                             font-size: rem(18px);
                             font-weight: map-get($font-weights, medium);
                             line-height: 24px;
+
+                            @include mobile {
+                                font-size: rem(16px);
+                                line-height: 18.56px;
+                                letter-spacing: -0.2px;
+                            }
                         }
                     }
                 }
 
                 tbody {
                     width: 100%;
-                    border: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                    border-radius: 0px 0px 16px 16px;
+                    border-right: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                    border-bottom: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                    border-left: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                    background: var(--Grays-White, #FFF);
 
                     tr {
                         width: 100%;
+                        display: flex;
+                        padding: 24px 16px;
+                        justify-content: center;
+                        align-items: center;
+                        gap: 8px;
+                        align-self: stretch;
+                        border-bottom: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+
+                        @include mobile {
+                            gap: 46px;
+                        }
 
                         td {
+                            width: 100%;
+                            max-width: 410px;
                             color: $Aubergine;
                             text-align: center;
                             font-size: rem(16px);
                             font-weight: map-get($font-weights, regular);
                             line-height: 24px;
+
+                            @include mobile {
+                                font-size: rem(14px);
+                                line-height: 24px;
+                            }
                         }
+
+                        td.active {
+                            font-weight: map-get($font-weights, bold);
+                        }
+
                     }
                 }
+
+                tbody {
+                    tr:last-child {
+                        border: none;
+                    }
+                }
+
             }
         }
     }
 
     .calculate-income-tax-for-fY-buttons-container {
+        width: 100%;
+
         >.cmp-container {
             display: flex;
             align-items: flex-start;
             gap: 16px;
             align-self: stretch;
+
+            @include mobile {
+                width: 100%;
+                flex-direction: column;
+            }
 
             .calculatefY-buttons {
                 display: flex;
@@ -105,7 +165,12 @@
                 gap: 16px;
                 align-self: stretch;
 
+                @include mobile {
+                    width: 100%;
+                }
+
                 .cmp-button {
+                    width: 100%;
                     display: flex;
                     height: 48px;
                     padding: 0px 24px;
@@ -113,6 +178,7 @@
                     align-items: center;
                     border-radius: 100px;
                     border: 0.4px solid var(--Grays-Gray-600, #757172);
+                    background: transparent;
 
                     .cmp-button__text {
                         color: $yankees-blue;
@@ -120,6 +186,11 @@
                         font-size: rem(16px);
                         font-weight: map-get($font-weights, medium);
                         line-height: 18.56px;
+
+                        @include mobile {
+                            font-size: rem(14px);
+                            line-height: 16.24px;
+                        }
                     }
                 }
             }
