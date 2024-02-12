@@ -32,8 +32,9 @@ var options = {
     {
       name: 'Benchmark',
       type: 'line',
-      data: series1,
       color: '#19417A',
+      data: series1,
+      
     },
     {
       name: 'Equity Fund',
@@ -61,13 +62,13 @@ var options = {
           shade: 'dark',
           type: 'vertical',
           shadeIntensity: 0.9,
-          gradientToColors: ['#F26E10', '#fff'],
+          gradientToColors: ['#F2652259, #F2652200'],
           opacityFrom: 0.9,
           opacityTo: 0.1,
           stops: [0, 100],
           colorStops: [
-            { offset: 0, color: '#F26E10' },
-            { offset: 100, color: '#fff' }
+            { offset: 0, color: '#F2652259' },
+            { offset: 100, color: '#F2652200' }
           ]
         }
       },

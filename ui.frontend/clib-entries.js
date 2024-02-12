@@ -80,7 +80,8 @@ const commonComponents = {
   viewCount: SOURCE_ROOT + '/clientlibs/view_count/main.ts',
   IncometaxforFY: SOURCE_ROOT + '/clientlibs/tools-and-calculators/Income-tax-for-FY/main.ts',
   viewCount:SOURCE_ROOT+'/clientlibs/view_count/main.ts',
-  pmjjbyBannerForm : SOURCE_ROOT+'/clientlibs/customer-services/pmjjby-banner-form/main.ts'
+  pmjjbyBannerForm : SOURCE_ROOT+'/clientlibs/customer-services/pmjjby-banner-form/main.ts',
+  policydownlaod : SOURCE_ROOT+'/clientlibs/fund-performance/policy-download/main.ts',
 
 
 }
