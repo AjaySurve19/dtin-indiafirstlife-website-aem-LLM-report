@@ -152,6 +152,9 @@ const cliArray = [
   {name: 'accidentaldeathbenefit',module:'InsuranceKiKitab'},
   {name: 'viewCount' ,module:'viewCount'},
   {name: 'IncometaxforFY' ,module:'toolsandcalculators'},
+  {name: 'viewcount',module:'viewcount'},
+  {name: "pmjjbyBannerForm", module: "customer-services" },
+
 
 ]
 
