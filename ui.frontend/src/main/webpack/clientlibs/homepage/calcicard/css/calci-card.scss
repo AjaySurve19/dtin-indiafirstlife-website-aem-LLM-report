@@ -246,6 +246,26 @@
                 }
             }
         }
+    &.three-calci-cards{
+        .cmp-container{
+            display: flex;
+            gap: 24px;
+            .calci-card{
+                width: calc((100% - 48px) / 3);
+            }
+        }
+    }
+
+    &.four-calci-cards{
+        .cmp-container{
+            display: flex;
+            gap: 24px;
+            .calci-card{
+                width: calc((100% - 72px) / 4);
+            }
+        }
+    }
+    
     }
 
     .slick-dots {
