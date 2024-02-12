@@ -1,4 +1,5 @@
 import { callTokenizationGetCustomerDetails, callValidateOtpApi, callTokenizationApiLeadCreation } from './api';
+import { showOtpErrorMessage } from './render';
 
 document.addEventListener("DOMContentLoaded", function () {
   dobCalenderInitialization();
@@ -153,7 +154,7 @@ function verifyOtpPopupEvent() {
           callTokenizationApiLeadCreation();          
         })
         .catch(function(error) {
-            console.error('Error:', error);
+          showOtpErrorMessage(error);          
         });
     });
   }

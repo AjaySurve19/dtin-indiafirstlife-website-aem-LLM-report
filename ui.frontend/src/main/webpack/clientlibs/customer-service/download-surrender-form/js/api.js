@@ -175,7 +175,7 @@ export function callValidateOtpApi(){
                 } else {
                     apiError.textContent = resp.responseJson.ESBOTP.ResponseStatus;
                     apiError.style.display = 'block';
-                    reject(new Error("API request failed")); /* Reject the promise here */
+                    reject(resp.responseJson.ESBOTP.ResponseStatus); /* Reject the promise here */
                 }
             })
             .catch(function (err) {
