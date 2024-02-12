@@ -1,5 +1,5 @@
-import { callTokenizationGetCustomerDetails } from './api';
-import { callValidateOtpApi } from './api';
+import { callTokenizationGetCustomerDetails, callValidateOtpApi, callTokenizationApiLeadCreation } from './api';
+
 document.addEventListener("DOMContentLoaded", function () {
   dobCalenderInitialization();
   sendOtpButtonClickEvent();
@@ -150,7 +150,7 @@ function verifyOtpPopupEvent() {
     openThankuPopupBtn.addEventListener("click", function () {
       callValidateOtpApi()
         .then(function(resp) {
-          openThankyouPopup();
+          callTokenizationApiLeadCreation();          
         })
         .catch(function(error) {
             console.error('Error:', error);

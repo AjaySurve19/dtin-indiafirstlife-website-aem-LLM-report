@@ -87,3 +87,63 @@ export function toGenerateValidateOtpRequest() {
 
     return validateOtpRequest;
 }
+
+export function getLeadRequestFromPolicyData() {
+    var customerPolicyData = JSON.parse(localStorage.getItem('customerPolicyData'));
+    var clientDetailsResponse;
+    var policySummaryResponse;
+    if(customerPolicyData){
+        clientDetailsResponse = customerPolicyData.clientDetailsResponse[0];
+        policySummaryResponse = customerPolicyData.getPolicySummaryResponse[0];
+    }else{
+        clientDetailsResponse = {};
+        policySummaryResponse = {};
+    }
+    
+    var leadRequest = {
+        "source": "Portal",
+        "DOB": clientDetailsResponse.dateOfBirth ? changeDobFormateForLeadRequest(clientDetailsResponse.dateOfBirth) : "",
+        "emailid": clientDetailsResponse.emailID ? clientDetailsResponse.emailID : "",
+        "firstname": clientDetailsResponse.firstName ? clientDetailsResponse.firstName : "",
+        "middlename": "",
+        "lastname": clientDetailsResponse.lastName ? clientDetailsResponse.lastName : clientDetailsResponse.firstName,
+        "mobileNumber": clientDetailsResponse.mobileNumber ? clientDetailsResponse.mobileNumber : "",
+        "income": clientDetailsResponse.annualIncome ? parseInt(clientDetailsResponse.annualIncome) : 20000,
+        "gender": clientDetailsResponse.gender ? (clientDetailsResponse.gender == "M" ? "Male" : "Female") : "Male",
+        "AnnualSavingsRequiredforCRM": "",
+        "applicationno": policySummaryResponse.applicationNumber ? policySummaryResponse.applicationNumber : "",
+        "benefitoptions": "",
+        "city": "Chennai",
+        "DeductionUnder80C": "",
+        "DND": true,
+        "isCustomerOnPortal": false,
+        "IsHNI": clientDetailsResponse.hniFlag ? (clientDetailsResponse.hniFlag != "Y" ? false : true) : false,
+        "IsNRI": false,
+        "leadForm": "",
+        "NetGapinRetirementCorpus": "",
+        "Newsletter": true,
+        "paymentfrequency": policySummaryResponse.billingFrequency ? policySummaryResponse.billingFrequency : "",
+        "pincode": clientDetailsResponse.pincode ? clientDetailsResponse.pincode : "",
+        "premium": policySummaryResponse.premiumDueAmount ? policySummaryResponse.premiumDueAmount : "",
+        "premiumfrequency": "",
+        "productname":  policySummaryResponse.productName ?  policySummaryResponse.productName : "",
+        "quoteid": "",
+        "rapidLeadId": "",
+        "staffDetails": "",
+        "state": clientDetailsResponse.state ? clientDetailsResponse.state : "",
+        "sumAssuredAmount": policySummaryResponse.sumAssured ? policySummaryResponse.sumAssured : "",
+        "utm_campaign": "",
+        "utm_content": "",
+        "utm_medium": "",
+        "VisitorID": ""
+    }
+
+    return leadRequest;
+}
+
+function changeDobFormateForLeadRequest(dob){
+    let dobArr = dob.split('-');
+    let formattedDate = dobArr[2] + '/' + dobArr[1] + '/' + dobArr[0];
+
+    return formattedDate;
+}

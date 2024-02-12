@@ -1,9 +1,9 @@
-import { generateGetCustomerDetailsRequest } from './biz';
-import { openOtpPopup } from './download-surrender-form';
-import { toGenerateOtpRequest } from './biz';
-import { toGenerateValidateOtpRequest } from './biz';
+import { generateGetCustomerDetailsRequest, toGenerateOtpRequest, toGenerateValidateOtpRequest, getLeadRequestFromPolicyData } from './biz';
+import { openOtpPopup, openThankyouPopup } from './download-surrender-form';
+import { toUpdateOtpPopup } from './render'
 
 var otp_access_token;
+var customerPolicyData;
 /* Token getcustomerdetails API Call Start */
 export function callTokenizationGetCustomerDetails() {
     return new Promise(function (resolve, reject) {
@@ -66,6 +66,8 @@ function callGetCustomerDetailsApi(access_token) {
                         apiError.style.display = 'block';
                     } else {
                         // Call OTP token API here
+                        customerPolicyData = resp.responseJson;
+                        localStorage.setItem('customerPolicyData', JSON.stringify(customerPolicyData));
                         return callOtpTokenApi();
                     }
                     resolve(resp); // Resolve the promise here
@@ -99,6 +101,7 @@ export function callOtpTokenApi() {
                     otp_access_token = JSON.parse(this.responseText).access_token;
                     callGenerateOtpApi(otp_access_token)
                         .then(function (resp) {
+                            toUpdateOtpPopup();
                             openOtpPopup();
                             resolve(resp); // Resolve the promise here
                         })
@@ -158,13 +161,12 @@ export function callValidateOtpApi(){
         var requestJson = {
             "requestJson": requestData,
             "headerJson": {
-                "Authorization": "Bearer " + otp_access_token,
-                /* "encryptedIsFalse": "true" */
+                "Authorization": "Bearer " + otp_access_token
             }
         };
 
         let apiUrl = apiConfig.validateOtpApi;
-        let apiError = document.querySelector('.otp-validation .error-pop');
+        let apiError = document.querySelector('.otp-validation .api-error');
 
         callPostAPI(apiUrl, requestJson)
             .then(function (resp) {
@@ -183,3 +185,67 @@ export function callValidateOtpApi(){
     }); 
 }
 
+/* Call Lead Creation API */
+export function callTokenizationApiLeadCreation() {
+    let apiUrl = apiConfig.tokenization;
+    var data = "grant_type=client_credentials";
+
+    var xhr = new XMLHttpRequest();
+
+    xhr.addEventListener("readystatechange", function () {
+        if (this.readyState === 4) {
+            var lead_access_token = JSON.parse(this.responseText).access_token;
+            callLeadCreationApi(lead_access_token);
+        }
+    });
+
+    xhr.open("POST", apiUrl);
+    xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
+    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+
+    xhr.send(data);
+}
+
+/* Lead Creation API Call */
+function callLeadCreationApi(lead_access_token) {
+
+    var requestData = getLeadRequestFromPolicyData();
+
+    var requestJson = {
+        "requestJson": requestData,
+        "headerJson": {
+            "Authorization": "Bearer " + lead_access_token
+        }
+    }
+
+    let apiUrl = apiConfig.leadCreation;
+    let apiError = document.querySelector('.otp-validation .api-error');
+    callPostAPI(apiUrl, requestJson).then(function (resp) {
+        if(  document.querySelector('.iflloader-section')!="")
+        {
+            document.querySelector('.iflloader-section').style.display="none";
+
+        }
+        if (resp.statusCode == 200 && resp.responseJson.IsSuccess == true) {
+            openThankyouPopup();
+            /* Close Book time Popup */
+            /* if(bookCallData){
+                closeBookTimePopup();
+            } */
+            /* clear inputs Book a time Popup */
+            /* clearBookTimePopupValues();  */
+            if(apiError.style.display == 'block'){
+                apiError.style.display = 'none';
+            }
+        }else{
+            if(resp.responseJson.error){
+                apiError.textContent = resp.responseJson.error;
+                apiError.style.display = 'block';
+            }else{
+                apiError.style.display = 'block';
+            }
+        }
+    }).catch(function (err) {
+        console.error(err);
+    });
+}
