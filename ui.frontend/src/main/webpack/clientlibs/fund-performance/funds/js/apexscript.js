@@ -32,7 +32,8 @@ var options = {
     {
       name: 'Benchmark',
       type: 'line',
-      data: series1
+      data: series1,
+      color: '#19417A',
     },
     {
       name: 'Equity Fund',
