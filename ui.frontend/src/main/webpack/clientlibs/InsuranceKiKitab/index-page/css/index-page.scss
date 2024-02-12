@@ -212,9 +212,9 @@
             width: 100%;
             padding-top: 16px;
 
-            ul:hover {
-              li {
-                list-style-type: disc;
+            ul {
+              li:hover {
+                // list-style-type: disc;
                 color: var(--Brand-orange-True-Orange, #F26E10);
 
                 a {
