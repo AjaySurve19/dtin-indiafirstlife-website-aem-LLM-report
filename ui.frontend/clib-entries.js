@@ -80,7 +80,8 @@ const commonComponents = {
   IncometaxforFY: SOURCE_ROOT + '/clientlibs/tools-and-calculators/Income-tax-for-FY/main.ts',
   viewCount:SOURCE_ROOT+'/clientlibs/view_count/main.ts',
   pmjjbyBannerForm : SOURCE_ROOT+'/clientlibs/customer-services/pmjjby-banner-form/main.ts',
-  bmiCalulatorWorking: SOURCE_ROOT+'/clientlibs/tools-and-calculators/bmi-calculator-working/main.ts'
+  bmiCalulatorWorking: SOURCE_ROOT+'/clientlibs/tools-and-calculators/bmi-calculator-working/main.ts',
+  healthProbsWithBeing: SOURCE_ROOT+'/clientlibs/tools-and-calculators/health-probs-with-being/main.ts',
 
 
 }
