@@ -1,4 +1,4 @@
-import { isFormValid } from "../../../navigationifl/header/js/validation";
+import { isFormValid, isOtpFormValid } from "../../../navigationifl/header/js/validation";
 import { callTokenizationGetCustomerDetails, callValidateOtpApi, callTokenizationApiLeadCreation } from './api';
 import { showOtpErrorMessage } from './render';
 
@@ -140,7 +140,7 @@ function verifyOtpPopupEvent() {
     openThankuPopupBtn.addEventListener("click", function () {
 
       var form = $(this).closest(".sur-frm-wrps");
-      var formvaldation = isFormValid(form);
+      var formvaldation = isOtpFormValid(form);
 
       if(formvaldation){
         callValidateOtpApi()
@@ -150,7 +150,9 @@ function verifyOtpPopupEvent() {
         .catch(function(error) {
           showOtpErrorMessage(error);          
         });
-      }      
+      }else{
+        showOtpErrorMessage("Please Enter OTP");
+      }   
     });
   }
 
@@ -200,6 +202,9 @@ function clearOtpPopup(){
   if (otpPopupInputs.length > 0) {
       otpPopupInputs.forEach(function (eachInput) {
           eachInput.value = '';
+          if(eachInput.classList.contains('error-active')){
+            eachInput.classList.remove('error-active');
+          }          
       });
   }
 

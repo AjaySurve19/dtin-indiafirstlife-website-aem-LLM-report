@@ -535,15 +535,41 @@ function returnValidationElements(a) {
     }
 }   
 
+/* OTP Validation */
+
+export function isOtpFormValid(form) {
+    let otpInputWrapper = form.find("[data-validation]");
+    var otpFormValid;
+    if (otpInputWrapper.is(':visible')) {            
+        otpFormValid = otpInputWrapper.hasClass("valid");
+    }
+
+    if (otpFormValid) {
+        form.addClass("validForm");
+        return true;
+    } else {
+        try {
+            form.removeClass("validForm");
+            return false;
+        } catch (error) {
+            console.log(error);
+        }
+    }
+}
+
 function otpValidation(event){
+    var _obj = returnValidationElements(event);
+    var fvc = _obj.fvc;
     let otpFlag = true;
     const otpInputs = document.querySelectorAll('.otp-validation .otp-inputs');
     if(otpInputs.length > 0){
         otpInputs.forEach(function(input) {        
             if (input.value.trim() === '') {
                 otpFlag = false;
+                fvc.classList.remove("valid");
                 input.classList.add('error-active');
             } else {
+                fvc.classList.add("valid");
                 input.classList.remove('error-active');
             }
         });
