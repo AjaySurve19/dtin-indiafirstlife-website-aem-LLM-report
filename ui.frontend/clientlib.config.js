@@ -159,7 +159,7 @@ const cliArray = [
   {name: "bmiCalulatorWorking", module: "toolsandcalculators"},
   {name: "healthProbsWithBeing", module: "toolsandcalculators"},
   {name: "bmichart", module: "bmicalculater" },
-  
+  {name: 'treasurecontent' ,module:'treasure-content'},
 
 
 ]
