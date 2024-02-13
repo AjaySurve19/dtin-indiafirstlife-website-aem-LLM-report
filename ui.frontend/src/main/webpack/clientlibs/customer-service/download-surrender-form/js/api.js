@@ -1,4 +1,4 @@
-import { generateGetCustomerDetailsRequest, toGenerateOtpRequest, toGenerateValidateOtpRequest, getLeadRequestFromPolicyData } from './biz';
+import { generateGetCustomerDetailsRequest, toGenerateOtpRequest, toGenerateValidateOtpRequest, getLeadRequestFromPolicyData, toDownloadPdf } from './biz';
 import { openOtpPopup, openThankyouPopup } from './download-surrender-form';
 import { toUpdateOtpPopup } from './render'
 
@@ -227,6 +227,7 @@ function callLeadCreationApi(lead_access_token) {
 
         }
         if (resp.statusCode == 200 && resp.responseJson.IsSuccess == true) {
+            toDownloadPdf();
             openThankyouPopup();
             /* Close Book time Popup */
             /* if(bookCallData){

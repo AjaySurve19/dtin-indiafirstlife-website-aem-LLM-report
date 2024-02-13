@@ -147,3 +147,15 @@ function changeDobFormateForLeadRequest(dob){
 
     return formattedDate;
 }
+
+export function toDownloadPdf(){
+    const pdfUrl = document.querySelector('#download-surrender-pdf');
+    if(pdfUrl){
+        const link = document.createElement('a');
+        link.href = pdfUrl.value;
+        link.setAttribute('download', 'download_surrender_form.pdf');
+        pdfUrl.appendChild(link);
+        link.click();
+        pdfUrl.removeChild(link);
+    }    
+}
