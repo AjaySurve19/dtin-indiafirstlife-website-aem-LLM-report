@@ -79,7 +79,10 @@
       }
     }
     .podcast-title__wrap{
+      max-width: 49.22%;
+      width: 100%;
       @include mobile{
+        max-width: none;
         padding-top: 16px;
       }
     }
