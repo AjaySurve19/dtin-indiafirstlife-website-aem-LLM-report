@@ -121,6 +121,10 @@ const blogdetailscomponent = {
   newsletterinfo: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/newsletter-info/main.ts'
                                    
 }
+const bmicalculatorcomponent ={
+  bmichart:SOURCE_ROOT + '/clientlibs/bmicalculater/bmichart/main.ts' 
+  
+}
 
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
@@ -131,6 +135,7 @@ const templateEntries = {
   ...podcastComponent,
   ...customerServiceComponent,
   ...blogdetailscomponent,
+  ...bmicalculatorcomponent,
 
 }
 
