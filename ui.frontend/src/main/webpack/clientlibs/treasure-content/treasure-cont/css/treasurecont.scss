@@ -13,6 +13,10 @@
             font-family: $gotham-pro;
             font-size: rem(18px);
             line-height: 24px;
+
+            @include mobile {
+                font-size: rem(15px);
+            }
         }
 
         .treasure-title {
@@ -22,6 +26,11 @@
             font-weight: map-get($font-weights, medium);
             line-height: 77px;
             margin: 48px 0px;
+
+            @include mobile {
+                font-size: rem(40px);
+                line-height: 43px;
+            }
         }
 
         .lang-download-share-btn {
@@ -54,6 +63,11 @@
             display: flex;
             gap: 43px;
 
+            @include mobile {
+                flex-direction: column;
+                gap: 32px;
+            }
+
             .author-detail {
                 .author-title {
                     color: #C8C6C7;
@@ -81,36 +95,42 @@
     background: #E3DACC;
     padding: 40px 0px;
 
-
-    .image {
-        display: flex;
-        justify-content: center;
-
-        .cmp-image {
-            width: 826px;
-            height: 626px;
-            margin-bottom: 80px;
-
+    .custom-image-with-picture.image {
+        text-align: center;
+        margin-bottom: 80px;
+        @include mobile {
+            margin-bottom: 32px;
         }
     }
 
     .treasure-description-section {
         border-bottom: 1px solid #A9A298;
         margin-bottom: 56px;
+
         &:last-child {
             border-bottom: none;
             margin-bottom: 0px
-
         }
 
         .cmp-container {
             display: flex;
             gap: 40px;
 
+            @include mobile {
+                gap: 32px;
+                flex-direction: column;
+            }
+
             .left_container {
                 width: 50%;
 
+                @include mobile {
+                    width: 100%;
+                }
+
                 .cmp-container {
+                    margin-bottom: 0px;
+
                     .big_title {
                         .cmp-text {
                             p {
@@ -119,6 +139,11 @@
                                 font-family: $gotham-pro;
                                 font-size: rem(48px);
                                 line-height: 55.56px;
+
+                                @include mobile {
+                                    font-size: rem(32px);
+                                    line-height: 34.56px;
+                                }
                             }
                         }
                     }
@@ -128,8 +153,13 @@
             .right_container {
                 width: 50%;
 
+                @include mobile {
+                    width: 100%;
+                }
+
                 .cmp-container {
                     margin-bottom: 0;
+
                     .text {
                         .cmp-text {
                             font-family: $gotham-pro;
@@ -137,7 +167,7 @@
                             font-family: $gotham-pro;
                             font-size: rem(16px);
                             line-height: 25.6px;
-                            
+
                         }
                     }
                 }
@@ -145,6 +175,7 @@
         }
 
     }
+
     .border_bottom {
         .cmp-container {
             margin-bottom: 56px;
@@ -160,12 +191,22 @@
         justify-content: space-between;
         margin: 40px 0px;
 
+        @include mobile {
+            flex-direction: column;
+            gap: 24px;
+        }
+
         h3 {
             font-weight: map-get($font-weights, medium);
             font-family: $gotham-pro;
             font-size: rem(32px);
             line-height: 34.56px;
             color: #221F20;
+
+            @include mobile {
+                font-size: rem(24px);
+                line-height: 25px;
+            }
         }
 
         .treasure-card-filtertab {
@@ -221,6 +262,10 @@
         gap: 24px;
         flex-wrap: wrap;
         margin-bottom: 40px;
+        @include mobile {
+            gap: 32px;
+            // margin-bottom: 32px;
+        }
 
         .card {
             align-items: center;
@@ -228,6 +273,11 @@
             display: flex;
             flex-wrap: nowrap;
             gap: 24px;
+
+            @include mobile {
+                flex-direction: column;
+                width: 100%;
+            }
 
             .title-description {
                 display: flex;
@@ -255,5 +305,8 @@
 
     .card-space {
         margin-bottom: 80px;
+        @include mobile {
+            margin-bottom: 32px;
+        }
     }
 }
