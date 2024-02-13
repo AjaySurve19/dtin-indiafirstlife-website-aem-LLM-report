@@ -98,6 +98,10 @@
                     .cmp-teaser__picture {
                         img {
                             width: 100%;
+
+                            @include mobile {
+                                width: initial;
+                            }
                         }
                     }
                 }
