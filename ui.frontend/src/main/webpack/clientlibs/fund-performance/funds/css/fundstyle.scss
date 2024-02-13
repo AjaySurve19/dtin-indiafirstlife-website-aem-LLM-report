@@ -403,6 +403,9 @@
     }
 
     .fund-detail-main {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
         .fund-detail {
             .fund-detail-cards {
                 padding: 24px;
@@ -677,7 +680,7 @@
                 font-size: rem(28px);
                 font-weight: map-get($font-weights, medium);
                 line-height: 30.24px;
-                margin-bottom: 24px;
+                // margin-bottom: 24px;
 
                 /* 30.24px */
                 @include mobile {
