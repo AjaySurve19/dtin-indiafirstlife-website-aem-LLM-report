@@ -1,3 +1,4 @@
+import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { callTokenizationGetCustomerDetails, callValidateOtpApi, callTokenizationApiLeadCreation } from './api';
 import { showOtpErrorMessage } from './render';
 
@@ -113,13 +114,19 @@ function sendOtpButtonClickEvent() {
   if (sendOtpButton)
     sendOtpButton.addEventListener("click", function (event) {
       event.preventDefault();
-      callTokenizationGetCustomerDetails()
-        .then(function(resp) {
-            console.log('Tokenization and customer details retrieval successful');
-        })
-        .catch(function(error) {
-            console.error('Error:', error);
-        });
+
+      var form = $(this).closest("form");
+      var formvaldation = isFormValid(form);
+
+      if(formvaldation){
+        callTokenizationGetCustomerDetails()
+          .then(function(resp) {
+              console.log('Tokenization and customer details retrieval successful');
+          })
+          .catch(function(error) {
+              console.error('Error:', error);
+          });
+      }
     });
 }
 
@@ -131,13 +138,19 @@ function verifyOtpPopupEvent() {
   /* Open Thank You popup */
   if(openThankuPopupBtn){
     openThankuPopupBtn.addEventListener("click", function () {
-      callValidateOtpApi()
+
+      var form = $(this).closest(".sur-frm-wrps");
+      var formvaldation = isFormValid(form);
+
+      if(formvaldation){
+        callValidateOtpApi()
         .then(function(resp) {
           callTokenizationApiLeadCreation();          
         })
         .catch(function(error) {
           showOtpErrorMessage(error);          
         });
+      }      
     });
   }
 

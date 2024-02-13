@@ -71,7 +71,8 @@ export var validationobj = {
     clientID: clientIDValidation,
     onlyAlpha: onlyAlphaValidation,
     alphanumberic: alphanumberic,
-    emailaddressValidation: emailaddressValidation
+    emailaddressValidation: emailaddressValidation,
+    otpValidation: otpValidation
 };
 
 // name validation
@@ -533,3 +534,24 @@ function returnValidationElements(a) {
         fvc: a
     }
 }   
+
+function otpValidation(event){
+    let otpFlag = true;
+    const otpInputs = document.querySelectorAll('.otp-validation .otp-inputs');
+    if(otpInputs.length > 0){
+        otpInputs.forEach(function(input) {        
+            if (input.value.trim() === '') {
+                otpFlag = false;
+                input.classList.add('error-active');
+            } else {
+                input.classList.remove('error-active');
+            }
+        });
+
+        if(!otpFlag){
+            otpInputs[0].closest('.otp-validation').querySelector('.error-txt').innerText = "Please Enter OTP";
+        }else{
+            otpInputs[0].closest('.otp-validation').querySelector('.error-txt').innerText = "";
+        }
+    }    
+}
