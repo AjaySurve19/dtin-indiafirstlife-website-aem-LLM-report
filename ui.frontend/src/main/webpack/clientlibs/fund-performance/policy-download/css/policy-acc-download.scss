@@ -1,0 +1,175 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.policy-account-download {
+    font-family: $gotham-pro;
+
+    .input_wrapper {
+        max-width: 411px;
+        width: 100%;
+
+        @include mobile {
+            max-width: 100%;
+            width: 100%;
+        }
+
+        .input_label {
+            color: $Aubergine;
+            font-size: rem(14px);
+            font-weight: map-get($font-weights, regular);
+            line-height: 19.6px;
+            letter-spacing: -0.2px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .funds-drp {
+            .dropdown_container {
+                justify-content: left;
+
+                width: 100%;
+                padding: 10px 16px;
+                border-radius: 8px;
+
+                &::after {
+                    position: absolute;
+                    right: 0;
+                    height: 24px;
+                    width: 24px;
+                    margin-right: 16px;
+                }
+
+                li {
+                    padding: 14px 16px;
+                    height: 44px;
+                    display: flex;
+                    align-items: center;
+                    font-size: rem(16px);
+                    line-height: 25.6px;
+                    letter-spacing: -0.3px;
+                    font-weight: map-get($font-weights, regular);
+
+                    &:hover {
+                        background: #FFEFE4;
+                    }
+                }
+            }
+        }
+    }
+
+    .fund-detail {
+        .fund-detail-cards {
+            padding: 24px;
+            border-radius: 8px;
+            background: #FFEFE4;
+
+            .card-title {
+                p {
+                    color: $Aubergine;
+                    font-size: rem(24px);
+                    font-style: normal;
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 25.92px;
+                    padding-bottom: 16px;
+                    border-bottom: 1px solid #C8C6C7;
+
+                    /* 25.92px */
+                    @include mobile {
+                        font-size: rem(20px);
+                        line-height: 21.6px;
+                        /* 21.6px */
+                    }
+                }
+            }
+
+            .fund-detail-data {
+                padding-top: 16px;
+                display: flex;
+                flex-wrap: wrap;
+                row-gap: 32px;
+
+                @include mobile {
+                    row-gap: 28px;
+                    flex-direction: column;
+                }
+
+                li {
+                    width: 25%;
+
+                    @include mobile {
+                        width: 100%;
+                        display: flex;
+                        justify-content: space-between;
+                    }
+
+                    p {
+                        color: $Aubergine;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 19.6px;
+                        /* 19.6px */
+                        letter-spacing: -0.2px;
+
+                        @include mobile {
+                            text-align: left;
+                        }
+                    }
+
+                    span {
+                        color: $Aubergine;
+                        font-size: rem(16px);
+                        font-style: normal;
+                        font-weight: map-get($font-weights, bold);
+                        line-height: 18.56px;
+                        letter-spacing: -0.2px;
+                        word-break: break-all;
+
+                        @include mobile {
+                            text-align: right;
+                            width: 57%;
+                        }
+                    }
+
+                }
+            }
+        }
+    }
+
+    .download-cards-main {
+        margin-top: 24px;
+        .download-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+
+            .cards {
+                display: flex;
+                padding: 16px 24px;
+                min-height: 108px;
+                max-width: 302px;
+                align-items: center;
+                border-radius: 8px;
+                gap: 16px;
+                background: $un-blue;
+                @include mobile{
+                    max-width: 100%;
+                }
+
+                p {
+                    color: $honorable-blue;
+                    font-size: rem(16px);
+                    font-weight: map-get($font-weights, medium );
+                    line-height: 18.56px;
+                    letter-spacing: -0.2px;
+                }
+
+                img {
+                    width: 36px;
+                    height: 36px;
+                }
+            }
+        }
+
+    }
+}
