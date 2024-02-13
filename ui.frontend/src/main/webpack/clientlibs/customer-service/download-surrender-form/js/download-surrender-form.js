@@ -107,6 +107,7 @@ function dobCalenderInitialization() {
   }
 }
 
+/* Click Events */
 function sendOtpButtonClickEvent() {
   const sendOtpButton = document.querySelector(".otp-btn");
   if (sendOtpButton)
@@ -120,25 +121,6 @@ function sendOtpButtonClickEvent() {
             console.error('Error:', error);
         });
     });
-}
-const otpPopup = document.getElementById('popup');
-export function openOtpPopup() {
-  if (otpPopup) {
-    otpPopup.style.display = "block";
-    document.body.style.overflow = "hidden";  /* Disable scrolling */
-  }
-}
-
-/* OTP popup outside Click close popup Start */
-function closeOtpPopup() {  
-  if (otpPopup) {
-    otpPopup.addEventListener('click', function (event) {
-          if (event.target === otpPopup) {
-              otpPopup.style.display = 'none';
-              document.body.style.overflow = 'auto';  /* Enable scrolling */
-          }
-      });
-  }
 }
 
 function verifyOtpPopupEvent() {
@@ -177,8 +159,45 @@ function verifyOtpPopupEvent() {
   
 }
 
+/* OTP Popup Start */
+const otpPopup = document.getElementById('popup');
+export function openOtpPopup() {
+  if (otpPopup) {
+    otpPopup.style.display = "block";
+    document.body.style.overflow = "hidden";  /* Disable scrolling */
+  }
+}
+
+/* OTP popup outside Click close popup Start */
+function closeOtpPopup() {  
+  if (otpPopup) {
+    otpPopup.addEventListener('click', function (event) {
+          if (event.target === otpPopup) {
+              clearOtpPopup();
+              otpPopup.style.display = 'none';
+              document.body.style.overflow = 'auto';  /* Enable scrolling */
+          }
+      });
+  }
+}
+
+function clearOtpPopup(){
+  var otpPopupInputs = document.querySelectorAll('.otp-validation input');
+  var apiError = document.querySelector('.otp-validation .api-error');
+  if (otpPopupInputs.length > 0) {
+      otpPopupInputs.forEach(function (eachInput) {
+          eachInput.value = '';
+      });
+  }
+
+  if(apiError){
+      apiError.innerText = '';
+  }
+}
+
 export function openThankyouPopup(){
   /* Close Otp popup */
+  clearOtpPopup();
   otpPopup.style.display = 'none';
   document.body.style.overflow = 'auto';
   /* open thank you popup */
@@ -186,6 +205,7 @@ export function openThankyouPopup(){
   thankYouPopup.style.display = "flex";
 }
 
+/* Input cross icon funtionality */
 function crossIconFunctionalityEvents() {
   var imgElement = document.querySelector('.right-icon-place');
   var inputElement = document.querySelector('.policynm');
