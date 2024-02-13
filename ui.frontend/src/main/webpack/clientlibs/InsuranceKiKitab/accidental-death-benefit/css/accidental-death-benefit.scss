@@ -132,11 +132,11 @@
 
       .accidental-texts {
         width: 100%;
-        min-height: 386px;
+        // min-height: 386px;
 
-        @include tab {
-          min-height: initial;
-        }
+        // @include tab {
+        //   min-height: initial;
+        // }
 
         .text {
           .cmp-text {
@@ -201,7 +201,9 @@
 
         @include mobile {
           padding: 16px;
-          
+          align-items: center;
+          justify-content: center;
+
         }
 
         .controls-btn {
@@ -219,6 +221,7 @@
           @include mobile {
             padding: 12px;
             height: 40px;
+            gap: 8px;
           }
 
           .controls-text {
@@ -229,6 +232,11 @@
             line-height: 19px;
             letter-spacing: 0px;
             text-align: left;
+
+            @include mobile {
+              font-size: rem(12px);
+              line-height: 13.92px;
+            }
           }
 
           img {
