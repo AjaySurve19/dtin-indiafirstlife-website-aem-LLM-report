@@ -110,7 +110,7 @@
                         border-bottom: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
 
                         @include mobile {
-                            gap: 46px;
+                            gap: 8px;
                         }
 
                         td {
@@ -179,6 +179,10 @@
                     border-radius: 100px;
                     border: 0.4px solid var(--Grays-Gray-600, #757172);
                     background: transparent;
+
+                    @include mobile {
+                        height: 40px;
+                    }
 
                     .cmp-button__text {
                         color: $yankees-blue;
