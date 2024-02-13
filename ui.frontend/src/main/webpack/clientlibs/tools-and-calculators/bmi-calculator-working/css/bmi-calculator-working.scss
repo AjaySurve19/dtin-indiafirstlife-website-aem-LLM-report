@@ -1,0 +1,98 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.bmi-calc-working-main{
+    .cmp-container{
+        display: flex;
+        @include mobile{
+            flex-direction: column;
+        }
+        .text{
+            .cmp-text{
+                p{
+                    display: none;  
+                    @include mobile{
+                        display: block;
+                        color: #221F20;
+                        font-family: $gotham-pro;
+                        font-size: rem(24px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 34.56px; /* 34.56px */ 
+                        margin-bottom: 25px;   
+                    }
+                }
+            }
+        }
+        .content-cont{
+            .cmp-container{
+                .teaser{
+                    .cmp-teaser{
+                        @include mobile{
+                            display: flex;
+                            flex-direction: column-reverse;
+                        }
+                        .cmp-teaser__content{
+                            display: flex;
+                            flex-direction: column;
+                            gap: 32px;
+                            .cmp-teaser__pretitle{
+                                color: #221F20;
+                                font-family: $gotham-pro;
+                                font-size: rem(32px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 34.56px; /* 34.56px */
+                                @include mobile{
+                                    display: none;
+                                }
+                            }
+                            .cmp-teaser__title{
+                                color:  #221F20;
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 25.6px; /* 25.6px */
+                                letter-spacing: -0.3px;
+                            }
+                            .cmp-teaser__description{
+                                p{
+                                    color: var(--Grays-Black, #221F20);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(18px);
+                                    font-weight: map-get($font-weights, regular);
+                                    line-height: 24px; /* 133.333% */
+                                    img{
+                                        width: 100%;
+                                    }
+                                }
+                            }
+                        }
+                        .cmp-teaser__image{
+                            .cmp-image{
+                                img{
+                                    display: none;
+                                    @include mobile{
+                                        display: block;
+                                        margin-bottom: 25px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .custom-image-with-picture{
+            .cmp-image{
+                .cmp-image__image{
+                    width: auto;
+                    @include mobile{
+                        display: none;
+                        // width: 100%;
+                        // height: 200px;
+                    }
+                }
+            }
+        }
+    }
+}
