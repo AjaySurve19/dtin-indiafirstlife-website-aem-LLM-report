@@ -67,6 +67,8 @@
 
                         @include mobile {
                             font-size: rem(14px);
+                            line-height: 19.6px;
+                            letter-spacing: -0.2px;
                         }
                     }
 
@@ -87,7 +89,9 @@
                                 line-height: 18.56px;
 
                                 @include mobile {
+                                    height: 40px;
                                     font-size: rem(14px);
+                                    line-height: 16.24px;
                                 }
                             }
                         }
@@ -98,6 +102,10 @@
                     .cmp-teaser__picture {
                         img {
                             width: 100%;
+
+                            @include mobile {
+                                width: initial;
+                            }
                         }
                     }
                 }
