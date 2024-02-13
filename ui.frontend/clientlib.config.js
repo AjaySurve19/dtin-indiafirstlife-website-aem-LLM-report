@@ -156,6 +156,7 @@ const cliArray = [
   {name: 'IncometaxforFY' ,module:'toolsandcalculators'},
   {name: 'viewcount',module:'viewcount'},
   {name: "pmjjbyBannerForm", module: "customer-services" },
+  {name: "bmichart", module: "bmicalculater" },
   
 
 
