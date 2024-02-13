@@ -1,0 +1,259 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.treasure-content {
+    padding: 54px 0px;
+    background: #302E2C;
+
+    .treasure-content-container {
+        .treasure-date {
+            color: #C8C6C7;
+            font-weight: map-get($font-weights, medium);
+            font-family: $gotham-pro;
+            font-size: rem(18px);
+            line-height: 24px;
+        }
+
+        .treasure-title {
+            color: #FFFFFF;
+            font-family: $gotham-pro;
+            font-size: rem(72px);
+            font-weight: map-get($font-weights, medium);
+            line-height: 77px;
+            margin: 48px 0px;
+        }
+
+        .lang-download-share-btn {
+            display: flex;
+            gap: 8px;
+
+            .lang-drop {
+                display: flex;
+                background: #FFFFFF;
+                // padding: 16px;
+                border-radius: 100px;
+            }
+
+            .down-share {
+                display: flex;
+                background: #FFFFFF;
+                padding: 16px;
+                border-radius: 100px;
+            }
+
+        }
+
+        .line {
+            border-bottom: 1px solid #FFFFFF80;
+            margin: 48px 0px;
+            width: 100%;
+        }
+
+        .author {
+            display: flex;
+            gap: 43px;
+
+            .author-detail {
+                .author-title {
+                    color: #C8C6C7;
+                    font-weight: map-get($font-weights, medium);
+                    font-family: $gotham-pro;
+                    font-size: rem(18px);
+                    line-height: 24px;
+                }
+
+                .author-name {
+                    color: #FFFFFF;
+                    font-weight: map-get($font-weights, medium);
+                    font-family: $gotham-pro;
+                    font-size: rem(20px);
+                    line-height: 23.2px;
+                }
+
+            }
+        }
+
+    }
+}
+
+.treasure-img-description {
+    background: #E3DACC;
+    padding: 40px 0px;
+
+
+    .image {
+        display: flex;
+        justify-content: center;
+
+        .cmp-image {
+            width: 826px;
+            height: 626px;
+            margin-bottom: 80px;
+
+        }
+    }
+
+    .treasure-description-section {
+        border-bottom: 1px solid #A9A298;
+        margin-bottom: 56px;
+        &:last-child {
+            border-bottom: none;
+            margin-bottom: 0px
+
+        }
+
+        .cmp-container {
+            display: flex;
+            gap: 40px;
+
+            .left_container {
+                width: 50%;
+
+                .cmp-container {
+                    .big_title {
+                        .cmp-text {
+                            p {
+                                font-family: $gotham-pro;
+                                font-weight: map-get($font-weights, regular);
+                                font-family: $gotham-pro;
+                                font-size: rem(48px);
+                                line-height: 55.56px;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .right_container {
+                width: 50%;
+
+                .cmp-container {
+                    margin-bottom: 0;
+                    .text {
+                        .cmp-text {
+                            font-family: $gotham-pro;
+                            font-weight: map-get($font-weights, regular);
+                            font-family: $gotham-pro;
+                            font-size: rem(16px);
+                            line-height: 25.6px;
+                            
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+    .border_bottom {
+        .cmp-container {
+            margin-bottom: 56px;
+        }
+    }
+
+
+}
+
+.treasure-anchor-card {
+    .treasure-content-card-filter {
+        display: flex;
+        justify-content: space-between;
+        margin: 40px 0px;
+
+        h3 {
+            font-weight: map-get($font-weights, medium);
+            font-family: $gotham-pro;
+            font-size: rem(32px);
+            line-height: 34.56px;
+            color: #221F20;
+        }
+
+        .treasure-card-filtertab {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+
+            .blue-tab {
+                font-weight: map-get($font-weights, bold);
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                line-height: 16.24px;
+                color: #00517F;
+                background: #F1F3FC;
+                padding: 12px 16px 12px 16px;
+                border-radius: 45px;
+            }
+
+            .dark-blue-tab {
+                font-weight: map-get($font-weights, bold);
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                line-height: 16.24px;
+                color: #EDF4FD;
+                background: #324A7C;
+                padding: 12px 16px 12px 16px;
+                border-radius: 45px;
+            }
+
+            .treasure-viewall {
+                .cmp-button__text {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    font-weight: map-get($font-weights, medium);
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    line-height: 18.56px;
+                    color: #221F20;
+
+                }
+
+                .cmp-button__text::after {
+                    content: url("/content/dam/ifliwebsite/icons/blue-bg-arrow.svg");
+                }
+            }
+
+        }
+    }
+
+    .treasure-contnet-cards {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin-bottom: 40px;
+
+        .card {
+            align-items: center;
+            width: 49%;
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 24px;
+
+            .title-description {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+
+                h3 {
+                    font-weight: map-get($font-weights, medium);
+                    font-family: $gotham-pro;
+                    font-size: rem(24px);
+                    line-height: 26px;
+                    color: #221F20;
+                }
+
+                p {
+                    font-weight: map-get($font-weights, regular);
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    line-height: 22px;
+                    color: #221F20;
+                }
+            }
+        }
+    }
+
+    .card-space {
+        margin-bottom: 80px;
+    }
+}

@@ -155,6 +155,7 @@ const cliArray = [
   {name: 'viewcount',module:'viewcount'},
   {name: "pmjjbyBannerForm", module: "customer-services" },
   {name: "bmichart", module: "bmicalculater" },
+  {name: 'treasurecontent' ,module:'treasure-content'},
 
 
 ]

@@ -79,7 +79,9 @@ const commonComponents = {
   viewCount: SOURCE_ROOT + '/clientlibs/view_count/main.ts',
   IncometaxforFY: SOURCE_ROOT + '/clientlibs/tools-and-calculators/Income-tax-for-FY/main.ts',
   viewCount:SOURCE_ROOT+'/clientlibs/view_count/main.ts',
-  pmjjbyBannerForm : SOURCE_ROOT+'/clientlibs/customer-services/pmjjby-banner-form/main.ts'
+  pmjjbyBannerForm : SOURCE_ROOT+'/clientlibs/customer-services/pmjjby-banner-form/main.ts',
+  treasurecontent: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-cont/main.ts'
+
 
 
 }
@@ -121,10 +123,6 @@ const blogdetailscomponent = {
   newsletterinfo: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/newsletter-info/main.ts'
                                    
 }
-const bmicalculatorcomponent ={
-  bmichart:SOURCE_ROOT + '/clientlibs/bmicalculater/bmichart/main.ts' 
-  
-}
 
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
@@ -135,7 +133,6 @@ const templateEntries = {
   ...podcastComponent,
   ...customerServiceComponent,
   ...blogdetailscomponent,
-  ...bmicalculatorcomponent,
 
 }
 
