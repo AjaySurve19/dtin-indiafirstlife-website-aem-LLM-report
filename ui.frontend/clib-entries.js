@@ -70,6 +70,7 @@ const commonComponents = {
   careersCards: SOURCE_ROOT + '/clientlibs/aboutUs/careersCards/main.ts',
   discription: SOURCE_ROOT + '/clientlibs/invetment/discription/main.ts',
   careersGreatPlaceToWork: SOURCE_ROOT + '/clientlibs/aboutUs/careersGreatPlaceToWork/main.ts',
+  funds: SOURCE_ROOT + '/clientlibs/fund-performance/funds/main.ts',
   downloadSurrenderForm: SOURCE_ROOT + '/clientlibs/customer-service/download-surrender-form/main.ts',
   iflloader: SOURCE_ROOT + '/clientlibs/common/components/clientlib-iflloader/main.ts',
   footerCustom: SOURCE_ROOT + '/clientlibs/navigationifl/footer-custom/main.ts',
@@ -79,7 +80,9 @@ const commonComponents = {
   viewCount: SOURCE_ROOT + '/clientlibs/view_count/main.ts',
   IncometaxforFY: SOURCE_ROOT + '/clientlibs/tools-and-calculators/Income-tax-for-FY/main.ts',
   viewCount:SOURCE_ROOT+'/clientlibs/view_count/main.ts',
-  pmjjbyBannerForm : SOURCE_ROOT+'/clientlibs/customer-services/pmjjby-banner-form/main.ts'
+  pmjjbyBannerForm : SOURCE_ROOT+'/clientlibs/customer-services/pmjjby-banner-form/main.ts',
+  treasurecontent: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-cont/main.ts'
+
 
 
 }
@@ -106,6 +109,7 @@ const aboutUsComponent = {
   whyChooseComponent: SOURCE_ROOT + '/clientlibs/aboutUs/whyChooseComponent/main.ts',
   iconWithText: SOURCE_ROOT + '/clientlibs/aboutUs/iconWithText/main.ts',
   halfImageHalfContent : SOURCE_ROOT + '/clientlibs/aboutUs/halfImageHalfContent/main.ts',
+  
 }
 
 const podcastComponent = {

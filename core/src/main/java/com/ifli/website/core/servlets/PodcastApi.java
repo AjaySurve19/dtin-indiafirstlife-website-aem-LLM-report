@@ -32,7 +32,8 @@ import java.util.Objects;
 @Component(service = Servlet.class, property ={
 		Constants.SERVICE_DESCRIPTION + "=Podcast Details Servlet",
 		"sling.servlet.methods=" + HttpConstants.METHOD_GET,
-		"sling.servlet.resourceTypes=/apps/podcast/api"})
+		"sling.servlet.resourceTypes=/apps/podcast/api",
+		"sling.servlet.extensions="+"json"})
 public class PodcastApi extends SlingAllMethodsServlet {
 	@Reference
 	PodcastDetailsModelService podcastDetailsModelService;
