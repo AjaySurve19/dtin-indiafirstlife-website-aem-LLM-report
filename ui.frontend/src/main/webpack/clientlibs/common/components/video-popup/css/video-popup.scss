@@ -56,7 +56,24 @@
         }
     }
 }
+.video-play__button{
+    position: relative;
+    .cmp-teaser__picture::before,.cmp-image__picture::before {
+        content: url('/content/dam/ifliwebsite/icons/play-button.svg');
+        position: absolute;
+        display: block;
+        width: 80px;
+        height: 80px;
+        top: 25%;
+        left: 50%;
+        cursor: pointer;
 
+        @include laptop {
+            width: 40px;
+            height: 40px;
+        }
+    }
+}
 
 
 
