@@ -70,11 +70,12 @@
 
             }
 
-            .footer-lv2 .row:last-child .col-sm-3:last-child {
-                @include mobile {
-                    border: none;
-                }
-            }
+            // .footer-lv2 .row:last-child .col-sm-3:last-child {
+
+            //     @include mobile {
+            //         border: none;
+            //     }
+            // }
 
             .footer-top,
             .footer-lv1,
@@ -144,7 +145,8 @@
                         @include mobile {
                             max-width: initial;
                             padding: 32px 0;
-                            border-bottom: solid 1px var(--Brand-Light-Blue-Light-Blue-200, #A1CBF1);
+                            gap: 0;
+                            // border-bottom: solid 1px var(--Brand-Light-Blue-Light-Blue-200, #A1CBF1);
 
                             .fhd::after {
                                 content: "";
@@ -184,6 +186,13 @@
                                 padding: 0;
                                 cursor: pointer;
                             }
+                            a{  color: var(--Grays-White, #FFF);
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 18.56px;
+
+                            }
                         }
 
                         .row-content {
@@ -208,6 +217,7 @@
 
                                     @include mobile {
                                         width: 100%;
+                                        max-width: initial;
                                     }
 
                                     li {
@@ -237,6 +247,22 @@
                             }
                         }
                     }
+                }
+            }
+
+            .footer-lv2 {
+                .row {
+                    .col-sm-3 {
+                        @include mobile {
+                            border-bottom: solid 1px var(--Brand-Light-Blue-Light-Blue-200, #A1CBF1);
+                        }
+                    }
+                }
+            }
+
+            .footer-lv2 .row:last-child .col-sm-3:last-child {
+                @include mobile {
+                    border: none;
                 }
             }
 

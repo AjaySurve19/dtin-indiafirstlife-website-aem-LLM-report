@@ -18,7 +18,7 @@ try {
 
     if(learnBannerSearchButton){
         learnBannerSearchButton.addEventListener('click', function (event) {
-            var searchTerm = event.target.previousElementSibling.value.trim();
+            var searchTerm = event.target.previousElementSibling.querySelector("input").value.trim();
             if(searchTerm != ''){
                 var componentName = "learn banner search";
                 var productId = '';

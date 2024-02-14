@@ -11,7 +11,7 @@
   id="${image.id}"
   data-cmp-data-layer="${image.data.json}"
   data-cmp-hook-image="imageV3"
-  class="cmp-image${!wcmmode.disabled ? ' cq-dd-image' : ''}"
+  class="cmp-image${!wcmmode.disabled ? ' cq-dd-image' : ''}${properties.videoLink? ' video-play__button': ''}"
   itemscope itemtype="http://schema.org/ImageObject">
   <a data-sly-unwrap="${!image.imageLink.valid}"
     class="cmp-image__link"

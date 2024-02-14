@@ -75,9 +75,17 @@ document.addEventListener('click', function (event) {
   if (!event.target.closest('.dropdown_container')) {
     closeDropdown();
   }
+  
   if ($(event.target).hasClass("notif_img_evt") || $(event.target).parents().hasClass("notificication_wrapper-evt")) {
+    console.log('');
   } else {
     $('.notificication_wrapper-evt').addClass('dsp-none');
+  }
+
+  if ($(event.target).hasClass("header-search-open-evt") || $(event.target).parents().hasClass("search-search_wrapper_evt")) {
+    console.log('');
+  } else {
+    $('.search-search_wrapper_evt').addClass('dsp-none');
   }
 });
 
@@ -210,7 +218,12 @@ $('.mobile-menu-back-evt').on('click', function () {
   $(this).parents('.mobile_menu_submenu-evt').addClass('dsp-none');
 })
 
-$('.mobile_menu_submenu-toggle-evt').on('click', function () {
+$('.mobile_menu_submenu-toggle-evt').on('click', function (e) {
+  e.preventDefault();
+  $(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').toggleClass('dsp-none');
+})
+
+$('.mobile_more_submenu-toggle-evt').on('click', function () {
   $(this).next('.mobile_menu_submenu-evt').toggleClass('dsp-none');
 })
 
@@ -228,4 +241,35 @@ $('#navbar-overlay-evt').on('click', function () {
 
 $('.notif_img_evt').on('click', function () {
   $('.notificication_wrapper-evt').toggleClass('dsp-none')
+})
+
+$('.header-search-open-evt').on('click', function() {
+  $('.search-search_wrapper_evt').removeClass('dsp-none');
+})
+
+$('.search_input_div-close_evt').on('click', function () {
+  $('.search-search_wrapper_evt').addClass('dsp-none');
+  $('#header-search-evt').val('');
+  $('.search_result_div-typing_state').addClass('dsp-none');
+  $('.search_result_div-popular_searches_div').removeClass('dsp-none');
+})
+
+$('.main-mobile_heading_toggle_evt').on('click', function (e) {
+  e.preventDefault();
+  $(this).parent('.main-mobile_heading_evt').toggleClass('active').next('.menu-main_plans').toggleClass('dsp-none');
+})
+
+$('.more-submenu_list_toggle_evt').on('click', function (e) {
+  e.preventDefault();
+  $(this).parent('.more-submenu_list_evt').toggleClass('active').next('.more-submenu_list').toggleClass('dsp-none');
+})
+
+$('#header-search-evt').on('keyup', function () {
+  if($(this).val() != '') {
+    $('.search_result_div-typing_state').removeClass('dsp-none');
+    $('.search_result_div-popular_searches_div').addClass('dsp-none');
+  } else {
+    $('.search_result_div-typing_state').addClass('dsp-none');
+    $('.search_result_div-popular_searches_div').removeClass('dsp-none');
+  }
 })

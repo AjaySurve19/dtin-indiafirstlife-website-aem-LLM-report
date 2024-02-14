@@ -126,7 +126,7 @@
                   @include mobile {
                     
                     font-size: rem(14px);
-                    line-height: 19.6px;
+                    line-height: 20px;
                     letter-spacing: -0.2px;
 
 
@@ -269,7 +269,7 @@
             display: flex;
             justify-content: flex-end;
             @include mobile{
-              display: none;
+              
             }
           }
 
@@ -300,6 +300,12 @@
                 min-height: 208px;
               }
             }
+          }
+        }
+        .mobile-img-none{
+          @include mobile{
+
+            display: none;
           }
         }
 

@@ -29,22 +29,35 @@ function handleMouseUp(event) {
     if (event.currentTarget.getAttribute("data-direction")=="horizontal") {
         if (currentlyDragged) {
             currentlyDragged = null;
-            window.removeEventListener('mousemove', handleMouseMove, false);
+            // sliders.removeEventListener('mousemove', handleMouseMove, false);
         
             // Play from the updated currentTime after releasing the progress bar
             player.currentTime = player.duration * getCoefficient(event);
-            if (player.currentTime == 0) {
-                playpauseBtn.querySelector(".pause").style.display = 'none';
-                playpauseBtn.querySelector(".play").style.display = 'block';
-            }
+            // if (player.currentTime == 0) {
+                // playpauseBtn.querySelector(".pause").style.display = 'none';
+                // playpauseBtn.querySelector(".play").style.display = 'block';
+            // }
             player.play();
         
         }
     }
 }
+player.addEventListener("pause",function(){
+    playpauseBtn.querySelector(".pause").style.display = 'none';
+    playpauseBtn.querySelector(".play").style.display = 'block';
+});
+
+player.addEventListener("play",function(){
+    playpauseBtn.querySelector(".pause").style.display = 'block';
+    playpauseBtn.querySelector(".play").style.display = 'none';
+});
 
 
 sliders.addEventListener('mouseup', handleMouseUp, false);
+
+window.addEventListener('mouseup', function (event) {
+    sliders.removeEventListener('mousemove', handleMouseMove, false);
+});
 
 sliders.addEventListener('mousedown', function (event) {
     if (!isDraggable(event.target)) return false;
@@ -223,17 +236,17 @@ function updateSlider(event) {
    // }
 
     if (player.currentTime == 0) {
-        playpauseBtn.querySelector(".pause").style.display = 'none';
-        playpauseBtn.querySelector(".play").style.display = 'block';
+        // playpauseBtn.querySelector(".pause").style.display = 'none';
+        // playpauseBtn.querySelector(".play").style.display = 'block';
     } else { 
-        playpauseBtn.querySelector(".pause").style.display = 'block';
-        playpauseBtn.querySelector(".play").style.display = 'none';
+        // playpauseBtn.querySelector(".pause").style.display = 'block';
+        // playpauseBtn.querySelector(".play").style.display = 'none';
     }
     // Resume playback if the video was initially playing
    // if (!wasPaused) {
         player.play().catch(function(error) {
-            playpauseBtn.querySelector(".pause").style.display = 'none';
-            playpauseBtn.querySelector(".play").style.display = 'block';
+            // playpauseBtn.querySelector(".pause").style.display = 'none';
+            // playpauseBtn.querySelector(".play").style.display = 'block';
         });
     //}
 }
@@ -279,8 +292,8 @@ function updateProgress() {
     }
     currentTime.textContent = formatTime(current);
     if (player.currentTime == player.duration) {
-        playpauseBtn.querySelector(".pause").style.display = 'none';
-        playpauseBtn.querySelector(".play").style.display = 'block';
+        // playpauseBtn.querySelector(".pause").style.display = 'none';
+        // playpauseBtn.querySelector(".play").style.display = 'block';
     }
 }
 
@@ -352,18 +365,17 @@ function togglePlay() {
     if (player.paused) {
         if (currentlyDragged) {
             // Play from the updated currentTime if progress bar was dragged
-            playpauseBtn.querySelector(".play").style.display = 'none';
-            playpauseBtn.querySelector(".pause").style.display = 'block';
+            // playpauseBtn.querySelector(".play").style.display = 'none';
+            // playpauseBtn.querySelector(".pause").style.display = 'block';
             player.play();
         } else {
             // Play from the beginning if progress bar was not dragged
-            playpauseBtn.querySelector(".play").style.display = 'none';
-            playpauseBtn.querySelector(".pause").style.display = 'block';
+            // playpauseBtn.querySelector(".play").style.display = 'none';
+            // playpauseBtn.querySelector(".pause").style.display = 'block';
             player.play();
         }
     } else {
-        playpauseBtn.querySelector(".play").style.display = 'block';
-        playpauseBtn.querySelector(".pause").style.display = 'none';
+        // playpauseBtn.querySelector(".play").style.display = 'block';y
         // Pause the playback
         player.pause();
     }
