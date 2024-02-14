@@ -1,5 +1,6 @@
 package com.ifli.website.core.services.impl;
 
+import com.adobe.cq.dam.cfm.ContentFragment;
 import com.day.cq.commons.jcr.JcrConstants;
 import com.day.cq.tagging.Tag;
 import com.day.cq.tagging.TagManager;
@@ -74,6 +75,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 						}else {
 							if(property.getName().equals("cat_type")) {
 								List<String> tags = new ArrayList<>();
+								List<String> tagurl = new ArrayList<>();
 								Value[] tagname= property.getValues();
 								if (tagname != null) {
 									TagManager tagManager = resourceResolver.adaptTo(TagManager.class);
@@ -81,10 +83,29 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 										Tag tag = tagManager.resolve(tagname[i].toString());
 										if (tag != null) {
 											tags.add(tag.getTitle());
+											Node cftag=resourceResolver.getResource("/content/dam/ifliwebsite/in/en/content-fragment/tagging").adaptTo(Node.class);
+											if(cftag.hasNode(tag.getName())){
+												ContentFragment cf=resourceResolver.getResource("/content/dam/ifliwebsite/in/en/content-fragment/tagging/"+tag.getName()).adaptTo(ContentFragment.class);
+												tagurl.add(cf.getElement("pagePath").getContent().toString());
+												blogDetail.put(tag.getTitle(),tagurl);
+											}
 										}
 									}
 								}
+
 								blogDetail.put("blogtags",tags);
+								StringBuffer viewcount=new StringBuffer();
+								viewcount.append("SELECT * FROM [nt:unstructured] AS s WHERE ISDESCENDANTNODE([/content/ifliwebsite/in/counts])");
+								viewcount.append("AND s.[pagePath]='"+node.getPath().replace("/jcr:content","")+"'");
+								Query viewquery = queryManager.createQuery(viewcount.toString(), Query.JCR_SQL2);
+								QueryResult viewqueryResult = viewquery.execute();
+								NodeIterator viewnodeIterator = viewqueryResult.getNodes();
+								while (viewnodeIterator.hasNext()) {
+									Node viewnode = viewnodeIterator.nextNode();
+									if(viewnode.hasProperty("viewcount")){
+										blogDetail.put("viewcount",viewnode.getProperty("viewcount").getString());
+									}
+								}
 							}
 
 						}
