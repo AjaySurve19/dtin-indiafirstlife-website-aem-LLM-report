@@ -46,6 +46,7 @@
                 display: flex;
                 gap: 24px;
                 // margin-bottom: 32px;
+                flex-wrap: wrap;
 
                 @include tab {
                     gap: 16px;
