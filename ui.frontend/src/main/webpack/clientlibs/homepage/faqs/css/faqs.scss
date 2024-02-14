@@ -5,18 +5,17 @@
 .faq-component {
 
     // margin-bottom: 88px;
-    @include mobile {
-        padding: 0;
+    @include mobile{
+        // padding: 0;
         // margin-bottom: 56px;
     }
 
     .teaser {
         // padding-top: 78px;
-        margin-bottom: 32px;
-
-        @include mobile {
-            padding: 24px 0 0 16px;
-            margin-bottom: 24px;
+        // margin-bottom:32px;
+        @include mobile{
+            // padding: 24px 0 0 16px;
+            // margin-bottom: 24px;
         }
 
         .cmp-teaser__content {
@@ -25,6 +24,7 @@
 
             @include mobile {
                 flex-direction: column;
+                margin-bottom: 22px;
             }
 
             .cmp-teaser__title {

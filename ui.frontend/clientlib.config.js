@@ -141,6 +141,8 @@ const cliArray = [
   { name: 'discription', module: 'Investment' },
   { name: 'careersCards', module:'aboutus'},
   { name: 'careersGreatPlaceToWork', module:'aboutus'},
+  { name: 'funds', module:'fundperformance'},
+  {name: "policydownlaod", module: "fundperformance" },
   {name: 'customblogbanner' ,module:'blogdetailscomponents'},
   {name: 'newsletterinfo' ,module:'blogdetailscomponents'},
   {name: 'downloadSurrenderForm',module:'customerService'},
@@ -154,7 +156,10 @@ const cliArray = [
   {name: 'IncometaxforFY' ,module:'toolsandcalculators'},
   {name: 'viewcount',module:'viewcount'},
   {name: "pmjjbyBannerForm", module: "customer-services" },
+  {name: "bmiCalulatorWorking", module: "toolsandcalculators"},
+  {name: "healthProbsWithBeing", module: "toolsandcalculators"},
   {name: "bmichart", module: "bmicalculater" },
+  {name: 'treasurecontent' ,module:'treasure-content'},
 
 
 ]
