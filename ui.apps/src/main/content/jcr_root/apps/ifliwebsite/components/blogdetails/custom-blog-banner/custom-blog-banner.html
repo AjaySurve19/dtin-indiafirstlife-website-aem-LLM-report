@@ -8,10 +8,18 @@
                     <h1 class="banner-text">${details['blogtitle']}</h1>
                     <div class="options-container">
                         <sly data-sly-list.tags="${details['blogtags']}">
-                            <a class="banner-option">
-                                <img src="/content/dam/ifliwebsite/icons/finance.svg" alt="" class="option-img">
-                                <p class="option-text">${tags}</p>
-                            </a>
+                            <sly data-sly-test="${details[tags]}">
+                                <a class="banner-option" data-sly-attribute.href="${details[tags]}.html">
+                                    <!-- <img src="/content/dam/ifliwebsite/icons/finance.svg" alt="" class="option-img"> -->
+                                    <p class="option-text">${tags}</p>
+                                </a>
+                            </sly>
+                            <sly data-sly-test="${!details[tags]}">
+                                <a class="banner-option">
+                                    <!-- <img src="/content/dam/ifliwebsite/icons/finance.svg" alt="" class="option-img"> -->
+                                    <p class="option-text">${tags}</p>
+                                </a>
+                            </sly>
                         </sly>
                     </div>
 
@@ -21,7 +29,10 @@
                         <ul class="list-wrapper">
                             <li class="listofli">${details['authorName']}</li>
                             <li class="listofli"> • ${details['blog_date']}</li>
-                            <li class="listofli"><sly data-sly-test="${pageProperties.viewcount}"> • ${pageProperties.viewcount} Views </sly></li>
+                            <li class="listofli">
+                                <sly data-sly-test="${pageProperties.viewcount}"> • ${details['viewcount']} Views
+                                </sly>
+                            </li>
                         </ul>
 
                     </div>

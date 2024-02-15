@@ -72,6 +72,15 @@
             width: 40px;
             height: 40px;
         }
+        @include mobile{
+            content: url('/content/dam/ifliwebsite/icons/play-button-mob.svg');
+            width: 56px;
+            height: 56px;
+            left: 45%;
+        }
+    }
+    .cmp-image__picture::before{
+        top: 40%;
     }
 }
 

@@ -293,12 +293,25 @@
                         table {
                             tbody {
                                 tr {
+                                    display: flex;
+                                    align-items: center;
+                                    border-bottom: 1px solid  #DEDCDD;
+                                    padding: 16px 0;
+                                    &:first-child{
+                                        background: #F4F3F4;
+                                        border-bottom: none;
+                                    }
+                                    &:last-child{
+                                        border-bottom: none;
+                                    }
                                     th {
                                         color: $Aubergine;
                                         font-size: rem(12px);
                                         font-weight: map-get($font-weights, bold);
                                         line-height: 16px;
                                         letter-spacing: -0.1px;
+                                        width: 34%;
+                                       
 
                                         span {
                                             font-size: rem(10px);
@@ -315,6 +328,10 @@
                                         font-weight: map-get($font-weights, medium );
                                         line-height: 16px;
                                         letter-spacing: -0.1px;
+                                        width: 34%;
+                                        text-align: center;
+                                        
+
                                         p{
                                         font-size: rem(12px);
                                         font-weight: map-get($font-weights, regular );
@@ -369,6 +386,7 @@
 
                         @include mobile {
                             width: 100%;
+                            justify-content: center;
                         }
 
                         &::after {

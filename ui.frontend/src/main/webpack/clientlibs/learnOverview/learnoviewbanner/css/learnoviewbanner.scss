@@ -263,6 +263,11 @@
       .cmp-container {
         width: 100%;
 
+        .cmp-image{
+          @include mobile{
+            width: 100%;
+          }
+        }
         .image {
           @include laptop {
             width: 100%;
