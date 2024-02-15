@@ -81,7 +81,8 @@ const commonComponents = {
   IncometaxforFY: SOURCE_ROOT + '/clientlibs/tools-and-calculators/Income-tax-for-FY/main.ts',
   viewCount:SOURCE_ROOT+'/clientlibs/view_count/main.ts',
   pmjjbyBannerForm : SOURCE_ROOT+'/clientlibs/customer-services/pmjjby-banner-form/main.ts',
-  treasurecontent: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-cont/main.ts'
+  treasurecontent: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-cont/main.ts',
+  Insurancekikitabheader: SOURCE_ROOT + '/clientlibs/navigationifl/Insurance-ki-kitab-header/main.ts'
 
 
 
