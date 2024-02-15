@@ -13,9 +13,9 @@ function callcountapi(){
     callPostAPI(apiUrl, requestJson).then(function (resp) {
         //console.log(resp)
         var views = resp.responseJson.result.count;
-        if (document.querySelectorAll(".podcast-info .info-list") != null) {
+        if (document.querySelectorAll(".podcast-info .info-list").length > 0) {
             document.querySelectorAll(".podcast-info .info-list")[2].innerHTML = "• " + views + " Views";
-        } else if (document.querySelectorAll(".custom-blog-banner .list-wrapper .listofli") != null) {
+        } else if (document.querySelectorAll(".custom-blog-banner .list-wrapper .listofli").length > 0) {
             document.querySelectorAll(".custom-blog-banner .list-wrapper .listofli")[2].innerHTML = "• " + views + " Views";
         }
     })

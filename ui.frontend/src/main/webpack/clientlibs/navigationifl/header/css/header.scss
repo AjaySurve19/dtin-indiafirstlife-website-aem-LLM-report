@@ -647,18 +647,21 @@
         background: #FFF;
         padding: 8px 0px;
         z-index: 99;
-        max-height: 500px;
-        overflow-y: auto;
-        &::-webkit-scrollbar {
-            width: 5px;
+        .notificication_wrapper-inner {
+            max-height: 482px;
+            overflow-y: auto;
+            &::-webkit-scrollbar {
+                width: 5px;
+            }
+            &::-webkit-scrollbar-thumb {
+                border-radius: 10px;
+            }
+            @include tab {
+                max-height: 79vh;
+            }
         }
-        &::-webkit-scrollbar-thumb {
-            border-radius: 10px;
-          }
         @include tab {
             right: -128px;
-            overflow-y: auto;
-            max-height: 80vh;
             width: 359px;
         }
         &::before {
@@ -808,6 +811,11 @@
         }
 
         .search_input_div-close {
+            margin-left: 22px;
+            cursor: pointer;
+        }
+
+        .search_input_div-speak {
             margin-left: auto;
             cursor: pointer;
         }
@@ -829,6 +837,7 @@
             display: flex;
             justify-content: space-between;
             width: 100%;
+            gap: 20px;
             
             @include tab {
                 flex-direction: column;
@@ -844,6 +853,9 @@
 
             .search_result_div-popular_searches_div {
                 display: flex;
+                &.dsp-none {
+                    display: none;
+                }
 
                 .popular_searches_div-popular_searches {
                     .popular_searches-search_items {
@@ -862,7 +874,7 @@
                         margin-bottom: 24px;
                     }
 
-                    p {
+                    a {
                         color: $Aubergine;
                         font-family: $gotham-pro;
                         font-size: rem(14px);
@@ -887,11 +899,25 @@
                     }
                 }
             }
+
+            .search_result_div-typing_state {
+                .typing_state-search_item {
+                    display: block;
+                    color: #221F20;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: 500;
+                    line-height: 20px;
+                    letter-spacing: -0.2px;
+                    margin-bottom: 16px;
+                }
+            }
         }
 
         .search_result_div-popular_image_div {
             display: flex;
             gap: 15px;
+            margin-bottom: 28px;
 
             @include tab {
                 flex-direction: column;
@@ -1334,6 +1360,9 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            img {
+                padding-left: 20px;
+            }
         }
     }
     .menu_plans-submenu-wrapper {
@@ -1368,12 +1397,15 @@
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                gap: 10px;
+                // gap: 10px;
                 color: $Aubergine;
                 font-family: $gotham-pro;
                 font-size: rem(20px);
                 font-weight: 500;
                 line-height: 21.6px;
+                img {
+                    padding-left: 20px;
+                }
                 &.active {
                     img[src="/content/dam/ifliwebsite/header/plus.svg"]{
                         display: none;

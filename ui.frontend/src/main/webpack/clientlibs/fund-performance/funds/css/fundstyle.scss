@@ -1,0 +1,1251 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.ifl-fund-performance {
+    font-family: $gotham-pro;
+
+    .fp-Input {
+        display: flex;
+        gap: 24px;
+
+        @include mobile {
+            flex-direction: column;
+        }
+
+        .input_wrapper {
+            max-width: 411px;
+            width: 100%;
+
+            @include mobile {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .input_label {
+                color: $Aubergine;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights, regular);
+                line-height: 19.6px;
+                letter-spacing: -0.2px;
+                display: block;
+                margin-bottom: 8px;
+            }
+
+            .funds-drp {
+                .dropdown_container {
+                    justify-content: left;
+
+                    width: 100%;
+                    padding: 10px 16px;
+                    border-radius: 8px;
+
+                    &::after {
+                        position: absolute;
+                        right: 0;
+                        height: 24px;
+                        width: 24px;
+                        margin-right: 16px;
+                    }
+
+                    li {
+                        padding: 14px 16px;
+                        height: 44px;
+                        display: flex;
+                        align-items: center;
+                        font-size: rem(16px);
+                        line-height: 25.6px;
+                        letter-spacing: -0.3px;
+                        font-weight: map-get($font-weights, regular);
+
+                        &:hover {
+                            background: #FFEFE4;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .funds {
+        .title {
+            p {
+                color: $Aubergine;
+                font-size: rem(32px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 34.56px;
+                margin-bottom: 24px;
+
+                /* 34.56px */
+                @include mobile {
+                    font-size: rem(24px);
+                    line-height: 25.92px;
+                    /* 25.92px */
+                    margin-bottom: 24px;
+                }
+            }
+        }
+
+        // without slick
+        .fund-cards {
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: 24px;
+            row-gap: 28px;
+            margin-right: -16px;
+
+            .cards {
+                border-radius: 24px;
+                border: 1px solid #DEDCDD;
+                background: $white-1;
+                width: 32%;
+
+                @include mobile {
+                    margin-right: 16px;
+                }
+
+                .card-title {
+                    padding: 24px;
+                    border-radius: 24px 24px 0px 0px;
+                    background: $honorable-blue;
+
+                    @include mobile {
+                        padding: 24px 16px;
+                        word-break: break-all;
+                    }
+
+                    p {
+                        color: $white-1;
+                        font-size: rem(20px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 23.2px;
+                        margin-bottom: 16px;
+
+                        @include mobile {
+                            line-height: 21.6px;
+                        }
+                    }
+
+                    span {
+                        color: $white-1;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 22.4px;
+                    }
+                }
+
+                .risklevel {
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 16px 24px;
+                    align-items: center;
+
+                    @include mobile {
+                        padding: 16px;
+                    }
+
+                    .risk-factor {
+                        color: $Aubergine;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 16.24px;
+                        letter-spacing: -0.2px;
+                        display: flex;
+                        align-items: center;
+                        gap: 5px;
+
+                        @include mobile {
+                            font-size: rem(12px);
+                            line-height: 24px;
+                        }
+
+                    }
+
+                    .very-high {
+
+                        &::before {
+                            content: url("/content/dam/ifliwebsite/icons/very-high.svg");
+                            width: 43px;
+                            height: 27px;
+                        }
+                    }
+
+                    .high-risk {
+                        &::before {
+                            content: url("/content/dam/ifliwebsite/icons/high-risk.svg");
+                            width: 43px;
+                            height: 27px;
+                        }
+                    }
+
+                    .v-low {
+                        &::before {
+                            content: url("/content/dam/ifliwebsite/icons/very-low.svg");
+                            width: 43px;
+                            height: 27px;
+                        }
+                    }
+
+                    .medium-risk {
+                        &::before {
+                            content: url("/content/dam/ifliwebsite/icons/medium-risk.svg");
+                            width: 43px;
+                            height: 27px;
+                        }
+                    }
+
+                    .perform-level {
+                        color: $Aubergine;
+                        font-size: rem(12px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 13.92px;
+                        padding: 8px 16px;
+                        border-radius: 16px;
+                        border: 1px solid #FFB952;
+                        background: #FFF1DC;
+                        /* 13.92px */
+                        letter-spacing: -0.2px;
+                        // display: none;
+
+                        @include mobile {
+                            font-size: rem(10px);
+                            line-height: 11.6px;
+                            padding: 8px;
+                        }
+                    }
+                }
+
+                .fund-data {
+                    // padding: 16px 24px;
+                    border-top: 1px solid #DEDCDD;
+                    border-bottom: 1px solid #DEDCDD;
+
+                    .limit-data {
+                        display: none;
+
+                        ul {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 16px;
+
+                            li {
+                                display: flex;
+                                justify-content: space-between;
+                                align-items: center;
+
+                                p {
+                                    color: $Scorpion;
+                                    font-size: rem(14px);
+                                    font-weight: map-get($font-weights, regular);
+                                    line-height: 22.4px;
+                                    /* 22.4px */
+                                    text-align: left;
+                                }
+
+                                span {
+                                    color: $Aubergine;
+                                    text-align: right;
+                                    font-size: rem(14px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 16.24px;
+                                    /* 16.24px */
+                                    letter-spacing: -0.2px;
+                                }
+
+                                div {
+                                    display: flex;
+                                    justify-content: space-between;
+                                    width: 100%;
+
+                                    p,
+                                    span {
+                                        color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                        font-size: 14px;
+                                        font-weight: map-get($font-weights, medium);
+                                        line-height: 16.24px;
+                                        /* 16.24px */
+                                    }
+                                }
+
+                            }
+                        }
+                    }
+
+                    .detailed-data {
+                        display: none;
+
+                        .main-title {
+                            padding: 16px 24px;
+
+                            @include mobile {
+                                padding: 16px;
+                            }
+
+                            h2 {
+                                color: $Aubergine;
+                                font-size: rem(18px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 24px;
+                                /* 133.333% */
+                            }
+                        }
+
+                        table {
+                            tbody {
+                                tr {
+                                    th {
+                                        color: $Aubergine;
+                                        font-size: rem(12px);
+                                        font-weight: map-get($font-weights, bold);
+                                        line-height: 16px;
+                                        letter-spacing: -0.1px;
+
+                                        span {
+                                            font-size: rem(10px);
+                                            font-weight: map-get($font-weights, regular);
+                                            line-height: 16px;
+                                            letter-spacing: -0.1px;
+                                            display: block;
+                                        }
+                                    }
+
+                                    td {
+                                        color: $Aubergine;
+                                        font-size: rem(12px);
+                                        font-weight: map-get($font-weights, medium );
+                                        line-height: 16px;
+                                        letter-spacing: -0.1px;
+                                        p{
+                                        font-size: rem(12px);
+                                        font-weight: map-get($font-weights, regular );
+                                        line-height: 16px;
+                                        }
+                                    }
+
+                                    .red {
+                                        span {
+                                            color: #DA3832;
+                                        }
+                                    }
+
+                                    .green {
+                                        span {
+                                            color: #44AC53;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    .active {
+                        display: block;
+                    }
+                }
+
+                .view-morebtn {
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 16px 24px;
+                    width: 100%;
+
+                    @include mobile {
+                        padding: 16px;
+                        flex-direction: column;
+                    }
+
+                    .view-btn {
+                        background: transparent;
+                        outline: none;
+                        border: none;
+                        color: $Aubergine;
+                        display: block;
+                        font-size: rem(16px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 18.56px;
+                        /* 18.56px */
+                        display: flex;
+                        align-items: center;
+                        position: relative;
+
+                        @include mobile {
+                            width: 100%;
+                        }
+
+                        &::after {
+                            content: url('/content/dam/ifliwebsite/icons/arrow-right-circle.png');
+                            margin-left: 10px;
+                            display: block;
+                            width: 24px;
+                            height: 24px;
+                            position: relative;
+                            top: -7px;
+
+                        }
+                    }
+
+                    .return-btn {
+                        color: $Aubergine;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 16.24px;
+                        padding: 12px 24px;
+                        border-radius: 100px;
+                        border: 0.4px solid #757172;
+                        background-color: transparent;
+
+                        @include mobile {
+                            width: 100%;
+                        }
+                    }
+
+                }
+            }
+
+            .slick-dots {
+                display: flex;
+                // gap: 16px;
+                justify-content: center;
+                bottom: -46px;
+
+                li {
+                    button {
+                        &::before {
+                            background-color: #F4F3F4;
+                            border-radius: 50%;
+                            width: 8px;
+                            height: 8px;
+                            content: "";
+                            opacity: .75;
+                        }
+                    }
+                }
+
+                li.slick-active {
+                    button {
+                        &::before {
+                            content: "";
+                            width: 10px;
+                            height: 10px;
+                            background-color: #F26E10;
+                            border-radius: 50%;
+                            opacity: 1;
+                        }
+                    }
+                }
+
+
+            }
+        }
+
+        // for slick
+        .fundslick {
+            margin: 0 -12px;
+
+            @include mobile {
+                margin: 0 -16px 24px -0px;
+
+            }
+
+            .slick-arrow {
+                left: unset;
+                position: absolute;
+
+                top: -50px;
+                z-index: 1;
+
+            }
+
+            .slick-prev {
+
+                right: 84px;
+                opacity: 1;
+
+                &:hover {
+                    opacity: 1;
+                }
+
+                &::before {
+                    content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
+                    display: block;
+                    height: 24px;
+                    width: 24px;
+                    opacity: 1;
+                }
+            }
+
+
+            .slick-disabled {
+                // &::before {
+
+                opacity: 0.25;
+
+                // }
+                &:hover {
+                    opacity: 0.25;
+                }
+            }
+
+            .slick-track {
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                align-items: stretch !important;
+                padding-bottom: 2px;
+                margin: unset;
+
+                .slick-slide {
+                    height: auto !important;
+                }
+            }
+
+            .cards {
+                margin: 0 12px;
+
+                @include mobile {
+                    margin-right: 16px;
+                    margin-left: 0;
+                }
+            }
+
+            .slick-next {
+                right: 20px;
+
+                &::before {
+                    content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
+                    display: block;
+                    height: 24px;
+
+                    opacity: 1;
+                    width: 24px;
+
+                }
+
+            }
+
+            // slick dots
+            .slick-dots {
+                display: flex;
+                // gap: 16px;
+                justify-content: center;
+                bottom: -46px;
+
+                li {
+                    button {
+                        &::before {
+                            background-color: #F4F3F4;
+                            border-radius: 50%;
+                            width: 8px;
+                            height: 8px;
+                            content: "";
+                            opacity: .75;
+                        }
+                    }
+                }
+
+                li.slick-active {
+                    button {
+                        &::before {
+                            content: "";
+                            width: 10px;
+                            height: 10px;
+                            background-color: #F26E10;
+                            border-radius: 50%;
+                            opacity: 1;
+                        }
+                    }
+                }
+
+
+            }
+        }
+    }
+
+    .fund-detail-main {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+
+        .fund-detail {
+            .fund-detail-cards {
+                padding: 24px;
+                border-radius: 8px;
+                background: #FFEFE4;
+
+                .card-title {
+                    p {
+                        color: $Aubergine;
+                        font-size: rem(24px);
+                        font-style: normal;
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 25.92px;
+                        padding-bottom: 16px;
+                        border-bottom: 1px solid #C8C6C7;
+
+                        /* 25.92px */
+                        @include mobile {
+                            font-size: rem(20px);
+                            line-height: 21.6px;
+                            /* 21.6px */
+                        }
+                    }
+                }
+
+                .fund-detail-data {
+                    padding-top: 16px;
+                    display: flex;
+                    flex-wrap: wrap;
+                    row-gap: 32px;
+
+                    @include mobile {
+                        row-gap: 28px;
+                        flex-direction: column;
+                    }
+
+                    li {
+                        width: 25%;
+
+                        @include mobile {
+                            width: 100%;
+                            display: flex;
+                            justify-content: space-between;
+                        }
+
+                        p {
+                            color: $Aubergine;
+                            font-size: rem(14px);
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 19.6px;
+                            /* 19.6px */
+                            letter-spacing: -0.2px;
+
+                            @include mobile {
+                                text-align: left;
+                            }
+                        }
+
+                        span {
+                            color: $Aubergine;
+                            font-size: rem(16px);
+                            font-style: normal;
+                            font-weight: map-get($font-weights, bold);
+                            line-height: 18.56px;
+                            letter-spacing: -0.2px;
+                            word-break: break-all;
+
+                            @include mobile {
+                                text-align: right;
+                                width: 57%;
+                            }
+                        }
+
+                    }
+                }
+            }
+        }
+
+        .poduct {
+            .main-title {
+                color: var(--Grays-Black, #221F20);
+                font-size: rem(28px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 30.24px;
+                margin-bottom: 24px;
+
+                /* 30.24px */
+                @include mobile {
+                    font-size: rem(20px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 24.6px;
+                    /* 21.6px */
+                }
+            }
+
+            .prod-card-main {
+
+                display: flex;
+                gap: 24px;
+
+                @include mobile {
+                    margin-right: -16px;
+                    // margin-left: -16px;
+                }
+
+                .prod-card {
+                    border-radius: 8px;
+                    border: 1px solid #EAEAEA;
+                    width: 32%;
+
+                    @include mobile {
+                        margin-right: 16px;
+                    }
+
+                    .prod-img {
+                        // max-width: 408px;
+                        max-height: 147px;
+                        width: 100%;
+                        height: 100%;
+                        position: relative;
+
+                        img {
+                            width: 100%;
+                            height: 100%;
+                            border-radius: 8px 8px 0 0;
+                        }
+
+                        .popular-nudge {
+                            display: none;
+                            position: absolute;
+                            top: 0;
+                        }
+                    }
+
+                    .popular {
+                        .popular-nudge {
+                            display: block;
+                            width: 100%;
+                            border-radius: 8px 8px 0px 0px;
+                            background: #F26522;
+                            padding: 8px 0;
+
+                            p {
+                                text-align: center;
+                                color: $white-1;
+                                font-size: rem(10px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 20px;
+                                /* 200% */
+                                letter-spacing: -0.2px;
+                            }
+
+                        }
+                    }
+
+                    .prod-content {
+                        padding: 16px;
+                        padding-bottom: 24px;
+
+                        .prod-title {
+                            color: $yankees-blue;
+                            font-size: rem(20px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 23.2px;
+                            /* 23.2px */
+                            margin-bottom: 8px;
+                        }
+
+                        .prod-desc {
+                            color: $black-1;
+                            font-size: rem(12px);
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 17.04px;
+                            /* 17.04px */
+                            letter-spacing: -0.3px;
+                            margin-bottom: 16px;
+                            display: block;
+                        }
+
+                        .prod-points {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 8px;
+                            justify-content: center;
+                            margin-bottom: 16px;
+
+                            li {
+                                p {
+                                    color: $black-1;
+                                    font-size: rem(12px);
+                                    font-weight: map-get($font-weights, regular);
+                                    line-height: 15.72px;
+                                    /* 15.72px */
+                                    letter-spacing: -0.2px;
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 8px;
+
+                                    &::before {
+                                        content: url("/content/dam/ifliwebsite/icons/tick-icon.svg");
+                                        width: 20px;
+                                        height: 20px;
+                                        display: block;
+                                    }
+                                }
+                            }
+                        }
+
+                        .investbtn-wrap {
+                            display: flex;
+                            justify-content: center;
+
+                            .invest-btn {
+                                background-color: transparent;
+                                outline: none;
+                                border-radius: 49px;
+                                border: 1px solid $honorable-blue;
+                                padding: 8px 24px;
+                                max-width: 169px;
+                                width: 100%;
+                                color: $honorable-blue;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 24px;
+                                /* 171.429% */
+                            }
+
+                        }
+                    }
+                }
+
+                .slick-dots {
+                    display: flex;
+                    // gap: 16px;
+                    justify-content: center;
+                    bottom: -46px;
+
+                    li {
+                        button {
+                            &::before {
+                                background-color: #F4F3F4;
+                                border-radius: 50%;
+                                width: 8px;
+                                height: 8px;
+                                content: "";
+                                opacity: .75;
+                            }
+                        }
+                    }
+
+                    li.slick-active {
+                        button {
+                            &::before {
+                                content: "";
+                                width: 10px;
+                                height: 10px;
+                                background-color: #F26E10;
+                                border-radius: 50%;
+                                opacity: 1;
+                            }
+                        }
+                    }
+
+
+                }
+            }
+        }
+
+        .fund-factsheet {
+            .main-title {
+                color: $Aubergine;
+                font-size: rem(28px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 30.24px;
+                // margin-bottom: 24px;
+
+                /* 30.24px */
+                @include mobile {
+                    font-size: rem(20px);
+                    line-height: 21.6px;
+                }
+            }
+
+            .factsheet-card-wrap {
+                border-radius: 8px;
+                background: #FFEFE4;
+                padding: 24px;
+
+                ul {
+                    display: flex;
+                    flex-wrap: wrap;
+                    column-gap: 16px;
+                    row-gap: 32px;
+
+                    @include mobile {
+                        flex-direction: column;
+                        row-gap: unset;
+                        column-gap: unset;
+                    }
+
+
+                    li {
+                        width: 24%;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 8px;
+
+                        @include mobile {
+                            width: 100%;
+                            gap: unset;
+                            flex-direction: row;
+                            justify-content: space-between;
+                            padding: 14px 0;
+                            align-items: center;
+                        }
+
+                        p {
+                            color: $Aubergine;
+                            font-size: rem(14px);
+                            // font-weight: map-get($font-weights, regular);
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 19.6px;
+                            /* 19.6px */
+                            letter-spacing: -0.2px;
+                        }
+
+                        span {
+                            color: $Aubergine;
+                            font-size: 16px;
+                            // font-weight: mp-get($font-weights, medium);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 18.56px;
+                            /* 18.56px */
+                            letter-spacing: -0.2px;
+
+                            @include mobile {
+                                display: flex;
+                                text-align: right;
+                                align-items: end;
+                                word-break: break-all;
+                            }
+                        }
+
+                        a {
+                            color: $honorable-blue;
+                            font-size: rem(16px);
+                            // font-weight: map-get($font-weights, regular);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 18.56px;
+                            /* 18.56px */
+                            letter-spacing: -0.2px;
+                            display: flex;
+                            align-items: center;
+                            gap: 12px;
+
+                            &::after {
+                                content: url('/content/dam/ifliwebsite/icons/download.svg');
+                                position: relative;
+                                top: 0;
+                                width: 32px;
+                                height: 32px;
+                                display: flex;
+                            }
+                        }
+                    }
+                }
+
+                // .factsheet-tbl {
+
+                //     tr {
+
+                //         &:first-child {
+                //             border-bottom: 1px solid $twilight;
+                //             ;
+                //         }
+
+                //         th {
+                //             color: $Aubergine;
+                //             font-size: rem(14px);
+                //             font-style: normal;
+                //             font-weight: map-get($font-weights, regular);
+                //             line-height: 19.6px;
+                //             /* 19.6px */
+                //             letter-spacing: -0.2px;
+                //             text-align: left;
+                //             padding-top: 8px;
+                //             padding-bottom: 8px;
+                //         }
+
+                //         td {
+                //             color: $Aubergine;
+                //             font-size: rem(14px);
+                //             font-weight: map-get($font-weights, bold);
+                //             line-height: 16.24px;
+                //             letter-spacing: -0.2px;
+                //             padding-top: 40px;
+                //             padding-bottom: 16px;
+
+                //             .download-btn {
+                //                 color: $honorable-blue;
+                //                 font-size: rem(16px);
+                //                 font-weight: map-get($font-weights, medium);
+                //                 line-height: 18.56px;
+                //                 letter-spacing: -0.2px;
+
+                //                 &::after {
+                //                     content: url('/content/dam/ifliwebsite/icons/download-btn.svg');
+                //                     width: 32px;
+                //                     height: 32px;
+                //                 }
+                //             }
+                //         }
+                //     }
+                // }
+            }
+        }
+
+        .chart-table {
+            .main-title {
+                margin-bottom: 12px;
+                color: $Aubergine;
+                font-size: rem(28px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 30.24px;
+                /* 30.24px */
+                margin-bottom: 12px;
+            }
+
+            .filters-main {
+                display: flex;
+                align-items: end;
+
+                @include mobile {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                .filters {
+                    display: flex;
+                    padding: 4px;
+                    border-radius: 12px;
+                    background: $un-blue;
+                    margin-right: 16px;
+                    height: 44px;
+
+                    @include mobile {
+                        overflow-x: scroll;
+                        width: 100%;
+                        height: auto;
+                        margin-bottom: 16px;
+                        margin-right: unset;
+
+                        &::-webkit-scrollbar {
+                            display: none;
+                        }
+                    }
+
+                    li {
+                        padding: 9px 20px;
+                        cursor: pointer;
+
+                        p {
+
+                            @include mobile {
+                                width: max-content;
+
+                            }
+                        }
+                    }
+
+                    li.active {
+                        border-radius: 8px;
+                        background: $honorable-blue;
+                        box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.10), 0px 1px 2px 0px rgba(0, 0, 0, 0.04);
+                        color: $white-1;
+                        font-size: 14px;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 16.24px;
+                        /* 16.24px */
+                    }
+                }
+
+                .tabs {
+                    display: flex;
+                    padding: 4px;
+                    border-radius: 8px;
+                    border-radius: 12px;
+                    background: $un-blue;
+                    gap: 8px;
+                    margin-right: 32px;
+
+                    @include mobile {
+                        margin-right: unset;
+                        margin-bottom: 32px;
+                    }
+
+                    li {
+                        cursor: pointer;
+
+                        .white {
+                            display: none;
+                        }
+
+                        .gray {
+                            display: block;
+                            padding: 10px;
+                            ;
+                        }
+                    }
+
+                    li.active {
+                        .white {
+                            display: block;
+                            padding: 10px;
+                            border-radius: 8px;
+                            background: $honorable-blue;
+                            box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.10), 0px 1px 2px 0px rgba(0, 0, 0, 0.04);
+                        }
+
+                        .gray {
+                            display: none;
+                        }
+                    }
+
+                }
+
+                .date-wrap {
+                    display: flex;
+                    gap: 16px;
+
+                    @include mobile {
+                        flex-direction: column;
+                        width: 100%;
+                    }
+
+                    label {
+                        color: $Aubergine;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights , regular);
+                        line-height: 19.6px;
+                        letter-spacing: -0.2px;
+                        margin-bottom: 8px;
+                        display: block;
+                    }
+
+                    .calender-wrapper {
+
+                        border-radius: 8px;
+                        border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                        background: var(--Grays-White, #FFF);
+                        width: 232px;
+                        height: 44px;
+                        position: relative;
+                        background: transparent;
+
+                        @include mobile {
+                            width: 100%;
+                            height: auto;
+                        }
+
+                        &::after {
+                            content: url('/content/dam/ifliwebsite/icons/calender-24img.svg');
+                            right: 13px;
+                            position: absolute;
+                            top: 7px;
+                            z-index: -1;
+                            cursor: pointer;
+                        }
+
+                        .calender-input {
+                            padding: 13px 16px;
+                            font-size: 14px;
+                            font-style: normal;
+                            font-weight: 400;
+                            line-height: 16.24px;
+                            letter-spacing: -0.2px;
+                            width: 100%;
+                            background: transparent;
+                            cursor: pointer;
+                            // &::placeholder{
+
+                            // }
+
+                        }
+                    }
+
+
+
+
+                }
+            }
+
+            .tabs-data {
+                .frm-to-date {
+                    color: $Aubergine;
+                    font-size: rem(14px);
+                    font-style: normal;
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 16.24px;
+                    /* 16.24px */
+                    letter-spacing: -0.2px;
+                    padding-top: 48px;
+                }
+
+                .chart-data {
+                    @media screen and (max-width: 769px) {
+                        width: 343px;
+                        overflow-x: scroll;
+                    }
+                }
+
+                .tab-content {
+                    display: none;
+                }
+
+                .tab-content.active {
+                    display: block;
+                    padding: 24px 0;
+
+                    table {
+                        width: 100%;
+                        border: 1px solid #19417A;
+                        border-radius: 16px;
+                        overflow: hidden;
+                        border-collapse: separate;
+
+                        tbody {
+                            border: 1px solid #19417A;
+                            border-collapse: separate;
+
+                            tr {
+                                border: 1px solid #19417A;
+
+                                th {
+                                    padding: 24px 0;
+                                    background: #19417A;
+                                    color: #FFF;
+                                    font-size: rem(18px);
+                                    line-height: 24px;
+                                    font-weight: map-get($font-weights, medium);
+                                }
+
+                                td {
+                                    width: 50%;
+                                    text-align: center;
+                                    border-top: 1px solid #19417A;
+                                    font-size: rem(14px);
+                                    line-height: 24px;
+                                    color: $Aubergine;
+                                    font-weight: map-get($font-weights, regular);
+                                    padding: 8px 0;
+
+
+                                }
+                            }
+                        }
+
+
+                    }
+                }
+
+                .chart-disclaimer {
+                    color: $Aubergine;
+                    font-size: 12px;
+                    font-style: normal;
+                    font-weight: map-get($font-weights , regular);
+                    line-height: 24px;
+
+                    @include mobile {
+                        font-size: rem(10px);
+                        line-height: 16px;
+                    }
+
+                    /* 200% */
+                    span {
+                        font-weight: map-get($font-weights , bold);
+                    }
+                }
+            }
+        }
+    }
+
+}

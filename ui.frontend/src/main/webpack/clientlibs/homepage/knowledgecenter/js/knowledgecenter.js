@@ -1,5 +1,5 @@
 $(document).ready(function () {
-  if (window.innerWidth > 319 && window.innerWidth < 769) {
+  if (window.innerWidth > 319 && window.innerWidth < 767) {
     $(".kldc-body").slick({
       arrows: false,
       autoplay: false,

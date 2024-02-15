@@ -66,6 +66,7 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Mobile Number Data Validation"
                         name="./mobileDatavalidation"/>
+                        
                     <mobileDatakey
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"

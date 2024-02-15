@@ -23,7 +23,7 @@
       gap: 354px;
       align-items: center;
       @include mobile() {
-        margin-bottom: 8px;
+        margin: 8px 0px;
         gap: 0px;
         justify-content: space-between;
         align-items: center;
@@ -79,7 +79,10 @@
       }
     }
     .podcast-title__wrap{
+      max-width: 49.22%;
+      width: 100%;
       @include mobile{
+        max-width: none;
         padding-top: 16px;
       }
     }
@@ -556,6 +559,7 @@
 
         @include mobile {
           gap: 24px;
+          margin-top: 24px;
         }
 
 
