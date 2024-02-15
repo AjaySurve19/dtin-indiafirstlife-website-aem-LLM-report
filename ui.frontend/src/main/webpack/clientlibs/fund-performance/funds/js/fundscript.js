@@ -46,7 +46,26 @@ if (window.matchMedia("(max-width: 767px)").matches) {
             }]
     });
   }
-
+  if (window.matchMedia("(max-width: 767px)").matches) {
+    // Viewport is less or equal to 700 pixels wide
+    $(".fund-cards").slick({
+        slidesToShow: 3,
+        slidesToScroll: 1,
+        infinite: false,
+        dots: false,
+        arrows: true,
+        responsive: [
+            {
+              breakpoint: 768,
+              settings: {
+                  slidesToShow: 1.18,
+                  arrows: false,
+                  dots:true,
+                  slidesToScroll: 1
+              }
+            }]
+    });
+  }
 
   // calender
 document.addEventListener('DOMContentLoaded', function () {
