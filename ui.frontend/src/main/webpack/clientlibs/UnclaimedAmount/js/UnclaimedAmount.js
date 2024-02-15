@@ -1,4 +1,5 @@
 import { callGetPolicyDetailsIdhApi } from './api'
+import { isFormValid } from '../../navigationifl/header/js/validation'
 // calender-js-start
 const dateControl = document.querySelector('input[type="date"]');
 dateControl.value = "2023-06-01";
@@ -29,7 +30,12 @@ function loginButtonClickEvent(){
   var loginButton = document.querySelector('.unclaimed-amount-container .unclaimed-amount-btn .unclaimed-cnt');
   if(loginButton){
     loginButton.addEventListener('click', function (event) {
-      callGetPolicyDetailsIdhApi();
+      var form = $('.unclaimed-amount-container .unclm-form');
+      var formvaldation = isFormValid(form);
+      if(formvaldation){
+        callGetPolicyDetailsIdhApi();
+      }
+      
     });
   }
   

@@ -13,7 +13,8 @@
             "tokenizationGetCustomerDetails":"https://uatgcpapi.indiafirstlife.com/getcustomerdetails/oauth/token/",
             "getCustomerDetails":"https://uatgcpapi.indiafirstlife.com/getcustomerdetails/",
             "podcastSearch": "/content/ifliwebsite/in/podcast.json",
-            "viewCount":"/content/ifliwebsite/in/viewcount.json"
+            "viewCount":"/content/ifliwebsite/in/viewcount.json",
+            "getPolicyDetailsIdh":"https://uatgcpapi.indiafirstlife.com/api_getpolicydetails_idh/"
         }
         return {
             apiConfig: apiConfig,
