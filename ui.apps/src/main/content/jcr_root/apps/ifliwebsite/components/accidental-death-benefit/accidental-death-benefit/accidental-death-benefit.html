@@ -19,9 +19,6 @@
                 <a class="Download-cont" href="#"><img src="/content/dam/ifliwebsite/icons/download-pdf.svg"
                         alt="Download-link"></a>
             </div>
-            <!-- <div class="share-link"
-                data-sly-resource="${'share-link' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}">
-            </div> -->
             <div class="share-link"
                 data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}">
             </div>
@@ -32,8 +29,7 @@
     </div>
     <div class="accidental-picture" id="container">
         <div class="accidl-img" id="gif">
-            <img src="/content/dam/ifliwebsite/insurance-ki-kitab/accidental_death_benefit/Accidental_Death_Benefit.gif"
-                alt="Accidental_Death_Benefit">
+            <img src="${properties.benefitgif}" alt="Accidental_Death_Benefit">
         </div>
         <div class="play-controls stick-play-cntrl" id="controls">
             <button class="controls-btn" id="prevButton"><span class="controls-text">Prev</span><img
@@ -47,15 +43,7 @@
                     alt="next"></button>
         </div>
         <audio id="audio" controls autoplay>
-            <source
-                src="/content/dam/ifliwebsite/insurance-ki-kitab/accidental_death_benefit/Accidental-Death-Benefit.mp3"
-                type="audio/mpeg">
-            <source
-                src="/content/dam/ifliwebsite/insurance-ki-kitab/accidental_death_benefit/Debt-Investment.mp3"
-                type="audio/mpeg">
-            <source
-                src="/content/dam/ifliwebsite/insurance-ki-kitab/accidental_death_benefit/Equity-Investment.mp3"
-                type="audio/mpeg">
+            <source src="${properties.audiofiles}" type="audio/mpeg">
         </audio>
     </div>
 </div>
