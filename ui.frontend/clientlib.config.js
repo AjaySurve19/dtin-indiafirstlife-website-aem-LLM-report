@@ -161,7 +161,7 @@ const cliArray = [
   {name: "bmichart", module: "bmicalculater" },
   {name: 'treasurecontent' ,module:'treasure-content'},
   {name: 'Insurancekikitabheader' ,module:'navigationifl'},
-
+  {name: 'planoptiondetails' ,module:'blogdetailscomponents'},
 ]
 
 const libsArr = []
