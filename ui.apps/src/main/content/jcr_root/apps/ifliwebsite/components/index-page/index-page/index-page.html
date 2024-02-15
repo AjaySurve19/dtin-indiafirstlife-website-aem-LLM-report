@@ -1,8 +1,10 @@
 <div class="index-page-section">
     <div class="index-page-navs">
         <div class="index-tittles">
-            <h4>Index</h4>
-            <p>Navigate through the links to find out more</p>
+            <sly data-sly-resource="${'heading' @resourceType='ifliwebsite/components/title',decorationTagName='div'}">
+            </sly>
+            <sly data-sly-resource="${'para' @resourceType='ifliwebsite/components/text',decorationTagName='div'}">
+            </sly>
         </div>
         <div class="index-page-tabs">
             <div class="search-bar">
@@ -15,147 +17,59 @@
             <div class="index-nv2">
                 <div class="dropdown_container dropdown_section-language">
                     <div class="dropdown_wrap">
-                        <p class="selectedText">En</p>
+                        <sly data-sly-list.item="${resource.children}">
+                            <sly data-sly-test="${item.name=='language'}">
+                                <sly data-sly-list.card="${item.children}">
+                                    <sly data-sly-test="${card.page in currentPage.path}">
+                                        <p class="selectedText">${card.langname}</p>
+                                    </sly>
+                                </sly>
+                            </sly>
+                        </sly>
                         <ul class="dropdown-content dsp-none lang_dropdown">
-                            <li data-value="en"><a href="#">En</a></li>
-                            <li data-value="hin"><a href="#">हिं</a></li>
+                            <sly data-sly-list.item="${resource.children}">
+                                <sly data-sly-test="${item.name=='language'}">
+                                    <sly data-sly-list.card="${item.children}">
+                                        <li data-value="${card.langname}"><a href="${card.page @ extension='html'}">${card.langname}</a>
+                                        </li>
+                                    </sly>
+                                </sly>
+                            </sly>
                         </ul>
                     </div>
                 </div>
                 <div class="Download-link">
-                    <a class="Download-cont" href="#"><img src="/content/dam/ifliwebsite/icons/download-pdf.svg"
-                            alt="Download-link"></a>
+                    <a class="Download-cont"
+                        href="${properties.pdfpath ? properties.pdfpath : '/content/dam/ifliwebsite/insurance-ki-kitab/Insurance-ki-kitab.pdf'}"><img
+                            src="/content/dam/ifliwebsite/icons/download-pdf.svg" alt="Download-link"></a>
                 </div>
             </div>
         </div>
     </div>
     <div class="negative-though-variation">
-        <div class="index-cards">
-            <div class="cards-heading">
-                <h4>A</h4>
-            </div>
-            <div class="cards-description">
-                <ul>
-                    <li> <a href="/content/ifliwebsite/in/en/insurance-ki-kitab/accidental-death-benefit.html">Accidental Death Benefit</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="index-cards">
-            <div class="cards-heading">
-                <h4>B</h4>
-            </div>
-            <div class="cards-description">
-                <ul>
-                    <li> <a href="#">Beneficiary</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="index-cards">
-            <div class="cards-heading">
-                <h4>C</h4>
-            </div>
-            <div class="cards-description">
-                <ul>
-                    <li> <a href="#">Claim Settlement Ratio</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="index-cards">
-            <div class="cards-heading">
-                <h4>D</h4>
-            </div>
-            <div class="cards-description">
-                <ul>
-                    <li> <a href="#">Debt Investment</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="index-cards">
-            <div class="cards-heading">
-                <h4>E</h4>
-            </div>
-            <div class="cards-description">
-                <ul>
-                    <li> <a href="#">Equity Investment</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="index-cards">
-            <div class="cards-heading">
-                <h4>F</h4>
-            </div>
-            <div class="cards-description">
-                <ul>
-                    <li> <a href="#">Free Look Period</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="index-cards">
-            <div class="cards-heading">
-                <h4>G</h4>
-            </div>
-            <div class="cards-description">
-                <ul>
-                    <li> <a href="#">Life Assured</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="index-cards">
-            <div class="cards-heading">
-                <h4>H</h4>
-            </div>
-            <div class="cards-description">
-                <ul>
-                    <li> <a href="#">Lapse</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="index-cards">
-            <div class="cards-heading">
-                <h4>I</h4>
-            </div>
-            <div class="cards-description">
-                <ul>
-                    <li> <a href="#">Free Look Period</a></li>
-                    <li> <a href="#">Free Look Period</a></li>
-                    <li> <a href="#">Free Look Period</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="index-cards">
-            <div class="cards-heading">
-                <h4>J</h4>
-            </div>
-            <div class="cards-description">
-                <ul>
-                    <li> <a href="#">Savings Product</a></li>
-                    <li> <a href="#">Sum Assured</a></li>
-                    <li> <a href="#">Savings Product</a></li>
-                    <li> <a href="#">Terminal Bonus</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="index-cards">
-            <div class="cards-heading">
-                <h4>K</h4>
-            </div>
-            <div class="cards-description">
-                <ul>
-                    <li> <a href="#">Savings Product</a></li>
-                    <li> <a href="#">Sum Assured</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="index-cards">
-            <div class="cards-heading">
-                <h4>L</h4>
-            </div>
-            <div class="cards-description">
-                <ul>
-                    <li> <a href="#">Savings Product</a></li>
-                    <li> <a href="#">Sum Assured</a></li>
-                </ul>
-            </div>
-        </div>
+        <sly
+            data-sly-list.pagename="${properties.indexpath?properties.indexpath : '/content/ifliwebsite/in/en/insurance-ki-kitab'}">
+            <sly
+                data-sly-use.indexcontent="${'com.ifli.website.core.models.InsuranceKiKitabIndexModel' @ searchPage=pagename}">
+                <sly data-sly-list.keyName="${indexcontent.getIndexPageData}">
+                    <div class="index-cards">
+                        <div class="cards-heading">
+                            <h4>${keyName}</h4>
+                        </div>
+                        <div class="cards-description">
+                            <ul>
+                                <sly data-sly-set.array="${indexcontent.getIndexPageData[keyName]}">
+                                    <sly data-sly-list.innerData="${array}">
+                                        <li> <a href="${innerData.url @ extension='html'}">${innerData.title
+                                                @context='html'}</a></li>
+                                    </sly>
+                                </sly>
+                            </ul>
+                        </div>
+                    </div>
+                </sly>
+            </sly>
+        </sly>
     </div>
+    <p class="error-message-search" style="display: none;">No results found</p>
 </div>
