@@ -72,7 +72,7 @@ export var validationobj = {
     onlyAlpha: onlyAlphaValidation,
     alphanumberic: alphanumberic,
     emailaddressValidation: emailaddressValidation,
-    otpValidation: otpValidation
+    /* otpValidation: otpValidation */
 };
 
 // name validation
@@ -538,8 +538,11 @@ function returnValidationElements(a) {
 /* OTP Validation */
 
 export function isOtpFormValid(form) {
-    let otpInputWrapper = form.find("[data-validation]");
     var otpFormValid;
+    let otpInputWrapper = form.find("[data-validation]");
+    /* validate is each input is not blank */
+    otpValidation(otpInputWrapper);    
+
     if (otpInputWrapper.is(':visible')) {            
         otpFormValid = otpInputWrapper.hasClass("valid");
     }
@@ -557,27 +560,25 @@ export function isOtpFormValid(form) {
     }
 }
 
-function otpValidation(event){
-    var _obj = returnValidationElements(event);
-    var fvc = _obj.fvc;
+function otpValidation(otpInputWrapper){
     let otpFlag = true;
-    const otpInputs = document.querySelectorAll('.otp-validation .otp-inputs');
+    const otpInputs = $(otpInputWrapper).children('input');
     if(otpInputs.length > 0){
-        otpInputs.forEach(function(input) {        
-            if (input.value.trim() === '') {
+        otpInputs.each(function(index, input) {        
+            if ($(input).val().trim() === '') {
                 otpFlag = false;
-                fvc.classList.remove("valid");
-                input.classList.add('error-active');
+                $(otpInputWrapper).removeClass('valid');
+                $(input).addClass('error-active');
             } else {
-                fvc.classList.add("valid");
-                input.classList.remove('error-active');
+                $(otpInputWrapper).addClass('valid');
+                $(input).removeClass('error-active');
             }
         });
 
         if(!otpFlag){
-            otpInputs[0].closest('.otp-validation').querySelector('.error-txt').innerText = "Please Enter OTP";
+            otpInputWrapper.siblings('.error-txt').text("Please Enter OTP");
         }else{
-            otpInputs[0].closest('.otp-validation').querySelector('.error-txt').innerText = "";
+            otpInputWrapper.siblings('.error-txt').text("");
         }
-    }    
+    }     
 }
