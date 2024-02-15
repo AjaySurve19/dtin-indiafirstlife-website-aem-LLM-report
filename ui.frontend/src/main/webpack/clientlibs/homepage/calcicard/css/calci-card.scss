@@ -22,6 +22,7 @@
             font-size: rem(32px);
             font-weight: map-get($font-weights, medium);
             line-height: 34.56px;
+            margin-bottom: 32px;
 
             /* 25.92px */
             @include tab {
