@@ -60,10 +60,9 @@
                             max-width: 1280px;
                             margin: 0 auto;
                             float: unset !important;
-                            margin-bottom: 40px;
+                            // margin-bottom: 40px;
                             
                             @include mobile() {
-                                
                                 margin-bottom: 24px;
                                 border-radius: 48px;
                                 
@@ -169,6 +168,7 @@
                                                             width: 100%;
                                                             // margin-top: 32px;
                                                             @include mobile{
+                                                                padding-left: 16px;
                                                                 margin-bottom: 0px;
                                                             }
 
