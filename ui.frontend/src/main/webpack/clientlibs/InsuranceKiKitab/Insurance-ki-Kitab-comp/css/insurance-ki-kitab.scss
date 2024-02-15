@@ -3,8 +3,12 @@
 @import '../../../common/common-style/css/responsive';
 
 .insurance-ki-kitab-container {
-    padding-top: 16px;
+    // padding-top: 16px;
     padding-bottom: 16px;
+
+    @include mobile {
+        padding-top: 16px;
+    }
 
     >.cmp-container {
         display: flex;

@@ -71,6 +71,7 @@ const commonComponents = {
   discription: SOURCE_ROOT + '/clientlibs/invetment/discription/main.ts',
   careersGreatPlaceToWork: SOURCE_ROOT + '/clientlibs/aboutUs/careersGreatPlaceToWork/main.ts',
   funds: SOURCE_ROOT + '/clientlibs/fund-performance/funds/main.ts',
+  policydownlaod: SOURCE_ROOT + '/clientlibs/fund-performance/policy-download/main.ts',
   downloadSurrenderForm: SOURCE_ROOT + '/clientlibs/customer-service/download-surrender-form/main.ts',
   iflloader: SOURCE_ROOT + '/clientlibs/common/components/clientlib-iflloader/main.ts',
   footerCustom: SOURCE_ROOT + '/clientlibs/navigationifl/footer-custom/main.ts',
@@ -84,6 +85,9 @@ const commonComponents = {
   treasurecontent: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-cont/main.ts',
   bmiCalulatorWorking: SOURCE_ROOT + '/clientlibs/tools-and-calculators/bmi-calculator-working/main.ts',
   healthProbsWithBeing: SOURCE_ROOT + '/clientlibs/tools-and-calculators/health-probs-with-being/main.ts',
+  Insurancekikitabheader: SOURCE_ROOT + '/clientlibs/navigationifl/Insurance-ki-kitab-header/main.ts'
+
+
 
 }
 

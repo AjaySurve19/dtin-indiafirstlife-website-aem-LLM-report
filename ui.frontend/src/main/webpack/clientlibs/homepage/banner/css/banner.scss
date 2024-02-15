@@ -585,26 +585,26 @@
                     margin-left: 0px;
                 }
 
-                .banner-play-btn {
+                // .banner-play-btn {
 
 
-                    .cmp-teaser__picture::before {
-                        content: url('/content/dam/ifliwebsite/icons/play-button.svg');
-                        position: absolute;
-                        display: block;
-                        width: 80px;
-                        height: 80px;
-                        top: 25%;
-                        left: 50%;
-                        cursor: pointer;
+                //     .cmp-teaser__picture::before {
+                //         content: url('/content/dam/ifliwebsite/icons/play-button.svg');
+                //         position: absolute;
+                //         display: block;
+                //         width: 80px;
+                //         height: 80px;
+                //         top: 25%;
+                //         left: 50%;
+                //         cursor: pointer;
 
-                        @include laptop {
-                            width: 40px;
-                            height: 40px;
-                        }
-                    }
+                //         @include laptop {
+                //             width: 40px;
+                //             height: 40px;
+                //         }
+                //     }
 
-                }
+                // }
 
                 .image {
                     .cmp-image {

@@ -46,6 +46,7 @@
                 display: flex;
                 gap: 24px;
                 // margin-bottom: 32px;
+                flex-wrap: wrap;
 
                 @include tab {
                     gap: 16px;
@@ -166,7 +167,10 @@
                 gap: 16px;
 
                 .teaser {
+                    @include mobile{
                     width: calc(100%);
+
+                    }
 
                     .cmp-teaser {
                         background: var(--brand-orange-orange-50, #FFEFE4);
