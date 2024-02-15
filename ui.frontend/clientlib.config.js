@@ -160,7 +160,7 @@ const cliArray = [
   {name: "healthProbsWithBeing", module: "toolsandcalculators"},
   {name: "bmichart", module: "bmicalculater" },
   {name: 'treasurecontent' ,module:'treasure-content'},
-
+  {name: 'Insurancekikitabheader' ,module:'navigationifl'},
 
 ]
 
