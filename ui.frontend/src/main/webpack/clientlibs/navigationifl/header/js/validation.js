@@ -71,7 +71,8 @@ export var validationobj = {
     clientID: clientIDValidation,
     onlyAlpha: onlyAlphaValidation,
     alphanumberic: alphanumberic,
-    emailaddressValidation: emailaddressValidation
+    emailaddressValidation: emailaddressValidation,
+    /* otpValidation: otpValidation */
 };
 
 // name validation
@@ -533,3 +534,51 @@ function returnValidationElements(a) {
         fvc: a
     }
 }   
+
+/* OTP Validation */
+
+export function isOtpFormValid(form) {
+    var otpFormValid;
+    let otpInputWrapper = form.find("[data-validation]");
+    /* validate is each input is not blank */
+    otpValidation(otpInputWrapper);    
+
+    if (otpInputWrapper.is(':visible')) {            
+        otpFormValid = otpInputWrapper.hasClass("valid");
+    }
+
+    if (otpFormValid) {
+        form.addClass("validForm");
+        return true;
+    } else {
+        try {
+            form.removeClass("validForm");
+            return false;
+        } catch (error) {
+            console.log(error);
+        }
+    }
+}
+
+function otpValidation(otpInputWrapper){
+    let otpFlag = true;
+    const otpInputs = $(otpInputWrapper).children('input');
+    if(otpInputs.length > 0){
+        otpInputs.each(function(index, input) {        
+            if ($(input).val().trim() === '') {
+                otpFlag = false;
+                $(otpInputWrapper).removeClass('valid');
+                $(input).addClass('error-active');
+            } else {
+                $(otpInputWrapper).addClass('valid');
+                $(input).removeClass('error-active');
+            }
+        });
+
+        if(!otpFlag){
+            otpInputWrapper.siblings('.error-txt').text("Please Enter OTP");
+        }else{
+            otpInputWrapper.siblings('.error-txt').text("");
+        }
+    }     
+}
