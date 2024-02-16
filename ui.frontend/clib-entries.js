@@ -88,7 +88,8 @@ const commonComponents = {
   healthProbsWithBeing: SOURCE_ROOT + '/clientlibs/tools-and-calculators/health-probs-with-being/main.ts',
   Insurancekikitabheader: SOURCE_ROOT + '/clientlibs/navigationifl/Insurance-ki-kitab-header/main.ts',
   planoptiondetails: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/plan-option-details/main.ts',
-  smartinvestplan: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/smart-invest-plan/main.ts'
+  smartinvestplan: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/smart-invest-plan/main.ts',
+  treasurefeaturestories: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-featured-stories/main.ts'
 
 
 
