@@ -84,7 +84,8 @@ const commonComponents = {
   pmjjbyBannerForm : SOURCE_ROOT+'/clientlibs/customer-services/pmjjby-banner-form/main.ts',
   treasurecontent: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-cont/main.ts',
   Insurancekikitabheader: SOURCE_ROOT + '/clientlibs/navigationifl/Insurance-ki-kitab-header/main.ts',
-  planoptiondetails: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/plan-option-details/main.ts'
+  planoptiondetails: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/plan-option-details/main.ts',
+  smartinvestplan: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/smart-invest-plan/main.ts'
 
 
 
