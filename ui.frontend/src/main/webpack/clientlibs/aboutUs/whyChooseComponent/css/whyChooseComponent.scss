@@ -12,6 +12,9 @@
         padding: 24px 0px;
         border-bottom: 1px solid #c8c6c7;
         gap: 24px;
+        @include mobile{
+          margin: 0px;
+        }
        
 
         .left_container {
