@@ -1,5 +1,4 @@
 
-
 export function renderPolicyDetails(response){
     console.log(response);
     document.querySelector('.unclaimed-amount-policy-container .unclaimed-policy-teaser-heading .cmp-teaser__pretitle').textContent += response.PolicyNumber;

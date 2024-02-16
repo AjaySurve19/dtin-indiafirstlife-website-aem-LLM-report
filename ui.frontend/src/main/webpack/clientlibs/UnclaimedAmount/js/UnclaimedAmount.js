@@ -1,4 +1,5 @@
 import { callGetPolicyDetailsIdhApi } from './api'
+import { renderPolicyDetails } from './render';
 import { isFormValid } from '../../navigationifl/header/js/validation'
 // calender-js-start
 const dateControl = document.querySelector('input[type="date"]');
@@ -33,7 +34,18 @@ function loginButtonClickEvent(){
       var form = $('.unclaimed-amount-container .unclm-form');
       var formvaldation = isFormValid(form);
       if(formvaldation){
-        callGetPolicyDetailsIdhApi();
+        let apiError = document.querySelector('.unclaimed-amount-container .getpolicydetails-error');
+        callGetPolicyDetailsIdhApi().then(function(resp) {
+          document.querySelector('.unclaimed-amount-policy-container').classList.remove('dsp-none');
+          apiError.style.display = 'none';
+          renderPolicyDetails(resp);
+        }).catch(function(error) {
+          if (error) {
+            document.querySelector('.unclaimed-amount-policy-container').classList.add('dsp-none');
+            apiError.textContent = error;
+            apiError.style.display = 'block';
+          }
+        });
       }
       
     });
