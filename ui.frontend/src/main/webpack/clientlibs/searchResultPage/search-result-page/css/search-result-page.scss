@@ -1,0 +1,644 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/fonts';
+@import '../../../common/common-style/css/responsive';
+
+.result_page-heading_div {
+    margin-top: 17px;
+    h2 {
+        font-family: $gotham-pro;
+        font-size: rem(40px);
+        font-weight: 400;
+        line-height: 46px;
+        letter-spacing: 0px;
+        margin-bottom: 16px;
+    }
+    .result_page-heading_div-subheading {
+        font-family: $gotham-pro;
+        font-size: rem(14px);
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: -0.20px;
+    }
+    @include tab {
+        margin-top: 32px;
+        h2 {
+            font-size: rem(24px);
+            line-height: 25.92px;
+        }
+    }
+}
+
+.result_page-tabs_div {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    border-radius: 32px;
+    gap: 5px;
+    background-color: $kodama-white;
+    margin-top: 24px;
+    .tabs_div-tab {
+        display: flex;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 100px;
+        cursor: pointer;
+        &.active {
+            background-color: $Pattens-blue;
+            img {
+                visibility: visible;
+            }
+            span,
+            sup {
+                font-weight: 500;
+            }
+        }
+        >img {
+            visibility: hidden;
+        }
+        span {
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            font-weight: 400;
+            line-height: 19px;
+            letter-spacing: 0px;
+            margin-left: 8px;
+        }
+        sup {
+            align-self: flex-start;
+            font-size: rem(10px);
+        }
+    }
+    @include tab {
+        padding: 10px;
+        border-radius: 0px;
+        overflow-x: auto;
+        &::-webkit-scrollbar {
+            display: none;
+        }
+        .tabs_div-tab {
+            padding: 6px 12px;
+        }
+    }
+}
+
+.result_page-products_section {
+    margin-top: 62px;
+    margin-bottom: 40px;
+    @include tab {
+        margin-top: 16px;
+        margin-bottom: 16px;
+    }
+    .products_section-heading {
+        font-family: $gotham-pro;
+        font-size: rem(32px);
+        color: $primary-charcoal;
+        font-weight: 500;
+        line-height: 35px;
+        @include tab {
+            font-size: rem(24px);
+            line-height: 26px;
+            margin-bottom: 16px;
+        }
+    }
+    .products_section-product_wrapper {
+        display: flex;
+        padding: 24px 0px;
+        border-bottom: 1px solid #DEDCDD;
+        @include tab {
+            flex-direction: column;
+            padding: 16px;
+            box-shadow: 0px 4px 32px 0px #DDDDDD4D;
+            border-radius: 8px;
+            border-bottom: none;
+            margin-bottom: 24px;
+        }
+        &:last-child {
+            border-bottom: none;
+        }
+        .product_wrapper-img_div img {
+            width: 237px;
+            margin-right: 16px;
+            @include tab {
+                width: 100%;
+            }
+        }
+        .product_wrapper-plan_div {
+            max-width: 381px;
+            @include tab {
+                margin-top: 16px;
+                padding-bottom: 16px;
+                margin-bottom: 16px;
+                border-bottom: 1px solid #6C1F0010;
+            }
+            .plan_div-plan_tab {
+                background-color: #66A9E433;
+                border-radius: 16px;
+                padding: 7px 15px;
+                margin-bottom: 8px;
+                width: max-content;
+                span {
+                    color: #00427E;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: 400;
+                    line-height: 16px;
+                    color: #00427E;
+                }
+            }
+            h3 {
+                color: $primary-charcoal;
+                font-family: $gotham-pro;
+                font-size: rem(24px);
+                font-weight: 500;
+                line-height: 26px;
+                margin-bottom: 16px;
+                @include tab {
+                    font-size: rem(20px);
+                }
+            }
+            .plan_div-plan_description {
+                color: $Aubergine;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: 400;
+                line-height: 21px;
+            }
+        }
+        .product_wrapper-plan_features {
+            max-width: 287px;
+            margin-right: 39px;
+            margin-left: auto;
+            width: 100%;
+            @include tab {
+                margin: 0px;
+            }
+            p {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: $Aubergine;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: 400;
+                line-height: 22px;
+                margin-bottom: 16px;
+            }
+        }
+        .product_wrapper-plan_buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 30.5px;
+            @include tab {
+                gap: 16px;
+            }
+            .plan_buttons-calculate {
+                background-color: $honorable-blue;
+                padding: 14.5px 20.5px;
+                cursor: pointer;
+                border-radius: 50px;
+                text-align: center;
+                width: max-content;
+                span {
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: 400;
+                    line-height: 19px;
+                    color: $white-1;
+                    @include tab {
+                        font-size: rem(14px);
+                    }
+                }
+                @include tab {
+                    width: 100%;
+                    padding: 12px;
+                }
+            }
+            .plan_buttons-learn {
+                padding: 14.5px;
+                cursor: pointer;
+                border: 0.4px solid #757172;
+                border-radius: 50px;
+                text-align: center;
+                span {
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: 400;
+                    line-height: 19px;
+                    color: $yankees-blue;
+                    @include tab {
+                        font-size: rem(14px);
+                    }
+                }
+                @include tab {
+                    width: 100%;
+                    padding: 12px;
+                }
+            }
+        }
+    }
+}
+
+.result_page-blogs_section {
+    margin-top: 38px;
+    margin-bottom: 40px;
+    @include tab {
+        margin-top: 48px;
+        margin-bottom: 48px;
+    }
+    .blogs_section-heading {
+        font-family: $gotham-pro;
+        font-size: rem(32px);
+        color: $primary-charcoal;
+        font-weight: 500;
+        line-height: 35px;
+        margin-bottom: 24px;
+
+        @include tab {
+            font-size: rem(24px);
+            line-height: 26px;
+            margin-bottom: 16px;
+        }
+    }
+
+    .blogs_section-blogs_wrapper {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+        row-gap: 56px;
+        @include tab {
+            flex-direction: column;
+            row-gap: 24px;
+        }
+
+        .blogs_section-blog_wrapper {
+            max-width: calc(33% - 12px);
+            @include tab {
+                display: flex;
+                flex-direction: row-reverse;
+                justify-content: space-between;
+                max-width: 100%;
+                gap: 10px;
+            }
+
+            img {
+                border-radius: 18px;
+                margin-bottom: 24px;
+                width: 100%;
+                @include tab {
+                    width: 124px;
+                    height: max-content;
+                    margin-bottom: 0px;
+                }
+            }
+
+            .blog_wrapper-blog_details {
+                .blog_details-blog_detail_tab {
+                    background-color: $kodama-white;
+                    border-radius: 45px;
+                    padding: 8px;
+                    margin-bottom: 8px;
+                    width: max-content;
+                    @include tab {
+                        padding: 4px 12px;
+                    }
+
+                    span {
+                        color: $honorable-blue;
+                        font-family: $gotham-pro;
+                        font-size: rem(12px);
+                        font-weight: 700;
+                        line-height: 16px;
+                        letter-spacing: -0.1px;
+                    }
+                }
+
+                h3 {
+                    font-family: $gotham-pro;
+                    color: $Aubergine;
+                    font-size: rem(16px);
+                    font-weight: 500;
+                    line-height: 19px;
+                    letter-spacing: -0.2px;
+                    margin-bottom: 8px;
+                    @include tab {
+                        margin-bottom: 16px;
+                        font-size: rem(14px);
+                    }
+                }
+
+                .blog_details-blog_date_div {
+                    // display: flex;
+                    // gap: 5px;
+                    margin-bottom: 24px;
+                    @include tab {
+                        margin-bottom: 0;
+                    }
+
+                    span {
+                        color: #757172;
+                        font-family: $gotham-pro;
+                        font-size: 12px;
+                        font-weight: 400;
+                        line-height: 16px;
+                        letter-spacing: -0.12px;
+                        position: relative;
+                        // &::before {
+                        //     content: "";
+                        //     display: block;
+                        //     width: 4px;
+                        //     height: 3px;
+                        //     background-color: grey;
+                        //     position: absolute;
+                        //     top: 44%;
+                        //     left: -9px;
+                        //     border-radius: 100px;
+                        // }
+                        // &:first-child::before {
+                        //     display: none;
+                        // }
+                    }
+                }
+
+                .blog_details-read_more {
+                    display: block;
+                    padding: 14.5px 24px;
+                    border-radius: 100px;
+                    border: 0.4px solid #757172;
+                    cursor: pointer;
+                    width: max-content;
+                    @include tab {
+                        display: none;
+                    }
+                    span {
+                        color: $yankees-blue;
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-weight: 500;
+                        line-height: 19px;
+                    }
+                }
+            }
+        }
+
+        .blogs_section-view_all {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            span {
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: 400;
+                line-height: 19px;
+                color: $Aubergine;
+            }
+            @include tab {
+                display: flex;
+            }
+        }
+    }
+}
+
+
+.result_page-podcasts_section {
+    margin-top: 38px;
+    margin-bottom: 38px;
+    @include tab {
+        margin-top: 48px;
+        margin-bottom: 48px; 
+    }
+    .podcasts_section-heading {
+        font-family: $gotham-pro;
+        font-size: rem(32px);
+        font-weight: 500;
+        color: $primary-charcoal;
+        line-height: 35px;
+        margin-bottom: 24px;
+
+        @include tab {
+            font-size: rem(24px);
+            line-height: 26px;
+            margin-bottom: 16px;
+        }
+    }
+
+    .podcasts_section-podcasts_wrapper {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+        row-gap: 56px;
+        @include tab {
+            flex-direction: column;
+            row-gap: 24px;
+        }
+
+        .podcasts_section-podcast_wrapper {
+            max-width: calc(33% - 12px);
+            @include tab {
+                display: flex;
+                max-width: 100%;
+                gap: 16px;
+            }
+
+            img {
+                border-radius: 18px;
+                margin-bottom: 24px;
+                width: 100%;
+                @include tab {
+                    width: 124px;
+                    height: max-content;
+                    margin-bottom: 0px;
+                }
+            }
+
+            .podcast_wrapper-podcast_details {
+                .podcast_details-podcast_detail_tab {
+                    background-color: $kodama-white;
+                    border-radius: 45px;
+                    padding: 8px;
+                    margin-bottom: 8px;
+                    width: max-content;
+                    @include tab {
+                        padding: 0px;
+                        background-color: none;
+                    }
+
+                    span {
+                        color: $honorable-blue;
+                        font-family: $gotham-pro;
+                        font-size: rem(12px);
+                        font-weight: 700;
+                        line-height: 16px;
+                        letter-spacing: -0.1px;
+                    }
+                }
+
+                h3 {
+                    font-family: $gotham-pro;
+                    color: $Aubergine;
+                    font-size: rem(16px);
+                    font-weight: 500;
+                    line-height: 19px;
+                    letter-spacing: -0.2px;
+                    margin-bottom: 8px;
+                    @include tab {
+                        margin-bottom: 8px;
+                        font-size: rem(14px);
+                    }
+                }
+
+                .podcast_details-podcast_date_div {
+                    // display: flex;
+                    // flex-wrap: wrap;
+                    // row-gap: 0px;
+                    // gap: 5px;
+                    margin-bottom: 24px;
+                    @include tab {
+                        margin-bottom: 0;
+                    }
+
+                    span {
+                        color: #757172;
+                        font-family: $gotham-pro;
+                        font-size: rem(12px);
+                        font-weight: 400;
+                        line-height: 16px;
+                        letter-spacing: -0.12px;
+                        position: relative;
+                        // &::before {
+                        //     content: "";
+                        //     display: block;
+                        //     width: 4px;
+                        //     height: 3px;
+                        //     background-color: grey;
+                        //     position: absolute;
+                        //     top: 44%;
+                        //     left: -9px;
+                        //     border-radius: 100px;
+                        // }
+                        // &:first-child::before {
+                        //     display: none;
+                        // }
+                    }
+                }
+
+                .podcast_details-read_more {
+                    display: block;
+                    padding: 14.5px 24px;
+                    border-radius: 100px;
+                    border: 0.4px solid #757172;
+                    cursor: pointer;
+                    width: max-content;
+                    @include tab {
+                        display: none;
+                    }
+                    span {
+                        color: $yankees-blue;
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-weight: 500;
+                        line-height: 19px;
+                    }
+                }
+            }
+        }
+
+    }
+    .podcasts_section-load_more {
+        padding: 16px;
+        max-width: 206px;
+        margin: 0 auto;
+        border: 0.4px solid #757172;
+        border-radius: 100px;
+        text-align: center;
+        cursor: pointer;
+        margin-bottom: 24px;
+        span {
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-weight: 400;
+            line-height: 16px;
+        }
+    }
+}
+
+.result_page-others_section {
+    margin-top: 40px;
+    margin-bottom: 40px;
+    @include tab {
+        margin-top: 48px;
+        margin-bottom: 48px;
+    }
+    h2 {
+        font-family: $gotham-pro;
+        font-size: rem(32px);
+        color: $primary-charcoal;
+        font-weight: 500;
+        line-height: 35px;
+
+        @include tab {
+            font-size: rem(24px);
+        }
+    }
+
+    .others_section-result_div {
+        padding-top: 32px;
+        padding-bottom: 32px;
+        border-bottom: 1px solid #DEDCDD;
+
+        &:nth-last-child(2) {
+            border-bottom: none;
+        }
+
+        @include tab {
+            padding-top: 24px;
+            padding-bottom: 24px;
+        }
+
+        h3 {
+            font-family: $gotham-pro;
+            color: $Aubergine;
+            font-size: rem(14px);
+            font-weight: 500;
+            line-height: 16px;
+            letter-spacing: -0.2px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            font-family: $gotham-pro;
+            font-size: rem(12px);
+            color: #757172;
+            font-weight: 400;
+            line-height: 16px;
+            letter-spacing: -0.12px;
+            margin-bottom: 16px;
+        }
+
+        .result_div-know_more {
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-weight: 500;
+            color: $honorable-blue;
+            text-decoration: underline;
+            line-height: 16px;
+        }
+    }
+
+    .others_section-load_more {
+        padding: 16px;
+        max-width: 206px;
+        margin: 0 auto;
+        border: 0.4px solid #757172;
+        border-radius: 100px;
+        text-align: center;
+        cursor: pointer;
+        margin-bottom: 24px;
+        span {
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-weight: 400;
+            line-height: 16px;
+        }
+    }
+}
