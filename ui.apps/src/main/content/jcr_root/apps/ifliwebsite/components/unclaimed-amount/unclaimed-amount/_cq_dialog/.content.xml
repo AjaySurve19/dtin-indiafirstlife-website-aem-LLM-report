@@ -82,7 +82,7 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="Max Length for policy field"
                                                 name="./policyMaxLength"/>
-                                            <policyplace
+                                            <policyvalidation
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="Validation for policy field"
