@@ -15,7 +15,7 @@
                 <items jcr:primaryType="nt:unstructured">
                     <text
                         jcr:primaryType="nt:unstructured"
-                        jcr:title="Disclaimer / link to talk Expert"
+                        jcr:title="language choose option / select gif "
                         sling:resourceType="granite/ui/components/coral/foundation/container"
                         margin="{Boolean}true">
                         <items jcr:primaryType="nt:unstructured">
@@ -28,16 +28,11 @@
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="granite/ui/components/coral/foundation/container">
                                         <items jcr:primaryType="nt:unstructured">
-                                            <lifeassured
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldLabel="Label for Life Assured Text"
-                                                name="./lifeassured"/>
                                             <typeofassured
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
                                                 composite="{Boolean}true"
-                                                fieldLabel="Type of Life Assured / Claim Type">
+                                                fieldLabel="Type of language">
                                                 <field
                                                     jcr:primaryType="nt:unstructured"
                                                     sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
@@ -50,53 +45,35 @@
                                                                 <tabs
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                    fieldLabel="Type Heading"
+                                                                    fieldLabel="language Heading"
                                                                     name="./type"/>
                                                                 <key
                                                                     jcr:primaryType="nt:unstructured"
-                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                    fieldLabel=" Key for Type of Life assured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                    fieldLabel=" language path"
                                                                     name="./key"/>
                                                             </items>
                                                         </columns>
                                                     </items>
                                                 </field>
                                             </typeofassured>
-                                            <date
+                                            <benefitgif
                                                 jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldLabel="Label for date field"
-                                                name="./date"/>
-                                            <policy
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                fieldLabel="Accidental Death Benefit Gif"
+                                                name="./benefitgif"/>
+                                            <audiofiles
                                                 jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldLabel="Label for policy field"
-                                                name="./policy"/>
-                                            <policyplace
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                fieldDescription="audio files"
+                                                fieldLabel="aduio path"
+                                                name="./audiofiles"/>
+                                            <basepage
                                                 jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldLabel="Placeholder for policy field"
-                                                name="./policyplace"/>
-                                            <pan
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldLabel="Label for PAN Card field"
-                                                name="./pan"/>
-                                            <panplace
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldLabel="Placeholder for Borrower/ Member/ Company Name field"
-                                                name="./borrowplace"/>
-                                            <borrow
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldLabel="Label for Borrower/ Member/ Company Name field"
-                                                name="./borrow"/>
-                                            <cta
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldLabel="CTA /Button Form label"
-                                                name="./cta"/>
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                fieldDescription="Base page Path"
+                                                fieldLabel="Base page Path"
+                                                name="./basepage"/>
                                         </items>
                                     </column>
                                 </items>

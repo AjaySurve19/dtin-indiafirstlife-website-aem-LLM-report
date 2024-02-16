@@ -7,10 +7,25 @@
             <div class="accidental-t">
                 <div class="dropdown_container dropdown_section-language">
                     <div class="dropdown_wrap">
-                        <p class="selectedText">En</p>
+                        <sly data-sly-list.item="${resource.children}">
+                            <sly data-sly-test="${item.name=='tabs'}">
+                                <sly data-sly-list.card="${item.children}">
+                                    <sly data-sly-test="${card.key in currentPage.path}">
+                                        <p class="selectedText">${card.type}</p>
+                                    </sly>
+                                </sly>
+                            </sly>
+                        </sly>
                         <ul class="dropdown-content dsp-none lang_dropdown">
-                            <li data-value="en"><a href="#">En</a></li>
-                            <li data-value="hin"><a href="#">हिं</a></li>
+                            <sly data-sly-list.item="${resource.children}">
+                                <sly data-sly-test="${item.name=='tabs'}">
+                                    <sly data-sly-list.card="${item.children}">
+                                        <li data-value="${card.type}"><a
+                                                href="${card.key @ extension='html'}">${card.type}</a>
+                                        </li>
+                                    </sly>
+                                </sly>
+                            </sly>
                         </ul>
                     </div>
                 </div>
@@ -19,28 +34,50 @@
                 <a class="Download-cont" href="#"><img src="/content/dam/ifliwebsite/icons/download-pdf.svg"
                         alt="Download-link"></a>
             </div>
-            <!-- <div class="share-link"
-                data-sly-resource="${'share-link' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}">
-            </div> -->
-            <div class="share-link" data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}">
+            <div class="share-link"
+                data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}">
             </div>
         </div>
         <div class="accidental-texts"
             data-sly-resource="${'text' @resourceType='ifliwebsite/components/text',decorationTagName='div'}">
         </div>
     </div>
-    <div class="accidental-picture">
-        <div class="accidl-img">
-            <img src="/content/dam/ifliwebsite/insurance-ki-kitab/accidental_death_benefit/Accidental_Death_Benefit.gif"
-                alt="Accidental_Death_Benefit">
+    <div class="accidental-picture" id="container">
+        <div class="accidl-img" id="gif">
+            <img src="${properties.benefitgif}">
         </div>
-        <div class="play-controls">
-            <a class="controls-btn" href=""><span class="controls-text">Prev</span><img
-                    src="/content/dam/ifliwebsite/icons/white-prev-arrow.svg" alt="prev"></a>
-            <a class="controls-btn" href=""><span class="controls-text">Mute</span><img
-                    src="/content/dam/ifliwebsite/icons/volume.svg" alt="volume"></a>
-            <a class="controls-btn" href=""><span class="controls-text">Next</span><img
-                    src="/content/dam/ifliwebsite/icons/white-next-arrow.svg" alt="next"></a>
+        <div class="play-controls stick-play-cntrl" id="controls">
+            <sly
+                data-sly-list.basepagepath="${properties.basepage ? properties.basepage :'/content/ifliwebsite/in/en/insurance-ki-kitab'}">
+                <sly
+                    data-sly-use.indexcontent="${'com.ifli.website.core.models.PrevNextModel' @ searchPage=currentPage.path,basepage=basepagepath}">
+                    <sly data-sly-list.card="${indexcontent.getGalleryPrevNextModel}">
+                        <sly data-sly-test="${cardList.count==1}">
+                            <a href="${card.url @ extension='html'}" class="controls-btn" id="prevButton"><span
+                                    class="controls-text">Prev</span><img
+                                    src="/content/dam/ifliwebsite/insurance-ki-kitab/accidental_death_benefit/previous-outline-rounded.svg"
+                                    alt="prev"></a>
+                        </sly>
+                    </sly>
+                </sly>
+                <button class="controls-btn" id="muteButton"><span class="controls-text">Mute</span><img
+                        src="/content/dam/ifliwebsite/insurance-ki-kitab/accidental_death_benefit/volume-up-outline-rounded.svg"
+                        alt="volume"></button>
+                <sly
+                    data-sly-use.indexcontent="${'com.ifli.website.core.models.PrevNextModel' @ searchPage=currentPage.path,basepage=basepagepath}">
+                    <sly data-sly-list.card="${indexcontent.getGalleryPrevNextModel}">
+                        <sly data-sly-test="${cardList.count==2}">
+                            <a href="${card.url @ extension='html'}" class="controls-btn" id="nextButton"><span
+                                    class="controls-text">Next</span><img
+                                    src="/content/dam/ifliwebsite/insurance-ki-kitab/accidental_death_benefit/next-outline-rounded.svg"
+                                    alt="next"></a>
+                        </sly>
+                    </sly>
+                </sly>
+            </sly>
         </div>
+        <audio id="audio" controls autoplay loop>
+            <source src="${properties.audiofiles}" type="audio/mpeg">
+        </audio>
     </div>
 </div>

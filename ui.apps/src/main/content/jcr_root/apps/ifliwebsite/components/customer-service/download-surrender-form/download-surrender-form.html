@@ -13,8 +13,12 @@
 </div> -->
 <div class="surrender-form-wrapper">
     <div class="surrender-form-headings">
-        <h4>Download Surrender Form</h4>
-        <p>Swiftly and easily manage your insurance policy right here.</p>
+        <div class="surrender_form_title"
+            data-sly-resource="${'surrender-form-title' @resourceType='/apps/ifliwebsite/components/title'}">
+        </div>
+        <div class="surrender_form_description"
+            data-sly-resource="${'surrender-form-description' @resourceType='/apps/ifliwebsite/components/text'}">
+        </div>
     </div>
     <form action="" class="surrender-form">
         <div class="sur-form-wrrp">
@@ -45,6 +49,7 @@
                 </div>
             </div>
             <button class="sent-otp-btn otp-btn" id="sent-otp-btn">${properties.sendOtpButtonLabel}</button>
+            <span class="error-txt surrender-form-api-error"></span>
         </div>
     </form>
 </div>
@@ -57,20 +62,20 @@
         <div class="mobile-wrap dsp-none"><span></span></div>
         <div class="otp-heading">
             <h6>Verify OTP code</h6>
-            <p>A 6 digit code sent to your Mobile Number <span>+91 98802 15501</span> <a href="#">edit</a></p>
+            <p>A 6 digit code sent to your Mobile Number <span class="otp-mobile-number">+91 98802 15501</span> <a href="#">edit</a></p>
         </div>
         <div class="sur-frm-wrps">
             <div class="otp-validation">
                 <p>Enter OTP</p>
-                <ul>
-                    <li>1</li>
-                    <li>2</li>
-                    <li>3</li>
-                    <li>4</li>
-                    <li>5</li>
-                    <li>6</li>
-                </ul>
-                <span class="error-pop">Wrong code</span>
+                <div class="otp-input-wrapper input_wrapper" data-validation="otpValidation">
+                    <input type="text" placeholder="1" class="otp-inputs" maxlength="1">
+                    <input type="text" placeholder="2" class="otp-inputs" maxlength="1">
+                    <input type="text" placeholder="3" class="otp-inputs" maxlength="1">
+                    <input type="text" placeholder="4" class="otp-inputs" maxlength="1">
+                    <input type="text" placeholder="5" class="otp-inputs" maxlength="1">
+                    <input type="text" placeholder="6" class="otp-inputs" maxlength="1">
+                </div>
+                <span class="error-txt error-pop api-error"></span>
                 <div class="error-pop-mob dsp-none">OTP will expire in <span>60 sec</span>. Did not receive OTP? <a
                         href="#">Resend</a></div>
             </div>
@@ -99,5 +104,5 @@
     </div>
 </div>
 
-
+<input type="hidden" id="download-surrender-pdf" value="${properties.downloadSurrenderPdf}">
 <!-- surrender-otp-popup-html-end   -->

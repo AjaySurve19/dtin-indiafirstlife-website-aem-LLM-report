@@ -1,0 +1,174 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+
+.plan-option-main-container {
+    width: 100%;
+    background: $kodama-white;
+    max-width: initial;
+
+    >.cmp-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1280px;
+        margin: 0 auto;
+
+        @include mobile {
+            flex-direction: column;
+            gap: 32px;
+            padding-top: 8px;
+        }
+
+        .plan-option-tab-container {
+            width: 100%;
+            max-width: 520px;
+
+            @include mobile {
+                max-width: initial;
+            }
+
+            >.cmp-container {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 24px;
+
+                @include mobile {
+                    gap: 32px;
+                }
+
+                .plans-details-page-taxt-heading {
+                    color: $Aubergine;
+                    font-family: $gotham-pro;
+                    font-size: rem(32px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 34.56px;
+
+                    @include mobile {
+                        font-size: rem(24px);
+                        line-height: 25.92px;
+                    }
+                }
+
+                .plans-details-page-tabs {
+                    width: 100%;
+
+                    >.cmp-tabs {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 24px;
+                        align-self: stretch;
+
+                        @include mobile {
+                            gap: 16px;
+                        }
+
+                        .cmp-tabs__tablist {
+                            display: flex;
+                            justify-content: flex-start;
+                            align-items: flex-start;
+
+                            .cmp-tabs__tab {
+                                display: flex;
+                                padding: 17px 24px 16px 24px;
+                                justify-content: center;
+                                align-items: center;
+                                border-radius: 8px 8px 1px 1px;
+                                color: $Aubergine;
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 18.56px;
+
+                                // @include mobile {
+                                //     font-size: rem(14px);
+                                // }
+                            }
+
+                            .cmp-tabs__tab--active {
+                                border-radius: 8px 8px 1px 1px;
+                                background: var(--Brand-orange-Orange-50, #FFEFE4);
+                                border-bottom: 3px solid var(--Brand-orange-True-Orange, #F26E10);
+                                font-weight: map-get($font-weights, medium);
+                            }
+                        }
+
+                        .cmp-tabs__tabpanel {
+                            .plan-tab1 {
+                                .plans-details-page-taxt-tab1 {
+                                    width: 100%;
+
+                                    .cmp-text {
+                                        p {
+                                            color: $Aubergine;
+                                            font-family: $gotham-pro;
+                                            font-size: rem(16px);
+                                            font-weight: map-get($font-weights, regular);
+                                            line-height: 25.6px;
+                                            letter-spacing: -0.3px;
+                                            padding-bottom: 24px;
+                                        }
+
+                                        ul {
+                                            display: flex;
+                                            flex-direction: column;
+                                            align-items: flex-start;
+                                            gap: 16px;
+                                            align-self: stretch;
+
+                                            li {
+                                                position: relative;
+                                                color: $Aubergine;
+                                                font-family: $gotham-pro;
+                                                font-size: rem(14px);
+                                                font-weight: map-get($font-weights, regular);
+                                                line-height: 20.72px;
+                                                padding-left: 36px;
+                                            }
+
+                                            li:before {
+                                                position: absolute;
+                                                content: '';
+                                                background: url('/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg');
+                                                width: 20px;
+                                                height: 21px;
+                                                left: 0px;
+                                                top: 10px;
+
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .plan-option-image-wtag {
+            width: 100%;
+            max-width: 715px;
+            margin: 0;
+
+            @include mobile {
+                max-width: inherit;
+            }
+
+            .cmp-image {
+                .cmp-image__picture {
+                    img {
+                        width: 100%;
+
+                        @include mobile {
+                            margin: 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

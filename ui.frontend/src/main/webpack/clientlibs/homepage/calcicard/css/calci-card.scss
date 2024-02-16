@@ -22,6 +22,7 @@
             font-size: rem(32px);
             font-weight: map-get($font-weights, medium);
             line-height: 34.56px;
+            margin-bottom: 32px;
 
             /* 25.92px */
             @include tab {
@@ -43,8 +44,34 @@
     }
 
     &__wrapper {
+        // width: 100%;
+        // display: inline-flex;
+        // justify-content: flex-start;
+
         >.cmp-container {
             margin-bottom: 0;
+            // display: flex;
+            // justify-content: flex-start;
+            display: flex;
+            gap: 24px;
+            &.three-calci-cards{
+                .calci-card{
+                    width: calc((100% - 48px) / 3);
+                }
+            }
+            &.four-calci-cards{
+                .calci-card{
+                    width: calc((100% - 72px) / 4);
+                }
+            }
+            &.one-calci-cards{
+                .calci-card{
+                    width: calc((100% - 48px) / 3);
+                    @include mobile{
+                        width: 100%;
+                    }
+                }
+            }
 
             .slick-next {
                 position: absolute;
@@ -246,6 +273,7 @@
                 }
             }
         }
+    
     }
 
     .slick-dots {

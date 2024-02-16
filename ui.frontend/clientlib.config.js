@@ -141,6 +141,8 @@ const cliArray = [
   { name: 'discription', module: 'Investment' },
   { name: 'careersCards', module:'aboutus'},
   { name: 'careersGreatPlaceToWork', module:'aboutus'},
+  { name: 'funds', module:'fundperformance'},
+  {name: "policydownlaod", module: "fundperformance" },
   {name: 'customblogbanner' ,module:'blogdetailscomponents'},
   {name: 'newsletterinfo' ,module:'blogdetailscomponents'},
   {name: 'downloadSurrenderForm',module:'customerService'},
@@ -150,9 +152,18 @@ const cliArray = [
   {name: 'InsurancekiKitabcomp',module:'InsuranceKiKitab'},
   {name: 'indexpage',module:'InsuranceKiKitab'},
   {name: 'accidentaldeathbenefit',module:'InsuranceKiKitab'},
+  {name: 'viewCount' ,module:'viewCount'},
+  {name: 'IncometaxforFY' ,module:'toolsandcalculators'},
   {name: 'viewcount',module:'viewcount'},
   {name: 'searchResultPage',module:'searchResultPage'},
-
+  {name: "pmjjbyBannerForm", module: "customer-services" },
+  {name: "bmiCalulatorWorking", module: "toolsandcalculators"},
+  {name: "healthProbsWithBeing", module: "toolsandcalculators"},
+  {name: "bmichart", module: "bmicalculater" },
+  {name: 'treasurecontent' ,module:'treasure-content'},
+  {name: 'Insurancekikitabheader' ,module:'navigationifl'},
+  {name: 'planoptiondetails' ,module:'blogdetailscomponents'},
+  {name: 'smartinvestplan' ,module:'blogdetailscomponents'},
 ]
 
 const libsArr = []

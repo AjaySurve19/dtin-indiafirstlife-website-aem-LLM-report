@@ -70,14 +70,27 @@ const commonComponents = {
   careersCards: SOURCE_ROOT + '/clientlibs/aboutUs/careersCards/main.ts',
   discription: SOURCE_ROOT + '/clientlibs/invetment/discription/main.ts',
   careersGreatPlaceToWork: SOURCE_ROOT + '/clientlibs/aboutUs/careersGreatPlaceToWork/main.ts',
+  funds: SOURCE_ROOT + '/clientlibs/fund-performance/funds/main.ts',
+  policydownlaod: SOURCE_ROOT + '/clientlibs/fund-performance/policy-download/main.ts',
   downloadSurrenderForm: SOURCE_ROOT + '/clientlibs/customer-service/download-surrender-form/main.ts',
   iflloader: SOURCE_ROOT + '/clientlibs/common/components/clientlib-iflloader/main.ts',
   footerCustom: SOURCE_ROOT + '/clientlibs/navigationifl/footer-custom/main.ts',
   InsurancekiKitabcomp: SOURCE_ROOT + '/clientlibs/InsuranceKiKitab/Insurance-ki-Kitab-comp/main.ts',
   indexpage: SOURCE_ROOT + '/clientlibs/InsuranceKiKitab/index-page/main.ts',
   accidentaldeathbenefit: SOURCE_ROOT + '/clientlibs/InsuranceKiKitab/accidental-death-benefit/main.ts',
+  searchResultPage: SOURCE_ROOT+'/clientlibs/searchResultPage/search-result-page/main.ts',
+  viewCount: SOURCE_ROOT + '/clientlibs/view_count/main.ts',
+  IncometaxforFY: SOURCE_ROOT + '/clientlibs/tools-and-calculators/Income-tax-for-FY/main.ts',
   viewCount:SOURCE_ROOT+'/clientlibs/view_count/main.ts',
-  searchResultPage: SOURCE_ROOT+'/clientlibs/searchResultPage/search-result-page/main.ts'
+  pmjjbyBannerForm : SOURCE_ROOT+'/clientlibs/customer-services/pmjjby-banner-form/main.ts',
+  treasurecontent: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-cont/main.ts',
+  bmiCalulatorWorking: SOURCE_ROOT + '/clientlibs/tools-and-calculators/bmi-calculator-working/main.ts',
+  healthProbsWithBeing: SOURCE_ROOT + '/clientlibs/tools-and-calculators/health-probs-with-being/main.ts',
+  Insurancekikitabheader: SOURCE_ROOT + '/clientlibs/navigationifl/Insurance-ki-kitab-header/main.ts',
+  planoptiondetails: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/plan-option-details/main.ts',
+  smartinvestplan: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/smart-invest-plan/main.ts'
+
+
 
 }
 
@@ -103,6 +116,7 @@ const aboutUsComponent = {
   whyChooseComponent: SOURCE_ROOT + '/clientlibs/aboutUs/whyChooseComponent/main.ts',
   iconWithText: SOURCE_ROOT + '/clientlibs/aboutUs/iconWithText/main.ts',
   halfImageHalfContent : SOURCE_ROOT + '/clientlibs/aboutUs/halfImageHalfContent/main.ts',
+  
 }
 
 const podcastComponent = {
