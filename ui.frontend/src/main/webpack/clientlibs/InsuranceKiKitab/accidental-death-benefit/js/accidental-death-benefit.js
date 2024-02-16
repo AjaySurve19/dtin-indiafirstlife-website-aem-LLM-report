@@ -5,8 +5,8 @@ const nextButton = document.getElementById("nextButton");
 const gif = document.getElementById("gif");
 
 muteButton.addEventListener("click", toggleMute);
-prevButton.addEventListener("click", playPrevious);
-nextButton.addEventListener("click", playNext);
+// prevButton.addEventListener("click", playPrevious);
+// nextButton.addEventListener("click", playNext);
 
 function toggleMute() {
     if (audio.muted) {
@@ -20,16 +20,16 @@ function toggleMute() {
     }
 }
 
-function playPrevious() {
-    const currentIndex = Array.from(audio.getElementsByTagName('source')).findIndex(source => source.src === audio.src);
-    const previousIndex = (currentIndex - 1 + audio.getElementsByTagName('source').length) % audio.getElementsByTagName('source').length;
-    audio.src = audio.getElementsByTagName('source')[previousIndex].src;
-    audio.play();
-}
+// function playPrevious() {
+//     const currentIndex = Array.from(audio.getElementsByTagName('source')).findIndex(source => source.src === audio.src);
+//     const previousIndex = (currentIndex - 1 + audio.getElementsByTagName('source').length) % audio.getElementsByTagName('source').length;
+//     audio.src = audio.getElementsByTagName('source')[previousIndex].src;
+//     audio.play();
+// }
 
-function playNext() {
-    const currentIndex = Array.from(audio.getElementsByTagName('source')).findIndex(source => source.src === audio.src);
-    const nextIndex = (currentIndex + 1) % audio.getElementsByTagName('source').length;
-    audio.src = audio.getElementsByTagName('source')[nextIndex].src;
-    audio.play();
-}
+// function playNext() {
+//     const currentIndex = Array.from(audio.getElementsByTagName('source')).findIndex(source => source.src === audio.src);
+//     const nextIndex = (currentIndex + 1) % audio.getElementsByTagName('source').length;
+//     audio.src = audio.getElementsByTagName('source')[nextIndex].src;
+//     audio.play();
+// }

@@ -85,7 +85,9 @@ const commonComponents = {
   treasurecontent: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-cont/main.ts',
   bmiCalulatorWorking: SOURCE_ROOT + '/clientlibs/tools-and-calculators/bmi-calculator-working/main.ts',
   healthProbsWithBeing: SOURCE_ROOT + '/clientlibs/tools-and-calculators/health-probs-with-being/main.ts',
-  Insurancekikitabheader: SOURCE_ROOT + '/clientlibs/navigationifl/Insurance-ki-kitab-header/main.ts'
+  Insurancekikitabheader: SOURCE_ROOT + '/clientlibs/navigationifl/Insurance-ki-kitab-header/main.ts',
+  Insurancekikitabheader: SOURCE_ROOT + '/clientlibs/navigationifl/Insurance-ki-kitab-header/main.ts',
+  planoptiondetails: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/plan-option-details/main.ts',
 
 
 
