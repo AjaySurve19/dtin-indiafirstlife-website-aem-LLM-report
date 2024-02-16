@@ -460,7 +460,7 @@
                     width: max-content;
                     @include tab {
                         padding: 0px;
-                        background-color: none;
+                        background-color: initial;
                     }
 
                     span {
@@ -546,7 +546,7 @@
     }
     .podcasts_section-load_more {
         padding: 16px;
-        max-width: 206px;
+        max-width: 182px;
         margin: 0 auto;
         border: 0.4px solid #757172;
         border-radius: 100px;
@@ -554,10 +554,15 @@
         cursor: pointer;
         margin-bottom: 24px;
         span {
+            color: $yankees-blue;
             font-family: $gotham-pro;
             font-size: rem(14px);
             font-weight: 400;
             line-height: 16px;
+        }
+        @include tab {
+            margin-top: 32px;
+            max-width: 206px;
         }
     }
 }
@@ -626,6 +631,7 @@
     }
 
     .others_section-load_more {
+        display: none;
         padding: 16px;
         max-width: 206px;
         margin: 0 auto;
@@ -635,10 +641,14 @@
         cursor: pointer;
         margin-bottom: 24px;
         span {
+            color: $yankees-blue;
             font-family: $gotham-pro;
             font-size: rem(14px);
             font-weight: 400;
             line-height: 16px;
+        }
+        @include tab {
+            display: block;
         }
     }
 }
