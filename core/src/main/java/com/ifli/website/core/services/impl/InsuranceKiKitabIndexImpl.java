@@ -4,6 +4,7 @@ import com.day.cq.commons.jcr.JcrConstants;
 import com.ifli.website.core.constants.UserManagementConstants;
 import com.ifli.website.core.models.services.InsuranceKiKitabIndexModelService;
 import com.ifli.website.core.models.services.PodcastDetailsModelService;
+import com.ifli.website.core.services.ResourceHelper;
 import org.apache.sling.api.resource.*;
 import org.osgi.service.component.annotations.Component;
 import org.slf4j.Logger;
@@ -69,6 +70,86 @@ public class InsuranceKiKitabIndexImpl implements InsuranceKiKitabIndexModelServ
 			throw new RuntimeException(e);
 		}
 		return mainMap;
+	}
+
+	@Override
+	public List<Object> getGalleryPrevNextModel(String searchpath,String basepage, ResourceResolverFactory resResolverFactory) {
+		ResourceResolver resourceResolver = null;
+		Session session = null;
+		List<Object> newobjectList=null;
+		try {
+
+			//objectList = new ArrayList<>();
+			Map<String, Object> map = new HashMap<>();
+			map.put(ResourceResolverFactory.SUBSERVICE, UserManagementConstants.SUB_SERVICE);
+			LOGGER.debug("SERVICE MAP {}", map);
+			resourceResolver = resResolverFactory.getServiceResourceResolver(map);
+			LOGGER.debug("Resource Resolver" + resourceResolver.toString());
+			session = resourceResolver.adaptTo(Session.class);
+			LOGGER.debug("Session " + session);
+			QueryManager queryManager = session.getWorkspace().getQueryManager();
+			StringBuffer stringBuffer = new StringBuffer();
+			stringBuffer.append("SELECT * FROM [cq:PageContent] AS s WHERE ISDESCENDANTNODE(["+basepage+"])");
+			stringBuffer.append("AND NOT s.[jcr:path] Like '"+basepage+"/"+JcrConstants.JCR_CONTENT + "' ");
+			stringBuffer.append("ORDER BY s.[jcr:title] asc");
+
+			LOGGER.debug("Query of Insurance Ki Kitab Index Details {}", stringBuffer);
+			Query query = queryManager.createQuery(stringBuffer.toString(), Query.JCR_SQL2);
+			QueryResult queryResult = query.execute();
+			NodeIterator nodeIterator = queryResult.getNodes();
+			Node nextNode = null;
+			Node prevNode = null;
+			boolean flag = false;
+			 newobjectList=new ArrayList<>();
+			while (nodeIterator.hasNext()) {
+				Node currentNode = nodeIterator.nextNode();
+				if (searchpath.equalsIgnoreCase(currentNode.getPath().replace("/jcr:content",""))){
+					if (nodeIterator.hasNext()){
+						flag = true;
+					}
+				}else {
+					if (!flag){
+						prevNode = currentNode;
+					}else {
+						if (nextNode == null){
+							nextNode = currentNode;
+						}
+					}
+				}
+				if(prevNode == null){
+					if(!nodeIterator.hasNext()){
+						prevNode = currentNode;
+					}
+				}
+
+			}
+			if (!flag){
+				NodeIterator nodeIterator1 = queryResult.getNodes();
+				nextNode = nodeIterator1.nextNode();
+			}
+			if (!prevNode.getPath().toString().equals(searchpath+"/"+ JcrConstants.JCR_CONTENT)){
+				Map<String, String> prevtitle = new HashMap<>();
+				String title=recursivelySearchNodes(prevNode, "ifliwebsite/components/accidental-death-benefit/accidental-death-benefit");
+				prevtitle.put("title",title);
+				prevtitle.put("url",prevNode.getParent().getPath());
+				newobjectList.add(prevtitle);
+			}
+			if (!nextNode.getPath().toString().equals(searchpath+"/"+ JcrConstants.JCR_CONTENT)){
+				Map<String, String> nexttile = new HashMap<>();
+				String ntitle=recursivelySearchNodes(nextNode, "ifliwebsite/components/accidental-death-benefit/accidental-death-benefit");
+				nexttile.put("title",ntitle);
+				nexttile.put("url",nextNode.getParent().getPath());
+				newobjectList.add(nexttile);
+			}
+			//objectList.add(newobjectList);
+		} catch (LoginException e) {
+			throw new RuntimeException(e);
+		} catch (InvalidQueryException e) {
+			throw new RuntimeException(e);
+		} catch (RepositoryException e) {
+			throw new RuntimeException(e);
+		}
+		return newobjectList;
 	}
 
 	public String recursivelySearchNodes(Node parentNode, String s) throws RepositoryException {
