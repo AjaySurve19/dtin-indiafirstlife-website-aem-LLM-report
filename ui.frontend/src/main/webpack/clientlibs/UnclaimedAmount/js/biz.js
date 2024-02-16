@@ -17,7 +17,8 @@ export function generateGetPolicyDetailsIdhRequest() {
 
     });
 
-    policyDetailsRequest.AppNo = ""
+    policyDetailsRequest.PolicyNumber = policyDetailsRequest.PolicyNumber ? policyDetailsRequest.PolicyNumber : "";
+    policyDetailsRequest.AppNo = policyDetailsRequest.AppNo ? policyDetailsRequest.AppNo : "";
 
     return policyDetailsRequest;
 }

@@ -40,7 +40,7 @@
             <div class="unclaimed-cnt" data-sly-test="${properties.policy}">
                 <label class="add-label" for="policy">${properties.policy}</label>
                 <div class="add-control">
-                    <input data-key="${properties.policyDatakey}" class="add-input" data-validation="policyNumber" type="text" id="policy" autocomplete="off" placeholder="${properties.policyplace}" >
+                    <input data-key="${properties.policyDatakey}" class="add-input" data-validation="${properties.policyValidation}" type="text" id="policy" autocomplete="off" maxlength="${properties.policyMaxLength}" placeholder="${properties.policyplace}" >
                     <span class="error-txt"></span>
                 </div>
             </div>
