@@ -76,7 +76,8 @@ const commonComponents = {
   InsurancekiKitabcomp: SOURCE_ROOT + '/clientlibs/InsuranceKiKitab/Insurance-ki-Kitab-comp/main.ts',
   indexpage: SOURCE_ROOT + '/clientlibs/InsuranceKiKitab/index-page/main.ts',
   accidentaldeathbenefit: SOURCE_ROOT + '/clientlibs/InsuranceKiKitab/accidental-death-benefit/main.ts',
-  viewCount:SOURCE_ROOT+'/clientlibs/view_count/main.ts'
+  viewCount:SOURCE_ROOT+'/clientlibs/view_count/main.ts',
+  searchResultPage: SOURCE_ROOT+'/clientlibs/searchResultPage/search-result-page/main.ts'
 
 }
 
