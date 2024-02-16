@@ -14,7 +14,10 @@
             "getCustomerDetails":"https://uatgcpapi.indiafirstlife.com/getcustomerdetails/",
             "podcastSearch": "/content/ifliwebsite/in/podcast.json",
             "viewCount":"/content/ifliwebsite/in/viewcount.json",
-            "getPolicyDetailsIdh":"https://uatgcpapi.indiafirstlife.com/api_getpolicydetails_idh/"
+            "getPolicyDetailsIdh":"https://uatgcpapi.indiafirstlife.com/api_getpolicydetails_idh/",
+            "otpTokenApi":"https://uatgcpapi.indiafirstlife.com/api_darapi_tokengenerate/oauth/token/",
+            "generateOtpApi":"https://uatgcpapi.indiafirstlife.com/api_generic_otpgenerate_module_token/",
+            "validateOtpApi":"https://uatgcpapi.indiafirstlife.com/api_generic_otpvalidate_module_token/"
         }
         return {
             apiConfig: apiConfig,
