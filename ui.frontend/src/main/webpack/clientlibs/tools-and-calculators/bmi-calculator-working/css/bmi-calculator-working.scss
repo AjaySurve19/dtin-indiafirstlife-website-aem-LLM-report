@@ -14,7 +14,7 @@
                     display: none;  
                     @include mobile{
                         display: block;
-                        color: #221F20;
+                        color: #221F20; 
                         font-family: $gotham-pro;
                         font-size: rem(24px);
                         font-weight: map-get($font-weights, medium);
@@ -63,6 +63,19 @@
                                     line-height: 24px; /* 133.333% */
                                     img{
                                         width: 100%;
+                                    }
+                                }
+                                ul{
+                                    list-style: disc;
+                                    // margin-top: 32px;
+                                    padding-left: 22px;
+                                    li{
+                                        list-style: disc;
+                                        color: #221F20;
+                                        font-family: $gotham-pro;
+                                        font-size: rem(18px);
+                                        font-weight:map-get($font-weights, regular) ;
+                                        line-height: 22.4px; /* 22.4px */
                                     }
                                 }
                             }
