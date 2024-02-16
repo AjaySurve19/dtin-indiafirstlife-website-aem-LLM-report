@@ -5,7 +5,7 @@
 .result_page-heading_div {
     margin-top: 17px;
     h2 {
-        font-family: Gotham Pro;
+        font-family: $gotham-pro;
         font-size: rem(40px);
         font-weight: 400;
         line-height: 46px;
@@ -13,7 +13,7 @@
         margin-bottom: 16px;
     }
     .result_page-heading_div-subheading {
-        font-family: Gotham Pro;
+        font-family: $gotham-pro;
         font-size: rem(14px);
         font-weight: 400;
         line-height: 20px;
@@ -34,7 +34,7 @@
     padding: 16px;
     border-radius: 32px;
     gap: 5px;
-    background-color: #EDF4FD;
+    background-color: $kodama-white;
     margin-top: 24px;
     .tabs_div-tab {
         display: flex;
@@ -43,7 +43,7 @@
         border-radius: 100px;
         cursor: pointer;
         &.active {
-            background-color: #C7E0F8;
+            background-color: $Pattens-blue;
             img {
                 visibility: visible;
             }
@@ -56,8 +56,8 @@
             visibility: hidden;
         }
         span {
-            font-family: Gotham Pro;
-            font-size: 16px;
+            font-family: $gotham-pro;
+            font-size: rem(16px);
             font-weight: 400;
             line-height: 19px;
             letter-spacing: 0px;
@@ -65,7 +65,7 @@
         }
         sup {
             align-self: flex-start;
-            font-size: 10px;
+            font-size: rem(10px);
         }
     }
     @include tab {
@@ -89,9 +89,9 @@
         margin-bottom: 16px;
     }
     .products_section-heading {
-        font-family: Gotham Pro;
+        font-family: $gotham-pro;
         font-size: rem(32px);
-        color: #260900;
+        color: $primary-charcoal;
         font-weight: 500;
         line-height: 35px;
         @include tab {
@@ -138,7 +138,7 @@
                 width: max-content;
                 span {
                     color: #00427E;
-                    font-family: Gotham Pro;
+                    font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-weight: 400;
                     line-height: 16px;
@@ -146,19 +146,19 @@
                 }
             }
             h3 {
-                color: #260900;
-                font-family: Gotham Pro;
+                color: $primary-charcoal;
+                font-family: $gotham-pro;
                 font-size: rem(24px);
                 font-weight: 500;
                 line-height: 26px;
                 margin-bottom: 16px;
                 @include tab {
-                    font-size: 20px;
+                    font-size: rem(20px);
                 }
             }
             .plan_div-plan_description {
-                color: #221F20;
-                font-family: Gotham Pro;
+                color: $Aubergine;
+                font-family: $gotham-pro;
                 font-size: rem(14px);
                 font-weight: 400;
                 line-height: 21px;
@@ -176,9 +176,9 @@
                 display: flex;
                 align-items: center;
                 gap: 8px;
-                color: #221F20;
-                font-family: Gotham Pro;
-                font-size: 14px;
+                color: $Aubergine;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
                 font-weight: 400;
                 line-height: 22px;
                 margin-bottom: 16px;
@@ -192,20 +192,20 @@
                 gap: 16px;
             }
             .plan_buttons-calculate {
-                background-color: #19417A;
+                background-color: $honorable-blue;
                 padding: 14.5px 20.5px;
                 cursor: pointer;
                 border-radius: 50px;
                 text-align: center;
                 width: max-content;
                 span {
-                    font-family: Gotham Pro;
-                    font-size: 16px;
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
                     font-weight: 400;
                     line-height: 19px;
-                    color: #ffffff;
+                    color: $white-1;
                     @include tab {
-                        font-size: 14px;
+                        font-size: rem(14px);
                     }
                 }
                 @include tab {
@@ -220,13 +220,13 @@
                 border-radius: 50px;
                 text-align: center;
                 span {
-                    font-family: Gotham Pro;
-                    font-size: 16px;
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
                     font-weight: 400;
                     line-height: 19px;
-                    color: #1C2945;
+                    color: $yankees-blue;
                     @include tab {
-                        font-size: 14px;
+                        font-size: rem(14px);
                     }
                 }
                 @include tab {
@@ -246,9 +246,9 @@
         margin-bottom: 48px;
     }
     .blogs_section-heading {
-        font-family: Gotham Pro;
+        font-family: $gotham-pro;
         font-size: rem(32px);
-        color: #260900;
+        color: $primary-charcoal;
         font-weight: 500;
         line-height: 35px;
         margin-bottom: 24px;
@@ -293,7 +293,7 @@
 
             .blog_wrapper-blog_details {
                 .blog_details-blog_detail_tab {
-                    background-color: #EDF4FD;
+                    background-color: $kodama-white;
                     border-radius: 45px;
                     padding: 8px;
                     margin-bottom: 8px;
@@ -303,8 +303,8 @@
                     }
 
                     span {
-                        color: #19417A;
-                        font-family: Gotham Pro;
+                        color: $honorable-blue;
+                        font-family: $gotham-pro;
                         font-size: rem(12px);
                         font-weight: 700;
                         line-height: 16px;
@@ -313,9 +313,9 @@
                 }
 
                 h3 {
-                    font-family: Gotham Pro;
-                    color: #221F20;
-                    font-size: 16px;
+                    font-family: $gotham-pro;
+                    color: $Aubergine;
+                    font-size: rem(16px);
                     font-weight: 500;
                     line-height: 19px;
                     letter-spacing: -0.2px;
@@ -336,7 +336,7 @@
 
                     span {
                         color: #757172;
-                        font-family: Gotham Pro;
+                        font-family: $gotham-pro;
                         font-size: 12px;
                         font-weight: 400;
                         line-height: 16px;
@@ -370,8 +370,8 @@
                         display: none;
                     }
                     span {
-                        color: #1C2945;
-                        font-family: Gotham Pro;
+                        color: $yankees-blue;
+                        font-family: $gotham-pro;
                         font-size: rem(16px);
                         font-weight: 500;
                         line-height: 19px;
@@ -386,11 +386,11 @@
             justify-content: center;
             gap: 10px;
             span {
-                font-family: Gotham Pro;
-                font-size: 16px;
+                font-family: $gotham-pro;
+                font-size: rem(16px);
                 font-weight: 400;
                 line-height: 19px;
-                color: #221F20;
+                color: $Aubergine;
             }
             @include tab {
                 display: flex;
@@ -408,10 +408,10 @@
         margin-bottom: 48px; 
     }
     .podcasts_section-heading {
-        font-family: Gotham Pro;
+        font-family: $gotham-pro;
         font-size: rem(32px);
         font-weight: 500;
-        color: #260900;
+        color: $primary-charcoal;
         line-height: 35px;
         margin-bottom: 24px;
 
@@ -453,7 +453,7 @@
 
             .podcast_wrapper-podcast_details {
                 .podcast_details-podcast_detail_tab {
-                    background-color: #EDF4FD;
+                    background-color: $kodama-white;
                     border-radius: 45px;
                     padding: 8px;
                     margin-bottom: 8px;
@@ -464,8 +464,8 @@
                     }
 
                     span {
-                        color: #19417A;
-                        font-family: Gotham Pro;
+                        color: $honorable-blue;
+                        font-family: $gotham-pro;
                         font-size: rem(12px);
                         font-weight: 700;
                         line-height: 16px;
@@ -474,9 +474,9 @@
                 }
 
                 h3 {
-                    font-family: Gotham Pro;
-                    color: #221F20;
-                    font-size: 16px;
+                    font-family: $gotham-pro;
+                    color: $Aubergine;
+                    font-size: rem(16px);
                     font-weight: 500;
                     line-height: 19px;
                     letter-spacing: -0.2px;
@@ -499,8 +499,8 @@
 
                     span {
                         color: #757172;
-                        font-family: Gotham Pro;
-                        font-size: 12px;
+                        font-family: $gotham-pro;
+                        font-size: rem(12px);
                         font-weight: 400;
                         line-height: 16px;
                         letter-spacing: -0.12px;
@@ -533,8 +533,8 @@
                         display: none;
                     }
                     span {
-                        color: #1C2945;
-                        font-family: Gotham Pro;
+                        color: $yankees-blue;
+                        font-family: $gotham-pro;
                         font-size: rem(16px);
                         font-weight: 500;
                         line-height: 19px;
@@ -554,7 +554,7 @@
         cursor: pointer;
         margin-bottom: 24px;
         span {
-            font-family: Gotham Pro;
+            font-family: $gotham-pro;
             font-size: rem(14px);
             font-weight: 400;
             line-height: 16px;
@@ -570,9 +570,9 @@
         margin-bottom: 48px;
     }
     h2 {
-        font-family: Gotham Pro;
+        font-family: $gotham-pro;
         font-size: rem(32px);
-        color: #260900;
+        color: $primary-charcoal;
         font-weight: 500;
         line-height: 35px;
 
@@ -596,9 +596,9 @@
         }
 
         h3 {
-            font-family: Gotham Pro;
-            color: #221F20;
-            font-size: 14px;
+            font-family: $gotham-pro;
+            color: $Aubergine;
+            font-size: rem(14px);
             font-weight: 500;
             line-height: 16px;
             letter-spacing: -0.2px;
@@ -606,8 +606,8 @@
         }
 
         p {
-            font-family: Gotham Pro;
-            font-size: 12px;
+            font-family: $gotham-pro;
+            font-size: rem(12px);
             color: #757172;
             font-weight: 400;
             line-height: 16px;
@@ -616,10 +616,10 @@
         }
 
         .result_div-know_more {
-            font-family: Gotham Pro;
-            font-size: 14px;
+            font-family: $gotham-pro;
+            font-size: rem(14px);
             font-weight: 500;
-            color: #19417A;
+            color: $honorable-blue;
             text-decoration: underline;
             line-height: 16px;
         }
@@ -635,7 +635,7 @@
         cursor: pointer;
         margin-bottom: 24px;
         span {
-            font-family: Gotham Pro;
+            font-family: $gotham-pro;
             font-size: rem(14px);
             font-weight: 400;
             line-height: 16px;
