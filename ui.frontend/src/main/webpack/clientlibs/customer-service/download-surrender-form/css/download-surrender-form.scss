@@ -200,7 +200,7 @@
                                
                                 .calender-wrapper {
 
-
+                                    cursor: pointer;
                                     &::after{                                  
                                     content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");                                   display: block;
                                     height: 24px;
@@ -255,7 +255,7 @@
     left: 0;
     top: 0;
     background: #221f20d6;
-    z-index: 10;
+    z-index: 16;
     opacity: 1;
 
     .otp-popup {
@@ -401,7 +401,7 @@
                     }
                 }
 
-                ul {
+                .otp-input-wrapper {
                     display: flex;
                     align-items: flex-start;
                     gap: 16px;
@@ -411,15 +411,19 @@
                         gap: 8px;
                     }
 
-                    li {
+                    .otp-inputs {
+                        width: 62px;
+                        height: 46px;
                         display: flex;
+                        border-radius: 8px;
                         padding: 15px 16px;
                         justify-content: center;
                         align-items: center;
-                        gap: 8px;
+                        text-align: center;
+                        gap: 16px;
                         flex: 1 0 0;
                         border-radius: 8px;
-                        border: 1px solid var(--Brand-red-Tue-Red, #DA3832);
+                        border: 1px solid var(--Grays-Gray-100, #DEDCDD);
                         background: var(--Grays-White, #FFF);
                         color: var(--Grays-Gray-900, #3B3939);
                         font-family: $gotham-pro;
@@ -580,7 +584,7 @@
     left: 0;
     top: 0;
     background: rgba(34, 31, 32, 0.8392156863);
-    z-index: 11;
+    z-index: 16;
     opacity: 1;
 
     .Succes-popup {
