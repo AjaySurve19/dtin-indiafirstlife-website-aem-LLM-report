@@ -4,9 +4,11 @@ $('.share-link__wrapper .share-link__button').click(function (btn) {
 });
 
 
-window.addEventListener('click', (function() {
-  if(document.querySelector(".share-link__popup").classList.contains("d-none-popup")==""){
-      $('.share-link__popup').toggleClass('d-none-popup');
+window.addEventListener('click', (function () {
+    if(document.querySelector(".share-link__popup")!=null){
+        if (document.querySelector(".share-link__popup").classList.contains("d-none-popup") == "") {
+            $('.share-link__popup').toggleClass('d-none-popup');
+        }
  }
 }))
 var shareUrlObj = {
@@ -46,11 +48,13 @@ sharelinks.forEach(function (element) {
         var iconclicked = event.currentTarget.getAttribute("data-share-medium");
         var link = window.location.href;
         var title;
-        if(document.querySelector(".custom-blog-banner .banner-text")){
+        if (document.querySelector(".custom-blog-banner .banner-text")) {
             title = document.querySelector(".custom-blog-banner .banner-text").innerHTML;
         }
-        else{
+        else if (document.querySelector(".podcast_details-leftContainer .podcast_titleDesc .podcast_title")) {
             title = document.querySelector(".podcast_details-leftContainer .podcast_titleDesc .podcast_title").innerHTML;
+        } else if (document.querySelector(".accidental-death-benefit .accidental-tittle p")) { 
+            title = document.querySelector(".accidental-death-benefit .accidental-tittle p").innerHTML;
         }
         var urlToRedirect;
         if (iconclicked == "copylink") {
