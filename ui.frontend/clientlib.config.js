@@ -165,6 +165,7 @@ const cliArray = [
   {name: 'planoptiondetails' ,module:'blogdetailscomponents'},
   {name: 'smartinvestplan' ,module:'blogdetailscomponents'},
   {name: 'treasurefeaturestories' ,module:'treasure-content'},
+  {name: 'visualizeYourPlan', module:'blogdetailscomponents'}
 ]
 
 const libsArr = []
