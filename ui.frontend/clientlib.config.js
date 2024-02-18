@@ -155,6 +155,7 @@ const cliArray = [
   {name: 'viewCount' ,module:'viewCount'},
   {name: 'IncometaxforFY' ,module:'toolsandcalculators'},
   {name: 'viewcount',module:'viewcount'},
+  {name: 'searchResultPage',module:'searchResultPage'},
   {name: "pmjjbyBannerForm", module: "customer-services" },
   {name: "bmiCalulatorWorking", module: "toolsandcalculators"},
   {name: "healthProbsWithBeing", module: "toolsandcalculators"},
@@ -163,6 +164,8 @@ const cliArray = [
   {name: 'Insurancekikitabheader' ,module:'navigationifl'},
   {name: 'planoptiondetails' ,module:'blogdetailscomponents'},
   {name: 'cardWithDirections' ,module:'blogdetailscomponents'},
+  {name: 'smartinvestplan' ,module:'blogdetailscomponents'},
+  {name: 'treasurefeaturestories' ,module:'treasure-content'},
 ]
 
 const libsArr = []
