@@ -17,7 +17,9 @@
             "getPolicyDetailsIdh":"https://uatgcpapi.indiafirstlife.com/api_getpolicydetails_idh/",
             "otpTokenApi":"https://uatgcpapi.indiafirstlife.com/api_darapi_tokengenerate/oauth/token/",
             "generateOtpApi":"https://uatgcpapi.indiafirstlife.com/api_generic_otpgenerate_module_token/",
-            "validateOtpApi":"https://uatgcpapi.indiafirstlife.com/api_generic_otpvalidate_module_token/"
+            "validateOtpApi":"https://uatgcpapi.indiafirstlife.com/api_generic_otpvalidate_module_token/",
+            "tokenizationGetUnclaimAmount":"https://uatgcpapi.indiafirstlife.com/website_data/oauth/token",
+            "getUnclaimAmount":"https://uatgcpapi.indiafirstlife.com/website_data/unclaimAmount",
         }
         return {
             apiConfig: apiConfig,
