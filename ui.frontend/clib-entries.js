@@ -91,7 +91,7 @@ const commonComponents = {
   cardWithDirections: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/cards-with-direction/main.ts',
   smartinvestplan: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/smart-invest-plan/main.ts',
   treasurefeaturestories: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-featured-stories/main.ts',
-  bmichart: SOURCE_ROOT + '/clientlibs/bmicalculater/bmichart/main.ts',,
+  bmichart: SOURCE_ROOT + '/clientlibs/bmicalculater/bmichart/main.ts',
   visualizeYourPlan: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/visualize-your-plan/main.ts'
 
 
