@@ -66,6 +66,7 @@ function callGetCustomerDetailsApi(access_token) {
                         apiError.style.display = 'block';
                     } else {
                         // Call OTP token API here
+                        apiError.style.display = 'none';
                         customerPolicyData = resp.responseJson;
                         localStorage.setItem('customerPolicyData', JSON.stringify(customerPolicyData));
                         return callOtpTokenApi();
