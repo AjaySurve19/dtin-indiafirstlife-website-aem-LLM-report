@@ -40,8 +40,10 @@
                 display: flex;
                 // padding: 16px;
                 border-radius: 100px;
+
                 .dropdown_container {
                     background-color: #19417A;
+
                     .dropdown_wrap {
                         .selectedText {
                             color: #FFFFFF;
@@ -98,97 +100,112 @@
 }
 
 .treasure-img-description {
-    padding: 40px 0px;
+    .cmp-container {
+        padding: 40px 0px;
 
-    .custom-image-with-picture.image {
-        text-align: center;
-        margin-bottom: 80px;
-
-        @include mobile {
-            margin-bottom: 32px;
-        }
-    }
-
-    .treasure-description-section {
-        border-bottom: 1px solid #A9A298;
-        margin-bottom: 56px;
-
-        &:last-child {
-            border-bottom: none;
-            margin-bottom: 0px
-        }
-
-        .cmp-container {
-            display: flex;
-            gap: 40px;
+        .custom-image-with-picture.image {
+            text-align: center;
+            margin-bottom: 80px;
 
             @include mobile {
-                gap: 32px;
-                flex-direction: column;
+                margin-bottom: 32px;
+            }
+            .cmp-image {
+                .cmp-image__picture {
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        max-width: 1062px;
+                        max-height: 540px;
+                    }
+                }
             }
 
-            .left_container {
-                width: 50%;
+        }
+
+        .treasure-description-section {
+            border-bottom: 1px solid #A9A298;
+            margin-bottom: 56px;
+
+            &:last-child {
+                border-bottom: none;
+                margin-bottom: 0px
+            }
+
+            .cmp-container {
+                display: flex;
+                gap: 40px;
 
                 @include mobile {
-                    width: 100%;
+                    gap: 32px;
+                    flex-direction: column;
                 }
 
-                .cmp-container {
-                    margin-bottom: 0px;
+                .left_container {
+                    width: 50%;
 
-                    .big_title {
-                        .cmp-text {
-                            p {
-                                font-family: $gotham-pro;
-                                font-weight: map-get($font-weights, regular);
-                                font-family: $gotham-pro;
-                                font-size: rem(48px);
-                                line-height: 55.56px;
+                    @include mobile {
+                        width: 100%;
+                    }
 
-                                @include mobile {
-                                    font-size: rem(32px);
-                                    line-height: 34.56px;
+                    .cmp-container {
+                        margin-bottom: 0px;
+
+                        .big_title {
+                            .cmp-text {
+                                p {
+                                    font-family: $gotham-pro;
+                                    font-weight: map-get($font-weights, regular);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(48px);
+                                    line-height: 55.56px;
+
+                                    @include mobile {
+                                        font-size: rem(32px);
+                                        line-height: 34.56px;
+                                    }
                                 }
                             }
                         }
                     }
                 }
-            }
 
-            .right_container {
-                width: 50%;
+                .right_container {
+                    width: 50%;
 
-                @include mobile {
-                    width: 100%;
-                }
+                    @include mobile {
+                        width: 100%;
+                    }
 
-                .cmp-container {
-                    margin-bottom: 0;
+                    .cmp-container {
+                        margin-bottom: 0;
 
-                    .text {
-                        .cmp-text {
-                            font-family: $gotham-pro;
-                            font-weight: map-get($font-weights, regular);
-                            font-family: $gotham-pro;
-                            font-size: rem(16px);
-                            line-height: 25.6px;
+                        .text {
+                            .cmp-text {
+                                font-family: $gotham-pro;
+                                font-weight: map-get($font-weights, regular);
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                line-height: 25.6px;
 
+                            }
                         }
                     }
                 }
             }
+            .cmp-container {
+                padding: 0px;
+            }
+
+        }
+
+        .border_bottom {
+            .cmp-container {
+                margin-bottom: 56px;
+            }
         }
 
     }
-
-    .border_bottom {
-        .cmp-container {
-            margin-bottom: 56px;
-        }
-    }
-
-
 }
 
 .treasure-anchor-card {
@@ -202,7 +219,7 @@
             gap: 24px;
         }
 
-        h3 {
+        .treasure-content-filter-title {
             font-weight: map-get($font-weights, medium);
             font-family: $gotham-pro;
             font-size: rem(32px);
@@ -277,8 +294,8 @@
         @include mobile {
             gap: 32px;
             // margin-bottom: 32px;
-          
-            
+
+
         }
 
         .card {
@@ -287,6 +304,10 @@
             display: flex;
             flex-wrap: nowrap;
             gap: 24px;
+            
+            @include tab {
+                width: 100%;
+            }
 
             @include mobile {
                 flex-direction: column;
@@ -298,7 +319,7 @@
                 flex-direction: column;
                 gap: 16px;
 
-                h3 {
+                .treasure-card-title {
                     font-weight: map-get($font-weights, medium);
                     font-family: $gotham-pro;
                     font-size: rem(24px);
@@ -316,6 +337,7 @@
             }
         }
     }
+
     .card-space {
         margin-bottom: 80px;
 
@@ -323,6 +345,7 @@
             margin-bottom: 32px;
         }
     }
+
     .hide-card {
         @include mobile {
             display: none;
@@ -376,6 +399,7 @@
                 font-family: $gotham-pro;
                 font-size: rem(32px);
                 line-height: 35px;
+
                 @include mobile {
                     font-size: rem(23px);
                     line-height: 26px;
@@ -393,6 +417,7 @@
                         width: 100%;
                         display: flex;
                         gap: 24px;
+
                         @include mobile {
                             gap: 8px;
                         }
@@ -413,6 +438,7 @@
                                         line-height: 19px;
                                         letter-spacing: -0.20000000298023224px;
                                         text-align: center;
+
                                         @include mobile {
                                             font-size: rem(10px);
                                             line-height: 11px;
