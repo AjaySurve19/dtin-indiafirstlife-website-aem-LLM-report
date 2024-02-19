@@ -28,15 +28,80 @@
 
   .cmp-container {
     display: flex;
-    align-items: flex-start;
     gap: 24px;
-    padding: 24px 0;
+    margin-top: 24px;
+    align-items: stretch;
 
     // @include mobile() {
     //   overflow: scroll;
     //   margin-right: -16px;
 
     // }
+
+    .slick-prev {
+      z-index: 2;
+      right: 0px;
+      top: 0px;
+      left: 100%;
+      bottom: 100%;
+      margin-left: -146px;
+      @include mobile{
+        display: none !important;
+      }
+    
+
+      &::before {
+        content: url("/content/dam/ifliwebsite/icons/left-arrow-btn.png");
+        height: 40px;
+        width: 40px;
+        position: absolute;
+        left: 47px;
+        opacity: 1;
+        top: -54px;
+        cursor: pointer;
+        @include mobile{
+          display: none;
+        }
+      }
+    }
+
+    .slick-next {
+      margin: 0px;
+      top: -64px;
+     @include mobile{
+      display: none !important;
+     }
+      
+   
+      &::before {
+        content: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png");
+        height: 40px;
+        width: 40px;  
+        z-index: 1;
+        position: absolute;
+        opacity: 1;
+       
+        left: -46px;
+        cursor: pointer;
+        @include mobile{
+          display: none;
+        }
+
+      }
+
+    }
+
+    .slick-next .slick-disabled {
+      &::before {
+        opacity: .25;
+      }
+
+    }
+
+    .slick-disabled {
+      opacity: 0.25;
+      cursor: auto;
+    }
 
     .slick-list {
       margin: 0 -12px;
@@ -64,12 +129,12 @@
         }
       }
 
-      // .slick-slide {
-      //   margin: 0 12px;
-      //   @include mobile {
-      //     margin: 0 8px;
-      //   }
-      // }
+      .slick-slide {
+        margin: 0 12px;
+        @include mobile {
+          margin: 0 8px;
+        }
+      }
     }
 
     .slick-dots {
@@ -89,6 +154,7 @@
           width: inherit;
 
           &::before {
+          
             font-size: rem(32px);
             width: 8px;
             height: 8px;
@@ -103,6 +169,7 @@
               font-size: rem(32px);
               height: 10px;
               width: 10px;
+             
             }
           }
         }
@@ -146,6 +213,7 @@
         }
 
         .cmp-teaser__description {
+          flex-grow: 1;
           p {
             color: $black-2;
             font-family: $gotham-pro;
@@ -217,18 +285,19 @@
 
 .dropdown-component-wrapper {
   .cmp-container {
-    margin-bottom: 83px;
+    margin-bottom: 88px;
     display: grid;
     grid-template-areas: 'b b a a'
       'c c c c';
 
     @include mobile {
+      margin-bottom: 24px;
       display: grid;
       grid-template-areas:
         'a a'
         'b b'
         'c c ';
-      
+
     }
 
     .dropdownComponent {
@@ -253,11 +322,11 @@
           align-items: flex-start;
           gap: 8px;
           flex: 1 0 0;
-          
+
 
           @include mobile() {
             max-width: 100%;
-            
+
           }
 
           &:first-child {
@@ -279,7 +348,8 @@
             border-radius: 8px;
             border: 1px solid #dedcdd;
             background: #fff;
-            @include mobile{
+
+            @include mobile {
               max-width: unset;
               width: 100%;
               margin-bottom: 16px;
