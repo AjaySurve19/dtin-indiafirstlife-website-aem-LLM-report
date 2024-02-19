@@ -3,8 +3,8 @@ function awardsslick() {
         slidesToShow: 3,
         slidesToScroll: 1,
         infinite: false,
-        dots: false,
-        arrows: false,
+        dots: true,
+        arrows: true,
         responsive: [
             {
                 breakpoint: 767,

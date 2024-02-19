@@ -1,0 +1,336 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.visualize-your-plan-container.box-container {
+    @include tab {
+        padding-right: 0;
+    }
+}
+
+.visualize-your-plan-container {
+    >.cmp-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        align-self: stretch;
+
+        @include mobile {
+            gap: 32px;
+        }
+
+        .visualize-your-plan-text {
+            width: 100%;
+
+            .cmp-text {
+                color: var(--Grays-Black, #221F20);
+                font-family: $gotham-pro;
+                font-size: rem(32px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 34.56px;
+
+                @include mobile {
+                    font-size: rem(24px);
+                    line-height: 25.92px;
+                }
+            }
+        }
+
+        .visualize-your-plan-tabs {
+            width: 100%;
+            padding: 32px 24px;
+
+            @include tab {
+                max-width: 1233px;
+                overflow-x: scroll;
+            }
+
+            @include mobile {
+                padding: 0;
+                padding-bottom: 32px;
+            }
+
+            .cmp-tabs {
+                .cmp-tabs__tablist {
+                    display: flex;
+                    // width: 1233px;
+                    justify-content: flex-start;
+                    align-items: flex-start;
+                    gap: 24px;
+
+                    .cmp-tabs__tab {
+                        color: var(--Grays-Black, #221F20);
+                        font-family: $gotham-pro;
+                        font-size: rem(18px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 24px;
+                        padding: 0;
+                        padding-bottom: 8px;
+
+                    }
+
+                    .cmp-tabs__tab--active {
+                        border-radius: 8px 8px 1px 1px;
+                        background: transparent;
+                        border-bottom: 3px solid var(--Brand-orange-True-Orange, #F26E10);
+                        font-weight: map-get($font-weights, medium);
+                    }
+                }
+
+                .visualize-your-plan-tab-container {
+                    >.cmp-container {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 24px;
+                        align-self: stretch;
+
+
+                        .visualize-your-plan-tab-img-container {
+                            width: 100%;
+                            padding: 24px 41px;
+
+                            @include mobile {
+                                padding: 0;
+                                padding-top: 32px;
+                            }
+
+                            .cmp-container {
+                                display: flex;
+                                // width: 1233px;
+                                align-items: flex-start;
+                                justify-content: space-between;
+                                gap: 96px;
+
+                                @include mobile {
+                                    gap: 38px;
+                                }
+
+                                .plan-tabs-images {
+                                    .cmp-image {
+                                        display: flex;
+                                        width: 100%;
+                                        max-width: 215px;
+                                        height: 160px;
+                                        padding: 0px 22px;
+                                        justify-content: center;
+                                        align-items: center;
+                                        flex-shrink: 0;
+
+                                        @include tab {
+                                            max-width: initial;
+                                            width: 290px;
+                                        }
+
+                                        img {
+                                            width: 100%;
+
+                                            // @include tab {
+                                            //     width: initial;
+                                            // }
+                                        }
+                                    }
+
+                                }
+                            }
+                        }
+
+                        .visualize-your-plan-images {
+                            padding: 24px 0px;
+
+                            @include mobile {
+                                padding: 16px 0px;
+                            }
+
+                            .cmp-image {
+
+                                img {
+                                    width: 100%;
+
+                                    @include tab {
+                                        width: initial;
+                                    }
+                                }
+                            }
+                        }
+
+                        .visualize-your-plan-tab-teaser-container {
+                            .cmp-container {
+                                display: flex;
+                                // width: 1233px;
+                                align-items: flex-start;
+                                gap: 16px;
+
+
+                                .visualize-your-plan-teaser {
+                                    width: 100%;
+                                    max-width: 296px;
+
+                                    // @include tab {
+                                    //     max-width: initial;
+                                    //     // width: 296px;
+                                    // }
+
+                                    .cmp-teaser {
+                                        width: 100%;
+                                        max-width: 296px;
+                                        min-height: 169px;
+                                        display: flex;
+                                        flex-direction: column-reverse;
+                                        justify-content: flex-end;
+                                        align-items: flex-start;
+                                        gap: 16px;
+                                        align-self: stretch;
+                                        padding: 16px;
+                                        flex: 1 0 0;
+                                        border-radius: 8px;
+
+                                        @include tab {
+                                            max-width: initial;
+                                            width: 296px;
+                                        }
+
+                                        @include mobile {
+                                            gap: 12px;
+                                            width: 290px;
+                                            min-height: 182px;
+                                        }
+
+                                        .cmp-teaser__content {
+                                            display: flex;
+                                            flex-direction: column;
+                                            align-items: flex-start;
+                                            gap: 16px;
+                                            align-self: stretch;
+
+                                            @include mobile {
+                                                gap: 12px;
+                                            }
+
+                                            .cmp-teaser__title {
+                                                color: var(--Grays-Black, #221F20);
+                                                font-family: $gotham-pro;
+                                                font-size: rem(20px);
+                                                font-weight: map-get($font-weights, medium);
+                                                line-height: 23.2px;
+
+                                                @include mobile {
+                                                    font-size: rem(16px);
+                                                    line-height: 22px;
+                                                }
+                                            }
+
+                                            .cmp-teaser__description {
+                                                color: var(--Brand-orange-Orange-700, #AA3800);
+                                                font-family: $gotham-pro;
+                                                font-size: rem(14px);
+                                                font-weight: map-get($font-weights, regular);
+                                                line-height: 19.6px;
+                                                letter-spacing: -0.2px;
+
+                                                @include mobile {
+                                                    font-size: rem(16px);
+                                                    line-height: 24px;
+                                                }
+
+                                                b {
+                                                    color: var(--Brand-orange-Orange-900, #6C1F00);
+                                                    font-family: $gotham-pro;
+                                                    font-weight: map-get($font-weights, medium);
+                                                    font-size: rem(16px);
+                                                    line-height: 24px;
+                                                    letter-spacing: -0.2px;
+                                                }
+                                            }
+                                        }
+
+                                        .cmp-teaser__image {
+                                            .cmp-image {
+                                                .cmp-image__image {
+                                                    width: 40px;
+                                                    height: 40px;
+
+                                                    @include mobile {
+                                                        width: 32px;
+                                                        height: 32px;
+                                                    }
+                                                }
+                                            }
+
+                                        }
+                                    }
+
+                                }
+
+                                .visualize-your-plan-teaser.card-orange-50 {
+                                    .cmp-teaser {
+                                        background: var(--Brand-orange-Orange-50, #FFEFE4);
+
+                                    }
+                                }
+
+                                .visualize-your-plan-teaser.card-orange-100 {
+                                    .cmp-teaser {
+                                        background: var(--Brand-orange-Orange-100, #FFD0AF);
+                                    }
+                                }
+
+                                .visualize-your-plan-teaser.card-orange-200 {
+                                    .cmp-teaser {
+                                        background: var(--Brand-orange-Orange-200, #FFB17E);
+                                    }
+                                }
+
+                                .visualize-your-plan-teaser.card-orange-600 {
+                                    .cmp-teaser {
+                                        background: var(--Brand-orange-Orange-600, #C64A00);
+
+                                        .cmp-teaser__title {
+                                            color: var(--Brand-orange-Orange-50, #FFEFE4);
+
+                                        }
+
+                                        .cmp-teaser__description {
+                                            color: var(--Brand-orange-Orange-200, #FFB17E);
+
+                                            b {
+                                                color: var(--Brand-orange-Orange-50, #FFEFE4);
+                                            }
+                                        }
+
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // scrollbar-css-start
+        ::-webkit-scrollbar {
+            width: 327px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            width: 94px;
+            height: 8px;
+            border-radius: 8px;
+            background: var(--Grays-Gray-50, #F4F3F4);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            border-radius: 8px;
+            background: $twilight;
+
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: $black-12;
+        }
+
+        // scrollbar-css-end
+    }
+}

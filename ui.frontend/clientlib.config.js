@@ -163,8 +163,13 @@ const cliArray = [
   {name: 'treasurecontent' ,module:'treasure-content'},
   {name: 'Insurancekikitabheader' ,module:'navigationifl'},
   {name: 'planoptiondetails' ,module:'blogdetailscomponents'},
+  {name: 'cardWithDirections' ,module:'blogdetailscomponents'},
   {name: 'smartinvestplan' ,module:'blogdetailscomponents'},
   {name: 'treasurefeaturestories' ,module:'treasure-content'},
+  {name: 'bmichart' ,module:'why-choose-us'},
+
+  
+  {name: 'visualizeYourPlan', module:'blogdetailscomponents'},
 ]
 
 const libsArr = []
