@@ -169,7 +169,7 @@ const cliArray = [
   {name: 'bmichart' ,module:'why-choose-us'},
 
   
-  {name: 'visualizeYourPlan', module:'blogdetailscomponents'}
+  {name: 'visualizeYourPlan', module:'blogdetailscomponents'},
 ]
 
 const libsArr = []
