@@ -278,6 +278,13 @@
                 .calci-card{
                     width: calc((100% - 72px) / 4);
                 }
+                &.one-calci-cards{
+                    .calci-card{
+                        @include mobile{
+                            width: 100%;
+                        }
+                    }
+                }
             }
         }
     
