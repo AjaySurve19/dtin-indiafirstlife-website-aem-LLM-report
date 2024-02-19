@@ -89,7 +89,8 @@ const commonComponents = {
   Insurancekikitabheader: SOURCE_ROOT + '/clientlibs/navigationifl/Insurance-ki-kitab-header/main.ts',
   planoptiondetails: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/plan-option-details/main.ts',
   smartinvestplan: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/smart-invest-plan/main.ts',
-  treasurefeaturestories: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-featured-stories/main.ts'
+  treasurefeaturestories: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-featured-stories/main.ts',
+  bmichart: SOURCE_ROOT + '/clientlibs/bmicalculater/bmichart/main.ts',
 
 
 
