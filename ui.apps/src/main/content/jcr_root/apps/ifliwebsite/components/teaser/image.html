@@ -1,8 +1,7 @@
 <sly data-sly-template.image="${@ teaser}">
-    <div class="cmp-teaser__image">
+    <div class="cmp-teaser__image" data-sly-use.image="com.adobe.cq.wcm.core.components.models.Image">
         <div class="cmp-image">
-        <img class="cmp-image__image" src="${properties.fileReference}" alt="${properties.fileReference}"
-            title="${properties.fileReference}" />
+        <img class="cmp-image__image" src="${properties.fileReference}" alt="${image.alt || true}" title="${image.displayPopupTitle && image.title}" />
         </div>
     </div>
 </sly>
