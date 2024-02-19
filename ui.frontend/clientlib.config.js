@@ -163,6 +163,7 @@ const cliArray = [
   {name: 'Insurancekikitabheader' ,module:'navigationifl'},
   {name: 'planoptiondetails' ,module:'blogdetailscomponents'},
   {name: 'smartinvestplan' ,module:'blogdetailscomponents'},
+  {name: 'VisualizeyourPlan' ,module:'blogdetailscomponents'},
 ]
 
 const libsArr = []
