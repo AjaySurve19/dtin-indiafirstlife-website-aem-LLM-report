@@ -166,6 +166,9 @@ const cliArray = [
   {name: 'cardWithDirections' ,module:'blogdetailscomponents'},
   {name: 'smartinvestplan' ,module:'blogdetailscomponents'},
   {name: 'treasurefeaturestories' ,module:'treasure-content'},
+  {name: 'bmichart' ,module:'why-choose-us'},
+
+  
   {name: 'visualizeYourPlan', module:'blogdetailscomponents'},
 ]
 
