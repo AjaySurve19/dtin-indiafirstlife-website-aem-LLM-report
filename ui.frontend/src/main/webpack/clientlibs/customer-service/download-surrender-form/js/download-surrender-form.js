@@ -224,48 +224,35 @@ export function openThankyouPopup(){
 }
 
 /* Input cross icon funtionality */
-function crossIconFunctionalityEvents() {
-  var imgElement = document.querySelector('.right-icon-place');
-  var inputElement = document.querySelector('.policynm');
-  var inputMob = document.querySelector('.Mobilenm');
-  var mobinputImg = document.querySelector('.right-icon-img');
+function crossIconFunctionalityEvents(){
+  var crossIcons = document.querySelectorAll('.surrender-form-wrapper .cross-icon');
+  var inputFields = document.querySelectorAll('.surrender-form-wrapper .input_wrapper input');
 
-  /* policy number input cross icon functionality */
-  if (imgElement != null) {
-    imgElement.addEventListener('click', function (event) {
-      inputElement.value = '';
-      inputMob.value = '';
-      imgElement.style.display = "none";
+  if(crossIcons.length > 0){
+    crossIcons.forEach(function (eachCross) {
+      eachCross.addEventListener('click', function (event) {
+        var inputWrapper = event.target.closest('.input_wrapper');
+        inputWrapper.querySelector('input').value = '';
+        inputWrapper.querySelector('input').classList.remove('error-active');
+        inputWrapper.querySelector('.error-txt').innerText = '';
+        eachCross.style.display = "none";
+      });
     });
   }
-
-  if (inputElement) {
-    inputElement.addEventListener("input", function (event) {
-       /* Check if the input has a value */
-      if (inputElement.value.trim() !== '') {
-        imgElement.style.display = 'block'; /* Display the cross image */
-      } else {
-        imgElement.style.display = 'none'; /* Hide the cross image if input is empty */
-      }
+  
+  if(inputFields.length > 0){
+    inputFields.forEach(function (eachInput) {
+      eachInput.addEventListener('input', function (event) {
+        var crossIcon = event.target.closest('.input_wrapper').querySelector('.cross-icon'); 
+        if(crossIcon){
+          if (event.target.value.trim() !== '') {      /* Check if the input has a value */
+            crossIcon.style.display = 'block';  /* Display the cross image */
+          } else {
+            crossIcon.style.display = 'none';  /* Hide the cross image if input is empty */
+          }
+        }       
+      });
     });
-  }
-
-  /* mobile number input cross icon functionality */
-  if (mobinputImg != null) {
-    mobinputImg.addEventListener('click', function (event) {
-      inputMob.value = '';
-      mobinputImg.style.display = "none";
-    });
-  }
-
-  if (inputMob) {
-    inputMob.addEventListener("input", function (event) {      
-      if (inputMob.value.trim() !== '') {      /* Check if the input has a value */
-        mobinputImg.style.display = 'block';  /* Display the cross image */
-      } else {
-        mobinputImg.style.display = 'none';  /* Hide the cross image if input is empty */
-      }
-    });
-  }
+  } 
 
 }
