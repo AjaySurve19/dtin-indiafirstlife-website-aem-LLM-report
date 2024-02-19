@@ -16,7 +16,7 @@
     .ifl-title {
         .cmp-title__text {
             width: 85%;
-            margin-bottom: 0px;
+            // margin-bottom: 0px;
             color: $Aubergine;
             font-family: $gotham-pro;
             font-size: rem(32px);
@@ -75,7 +75,7 @@
 
             .slick-next {
                 position: absolute;
-                top: -28px;
+                top: -62px;
                 left: unset;
                 right: 20px;
                 z-index: 1;
@@ -96,7 +96,7 @@
 
             .slick-prev {
                 position: absolute;
-                top: -28px;
+                top: -62px;
                 left: unset;
                 right: 84px;
                 z-index: 1;
@@ -128,7 +128,7 @@
 
                 .slick-track {
                     display: flex;
-                    padding: 32px 0 0 0;
+                    // padding: 32px 0 0 0;
 
                     @include mobile {
                         padding-bottom: 16px;
@@ -268,6 +268,20 @@
                                 padding: 12px 24px;
                                 line-height: 16.24px;
                             }
+                        }
+                    }
+                }
+            }
+        }
+        &.dsk-four-card{
+            .cmp-container{
+                .calci-card{
+                    width: calc((100% - 72px) / 4);
+                }
+                &.one-calci-cards{
+                    .calci-card{
+                        @include mobile{
+                            width: 100%;
                         }
                     }
                 }

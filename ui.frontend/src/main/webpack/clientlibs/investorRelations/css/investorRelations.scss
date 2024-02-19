@@ -229,6 +229,9 @@
                     flex-shrink: 0;
                     border-radius: 8px;
                     background: var(--Brand-Dark-Blue-Dark-Blue-50, #F1F3FC);
+                    @include laptop{
+                        max-width: 295px;  
+                    }
 
                     @include mobile {
                         max-width: initial;
