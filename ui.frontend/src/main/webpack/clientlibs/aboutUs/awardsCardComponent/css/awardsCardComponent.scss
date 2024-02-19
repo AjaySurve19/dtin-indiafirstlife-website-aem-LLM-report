@@ -214,6 +214,26 @@
   }
 }
 
+
+.dropdown-component-wrapper {
+  .cmp-container {
+    margin-bottom: 83px;
+    display: grid;
+    grid-template-areas: 'b b a a'
+      'c c c c';
+
+    @include mobile {
+      display: grid;
+      grid-template-areas:
+        'a a'
+        'b b'
+        'c c ';
+      
+    }
+
+    .dropdownComponent {
+      grid-area: a;
+
       .years_dropdown_section {
         display: flex;
         // padding: 40px 0 0px;
@@ -224,9 +244,6 @@
         @include mobile() {
           padding: 24px 0 0px 0;
         }
-  @include mobile() {
-    // padding: 24px 0 0px 0;
-  }
 
         .year-dropdown {
           max-width: 379px;
