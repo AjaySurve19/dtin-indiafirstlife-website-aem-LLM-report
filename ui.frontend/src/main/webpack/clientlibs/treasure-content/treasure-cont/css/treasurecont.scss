@@ -4,7 +4,6 @@
 
 .treasure-content {
     padding: 54px 0px;
-    background: #302E2C;
 
     .treasure-content-container {
         .treasure-date {
@@ -20,7 +19,7 @@
         }
 
         .treasure-title {
-            color: #FFFFFF;
+            color: #221F20;
             font-family: $gotham-pro;
             font-size: rem(72px);
             font-weight: map-get($font-weights, medium);
@@ -39,14 +38,21 @@
 
             .lang-drop {
                 display: flex;
-                background: #FFFFFF;
                 // padding: 16px;
                 border-radius: 100px;
+                .dropdown_container {
+                    background-color: #19417A;
+                    .dropdown_wrap {
+                        .selectedText {
+                            color: #FFFFFF;
+                        }
+                    }
+                }
             }
 
             .down-share {
                 display: flex;
-                background: #FFFFFF;
+                background: #19417A;
                 padding: 16px;
                 border-radius: 100px;
             }
@@ -78,7 +84,7 @@
                 }
 
                 .author-name {
-                    color: #FFFFFF;
+                    color: #221F20;
                     font-weight: map-get($font-weights, medium);
                     font-family: $gotham-pro;
                     font-size: rem(20px);
@@ -92,12 +98,12 @@
 }
 
 .treasure-img-description {
-    background: #E3DACC;
     padding: 40px 0px;
 
     .custom-image-with-picture.image {
         text-align: center;
         margin-bottom: 80px;
+
         @include mobile {
             margin-bottom: 32px;
         }
@@ -237,6 +243,10 @@
             }
 
             .treasure-viewall {
+                @include mobile {
+                    display: none;
+                }
+
                 .cmp-button__text {
                     display: flex;
                     align-items: center;
@@ -246,6 +256,7 @@
                     font-size: rem(16px);
                     line-height: 18.56px;
                     color: #221F20;
+
 
                 }
 
@@ -262,9 +273,12 @@
         gap: 24px;
         flex-wrap: wrap;
         margin-bottom: 40px;
+
         @include mobile {
             gap: 32px;
             // margin-bottom: 32px;
+          
+            
         }
 
         .card {
@@ -302,11 +316,131 @@
             }
         }
     }
-
     .card-space {
         margin-bottom: 80px;
+
         @include mobile {
             margin-bottom: 32px;
         }
+    }
+    .hide-card {
+        @include mobile {
+            display: none;
+        }
+    }
+
+    .treasure-viewall-down {
+        display: none;
+
+        @include mobile {
+            display: block;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .cmp-button__text {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: map-get($font-weights, medium);
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            line-height: 18.56px;
+            color: #221F20;
+
+            &::after {
+                content: url("/content/dam/ifliwebsite/icons/blue-bg-arrow.svg");
+            }
+        }
+
+
+    }
+}
+
+
+//image card
+.favourite-Topic {
+    background: #F1F3FC;
+    padding: 40px;
+    border-radius: 24px;
+
+    .cmp-container {
+        display: flex;
+        flex-direction: column;
+        gap: 29px;
+
+        .title {
+            .cmp-title {
+                font-weight: map-get($font-weights, medium);
+                font-family: $gotham-pro;
+                font-size: rem(32px);
+                line-height: 35px;
+                @include mobile {
+                    font-size: rem(23px);
+                    line-height: 26px;
+                }
+            }
+        }
+
+        .fav-top-card {
+            .cmp-container {
+                display: flex;
+                flex-direction: row;
+
+                .slick-list {
+                    .slick-track {
+                        width: 100%;
+                        display: flex;
+                        gap: 24px;
+                        @include mobile {
+                            gap: 8px;
+                        }
+
+                        .teaser {
+                            .cmp-teaser {
+                                display: flex;
+                                flex-direction: column-reverse;
+                                gap: 13px;
+                                width: 100%;
+                                max-width: 282px;
+
+                                .cmp-teaser__content {
+                                    .cmp-teaser__title {
+                                        font-family: $gotham-pro;
+                                        font-size: rem(16px);
+                                        font-weight: map-get($font-weights, medium);
+                                        line-height: 19px;
+                                        letter-spacing: -0.20000000298023224px;
+                                        text-align: center;
+                                        @include mobile {
+                                            font-size: rem(10px);
+                                            line-height: 11px;
+                                        }
+                                    }
+                                }
+
+                                .cmp-teaser__image {
+                                    .cmp-image {
+                                        width: 100%;
+                                        height: 100%;
+
+                                        img {
+                                            max-width: 282px;
+                                            max-height: 282px;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                    }
+                }
+
+
+            }
+        }
+
+
     }
 }
