@@ -92,7 +92,7 @@ const commonComponents = {
   smartinvestplan: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/smart-invest-plan/main.ts',
   treasurefeaturestories: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-featured-stories/main.ts',
   bmichart: SOURCE_ROOT + '/clientlibs/bmicalculater/bmichart/main.ts',
-  visualizeYourPlan: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/visualize-your-plan/main.ts'
+  visualizeYourPlan: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/Visualize-your-Plan/main.ts'
 
 
 }
