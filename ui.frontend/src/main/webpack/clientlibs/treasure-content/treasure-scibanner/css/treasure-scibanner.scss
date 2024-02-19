@@ -1,0 +1,168 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.treaure-collect-banner {
+    .cmp-container {
+        .teaser-with-picture-tag {
+            .cmp-teaser {
+                display: flex;
+                flex-direction: column-reverse;
+                gap: 32px;
+                margin-bottom: 40px;
+
+                .cmp-teaser__picture-wrap {
+                    width: 100%;
+
+                    .cmp-teaser__picture {
+                        img {
+                            width: 100%;
+                            height: 100%;
+                            max-height: 442px;
+                        }
+                    }
+                }
+
+                .cmp-teaser__content {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 24px;
+
+                    .cmp-teaser__title {
+                        font-family: $gotham-pro;
+                        font-size: rem(32px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 35px;
+                    }
+
+                    .cmp-teaser__description {
+                        font-family: $gotham-pro;
+                        font-size: rem(18px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 24px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+
+.treasure-scibanner {
+    .cmp-container {
+        .box-container {
+            .cmp-container {
+                .teaser-with-picture-tag {
+                    .cmp-teaser {
+                        display: flex;
+                        @include mobile {
+                            flex-direction: column-reverse;
+                        }
+
+                        .cmp-teaser__content {
+                            flex-direction: column;
+                            align-items: center;
+                            padding: 24px 0px 0px 0px;
+                            gap: 35px;
+                            justify-content: center;
+                            display: flex;
+
+                            .cmp-teaser__title {
+                                font-family: $gotham-pro;
+                                font-size: rem(72px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 78px;
+                                color: #221F20;
+                            }
+
+                            .cmp-teaser__description {
+                                font-family: $gotham-pro;
+                                font-size: rem(18px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 24px;
+                                letter-spacing: 0px;
+                                text-align: left;
+                                color: #221F20;
+
+                            }
+
+                        }
+
+                        .cmp-teaser__picture-wrap {
+                            picture {
+                                width: 100%;
+                                height: 100%;
+
+                                img {
+                                    max-width: 712px;
+                                    max-height: 572px;
+                                }
+                            }
+                        }
+
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+
+.treasure-authored {
+    .cmp-container {
+        border-radius: 24px;
+        margin: 24px 0px;
+        .teaser {
+            .cmp-teaser {
+                display: flex;
+                gap: 24px;
+                align-items: center;
+                padding: 24px 16px;
+                @include mobile {   
+                    flex-direction: column;
+                }
+
+                .cmp-teaser__content {
+                    .cmp-teaser__title {
+                        font-family: $gotham-pro;
+                        font-size: rem(12px);
+                        font-weight: 400;
+                        line-height: 16px;
+                        letter-spacing: -0.10000000149011612px;
+                        text-align: left;
+                        text-decoration: underline;
+                        color: #1C2945;
+                        margin-bottom: 4px;
+
+                    }
+                    .cmp-teaser__description {
+                        font-family: Gotham Pro;
+                        font-size: rem(12px);
+                        font-weight: 400;
+                        line-height: 16px;
+                        letter-spacing: -0.10000000149011612px;
+                        text-align: left;
+                        color: #615D5F;
+                    }
+                }
+                .cmp-teaser__image {
+                    width: 46%;
+                    height: 100%;
+                    .cmp-image{
+                        text-align: end;
+                        @include mobile {
+                            text-align: center;
+                        }
+                        .cmp-image__image {
+                            height: 54px;
+                            width: 103px;
+                        }
+                    }
+        
+                }
+            }
+        }
+    }
+}
