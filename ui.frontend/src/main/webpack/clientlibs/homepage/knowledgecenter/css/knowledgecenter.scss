@@ -280,22 +280,27 @@
         }
       }
     }
-
-    .chip-text {
-      display: flex;
-      width: max-content;
-      padding: 8px;
-      align-items: center;
-      border-radius: 45px;
-      background: $kodama-white;
-      color: $honorable-blue;
-      font-size: rem(12px);
-      font-style: normal;
-      font-weight: map-get($font-weights, bold);
-      line-height: 16px;
-      letter-spacing: -0.1px;
-    }
-
+        .kldc-tagging {
+          display: flex;
+          column-gap: 16px;
+          row-gap: 8px;
+          flex-wrap: wrap;
+    
+          .chip-text {
+            display: flex;
+            width: max-content;
+            padding: 8px;
+            align-items: center;
+            border-radius: 45px;
+            background: $kodama-white;
+            color: $honorable-blue;
+            font-size: rem(12px);
+            font-style: normal;
+            font-weight: map-get($font-weights, bold);
+            line-height: 16px;
+            letter-spacing: -0.1px;
+          }
+        }
   }
 
   .adp-view {

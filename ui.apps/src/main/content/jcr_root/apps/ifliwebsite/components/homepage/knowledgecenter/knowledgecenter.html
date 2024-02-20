@@ -35,15 +35,17 @@
                                 specificpath=card.checkbox,pagepath=''}">
                                     <sly data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
                                         <div class="kldc-card">
-                                            <a  href="${dataListitem.pageurl}">
+                                            <a  href="${dataListitem.pageurl @ extension='html'}">
                                                 <div class="kldc-card-head">
                                                     <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
                                                         alt="blog-one">
                                                 </div>
                                                 <div class="kldc-card-body">
-                                                    <sly data-sly-list.tags="${dataListitem.blogtags}">
-                                                        <p class="chip-text">${tags}</p>
-                                                    </sly>
+                                                    <div class="kldc-tagging">
+                                                        <sly data-sly-list.tags="${dataListitem.blogtags}">
+                                                            <p class="chip-text">${tags}</p>
+                                                        </sly>
+                                                    </div>
                                                     <p class="kldc-card-title"> ${dataListitem.podcasttitle ||
                                                         dataListitem.blogtitle}</p>
                                                     <p class="views">${dataListitem.poddesc || dataListitem.authorName}
@@ -68,15 +70,17 @@
                                                 <sly
                                                     data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
                                                     <div class="kldc-card">
-                                                        <a href="${dataListitem.pageurl}" >
+                                                        <a href="${dataListitem.pageurl @ extension='html'}" >
                                                         <div class="kldc-card-head">
                                                             <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
                                                                 alt="blog-one">
                                                         </div>
                                                         <div class="kldc-card-body">
-                                                            <sly data-sly-list.tags="${dataListitem.blogtags}">
-                                                                <p class="chip-text">${tags}</p>
-                                                            </sly>
+                                                            <div class="kldc-tagging">
+                                                                <sly data-sly-list.tags="${dataListitem.blogtags}">
+                                                                    <p class="chip-text">${tags}</p>
+                                                                </sly>
+                                                            </div>
                                                             <p class="kldc-card-title"> ${dataListitem.podcasttitle
                                                                 ||
                                                                 dataListitem.blogtitle}</p>
