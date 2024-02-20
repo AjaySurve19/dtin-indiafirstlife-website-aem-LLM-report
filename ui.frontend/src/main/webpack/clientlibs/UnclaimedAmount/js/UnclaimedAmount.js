@@ -1,4 +1,4 @@
-import { callGetPolicyDetailsIdhApi } from './api'
+import { callTokenizationGetUnclaimAmountApi, callGetUnclaimAmountApi } from './api'
 import { renderPolicyDetails } from './render';
 import { isFormValid } from '../../navigationifl/header/js/validation'
 // calender-js-start
@@ -8,12 +8,12 @@ document.addEventListener('DOMContentLoaded', function () {
   loginButtonClickEvent();
 });
 
-function hidePolicyDetailsSection(){
+function hidePolicyDetailsSection() {
   document.querySelector('.unclaimed-amount-policy-container').classList.add('dsp-none');
 }
 
-//calender js functionality
-function calenderInitialization(){
+/* calender js functionality */
+function calenderInitialization() {
   var currentDate = new Date();
   if (document.querySelector('#cal-inp')) {
     var airDatepicker = new AirDatepicker('#cal-inp', {
@@ -52,9 +52,9 @@ function calenderInitialization(){
           done();
         }
       }, onSelect({ date, formattedDate, datepicker }) {
-        if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
-          document.querySelector(".calender-wrapper input").classList.remove("error-active");
-          document.querySelector(".calender-wrapper span").innerHTML = '';
+        if (document.querySelector(".ipdate-wrapper input").classList.contains("error-active")) {
+          document.querySelector(".ipdate-wrapper input").classList.remove("error-active");
+          document.querySelector(".ipdate-wrapper span").innerHTML = '';
         }
       },
       autoClose: true,
@@ -78,27 +78,36 @@ function calenderInitialization(){
 }
 
 /* Login Click */
-function loginButtonClickEvent(){
+function loginButtonClickEvent() {
   var loginButton = document.querySelector('.unclaimed-amount-container .unclaimed-amount-btn .unclaimed-cnt');
-  if(loginButton){
+  if (loginButton) {
     loginButton.addEventListener('click', function (event) {
       var form = $('.unclaimed-amount-container .unclm-form');
       var formvaldation = isFormValid(form);
-      if(formvaldation){
+
+      if (formvaldation) {
         let apiError = document.querySelector('.unclaimed-amount-container .getpolicydetails-error');
-        callGetPolicyDetailsIdhApi().then(function(resp) {
+
+        callTokenizationGetUnclaimAmountApi().then(function (access_token) {
+          return callGetUnclaimAmountApi(access_token);   
+        }).then(function (response) {
+          /* decrypt response body */
+          var responseJson = JSON.parse(aes.decrypt(secretKey, response));
+          renderPolicyDetails(responseJson);
+          /*  show policy details container */
           document.querySelector('.unclaimed-amount-policy-container').classList.remove('dsp-none');
-          apiError.style.display = 'none';
-          renderPolicyDetails(resp);
-        }).catch(function(error) {
-          if (error) {
-            document.querySelector('.unclaimed-amount-policy-container').classList.add('dsp-none');
+          apiError.style.display = 'none';    /* hide error */
+
+        }).catch(function (error) {
+          if (error) {            
+            document.querySelector('.unclaimed-amount-policy-container').classList.add('dsp-none');   /*  hide policy details container */
             apiError.textContent = error;
-            apiError.style.display = 'block';
+            apiError.style.display = 'block';     /* show error */
           }
         });
+
       }
-      
+
     });
   }
 }

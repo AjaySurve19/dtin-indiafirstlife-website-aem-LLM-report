@@ -1,7 +1,6 @@
-var policyDetailsRequest = {};
-/* getcustomerdetails request Start */
-export function generateGetPolicyDetailsIdhRequest() {
-    policyDetailsRequest = {};
+/* generateUnclaimAount request */
+export function generateUnclaimAmountRequest(){
+    var unclaimAmountJson = {};
     var inputFieldsWithDataAttributes = document.querySelectorAll('.unclm-form [data-key]');
 
     inputFieldsWithDataAttributes.forEach(function (input) {
@@ -10,15 +9,33 @@ export function generateGetPolicyDetailsIdhRequest() {
                 var dataKey = input.getAttribute('data-key');
                 if (input.value || input.innerText) {
                     var inputValue = input.value ? input.value : input.innerText;
-                    policyDetailsRequest[dataKey] = inputValue;
+                    if(inputValue){
+                        if(dataKey == 'dateOfBirth'){
+                            var date = changeDateFormate(inputValue);
+                            unclaimAmountJson[dataKey] = date;
+                        }else{
+                            unclaimAmountJson[dataKey] = inputValue;
+                        }                        
+                    }                     
                 }
             }
         }
 
     });
 
-    policyDetailsRequest.PolicyNumber = policyDetailsRequest.PolicyNumber ? policyDetailsRequest.PolicyNumber : "";
-    policyDetailsRequest.AppNo = policyDetailsRequest.AppNo ? policyDetailsRequest.AppNo : "";
+    unclaimAmountJson.policyNumber = unclaimAmountJson.policyNumber ? unclaimAmountJson.policyNumber : "";
+    unclaimAmountJson.dateOfBirth = unclaimAmountJson.dateOfBirth ? unclaimAmountJson.dateOfBirth : "";
 
-    return policyDetailsRequest;
+    /* encrypt request body */
+    var unclaimAmountRequest = aes.encrypt(secretKey, JSON.stringify(unclaimAmountJson));
+
+    return unclaimAmountRequest;
+    
+}
+
+function changeDateFormate(date){
+    var dateArr = date.split('/');
+    var rearrangedDate = dateArr[1] + '/' + dateArr[0] + '/' + dateArr[2];
+
+    return rearrangedDate;
 }
