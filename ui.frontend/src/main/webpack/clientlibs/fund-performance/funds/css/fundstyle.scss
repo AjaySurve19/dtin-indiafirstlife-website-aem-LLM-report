@@ -221,7 +221,11 @@
                     border-bottom: 1px solid #DEDCDD;
 
                     .limit-data {
+                        padding: 16px 24px;
                         display: none;
+                        @include mobile{
+                            padding: 16px;
+                        }
 
                         ul {
                             display: flex;
@@ -368,6 +372,7 @@
                     @include mobile {
                         padding: 16px;
                         flex-direction: column;
+                        gap: 30px;
                     }
 
                     .view-btn {
@@ -503,18 +508,18 @@
                 }
             }
 
-            .slick-track {
-                display: flex !important;
-                flex-direction: row !important;
-                flex-wrap: nowrap !important;
-                align-items: stretch !important;
-                padding-bottom: 2px;
-                margin: unset;
+            // .slick-track {
+            //     display: flex !important;
+            //     flex-direction: row !important;
+            //     flex-wrap: nowrap !important;
+            //     align-items: stretch !important;
+            //     padding-bottom: 2px;
+            //     margin: unset;
 
-                .slick-slide {
-                    height: auto !important;
-                }
-            }
+            //     .slick-slide {
+            //         height: auto !important;
+            //     }
+            // }
 
             .cards {
                 margin: 0 12px;
@@ -937,6 +942,9 @@
                             display: flex;
                             align-items: center;
                             gap: 12px;
+                            @include mobile{
+                                gap: 8px;
+                            }
 
                             &::after {
                                 content: url('/content/dam/ifliwebsite/icons/download.svg');
