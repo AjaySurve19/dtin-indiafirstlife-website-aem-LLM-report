@@ -2,7 +2,7 @@
 $('.fav-top-card >.cmp-container').slick({
     slidesToShow: 4,
     slidesToScroll: 1,
-    dots: true,
+    dots: false,
     infinite: false,
     arrows: true,
     responsive: [
