@@ -282,18 +282,33 @@
   }
 }
 
+
+.dropdown-component-wrapper {
+  .cmp-container {
+    margin-bottom: 88px;
+    display: grid;
+    grid-template-areas: 'b b a a'
+      'c c c c';
+
+    @include mobile {
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-areas:
+        'a a'
+        'b b'
+        'c c ';
+
+    }
+
+    .dropdownComponent {
+      grid-area: a;
+
       .years_dropdown_section {
         display: flex;
         // padding: 40px 0 0px;
         justify-content: space-between;
         align-items: flex-start;
         align-self: stretch;
-.years_dropdown_section {
-  display: flex;
-  // padding: 40px 0 0px;
-  justify-content: space-between;
-  align-items: flex-start;
-  align-self: stretch;
 
         @include mobile() {
           padding: 24px 0 0px 0;
