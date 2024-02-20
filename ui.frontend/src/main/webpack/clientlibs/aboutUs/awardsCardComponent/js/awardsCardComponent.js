@@ -1,20 +1,26 @@
 function awardsslick() {
-    $(".awards_card_container.award_card-slider .cmp-container").slick({
-        slidesToShow: 3,
-        slidesToScroll: 1,
-        infinite: false,
-        dots: false,
-        arrows: false,
-        responsive: [
-            {
-                breakpoint: 767,
-                settings: {
-                    slidesToShow: 1.25,
-                    dots: true
+    if ($(".awards_card_container.award_card-slider .cmp-container .cmp-teaser").length > 3) {
+        $(".awards_card_container.award_card-slider .cmp-container").slick({
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            infinite: false,
+            dots: true,
+            arrows: true,
+            responsive: [
+                {
+                    breakpoint: 767,
+                    settings: {
+                        slidesToShow: 1.25,
+                        dots: true
+                    }
                 }
-            }
-        ]
-    });
+            ]
+        });
+    } else { 
+        document.querySelectorAll(".awards_card_container.award_card-slider .cmp-container .cmp-teaser").forEach(item => { 
+            item.style.maxWidth='411px'
+        })
+    }
 }
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -86,7 +92,7 @@ function renderAwards(year) {
                     const itemsForYear = finalObject.data.awards_RecognitionIndiafirstLifeInsuranceList.itemsByYear[selectedyear];
                     itemsForYear.forEach(item => {
                         let awardImage="";
-                        if(item.hasOwnProperty("awardImage._path")){
+                        if(item.hasOwnProperty("awardImage")){
                             awardImage=item.awardImage._path
                         }
                         htmlstructure += '<div class="teaser">'

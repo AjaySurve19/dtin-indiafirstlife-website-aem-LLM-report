@@ -90,8 +90,10 @@ const commonComponents = {
   planoptiondetails: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/plan-option-details/main.ts',
   cardWithDirections: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/cards-with-direction/main.ts',
   smartinvestplan: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/smart-invest-plan/main.ts',
-  treasurefeaturestories: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-featured-stories/main.ts'
-
+  treasurefeaturestories: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-featured-stories/main.ts',
+  bmichart: SOURCE_ROOT + '/clientlibs/bmicalculater/bmichart/main.ts',
+  visualizeYourPlan: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/visualize-your-plans/main.ts',
+  treasurescibanner: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-scibanner/main.ts'
 
 
 }
