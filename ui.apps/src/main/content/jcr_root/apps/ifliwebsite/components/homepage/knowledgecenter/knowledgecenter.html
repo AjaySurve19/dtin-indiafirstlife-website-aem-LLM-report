@@ -1,154 +1,122 @@
 <sly data-sly-use.model="${'com.ifli.website.core.models.KnowledgeCenterModel'}">
-<div class="knowledgecenter-main">
-    <div class="knowledgecenter-heading">
-        <div class="kldc-lhs">
-            <p class="kldc-title">${model.text}</p>
-        </div>
-        <div class="kldc-rhs">
-            <div class="kldc-type">
+    <div class="knowledgecenter-main">
+        <div class="knowledgecenter-heading">
+            <div class="kldc-lhs">
+                <p class="kldc-title">${model.text}</p>
+            </div>
+            <div class="kldc-rhs">
+                <div class="kldc-type">
 
-                <sly data-sly-list.blog="${model.getKCOptions.KCOptionsList}">
-                    <span class="${blogList.index == 0 ? 'active' : ''} d-tabs" data-tab="tab${blogList.count}">${blog.blogtext}</span>
+                    <sly data-sly-list.blog="${model.getKCOptions.KCOptionsList}">
+                        <span class="${blogList.index == 0 ? 'active' : ''} d-tabs"
+                            data-tab="tab${blogList.count}">${blog.blogtext}</span>
+                    </sly>
+
+                </div>
+                <a class="adv-click" data-sly-attribute.href="${properties.viewallLink}">
+                    <div class="view-all" data-sly-test="${properties.viewall}">
+                        <p>${properties.viewall}</p>
+                        <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="left-arrow">
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="klc-body-main">
+            <!-- <sly data-sly-list.blog="${model.getKCOptions.KCOptionsList}"> -->
+
+            <sly data-sly-list.item="${resource.children}">
+                <sly data-sly-test="${item.name=='blogtypeMultifield'}">
+                    <sly data-sly-list.card="${item.children}">
+                        <div class="kldc-body ${cardList.index == 0 ? 'active' : ''}" id="tab${cardList.count}">
+                            <sly data-sly-test="${!card.checkbox}">
+                                <sly data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier=(card.identifier ? card.identifier : ((card.blogtext=='Blogs' ? 'Blogs' : (card.blogtext=='Podcasts' ? 'podcast' : 'Blogs')))),
+                                tags=card.cat_type,count=(card.count ? card.count : '3'),
+                                basepagepath=(card.basepagepath ? card.basepagepath : ((card.blogtext=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center/blog' : (card.blogtext=='Podcasts' ? '/content/ifliwebsite/in/en/podcast' : '/content/ifliwebsite/in/en/knowledge-center/blog')))),
+                                specificpath=card.checkbox,pagepath=''}">
+                                    <sly data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
+                                        <div class="kldc-card">
+                                            <a  href="${dataListitem.pageurl @ extension='html'}">
+                                                <div class="kldc-card-head">
+                                                    <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
+                                                        alt="blog-one">
+                                                </div>
+                                                <div class="kldc-card-body">
+                                                    <div class="kldc-tagging">
+                                                        <sly data-sly-list.tags="${dataListitem.blogtags}">
+                                                            <p class="chip-text">${tags}</p>
+                                                        </sly>
+                                                    </div>
+                                                    <p class="kldc-card-title"> ${dataListitem.podcasttitle ||
+                                                        dataListitem.blogtitle}</p>
+                                                    <p class="views">${dataListitem.poddesc || dataListitem.authorName}
+                                                        • ${dataListitem.podcastdate || dataListitem.blog_date} •
+                                                        ${dataListitem.viewcount} Views</p>
+                                                    <p class="kldc-card-desc">${dataListitem.blog_desc}</p>
+                                                    <!-- <a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read more</a> -->
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </sly>
+                                </sly>
+                            </sly>
+                            <sly data-sly-test="${card.checkbox}">
+                                <sly data-sly-list.item="${card.children}">
+                                    <sly data-sly-test="${item.name=='specificpath'}">
+                                        <sly data-sly-list.specificpath="${item.children}">
+                                            <sly data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier=(card.identifier ? card.identifier : ((card.blogtext=='Blogs' ? 'Blogs' : (card.blogtext=='Podcasts' ? 'podcast' : '')))),
+                                tags=card.cat_type,count=(card.count ? card.count : '3'),
+                                basepagepath=(card.basepagepath ? card.basepagepath : ((card.blogtext=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center/blog' : (card.blogtext=='Podcasts' ? '/content/ifliwebsite/in/en/podcast' : '')))),
+                                specificpath=card.checkbox,pagepath=specificpath.pagepath}">
+                                                <sly
+                                                    data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
+                                                    <div class="kldc-card">
+                                                        <a href="${dataListitem.pageurl @ extension='html'}" >
+                                                        <div class="kldc-card-head">
+                                                            <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
+                                                                alt="blog-one">
+                                                        </div>
+                                                        <div class="kldc-card-body">
+                                                            <div class="kldc-tagging">
+                                                                <sly data-sly-list.tags="${dataListitem.blogtags}">
+                                                                    <p class="chip-text">${tags}</p>
+                                                                </sly>
+                                                            </div>
+                                                            <p class="kldc-card-title"> ${dataListitem.podcasttitle
+                                                                ||
+                                                                dataListitem.blogtitle}</p>
+                                                            <p class="views">${dataListitem.poddesc ||
+                                                                dataListitem.authorName}
+                                                                • ${dataListitem.podcastdate ||
+                                                                dataListitem.blog_date} •
+                                                                ${dataListitem.viewcount} Views</p>
+                                                            <p class="kldc-card-desc">${dataListitem.blog_desc}</p>
+                                                            <!-- <a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read
+                                                                more</a> -->
+                                                        </div>
+                                                        </a>
+                                                    </div>
+                                                </sly>
+                                            </sly>
+                                        </sly>
+                                    </sly>
+                                </sly>
+                            </sly>
+                        </div>
+                    </sly>
                 </sly>
+            </sly>
+</sly>
+<!-- </sly> -->
 
-            </div>
-            <a class="adv-click" href="#">
-            <div class="view-all">
-                <p>View All</p>
-                <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="left-arrow">
-            </div>
-        </a>
-        </div>
-    </div>
-    <div class="klc-body-main">
-        <div class="kldc-body active" id="tab1">
-            <div class="kldc-card">
-                <div class="kldc-card-head">
-                   <img src="/content/dam/ifliwebsite/blogs-assest/Blog1.jpg" alt="blog-one">
-                </div>
-                <div class="kldc-card-body">
-                    <p class="chip-text">Investment</p>
-                   <p class="kldc-card-title">Stay Protected When Life Takes an Unexpected Turn</p>
-                   <p class="views">IndiaFirst Life • 22 Aug 2023 • 397 Views</p>
-                   <p class="kldc-card-desc">Term life insurance offers coverage for a specified period (term), providing a death benefit if the insured passes away during the term.</p>
-                   <a href="#" class="kldc-rdm-btn">Read more</a>
-                </div>
-            </div>
-            <div class="kldc-card">
-                <div class="kldc-card-head">
-                   <img src="/content/dam/ifliwebsite/blogs-assest/Blog2.jpg" alt="blog-one">
-                </div>
-                <div class="kldc-card-body">
-                    <p class="chip-text">Savings</p>
-                   <p class="kldc-card-title">Stay Protected When Life Takes an Unexpected Turn</p>
-                   <p class="views">IndiaFirst Life • 22 Aug 2023 • 397 Views</p>
-                   <p class="kldc-card-desc">Term life insurance offers coverage for a specified period (term), providing a death benefit if the insured passes away during the term.</p>
-                   <a href="#" class="kldc-rdm-btn">Read more</a>
-                </div>
-            </div>
-            <div class="kldc-card">
-                <div class="kldc-card-head">
-                   <img src="/content/dam/ifliwebsite/blogs-assest/Blog3.jpg" alt="blog-one">
-                </div>
-                <div class="kldc-card-body">
-                    <p class="chip-text">Savings</p>
-                   <p class="kldc-card-title">Stay Protected When Life Takes an Unexpected Turn</p>
-                   <p class="views">IndiaFirst Life • 22 Aug 2023 • 397 Views</p>
-                   <p class="kldc-card-desc">Term life insurance offers coverage for a specified period (term), providing a death benefit if the insured passes away during the term.</p>
-                   <a href="#" class="kldc-rdm-btn">Read more</a>
-                </div>
-            </div>
-           
-        </div>
+</sly>
+</div>
 
-        <div class="kldc-body" id="tab2">
-            <div class="kldc-card">
-                <div class="kldc-card-head">
-                   <img src="/content/dam/ifliwebsite/blogs-assest/Blog1.jpg" alt="blog-one">
-                </div>
-                <div class="kldc-card-body">
-                    <p class="chip-text">Investment</p>
-                   <p class="kldc-card-title">Stay Protected When Life Takes an Unexpected Turn</p>
-                   <p class="views">IndiaFirst Life • 22 Aug 2023 • 397 Views</p>
-                   <p class="kldc-card-desc">Term life insurance offers coverage for a specified period (term), providing a death benefit if the insured passes away during the term.</p>
-                   <a href="#" class="kldc-rdm-btn">Read more</a>
-                </div>
-            </div>
-            <div class="kldc-card">
-                <div class="kldc-card-head">
-                   <img src="/content/dam/ifliwebsite/blogs-assest/Blog2.jpg" alt="blog-one">
-                </div>
-                <div class="kldc-card-body">
-                    <p class="chip-text">Savings</p>
-                   <p class="kldc-card-title">Stay Protected When Life Takes an Unexpected Turn</p>
-                   <p class="views">IndiaFirst Life • 22 Aug 2023 • 397 Views</p>
-                   <p class="kldc-card-desc">Term life insurance offers coverage for a specified period (term), providing a death benefit if the insured passes away during the term.</p>
-                   <a href="#" class="kldc-rdm-btn">Read more</a>
-                </div>
-            </div>
-            <div class="kldc-card">
-                <div class="kldc-card-head">
-                   <img src="/content/dam/ifliwebsite/blogs-assest/Blog3.jpg" alt="blog-one">
-                </div>
-                <div class="kldc-card-body">
-                    <p class="chip-text">Savings</p>
-                   <p class="kldc-card-title">Stay Protected When Life Takes an Unexpected Turn</p>
-                   <p class="views">IndiaFirst Life • 22 Aug 2023 • 397 Views</p>
-                   <p class="kldc-card-desc">Term life insurance offers coverage for a specified period (term), providing a death benefit if the insured passes away during the term.</p>
-                   <a href="#" class="kldc-rdm-btn">Read more</a>
-                </div>
-            </div>
-           
-        </div>
-
-        <div class="kldc-body" id="tab3">
-            <div class="kldc-card">
-                <div class="kldc-card-head">
-                   <img src="/content/dam/ifliwebsite/blogs-assest/Blog1.jpg" alt="blog-one">
-                </div>
-                <div class="kldc-card-body">
-                    <p class="chip-text">Investment</p>
-                   <p class="kldc-card-title">Stay Protected When Life Takes an Unexpected Turn</p>
-                   <p class="views">IndiaFirst Life • 22 Aug 2023 • 397 Views</p>
-                   <p class="kldc-card-desc">Term life insurance offers coverage for a specified period (term), providing a death benefit if the insured passes away during the term.</p>
-                   <a href="#" class="kldc-rdm-btn">Read more</a>
-                </div>
-            </div>
-            <div class="kldc-card">
-                <div class="kldc-card-head">
-                   <img src="/content/dam/ifliwebsite/blogs-assest/Blog2.jpg" alt="blog-one">
-                </div>
-                <div class="kldc-card-body">
-                    <p class="chip-text">Savings</p>
-                   <p class="kldc-card-title">Stay Protected When Life Takes an Unexpected Turn</p>
-                   <p class="views">IndiaFirst Life • 22 Aug 2023 • 397 Views</p>
-                   <p class="kldc-card-desc">Term life insurance offers coverage for a specified period (term), providing a death benefit if the insured passes away during the term.</p>
-                   <a href="#" class="kldc-rdm-btn">Read more</a>
-                </div>
-            </div>
-            <div class="kldc-card">
-                <div class="kldc-card-head">
-                   <img src="/content/dam/ifliwebsite/blogs-assest/Blog3.jpg" alt="blog-one">
-                </div>
-                <div class="kldc-card-body">
-                    <p class="chip-text">Savings</p>
-                   <p class="kldc-card-title">Stay Protected When Life Takes an Unexpected Turn</p>
-                   <p class="views">IndiaFirst Life • 22 Aug 2023 • 397 Views</p>
-                   <p class="kldc-card-desc">Term life insurance offers coverage for a specified period (term), providing a death benefit if the insured passes away during the term.</p>
-                   <a href="#" class="kldc-rdm-btn">Read more</a>
-                </div>
-            </div>
-           
-        </div>
-    </div>
-    
-    <div class="adp-view">
-      <a class="#" class="adv-click" href="#">
-        <div class="adp-view-body">
-            <p>View All</p>
+<div class="adp-view">
+    <a class="adv-click" data-sly-attribute.href="${properties.viewallLink}">
+        <div class="adp-view-body" data-sly-test="${properties.viewall}">
+            <p>${properties.viewall}</p>
             <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="left-arrow">
         </div>
     </a>
 </div>
 </div>
-</sly>
