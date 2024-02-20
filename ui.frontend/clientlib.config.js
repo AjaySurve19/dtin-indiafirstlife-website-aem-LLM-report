@@ -168,6 +168,7 @@ const cliArray = [
   {name: 'treasurefeaturestories' ,module:'treasure-content'},
   {name: 'bmichart' ,module:'why-choose-us'},
   {name: 'treasurescibanner' ,module:'treasure-content'},
+  {name: 'loanAgainstPolicy' , module:'loan-against-policy'},
 
   
   {name: 'visualizeYourPlan', module:'blogdetailscomponents'},
