@@ -11,33 +11,6 @@ document.addEventListener('DOMContentLoaded', function () {
 function hidePolicyDetailsSection(){
   document.querySelector('.unclaimed-amount-policy-container').classList.add('dsp-none');
 }
-// calender - js2 - end;
-/* Login Click */
-function loginButtonClickEvent(){
-  var loginButton = document.querySelector('.unclaimed-amount-container .unclaimed-amount-btn .unclaimed-cnt');
-  if(loginButton){
-    loginButton.addEventListener('click', function (event) {
-      var form = $('.unclaimed-amount-container .unclm-form');
-      var formvaldation = isFormValid(form);
-      if(formvaldation){
-        let apiError = document.querySelector('.unclaimed-amount-container .getpolicydetails-error');
-        callGetPolicyDetailsIdhApi().then(function(resp) {
-          document.querySelector('.unclaimed-amount-policy-container').classList.remove('dsp-none');
-          apiError.style.display = 'none';
-          renderPolicyDetails(resp);
-        }).catch(function(error) {
-          if (error) {
-            document.querySelector('.unclaimed-amount-policy-container').classList.add('dsp-none');
-            apiError.textContent = error;
-            apiError.style.display = 'block';
-          }
-        });
-      }
-      
-    });
-  }
-}
-
 
 //calender js functionality
 function calenderInitialization(){
@@ -103,3 +76,30 @@ function calenderInitialization(){
     airDatepicker.init();
   }
 }
+
+/* Login Click */
+function loginButtonClickEvent(){
+  var loginButton = document.querySelector('.unclaimed-amount-container .unclaimed-amount-btn .unclaimed-cnt');
+  if(loginButton){
+    loginButton.addEventListener('click', function (event) {
+      var form = $('.unclaimed-amount-container .unclm-form');
+      var formvaldation = isFormValid(form);
+      if(formvaldation){
+        let apiError = document.querySelector('.unclaimed-amount-container .getpolicydetails-error');
+        callGetPolicyDetailsIdhApi().then(function(resp) {
+          document.querySelector('.unclaimed-amount-policy-container').classList.remove('dsp-none');
+          apiError.style.display = 'none';
+          renderPolicyDetails(resp);
+        }).catch(function(error) {
+          if (error) {
+            document.querySelector('.unclaimed-amount-policy-container').classList.add('dsp-none');
+            apiError.textContent = error;
+            apiError.style.display = 'block';
+          }
+        });
+      }
+      
+    });
+  }
+}
+

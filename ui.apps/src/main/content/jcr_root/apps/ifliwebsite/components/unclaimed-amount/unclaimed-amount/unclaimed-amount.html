@@ -33,8 +33,8 @@
                     <!-- <input class="add-input date-pick" type="date" autocomplete="off" placeholder="30/12/2023"
                         value="2023-06-01" min="2001-04-01" max="2090-12-30" required=""> -->
                         <input class="add-input bg-trans" id="cal-inp" type="text" placeholder="DD/MM/YYYY" data-validation="notEmpty"
-                        data-key="${model.calenderdatakey}" readonly>
-                        
+                        data-key="${properties.dateDatakey}" data-validation="${properties.dateValidation}" readonly>
+                        <span class="error-txt"></span>
                 </div>
                 <p class="input-error "></p>
             </div>
@@ -50,7 +50,7 @@
             <div class="unclaimed-cnt" data-sly-test="${properties.pan}">
                 <label class="add-label" for="pan">${properties.pan}</label>
                 <div class="add-control">
-                    <input class="add-input" id="pan" type="text" autocomplete="off" placeholder="${properties.panplace}">
+                    <input data-key="${properties.pandatakey}" data-validation="${properties.panValidation}" class="add-input" id="pan" type="text" autocomplete="off" placeholder="${properties.panplace}">
                     <span class="error-txt"></span>
                 </div>
             </div>
