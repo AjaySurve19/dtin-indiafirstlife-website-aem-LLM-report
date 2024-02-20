@@ -15,22 +15,44 @@
             justify-content: flex-end;
         }
         .pmjjby-banner-left {
+            max-width: 737px;
+            width: 100%;
+            max-height: 756px;
+            height: 100%;
+          
+
             &.custom-image-with-picture {
                 .cmp-image{
+                   .cmp-image__picture{
+                    img{
+                        max-width: 737px;
+                        width: 100%;
+                        max-height: 756px;
+                        height: 100%;
+                    }
+                   }
             
                 }
             } 
         }    
         .pmjjby-banner-right{
             display: flex;
-            align-items: center;
+            // align-items: center;
+            justify-content: end;
+            max-width: 519px;
+            width: 100%;
+          
             @include mobile{
+                max-width: unset;
+                width: 100%;
                 padding:0 16px;
                 padding-bottom: 24px;
             }
             .cmp-container{
                 display: flex;
                 flex-direction: column;
+                width: 100%;
+              
                 @include mobile{
                     width: 100%;
                 }
@@ -85,6 +107,8 @@
                                     align-items: flex-start;
                                     gap: 8px;
                                     flex: 1 0 0;
+                                    width: 100%;
+
             
                                     @include mobile {
                                         width: 100%;
@@ -99,17 +123,69 @@
                                         line-height: 19.6px;
                                         letter-spacing: -0.2px;
                                     }
-            
-                                    .input_wrap {
+                                    .dropdown_container{
                                         display: flex;
                                         height: 44px;
-                                        padding: 10px 12px;
+                                        padding: 14px 16px;
                                         align-items: center;
                                         gap: 8px;
                                         align-self: stretch;
                                         border-radius: 8px;
                                         border: 1px solid #DEDCDD;
                                         justify-content: space-between;
+
+                                        .dropdown_wrap{
+
+                                            .selectedText{
+
+                                            }
+                                            .dropdown-content{
+                                                li{
+                                                    padding: 14px 16px;
+                                                    width: 100%;
+                                                    border-radius: 8px;
+
+                                                    a{
+                                                        color: var(--Grays-Black, #221F20);
+                                                        font-family: "Gotham Pro";
+                                                        font-size: rem(14px);
+                                                        line-height: 16.24px;
+                                                        letter-spacing: -0.2px;
+                                                        font-weight: map-get($font-weights, regular);
+
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    .calender-wrapper{
+                                        padding: 14px 16px;
+                                        border-radius: 8px;
+                                        border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                                        background: var(--Grays-White, #FFF);
+                                        width: 100%;
+                                        position: relative;
+                                        .calender-input{
+                                            width: 100%;
+                                            background: transparent;
+                                            position: relative;
+                                            z-index: 1;
+                                            
+
+                                        }
+                                        &::after{
+                                            content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+                                            position: absolute;
+                                            right: 3%;
+                                            top: 10px;
+                                            height: 24px;
+                                            width: 24px;
+
+                                        }
+                                    }
+            
+                                    .input_wrap {
+                                      
             
                                         .code_wrap{
                                             display: flex;
