@@ -278,13 +278,14 @@
                             }
 
                             .slick-dots {
+                                bottom: -21px; 
                                 li {
                                     background: #FFEFE4;
                                     border-radius: 50%;
                                     height: 10px;
                                     width: 10px;
 
-                                }
+                                } 
 
                                 li.slick-active {
                                     background: #F3792B;
