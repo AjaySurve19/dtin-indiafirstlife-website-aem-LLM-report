@@ -48,7 +48,7 @@ if (window.matchMedia("(max-width: 767px)").matches) {
   }
   if (window.matchMedia("(max-width: 767px)").matches) {
     // Viewport is less or equal to 700 pixels wide
-    $(".fund-cards").slick({
+    $(".fundslick-mob").slick({
         slidesToShow: 3,
         slidesToScroll: 1,
         infinite: false,

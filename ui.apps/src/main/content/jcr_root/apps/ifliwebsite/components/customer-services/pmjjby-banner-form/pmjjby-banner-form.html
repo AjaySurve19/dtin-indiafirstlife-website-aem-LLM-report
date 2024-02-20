@@ -1,62 +1,102 @@
 <div class="pmjjby-banner-form">
-    <div class="left_side_wrapper">  
+    <div class="left_side_wrapper">
         <div class="left_side_inputs">
             <div class="left_side_inputs_wrap">
                 <div class="input_wrapper">
-                    <label for="searchInput" class="input_label">Product Name</label>
-                    <div class="input_wrap">
+                    <label for="searchInput" class="input_label">${properties.productlabel}</label>
+                    <!-- <div class="input_wrap">
                         <input type="text" placeholder="Enter Product Name">
                         <img src="/content/dam/ifliwebsite/customer-service/icons/blue-down-arrow.svg" alt="dropdown-icon"
                             class="dropdown-icon">
+                    </div> -->
+
+                    <div class="dropdown_container">
+                        <div class="dropdown_wrap">
+                            <sly data-sly-list.variable="${resource.listChildren}">
+                                <sly data-sly-test="${variable.name == 'productmulti'}">
+                                    <sly data-sly-list.variableone="${variable.children}">
+                                        <p class="selectedText">${variableone.proddropdownlabel}</p>
+                                        <ul class="dropdown-content tarck-basistype dsp-none">
+                                            <li><a>${variableone.proddropdownvalue}</a></li>
+
+                                        </ul>
+                                    </sly>
+                                </sly>
+                            </sly>
+                        </div>
                     </div>
                 </div>
             </div>
             <div class="left_side_inputs_wrap">
                 <div class="input_wrapper">
                     <label for="searchInput" class="input_label">Financial Year</label>
-                    <div class="input_wrap">
+                    <!-- <div class="input_wrap">
                         <input type="text" placeholder="Select Financial Year">
-                        <img src="/content/dam/ifliwebsite/customer-service/icons/blue-down-arrow.svg" alt="dropdown-icon"
-                            class="dropdown-icon">
+                        <img src="/content/dam/ifliwebsite/customer-service/icons/blue-down-arrow.svg"
+                            alt="dropdown-icon" class="dropdown-icon">
+                    </div> -->
+                    <div class="dropdown_container">
+                        <div class="dropdown_wrap">
+                            <p class="selectedText">Policy Numbers</p>
+                            <ul class="dropdown-content tarck-basistype dsp-none">
+                                <li><a>Track Basis*</a></li>
+                                <li><a>Policy Numbers</a></li>
+                            </ul>
+                        </div>
                     </div>
+
                 </div>
             </div>
             <div class="left_side_inputs_wrap">
                 <div class="input_wrapper">
                     <label for="searchInput" class="input_label">Date of Birth</label>
-                    <div class="input_wrap">
+                    <!-- <div class="input_wrap">
                         <input type="text" placeholder="DD/MM/YY">
                         <img src="/content/dam/ifliwebsite/customer-service/icons/calender.svg" alt="calender-icon"
                             class="calender-icon">
+                    </div> -->
+                    <div class="calender-wrapper">
+                        <input class="calender-input" id="cal-inp" type="text" placeholder="DD/MM/YYYY"
+                            data-validation="notEmpty" data-key="dob" readonly="">
+                        <!-- <span class="error-txt"></span> -->
                     </div>
                 </div>
             </div>
             <div class="left_side_inputs_wrap">
                 <div class="input_wrapper">
                     <label for="searchInput" class="input_label">Number Type</label>
-                    <div class="input_wrap">
+                    <!-- <div class="input_wrap">
                         <input type="text" placeholder="Registered A/C No.">
-                        <img src="/content/dam/ifliwebsite/customer-service/icons/blue-down-arrow.svg" alt="dropdown-icon"
-                            class="dropdown-icon">
+                        <img src="/content/dam/ifliwebsite/customer-service/icons/blue-down-arrow.svg"
+                            alt="dropdown-icon" class="dropdown-icon">
+                    </div> -->
+                    <div class="dropdown_container">
+                        <div class="dropdown_wrap">
+                            <p class="selectedText">Policy Numbers</p>
+                            <ul class="dropdown-content tarck-basistype dsp-none">
+                                <li><a>Track Basis*</a></li>
+                                <li><a>Policy Numbers</a></li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
                 <div class="input_wrapper">
                     <label for="searchInput" class="input_label">Registered A/C No.</label>
-                    <div class="input_wrap">
+                    <!-- <div class="input_wrap">
                         <input type="text" placeholder="Enter Number">
+                    </div> -->
+                    <div class="dropdown_container">
+                        <div class="dropdown_wrap">
+                            <p class="selectedText">Policy Numbers</p>
+                            <ul class="dropdown-content tarck-basistype dsp-none">
+                                <li><a>Track Basis*</a></li>
+                                <li><a>Policy Numbers</a></li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
             <button class="download-buttn"><Span>Download</Span></button>
-        </div> 
-    </div>  
+        </div>
+    </div>
 </div>
-
-
-
-
-
-
-
-
-
