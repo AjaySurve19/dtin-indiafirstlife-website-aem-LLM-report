@@ -81,13 +81,16 @@
         cursor: pointer;
         background-color: $un-blue;
         border: 0.5px solid #A1CBF1;
-        ;
+        
 
         @include mobile {
           letter-spacing: -0.2px;
           width: 100%;
         }
       }
+      // .tabs{
+      //   displa;
+      // }
 
       .active {
         background-color: $ephren-blue;
@@ -135,7 +138,9 @@
     // max-height: 446px;
     display: flex;
     column-gap: 24px;
+    display: none;
     // margin-bottom: 24px;
+    
     .slick-list {
       @include tab{
         margin: 0 -8px;
@@ -150,6 +155,9 @@
         }
       }
     }
+  }
+  .active{
+    display: flex;
   }
 
   // .slick-list.draggable {

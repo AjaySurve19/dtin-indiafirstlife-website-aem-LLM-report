@@ -102,6 +102,7 @@
                                 }
                             }
                         }
+
                         /* h4 {
                             color: var(--Grays-Black, #221F20);
                             font-family: $gotham-pro;
@@ -163,7 +164,7 @@
                                     .policynm {
                                         width: 100%;
                                         padding: 10px 12px;
-                                        color: var(--Grays-Gray-500, #898587);
+                                        color: var(--Grays-Black, #221F20);
                                         font-family: $gotham-pro;
                                         font-size: rem(14px);
                                         font-weight: map-get($font-weights, medium);
@@ -175,14 +176,16 @@
                                         background: transparent;
                                         z-index: 1;
                                     }
-                                    .right-icon-place{
+
+                                    .right-icon-place {
                                         position: absolute;
                                         right: 2%;
                                         top: 10px;
                                         display: none;
                                         z-index: 1;
                                     }
-                                    .right-icon-img{
+
+                                    .right-icon-img {
                                         position: absolute;
                                         right: 2%;
                                         top: 10px;
@@ -191,24 +194,27 @@
 
 
                                     }
-                                    span{
+
+                                    span {
                                         position: absolute;
                                         top: 45px;
                                     }
 
                                 }
-                               
+
                                 .calender-wrapper {
 
                                     cursor: pointer;
-                                    &::after{                                  
-                                    content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");                                   display: block;
-                                    height: 24px;
-                                    width: 24px;
-                                    right: 3%;
-                                    margin-left: 8px;
-                                    position: absolute;
-                                    cursor: pointer;
+
+                                    &::after {
+                                        content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+                                        display: block;
+                                        height: 24px;
+                                        width: 24px;
+                                        right: 3%;
+                                        margin-left: 8px;
+                                        position: absolute;
+                                        cursor: pointer;
                                     }
 
                                 }
@@ -235,7 +241,15 @@
                                     height: 40px;
                                 }
                             }
+                        }
 
+                        ::-ms-input-placeholder {
+                            /* Edge 12-18 */
+                            color: var(--Grays-Gray-500, #898587);
+                        }
+
+                        ::placeholder {
+                            color: var(--Grays-Gray-500, #898587);
                         }
                     }
                 }
@@ -412,7 +426,8 @@
                     }
 
                     .otp-inputs {
-                        width: 62px;
+                        width: 100%;
+                        max-width: 62px;
                         height: 46px;
                         display: flex;
                         border-radius: 8px;
@@ -552,9 +567,9 @@
                 line-height: 24px;
                 gap: 5px;
 
-                @include mobile {
-                    display: none;
-                }
+                // @include mobile {
+                //     display: none;
+                // }
 
                 a {
                     color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);

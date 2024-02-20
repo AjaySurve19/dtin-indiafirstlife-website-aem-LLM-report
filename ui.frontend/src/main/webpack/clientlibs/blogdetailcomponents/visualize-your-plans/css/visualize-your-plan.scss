@@ -42,8 +42,8 @@
             padding: 32px 24px;
 
             @include tab {
-                max-width: 1233px;
-                overflow-x: scroll;
+                // max-width: 1233px;
+                // overflow-x: scroll;
             }
 
             @include mobile {
@@ -79,6 +79,12 @@
                 }
 
                 .visualize-your-plan-tab-container {
+                    @include mobile{
+                        max-width: 1233px;
+                        overflow-x: scroll;
+                        padding-bottom: 32px;
+                    }
+                   
                     >.cmp-container {
                         display: flex;
                         flex-direction: column;

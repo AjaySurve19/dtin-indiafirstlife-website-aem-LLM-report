@@ -330,6 +330,8 @@
                         object-fit: cover;
                         height: 340px;
                         min-height: 100%;
+                        position: relative;
+                        z-index: -1;
 
                         @include mobile {
                             border-top-left-radius: 0px;
