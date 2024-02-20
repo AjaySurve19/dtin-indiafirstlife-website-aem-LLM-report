@@ -67,6 +67,16 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="Label for date field"
                                                 name="./date"/>
+                                            <datedatakey
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Datakey for date field"
+                                                name="./dateDatakey"/>
+                                            <datevalidation
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Validation for date field"
+                                                name="./dateValidation"/>
                                             <policy
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -77,6 +87,21 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="Placeholder for policy field"
                                                 name="./policyplace"/>
+                                            <policymaxlength
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Max Length for policy field"
+                                                name="./policyMaxLength"/>
+                                            <policyvalidation
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Validation for policy field"
+                                                name="./policyValidation"/>
+                                            <policydatakey
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Datakey for policy field"
+                                                name="./policyDatakey"/>
                                             <pan
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -87,6 +112,16 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="Placeholder for PAN Card field"
                                                 name="./panplace"/>
+                                            <pandatakey
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Datakey for PAN Card field"
+                                                name="./panDatakey"/>
+                                            <panvalidation
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Validation for PAN Card field"
+                                                name="./panValidation"/>
                                             <borrow
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
