@@ -70,6 +70,10 @@
                             display: flex;
                             justify-content: flex-start;
                             align-items: flex-start;
+                            @include mobile {
+                                overflow-x: scroll;
+                                width: 364px;
+                            }
 
                             .cmp-tabs__tab {
                                 display: flex;
