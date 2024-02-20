@@ -89,7 +89,7 @@
                 }
 
                 .slick-slide {
-                    height: auto;
+                    height: auto !important;
                     min-height: inherit;
                     margin: 0 12px;
                     width: 100%;
@@ -105,7 +105,7 @@
         }
         .cards-with-direction-teaser {
             display: flex;
-            align-items: center;
+            // align-items: center;
 
             &.even-class {
                 &::after {
@@ -113,6 +113,11 @@
                     margin: 0 24px;
                     width: 95px;
                     height: 36px;
+                    display: flex;
+                    align-self: center;
+                    @include tab{
+                        display: none;
+                    }
                     @include mobile{
                         display: none;
                     }
@@ -125,6 +130,11 @@
                     margin: 0 24px;
                     width: 95px;
                     height: 36px;
+                    display: flex;
+                    align-self: center;
+                    @include tab{
+                        display: none;
+                    }
                     @include mobile{
                         display: none;
                     }
@@ -148,6 +158,7 @@
                 max-width: 331px; 
                 width: 100%;
                 min-width: 331px;
+                justify-content: flex-end;
                 @include mobile{
                     max-width: none ;
                 }
