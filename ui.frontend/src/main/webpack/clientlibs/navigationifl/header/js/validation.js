@@ -227,6 +227,9 @@ function policyNoValidation(event) {
     var currentValue = _obj.value;
     var fvc = _obj.fvc;
 
+     // Remove non-numeric characters from the input value 
+    var numericValue = currentValue.replaceAll(/[^0-9]/g, '').replaceAll(/(\..*?)\..*/g, '$1');
+    event.currentTarget.value = numericValue;
     var pattern = /^[0-9]{8,}$/;
     if (currentValue !== "" && currentValue != undefined) {
         if (currentValue.length != 8) {

@@ -1,0 +1,245 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.cards-with-direction-cont {
+    .ifl-title {
+        .cmp-title__text {
+            width: 85%;
+            margin-bottom: 0px;
+            color: $Aubergine;
+            font-family: $gotham-pro;
+            font-size: rem(32px);
+            font-weight: map-get($font-weights, medium);
+            line-height: 34.56px;
+            @include tab {
+                width: 75%;
+            }
+
+            @include mobile {
+                font-size: 24px;
+                width: 100%;
+                margin-bottom: 32px;
+                line-height: 25.92px;
+            }
+        }
+    }
+    .cmp-container {
+        display: flex;
+        .slick-next {
+            position: absolute;
+            top: -28px;
+            left: unset;
+            right: 20px;
+            z-index: 1;
+
+            &::before {
+                content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
+                display: block;
+                height: 40px;
+                width: 40px;
+                opacity: 1;
+            }
+
+            &.slick-disabled::before {
+                cursor: auto;
+                opacity: 0.25;
+            }
+        }
+
+        .slick-prev {
+            position: absolute;
+            top: -28px;
+            left: unset;
+            right: 84px;
+            z-index: 1;
+
+            &::before {
+                content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
+                display: block;
+                height: 40px;
+                width: 40px;
+                opacity: 1;
+            }
+
+            &.slick-disabled {
+                cursor: auto;
+
+                &::before {
+                    opacity: 0.25;
+                }
+            }
+        }
+
+        .slick-list {
+            margin: 0 -12px;
+
+            @include mobile {
+                margin: 0 -4px;
+                margin-right: -16px;
+            }
+
+            .slick-track {
+                display: flex;
+                padding: 24px 0 0 0;
+
+                @include mobile {
+                    padding-bottom: 16px;
+                    // padding-top: 0;
+                }
+
+                .slick-slide {
+                    height: auto !important;
+                    min-height: inherit;
+                    margin: 0 12px;
+                    width: 100%;
+
+                    @include mobile {
+                        margin: 0 16px 0 0;
+                        width: 100%;
+                        // max-width: 226px;
+                        // min-height: 378px;
+                    }
+                }
+            }
+        }
+        .cards-with-direction-teaser {
+            display: flex;
+            // align-items: center;
+
+            &.even-class {
+                &::after {
+                    content: url("/content/dam/ifliwebsite/icons/arrow-pointer.svg");
+                    margin: 0 24px;
+                    width: 95px;
+                    height: 36px;
+                    display: flex;
+                    align-self: center;
+                    @include tab{
+                        display: none;
+                    }
+                    @include mobile{
+                        display: none;
+                    }
+                }
+            }
+
+            &.odd-class {
+                &::after {
+                    content: url("/content/dam/ifliwebsite/icons/arror-pointer-down.svg");
+                    margin: 0 24px;
+                    width: 95px;
+                    height: 36px;
+                    display: flex;
+                    align-self: center;
+                    @include tab{
+                        display: none;
+                    }
+                    @include mobile{
+                        display: none;
+                    }
+                }
+            }
+
+            &:last-child{
+                &::after {
+                    content: '';
+                    padding: 0 24px;
+                }
+            }
+            .cmp-teaser {
+                display: flex;
+                flex-direction: column-reverse;
+                padding: 32px;
+                gap: 16px;
+                border-radius: 24px;
+                border: 0.4px solid #B3B0B1;
+                background: #FFF;
+                max-width: 331px; 
+                width: 100%;
+                min-width: 331px;
+                justify-content: flex-end;
+                @include mobile{
+                    max-width: none ;
+                }
+
+                .cmp-teaser__content {
+                    .cmp-teaser__pretitle {
+                        color: #221F20;
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 18.56px;
+                        /* 18.56px */
+                        letter-spacing: -0.2px;
+                        margin-bottom: 16px;
+                    }
+
+                    .cmp-teaser__title {
+                        color: #4D4B4C;
+                        font-family: "Gotham Pro";
+                        font-size: 14px;
+                        font-weight: 400;
+                        line-height: 19.6px;
+                        /* 19.6px */
+                        letter-spacing: -0.2px;
+                    }
+                }
+
+                .cmp-teaser__image {
+                    .cmp-image {
+                        .cmp-image__image {
+                            height: 40px;
+                            width: 40px;
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+    .slick-slider{
+        .slick-list{
+            .slick-track{
+                .slick-slide{
+                    width: auto !important;
+                    margin: 0;
+                    @include mobile{
+                        margin: 0 12px 0 0 ;
+                    }
+                }
+            }
+        }
+    }
+}
+.slick-dots {
+    bottom: -6px;
+
+    li.slick-active button:before {
+        background: #F26522;
+        height: 10px;
+        width: 10px;
+        content: "";
+
+    }
+
+    li {
+        width: 10px;
+        height: 10px;
+
+        button {
+            height: 0px;
+            width: 0px;
+
+            &:before {
+                background: #D0D0D0;
+                border-radius: 50%;
+                content: "";
+                width: 8px;
+                height: 8px;
+            }
+        }
+
+
+    }
+}

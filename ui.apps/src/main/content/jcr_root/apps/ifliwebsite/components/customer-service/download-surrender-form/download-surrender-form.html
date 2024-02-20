@@ -25,9 +25,9 @@
             <div class="main-form-wrapper">
                 <label for="policyInput-1" class="policylabel">${properties.policyLabel}</label>
                 <div class="input_wrapper">
-                    <input type="text" class="policynm " placeholder="${properties.policyPlaceholder}" maxlength="10"
+                    <input type="text" class="policynm " placeholder="${properties.policyPlaceholder}" maxlength="8"
                         data-validation="${properties.policyDatavalidation}" data-key="${properties.policyDatakey}">
-                    <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place">
+                    <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place cross-icon">
                     <span class="error-txt"></span>
                 </div>
             </div>
@@ -44,7 +44,7 @@
                 <div class="input_wrapper img-input">
                     <input type="text" class="Mobilenm policynm" data-validation="${properties.mobileDatavalidation}" data-key="${properties.mobileDatakey}" placeholder="${properties.mobilePlaceholder}" maxlength="10"
                         data-validation="mobileNo">
-                        <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-img">
+                        <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-img cross-icon">
                     <span class="error-txt"></span>
                 </div>
             </div>
@@ -68,12 +68,12 @@
             <div class="otp-validation">
                 <p>Enter OTP</p>
                 <div class="otp-input-wrapper input_wrapper" data-validation="otpValidation">
-                    <input type="text" placeholder="1" class="otp-inputs" maxlength="1">
-                    <input type="text" placeholder="2" class="otp-inputs" maxlength="1">
-                    <input type="text" placeholder="3" class="otp-inputs" maxlength="1">
-                    <input type="text" placeholder="4" class="otp-inputs" maxlength="1">
-                    <input type="text" placeholder="5" class="otp-inputs" maxlength="1">
-                    <input type="text" placeholder="6" class="otp-inputs" maxlength="1">
+                    <input type="text" class="otp-inputs" maxlength="1">
+                    <input type="text" class="otp-inputs" maxlength="1">
+                    <input type="text" class="otp-inputs" maxlength="1">
+                    <input type="text" class="otp-inputs" maxlength="1">
+                    <input type="text" class="otp-inputs" maxlength="1">
+                    <input type="text" class="otp-inputs" maxlength="1">
                 </div>
                 <span class="error-txt error-pop api-error"></span>
                 <div class="error-pop-mob dsp-none">OTP will expire in <span>60 sec</span>. Did not receive OTP? <a
