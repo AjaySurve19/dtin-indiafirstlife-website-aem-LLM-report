@@ -1,7 +1,7 @@
 import { apipdfDetail } from "./api";
 import { downloadPdfAnalytics } from "./analytics";
 import { downloadPdfFilterAnalytics } from "./analytics";
-var pdfdetails;
+var pdfdetails={};
 var staticcards;
 var analyticsFlag=false;
 document.addEventListener('DOMContentLoaded', function () {
@@ -9,10 +9,10 @@ document.addEventListener('DOMContentLoaded', function () {
     apipdfDetail();
 });
 
-export function renderddropdown(resp) {
-    pdfdetails = resp;
+export function renderddropdown(resp,path) {
+    pdfdetails[path] = resp;
 
-    document.querySelectorAll(".invester-relation .medi-addr[data-dropdown-key]").forEach(function (drop) {
+    document.querySelectorAll("[data-sectionpathname='"+path+"'].invester-relation .medi-addr[data-dropdown-key]").forEach(function (drop) {
         let dropitem = drop.getAttribute("data-dropdown-key").trim();
 
         const currentFolderNamesArray = resp.responseJson.map(function (item) {
@@ -20,7 +20,7 @@ export function renderddropdown(resp) {
         });
         sortRenderdropdown(currentFolderNamesArray,drop);
         drop.querySelector(".dropdown_wep .dropdown-contnt").addEventListener("click", function (event) {
-            rendercards(event, dropitem);
+            rendercards(event, dropitem,path);
         });
     });
     document.querySelectorAll(".invester-relation .medi-addr[data-click]").forEach(function(element){
@@ -41,10 +41,10 @@ export function renderddropdown(resp) {
 
 
 /**Render HTML dropdown and compare dropdown and render cards */
-function rendercards(event, dropitem) {
-    document.querySelector(".invester-relation .Annual-Report").innerHTML = '';
-    let cards = pdfdetails.responseJson;
-    let dropdown = document.querySelectorAll(".invester-relation .medi-addr[data-dropdown-key]");
+function rendercards(event, dropitem,path) {
+    document.querySelector("[data-sectionpathname='"+path+"'].invester-relation .Annual-Report").innerHTML = '';
+    let cards = pdfdetails[path].responseJson;
+    let dropdown = document.querySelectorAll("[data-sectionpathname='"+path+"'].invester-relation .medi-addr[data-dropdown-key]");
     if (dropdown.length == 1) {
         for (let i = 0; i < cards.length; i++) {
             let currentdrop = event.target.querySelector("a");
@@ -54,7 +54,7 @@ function rendercards(event, dropitem) {
                 currentdrop = event.target.querySelector("a").innerHTML;
             }
             if (currentdrop.toLowerCase().trim().toLowerCase().replaceAll(" ","-") == cards[i][event.target.closest(".medi-addr").getAttribute("data-dropdown-key").trim()]) {
-                rendercardsHTML(cards[i]);
+                rendercardsHTML(cards[i],path);
             }
         }
     } else {
@@ -65,7 +65,7 @@ function rendercards(event, dropitem) {
             let currentFolder = [];
             cards.map(function (item) {
                 if (item[selectedtarget] == event.target.closest(".dropdown-contnt").parentElement.querySelector("p").innerHTML.toLowerCase().replaceAll(" ","-")) {
-                    currentFolder.push(item[nextelement]);
+                    currentFolder.push(item[nextelement.trim()]);
                 }
             });
             cards.sort((a, b) => {
@@ -76,37 +76,37 @@ function rendercards(event, dropitem) {
             event.target.closest(".medi-addr").nextElementSibling .querySelector(".selectedTex").innerHTML = event.target.closest(".medi-addr").nextElementSibling.querySelector(".add-label").innerHTML;
             sortRenderdropdown(currentFolder, event.target.closest(".medi-addr").nextElementSibling);
             for (let i = 0; i < cards.length; i++) {
-                let currentdrop = event.target.querySelector("a");
+                let currentdrop = event.target.closest("a");
                 if (currentdrop == null) {
                     currentdrop = event.target.innerHTML;
                 } else {
-                    currentdrop = event.target.querySelector("a").innerHTML;
+                    currentdrop = event.target.closest("a").innerHTML;
                 }
                 if (currentdrop.toLowerCase().trim().toLowerCase().replaceAll(" ","-") == cards[i][event.target.closest(".medi-addr").getAttribute("data-dropdown-key").trim()]) {
-                    rendercardsHTML(cards[i]);
+                    rendercardsHTML(cards[i],path);
                 }
             }
             
             event.target.closest(".medi-addr").nextElementSibling.querySelector(".dropdown_wep .dropdown-contnt").addEventListener("click", function (event) {
-                rendercards(event, dropitem);
+                rendercards(event, dropitem,path);
             });
         } else {
             for (let i = 0; i < cards.length; i++) {
-                let currentdrop = event.target.querySelector("a");
+                let currentdrop = event.target.closest("a")==null?event.target.querySelector("a").innerHTML:event.target.closest("a").innerHTM;
                 if (currentdrop == null) {
                     currentdrop = event.target.innerHTML;
                 } else {
-                    currentdrop = event.target.querySelector("a").innerHTML;
+                    currentdrop = event.target.closest("a")==null?event.target.querySelector("a").innerHTML:event.target.closest("a").innerHTML;
                 }
                 if (currentdrop.toLowerCase().trim().replaceAll(" ","-") == cards[i][event.target.closest(".medi-addr").getAttribute("data-dropdown-key").trim()]
                     && event.target.closest(".medi-addr").previousElementSibling.querySelector(".selectedTex").innerHTML.toLowerCase().trim().replaceAll(" ","-") ==
                     cards[i][event.target.closest(".medi-addr").previousElementSibling.getAttribute("data-dropdown-key").toLowerCase().trim().replaceAll(" ","-")]) {
-                    rendercardsHTML(cards[i]);
+                    rendercardsHTML(cards[i],path);
                 }
             }
          }
     }
-    document.querySelector(".invester-relation .Annual-Report").innerHTML += staticcards;
+    document.querySelector("[data-sectionpathname='"+path+"'].invester-relation .Annual-Report").innerHTML += staticcards;
     document.querySelectorAll(".invester-relation .Annual-Report .Report-card").forEach(function(element){
         element.addEventListener("click",function(event){
             downloadPdfAnalytics(event);
@@ -121,8 +121,8 @@ function rendercards(event, dropitem) {
     });
 }
 /**Render All Cards */
-export function renderAllcards(resp) { 
-    document.querySelector(".invester-relation .Annual-Report").innerHTML = '';
+export function renderAllcards(resp,path) { 
+    document.querySelector("[data-sectionpathname='"+path+"'].invester-relation .Annual-Report").innerHTML = '';
     let cards = resp.responseJson;
     cards.sort((a, b) => {
         const headingA = a.heading || ""; // Default to an empty string if "heading" is undefined
@@ -130,9 +130,9 @@ export function renderAllcards(resp) {
         return headingA.localeCompare(headingB);
     })
     for (let i = 0; i < cards.length; i++) { 
-        rendercardsHTML(cards[i]);
+        rendercardsHTML(cards[i],path);
     }
-    document.querySelector(".invester-relation .Annual-Report").innerHTML += staticcards;
+    document.querySelector("[data-sectionpathname='"+path+"'].invester-relation .Annual-Report").innerHTML += staticcards;
     document.querySelectorAll(".invester-relation .Annual-Report .Report-card").forEach(function(element){
         element.addEventListener("click",function(event){
             downloadPdfAnalytics(event);
@@ -140,7 +140,7 @@ export function renderAllcards(resp) {
     });
 }
 /*Cards HTML*/ 
-export function rendercardsHTML(card) {
+export function rendercardsHTML(card,path) {
     let cardsinnerHTML = '';
     cardsinnerHTML = '<a href="' + card.url + '.coredownload.inline.pdf" class="Report-card" target="_blank">'
     cardsinnerHTML += '<div class="Report-par">'
@@ -150,7 +150,7 @@ export function rendercardsHTML(card) {
     cardsinnerHTML += '<img src="/content/dam/ifliwebsite/icons/investor-relation-icons.svg" alt="invester-rel">'
     cardsinnerHTML += '</div>'
     cardsinnerHTML += '</a>';
-    document.querySelector(".invester-relation .Annual-Report").innerHTML += cardsinnerHTML
+    document.querySelector("[data-sectionpathname='"+path+"'].invester-relation .Annual-Report").innerHTML += cardsinnerHTML
 }
 
 /**Get Unquiue values for Dropdown */
