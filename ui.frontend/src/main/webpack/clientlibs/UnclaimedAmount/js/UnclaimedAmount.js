@@ -2,23 +2,9 @@ import { callGetPolicyDetailsIdhApi } from './api'
 import { renderPolicyDetails } from './render';
 import { isFormValid } from '../../navigationifl/header/js/validation'
 // calender-js-start
-const dateControl = document.querySelector('input[type="date"]');
-dateControl.value = "2023-06-01";
-console.log(dateControl.value); // prints "2023-06-01"
-console.log(dateControl.valueAsNumber);
-
-// calender-js-end
-
-function displayDatePickerIfBrowserDoesNotSupportDateType() {
-  var datePicker = document.querySelector(".date-pick");
-  if (datePicker && datePicker.type !== "date") {
-    $(".date-pick").datepicker();
-  }
-}
-
 document.addEventListener('DOMContentLoaded', function () {
+  calenderInitialization();
   hidePolicyDetailsSection();
-  displayDatePickerIfBrowserDoesNotSupportDateType();
   loginButtonClickEvent();
 });
 
@@ -50,5 +36,70 @@ function loginButtonClickEvent(){
       
     });
   }
-  
+}
+
+
+//calender js functionality
+function calenderInitialization(){
+  var currentDate = new Date();
+  if (document.querySelector('#cal-inp')) {
+    var airDatepicker = new AirDatepicker('#cal-inp', {
+      position({ $datepicker, $target, $pointer, done }) {
+        let popper = Popper.createPopper($target, $datepicker, {
+          placement: 'bottom',
+          modifiers: [
+            {
+              name: 'flip',
+              options: {
+                // fallbackPlacements: ['top', 'bottom'],
+                padding: {
+                  top: 10
+                },
+                'z-index': 200
+              }
+            },
+            {
+              name: 'offset',
+              options: {
+                offset: [0, 10]
+              }
+            },
+            {
+              name: 'arrow',
+              options: {
+                element: $pointer
+              }
+            }
+          ]
+        })
+
+
+        return function completeHide() {
+          popper.destroy();
+          done();
+        }
+      }, onSelect({ date, formattedDate, datepicker }) {
+        if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
+          document.querySelector(".calender-wrapper input").classList.remove("error-active");
+          document.querySelector(".calender-wrapper span").innerHTML = '';
+        }
+      },
+      autoClose: true,
+      // buttons: ['today', 'clear'],
+      locale: {
+        days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+        months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        // today: 'Today',
+        // clear: 'Clear',
+        dateFormat: 'dd/MM/yyyy',
+        timeFormat: 'hh:mm aa',
+        firstDay: 0
+      },
+      maxDate: currentDate,
+    });
+    airDatepicker.init();
+  }
 }
