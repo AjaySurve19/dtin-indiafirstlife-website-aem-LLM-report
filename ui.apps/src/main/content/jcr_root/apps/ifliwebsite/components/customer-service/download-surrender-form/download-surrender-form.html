@@ -61,12 +61,12 @@
     <div class="otp-popup form-popup">
         <div class="mobile-wrap dsp-none"><span></span></div>
         <div class="otp-heading">
-            <h6>Verify OTP code</h6>
-            <p>A 6 digit code sent to your Mobile Number <span class="otp-mobile-number">+91 98802 15501</span> <a href="#">edit</a></p>
+            <h6>${properties.verifyotp}</h6>
+            <p>${properties.textdigit}<span class="otp-mobile-number">+91 98802 15501</span> <a href="#">edit</a></p>
         </div>
         <div class="sur-frm-wrps">
             <div class="otp-validation">
-                <p>Enter OTP</p>
+                <p>${properties.enterotp}</p>
                 <div class="otp-input-wrapper input_wrapper" data-validation="otpValidation">
                     <input type="text" class="otp-inputs" maxlength="1">
                     <input type="text" class="otp-inputs" maxlength="1">
@@ -76,16 +76,16 @@
                     <input type="text" class="otp-inputs" maxlength="1">
                 </div>
                 <span class="error-txt error-pop api-error"></span>
-                <div class="error-pop-mob dsp-none">OTP will expire in <span>60 sec</span>. Did not receive OTP? <a
+                <div class="error-pop-mob dsp-none">${properties.otpexpire}<span>60 sec</span>. Did not receive OTP? <a
                         href="#">Resend</a></div>
             </div>
             <div class="otp-btn">
-                <button class=" cancel-btn dsp-none">Cancel</button>
-                <button class="verify-btn " id="openPopupBtn">Verify OTP</button>
+                <button class=" cancel-btn dsp-none">${properties.cancelbtn}</button>
+                <button class="verify-btn " id="openPopupBtn">${properties.verifyotpbtn}</button>
                 <!-- <button class="verify-btn" id="verify-otp-btn">Verify OPT</button> -->
 
             </div>
-            <p class="face-issues">Facing issues with signing in? <a href="#">Click here</a></p>
+            <p class="face-issues">${properties.faceingissue}<a href="${properties.clicklink}">${properties.clickhere}</a></p>
         </div>
     </div>
 </div>
@@ -93,13 +93,13 @@
 <div class="thnku-popup" id="popupreg">
     <div class="Succes-popup reg-Succes">
         <div class="close-pop">
-            <img class="close-btn" id="closePopupBtn" src="/content/dam/ifliwebsite/icons/discard-black.svg"
+            <img class="close-btn" id="closePopupBtn" src="${properties.thnkupopimg}"
                 alt="closebtn">
         </div>
         <div class="regist-text">
-            <h5>Registration Successful</h5>
-            <p>Registration Application No is <span>28490284</span></p>
-            <p>We have received your claim application. Let our team review and help you!</p>
+            <h5>${properties.registrationsuccess}</h5>
+            <p>${properties.registrationappli}<span>${properties.registrationNum}</span></p>
+            <p>${properties.applictiontext}</p>
         </div>
     </div>
 </div>

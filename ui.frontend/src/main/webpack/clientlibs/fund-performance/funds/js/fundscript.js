@@ -48,7 +48,7 @@ if (window.matchMedia("(max-width: 767px)").matches) {
   }
   if (window.matchMedia("(max-width: 767px)").matches) {
     // Viewport is less or equal to 700 pixels wide
-    $(".fund-cards").slick({
+    $(".fundslick-mob").slick({
         slidesToShow: 3,
         slidesToScroll: 1,
         infinite: false,
@@ -218,4 +218,19 @@ $(document).ready(function() {
   });
   
 
+
+  // js to show and hide details of cards
+  $(".cards .return-btn").click(function () {
+    var card = $(this).closest('.cards'); // Find the closest parent with the class 'cards'
+    var limitData = card.find('.limit-data');
+    var detailedData = card.find('.detailed-data');
+  
+    if (limitData.hasClass('active')) {
+      limitData.removeClass('active');
+      detailedData.addClass('active');
+    } else if (detailedData.hasClass('active')) {
+      detailedData.removeClass('active');
+      limitData.addClass('active');
+    }
+  });
 

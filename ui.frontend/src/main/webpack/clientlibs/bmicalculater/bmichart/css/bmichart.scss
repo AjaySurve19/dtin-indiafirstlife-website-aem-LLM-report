@@ -37,7 +37,7 @@
 
                     @include mobile {
                         display: none;
-                        
+
                     }
                 }
             }
@@ -67,24 +67,29 @@
         }
 
         .bmi-table {
-            overflow-x: scroll;
-            @include mobile{
+            max-width: 1280px;
+            width: 100%;
+
+            @include mobile {
+                max-width: unset;
+                overflow-x: scroll;
                 margin-right: -16px;
             }
+
             .cmp-text {
                 margin-top: 32px;
                 width: 100%;
                 margin-bottom: 48px;
 
                 table {
-                  width: 100%;
-                  border-radius: 8px;
-                  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                    width: 100%;
+                    border-radius: 8px;
+                    border: 1px solid var(--Grays-Gray-100, #DEDCDD);
 
                     tbody {
                         tr {
                             th {
-                               width: 16.7%;
+                                width: 16.7%;
                                 height: 50px;
                                 color: var(--Grays-Black, #221F20);
                                 font-family: $gotham-pro;
@@ -102,25 +107,30 @@
                                 padding: 12px 16px;
                                 width: 16.7%;
                                 height: 50px;
-                                &:nth-child(2) { /* Targeting the second column */
-                                    background-color: #003E61; /* Setting background color to blue */
-                                    color: white; /* Optionally, changing text color for better contrast */
+
+                                &:nth-child(2) {
+                                    background-color: #003E61;
+                                    color: white;
                                 }
-                                &:nth-child(3) { /* Targeting the second column */
-                                    background-color:#44AC53; /* Setting background color to blue */
-                                    color: white; /* Optionally, changing text color for better contrast */
+
+                                &:nth-child(3) {
+                                    background-color: #44AC53;
+                                    color: white;
                                 }
-                                &:nth-child(4) { /* Targeting the second column */
-                                    background-color:#FFB952; /* Setting background color to blue */
-                                    color: white; /* Optionally, changing text color for better contrast */
+
+                                &:nth-child(4) {
+                                    background-color: #FFB952;
+                                    color: white;
                                 }
-                                &:nth-child(5) { /* Targeting the second column */
-                                    background-color:#F26E10; /* Setting background color to blue */
-                                    color: white; /* Optionally, changing text color for better contrast */
+
+                                &:nth-child(5) {
+                                    background-color: #F26E10;
+                                    color: white;
                                 }
-                                &:nth-child(6) { /* Targeting the second column */
-                                    background-color:#DA3832; /* Setting background color to blue */
-                                    color: white; /* Optionally, changing text color for better contrast */
+
+                                &:nth-child(6) {
+                                    background-color: #DA3832;
+                                    color: white;
                                 }
 
 
@@ -129,25 +139,48 @@
                         }
                     }
                 }
-             
+
             }
 
         }
-        .bmiimage{
-            overflow-x: scroll;
-            width: auto;
-            @include mobile{
-                margin-right: -16px;
-            }
-            .cmp-image{
+
+        .bmiimage {
+
+         
+
+            // max-width: 1280px;
+            // width: 100%;
+            @include mobile {
+               
+               
                 
-             margin-top: 48px;
-              @include mobile{
-                margin-top: 32px;
-              }
-              .cmp-image__image{
-                width: unset;
-              }
+                margin-right: -16px;
+                margin-bottom: 32px;
+            }
+
+            .cmp-image {
+
+                margin-top: 48px;
+
+
+                @include mobile {
+                    margin-top: 32px;
+                    overflow: auto;
+                }
+
+                .cmp-image__image {
+                        max-width: 1280px;
+                        width: 100%;
+
+
+                    @include mobile {
+                        max-width: unset;
+                        width: 1280px;
+                        margin-bottom: 32px;
+                       
+                       
+                    }
+                }
             }
 
         }

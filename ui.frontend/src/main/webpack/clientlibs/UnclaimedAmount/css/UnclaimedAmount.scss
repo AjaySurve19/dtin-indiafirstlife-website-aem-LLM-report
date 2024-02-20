@@ -251,10 +251,13 @@
                                     }
 
                                     .add-control {
-                                        border-radius: 8px;
+                                        /* border-radius: 8px;
                                         border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-                                        background: var(--Grays-White, #FFF);
+                                        background: var(--Grays-White, #FFF); */
                                         width: 100%;
+                                        position: relative;
+
+                                     
 
                                         input[type=date] {
                                             font-weight: map-get($font-weights, medium);
@@ -276,6 +279,30 @@
                                             letter-spacing: -0.2px;
                                             border-radius: 8px;
                                             height: 44px;
+                                            border-radius: 8px;
+                                            border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                                            background: var(--Grays-White, #FFF);
+                                        }
+                                    }
+                                    .ipdate-wrapper{
+                                        position: relative;
+                                        background: transparent;
+                                        cursor: pointer;
+                                        &::after {
+                                            content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+                                            display: block;
+                                            height: 24px;
+                                            width: 24px;
+                                            right: 3%;
+                                           
+                                            position: absolute;
+                                            cursor: pointer;
+                                            top: 10px;
+                                            z-index: -1;
+                                        }
+                                        .bg-trans{
+                                            background: transparent;
+                                            cursor: pointer;
                                         }
                                     }
 

@@ -44,7 +44,7 @@ var options = {
     }
   ],
   chart: {
-      height: 500,
+      height: 368,
       type: 'line',
       stacked: false,
       toolbar: {

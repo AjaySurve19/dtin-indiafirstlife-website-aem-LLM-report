@@ -26,7 +26,9 @@
         gap: 16px;
         border-radius: 48px;
         background: #edf4fd;
-
+        position: sticky;
+        top: 111px;
+        z-index: 14;
 
         @include mobile() {
           display: flex;
@@ -252,7 +254,9 @@
         padding: 8px 0 8px 0;
         flex-wrap: wrap;
         list-style: none;
-
+        position: unset;
+        top: unset;
+        z-index: unset;
         @include mobile {
           padding: 24px 0 8px;
           border-bottom: 1px solid #DEDCDD;
@@ -285,7 +289,13 @@
             border-radius: 8px 8px 1px 1px;
             border-bottom: 3px solid orange;
             padding: 17px 24px 16px 24px;
+            &::before {
+              content: "";
+              width: unset;
+              height: unset;
+              background-image: url("/content/dam/ifliwebsite/icons/right-tab-arrow.png");
 
+            }
             @include mobile {
               padding: 20px 16px;
 

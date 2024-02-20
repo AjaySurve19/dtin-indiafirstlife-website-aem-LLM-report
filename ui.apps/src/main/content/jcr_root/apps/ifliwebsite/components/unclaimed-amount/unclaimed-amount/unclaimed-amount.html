@@ -29,9 +29,12 @@
             </div>
             <div class="unclaimed-cnt" data-sly-test="${properties.date}">
                 <label class="add-label img-icn" for="date">${properties.date} <img class="label-img" src="/content/dam/ifliwebsite/icons/conjtion-icon.svg"> </label>
-                <div class="add-control">
-                    <input class="add-input date-pick" type="date" autocomplete="off" placeholder="30/12/2023"
-                        value="2023-06-01" min="2001-04-01" max="2090-12-30" required="">
+                <div class="add-control ipdate-wrapper">
+                    <!-- <input class="add-input date-pick" type="date" autocomplete="off" placeholder="30/12/2023"
+                        value="2023-06-01" min="2001-04-01" max="2090-12-30" required=""> -->
+                        <input class="add-input bg-trans" id="cal-inp" type="text" placeholder="DD/MM/YYYY" data-validation="notEmpty"
+                        data-key="${properties.dateDatakey}" data-validation="${properties.dateValidation}" readonly>
+                        <span class="error-txt"></span>
                 </div>
                 <p class="input-error "></p>
             </div>
@@ -40,14 +43,14 @@
             <div class="unclaimed-cnt" data-sly-test="${properties.policy}">
                 <label class="add-label" for="policy">${properties.policy}</label>
                 <div class="add-control">
-                    <input class="add-input" type="text" id="policy" autocomplete="off" placeholder="${properties.policyplace}" >
+                    <input data-key="${properties.policyDatakey}" class="add-input" data-validation="${properties.policyValidation}" type="text" id="policy" autocomplete="off" maxlength="${properties.policyMaxLength}" placeholder="${properties.policyplace}" >
                     <span class="error-txt"></span>
                 </div>
             </div>
             <div class="unclaimed-cnt" data-sly-test="${properties.pan}">
                 <label class="add-label" for="pan">${properties.pan}</label>
                 <div class="add-control">
-                    <input class="add-input" id="pan" type="text" autocomplete="off" placeholder="${properties.panplace}">
+                    <input data-key="${properties.panDatakey}" data-validation="${properties.panValidation}" class="add-input" id="pan" type="text" autocomplete="off" placeholder="${properties.panplace}">
                     <span class="error-txt"></span>
                 </div>
             </div>
@@ -65,5 +68,7 @@
         <div class="unclaimed-amount-btn" data-sly-test="${properties.cta}">
             <a  class="unclaimed-cnt">${properties.cta}</a>
         </div>
+
+        <span class="error-txt getpolicydetails-error"></span>
     </form>
 </div>
