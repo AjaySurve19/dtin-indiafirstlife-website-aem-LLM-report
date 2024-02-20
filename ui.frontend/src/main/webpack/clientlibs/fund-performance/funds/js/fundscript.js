@@ -219,3 +219,18 @@ $(document).ready(function() {
   
 
 
+  // js to show and hide details of cards
+  $(".cards .return-btn").click(function () {
+    var card = $(this).closest('.cards'); // Find the closest parent with the class 'cards'
+    var limitData = card.find('.limit-data');
+    var detailedData = card.find('.detailed-data');
+  
+    if (limitData.hasClass('active')) {
+      limitData.removeClass('active');
+      detailedData.addClass('active');
+    } else if (detailedData.hasClass('active')) {
+      detailedData.removeClass('active');
+      limitData.addClass('active');
+    }
+  });
+
