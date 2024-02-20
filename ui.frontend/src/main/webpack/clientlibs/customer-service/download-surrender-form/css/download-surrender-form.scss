@@ -567,9 +567,9 @@
                 line-height: 24px;
                 gap: 5px;
 
-                @include mobile {
-                    display: none;
-                }
+                // @include mobile {
+                //     display: none;
+                // }
 
                 a {
                     color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
