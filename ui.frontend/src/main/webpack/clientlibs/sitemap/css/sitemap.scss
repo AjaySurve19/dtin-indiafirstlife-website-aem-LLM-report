@@ -4,9 +4,8 @@
 @import "../../common/common-style/css/responsive";
 
 .sitemapSection {
-  padding: 16px 0;
-
   .titleAndSearch {
+    padding: 16px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -79,6 +78,166 @@
           padding: 12px 24px;
           font-size: 14px;
           line-height: 16.24px;
+        }
+      }
+    }
+  }
+
+  .sitemap_mainSection {
+    padding: 24px 0;
+    /* Style the tab */
+    .tab {
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+
+      button {
+        background: $white-1;
+        border-radius: 8px 8px 1px 1px;
+        display: flex;
+        padding: 17px 24px 16px 24px;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        color: $Aubergine;
+        font-family: $gotham-pro;
+        font-size: rem(16px);
+        font-weight: map-get($font-weights, regular);
+        line-height: 18.56px;
+
+        &.activeTab {
+          background: #ffefe4;
+          color: $Aubergine;
+          font-family: $gotham-pro;
+          font-size: rem(16px);
+          font-weight: map-get($font-weights, medium);
+          line-height: 18.56px;
+          border-bottom: 3px solid $pumpkin;
+        }
+      }
+
+      &.menuTab {
+        display: flex;
+        padding: 16px;
+        // flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+        align-self: stretch;
+        border-radius: 32px;
+        background: $white-1;
+
+        button {
+          display: flex;
+          padding: 6px 12px;
+          align-items: center;
+          gap: 8px;
+          border-radius: 40px;
+          color: $yankees-blue;
+          font-family: $gotham-pro;
+          font-size: rem(16px);
+          font-weight: map-get($font-weights, regular);
+          line-height: 25.6px;
+          letter-spacing: -0.3px;
+          border: none;
+          position: relative;
+          width: max-content;
+
+          &.activeTab {
+            color: $yankees-blue;
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            font-weight: map-get($font-weights, medium);
+            line-height: 18.56px;
+            background: $Pattens-blue;
+            padding-left: 44px;
+
+            &::before {
+              content: url("/content/dam/ifliwebsite/icons/right-arrow-tab.svg");
+              height: 24px;
+              left: 15px;
+              position: absolute;
+              width: 24px;
+            }
+          }
+        }
+      }
+    }
+
+    /* Style the tab content */
+    .tabcontent {
+      margin-top: 16px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: $kodama-white;
+
+      .tabContent_section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+        border-bottom: 1px solid $twilight;
+
+        .tabContent_section-title {
+          color: $Aubergine;
+          font-family: $gotham-pro;
+          font-size: rem(24px);
+          font-weight: map-get($font-weights, medium);
+          line-height: 25.92px;
+        }
+
+        &.tabContentPadding {
+          padding: 24px 16px;
+        }
+
+        &.innerTab {
+          border-bottom: none;
+
+          .menuTab__section {
+            .tabcontent {
+              display: flex;
+              padding: 24px 32px;
+              flex-direction: column;
+              align-items: flex-start;
+              gap: 32px;
+            }
+          }
+        }
+
+        .redirectionLinks {
+          display: flex;
+          align-items: flex-start;
+          gap: 22px;
+          align-self: stretch;
+
+          .redirectionLinks_wrapper {
+            width: 100%;
+            a {
+              display: flex;
+              padding: 8px 18px;
+              justify-content: space-between;
+              align-items: center;
+              max-width: 298px;
+              width: 100%;
+              border-radius: 8px;
+              background: $white-1;
+              cursor: pointer;
+
+              span {
+                color: $honorable-blue;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights, regular);
+                line-height: 16.24px;
+              }
+
+              img {
+                width: 36px;
+                height: 36px;
+              }
+            }
+          }
         }
       }
     }
