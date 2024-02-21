@@ -38,6 +38,18 @@
                                                 fieldLabel="Insurance ki kitab logo menu"
                                                 name="./logomenu"
                                                 rootPath="/content/dam/ifliwebsite/"/>
+                                            <home
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                fieldLabel="Redirection for Link of Home Icon"
+                                                name="./home"
+                                                rootPath="/content/ifliwebsite/"/>
+                                            <linklogo
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                fieldLabel="Redirection for Link of Logo"
+                                                name="./linklogo"
+                                                rootPath="/content/ifliwebsite/"/>
                                         </items>
                                     </column>
                                 </items>

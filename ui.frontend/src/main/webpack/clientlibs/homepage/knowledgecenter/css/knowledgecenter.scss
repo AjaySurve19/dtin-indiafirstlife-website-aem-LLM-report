@@ -81,13 +81,16 @@
         cursor: pointer;
         background-color: $un-blue;
         border: 0.5px solid #A1CBF1;
-        ;
+        
 
         @include mobile {
           letter-spacing: -0.2px;
           width: 100%;
         }
       }
+      // .tabs{
+      //   displa;
+      // }
 
       .active {
         background-color: $ephren-blue;
@@ -135,7 +138,9 @@
     // max-height: 446px;
     display: flex;
     column-gap: 24px;
+    display: none;
     // margin-bottom: 24px;
+    
     .slick-list {
       @include tab{
         margin: 0 -8px;
@@ -150,6 +155,9 @@
         }
       }
     }
+  }
+  .active{
+    display: flex;
   }
 
   // .slick-list.draggable {
@@ -272,22 +280,27 @@
         }
       }
     }
-
-    .chip-text {
-      display: flex;
-      width: max-content;
-      padding: 8px;
-      align-items: center;
-      border-radius: 45px;
-      background: $kodama-white;
-      color: $honorable-blue;
-      font-size: rem(12px);
-      font-style: normal;
-      font-weight: map-get($font-weights, bold);
-      line-height: 16px;
-      letter-spacing: -0.1px;
-    }
-
+        .kldc-tagging {
+          display: flex;
+          column-gap: 16px;
+          row-gap: 8px;
+          flex-wrap: wrap;
+    
+          .chip-text {
+            display: flex;
+            width: max-content;
+            padding: 8px;
+            align-items: center;
+            border-radius: 45px;
+            background: $kodama-white;
+            color: $honorable-blue;
+            font-size: rem(12px);
+            font-style: normal;
+            font-weight: map-get($font-weights, bold);
+            line-height: 16px;
+            letter-spacing: -0.1px;
+          }
+        }
   }
 
   .adp-view {
