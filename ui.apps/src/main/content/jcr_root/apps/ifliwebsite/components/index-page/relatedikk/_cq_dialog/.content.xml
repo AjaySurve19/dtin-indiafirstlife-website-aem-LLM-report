@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Related IKK"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns">
+        <items jcr:primaryType="nt:unstructured">
+            <column
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                    <viewall
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="View All CTA Text"
+                        name="./viewall"/>
+                    <viewall
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="View All CTA Link"
+                        name="./viewallLink"/>
+                    <text
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Text"
+                        name="./text"/>
+                    <blogtypeMultifield
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true">
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            name="./blogtypeMultifield">
+                            <items jcr:primaryType="nt:unstructured">
+                                <columns
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <blogtext
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Enter Blog text"
+                                            name="./blogtext"/>
+                                        <basepagepath
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                            fieldLabel="Enter Base Page Path of topic whose listing needs to be fetched"
+                                            name="./basepagepath"/>
+                                        <cattags
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="cq/gui/components/coral/common/form/tagfield"
+                                            allowBulkEdit="{Boolean}true"
+                                            autocreateTag="{Boolean}true"
+                                            fieldDescription="Category Of Blog"
+                                            fieldLabel="Category Of Blog"
+                                            multiple="{Boolean}true"
+                                            name="./cat_type"/>
+                                        <typefields
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                            fieldDescription="Select The Identifier"
+                                            fieldLabel="Select The Identifier"
+                                            name="./identifier"
+                                            ordered="{Boolean}true"
+                                            wrapperClass="foundation-toggleable">
+                                            <items jcr:primaryType="nt:unstructured">
+                                                <default
+                                                    jcr:primaryType="nt:unstructured"
+                                                    text="\0"
+                                                    value="\0"/>
+                                                <blogs
+                                                    jcr:primaryType="nt:unstructured"
+                                                    text="Blogs"
+                                                    value="Blogs"/>
+                                                <podcast
+                                                    jcr:primaryType="nt:unstructured"
+                                                    text="Podcast"
+                                                    value="podcast"/>
+                                                <video
+                                                    jcr:primaryType="nt:unstructured"
+                                                    text="Videos"
+                                                    value="videos"/>
+                                            </items>
+                                        </typefields>
+                                        <count
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Enter the count for Cards"
+                                            name="./count"/>
+                                        <checkbox
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                            name="./checkbox"
+                                            text="Check if the Blogs will be visbile by paths"
+                                            value="{Boolean}true"/>
+                                        <isblogpage
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                            name="./isblogpage"
+                                            text="Check if it is a blog page"
+                                            value="{Boolean}true"/>
+                                        <specific
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                            composite="{Boolean}true"
+                                            fieldLabel="If Specific Blogs or Podcast needs to be fetched">
+                                            <field
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                name="./specificpath">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <columns
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <pagepath
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                fieldLabel="Enter Specific Page Path"
+                                                                name="./pagepath"/>
+                                                        </items>
+                                                    </columns>
+                                                </items>
+                                            </field>
+                                        </specific>
+                                    </items>
+                                </columns>
+                            </items>
+                        </field>
+                    </blogtypeMultifield>
+                </items>
+            </column>
+        </items>
+    </content>
+</jcr:root>
