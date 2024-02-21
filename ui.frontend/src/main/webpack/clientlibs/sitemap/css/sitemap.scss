@@ -1,0 +1,86 @@
+@import "../../common/common-style/css/reset";
+@import "../../common/common-style/css/color";
+@import "../../common/common-style/css/fonts";
+@import "../../common/common-style/css/responsive";
+
+.sitemapSection {
+  padding: 16px 0;
+
+  .titleAndSearch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .titleAndSearch__title {
+      color: $Aubergine;
+      font-family: $gotham-pro;
+      font-size: rem(32px);
+      font-weight: map-get($font-weights, medium);
+      line-height: 34.56px;
+    }
+
+    .titleAndSearch__search {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 519px;
+
+      .input_wrapper {
+        width: 100%;
+
+        .sitemapSearch-input {
+          width: 100%;
+          height: 48px;
+          padding: 10px 12px;
+          padding-left: 44px;
+          border-radius: 8px;
+          border: 0.4px solid $Lily;
+          font-size: rem(14px);
+
+          &::placeholder {
+            font-family: $gotham-pro;
+            font-weight: map-get($font-weights, regular);
+            line-height: 16.24px;
+            letter-spacing: -0.2px;
+          }
+
+          @include mobile {
+            width: 100%;
+            margin-bottom: 16px;
+          }
+        }
+        .right-icon-place {
+          position: absolute;
+          top: 10px;
+          right: 12px;
+          display: none;
+        }
+      }
+
+      .sitemapSearch-btn {
+        color: $white-1;
+        border-radius: 100px;
+        background: $primary-orange;
+        font-family: $gotham-pro;
+        font-size: rem(16px);
+        font-weight: map-get($font-weights, regular);
+        line-height: 18.56px;
+        border: none;
+        max-width: 193px;
+        width: 100%;
+        height: auto;
+        padding: 14.5px 24px;
+
+        @include mobile {
+          max-width: none;
+          width: 100%;
+          padding: 12px 24px;
+          font-size: 14px;
+          line-height: 16.24px;
+        }
+      }
+    }
+  }
+}
