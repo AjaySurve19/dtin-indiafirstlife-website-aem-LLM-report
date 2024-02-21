@@ -97,8 +97,12 @@ function loginButtonClickEvent() {
           /*  show policy details container */
           document.querySelector('.unclaimed-amount-policy-container').classList.remove('dsp-none');
           apiError.style.display = 'none';    /* hide error */
+          /* Hide Form */
+          document.querySelector('.unclaimed-amount-contain').classList.add('dsp-none');
 
         }).catch(function (error) {
+          /* Show Form */
+          document.querySelector('.unclaimed-amount-contain').classList.remove('dsp-none');
           if (error) {            
             document.querySelector('.unclaimed-amount-policy-container').classList.add('dsp-none');   /*  hide policy details container */
             apiError.textContent = error;
