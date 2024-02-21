@@ -16,6 +16,10 @@
         gap: 40px;
         align-self: stretch;
 
+        @include mobile {
+            gap: 32px;
+        }
+
         .smart-invest-plan-teaser {
             .cmp-teaser {
                 .cmp-teaser__content {
@@ -148,9 +152,17 @@
                                     min-width: 210px;
                                 }
 
-                                @include mobile {
-                                    line-height: 48px;
-                                }
+                                // @include mobile {
+                                //     line-height: 48px;
+                                // }
+                            }
+
+                            td:first-child {
+                                line-height: 48px;
+                            }
+
+                            td:last-child {
+                                opacity: 0.63;
                             }
                         }
 
