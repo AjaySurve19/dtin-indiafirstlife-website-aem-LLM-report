@@ -285,33 +285,47 @@
 
 .dropdown-component-wrapper {
   .cmp-container {
+
     margin-bottom: 88px;
-    display: grid;
-    grid-template-areas: 'b b a a'
-      'c c c c';
+    // display: grid;
+    // grid-template-areas: 'b b a a'
+    //   'c c c c';
+    display: flex;
+    justify-content: space-between;
 
     @include mobile {
       margin-bottom: 24px;
-      display: grid;
-      grid-template-areas:
-        'a a'
-        'b b'
-        'c c ';
-
+      display: block;
+      display: flex;
+      flex-direction: column-reverse;
+   
+    }
+    .awards-dropdown{
+      max-width: 411px;
+      width: 100%;
+      @include mobile{
+        max-width: unset;
+        width: 100%;
+      }
+      .dropdownComponent{
+        width: 100%;
+        .widthdrop{
+          width: 100%;
+        }
+      }
     }
 
     .dropdownComponent {
-      grid-area: a;
+      // grid-area: a;
 
       .years_dropdown_section {
         display: flex;
         // padding: 40px 0 0px;
-        justify-content: space-between;
-        align-items: flex-start;
-        align-self: stretch;
+        justify-content: end;
+       
 
         @include mobile() {
-          padding: 24px 0 0px 0;
+          // padding: 24px 0 0px 0;
         }
 
         .year-dropdown {
@@ -322,6 +336,9 @@
           align-items: flex-start;
           gap: 8px;
           flex: 1 0 0;
+          &:first-child{
+            display: none;
+          }
 
 
           @include mobile() {
