@@ -6,5 +6,7 @@ import java.util.Map;
 
 public interface InsuranceKiKitabIndexModelService {
 	public Map<String, List<Object>> getIndexPageData(String currentPage, ResourceResolverFactory resResolverFactory);
+
+	public Map<String, List<Object>> getRelatedData(String basepage,String currentpage, ResourceResolverFactory resResolverFactory);
 	public List<Object> getGalleryPrevNextModel(String searchpath,String basepage, ResourceResolverFactory resResolverFactory);
 }
