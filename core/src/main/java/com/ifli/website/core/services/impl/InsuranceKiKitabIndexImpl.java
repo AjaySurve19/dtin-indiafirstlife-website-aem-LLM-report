@@ -73,6 +73,90 @@ public class InsuranceKiKitabIndexImpl implements InsuranceKiKitabIndexModelServ
 	}
 
 	@Override
+	public Map<String, List<Object>> getRelatedData(String basepage,String currentpage, ResourceResolverFactory resResolverFactory) {
+		Map<String, List<Object>> mainMap=new LinkedHashMap<>();
+		ResourceResolver resourceResolver=null;
+		Session session=null;
+		try {
+
+			List<Object> objectList = new ArrayList<>();
+			Map<String, Object> map = new HashMap<>();
+			map.put(ResourceResolverFactory.SUBSERVICE, UserManagementConstants.SUB_SERVICE);
+			LOGGER.debug("SERVICE MAP {}", map);
+			resourceResolver = resResolverFactory.getServiceResourceResolver(map);
+			LOGGER.debug("Resource Resolver" + resourceResolver.toString());
+			session = resourceResolver.adaptTo(Session.class);
+			LOGGER.debug("Session " + session);
+			QueryManager queryManager = session.getWorkspace().getQueryManager();
+			StringBuffer stringBuffer = new StringBuffer();
+			stringBuffer.append("SELECT * FROM [cq:PageContent] AS s WHERE ISDESCENDANTNODE([" + basepage.trim() + "])");
+			stringBuffer.append("AND NOT s.[jcr:path] Like '"+basepage+"/"+ JcrConstants.JCR_CONTENT+"' ");
+			stringBuffer.append("ORDER BY s.[jcr:title] asc");
+
+			LOGGER.debug("Query of Insurance Ki Kitab Index Details {}", stringBuffer);
+			Query query = queryManager.createQuery(stringBuffer.toString(), Query.JCR_SQL2);
+			QueryResult queryResult = query.execute();
+			NodeIterator nodeIterator = queryResult.getNodes();
+			boolean pageequals=false;
+			while (nodeIterator.hasNext()) {
+				Map<String, String> titles = new HashMap<>();
+				Node node = nodeIterator.nextNode();
+				String title=recursivelySearchNodes(node, "ifliwebsite/components/accidental-death-benefit/accidental-death-benefit");
+				titles.put("title",title);
+				titles.put("featuredimage",node.getNode("root").getNode("container").getNode("container").getNode("accidental_death_ben").getProperty("benefitgif").getString());
+				titles.put("url",node.getParent().getPath());
+				objectList.add(titles);
+
+			}
+
+			int relatedcount=0;
+			Map<String, List<Object>> groupedItems = groupItems(objectList);
+			List<Object> pageList = new ArrayList<>();
+			for (Map.Entry<String, List<Object>> entry : groupedItems.entrySet()) {
+				List<Object> items = entry.getValue();
+
+				for (Object item : items) {
+					if (item instanceof Map) {
+						Map<String, String> itemMap = (Map<String, String>) item;
+						if(pageequals==true && relatedcount < 3){
+							pageList.add(itemMap);
+							relatedcount++;
+						}
+						if (itemMap.containsKey("url") && itemMap.get("url").equals(currentpage)) {
+							pageequals=true;
+						}
+
+					}
+				}
+			}
+
+			if(pageList.size() < 3){
+				for (Map.Entry<String, List<Object>> entry : groupedItems.entrySet()) {
+					List<Object> items = entry.getValue();
+					for (Object item : items) {
+						if(pageList.size() < 3){
+						if (item instanceof Map) {
+							Map<String, String> itemMap = (Map<String, String>) item;
+								pageList.add(itemMap);
+							}
+						}
+					}
+				}
+			}
+
+			mainMap.putAll(groupItems(pageList));
+		}
+		catch (LoginException e) {
+			throw new RuntimeException(e);
+		} catch (InvalidQueryException e) {
+			throw new RuntimeException(e);
+		} catch (RepositoryException e) {
+			throw new RuntimeException(e);
+		}
+		return mainMap;
+	}
+
+	@Override
 	public List<Object> getGalleryPrevNextModel(String searchpath,String basepage, ResourceResolverFactory resResolverFactory) {
 		ResourceResolver resourceResolver = null;
 		Session session = null;
