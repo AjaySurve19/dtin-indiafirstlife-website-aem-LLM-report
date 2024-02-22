@@ -35,6 +35,10 @@
                     }
 
                     .featured-sort-dropdown {
+                        width: 15.5%;
+                        @include mobile {
+                            width: 100%;
+                        }
                         p {
                             margin-bottom: 8px;
                             font-family: $gotham-pro;
