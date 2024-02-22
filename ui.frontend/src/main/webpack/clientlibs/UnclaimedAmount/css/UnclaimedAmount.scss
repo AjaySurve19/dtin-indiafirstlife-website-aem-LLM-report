@@ -129,6 +129,7 @@
                                         align-items: center;
                                         // gap: 8px;
                                         align-self: stretch;
+                                        position: relative;
 
                                         @include tab {
                                             align-items: flex-end;
@@ -150,6 +151,40 @@
 
                                         .label-img {
                                             padding-left: 8px;
+                                            cursor: pointer;
+                                        }
+
+                                        .tooltrip-popup {
+                                            display: none;
+                                            font-family: $gotham-pro;
+                                            font-size: 0.875rem;
+                                            font-weight: map-get($font-weights, regular);
+                                            line-height: 16.24px;
+                                            min-height: 49px;
+                                            padding: 9px;
+                                            justify-content: center;
+                                            align-items: center;
+                                            border-radius: 8px;
+                                            border: none;
+                                        }
+
+                                        .label-img:hover+.tooltrip-popup {
+                                            position: absolute;
+                                            top: -54px;
+                                            background: #F26E10;
+                                            color: #FFF;
+                                            z-index: 14;
+                                            display: flex;
+                                            // border: none;
+                                            // font-family: $gotham-pro;
+                                            // font-size: 0.875rem;
+                                            // font-weight: map-get($font-weights, regular);
+                                            // line-height: 16.24px;
+                                            // min-height: 49px;
+                                            // padding: 9px;
+                                            // justify-content: center;
+                                            // align-items: center;
+                                            // border-radius: 8px;
                                         }
                                     }
 
@@ -340,11 +375,13 @@
                                 }
                             }
                         }
+
                     }
                 }
 
                 .unclaimed-amount-text-cont {
                     width: 100%;
+
                     @include mobile {
                         width: 100%;
                         padding-top: 16px;
@@ -416,6 +453,7 @@
                         .unclaimed-org {
                             margin-top: 32px;
                             width: 100%;
+
                             .cmp-text {
                                 border-radius: 8px;
                                 border: 1px solid var(--Brand-orange-True-Orange, #F26E10);
@@ -424,10 +462,11 @@
 
                                 p {
                                     color: var(--Grays-Black, #221F20);
-                                    line-height:  25.6px;
+                                    line-height: 25.6px;
                                     letter-spacing: -0.3px;
                                     font-weight: map-get($font-weights, regular);
-                                    @include mobile{
+
+                                    @include mobile {
                                         display: block;
                                     }
 
@@ -440,7 +479,8 @@
                                         line-height: 25.6px;
                                         letter-spacing: -0.2px;
                                         text-decoration-line: underline;
-                                        @include mobile{
+
+                                        @include mobile {
                                             margin-left: 8px;
                                         }
 
@@ -490,6 +530,14 @@
                 display: none;
             }
 
+            // ::-ms-input-placeholder {
+            //     color: var(--Grays-Gray-500, #898587) !important;
+            // }
+
+            ::placeholder {
+                color: var(--Grays-Gray-500, #898587) !important;
+            }
+
         }
 
         .unclaimed-amount-sec2 {
@@ -506,14 +554,16 @@
                 justify-content: center;
 
                 .image {
-                    
+
                     .cmp-image {
                         img {
-                            height: 480px;
+                            // height: 480px;
+                            width: 100%;
                         }
                     }
                 }
             }
         }
+
     }
 }

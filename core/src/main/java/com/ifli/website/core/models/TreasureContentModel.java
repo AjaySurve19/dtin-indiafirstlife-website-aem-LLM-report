@@ -23,11 +23,19 @@ public class TreasureContentModel {
     @Inject
     @Default(values = "")
     String isCategory;
+    @Inject
+    @Default(values = "")
+    String byNameAsc;
+    @Inject
+    @Default(values = "")
+    String byNameDesc;
     Map<String, List<Object>> mainMap=new HashMap<>();
     @PostConstruct
     protected void init(){
         boolean isCat=this.isCategory.equals("") ? false : Boolean.parseBoolean(this.isCategory);
-        mainMap=treasureContentModelService.treasureContentList(path,isCat);
+        boolean byNameAscending=this.byNameAsc.equals("") ? false : Boolean.parseBoolean(this.byNameAsc);
+        boolean byNameDescending=this.byNameDesc.equals("") ? false : Boolean.parseBoolean(this.byNameDesc);
+        mainMap=treasureContentModelService.treasureContentList(path,isCat,byNameAscending,byNameDescending);
     }
     public Map<String, List<Object>> getBlogDetails() {
         return mainMap;

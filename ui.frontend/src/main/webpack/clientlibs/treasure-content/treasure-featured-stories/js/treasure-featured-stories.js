@@ -15,14 +15,14 @@ function toggleParagraphs() {
 }
 
 function handleToggle() {
-    if (toggleBtn.textContent === 'Show More') {
+    if (toggleBtn.textContent === 'View All') {
         currentParagraphsToShow += mobileParagraphsToShow;
         if (currentParagraphsToShow >= paragraphs.length) {
-            toggleBtn.innerHTML = 'Show Less<img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" alt="view-all">';
+            toggleBtn.innerHTML = '<button class="treasure-featured-viewall" id="toggle-btn"><p>Show Less<p><img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" alt="view-all"></button>';
         }
     } else {
         currentParagraphsToShow = window.innerWidth >= 768 ? 8 : mobileParagraphsToShow;
-        toggleBtn.innerHTML = 'Show More<img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" alt="view-all">';
+        toggleBtn.innerHTML = '<button class="treasure-featured-viewall" id="toggle-btn"><p>View All<p><img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" alt="view-all"></button>';
     }
     toggleParagraphs();
 }
@@ -33,9 +33,9 @@ window.addEventListener('resize', function () {
     currentParagraphsToShow = window.innerWidth >= 768 ? 8 : mobileParagraphsToShow;
     toggleParagraphs();
     if (currentParagraphsToShow >= paragraphs.length) {
-        toggleBtn.innerHTML = 'Show Less<img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" alt="view-all">';
+        toggleBtn.innerHTML = '<button class="treasure-featured-viewall" id="toggle-btn"><p>Show Less<p><img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" alt="view-all"></button>';
     } else {
-        toggleBtn.innerHTML = 'Show More<img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" alt="view-all">';
+        toggleBtn.innerHTML = '<button class="treasure-featured-viewall" id="toggle-btn"><p>View All<p><img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" alt="view-all"></button>';
     }
 });
 
