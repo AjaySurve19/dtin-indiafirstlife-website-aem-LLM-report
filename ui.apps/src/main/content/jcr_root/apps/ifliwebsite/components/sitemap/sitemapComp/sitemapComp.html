@@ -1,113 +1,121 @@
 <div class="tabcontent" role="tabpanel">
     <div class="tabContent_section tabContentPadding">
-        <h3 class="tabContent_section-title">Quick Links</h3>
+        <h3 class="tabContent_section-title">${properties.sectionTitle}</h3>
         <div class="redirectionLinks">
-            <div class="redirectionLinks_wrapper">
-                <a href="#">
-                    <span>Individual Homepage</span>
-                    <img src="/content/dam/ifliwebsite/icons/right-orange-arrow.svg" alt="right-icon-placeholder"
-                        class="right-icon-place">
-                </a>
-            </div>
-            <div class="redirectionLinks_wrapper">
-                <a href="#">
-                    <span>Individual Homepage</span>
-                    <img src="/content/dam/ifliwebsite/icons/right-orange-arrow.svg" alt="right-icon-placeholder"
-                        class="right-icon-place">
-                </a>
-            </div>
-            <div class="redirectionLinks_wrapper">
-                <a href="#">
-                    <span>Individual Homepage</span>
-                    <img src="/content/dam/ifliwebsite/icons/right-orange-arrow.svg" alt="right-icon-placeholder"
-                        class="right-icon-place">
-                </a>
-            </div>
-            <div class="redirectionLinks_wrapper">
-                <a href="#">
-                    <span>Individual Homepage</span>
-                    <img src="/content/dam/ifliwebsite/icons/right-orange-arrow.svg" alt="right-icon-placeholder"
-                        class="right-icon-place">
-                </a>
-            </div>
+            <sly data-sly-list.item="${resource.children}">
+                <sly data-sly-test="${item.name=='quickLinksMultifield'}">
+                    <sly data-sly-list.linksItem="${item.children}">
+                        <div class="redirectionLinks_wrapper" data-sly-test="${linksItem.linksName}">
+                            <a href="${linksItem.linksRedirection}">
+                                <span>${linksItem.linksName}</span>
+                                <img src="/content/dam/ifliwebsite/icons/right-orange-arrow.svg"
+                                    alt="right-icon-placeholder" class="right-icon-place">
+                            </a>
+                        </div>
+                    </sly>
+                </sly>
+            </sly>
         </div>
     </div>
     <div class="tabContent_section tabContentPadding innerTab">
         <h3 class="tabContent_section-title">Menu</h3>
         <div class="menuTab__section">
-            <div role="tablist" id="tab1" class="cmp-tabs__tablist menuTab">
-                <button role="tab" class="cmp-tabs__tab inner-tablinks" data-tab="innerTab"><span>Life
-                        Insurance
-                        Products</span></button>
-                <button role="tab" class="cmp-tabs__tab inner-tablinks"><span>Group & Corporate Life Insurance
+            <div role="tablist" class="cmp-tabs__tablist menuTab">
+                <sly data-sly-list.item="${resource.children}">
+                    <sly data-sly-test="${item.name=='tabsMultifield'}">
+                        <sly data-sly-list.tabList="${item.children}">
+                            <button role="tab" class="cmp-tabs__tab inner-tablinks"
+                                data-tab="${tabList.tabID}"><span>${tabList.tabName}</span></button>
+                        </sly>
+                    </sly>
+                </sly>
+                <!-- <button role="tab" class="cmp-tabs__tab inner-tablinks"><span>Group & Corporate Life Insurance
                         Plans</span></button>
                 <button role="tab" class="cmp-tabs__tab inner-tablinks"><span>Tools & Calculators</span></button>
                 <button role="tab" class="cmp-tabs__tab inner-tablinks"><span>Company</span></button>
                 <button role="tab" class="cmp-tabs__tab inner-tablinks"><span>Important Information</span></button>
-                <button role="tab" class="cmp-tabs__tab inner-tablinks"><span>Customer Service & Support</span></button>
+                <button role="tab" class="cmp-tabs__tab inner-tablinks"><span>Customer Service & Support</span></button> -->
             </div>
-            <div id="innerTab" class="tabcontent" role="tabpanel">
-                <div class="innerTab_table">
-                    <div class="innerTab_table-content">
-                        <h4 class="innerTab_table-title">Term Plans</h4>
-                        <ul>
-                            <li><span>IndiaFirst Life Plan</span></li>
-                            <li><span>Online Term Plan</span></li>
-                        </ul>
-                    </div>
-                    <div class="innerTab_table-content">
-                        <h4 class="innerTab_table-title">Term Plans</h4>
-                        <ul>
-                            <li><span>IndiaFirst Life Plan</span></li>
-                            <li><span>Online Term Plan</span></li>
-                        </ul>
-                    </div>
-                    <div class="innerTab_table-content">
-                        <h4 class="innerTab_table-title">Term Plans</h4>
-                        <ul>
-                            <li><span>IndiaFirst Life Plan</span></li>
-                            <li><span>Online Term Plan</span></li>
-                        </ul>
-                    </div>
-                    <div class="innerTab_table-content">
-                        <h4 class="innerTab_table-title">Term Plans</h4>
-                        <ul>
-                            <li><span>IndiaFirst Life Plan</span></li>
-                            <li><span>Online Term Plan</span></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="innerTab_table">
-                    <div class="innerTab_table-content">
-                        <h4 class="innerTab_table-title">Term Plans</h4>
-                        <ul>
-                            <li><span>IndiaFirst Life Plan</span></li>
-                            <li><span>Online Term Plan</span></li>
-                        </ul>
-                    </div>
-                    <div class="innerTab_table-content">
-                        <h4 class="innerTab_table-title">Term Plans</h4>
-                        <ul>
-                            <li><span>IndiaFirst Life Plan</span></li>
-                            <li><span>Online Term Plan</span></li>
-                        </ul>
-                    </div>
-                    <div class="innerTab_table-content">
-                        <h4 class="innerTab_table-title">Term Plans</h4>
-                        <ul>
-                            <li><span>IndiaFirst Life Plan</span></li>
-                            <li><span>Online Term Plan</span></li>
-                        </ul>
-                    </div>
-                    <div class="innerTab_table-content">
-                        <h4 class="innerTab_table-title">Term Plans</h4>
-                        <ul>
-                            <li><span>IndiaFirst Life Plan</span></li>
-                            <li><span>Online Term Plan</span></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+            <sly data-sly-list.item="${resource.children}">
+                <sly data-sly-test="${item.name=='tabsMultifield'}">
+                    <sly data-sly-list.tabList="${item.children}">
+                        <div id="${tabList.tabID}" class="tabcontent dsp-none" role="tabpanel">
+                            <div class="innerTab_table">
+                                <sly data-sly-list.item="${tabList.children}">
+                                    <sly data-sly-test="${item.name=='innerTabsMultifield'}">
+                                        <sly data-sly-list.innerTabList="${item.children}">
+                                            <div class="innerTab_table-content">
+                                                <h4 class="innerTab_table-title">${innerTabList.tableName}</h4>
+                                                <sly data-sly-list.item="${innerTabList.children}">
+                                                    <sly data-sly-test="${item.name=='tableContentsMultifield'}">
+                                                        <sly data-sly-list.tableList="${item.children}">
+                                                            <!-- <ul>
+                                                                <li><span>Online Term Plan</span></li>
+                                                            </ul> -->
+                                                            ${tableList.tableContent @context = 'html'}
+                                                        </sly>
+                                                    </sly>
+                                                </sly>
+                                            </div>
+                                        </sly>
+                                    </sly>
+                                </sly>
+                                <!-- <div class="innerTab_table-content">
+                                    <h4 class="innerTab_table-title">Term Plans</h4>
+                                    <ul>
+                                        <li><span>IndiaFirst Life Plan</span></li>
+                                        <li><span>Online Term Plan</span></li>
+                                    </ul>
+                                </div>
+                                <div class="innerTab_table-content">
+                                    <h4 class="innerTab_table-title">Term Plans</h4>
+                                    <ul>
+                                        <li><span>IndiaFirst Life Plan</span></li>
+                                        <li><span>Online Term Plan</span></li>
+                                    </ul>
+                                </div>
+                                <div class="innerTab_table-content">
+                                    <h4 class="innerTab_table-title">Term Plans</h4>
+                                    <ul>
+                                        <li><span>IndiaFirst Life Plan</span></li>
+                                        <li><span>Online Term Plan</span></li>
+                                    </ul>
+                                </div> -->
+                            </div>
+                            <!-- <div class="innerTab_table">
+                                <div class="innerTab_table-content">
+                                    <h4 class="innerTab_table-title">Term Plans</h4>
+                                    <ul>
+                                        <li><span>IndiaFirst Life Plan</span></li>
+                                        <li><span>Online Term Plan</span></li>
+                                    </ul>
+                                </div>
+                                <div class="innerTab_table-content">
+                                    <h4 class="innerTab_table-title">Term Plans</h4>
+                                    <ul>
+                                        <li><span>IndiaFirst Life Plan</span></li>
+                                        <li><span>Online Term Plan</span></li>
+                                    </ul>
+                                </div>
+                                <div class="innerTab_table-content">
+                                    <h4 class="innerTab_table-title">Term Plans</h4>
+                                    <ul>
+                                        <li><span>IndiaFirst Life Plan</span></li>
+                                        <li><span>Online Term Plan</span></li>
+                                    </ul>
+                                </div>
+                                <div class="innerTab_table-content">
+                                    <h4 class="innerTab_table-title">Term Plans</h4>
+                                    <ul>
+                                        <li><span>IndiaFirst Life Plan</span></li>
+                                        <li><span>Online Term Plan</span></li>
+                                    </ul>
+                                </div>
+                            </div> -->
+                        </div>
+                    </sly>
+                </sly>
+            </sly>
         </div>
     </div>
 </div>
