@@ -1,23 +1,34 @@
 <div class="sitemapSection box-container">
     <div class="titleAndSearch">
-        <h2 class="titleAndSearch__title">Sitemap</h2>
+        <h2 class="titleAndSearch__title">${properties.pageHeading}</h2>
         <div class="titleAndSearch__search">
             <div class="input_wrapper">
-                <input class="sitemapSearch-input" type="text" placeholder="Pages you're looking for...">
+                <input class="sitemapSearch-input" type="text" placeholder="${properties.searchPlaceholder}">
                 <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
                     class="right-icon-place">
             </div>
-            <button type="submit" class="sitemapSearch-btn">Search</button>
+            <button type="submit" class="sitemapSearch-btn"
+                data-sly-test="${properties.searchBtnText}">${properties.searchBtnText}</button>
         </div>
     </div>
 
     <div class="sitemap_mainSection">
-        <div role="tablist" id="tab1" class="tab">
-            <button role="tab" class="tablinks" data-tab="Tab1">Individual/Group</button>
-            <button role="tab" class="tablinks" data-tab="Tab2">Employee</button>
-            <button role="tab" class="tablinks" data-tab="Tab3">Distributor</button>
+        <div role="tablist" class="tab">
+            <sly data-sly-list="${resource.children}">
+                <sly data-sly-test="${item.name=='tabsMultifield'}">
+                    <sly data-sly-list.child="${item.children}">
+                        <button role="tab" class="tablinks" data-tab="${child.tabID}">${child.tabName}</button>
+                    </sly>
+                </sly>
+            </sly>
         </div>
-        <div id="Tab1" class="tabcontent dsp-none" role="tabpanel">
+        <sly data-sly-list="${resource.children}">
+            <sly data-sly-test="${item.name=='tabsMultifield'}">
+                <sly data-sly-list.child="${item.children}">
+                </sly>
+            </sly>
+        </sly>
+        <div id="individualandGroup" class="tabcontent dsp-none" role="tabpanel">
             <div class="tabContent_section tabContentPadding">
                 <h3 class="tabContent_section-title">Quick Links</h3>
                 <div class="redirectionLinks">
@@ -55,8 +66,11 @@
                 <h3 class="tabContent_section-title">Menu</h3>
                 <div class="menuTab__section">
                     <div role="tablist" id="tab1" class="tab menuTab">
-                        <button role="tab" class="inner-tablinks activeTab" data-tab="innerTab"><span>Life Insurance Products</span></button>
-                        <button role="tab" class="inner-tablinks"><span>Group & Corporate Life Insurance Plans</span></button>
+                        <button role="tab" class="inner-tablinks activeTab" data-tab="innerTab"><span>Life
+                                Insurance
+                                Products</span></button>
+                        <button role="tab" class="inner-tablinks"><span>Group & Corporate Life Insurance
+                                Plans</span></button>
                         <button role="tab" class="inner-tablinks"><span>Tools & Calculators</span></button>
                         <button role="tab" class="inner-tablinks"><span>Company</span></button>
                         <!-- <button role="tab" class="inner-tablinks">Important Information</button>
@@ -126,16 +140,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-
-        <div id="Tab2" class="tabcontent dsp-none" role="tabpanel">
-            <h3>Tab 2 Content</h3>
-            <p>This is the content of Tab 2.</p>
-        </div>
-
-        <div id="Tab3" class="tabcontent dsp-none" role="tabpanel">
-            <h3>Tab 3 Content</h3>
-            <p>This is the content of Tab 3.</p>
         </div>
     </div>
 

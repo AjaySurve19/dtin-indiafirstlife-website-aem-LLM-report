@@ -187,6 +187,15 @@
           position: relative;
           width: max-content;
 
+          &::before {
+            content: url("/content/dam/ifliwebsite/icons/right-arrow-tab.svg");
+            height: 24px;
+            left: 15px;
+            position: absolute;
+            width: 24px;
+            visibility: hidden;
+          }
+
           &.activeTab {
             color: $yankees-blue;
             font-family: $gotham-pro;
@@ -202,6 +211,7 @@
               left: 15px;
               position: absolute;
               width: 24px;
+              visibility: visible;
             }
           }
         }
