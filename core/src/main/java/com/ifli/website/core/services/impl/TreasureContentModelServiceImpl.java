@@ -24,7 +24,7 @@ public class TreasureContentModelServiceImpl implements TreasureContentModelServ
     @Reference
     ResourceHelper resourceHelper;
     @Override
-    public Map<String, List<Object>> treasureContentList(String path, boolean isCategory) {
+    public Map<String, List<Object>> treasureContentList(String path, boolean isCategory,boolean byNameAsc,boolean byNameDesc) {
         Map<String, List<Object>> finalMap=new LinkedHashMap<>();
         ResourceResolver resourceResolver=null;
         Session session=null;
@@ -35,7 +35,14 @@ public class TreasureContentModelServiceImpl implements TreasureContentModelServ
                 session=resourceResolver.adaptTo(Session.class);
                 QueryManager queryManager = session.getWorkspace().getQueryManager();
                 StringBuffer stringBuffer=new StringBuffer();
-                stringBuffer.append("SELECT * FROM [cq:PageContent] AS s WHERE ISDESCENDANTNODE(["+path+"]) and s.[cq:template] = '/conf/ifliwebsite/settings/wcm/templates/treasure-content-detail-page'");
+                stringBuffer.append("SELECT * FROM [cq:PageContent] AS s WHERE ISDESCENDANTNODE(["+path+"]) and s.[cq:template] = '/conf/ifliwebsite/settings/wcm/templates/treasure-content-detail-page' ");
+                if (byNameAsc){
+                    stringBuffer.append("order by s.[treasuretitle] asc");
+                }else if (byNameDesc){
+                    stringBuffer.append("order by s.[treasuretitle] desc");
+                }else {
+                    stringBuffer.append("order by s.[treasuredate] desc");
+                }
                 LOGGER.error("Query to be executed {}",stringBuffer);
                 Query query = queryManager.createQuery(stringBuffer.toString(), Query.JCR_SQL2);
                 QueryResult queryResult = query.execute();
@@ -64,6 +71,7 @@ public class TreasureContentModelServiceImpl implements TreasureContentModelServ
                         }
                         String jcrTitle=node.hasProperty(JcrConstants.JCR_TITLE) ? node.getProperty(JcrConstants.JCR_TITLE).getString() : "";
                         propertyMap.put("title",jcrTitle);
+                        propertyMap.put("pagepath",node.getParent().getPath());
                         blogList.add(propertyMap);
                     }
                     finalMap.put("blogList",blogList);
@@ -98,6 +106,7 @@ public class TreasureContentModelServiceImpl implements TreasureContentModelServ
                         }
                         String jcrTitle=node.hasProperty(JcrConstants.JCR_TITLE) ? node.getProperty(JcrConstants.JCR_TITLE).getString() : "";
                         propertyMap.put("title",jcrTitle);
+                        propertyMap.put("pagepath",node.getParent().getPath());
                         objectList.add(propertyMap);
                         if (finalMap.containsKey(categoryName)){
                             List<Object> mainList=finalMap.get(categoryName);
