@@ -21,6 +21,7 @@
         .cmp-teaser__content {
             display: flex;
             justify-content: space-between;
+            margin-bottom: 32px;
 
             @include mobile {
                 flex-direction: column;

@@ -1,9 +1,13 @@
 <div class="awards-desc-cards">
-    <div class="awards-title"
-        data-sly-resource="${'awards-title' @resourceType='/apps/ifliwebsite/components/aboutus/dropdownComponent'}">
-    </div>
-    <div class="awards-dropdown"
-        data-sly-resource="${'awards-dropdown' @resourceType='/apps/ifliwebsite/components/title',decorationTagName='div'}">
+    <div class="dropdown-component-wrapper">
+        <div class="cmp-container">
+            <div class="awards-title awards_card-title"
+                data-sly-resource="${'awards-title' @resourceType='/apps/ifliwebsite/components/title'}">
+            </div>
+            <div class="awards-dropdown"
+                data-sly-resource="${'awards-dropdown' @resourceType='/apps/ifliwebsite/components/aboutus/dropdownComponent',decorationTagName='div'}">
+            </div>
+        </div>
     </div>
     <div class="container responsivegrid awards_card_container award_card-slider">
         <div class="cmp-container">
