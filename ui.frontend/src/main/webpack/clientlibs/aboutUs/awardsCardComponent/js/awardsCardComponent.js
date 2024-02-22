@@ -4,7 +4,7 @@ function awardsslick() {
             slidesToShow: 3,
             slidesToScroll: 1,
             infinite: false,
-            dots: true,
+            dots: false,
             arrows: true,
             responsive: [
                 {

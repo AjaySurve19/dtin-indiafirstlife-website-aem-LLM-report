@@ -5,14 +5,25 @@
 .treaure-collect-banner {
     .cmp-container {
         .teaser-with-picture-tag {
+            margin: 16px 0px;
+            @include mobile {
+                margin: 8px 0px;
+            }
             .cmp-teaser {
                 display: flex;
                 flex-direction: column-reverse;
                 gap: 32px;
                 margin-bottom: 40px;
+                @include mobile {
+                    margin-bottom: 24px;
+                }
 
                 .cmp-teaser__picture-wrap {
                     width: 100%;
+                    margin-bottom: 24px;
+                    @include mobile {
+                        margin-bottom: 0;
+                    }
 
                     .cmp-teaser__picture {
                         img {
@@ -33,6 +44,10 @@
                         font-size: rem(32px);
                         font-weight: map-get($font-weights, medium);
                         line-height: 35px;
+                        @include mobile{
+                            font-size: rem(28px);
+                            line-height: 30px;
+                        }
                     }
 
                     .cmp-teaser__description {
@@ -60,6 +75,10 @@
             .cmp-teaser {
                 display: flex;
                 gap: 24px;
+                @include mobile {
+                    gap: 32px;
+                    padding: 24px 0px;
+                }
 
                 @include mobile {
                     flex-direction: column-reverse;
@@ -76,6 +95,8 @@
 
                     @include mobile {
                         width: 100%;
+                        padding: 0px;
+                        gap: 24px;
                     }
 
                     .cmp-teaser__title {
@@ -84,6 +105,10 @@
                         font-weight: map-get($font-weights, medium);
                         line-height: 78px;
                         color: #221F20;
+                        @include mobile {
+                            font-size: rem(28px);
+                            line-height: 30px;  
+                        }
                     }
 
                     .cmp-teaser__description {
@@ -94,6 +119,10 @@
                         letter-spacing: 0px;
                         text-align: left;
                         color: #221F20;
+                        @include mobile {
+                            font-size: rem(14px);
+                            line-height: 20.72px;
+                        }
 
                     }
 
@@ -142,9 +171,14 @@
 
                 @include mobile {
                     flex-direction: column;
+                    gap: 0;
                 }
 
                 .cmp-teaser__content {
+                    flex: auto;
+                    @include mobile {
+                        flex: unset;
+                    }
                     .cmp-teaser__title {
                         font-family: $gotham-pro;
                         font-size: rem(12px);
@@ -166,6 +200,9 @@
                         letter-spacing: -0.10000000149011612px;
                         text-align: left;
                         color: #615D5F;
+                        @include mobile {
+                            margin-bottom: 24px;
+                        }
                     }
                 }
 
