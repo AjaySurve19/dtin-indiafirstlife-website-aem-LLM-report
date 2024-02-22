@@ -20,6 +20,9 @@ $(document).ready(function () {
         $(this).addClass('activeTab');
     });
     
+    $('.inner-tablinks:first').addClass('activeTab');
+    $('.menuTab__section .tabcontent:first').removeClass('dsp-none');
+
     $('.inner-tablinks').click(function () {
         var tabId = $(this).attr('data-tab');
 

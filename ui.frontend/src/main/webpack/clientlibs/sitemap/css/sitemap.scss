@@ -10,12 +10,23 @@
     align-items: center;
     justify-content: space-between;
 
+    @include mobile() {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
     .titleAndSearch__title {
       color: $Aubergine;
       font-family: $gotham-pro;
       font-size: rem(32px);
       font-weight: map-get($font-weights, medium);
       line-height: 34.56px;
+
+      @include mobile() {
+        font-size: rem(24px);
+        line-height: 25.92px;
+      }
     }
 
     .titleAndSearch__search {
@@ -26,8 +37,15 @@
       width: 100%;
       max-width: 519px;
 
+      @include mobile() {
+        flex-direction: column;
+        gap: 0;
+        max-width: 100%;
+      }
+
       .input_wrapper {
         width: 100%;
+        position: relative;
 
         .sitemapSearch-input {
           width: 100%;
@@ -39,10 +57,17 @@
           font-size: rem(14px);
 
           &::placeholder {
+            color: $Lily;
             font-family: $gotham-pro;
             font-weight: map-get($font-weights, regular);
             line-height: 16.24px;
             letter-spacing: -0.2px;
+
+            @include mobile() {
+              font-size: rem(14px);
+              line-height: 16.24px;
+              letter-spacing: -0.2px;
+            }
           }
 
           @include mobile {
@@ -53,8 +78,9 @@
         .right-icon-place {
           position: absolute;
           top: 10px;
-          right: 12px;
-          display: none;
+          left: 12px;
+          width: 24px;
+          height: 24px;
         }
       }
 
@@ -76,7 +102,7 @@
           max-width: none;
           width: 100%;
           padding: 12px 24px;
-          font-size: 14px;
+          font-size: rem(16px);
           line-height: 16.24px;
         }
       }
@@ -85,11 +111,24 @@
 
   .sitemap_mainSection {
     padding: 24px 0;
+
+    @include mobile() {
+      padding: 16px 0;
+    }
+
     /* Style the tab */
     .tab {
       overflow: hidden;
       display: flex;
       align-items: center;
+
+      @include mobile() {
+        overflow-x: scroll;
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
+      }
 
       button {
         background: $white-1;
@@ -104,6 +143,11 @@
         font-size: rem(16px);
         font-weight: map-get($font-weights, regular);
         line-height: 18.56px;
+
+        @include mobile() {
+          font-family: $gotham-pro;
+          font-size: rem(16px);
+        }
 
         &.activeTab {
           background: #ffefe4;
@@ -120,7 +164,7 @@
         display: flex;
         padding: 16px;
         // flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
         align-items: center;
         gap: 24px;
         align-self: stretch;
@@ -171,6 +215,10 @@
       border-radius: 8px;
       background: $kodama-white;
 
+      @include mobile() {
+        padding: 16px;
+      }
+
       .tabContent_section {
         display: flex;
         flex-direction: column;
@@ -185,22 +233,83 @@
           font-size: rem(24px);
           font-weight: map-get($font-weights, medium);
           line-height: 25.92px;
+
+          @include mobile() {
+            font-family: $gotham-pro;
+            font-size: rem(24px);
+          }
         }
 
         &.tabContentPadding {
           padding: 24px 16px;
+
+          @include mobile() {
+            padding: 0;
+            padding-bottom: 24px;
+          }
         }
 
         &.innerTab {
           border-bottom: none;
 
           .menuTab__section {
+            width: 100%;
+
             .tabcontent {
               display: flex;
               padding: 24px 32px;
               flex-direction: column;
               align-items: flex-start;
-              gap: 32px;
+              gap: 24px;
+
+              @include mobile() {
+                padding: 24px 16px;
+                gap: 32px;
+              }
+
+              .innerTab_table {
+                display: flex;
+                padding: 8px 0px 24px 0px;
+                gap: 24px;
+                width: 100%;
+
+                @include mobile() {
+                  padding-top: 8px;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 32px;
+                }
+
+                .innerTab_table-content {
+                  width: 23%;
+
+                  .innerTab_table-title {
+                    color: $honorable-blue;
+                    font-family: $gotham-pro;
+                    font-size: rem(12px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 19.2px;
+                    text-transform: uppercase;
+                    margin-bottom: 16px;
+                  }
+
+                  ul {
+                    li {
+                      list-style: disc;
+                      color: $Aubergine;
+                      font-family: $gotham-pro;
+                      font-size: rem(14px);
+                      font-weight: map-get($font-weights, medium);
+                      line-height: 16.24px;
+                      margin-bottom: 5px;
+
+                      &:last-child {
+                        margin-bottom: 0;
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -210,6 +319,12 @@
           align-items: flex-start;
           gap: 22px;
           align-self: stretch;
+
+          @include mobile() {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+          }
 
           .redirectionLinks_wrapper {
             width: 100%;
@@ -228,8 +343,12 @@
                 color: $honorable-blue;
                 font-family: $gotham-pro;
                 font-size: rem(14px);
-                font-weight: map-get($font-weights, regular);
+                font-weight: map-get($font-weights, medium);
                 line-height: 16.24px;
+
+                @include mobile() {
+                  font-size: rem(14px);
+                }
               }
 
               img {
