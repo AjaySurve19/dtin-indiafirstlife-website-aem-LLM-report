@@ -16,7 +16,7 @@ $('.key-features-main .key-features-mainteaser .cmp-container').slick({
                     {
                         breakpoint: 768,
                         settings: {
-                            slidesToShow: 1,
+                            slidesToShow: 1.14,
                             arrows: false,
                             dots:true,
                             slidesToScroll: 1
