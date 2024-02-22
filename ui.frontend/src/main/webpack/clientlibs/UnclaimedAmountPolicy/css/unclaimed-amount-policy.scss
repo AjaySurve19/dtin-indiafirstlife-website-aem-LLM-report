@@ -5,7 +5,7 @@
 .unclaimed-amount-policy-container {
     >.cmp-container {
         display: flex;
-        padding: 24px 0px;
+        padding: 16px 0px;
         flex-direction: column;
         justify-content: center;
         align-items: flex-start;
@@ -13,7 +13,8 @@
         align-self: stretch;
         border-radius: 8px;
         background: var(--Grays-White, #FFF);
-        .unclaimed-amount-policy{
+
+        .unclaimed-amount-policy {
             width: 100%;
 
         }
@@ -22,7 +23,7 @@
             width: 100%;
             padding-bottom: 24px;
             border-bottom: 1px solid #DEDCDD;
-            
+
 
             .cmp-teaser__content {
                 display: flex;
@@ -47,7 +48,12 @@
                     font-size: rem(14px);
                     font-style: normal;
                     font-weight: map-get($font-weights, regular);
-                    line-height: 22.4px;
+                    line-height: 19.6px;
+                    letter-spacing: -0.2px;
+
+                    @include mobile {
+                        line-height: 20.72px;
+                    }
                 }
             }
 
@@ -121,11 +127,12 @@
                 align-self: stretch;
                 border-radius: 24px;
                 background: var(--Grays-Gray-50, #F4F3F4);
-            
+                min-height: 116px;
 
                 @include mobile {
                     padding: 0;
-                    
+                    min-height: initial;
+
                 }
 
                 .policy-cust-name {
@@ -159,7 +166,7 @@
 
                         @include mobile {
                             font-size: 14px;
-                            line-height: 22.4px;
+                            line-height: 16.24px;
                         }
                     }
                 }
@@ -220,15 +227,16 @@
                 grid-template-columns: 100%;
                 flex-direction: column;
                 align-items: flex-start;
-             
+
                 align-self: stretch;
-                .headtext{
+
+                .headtext {
                     margin-bottom: 16px;
 
                 }
 
                 p {
-                  
+
                     color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
@@ -267,7 +275,8 @@
                     font-weight: map-get($font-weights, regular);
                     line-height: 22.4px;
                     margin-bottom: 16px;
-                    @include mobile{
+
+                    @include mobile {
                         margin-bottom: 8px;
                     }
 
@@ -285,15 +294,15 @@
                         line-height: 22.4px;
                     }
                 }
-                
-                .addtxt{
+
+                .addtxt {
                     color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-weight: map-get($font-weights, regular);
                     line-height: 22.4px;
                     letter-spacing: -0.2px;
-                    
+
                 }
 
                 h5 {

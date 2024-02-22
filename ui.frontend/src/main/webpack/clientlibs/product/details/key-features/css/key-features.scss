@@ -130,7 +130,7 @@
                             @include mobile {
                                 margin: 0 12px;
                                 width: 100%;
-                                max-width: 90%;
+                                // max-width: 303px;
                                 // max-width: 226px;
                                 // min-height: 378px;
                             }
@@ -163,6 +163,7 @@
 
                         @include mobile {
                             padding: 16px;
+                            max-width: 303px;
                         }
 
                         .cmp-teaser__content {
@@ -257,7 +258,7 @@
                     width: 0px;
     
                     &:before {
-                        background: #FFEFE4;
+                        // background: #FFF; // Its specific color is in its respective class below how-to-buybg
                         border-radius: 50%;
                         content: "";
                         width: 8px;
@@ -273,7 +274,6 @@
 
             .cmp-container {
                 margin: 0px;
-                // padding-bottom: 48px;
                 gap: 16px;
 
                 .teaser {
@@ -283,7 +283,7 @@
                     }
 
                     .cmp-teaser {
-                        background: var(--brand-orange-orange-50, #FFEFE4);
+                        background: var(--brand-orange-orange-50, #FFF);
                         box-shadow: 0px 8px 16px 0px rgba(0, 96, 239, 0.05);
                         border: none;
                         
@@ -291,7 +291,7 @@
 
                         @include mobile {
                             max-width: 100%;
-                            width: 99%;
+                            width: auto;
 
                         }
                         .cmp-teaser__content{
@@ -335,9 +335,9 @@
 
 }
 
+// Default: When background is #FFD0AF (Dark Orange)
 .how-to-buybg {
-    // background: var(--brand-orange-orange-100, #FFD0AF);
-    background: var(--Brand-orange-Orange-50, #FFEFE4);
+    background: var(--brand-orange-orange-100, #FFD0AF);
 
     .cmp-container {
 
@@ -346,8 +346,6 @@
                 .title {
                     .cmp-title {
                         h1 {
-                            
-
                             @include mobile {
                                 font-size: 24px;
                                 line-height: 25.92px;
@@ -356,6 +354,71 @@
                                
                             }
                         }
+                    }
+                }
+                .how-to-buy-main{
+                    .teaser{
+                        .cmp-teaser{
+                            background-color: #FFEFE4;
+                        }
+                    }
+                    .slick-dots{
+                        li.slick-active button:before {
+                            background: #F26522;
+                        }
+                        li{
+                            button{
+                                &:before {
+                                    background: #FFEFE4;
+                                }
+                            }
+                        }
+
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Default: When background is #FFD0AF (Light Orange)
+.how-to-buybg-light {
+    background: var(--Brand-orange-Orange-50, #FFEFE4);
+
+    .cmp-container {
+        .box-container {
+            .cmp-container {
+                .title {
+                    .cmp-title {
+                        h1 {
+                            @include mobile {
+                                font-size: 24px;
+                                line-height: 25.92px;
+                                width: 99%;
+                                margin-bottom: 32px;
+                               
+                            }
+                        }
+                    }
+                }
+                .how-to-buy-main{
+                    .teaser{
+                        .cmp-teaser{
+                            background-color: #FFF;
+                        }
+                    }
+                    .slick-dots{
+                        li.slick-active button:before {
+                            background: #F26522;
+                        }
+                        li{
+                            button{
+                                &:before {
+                                    background: #FFD0AF;
+                                }
+                            }
+                        }
+
                     }
                 }
             }
