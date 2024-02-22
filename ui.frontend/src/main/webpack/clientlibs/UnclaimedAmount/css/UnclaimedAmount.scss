@@ -345,6 +345,7 @@
 
                 .unclaimed-amount-text-cont {
                     width: 100%;
+
                     @include mobile {
                         width: 100%;
                         padding-top: 16px;
@@ -416,6 +417,7 @@
                         .unclaimed-org {
                             margin-top: 32px;
                             width: 100%;
+
                             .cmp-text {
                                 border-radius: 8px;
                                 border: 1px solid var(--Brand-orange-True-Orange, #F26E10);
@@ -424,10 +426,11 @@
 
                                 p {
                                     color: var(--Grays-Black, #221F20);
-                                    line-height:  25.6px;
+                                    line-height: 25.6px;
                                     letter-spacing: -0.3px;
                                     font-weight: map-get($font-weights, regular);
-                                    @include mobile{
+
+                                    @include mobile {
                                         display: block;
                                     }
 
@@ -440,7 +443,8 @@
                                         line-height: 25.6px;
                                         letter-spacing: -0.2px;
                                         text-decoration-line: underline;
-                                        @include mobile{
+
+                                        @include mobile {
                                             margin-left: 8px;
                                         }
 
@@ -506,7 +510,7 @@
                 justify-content: center;
 
                 .image {
-                    
+
                     .cmp-image {
                         img {
                             height: 480px;
@@ -514,6 +518,14 @@
                     }
                 }
             }
+        }
+
+        ::-ms-input-placeholder {
+            color: var(--Grays-Gray-500, #898587);
+        }
+
+        ::placeholder {
+            color: var(--Grays-Gray-500, #898587);
         }
     }
 }
