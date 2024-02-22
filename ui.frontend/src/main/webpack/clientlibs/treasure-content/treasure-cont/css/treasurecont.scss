@@ -118,6 +118,7 @@
                         height: 100%;
                         max-width: 1062px;
                         max-height: 540px;
+
                         @include mobile {
                             max-height: 307px;
                             max-width: 327px;
@@ -331,6 +332,27 @@
                 width: 100%;
             }
 
+            .anchor-img-patch {
+                position: relative;
+
+                .anchor-card-patch {
+                    position: absolute;
+                    width: 142px;
+                    height: 32px;
+                    padding: 8px 16px 8px 16px;
+                    border-radius: 45px;
+                    background: #EDF4FD;
+                    color: #19417A;
+                    font-family: $gotham-pro;
+                    font-size: rem(12px);
+                    font-weight: map-get($font-weights, bold);
+                    line-height: 16px;
+                    width: 144px;
+                    top: 12px;
+                    left: 9px;
+                }
+            }
+
             .title-description {
                 display: flex;
                 flex-direction: column;
@@ -452,8 +474,8 @@
                     height: 40px;
 
                     &::before {
-                        content: url("/content/dam/ifliwebsite/icons/arrow-right-circle-icons1.svg");
-                        // opacity: unset;
+                        content: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png");
+                        opacity: 1;
                         display: block;
                         height: 40px;
                         width: 40px;
@@ -461,10 +483,16 @@
                     }
                 }
 
-
+                .slick-prev.slick-disabled:before {
+                    opacity: 0.25;
+                }
+                .slick-next.slick-disabled:before {
+                    cursor: auto;
+                    opacity: 0.25;
+                }
 
                 .slick-prev {
-                    left: 89%;
+                    left: 90.4%;
                     position: absolute;
                     top: -47px;
                     width: 40px;
@@ -472,7 +500,7 @@
 
                     &::before {
                         content: url("/content/dam/ifliwebsite/icons/left-arrow-btn.png");
-                        // opacity: unset;
+                        opacity: 1;
                         display: block;
                         height: 40px;
                         width: 40px;
