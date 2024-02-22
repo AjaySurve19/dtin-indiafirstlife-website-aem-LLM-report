@@ -3,150 +3,134 @@
 @import './../../../common/common-style/css/color';
 
 .cards-with-direction-cont {
-    .ifl-title {
-        .cmp-title__text {
-            width: 85%;
-            margin-bottom: 0px;
-            color: $Aubergine;
-            font-family: $gotham-pro;
-            font-size: rem(32px);
-            font-weight: map-get($font-weights, medium);
-            line-height: 34.56px;
-            @include tab {
-                width: 75%;
-            }
-
-            @include mobile {
-                font-size: 24px;
-                width: 100%;
-                margin-bottom: 32px;
-                line-height: 25.92px;
-            }
-        }
-    }
+    margin-top: 24px;
+    
     .cmp-container {
+        overflow-x: scroll;
+        padding-bottom: 24px;
         display: flex;
-        .slick-next {
-            position: absolute;
-            top: -28px;
-            left: unset;
-            right: 20px;
-            z-index: 1;
-
-            &::before {
-                content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
-                display: block;
-                height: 40px;
-                width: 40px;
-                opacity: 1;
-            }
-
-            &.slick-disabled::before {
-                cursor: auto;
-                opacity: 0.25;
-            }
-        }
-
-        .slick-prev {
-            position: absolute;
-            top: -28px;
-            left: unset;
-            right: 84px;
-            z-index: 1;
-
-            &::before {
-                content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
-                display: block;
-                height: 40px;
-                width: 40px;
-                opacity: 1;
-            }
-
-            &.slick-disabled {
-                cursor: auto;
+        @include mobile{
+            overflow-x: unset;
+        } 
+        
+            .slick-next {
+                position: absolute;
+                top: -62px;
+                left: unset;
+                right: 20px;
+                z-index: 1;
 
                 &::before {
+                    content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
+                    display: block;
+                    height: 40px;
+                    width: 40px;
+                    opacity: 1;
+                }
+
+                &.slick-disabled::before {
+                    cursor: auto;
                     opacity: 0.25;
                 }
             }
-        }
+    
+            .slick-prev {
+                position: absolute;
+                top: -62px;
+                left: unset;
+                right: 84px;
+                z-index: 1;
 
-        .slick-list {
-            margin: 0 -12px;
+                &::before {
+                    content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
+                    display: block;
+                    height: 40px;
+                    width: 40px;
+                    opacity: 1;
+                }
 
-            @include mobile {
-                margin: 0 -4px;
-                margin-right: -16px;
+                &.slick-disabled {
+                    cursor: auto;
+
+                    &::before {
+                        opacity: 0.25;
+                    }
+                }
             }
-
-            .slick-track {
-                display: flex;
-                padding: 24px 0 0 0;
+    
+            .slick-list {
+                // margin: 0 -12px;
 
                 @include mobile {
-                    padding-bottom: 16px;
-                    // padding-top: 0;
+                    // margin: 0 -4px;
+                    margin-right: -16px;
+                    
                 }
-
-                .slick-slide {
-                    height: auto !important;
-                    min-height: inherit;
-                    margin: 0 12px;
-                    width: 100%;
+    
+                .slick-track {
+                    // display: flex;
+                    // padding: 32px 0 0 0;
 
                     @include mobile {
-                        margin: 0 16px 0 0;
-                        width: 100%;
-                        // max-width: 226px;
-                        // min-height: 378px;
+                        display: flex;
+                        padding-bottom: 0;
+                        padding-top: 0;
+                    }
+
+                    .slick-slide {
+                        // height: auto;
+                        // min-height: inherit;
+                        // margin: 0 12px;
+                        @include mobile {
+                            margin: 0 12px;
+                            width: 100%;
+                            max-width: 90%;
+                            height: auto;
+                            min-height: inherit;
+                            // max-width: 226px;
+                            // min-height: 378px;
+                        }
                     }
                 }
             }
-        }
+        
         .cards-with-direction-teaser {
             display: flex;
-            // align-items: center;
+            @include mobile{
 
-            &.even-class {
-                &::after {
-                    content: url("/content/dam/ifliwebsite/icons/arrow-pointer.svg");
-                    margin: 0 24px;
-                    width: 95px;
-                    height: 36px;
-                    display: flex;
-                    align-self: center;
-                    @include tab{
-                        display: none;
-                    }
-                    @include mobile{
-                        display: none;
-                    }
+            }
+            &::after {
+                content: url("/content/dam/ifliwebsite/icons/arrow-pointer.svg");
+                margin: 0 24px;
+                width: 95px;
+                height: 36px;
+                display: flex;
+                align-self: center;
+                
+                @include mobile{
+                    display: none;
                 }
             }
-
-            &.odd-class {
-                &::after {
-                    content: url("/content/dam/ifliwebsite/icons/arror-pointer-down.svg");
-                    margin: 0 24px;
-                    width: 95px;
-                    height: 36px;
-                    display: flex;
-                    align-self: center;
-                    @include tab{
-                        display: none;
-                    }
-                    @include mobile{
-                        display: none;
-                    }
+        
+            &::after {
+                content: url("/content/dam/ifliwebsite/icons/arror-pointer-down.svg");
+                margin: 0 24px;
+                width: 95px;
+                height: 36px;
+                display: flex;
+                align-self: center;
+                
+                @include mobile{
+                    display: none;
                 }
             }
 
             &:last-child{
                 &::after {
-                    content: '';
-                    padding: 0 24px;
+                    display: none;
                 }
             }
+            
             .cmp-teaser {
                 display: flex;
                 flex-direction: column-reverse;
@@ -160,7 +144,8 @@
                 min-width: 331px;
                 justify-content: flex-end;
                 @include mobile{
-                    max-width: none ;
+                    max-width: 95% ;
+                    // height: -webkit-fill-available;
                 }
 
                 .cmp-teaser__content {
@@ -178,10 +163,9 @@
                     .cmp-teaser__title {
                         color: #4D4B4C;
                         font-family: "Gotham Pro";
-                        font-size: 14px;
+                        font-size: rem(14px);
                         font-weight: 400;
                         line-height: 19.6px;
-                        /* 19.6px */
                         letter-spacing: -0.2px;
                     }
                 }
@@ -196,24 +180,36 @@
                 }
             }
         }
+        
+    }
+    // scrollbar-css-start
+    ::-webkit-scrollbar {
+        width: 327px;
+        height: 8px;
+        @include mobile{
+            -webkit-appearance: none;
+        }
+    }
+
+    ::-webkit-scrollbar-track {
+        width: 94px;
+        height: 8px;
+        border-radius: 8px;
+        background: var(--Grays-Gray-50, #F4F3F4);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        border-radius: 8px;
+        background: $twilight;
 
     }
-    .slick-slider{
-        .slick-list{
-            .slick-track{
-                .slick-slide{
-                    width: auto !important;
-                    margin: 0;
-                    @include mobile{
-                        margin: 0 12px 0 0 ;
-                    }
-                }
-            }
-        }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: $black-12;
     }
 }
 .slick-dots {
-    bottom: -6px;
+    bottom: -16px;
 
     li.slick-active button:before {
         background: #F26522;
@@ -232,12 +228,12 @@
             width: 0px;
 
             &:before {
-                background: #D0D0D0;
+                background: #FFD0AF;
                 border-radius: 50%;
                 content: "";
                 width: 8px;
                 height: 8px;
-            }
+            } 
         }
 
 
