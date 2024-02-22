@@ -93,12 +93,24 @@ function loginButtonClickEvent() {
         }).then(function (response) {
           /* decrypt response body */
           var responseJson = JSON.parse(aes.decrypt(secretKey, response));
-          renderPolicyDetails(responseJson);
-          /*  show policy details container */
-          document.querySelector('.unclaimed-amount-policy-container').classList.remove('dsp-none');
-          apiError.style.display = 'none';    /* hide error */
-
+          if(!responseJson.message){
+            renderPolicyDetails(responseJson);
+            /*  show policy details container */
+            document.querySelector('.unclaimed-amount-policy-container').classList.remove('dsp-none');
+            apiError.style.display = 'none';    /* hide error */
+            /* Hide Form */
+            document.querySelector('.unclaimed-amount-contain').classList.add('dsp-none');
+          }else{
+            /* Show Form */
+            document.querySelector('.unclaimed-amount-contain').classList.remove('dsp-none'); 
+            /* Show Error */      
+            document.querySelector('.unclaimed-amount-policy-container').classList.add('dsp-none');   /*  hide policy details container */
+            apiError.textContent = responseJson.message;
+            apiError.style.display = 'block';     /* show error */
+          }      
         }).catch(function (error) {
+          /* Show Form */
+          document.querySelector('.unclaimed-amount-contain').classList.remove('dsp-none');
           if (error) {            
             document.querySelector('.unclaimed-amount-policy-container').classList.add('dsp-none');   /*  hide policy details container */
             apiError.textContent = error;

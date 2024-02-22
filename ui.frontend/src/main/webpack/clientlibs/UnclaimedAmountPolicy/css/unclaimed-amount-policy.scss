@@ -13,11 +13,16 @@
         align-self: stretch;
         border-radius: 8px;
         background: var(--Grays-White, #FFF);
+        .unclaimed-amount-policy{
+            width: 100%;
+
+        }
 
         .unclaimed-policy-teaser-heading {
             width: 100%;
             padding-bottom: 24px;
             border-bottom: 1px solid #DEDCDD;
+            
 
             .cmp-teaser__content {
                 display: flex;
@@ -116,11 +121,11 @@
                 align-self: stretch;
                 border-radius: 24px;
                 background: var(--Grays-Gray-50, #F4F3F4);
-                min-height: 135px;
+            
 
                 @include mobile {
                     padding: 0;
-                    min-height: initial;
+                    
                 }
 
                 .policy-cust-name {
@@ -215,12 +220,15 @@
                 grid-template-columns: 100%;
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 16px;
+             
                 align-self: stretch;
+                .headtext{
+                    margin-bottom: 16px;
+
+                }
 
                 p {
-                    grid-column: 1;
-                    grid-row: 1;
+                  
                     color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(16px);
@@ -258,6 +266,10 @@
                     font-size: rem(14px);
                     font-weight: map-get($font-weights, regular);
                     line-height: 22.4px;
+                    margin-bottom: 16px;
+                    @include mobile{
+                        margin-bottom: 8px;
+                    }
 
 
                     li::marker {
@@ -272,6 +284,16 @@
                         font-weight: map-get($font-weights, regular);
                         line-height: 22.4px;
                     }
+                }
+                
+                .addtxt{
+                    color: $Aubergine;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 22.4px;
+                    letter-spacing: -0.2px;
+                    
                 }
 
                 h5 {

@@ -71,6 +71,7 @@
                     }
 
                     .cmp-tabs__tab--active {
+                        color: var(--Brand-orange-True-Orange, #F26E10);
                         border-radius: 8px 8px 1px 1px;
                         background: transparent;
                         border-bottom: 3px solid var(--Brand-orange-True-Orange, #F26E10);
@@ -79,12 +80,12 @@
                 }
 
                 .visualize-your-plan-tab-container {
-                    @include mobile{
+                    @include mobile {
                         max-width: 1233px;
                         overflow-x: scroll;
                         padding-bottom: 32px;
                     }
-                   
+
                     >.cmp-container {
                         display: flex;
                         flex-direction: column;
@@ -96,6 +97,7 @@
                         .visualize-your-plan-tab-img-container {
                             width: 100%;
                             padding: 24px 41px;
+                            padding-top: 74px;
 
                             @include mobile {
                                 padding: 0;
@@ -132,9 +134,9 @@
                                         img {
                                             width: 100%;
 
-                                            // @include tab {
-                                            //     width: initial;
-                                            // }
+                                            @include tab {
+                                                width: initial;
+                                            }
                                         }
                                     }
 
@@ -143,10 +145,12 @@
                         }
 
                         .visualize-your-plan-images {
-                            padding: 24px 0px;
+                            // padding: 24px 0px;
+                            padding-bottom: 24px;
 
                             @include mobile {
                                 padding: 16px 0px;
+                                // padding-bottom: 16px;
                             }
 
                             .cmp-image {
@@ -165,7 +169,7 @@
                             .cmp-container {
                                 display: flex;
                                 // width: 1233px;
-                                align-items: flex-start;
+                                align-items: stretch;
                                 gap: 16px;
 
 
@@ -185,9 +189,10 @@
                                         display: flex;
                                         flex-direction: column-reverse;
                                         justify-content: flex-end;
-                                        align-items: flex-start;
+                                        // align-items: flex-start;
                                         gap: 16px;
-                                        align-self: stretch;
+                                        height: 100%;
+                                        align-items: stretch;
                                         padding: 16px;
                                         flex: 1 0 0;
                                         border-radius: 8px;

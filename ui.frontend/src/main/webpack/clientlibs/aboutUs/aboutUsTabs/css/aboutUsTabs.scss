@@ -306,3 +306,9 @@
     }
   }
 }
+.non-stickey-tab{
+  .cmp-tabs__tablist{
+    position: sticky;
+    z-index: 1;
+  }
+}
