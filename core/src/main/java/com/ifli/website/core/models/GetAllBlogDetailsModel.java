@@ -12,9 +12,7 @@ import org.apache.sling.models.annotations.injectorspecific.SlingObject;
 
 import javax.annotation.PostConstruct;
 import javax.inject.Inject;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Model(adaptables = SlingHttpServletRequest.class,defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
 public class GetAllBlogDetailsModel {
@@ -31,7 +29,11 @@ public class GetAllBlogDetailsModel {
 	private String identifier;
 	@Inject
 	@Default(values = "")
-	private List<String>  tags;
+	private String[] tags;;
+
+	@Inject
+	@Default(values = "")
+	private List<String>  pagetags;
 
 	@Inject
 	@Default(values = "")
@@ -46,13 +48,28 @@ public class GetAllBlogDetailsModel {
 	@Inject
 	@Default(values = "")
 	String pagepath;
+
+	@Inject
+	@Default(values = "")
+	String blogpage;
+
+	@Inject
+	@Default(values = "")
+	String blogpagepath;
 	Map<String, List<Object>> dataMap=new HashMap<>();
 
 
 	@PostConstruct
 	protected void init(){
 		boolean specificpath=Boolean.parseBoolean(this.specificpath);
-		dataMap=blogDetailsModelService.getListBlogDetails(identifier,tags,count,basepagepath,specificpath,pagepath,resResolverFactory);;
+		boolean blogpage=Boolean.parseBoolean(this.blogpage);
+
+		List<String> tagList=new ArrayList<>();
+		if(!tags[0].isEmpty()){
+
+			tagList=new ArrayList<>(Arrays.asList(this.tags));
+		}
+		dataMap=blogDetailsModelService.getListBlogDetails(identifier,tagList,count,basepagepath,specificpath,pagepath,blogpage,pagetags,blogpagepath,resResolverFactory);;
 	}
 
 	public Map<String, List<Object>> getListBlogDetails() {
