@@ -10,6 +10,9 @@ export function generateUnclaimAmountRequest(){
                 if (input.value || input.innerText) {
                     var inputValue = input.value ? input.value : input.innerText;
                     if(inputValue){
+                        if(dataKey == 'category'){
+                            unclaimAmountJson[dataKey] = input.querySelector('.active').getAttribute('data-category');
+                        }
                         if(dataKey == 'dateOfBirth'){
                             var date = changeDateFormate(inputValue);
                             unclaimAmountJson[dataKey] = date;
@@ -25,6 +28,7 @@ export function generateUnclaimAmountRequest(){
 
     unclaimAmountJson.policyNumber = unclaimAmountJson.policyNumber ? unclaimAmountJson.policyNumber : "";
     unclaimAmountJson.dateOfBirth = unclaimAmountJson.dateOfBirth ? unclaimAmountJson.dateOfBirth : "";
+    unclaimAmountJson.category = unclaimAmountJson.category ? unclaimAmountJson.category : "";
 
     /* encrypt request body */
     var unclaimAmountRequest = aes.encrypt(secretKey, JSON.stringify(unclaimAmountJson));
