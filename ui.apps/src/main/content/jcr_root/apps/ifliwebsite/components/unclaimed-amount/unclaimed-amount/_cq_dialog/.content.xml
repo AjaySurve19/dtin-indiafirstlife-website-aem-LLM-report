@@ -35,6 +35,11 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="Label for Life Assured Text"
                                                 name="./lifeassured" />
+                                            <lifeassureddatakey
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Datakey for Life Assured Text"
+                                                name="./lifeassuredDatakey" />
                                             <typeofassured
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
