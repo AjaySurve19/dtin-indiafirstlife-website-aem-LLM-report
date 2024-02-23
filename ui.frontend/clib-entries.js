@@ -137,6 +137,10 @@ const blogdetailscomponent = {
                                    
 }
 
+const sitemapComponent = {
+  sitemap: SOURCE_ROOT + '/clientlibs/sitemap/main.ts' ,
+}
+
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
   ...adobeAnalyticsTracking,
@@ -146,6 +150,7 @@ const templateEntries = {
   ...podcastComponent,
   ...customerServiceComponent,
   ...blogdetailscomponent,
+  ...sitemapComponent
 
 }
 

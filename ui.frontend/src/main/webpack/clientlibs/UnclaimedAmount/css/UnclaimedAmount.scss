@@ -29,7 +29,7 @@
                 flex-direction: column;
                 justify-content: center;
                 align-items: flex-start;
-                gap: 32px;
+                // gap: 32px;
 
                 @include mobile {
                     max-width: inherit;
@@ -60,7 +60,7 @@
                                 line-height: 25.92px;
 
                                 @include mobile {
-                                    font-size: rem(20px);
+                                    font-size: rem(24px);
                                     line-height: 21.6px;
                                 }
                             }
@@ -70,13 +70,14 @@
                                 width: 100%;
                                 color: #000;
                                 font-family: $gotham-pro;
-                                font-size: rem(12px);
+                                font-size: rem(14px);
                                 font-weight: map-get($font-weights, regular);
-                                line-height: 16px;
-                                letter-spacing: -0.1px;
+                                line-height: 19.6px;
+                                letter-spacing: -0.2px;
+                                margin-bottom: 32px;
 
                                 @include mobile {
-                                    font-size: rem(12px);
+                                    font-size: rem(14px);
                                 }
                             }
                         }
@@ -90,9 +91,6 @@
                 .unclaimed-amount {
                     width: 100%;
 
-                    @include mobile {
-                        padding-top: 32px;
-                    }
 
                     .unclaimed-amount-container {
                         width: 100%;
@@ -131,6 +129,7 @@
                                         align-items: center;
                                         // gap: 8px;
                                         align-self: stretch;
+                                        position: relative;
 
                                         @include tab {
                                             align-items: flex-end;
@@ -152,6 +151,40 @@
 
                                         .label-img {
                                             padding-left: 8px;
+                                            cursor: pointer;
+                                        }
+
+                                        .tooltrip-popup {
+                                            display: none;
+                                            font-family: $gotham-pro;
+                                            font-size: 0.875rem;
+                                            font-weight: map-get($font-weights, regular);
+                                            line-height: 16.24px;
+                                            min-height: 49px;
+                                            padding: 9px;
+                                            justify-content: center;
+                                            align-items: center;
+                                            border-radius: 8px;
+                                            border: none;
+                                        }
+
+                                        .label-img:hover+.tooltrip-popup {
+                                            position: absolute;
+                                            top: -54px;
+                                            background: #F26E10;
+                                            color: #FFF;
+                                            z-index: 14;
+                                            display: flex;
+                                            // border: none;
+                                            // font-family: $gotham-pro;
+                                            // font-size: 0.875rem;
+                                            // font-weight: map-get($font-weights, regular);
+                                            // line-height: 16.24px;
+                                            // min-height: 49px;
+                                            // padding: 9px;
+                                            // justify-content: center;
+                                            // align-items: center;
+                                            // border-radius: 8px;
                                         }
                                     }
 
@@ -244,7 +277,8 @@
 
                                         .rotate_img::after {
                                             content: url("./assets/image/arrows-downs.svg");
-                                            height: 21px;
+                                            width: 24px;
+                                            height: 24px;
                                             transform: rotate(180deg);
                                         }
 
@@ -257,7 +291,7 @@
                                         width: 100%;
                                         position: relative;
 
-                                     
+
 
                                         input[type=date] {
                                             font-weight: map-get($font-weights, medium);
@@ -284,23 +318,26 @@
                                             background: var(--Grays-White, #FFF);
                                         }
                                     }
-                                    .ipdate-wrapper{
+
+                                    .ipdate-wrapper {
                                         position: relative;
                                         background: transparent;
                                         cursor: pointer;
+
                                         &::after {
                                             content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
                                             display: block;
                                             height: 24px;
                                             width: 24px;
                                             right: 3%;
-                                           
+
                                             position: absolute;
                                             cursor: pointer;
                                             top: 10px;
                                             z-index: -1;
                                         }
-                                        .bg-trans{
+
+                                        .bg-trans {
                                             background: transparent;
                                             cursor: pointer;
                                         }
@@ -315,6 +352,11 @@
 
                             .unclaimed-amount-btn {
                                 width: 100%;
+                                margin-bottom: 16px;
+
+                                @include mobile {
+                                    margin-bottom: 0px;
+                                }
 
                                 .unclaimed-cnt {
                                     display: flex;
@@ -334,10 +376,13 @@
                                 }
                             }
                         }
+
                     }
                 }
 
                 .unclaimed-amount-text-cont {
+                    width: 100%;
+
                     @include mobile {
                         width: 100%;
                         padding-top: 16px;
@@ -347,12 +392,18 @@
                         display: flex;
                         flex-direction: column;
                         align-items: flex-start;
-                        gap: 8px;
                         align-self: stretch;
 
                         @include mobile {
                             width: 100%;
-                            gap: 32px;
+                        }
+
+                        .unclaimed-amount-issue {
+                            padding-bottom: 8px;
+
+                            @include mobile {
+                                padding: 0;
+                            }
                         }
 
                         .unclaimed-amount-issue,
@@ -368,7 +419,10 @@
                                     font-family: $gotham-pro;
                                     font-size: rem(16px);
                                     font-weight: map-get($font-weights, medium);
-                                    line-height: 32px;
+                                    // line-height: 32px;
+                                    line-height: 18.56px;
+                                    letter-spacing: -0.2px;
+
 
                                     @include tab {
                                         line-height: 18px;
@@ -376,12 +430,16 @@
                                         justify-content: center;
                                     }
 
+                                    @include mobile {
+                                        line-height: 32px;
+                                    }
+
                                     a {
                                         color: var(--IFL-Dark-blue, #00427E);
                                         font-family: $gotham-pro;
-                                        font-size: rem(16px);
+                                        font-size: rem(14px);
                                         font-weight: map-get($font-weights, medium);
-                                        line-height: 32px;
+                                        line-height: 16.24px;
                                         text-decoration-line: underline;
                                         cursor: pointer;
 
@@ -389,50 +447,101 @@
                                             white-space: nowrap;
                                             line-height: 14px;
                                         }
-                                    }
-                                }
-                            }
-                        }
 
-                        .unclaimed-amount-year {
-                            @include mobile {
-                                width: 100%;
-                            }
-
-                            .cmp-text {
-                                p {
-                                    @include mobile {
-                                        display: flex;
-                                        padding: 16px;
-                                        flex-direction: column;
-                                        justify-content: center;
-                                        align-items: flex-start;
-                                        // gap: 32px;
-                                        align-self: stretch;
-                                        border-radius: 8px;
-                                        border: 1px solid var(--Brand-orange-True-Orange, #F26E10);
-                                        background: var(--Brand-orange-Orange-50, #FFEFE4);
-                                        line-height: 32px;
-                                        height: 96px;
-                                        width: 100%;
-                                        max-width: initial;
-                                    }
-
-                                    a {
                                         @include mobile {
-                                            font-size: rem(16px);
                                             line-height: 32px;
                                         }
                                     }
                                 }
                             }
                         }
+
+                        .unclaimed-org {
+                            margin-top: 32px;
+                            width: 100%;
+
+                            .cmp-text {
+                                border-radius: 8px;
+                                border: 1px solid var(--Brand-orange-True-Orange, #F26E10);
+                                background: var(--Brand-orange-Orange-50, #FFEFE4);
+                                padding: 16px;
+
+                                p {
+                                    color: var(--Grays-Black, #221F20);
+                                    line-height: 25.6px;
+                                    letter-spacing: -0.3px;
+                                    font-weight: map-get($font-weights, regular);
+
+                                    @include mobile {
+                                        display: block;
+                                    }
+
+                                    a {
+                                        color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+
+                                        font-family: $gotham-pro;
+                                        font-size: rem(16px);
+                                        font-weight: map-get($font-weights, medium);
+                                        line-height: 25.6px;
+                                        letter-spacing: -0.2px;
+                                        text-decoration-line: underline;
+
+                                        @include mobile {
+                                            margin-left: 8px;
+                                        }
+
+                                    }
+                                }
+                            }
+                        }
+
+                        // .unclaimed-amount-year {
+                        //     @include mobile {
+                        //         width: 100%;
+                        //     }
+
+                        //     .cmp-text {
+                        //         p {
+                        //             @include mobile {
+                        //                 display: flex;
+                        //                 padding: 16px;
+                        //                 flex-direction: column;
+                        //                 justify-content: center;
+                        //                 align-items: flex-start;
+                        //                 // gap: 32px;
+                        //                 align-self: stretch;
+                        //                 border-radius: 8px;
+                        //                 border: 1px solid var(--Brand-orange-True-Orange, #F26E10);
+                        //                 background: var(--Brand-orange-Orange-50, #FFEFE4);
+                        //                 line-height: 32px;
+                        //                 height: 96px;
+                        //                 width: 100%;
+                        //                 max-width: initial;
+                        //             }
+
+                        //             a {
+                        //                 @include mobile {
+                        //                     font-size: rem(16px);
+                        //                     line-height: 32px;
+                        //                 }
+                        //             }
+                        //         }
+                        //     }
+                        // }
                     }
                 }
             }
 
             .input-error {
                 display: none;
+            }
+
+            // ::-ms-input-placeholder {
+            //     color: var(--Grays-Gray-500, #898587) !important;
+            // }
+
+            ::placeholder {
+                color: var(--Grays-Gray-500, #898587) !important;
             }
 
         }
@@ -451,13 +560,20 @@
                 justify-content: center;
 
                 .image {
+
                     .cmp-image {
                         img {
-                            height: 480px;
+                            // height: 480px;
+                            width: 100%;
                         }
                     }
                 }
             }
         }
+
+    }
+
+    .getpolicydetails-error {
+        padding-bottom: 16px;
     }
 }

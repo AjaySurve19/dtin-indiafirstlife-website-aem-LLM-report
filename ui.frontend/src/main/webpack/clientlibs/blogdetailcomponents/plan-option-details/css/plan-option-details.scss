@@ -71,6 +71,11 @@
                             justify-content: flex-start;
                             align-items: flex-start;
 
+                            @include mobile {
+                                overflow-x: scroll;
+                                width: 364px;
+                            }
+
                             .cmp-tabs__tab {
                                 display: flex;
                                 padding: 17px 24px 16px 24px;
@@ -134,9 +139,11 @@
                                                 content: '';
                                                 background: url('/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg');
                                                 width: 20px;
-                                                height: 21px;
+                                                height: 20px;
+                                                background-repeat: no-repeat;
+                                                background-size: contain;
                                                 left: 0px;
-                                                top: 10px;
+                                                top: 1px;
 
                                             }
                                         }
