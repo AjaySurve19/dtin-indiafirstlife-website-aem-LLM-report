@@ -380,6 +380,7 @@
             img {
               @include mobile {
                 height: 100%;
+                max-width: initial;
                 border-radius: 12px;
               }
             }
