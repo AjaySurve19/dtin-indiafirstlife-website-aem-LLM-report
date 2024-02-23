@@ -12,24 +12,25 @@
 
                     <div class="dropdown_container">
                         <div class="dropdown_wrap">
-                            <sly data-sly-list.variable="${resource.listChildren}">
-                                <sly data-sly-test="${variable.name == 'productmulti'}">
-                                    <sly data-sly-list.variableone="${variable.children}">
-                                        <p class="selectedText">${variableone.proddropdownlabel}</p>
-                                        <ul class="dropdown-content tarck-basistype dsp-none">
-                                            <li><a>${variableone.proddropdownvalue}</a></li>
-
-                                        </ul>
+                            <p class="selectedText"></p>
+                            <ul class="dropdown-content tarck-basistype dsp-none">
+                                <sly data-sly-list.variable="${resource.listChildren}">
+                                    <sly data-sly-test="${variable.name == 'productmulti'}">
+                                        <sly data-sly-list.variableone="${variable.children}">
+                                            <li value="${variableone.proddropdownvalue}">
+                                                <a>${variableone.proddropdownvalue}</a>
+                                            </li>
+                                        </sly>
                                     </sly>
                                 </sly>
-                            </sly>
+                            </ul>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="left_side_inputs_wrap">
                 <div class="input_wrapper">
-                    <label for="searchInput" class="input_label">Financial Year</label>
+                    <label for="searchInput" class="input_label">${properties.fyLabel}</label>
                     <!-- <div class="input_wrap">
                         <input type="text" placeholder="Select Financial Year">
                         <img src="/content/dam/ifliwebsite/customer-service/icons/blue-down-arrow.svg"
@@ -37,10 +38,17 @@
                     </div> -->
                     <div class="dropdown_container">
                         <div class="dropdown_wrap">
-                            <p class="selectedText">Policy Numbers</p>
+                            <p class="selectedText"></p>
                             <ul class="dropdown-content tarck-basistype dsp-none">
-                                <li><a>Track Basis*</a></li>
-                                <li><a>Policy Numbers</a></li>
+                                <sly data-sly-list.list="${resource.listChildren}">
+                                    <sly data-sly-test="${list.name == 'finalcialYearMultifield'}">
+                                        <sly data-sly-list.listItem="${list.children}">
+                                            <li value="${listItem.fyDropdownValue}"><a>${listItem.fyDropdownLabel}</a>
+                                            </li>
+                                        </sly>
+                                    </sly>
+                                </sly>
+                                <!-- <li><a>Policy Numbers</a></li> -->
                             </ul>
                         </div>
                     </div>
@@ -49,7 +57,7 @@
             </div>
             <div class="left_side_inputs_wrap">
                 <div class="input_wrapper">
-                    <label for="searchInput" class="input_label">Date of Birth</label>
+                    <label for="searchInput" class="input_label">${properties.dobLabel}</label>
                     <!-- <div class="input_wrap">
                         <input type="text" placeholder="DD/MM/YY">
                         <img src="/content/dam/ifliwebsite/customer-service/icons/calender.svg" alt="calender-icon"
@@ -64,7 +72,7 @@
             </div>
             <div class="left_side_inputs_wrap">
                 <div class="input_wrapper">
-                    <label for="searchInput" class="input_label">Number Type</label>
+                    <label for="searchInput" class="input_label">${properties.ntLabel}</label>
                     <!-- <div class="input_wrap">
                         <input type="text" placeholder="Registered A/C No.">
                         <img src="/content/dam/ifliwebsite/customer-service/icons/blue-down-arrow.svg"
@@ -72,31 +80,45 @@
                     </div> -->
                     <div class="dropdown_container">
                         <div class="dropdown_wrap">
-                            <p class="selectedText">Policy Numbers</p>
+                            <p class="selectedText"></p>
                             <ul class="dropdown-content tarck-basistype dsp-none">
-                                <li><a>Track Basis*</a></li>
-                                <li><a>Policy Numbers</a></li>
+                                <sly data-sly-list.ntList="${resource.listChildren}">
+                                    <sly data-sly-test="${ntList.name == 'numberTypeMultifield'}">
+                                        <sly data-sly-list.ntListItem="${ntList.children}">
+                                            <li value="${ntListItem.ntDropdownValue}">
+                                                <a>${ntListItem.ntDropdownLabel}</a>
+                                            </li>
+                                        </sly>
+                                    </sly>
+                                </sly>
                             </ul>
                         </div>
                     </div>
                 </div>
                 <div class="input_wrapper">
-                    <label for="searchInput" class="input_label">Registered A/C No.</label>
+                    <label for="searchInput" class="input_label">${properties.registerAcNoLabel}</label>
                     <!-- <div class="input_wrap">
                         <input type="text" placeholder="Enter Number">
                     </div> -->
                     <div class="dropdown_container">
                         <div class="dropdown_wrap">
-                            <p class="selectedText">Policy Numbers</p>
+                            <p class="selectedText"></p>
                             <ul class="dropdown-content tarck-basistype dsp-none">
-                                <li><a>Track Basis*</a></li>
-                                <li><a>Policy Numbers</a></li>
+                                <sly data-sly-list.registerAc="${resource.listChildren}">
+                                    <sly data-sly-test="${registerAc.name == 'registerAcNoMultifield'}">
+                                        <sly data-sly-list.registerAcItem="${registerAc.children}">
+                                            <li value="${registerAcItem.registerAcNoDropdownValue}">
+                                                <a>${registerAcItem.registerAcNoDropdownLabel}</a>
+                                            </li>
+                                        </sly>
+                                    </sly>
+                                </sly>
                             </ul>
                         </div>
                     </div>
                 </div>
             </div>
-            <button class="download-buttn"><Span>Download</Span></button>
+            <button class="download-buttn"><span>${properties.downloadText}</span></button>
         </div>
     </div>
 </div>

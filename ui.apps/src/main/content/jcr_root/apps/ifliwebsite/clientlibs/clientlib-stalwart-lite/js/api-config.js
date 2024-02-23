@@ -20,6 +20,7 @@
             "validateOtpApi":"https://uatgcpapi.indiafirstlife.com/api_generic_otpvalidate_module_token/",
             "tokenizationGetUnclaimAmount":"https://uatgcpapi.indiafirstlife.com/website_data/oauth/token",
             "getUnclaimAmount":"https://uatgcpapi.indiafirstlife.com/website_data/unclaimAmount",
+            "surrenderFormDownload":"https://uatgcpapi.indiafirstlife.com/oms_generatereport",
         }
         return {
             apiConfig: apiConfig,
