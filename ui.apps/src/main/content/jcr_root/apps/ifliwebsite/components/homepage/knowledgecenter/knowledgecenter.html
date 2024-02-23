@@ -27,7 +27,7 @@
             <sly data-sly-list.item="${resource.children}">
                 <sly data-sly-test="${item.name=='blogtypeMultifield'}">
                     <sly data-sly-list.card="${item.children}">
-                        <div class="kldc-body ${cardList.index == 0 ? 'active' : ''}" id="tab${cardList.count}">
+                        <div class="kldc-body-slick kldc-body ${cardList.index == 0 ? 'active' : ''}" id="tab${cardList.count}">
                             <sly data-sly-test="${!card.checkbox}">
                                 <sly data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier=(card.identifier ? card.identifier : ((card.blogtext=='Blogs' ? 'Blogs' : (card.blogtext=='Podcasts' ? 'podcast' : 'Blogs')))),
                                 tags=card.cat_type,count=(card.count ? card.count : '3'),
