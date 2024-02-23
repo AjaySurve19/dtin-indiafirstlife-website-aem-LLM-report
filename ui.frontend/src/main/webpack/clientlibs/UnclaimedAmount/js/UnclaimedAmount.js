@@ -5,6 +5,7 @@ import { isFormValid } from '../../navigationifl/header/js/validation'
 document.addEventListener('DOMContentLoaded', function () {
   calenderInitialization();
   hidePolicyDetailsSection();
+  categoryDropdownClick();
   loginButtonClickEvent();
 });
 
@@ -75,6 +76,23 @@ function calenderInitialization() {
     });
     airDatepicker.init();
   }
+}
+
+function categoryDropdownClick(){
+  var dropdownOptions = document.querySelectorAll(".dropdown-content");
+if (dropdownOptions.length > 0) {
+  dropdownOptions.forEach(function (element) {
+    element.addEventListener('click', function (event) {
+      var selectedDropdown = event.target.textContent;      
+      if(selectedDropdown == "Group"){
+        document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation','groupPolicyNumber');
+      }
+      if(selectedDropdown == "Retail"){
+        document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation','policyNumber');
+      }
+    });
+  });
+}
 }
 
 /* Login Click */

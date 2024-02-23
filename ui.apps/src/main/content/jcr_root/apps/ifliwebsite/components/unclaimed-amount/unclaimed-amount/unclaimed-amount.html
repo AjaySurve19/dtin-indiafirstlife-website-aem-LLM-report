@@ -4,21 +4,27 @@
             <div class="unclaimed-cnt">
                 <label class="add-label" for="hraId">${properties.lifeassured}</label>
                 <div class="dropdown_container">
-                    <div class="dropdown_wrap">
+                    <div class="dropdown_wrap" data-key="${properties.lifeassuredDatakey}">
                         <sly data-sly-list="${resource.children}">
                             <sly data-sly-test="${item.name=='tabs'}">
-                                <sly data-sly-list.life="${item.children}">
-                                    <sly data-sly-test="${lifeList.count==1}">
-                                        <p class="selectedText">${life.type}</p>
+                                <sly data-sly-list.category="${item.children}">
+                                    <sly data-sly-test="${categoryList.count==1}">
+                                        <p class="selectedText">${category.type}</p>
                                     </sly>
                                 </sly>
                             </sly>
                         </sly>
-                        <ul class="dropdown-content life-assured-dropdown dsp-none">
+                        <ul class="dropdown-content dsp-none">
                             <sly data-sly-list="${resource.children}">
                                 <sly data-sly-test="${item.name=='tabs'}">
-                                    <sly data-sly-list.life="${item.children}">
-                                        <li data-lifetype="${life.key}"><a>${life.type}</a></li>
+                                    <sly data-sly-list.category="${item.children}">
+                                        <sly data-sly-test="${categoryList.count==1}">
+                                            <li data-category="${category.key}" class="active"><a>${category.type}</a></li>
+                                        </sly>
+                                        <sly data-sly-test="${categoryList.count!=1}">
+                                            <li data-category="${category.key}"><a>${category.type}</a></li>
+                                        </sly>
+                                        
                                     </sly>
                                 </sly>
                             </sly>
