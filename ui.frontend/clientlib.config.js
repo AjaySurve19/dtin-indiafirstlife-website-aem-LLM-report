@@ -171,6 +171,8 @@ const cliArray = [
 
   
   {name: 'visualizeYourPlan', module:'blogdetailscomponents'},
+
+  {name: 'sitemap', module:'sitemap'},
 ]
 
 const libsArr = []
