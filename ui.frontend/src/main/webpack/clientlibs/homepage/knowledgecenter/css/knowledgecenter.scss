@@ -12,7 +12,8 @@
     justify-content: space-between;
     margin-bottom: 34px;
     align-items: flex-start;
-    @include laptop{
+
+    @include laptop {
       margin-bottom: 24px;
     }
 
@@ -81,13 +82,14 @@
         cursor: pointer;
         background-color: $un-blue;
         border: 0.5px solid #A1CBF1;
-        
+
 
         @include mobile {
           letter-spacing: -0.2px;
           width: 100%;
         }
       }
+
       // .tabs{
       //   displa;
       // }
@@ -140,23 +142,26 @@
     column-gap: 24px;
     display: none;
     // margin-bottom: 24px;
-    
+
     .slick-list {
-      @include tab{
+      @include tab {
         margin: 0 -8px;
         margin-right: -24px;
       }
-      @include mobile{
+
+      @include mobile {
         margin-right: -16px;
       }
+
       .slick-slide {
-        @include tab{
+        @include tab {
           margin: 0 8px;
         }
       }
     }
   }
-  .active{
+
+  .active {
     display: flex;
   }
 
@@ -184,7 +189,8 @@
 
     .kldc-card-head {
       margin-bottom: 23px;
-      @include laptop{
+
+      @include laptop {
         margin-bottom: 16px;
       }
 
@@ -195,7 +201,8 @@
         object-position: top;
         border-radius: 8px;
         width: 100%;
-        @include laptop{
+
+        @include laptop {
           max-height: 240px;
         }
 
@@ -264,7 +271,8 @@
         font-size: rem(16px);
         // margin-bottom: 12px;
         line-height: 18.56px;
-        @include laptop{
+
+        @include laptop {
           padding: 10px 24px;
         }
 
@@ -283,27 +291,28 @@
         }
       }
     }
-        .kldc-tagging {
-          display: flex;
-          column-gap: 16px;
-          row-gap: 8px;
-          flex-wrap: wrap;
-    
-          .chip-text {
-            display: flex;
-            width: max-content;
-            padding: 8px;
-            align-items: center;
-            border-radius: 45px;
-            background: $kodama-white;
-            color: $honorable-blue;
-            font-size: rem(12px);
-            font-style: normal;
-            font-weight: map-get($font-weights, bold);
-            line-height: 16px;
-            letter-spacing: -0.1px;
-          }
-        }
+
+    .kldc-tagging {
+      display: flex;
+      column-gap: 16px;
+      row-gap: 8px;
+      flex-wrap: wrap;
+
+      .chip-text {
+        display: flex;
+        width: max-content;
+        padding: 8px;
+        align-items: center;
+        border-radius: 45px;
+        background: $kodama-white;
+        color: $honorable-blue;
+        font-size: rem(12px);
+        font-style: normal;
+        font-weight: map-get($font-weights, bold);
+        line-height: 16px;
+        letter-spacing: -0.1px;
+      }
+    }
   }
 
   .adp-view {
@@ -336,6 +345,54 @@
       img {
         width: 32px;
         height: 32px;
+      }
+    }
+  }
+}
+
+.knowledgecenter-main.related-kitab {
+  .kldc-body-mob {
+    @include mobile {
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .kldc-card {
+      @include mobile {
+        margin: 0;
+        align-items: flex-start;
+      }
+
+      a {
+        @include mobile {
+          width: 100%;
+          flex-direction: row-reverse;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          justify-content: flex-end;
+
+          .kldc-card-head {
+            @include mobile {
+              margin: 0;
+            }
+
+            img {
+              @include mobile {
+                height: 100%;
+                max-height: initial;
+                border-radius: 12px;
+              }
+            }
+          }
+
+          .kldc-card-body {
+            @include mobile {
+              min-width: 211px;
+              height: 100%;
+            }
+          }
+        }
       }
     }
   }
