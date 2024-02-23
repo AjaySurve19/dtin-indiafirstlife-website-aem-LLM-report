@@ -34,6 +34,18 @@ $(document).ready(function () {
         }
     });
 
+    $('.sitemapSearch-btn').click(function () {
+        var searchTerm = $('.sitemapSearch-input').val(); // Get the search term from input field
+        // Check if the search term has a minimum of two characters
+        if (searchTerm.length >= 2) {
+            searchAndFilter(searchTerm); // Call search function with the search term
+        } else {
+            // If the search term has less than two characters, clear the search results
+            $('.innerTab_table-content').show(); // Show all contents
+        }
+    });
+
+
 });
 
 // Function to handle search and show/hide elements
