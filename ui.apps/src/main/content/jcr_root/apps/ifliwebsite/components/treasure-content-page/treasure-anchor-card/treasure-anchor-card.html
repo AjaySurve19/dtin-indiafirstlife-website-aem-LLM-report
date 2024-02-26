@@ -1,125 +1,51 @@
 <div class="treasure-content-card-filter">
-    <h3 class="treasure-content-filter-title">Check out Other Stories</h3>
+    <h3 class="treasure-content-filter-title">${properties.text}</h3>
     <div class="treasure-card-filtertab">
-        <p class="blue-tab active" data-tab="tab1">Science and wellbeing</p>
-        <p class="blue-tab" data-tab="tab2">Culture and Sports</p>
-        <p class="blue-tab" data-tab="tab3">Places and People</p>
-        <a href="#" class="treasure-viewall">
-            <span class="cmp-button__text">View All</span>
+        <sly data-sly-list.item="${resource.children}">
+            <sly data-sly-test="${item.name=='treasurecat'}">
+                <sly data-sly-list.card="${item.children}">
+                    <p class="blue-tab ${cardList.index == 0 ? 'active' : ''}" data-tab="tab${cardList.count}">${card.catname}</p>
+                </sly>
+            </sly>
+        </sly>
+        <a href="${properties.viewallLink}" class="treasure-viewall">
+            <span class="cmp-button__text">${properties.viewall}</span>
         </a>
     </div>
 </div>
-<div id="tab1" class="tab-content active">
-    <div class="treasure-contnet-cards">
-        <a href="#" class="card">
-            <div class="anchor-img-patch">
-                <img class="anchor-card-img" src="/content/dam/ifliwebsite/awards/treas-cont-snp1.png" alt="card-image">
-                <p class="anchor-card-patch">Places and People</p>
-            </div>
-            <div class="title-description">
-                <h3 class="treasure-card-title">National Park</h3>
-                <p>Jim Corbett National Park is India’s first and Asia’s oldest
-                    national park, established in 1936 as Hailey National Park. It
-                    was renamed in 1957 after Jim Corbett.... </p>
-            </div>
-        </a>
-        <a href="#" class="card">
-            <div class="anchor-img-patch">
-                <img class="anchor-card-img" src="/content/dam/ifliwebsite/awards/treas-cont-snp1.png" alt="card-image">
-                <p class="anchor-card-patch">Places and People</p>
-            </div>
-            <div class="title-description">
-                <h3 class="treasure-card-title">National Park</h3>
-                <p>Jim Corbett National Park is India’s first and Asia’s oldest
-                    national park, established in 1936 as Hailey National Park. It
-                    was renamed in 1957 after Jim Corbett.... </p>
-            </div>
-        </a>
-        <a href="#" class="card">
-            <div class="anchor-img-patch">
-                <img class="anchor-card-img" src="/content/dam/ifliwebsite/awards/treas-cont-snp1.png" alt="card-image">
-                <p class="anchor-card-patch">Places and People</p>
-            </div>
-            <div class="title-description">
-                <h3 class="treasure-card-title">National Park</h3>
-                <p>Jim Corbett National Park is India’s first and Asia’s oldest
-                    national park, established in 1936 as Hailey National Park. It
-                    was renamed in 1957 after Jim Corbett.... </p>
-            </div>
-        </a>
-        <a href="#" class="card">
-            <div class="anchor-img-patch">
-                <img class="anchor-card-img" src="/content/dam/ifliwebsite/awards/treas-cont-snp1.png" alt="card-image">
-                <p class="anchor-card-patch">Places and People</p>
-            </div>
-            <div class="title-description">
-                <h3 class="treasure-card-title">National Park</h3>
-                <p>Jim Corbett National Park is India’s first and Asia’s oldest
-                    national park, established in 1936 as Hailey National Park. It
-                    was renamed in 1957 after Jim Corbett.... </p>
-            </div>
-        </a>
-    </div>
-    
-</div>
+<sly data-sly-list.item="${resource.children}">
+    <sly data-sly-test="${item.name=='treasurecat'}">
+        <sly data-sly-list.card="${item.children}">
+            <div id="tab${cardList.count}" class="tab-content ${cardList.index == 0 ? 'active' : ''}">
+                <div class="treasure-contnet-cards">
+                    <sly
+                    data-sly-use.model="${'com.ifli.website.core.models.TreasureContentModel' @ path=card.catpagepath,isCat='',byNameAscending='',byNameDescending=''}">
+                        <sly data-sly-list.keysetmap="${model.treasureContentList.keySet}">
+                            <sly data-sly-list.dataListitem="${model.treasureContentList[keysetmap]}">
 
-<div id="tab2" class="tab-content">
-    <div class="treasure-contnet-cards card-space">
-        <a href="#" class="card">
-            <div class="anchor-img-patch">
-                <img class="anchor-card-img" src="/content/dam/ifliwebsite/awards/treas-cont-snp1.png" alt="card-image">
-                <p class="anchor-card-patch">Places and People</p>
-            </div>
-            <div class="title-description">
-                <h3 class="treasure-card-title">Second Tab</h3>
-                <p>Jim Corbett National Park is India’s first and Asia’s oldest
-                    national park, established in 1936 as Hailey National Park. It
-                    was renamed in 1957 after Jim Corbett.... </p>
-            </div>
-        </a>
-        <a href="#" class="card">
-            <div class="anchor-img-patch">
-                <img class="anchor-card-img" src="/content/dam/ifliwebsite/awards/treas-cont-snp1.png" alt="card-image">
-                <p class="anchor-card-patch">Places and People</p>
-            </div>
-            <div class="title-description">
-                <h3 class="treasure-card-title">Second Tab</h3>
-                <p>Jim Corbett National Park is India’s first and Asia’s oldest
-                    national park, established in 1936 as Hailey National Park. It
-                    was renamed in 1957 after Jim Corbett.... </p>
-            </div>
-        </a>
-    </div>
-</div>
+                                <a href="${dataListitem.pagepath @ extension='html'}" class="card">
+                                    <div class="anchor-img-patch">
+                                        <img class="anchor-card-img" src="${dataListitem.treasureimage}" alt="card-image">
+                                        <sly data-sly-list.tagging="${dataListitem.treasuretagging}">
+                                            <p class="anchor-card-patch">${tagging}</p>
+                                        </sly>
+                                    </div>
+                                    <div class="title-description">
+                                        <h3 class="treasure-card-title">${dataListitem.treasuretitle}</h3>
+                                        <p>${dataListitem.treasuredescription} </p>
+                                    </div>
+                                </a>
+                            </sly>
+                        </sly>
+                    </sly>
 
-<div id="tab3" class="tab-content">
-    <div class="treasure-contnet-cards card-space">
-        <a href="#" class="card">
-            <div class="anchor-img-patch">
-                <img class="anchor-card-img" src="/content/dam/ifliwebsite/awards/treas-cont-snp1.png" alt="card-image">
-                <p class="anchor-card-patch">Places and People</p>
+                </div>
+                
             </div>
-            <div class="title-description">
-                <h3 class="treasure-card-title">Third Tab</h3>
-                <p>Jim Corbett Third Tab is India’s first and Asia’s oldest
-                    national park, established in 1936 as Hailey Third Tab. It
-                    was renamed in 1957 after Jim Corbett.... </p>
-            </div>
-        </a>
-        <a href="#" class="card">
-            <div class="anchor-img-patch">
-                <img class="anchor-card-img" src="/content/dam/ifliwebsite/awards/treas-cont-snp1.png" alt="card-image">
-                <p class="anchor-card-patch">Places and People</p>
-            </div>
-            <div class="title-description">
-                <h3 class="treasure-card-title">Third Tab</h3>
-                <p>Jim Corbett Third Tab is India’s first and Asia’s oldest
-                    national park, established in 1936 as Hailey Third Tab. It
-                    was renamed in 1957 after Jim Corbett.... </p>
-            </div>
-        </a>
-    </div>
-</div>
+        </sly>
+    </sly>
+</sly>
+
 
 <a href="#" class="treasure-viewall-down">
     <span class="cmp-button__text">View All</span>
