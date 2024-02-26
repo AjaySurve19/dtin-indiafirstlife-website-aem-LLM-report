@@ -1,34 +1,67 @@
-<div class="treasure-content-container box-container">
-<p class="treasure-date">6 Feb, 2024</p>
-<h2 class="treasure-title">The Rich Legacy of Polo: A Sport Born in India</h2>
-<div class="lang-download-share-btn">
-    <div class="lang-drop">
-        <div class="dropdown_container dropdown_section-language">
-            <div class="dropdown_wrap">
-              <p class="selectedText">En</p>
-              <ul class="dropdown-content dsp-none lang_dropdown">
-                <li data-value="en"><a href="#">En</a></li>
-                <li data-value="hin"><a href="#">हिं</a></li>
-              </ul>
+<sly
+    data-sly-use.model="${'com.ifli.website.core.models.TreasureContentModel' @ path=currentPage.path,isCat='',byNameAscending='',byNameDescending=''}">
+    <sly data-sly-list.keysetmap="${model.treasureContentList.keySet}">
+        <sly data-sly-list.dataListitem="${model.treasureContentList[keysetmap]}">
+
+            <div class="treasure-content-container box-container">
+                <p class="treasure-date">${dataListitem.treasuredate}</p>
+                <h2 class="treasure-title">${dataListitem.treasuretitle}</h2>
+                <div class="lang-download-share-btn">
+                    <div class="lang-drop">
+                        <div class="dropdown_container dropdown_section-language">
+                            <div class="dropdown_wrap">
+                                <sly data-sly-list.item="${resource.children}">
+                                    <sly data-sly-test="${item.name=='tabs'}">
+                                        <sly data-sly-list.card="${item.children}">
+                                            <sly data-sly-test="${card.key in currentPage.path}">
+                                                <p class="selectedText">${card.type}</p>
+                                            </sly>
+                                        </sly>
+                                    </sly>
+                                </sly>
+                                <ul class="dropdown-content dsp-none lang_dropdown">
+                                    <sly data-sly-list.item="${resource.children}">
+                                        <sly data-sly-test="${item.name=='tabs'}">
+                                            <sly data-sly-list.card="${item.children}">
+                                                <li data-value="${card.type}"><a
+                                                        href="${card.key @ extension='html'}">${card.type}</a>
+                                                </li>
+                                            </sly>
+                                        </sly>
+                                    </sly>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="down-share">
+                        <a href="${properties.pdfpath}">
+                            <img src="/content/dam/ifliwebsite/icons/download-pdf.svg" alt="download-btn">
+                        </a>
+                    </div>
+                    <div class="down-share">
+                        <sly
+                            data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}" />
+                    </div>
+                </div>
+                <div class="line"></div>
+                <div class="author">
+                    <div class="author-detail">
+                        <div class="author-title">Written by</div>
+                        <div class="author-name">${dataListitem.writtenby}</div>
+                    </div>
+                    <div class="author-detail">
+                        <div class="author-title">Category</div>
+                        <sly data-sly-list.tagging="${dataListitem.treasuretagging}">
+                            <div class="author-name">${tagging}</div>
+                        </sly>
+                    </div>
+                    <div class="author-detail viewcounts">
+                        <div class="author-title">Views</div>
+                        <div class="author-name">${dataListitem.viewcount}</div>
+                    </div>
+                </div>
             </div>
-          </div>
-    </div>
-    <div class="down-share">
-        <img src="/content/dam/ifliwebsite/icons/download-pdf.svg" alt="download-btn">
-    </div>
-    <div class="down-share">
-        <img src="/content/dam/ifliwebsite/icons/share-btn.svg" alt="share-btn">
-    </div>
-</div>
-<div class="line"></div>
-<div class="author">
-    <div class="author-detail">
-        <div class="author-title">Written by</div>
-        <div class="author-name">Puneet Yashod</div>
-    </div>
-    <div class="author-detail">
-        <div class="author-title">Written by</div>
-        <div class="author-name">Puneet Yashod</div>
-    </div>
-</div>
-</div>
+        </sly>
+    </sly>
+</sly>
+<input type="hidden" id="viewpagecountApi" value="${currentPage.path}">

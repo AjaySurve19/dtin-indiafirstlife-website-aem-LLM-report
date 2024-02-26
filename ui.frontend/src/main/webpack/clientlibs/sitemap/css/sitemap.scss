@@ -79,6 +79,7 @@
             margin-bottom: 16px;
           }
         }
+
         .right-icon-place {
           position: absolute;
           top: 10px;
@@ -125,7 +126,10 @@
   .cmp-tabs__tablist {
     overflow: hidden;
     display: flex;
-    align-items: center;
+    padding: 8px 0px;
+    align-items: flex-start;
+    align-self: stretch;
+    background: var(--Grays-White, #FFF);
 
     @include mobile() {
       overflow-x: scroll;
@@ -171,13 +175,18 @@
       padding: 16px;
       // flex-direction: column;
       //   justify-content: flex-start;
-      //   align-items: center;
+      // align-items: center;
       //   gap: 24px;
       //   align-self: stretch;
       border-radius: 32px;
       background: $white-1;
       flex-wrap: nowrap;
       overflow-x: scroll;
+      margin-bottom: 24px;
+
+      @include mobile {
+        align-items: center;
+      }
 
       &::-webkit-scrollbar {
         display: none;
@@ -237,8 +246,8 @@
   /* Style the tab content */
   .cmp-tabs__tabpanel {
     .tabcontent {
-      margin-top: 16px;
-      padding: 6px 12px;
+      margin-top: 8px;
+      // padding: 6px 12px;
       border-radius: 8px;
       background: $kodama-white;
 
@@ -260,7 +269,7 @@
           font-size: rem(24px);
           font-weight: map-get($font-weights, medium);
           line-height: 25.92px;
-          margin-top: 16px;
+          // margin-top: 16px;
 
           @include mobile() {
             font-family: $gotham-pro;
@@ -279,15 +288,20 @@
         &.innerTab {
           border-bottom: none;
 
+          @include mobile {
+            padding-top: 24px;
+          }
+
           .menuTab__section {
             width: 100%;
 
             .tabcontent {
               //   display: flex;
-              padding: 24px 32px;
+              padding: 24px 16px;
               flex-direction: column;
               align-items: flex-start;
               gap: 24px;
+              margin-top: 0;
 
               @include mobile() {
                 padding: 0 16px;
@@ -359,6 +373,7 @@
             flex-direction: column;
             align-items: flex-start;
             gap: 16px;
+            padding-bottom: 24px;
           }
 
           .redirectionLinks_wrapper {
@@ -378,6 +393,10 @@
               border-radius: 8px;
               background: $white-1;
               cursor: pointer;
+
+              @include mobile {
+                min-width: 309px;
+              }
 
               span {
                 color: $honorable-blue;
