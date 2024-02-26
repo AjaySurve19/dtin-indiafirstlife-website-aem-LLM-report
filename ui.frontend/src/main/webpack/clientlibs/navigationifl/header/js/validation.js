@@ -65,6 +65,7 @@ export var validationobj = {
     notEmpty: notEmptyValidation,
     mobileNo: mobileNumberValidation,
     policyNumber: policyNoValidation,
+    groupPolicyNumber: groupPolicyNoValidation,
     notificationNumber:notificationNumberValidation,
     claimNumber: claimReferenceNoValidation,
     applicationNumber: applicationNoValidation,
@@ -242,6 +243,49 @@ function policyNoValidation(event) {
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").removeClass("d-none");
             $(currentElement).find(".error-txt").text("Field should contain 8 Numeric Characters");
+            fvc.querySelector("input").classList.add("error-active");
+            fvc.classList.remove("valid");
+        } else {
+            $(currentElement).find(".error-txt").text("");
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.querySelector("input").classList.remove("error-active");
+            fvc.classList.add("valid");
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Please enter valid policy number");
+        fvc.querySelector("input").classList.add("error-active");
+        fvc.classList.remove("valid");
+    }
+}
+
+/* Policy Number Validation For group */
+function groupPolicyNoValidation(event) {
+
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    var pattern = /^[A-Z]{1}[0-9]{7,}$/;
+    var letterpattern = /^[a-zA-Z]{1}/;
+    if (currentValue !== "" && currentValue != undefined) {
+        if (currentValue.length != 8) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter valid policy number");
+            fvc.querySelector("input").classList.add("error-active");
+            fvc.classList.remove("valid");
+        }else if (!letterpattern.test(currentValue)) { 
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("First letter should be alphabet");
+            fvc.querySelector("input").classList.add("error-active");
+            fvc.classList.remove("valid");
+        }  else if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter valid policy number");
             fvc.querySelector("input").classList.add("error-active");
             fvc.classList.remove("valid");
         } else {
