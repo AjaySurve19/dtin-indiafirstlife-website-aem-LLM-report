@@ -1,6 +1,6 @@
 $(document).ready(function () {
   if (window.innerWidth > 319 && window.innerWidth < 767) {
-    $(".kldc-body").slick({
+    $(".kldc-body-slick").slick({
       arrows: false,
       autoplay: false,
       slidesToShow: 1.3,

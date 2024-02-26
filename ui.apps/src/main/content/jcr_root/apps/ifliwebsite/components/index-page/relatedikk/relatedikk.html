@@ -1,5 +1,5 @@
 <sly data-sly-use.model="${'com.ifli.website.core.models.KnowledgeCenterModel'}">
-    <div class="knowledgecenter-main">
+    <div class="knowledgecenter-main related-kitab">
         <div class="knowledgecenter-heading">
             <div class="kldc-lhs">
                 <p class="kldc-title">${model.text}</p>
@@ -23,7 +23,7 @@
         </div>
         <div class="klc-body-main">
             <!-- <sly data-sly-list.blog="${model.getKCOptions.KCOptionsList}"> -->
-            <div class="kldc-body active" id="tab1">
+            <div class="kldc-body kldc-body-mob active" id="tab1">
                 <sly data-sly-use.precontents="${'com.ifli.website.core.models.InsuranceKiKitabRelatedModel' @ basepage='/content/ifliwebsite/in/en/insurance-ki-kitab',currentpagesPath=currentPage.path}">
                     <sly data-sly-list.keyName="${precontents.getRelatedData}">
                         <sly data-sly-set.array="${precontents.getRelatedData[keyName]}">
