@@ -95,12 +95,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="input_wrapper">
-                    <label for="searchInput" class="input_label">${properties.registerAcNoLabel}</label>
+                <div class="input_wrapper label">
+                    <label for="searchInput" class="input_label registerLabel">${properties.registerAcNoLabel}</label>
+                    <label for="searchInput" class="input_label colNumberLabel dsp-none">${properties.colNumNoLabel}</label>
                     <!-- <div class="input_wrap">
                         <input type="text" placeholder="Enter Number">
                     </div> -->
-                    <div class="dropdown_container"  id="registerAc">
+                    <!--/* <div class="dropdown_container"  id="registerAc">
                         <div class="dropdown_wrap">
                             <p class="selectedText"></p>
                             <ul class="dropdown-content tarck-basistype dsp-none">
@@ -115,6 +116,10 @@
                                 </sly>
                             </ul>
                         </div>
+                    </div> */-->
+                    <div class="register-wrapper">
+                        <input class="register-input" type="text" placeholder="Enter Number"
+                            data-validation="notEmpty">
                     </div>
                 </div>
             </div>

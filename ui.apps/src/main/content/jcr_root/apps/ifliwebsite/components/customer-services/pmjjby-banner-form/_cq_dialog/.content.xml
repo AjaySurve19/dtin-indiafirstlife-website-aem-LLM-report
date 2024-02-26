@@ -137,6 +137,12 @@
                         fieldDescription="Enter Product Label"
                         fieldLabel="Enter Register Account No label text"
                         name="./registerAcNoLabel" />
+                    <colNumNoLabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Label"
+                        fieldLabel="Enter Col No label text"
+                        name="./colNumNoLabel" />
                     <registerAcNo
                         jcr:primaryType="nt:unstructured"
                         jcr:title="select concern category Multifield"

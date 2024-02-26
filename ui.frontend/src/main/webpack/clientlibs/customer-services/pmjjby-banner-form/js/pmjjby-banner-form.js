@@ -8,11 +8,28 @@ $(document).ready(function () {
         $(this).find('.dropdown_wrap .selectedText').text(defaultOption);
     });
 
+    Array.from($('#numberType .dropdown_wrap ul li')).forEach(function (ele) {
+        if ($(ele).text().trim() == $('#numberType .selectedText').text().trim()) {
+            // console.log($(ele));
+            $('#numberType .input_label').addClass('dsp-none');
+            $(`.${$(ele).attr('value')}`).removeClass('dsp-none');
+        }
+    })
+
+    $('#numberType .dropdown_wrap ul li').on('click', function (e) {
+        $('.label label').addClass('dsp-none');
+        $(`.${$(this).attr('value')}`).removeClass('dsp-none');
+    })
+
     $('.download-buttn').on('click', function (event) {
         callGetFSurrenderForm().then(function (res) {
-            console.log(res);
-            const base64String = res.byteStream; // Assuming x.byteStream contains the Base64 string representing the PDF data
-            downloadPdf(base64String,'surrender_form.pdf');
+            // console.log(res);
+            if (res.code == 200 && res.message.toLowerCase() == "success") {
+                const base64String = res.byteStream; // Assuming x.byteStream contains the Base64 string representing the PDF data
+                downloadPdf(base64String, 'surrender_form.pdf');
+            } else {
+                console.log('Error');
+            }
         })
             .catch(function (error) {
                 console.error(error);
