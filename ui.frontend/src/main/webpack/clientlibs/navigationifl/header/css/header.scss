@@ -365,9 +365,11 @@
                 .nav-first {
                     display: flex;
                     gap: 64px;
+                    flex-wrap: wrap;
+                    row-gap: 32px;
 
                     .nav-list {
-                        width: 20%;
+                        width: 19.5%;
 
                         h3 {
                             margin-bottom: 8px;
@@ -1199,7 +1201,7 @@
         > li {
             border-top: 1px solid rgba(0, 0, 0, 0.10);
         }
-        >li:first-child {
+        >li:hover {
             background-color: #FFEFE4;
             a {
                 font-weight: map-get($font-weights, bold);
