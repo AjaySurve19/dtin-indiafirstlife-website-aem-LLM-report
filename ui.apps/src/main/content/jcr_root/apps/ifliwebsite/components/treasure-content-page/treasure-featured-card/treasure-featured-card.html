@@ -1,8 +1,8 @@
 <div class="featured-stories-container">
     <div class="title-drop">
-        <h3>Fea     tured Stories</h3>
+        <h3>${properties.text}</h3>
         <div class="featured-sort-dropdown">
-            <p>Sort by</p>
+            <p>${properties.droplabel}</p>
             <!-- <div class="drop-arrow">
                 <p>Recently Posted</p>
                 <img src="/content/dam/ifliwebsite/icons/arrow-down.svg" alt="drop-arrow">
@@ -11,10 +11,24 @@
             <div class="dropdown_section category_select">
                 <div class="dropdown_container drop-arrow">
                     <div class="dropdown_wrap">
-                        <p class="selectedText">Recently Posted</p>
-                        <ul class="dropdown-content dsp-none">
-                            <li data-value="Individual"><a>Individual</a></li>
-                            <li data-value="Group"><a>Group</a></li>
+                        <sly data-sly-list.item="${resource.children}">
+                            <sly data-sly-test="${item.name=='dropdowncat'}">
+                                <sly data-sly-list.card="${item.children}">
+                                    <sly data-sly-test="${cardList.count == 1}">
+                                        <p class="selectedText" data-key="${card.dropkey}">${card.dropvalue}</p>
+                                    </sly>
+                                </sly>
+                            </sly>
+                        </sly>
+                        <ul class="dropdown-content dsp-none lang_dropdown">
+                            <sly data-sly-list.item="${resource.children}">
+                                <sly data-sly-test="${item.name=='dropdowncat'}">
+                                    <sly data-sly-list.card="${item.children}">
+                                        <li data-value="${card.dropkey}"><a>${card.dropvalue}</a>
+                                        </li>
+                                    </sly>
+                                </sly>
+                            </sly>
                         </ul>
                     </div>
                 </div>
@@ -25,200 +39,27 @@
     </div>
 
     <div class="featured-stories-cards" id="paragraph-container">
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-        <div class="featured-stories-card-show">
-            <div class="featured-stories-card">
-                <img src="/content/dam/ifliwebsite/banner/fs1.png" alt="card-image">
-                <div class="feature-description">
-                    <h3>USB</h3>
-                    <p>Filing your income tax return can be super stressful. You have to plough your way through bank
-                        statements </p>
-                </div>
-            </div>
-        </div>
-
+            <sly
+                data-sly-use.model="${'com.ifli.website.core.models.TreasureContentModel' @ path=properties.pagepath ? properties.pagepath : currentPage.path,isCat='',byNameAscending='',byNameDescending=''}">
+                <sly data-sly-list.keysetmap="${model.treasureContentList.keySet}">
+                    <sly data-sly-list.dataListitem="${model.treasureContentList[keysetmap]}">
+                        <div class="featured-stories-card-show">
+                            <a href="${dataListitem.pagepath @ extension='html'}" class="featured-stories-card">
+                        
+                                <img src="${dataListitem.treasureimage}" alt="card-image">
+                                <div class="feature-description">
+                                    <h3>${dataListitem.treasuretitle}</h3>
+                                    <p>${dataListitem.treasuredescription} </p>
+                                </div>
+                            </a>
+                        </div>
+                    </sly>
+                </sly>
+            </sly>
     </div>
     <button class="treasure-featured-viewall" id="toggle-btn">
-        <p>View All
+        <p>${properties.viewall}
         <p><img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" alt="view-all">
     </button>
+    <input type="hidden" name="${properties.pagepath ? properties.pagepath : currentPage.path}" class="pagepath">
 </div>
