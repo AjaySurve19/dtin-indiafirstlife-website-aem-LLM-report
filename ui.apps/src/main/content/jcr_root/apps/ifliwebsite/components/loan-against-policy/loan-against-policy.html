@@ -6,7 +6,28 @@
         data-sly-resource="${'loan-against-policy-subtitle' @resourceType='/apps/ifliwebsite/components/text'}">
     </div>
     <div class="loan-against-policy-form-cont">
-
+        <div class="left_side_wrapper">
+            <div class="left_side_inputs">
+                <div class="left_side_inputs_wrap">
+                    <div class="input_wrapper">
+                        <label class="input_label" for="">Enter Policy Number</label>
+                        <div class="input-field-wrapper"> 
+                            <input type="text" class=" input-wrapper  policynm" placeholder="Policy Number"  >
+                        </div>
+                    </div>
+                </div>
+                <div class="left_side_inputs_wrap">
+                    <div class="input_wrapper">
+                        <label for="searchInput" class="input_label">Date of Birth</label>
+                        <div class="calender-wrapper">
+                            <input class="calender-input" id="cal-inp" type="text" placeholder="DD/MM/YYYY"
+                                data-validation="notEmpty" data-key="dob" readonly="">
+                        </div>
+                    </div>
+                </div>
+                <button class="login-buttn"><Span>Log In</Span></button>
+            </div>
+        </div>
     </div>
 </div>   
 
