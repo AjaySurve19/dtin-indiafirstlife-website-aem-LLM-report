@@ -115,11 +115,11 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				mainMap.put("blogdetails", objectList);
 			}
 		} catch (LoginException e) {
-			throw new RuntimeException(e);
+			logger.error("LoginException"+e.getMessage());
 		} catch (InvalidQueryException e) {
-			throw new RuntimeException(e);
+			logger.error("InvalidQueryException"+e.getMessage());
 		} catch (RepositoryException e) {
-			throw new RuntimeException(e);
+			logger.error("RepositoryException"+e.getMessage());
 		}finally {
 			resourceResolver.close();
 			if(session.isLive()){
@@ -314,11 +314,11 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				mainMap.put("details", objectList);
 			}
 		} catch (LoginException e) {
-			throw new RuntimeException(e);
+			logger.error("LoginException"+e.getMessage().toString());
 		} catch (InvalidQueryException e) {
-			throw new RuntimeException(e);
+			logger.error("InvalidQueryException"+e.getMessage().toString());
 		} catch (RepositoryException e) {
-			throw new RuntimeException(e);
+			logger.error("RepositoryException"+e.getMessage().toString());
 		}finally {
 			resourceResolver.close();
 			if(session.isLive()){

@@ -125,6 +125,16 @@
                                                 name="./treasuredate"
                                                 renderReadOnly="{Boolean}true"
                                                 type="treasuredate"/>
+                                            <treasuredescription
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
+                                                fieldLabel="Description for Treasure Content"
+                                                name="./treasuredescription"
+                                                renderReadOnly="{Boolean}true">
+                                                <granite:data
+                                                    jcr:primaryType="nt:unstructured"
+                                                    allowBulkEdit="{Boolean}true"
+                                                    cq-msm-lockable="jcr:description"/>
                                     </items>
                             </treasure>
                         </items>
