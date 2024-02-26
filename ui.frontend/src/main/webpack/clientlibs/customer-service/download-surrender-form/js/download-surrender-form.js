@@ -1,10 +1,11 @@
 import { isFormValid, isOtpFormValid } from "../../../navigationifl/header/js/validation";
-import { callTokenizationGetCustomerDetails, callValidateOtpApi, callTokenizationApiLeadCreation } from './api';
+import { callTokenizationGetCustomerDetails, callOtpTokenApi, callValidateOtpApi, callTokenizationApiLeadCreation } from './api';
 import { showOtpErrorMessage } from './render';
 
 document.addEventListener("DOMContentLoaded", function () {
   dobCalenderInitialization();
   sendOtpButtonClickEvent();
+  resendOtpClickEvent();
   closeOtpPopup();
   verifyOtpPopupEvent();  
   crossIconFunctionalityEvents();
@@ -255,4 +256,15 @@ function crossIconFunctionalityEvents(){
     });
   } 
 
+}
+
+/* Resend OTP Click */
+function resendOtpClickEvent(){
+  var resendOtp = document.querySelector('.surrender-otp-popup .resend-otp');
+  if(resendOtp){
+    resendOtp.addEventListener('click', function (event) {
+      event.preventDefault();
+      callOtpTokenApi();
+    })
+  }  
 }
