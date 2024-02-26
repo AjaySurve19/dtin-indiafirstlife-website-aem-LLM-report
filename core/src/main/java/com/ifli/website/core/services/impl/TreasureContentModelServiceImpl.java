@@ -58,7 +58,11 @@ public class TreasureContentModelServiceImpl implements TreasureContentModelServ
                             Property property=propertyIterator.nextProperty();
                             if (!property.getName().contains("cq:") && !property.getName().contains("jcr:")){
                                 if (!property.isMultiple()){
-                                    propertyMap.put(property.getName(),property.getValue().getString());
+                                    if(property.getName().contains("date")){
+                                        propertyMap.put(property.getName(),dateConversion(property.getValue().getString()));
+                                    }else {
+                                        propertyMap.put(property.getName(),property.getValue().getString());
+                                    }
                                 } else {
                                     Value[] values=property.getValues();
                                     List<String> tagList=new ArrayList<>();
