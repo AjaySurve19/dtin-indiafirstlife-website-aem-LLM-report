@@ -37,7 +37,7 @@ public class TreasureContentModel {
         boolean byNameDescending=this.byNameDesc.equals("") ? false : Boolean.parseBoolean(this.byNameDesc);
         mainMap=treasureContentModelService.treasureContentList(path,isCat,byNameAscending,byNameDescending);
     }
-    public Map<String, List<Object>> getBlogDetails() {
+    public Map<String, List<Object>> treasureContentList() {
         return mainMap;
     }
 }

@@ -10,19 +10,37 @@
                     <div class="lang-drop">
                         <div class="dropdown_container dropdown_section-language">
                             <div class="dropdown_wrap">
-                                <p class="selectedText">En</p>
+                                <sly data-sly-list.item="${resource.children}">
+                                    <sly data-sly-test="${item.name=='tabs'}">
+                                        <sly data-sly-list.card="${item.children}">
+                                            <sly data-sly-test="${card.key in currentPage.path}">
+                                                <p class="selectedText">${card.type}</p>
+                                            </sly>
+                                        </sly>
+                                    </sly>
+                                </sly>
                                 <ul class="dropdown-content dsp-none lang_dropdown">
-                                    <li data-value="en"><a href="#">En</a></li>
-                                    <li data-value="hin"><a href="#">हिं</a></li>
+                                    <sly data-sly-list.item="${resource.children}">
+                                        <sly data-sly-test="${item.name=='tabs'}">
+                                            <sly data-sly-list.card="${item.children}">
+                                                <li data-value="${card.type}"><a
+                                                        href="${card.key @ extension='html'}">${card.type}</a>
+                                                </li>
+                                            </sly>
+                                        </sly>
+                                    </sly>
                                 </ul>
                             </div>
                         </div>
                     </div>
                     <div class="down-share">
-                        <img src="/content/dam/ifliwebsite/icons/download-pdf.svg" alt="download-btn">
+                        <a href="${properties.pdfpath}">
+                            <img src="/content/dam/ifliwebsite/icons/download-pdf.svg" alt="download-btn">
+                        </a>
                     </div>
                     <div class="down-share">
-                        <img src="/content/dam/ifliwebsite/icons/share-btn.svg" alt="share-btn">
+                        <sly
+                            data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}" />
                     </div>
                 </div>
                 <div class="line"></div>
@@ -37,9 +55,13 @@
                             <div class="author-name">${tagging}</div>
                         </sly>
                     </div>
-                    
+                    <div class="author-detail viewcounts">
+                        <div class="author-title">Views</div>
+                        <div class="author-name">${dataListitem.viewcount}</div>
+                    </div>
                 </div>
             </div>
         </sly>
     </sly>
 </sly>
+<input type="hidden" id="viewpagecountApi" value="${currentPage.path}">

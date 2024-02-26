@@ -71,9 +71,21 @@ public class TreasureContentModelServiceImpl implements TreasureContentModelServ
                                 }
                             }
                         }
-                        String jcrTitle=node.hasProperty(JcrConstants.JCR_TITLE) ? node.getProperty(JcrConstants.JCR_TITLE).getString() : "";
-                        propertyMap.put("title",jcrTitle);
-                        propertyMap.put("pagepath",node.getParent().getPath());
+                            String jcrTitle=node.hasProperty(JcrConstants.JCR_TITLE) ? node.getProperty(JcrConstants.JCR_TITLE).getString() : "";
+                            propertyMap.put("title",jcrTitle);
+                            propertyMap.put("pagepath",node.getParent().getPath());
+                            StringBuffer viewcount=new StringBuffer();
+                            viewcount.append("SELECT * FROM [nt:unstructured] AS s WHERE ISDESCENDANTNODE([/content/ifliwebsite/in/counts])");
+                            viewcount.append("AND s.[pagePath]='"+node.getPath().replace("/jcr:content","")+"'");
+                            Query viewquery = queryManager.createQuery(viewcount.toString(), Query.JCR_SQL2);
+                            QueryResult viewqueryResult = viewquery.execute();
+                            NodeIterator viewnodeIterator = viewqueryResult.getNodes();
+                            while (viewnodeIterator.hasNext()) {
+                                Node viewnode = viewnodeIterator.nextNode();
+                                if(viewnode.hasProperty("viewcount")){
+                                    propertyMap.put("viewcount",viewnode.getProperty("viewcount").getString());
+                                }
+                            }
                         blogList.add(propertyMap);
                     }
                     finalMap.put("blogList",blogList);
@@ -114,6 +126,18 @@ public class TreasureContentModelServiceImpl implements TreasureContentModelServ
                         String jcrTitle=node.hasProperty(JcrConstants.JCR_TITLE) ? node.getProperty(JcrConstants.JCR_TITLE).getString() : "";
                         propertyMap.put("title",jcrTitle);
                         propertyMap.put("pagepath",node.getParent().getPath());
+                        StringBuffer viewcount=new StringBuffer();
+                        viewcount.append("SELECT * FROM [nt:unstructured] AS s WHERE ISDESCENDANTNODE([/content/ifliwebsite/in/counts])");
+                        viewcount.append("AND s.[pagePath]='"+node.getPath().replace("/jcr:content","")+"'");
+                        Query viewquery = queryManager.createQuery(viewcount.toString(), Query.JCR_SQL2);
+                        QueryResult viewqueryResult = viewquery.execute();
+                        NodeIterator viewnodeIterator = viewqueryResult.getNodes();
+                        while (viewnodeIterator.hasNext()) {
+                            Node viewnode = viewnodeIterator.nextNode();
+                            if(viewnode.hasProperty("viewcount")){
+                                propertyMap.put("viewcount",viewnode.getProperty("viewcount").getString());
+                            }
+                        }
                         objectList.add(propertyMap);
                         if (finalMap.containsKey(categoryName)){
                             List<Object> mainList=finalMap.get(categoryName);
