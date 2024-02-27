@@ -298,18 +298,24 @@
         </div>
         <div class="dropdown_container login-dropdwn-evt">
           <div class="dropdown_wrap">
-            <p class="selectedText">Login</p>
-            <ul class="dropdown-content dsp-none login_dropdown">
-              <li class="login-customer-menu login-customer-evt"><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img"> Customer <img class="login-cust-dropdn" src="/content/dam/ifliwebsite/header/drop-down.svg" alt="arrow"> </a></li>
-              <div class="login-customer-submenu login-customer-submenu-evt dsp-none">
-                <ul>
-                  <li><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img">Individual</a></li>
-                  <li><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img">Others</a></li>
+            <p class="selectedText">${properties.loginActive}</p>
+            <sly data-sly-list.loginSectionD="${resource.children}">
+              <sly data-sly-test="${loginSectionD.name =='loginSection'}">
+                <ul data-sly-list.loginDropdownD="${loginSectionD.children}" class="dropdown-content dsp-none login_dropdown">
+                  <li class="${loginDropdownD.children ? 'login-customer-menu login-customer-evt' : ''}"><a href="${loginDropdownD.loginLink}" target="${loginDropdownD.langTarget ? '_blank' : ''}" ><img src="${loginDropdownD.loginIcon}" alt="img">${loginDropdownD.loginName}<img data-sly-test="${loginDropdownD.children}" class="login-cust-dropdn" src="/content/dam/ifliwebsite/header/drop-down.svg" alt="arrow"> </a></li>
+                  <sly data-sly-list.loginAccordianD="${loginDropdownD.children}">
+                    <div data-sly-test="${loginAccordianD.name =='loginAccordin'}" class="login-customer-submenu login-customer-submenu-evt dsp-none">
+                      <ul data-sly-list.loginAccordD="${loginAccordianD.children}">
+                        <li><a href="${loginAccordD.loginLink}" target="${loginAccordD.langTarget ? '_blank' : ''}" ><img src="${loginAccordD.loginIcon}" alt="img">${loginAccordD.loginName}</a></li>
+                        <!-- <li><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img">Others</a></li> -->
+                      </ul>
+                    </div>
+                  </sly>
+                  <!-- <li><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img"> Distributor</a></li>
+                  <li><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img"> Employee</a></li> -->
                 </ul>
-              </div>
-              <li><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img"> Distributor</a></li>
-              <li><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img"> Employee</a></li>
-            </ul>
+              </sly>
+            </sly>
           </div>
         </div>
       </div>
@@ -447,12 +453,12 @@
                 <div class="nav-first">
                   <sly data-sly-list.hoverNavItems="${hoverDiv.children}">
                     <sly data-sly-test="${hoverNavItems.name =='hoverNavItems'}">
-                      <div data-sly-repeat.hoverNavItem="${hoverNavItems.children}" class="nav-list">
+                      <div data-sly-repeat.hoverNavItem="${hoverNavItems.children}" class="nav-list${hoverNavItemList.count > 4 ? ' wrap-list' : ''}">
                         <h3 class="${hoverNavItem.hoverNavtitleItemsTag ? 'show-new':''}"><a href="${hoverNavItem.hoverNavItemsTitleLink}" target="${hoverNavItem.titleItemsLinkTarget ? '_blank':''}">${hoverNavItem.hoverNavItemsTitle}</a></h3>
                         <sly data-sly-list.hoverNavContentItems="${hoverNavItem.children}">
                           <sly data-sly-test="${hoverNavContentItems.name =='hoverNavContent'}">
                             <ul data-sly-list.hoverNavContent="${hoverNavContentItems.children}">
-                              <li class="${hoverNavContent.hoverNavtitleTag ? 'show-new':''}"><a href="${hoverNavContent.hoverNavContentTitleLink}" target="${hoverNavContent.titleLinkTarget ? '_blank':''}">${hoverNavContent.hoverNavContentTitle}</a></li>
+                              <li class="${hoverNavContent.hoverNavtitleTag ? 'show-new':''}${hoverNavContent.hoverNavviewMore ? ' view-more':''}"><a href="${hoverNavContent.hoverNavContentTitleLink}" target="${hoverNavContent.titleLinkTarget ? '_blank':''}">${hoverNavContent.hoverNavContentTitle}</a><img data-sly-test="${hoverNavContent.hoverNavviewMore}" src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="xyx"></li>
                               <!-- <li><a href="#">Life insurance</a></li>
                               <li><a href="#">NRI Life Insurance Plans</a></li> -->
                             </ul>
@@ -632,18 +638,24 @@
 
       <div class="dropdown_container login-dropdwn-evt">
         <div class="dropdown_wrap">
-          <p class="selectedText">Login</p>
-          <ul class="dropdown-content dsp-none login_dropdown">
-            <li class="login-customer-menu login-customer-evt"><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img"> Customer <img class="login-cust-dropdn" src="/content/dam/ifliwebsite/header/drop-down.svg" alt="arrow"> </a></li>
-            <div class="login-customer-submenu login-customer-submenu-evt dsp-none">
-              <ul>
-                <li><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img">Individual</a></li>
-                <li><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img">Others</a></li>
+          <p class="selectedText">${properties.loginActive}</p>
+          <sly data-sly-list.loginSection="${resource.children}">
+            <sly data-sly-test="${loginSection.name =='loginSection'}">
+              <ul data-sly-list.loginDropdown="${loginSection.children}" class="dropdown-content dsp-none login_dropdown">
+                <li class="${loginDropdown.children ? 'login-customer-menu login-customer-evt' : ''}"><a href="${loginDropdown.loginLink}" target="${loginDropdown.langTarget ? '_blank' : ''}"><img src="${loginDropdown.loginIcon}" alt="img">${loginDropdown.loginName}<img data-sly-test="${loginDropdown.children}" class="login-cust-dropdn" src="/content/dam/ifliwebsite/header/drop-down.svg" alt="arrow"> </a></li>
+                <sly data-sly-list.loginAccordian="${loginDropdown.children}">
+                  <div data-sly-test="${loginAccordian.name =='loginAccordin'}" class="login-customer-submenu login-customer-submenu-evt dsp-none">
+                    <ul data-sly-list.loginAccord="${loginAccordian.children}">
+                      <li><a href="${loginAccord.loginLink}" target="${loginAccord.langTarget ? '_blank' : ''}" ><img src="${loginAccord.loginIcon}" alt="img">${loginAccord.loginName}</a></li>
+                      <!-- <li><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img">Others</a></li> -->
+                    </ul>
+                  </div>
+                </sly>
+                <!-- <li><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img"> Distributor</a></li>
+                <li><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img"> Employee</a></li> -->
               </ul>
-            </div>
-            <li><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img"> Distributor</a></li>
-            <li><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img"> Employee</a></li>
-          </ul>
+            </sly>
+          </sly>
         </div>
       </div>
     </div>

@@ -434,6 +434,11 @@
                                                                                     </items>
                                                                                 </field>
                                                                             </multifield_tab>
+                                                                            <active-login-text
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                fieldLabel="Active Login Text"
+                                                                                name="./loginActive"/>
                                                                             <login
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
@@ -442,7 +447,7 @@
                                                                                 <field
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
-                                                                                    name="./login">
+                                                                                    name="./loginSection">
                                                                                     <items jcr:primaryType="nt:unstructured">
                                                                                         <columns
                                                                                             jcr:primaryType="nt:unstructured"
@@ -451,13 +456,66 @@
                                                                                                 <loginname
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                                                    fieldLabel="login heading"
-                                                                                                    name="./loginname"/>
+                                                                                                    fieldLabel="Login Heading"
+                                                                                                    name="./loginName"/>
+                                                                                                <loginicon
+                                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                                    fieldLabel="Login Icon"
+                                                                                                    name="./loginIcon"/>
                                                                                                 <loginlink
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                                                                    fieldLabel="login Redirection Link"
-                                                                                                    name="./login_link"/>
+                                                                                                    fieldLabel="Login Redirection Link"
+                                                                                                    name="./loginLink"/>
+                                                                                                <lang-target
+                                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                    name="./langTarget"
+                                                                                                    text="Select if link is external?"
+                                                                                                    uncheckedValue="false"
+                                                                                                    value="true"/>
+                                                                                                <login-accordian
+                                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                                                    composite="{Boolean}true"
+                                                                                                    fieldLabel="Login Accordian">
+                                                                                                    <field
+                                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                                                                        name="./loginAccordin">
+                                                                                                        <items jcr:primaryType="nt:unstructured">
+                                                                                                            <columns
+                                                                                                                jcr:primaryType="nt:unstructured"
+                                                                                                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                                                                                <items jcr:primaryType="nt:unstructured">
+                                                                                                                    <loginname
+                                                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                                                        fieldLabel="Login Heading"
+                                                                                                                        name="./loginName"/>
+                                                                                                                    <loginicon
+                                                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                                                        fieldLabel="Login Icon"
+                                                                                                                        name="./loginIcon"/>
+                                                                                                                    <loginlink
+                                                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                                                        fieldLabel="Login Redirection Link"
+                                                                                                                        name="./loginLink"/>
+                                                                                                                    <lang-target
+                                                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                                        name="./langTarget"
+                                                                                                                        text="Select if link is external?"
+                                                                                                                        uncheckedValue="false"
+                                                                                                                        value="true"/>
+                                                                                                                </items>
+                                                                                                            </columns>
+                                                                                                        </items>
+                                                                                                    </field>
+                                                                                                </login-accordian>
                                                                                             </items>
                                                                                         </columns>
                                                                                     </items>
@@ -600,6 +658,13 @@
                                                                                                             fieldDescription="Leave empty if there is no tag"
                                                                                                             name="./hoverNavtitleTag"
                                                                                                             text="Has 'New' Tag"
+                                                                                                            uncheckedValue="false"
+                                                                                                            value="true"/>
+                                                                                                        <hover-nav-view-more
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                            name="./hoverNavViewMore"
+                                                                                                            text="Check If it is view more button"
                                                                                                             uncheckedValue="false"
                                                                                                             value="true"/>
                                                                                                     </items>
