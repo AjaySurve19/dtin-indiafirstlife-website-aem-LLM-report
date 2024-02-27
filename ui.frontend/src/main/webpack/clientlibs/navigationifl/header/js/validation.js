@@ -655,10 +655,12 @@ function panCardValidation(event) {
         event.currentTarget.classList.remove("error-active");
     }
 
-    if (currentValue == '') {
-        $(currentElement).find(".error-txt").removeClass("d-block");
-        $(currentElement).find(".error-txt").text("");
-        fvc.classList.add("valid");
-        event.currentTarget.classList.remove("error-active");
+    if($(currentElement).find('input').attr("data-required") == "no" || $(currentElement).find('input').attr("data-required") == undefined){
+        if (currentValue == '') {
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            $(currentElement).find(".error-txt").text("");
+            fvc.classList.add("valid");
+            event.currentTarget.classList.remove("error-active");
+        }
     }
 }

@@ -19,10 +19,10 @@
             <div id="tab${cardList.count}" class="tab-content ${cardList.index == 0 ? 'active' : ''}">
                 <div class="treasure-contnet-cards">
                     <sly
-                    data-sly-use.model="${'com.ifli.website.core.models.TreasureContentModel' @ path=card.catpagepath,isCat='',byNameAscending='',byNameDescending=''}">
+                    data-sly-use.model="${'com.ifli.website.core.models.TreasureContentModel' @ path=card.catpagepath,isCat='',byNameAscending='',byNameDescending='',count=properties.count}">
                         <sly data-sly-list.keysetmap="${model.treasureContentList.keySet}">
                             <sly data-sly-list.dataListitem="${model.treasureContentList[keysetmap]}">
-                                <sly data-sly-test="${dataListitemList.count <= 4}">
+                                
                                 <a href="${dataListitem.pagepath @ extension='html'}" class="card">
                                     <div class="anchor-img-patch">
                                         <img class="anchor-card-img" src="${dataListitem.treasureimage}" alt="card-image">
@@ -35,7 +35,7 @@
                                         <p>${dataListitem.treasuredescription} </p>
                                     </div>
                                 </a>
-                                </sly>
+                                
                             </sly>
                         </sly>
                     </sly>
