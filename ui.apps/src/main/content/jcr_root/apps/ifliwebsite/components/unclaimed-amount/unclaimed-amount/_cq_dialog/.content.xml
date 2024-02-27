@@ -134,6 +134,11 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="Validation for PAN Card field"
                                                 name="./panValidation" />
+                                            <pandatarequired
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Data Required for PAN Card field"
+                                                name="./panDataRequired" />
                                             <borrow
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"

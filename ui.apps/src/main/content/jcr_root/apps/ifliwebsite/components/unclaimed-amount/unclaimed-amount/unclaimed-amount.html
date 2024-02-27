@@ -62,8 +62,8 @@
             <div class="unclaimed-cnt" data-sly-test="${properties.pan}">
                 <label class="add-label" for="pan">${properties.pan}</label>
                 <div class="add-control">
-                    <input data-key="${properties.panDatakey}" data-validation="${properties.panValidation}"
-                        class="add-input" id="pan" type="text" autocomplete="off" placeholder="${properties.panplace}">
+                    <input data-key="${properties.panDatakey}" data-validation="${properties.panValidation}" data-required="${properties.panDataRequired}"
+                        class="add-input" id="pan" type="text" autocomplete="off" placeholder="${properties.panplace}" maxlength="10">
                     <span class="error-txt"></span>
                 </div>  
             </div>
@@ -72,7 +72,7 @@
             <div class="unclaimed-cnt">
                 <label class="add-label" for="hraId">${properties.borrow}</label>
                 <div class="add-control">
-                    <input class="add-input" type="text" autocomplete="off" placeholder="${properties.borrowplace}">
+                    <input class="add-input" type="text" autocomplete="off" placeholder="${properties.borrowplace}" data-validation="onlyAlpha">
                     <span class="error-txt"></span>
                 </div>
             </div>

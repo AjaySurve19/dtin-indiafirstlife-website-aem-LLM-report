@@ -168,20 +168,25 @@
 
                         .visualize-your-plan-tab-teaser-container {
                             .cmp-container {
+                                width: 100%;
                                 display: flex;
                                 // width: 1233px;
                                 align-items: stretch;
                                 gap: 16px;
+                                padding-bottom: 24px;
 
+                                @include mobile {
+                                    padding-bottom: 0;
+                                }
 
                                 .visualize-your-plan-teaser {
                                     width: 100%;
-                                    max-width: 296px;
+                                    min-width: 296.25px;
+                                    max-width: 296.25px;
 
-                                    // @include tab {
-                                    //     max-width: initial;
-                                    //     // width: 296px;
-                                    // }
+                                    @include mobile {
+                                        min-width: 290px;
+                                    }
 
                                     .cmp-teaser {
                                         width: 100%;
@@ -321,6 +326,7 @@
         }
 
         // scrollbar-css-start
+
         ::-webkit-scrollbar {
             width: 327px;
             height: 8px;
@@ -344,5 +350,15 @@
         }
 
         // scrollbar-css-end
+    }
+}
+
+.overflow-scroll {
+    overflow-x: scroll;
+
+    @include mobile {
+        &::-webkit-scrollbar {
+            display: none;
+        }
     }
 }

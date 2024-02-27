@@ -183,6 +183,7 @@
       flex-wrap: nowrap;
       overflow-x: scroll;
       margin-bottom: 24px;
+      align-items: center;
 
       @include mobile {
         align-items: center;
@@ -297,20 +298,21 @@
 
             .tabcontent {
               //   display: flex;
-              padding: 24px 16px;
+              padding: 24px 0px;
               flex-direction: column;
               align-items: flex-start;
               gap: 24px;
               margin-top: 0;
 
+
               @include mobile() {
-                padding: 0 16px;
+                padding: 0;
                 gap: 32px;
               }
 
               .innerTab_table {
                 display: flex;
-                padding: 8px 0px 24px 0px;
+                padding: 8px 16px 24px 16px;
                 column-gap: 24px;
                 row-gap: 40px;
                 width: 100%;
@@ -342,6 +344,8 @@
                   }
 
                   ul {
+                    padding-left: 18px;
+
                     li {
                       list-style: disc;
                       color: $Aubergine;
@@ -396,6 +400,9 @@
 
               @include mobile {
                 min-width: 309px;
+                min-width: initial;
+                max-width: initial;
+                width: 100%;
               }
 
               span {
