@@ -190,8 +190,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 // Header click events
-$('.submenu-list-evt').on('click', function () {
-  $(this).toggleClass('active').next('.deskhumb-drop-suboption-div').toggleClass('dsp-none');
+$('.submenu-list-evt').on('click', function (e) {
+  e.preventDefault();
+  $(this).parent().toggleClass('active').next('.deskhumb-drop-suboption-div').toggleClass('dsp-none');
 })
 
 $('.login-customer-evt').on('click', function (e) {
