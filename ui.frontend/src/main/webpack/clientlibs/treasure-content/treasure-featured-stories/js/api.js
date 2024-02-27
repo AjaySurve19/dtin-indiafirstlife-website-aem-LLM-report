@@ -10,7 +10,8 @@ export function treasureapi(identifier) {
                     "path": "/content/ifliwebsite/in/en/treasure-content/science-and-wellbeing",
                     "isCategory": true,
                     "isNameAscending": "",
-                    "isNameDescending": ""
+                    "isNameDescending": "",
+                    "count":""
                 }
             }
         }

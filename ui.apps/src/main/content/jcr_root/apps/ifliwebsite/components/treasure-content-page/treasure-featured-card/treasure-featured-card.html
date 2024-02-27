@@ -40,7 +40,7 @@
 
     <div class="featured-stories-cards" id="paragraph-container">
             <sly
-                data-sly-use.model="${'com.ifli.website.core.models.TreasureContentModel' @ path=properties.pagepath ? properties.pagepath : currentPage.path,isCat='',byNameAscending='',byNameDescending=''}">
+                data-sly-use.model="${'com.ifli.website.core.models.TreasureContentModel' @ path=properties.pagepath ? properties.pagepath : currentPage.path,isCat='',byNameAscending='',byNameDescending='',count=''}">
                 <sly data-sly-list.keysetmap="${model.treasureContentList.keySet}">
                     <sly data-sly-list.dataListitem="${model.treasureContentList[keysetmap]}">
                         <div class="featured-stories-card-show">
