@@ -350,11 +350,11 @@
         flex-wrap: wrap;
         margin-bottom: 32px;
 
-        @include mobile {
-            .card:nth-of-type(n+3) {
-                display: none;
-            }
-        }
+        // @include mobile {
+        //     .card:nth-of-type(n+3) {
+        //         display: none;
+        //     }
+        // }
 
         .card {
             align-items: center;
