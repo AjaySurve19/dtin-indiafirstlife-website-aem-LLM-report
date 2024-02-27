@@ -9,8 +9,12 @@ export function rendertreasurecards(response,identifier) {
 
     if (identifier == "recent") {
         response.sort((a, b) => {
-            return b.viewcount - a.viewcount; // Descending order
+            // Convert date strings to Date objects for comparison
+            const dateA = new Date(a.treasuredate);
+            const dateB = new Date(b.treasuredate);
+            return dateA - dateB; // Compare dates
         });
+        
         rendertreasurehtml(response);
 
     } else if (identifier == "popular") { 
