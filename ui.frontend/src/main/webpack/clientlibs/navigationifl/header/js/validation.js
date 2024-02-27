@@ -73,6 +73,7 @@ export var validationobj = {
     onlyAlpha: onlyAlphaValidation,
     alphanumberic: alphanumberic,
     emailaddressValidation: emailaddressValidation,
+    panNumber: panCardValidation,
     /* otpValidation: otpValidation */
 };
 
@@ -628,4 +629,36 @@ function otpValidation(otpInputWrapper){
             otpInputWrapper.siblings('.error-txt').text("");
         }
     }     
+}
+
+/* Pan card validation */
+function panCardValidation(event) {
+    //GET ALL ELEMENTS
+    // debugger;
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    var pattern = /[a-zA-z]{5}\d{4}[a-zA-Z]{1}/;
+
+    if (!pattern.test(currentValue)) {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").removeClass("d-none");
+        $(currentElement).find(".error-txt").text("Please Enter Valid PAN number");
+        fvc.classList.remove("valid");
+        event.currentTarget.classList.add("error-active");
+    } else {
+        $(currentElement).find(".error-txt").removeClass("d-block");
+        $(currentElement).find(".error-txt").text("");
+        fvc.classList.add("valid");
+        event.currentTarget.classList.remove("error-active");
+    }
+
+    if (currentValue == '') {
+        $(currentElement).find(".error-txt").removeClass("d-block");
+        $(currentElement).find(".error-txt").text("");
+        fvc.classList.add("valid");
+        event.currentTarget.classList.remove("error-active");
+    }
 }

@@ -51,6 +51,7 @@ public class CsvServlet extends SlingAllMethodsServlet {
 					char escape = request.getParameter("escape").charAt(0);
 					String cfmodel=request.getRequestParameter("cf_model").getString();
 					String folderpath=request.getRequestParameter("cf_folderpath").getString();
+					String selector = request.getRequestPathInfo().getSelectors()[0];
 					int line = 0;
 					boolean strictQuotes = false;
 					boolean ignoreLeadingWhiteSpace = true;
@@ -70,10 +71,19 @@ public class CsvServlet extends SlingAllMethodsServlet {
 						separationConfigMap.put("configName",configName);
 						separationConfigMap.put("cf_model",cfmodel);
 						separationConfigMap.put("cf_folderpath",folderpath);
-						separationConfigMap.put("fragment-name",request.getRequestParameter("fragment-name").getString());
-
-						status = csvService.contentFragmentCreation(separationConfigMap);
-						response.getWriter().println(status);
+//						separationConfigMap.put("fragment-name",request.getRequestParameter("fragment-name").getString());
+						switch (selector) {
+							case "fragmentCreation":
+								status = csvService.contentFragmentCreation(separationConfigMap);
+								response.getWriter().println(status);
+								break;
+							case "processCSV":
+								status=csvService.processCSV(separationConfigMap);
+								response.getWriter().println(status);
+								break;
+							default:
+								response.getWriter().println(false);
+						}
 
 					} else {
 						logger.error("\nFile not Selected or file is not CSV\n");

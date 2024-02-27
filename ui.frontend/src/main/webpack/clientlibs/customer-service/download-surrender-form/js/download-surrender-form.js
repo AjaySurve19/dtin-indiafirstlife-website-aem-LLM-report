@@ -161,6 +161,7 @@ function verifyOtpPopupEvent() {
   if(closethankuPopupBtn){
     closethankuPopupBtn.addEventListener("click", function () {
       thankYouPopup.style.display = "none";
+      clearDownloadSurrenderForm();
     });
   }
 
@@ -169,6 +170,7 @@ function verifyOtpPopupEvent() {
     thankYouPopup.addEventListener("click", function (event) {
       if (event.target === thankYouPopup) {
         thankYouPopup.style.display = "none";
+        clearDownloadSurrenderForm();
       }
     });
   }
@@ -192,6 +194,8 @@ function closeOtpPopup() {
               clearOtpPopup();
               otpPopup.style.display = 'none';
               document.body.style.overflow = 'auto';  /* Enable scrolling */
+
+              clearDownloadSurrenderForm();
           }
       });
   }
@@ -228,6 +232,7 @@ export function openThankyouPopup(){
 function crossIconFunctionalityEvents(){
   var crossIcons = document.querySelectorAll('.surrender-form-wrapper .cross-icon');
   var inputFields = document.querySelectorAll('.surrender-form-wrapper .input_wrapper input');
+  let apiError = document.querySelector('.surrender-form .surrender-form-api-error');
 
   if(crossIcons.length > 0){
     crossIcons.forEach(function (eachCross) {
@@ -237,6 +242,12 @@ function crossIconFunctionalityEvents(){
         inputWrapper.querySelector('input').classList.remove('error-active');
         inputWrapper.querySelector('.error-txt').innerText = '';
         eachCross.style.display = "none";
+
+        if(apiError.textContent != ''){
+          apiError.textContent = '';
+          apiError.style.display = 'none';
+        }
+        
       });
     });
   }
@@ -267,4 +278,21 @@ function resendOtpClickEvent(){
       callOtpTokenApi();
     })
   }  
+}
+
+/* clear form fields */
+function clearDownloadSurrenderForm(){
+  var inputs = document.querySelectorAll('.surrender-form input');
+
+  if (inputs.length > 0) {
+    inputs.forEach(function (eachInput) {
+      eachInput.value = '';
+      if (eachInput.classList.contains("error-active")) {
+        eachInput.classList.remove('error-active');
+      }
+      if (eachInput.closest('.input_wrapper').querySelector('.error-txt') && (eachInput.closest('.input_wrapper').querySelector('.error-txt')).innerText != '') {
+        (eachInput.closest('.input_wrapper').querySelector('.error-txt')).innerText = '';
+      }
+    });
+  }
 }
