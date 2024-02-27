@@ -54,11 +54,7 @@
                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                             fieldLabel="Enter Category Page Path of topic whose listing needs to be fetched"
                                             name="./catpagepath"/>
-                                        <count
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                            fieldLabel="Enter the count for Cards"
-                                            name="./count"/>
+                                    
                                     </items>
                                 </columns>
                             </items>
