@@ -26,7 +26,7 @@ public class TreasureContentModelServiceImpl implements TreasureContentModelServ
     @Reference
     ResourceHelper resourceHelper;
     @Override
-    public Map<String, List<Object>> treasureContentList(String path, boolean isCategory,boolean byNameAsc,boolean byNameDesc) {
+    public Map<String, List<Object>> treasureContentList(String path, boolean isCategory,boolean byNameAsc,boolean byNameDesc,String count) {
         Map<String, List<Object>> finalMap=new LinkedHashMap<>();
         ResourceResolver resourceResolver=null;
         Session session=null;
