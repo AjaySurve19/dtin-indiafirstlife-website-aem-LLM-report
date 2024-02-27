@@ -20,8 +20,8 @@
                     basepagepath=(itemList.basepagepathCard ? itemList.basepagepathCard : ((itemList.titleCard=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center/blog' : (itemList.titleCard=='Podcasts' ? '/content/ifliwebsite/in/en/podcast' : '/content/ifliwebsite/in/en/knowledge-center/blog')))),
                     specificpath='',pagepath='',pagetags=''}">
                         <sly data-sly-list.cardListitem="${paretentContent.getListBlogDetails['details']}">
-                            <!-- ${cardListitem} -->
-                            <div class="card">
+                            <!--/* ${cardListitem} */-->
+                            <a class="card" href="${cardListitem.pageurl @ extension='html'}">
                                 <div class="card_img-section card_video-section">
                                     <img src="${cardListitem.podcastimage || cardListitem.featuredImage}"
                                         alt="card-image" class="card-img">
@@ -46,12 +46,12 @@
                                     <div class="card-description">
                                         <p>${cardListitem.blog_desc}</p>
                                     </div>
-                                    <div class="card-button">
+                                    <!-- <div class="card-button">
                                         <button class="card_button-btn"><span class="card_button-text">Read
                                                 More</span></button>
-                                    </div>
+                                    </div> -->
                                 </div>
-                            </div>
+                            </a>
                         </sly>
                     </sly>
                 </div>
