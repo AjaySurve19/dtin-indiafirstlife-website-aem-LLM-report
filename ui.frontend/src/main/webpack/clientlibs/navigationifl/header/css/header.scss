@@ -205,6 +205,7 @@
                             display: flex;
                             justify-content: space-between;
                             cursor: pointer;
+                            color: #221F20;
                             &.active {
                                 font-weight: 500;
                                 .drop-plus{
@@ -213,6 +214,9 @@
                                 .drop-minus{
                                     display: block;
                                 }
+                            }
+                            > div {
+                                padding-left: 10px;
                             }
                         }
                         .deskhumb-drop-suboption-div {
