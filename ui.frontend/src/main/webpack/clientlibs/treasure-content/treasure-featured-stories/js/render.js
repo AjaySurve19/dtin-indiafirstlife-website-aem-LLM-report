@@ -12,15 +12,23 @@ export function rendertreasurecards(response,identifier) {
             // Convert date strings to Date objects for comparison
             const dateA = new Date(a.treasuredate);
             const dateB = new Date(b.treasuredate);
-            return dateA - dateB; // Compare dates
+            return dateB - dateA; // Compare dates
         });
         
         rendertreasurehtml(response);
 
     } else if (identifier == "popular") { 
         response.sort((a, b) => {
-            return b.viewcount - a.viewcount; // Descending order
-        });
+            // First, compare viewcount if both items have it
+            if (a.viewcount && b.viewcount) {
+                return parseInt(b.viewcount) - parseInt(a.viewcount);
+            }
+            // If only one item has viewcount, place it before
+            else if (a.viewcount) {
+                return -1;
+            } else if (b.viewcount) {
+                return 1;
+            }})
         rendertreasurehtml(response)
     }
 
