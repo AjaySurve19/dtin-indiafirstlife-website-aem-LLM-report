@@ -6,8 +6,9 @@ document.addEventListener("DOMContentLoaded", function () {
   dobCalenderInitialization();
   sendOtpButtonClickEvent();
   resendOtpClickEvent();
-  closeOtpPopup();
+  /* closeOtpPopup(); */
   verifyOtpPopupEvent();  
+  otpCursorShift();
   crossIconFunctionalityEvents();
 });
 
@@ -187,19 +188,19 @@ export function openOtpPopup() {
 }
 
 /* OTP popup outside Click close popup Start */
-function closeOtpPopup() {  
+/* function closeOtpPopup() {  
   if (otpPopup) {
     otpPopup.addEventListener('click', function (event) {
           if (event.target === otpPopup) {
               clearOtpPopup();
               otpPopup.style.display = 'none';
-              document.body.style.overflow = 'auto';  /* Enable scrolling */
+              document.body.style.overflow = 'auto';  
 
               clearDownloadSurrenderForm();
           }
       });
   }
-}
+} */
 
 function clearOtpPopup(){
   var otpPopupInputs = document.querySelectorAll('.otp-validation input');
@@ -280,10 +281,30 @@ function resendOtpClickEvent(){
   }  
 }
 
+/* otp cursor shift */
+function otpCursorShift() {
+  var otpInputs = document.querySelectorAll('.otp-inputs');
+  if (otpInputs.length > 0) {
+    otpInputs.forEach(function (eachOtpInput) {
+      eachOtpInput.addEventListener('input', function () {
+        var maxLength = parseInt(this.getAttribute('maxlength'));
+        var currentLength = this.value.length;
+        if (currentLength >= maxLength) {
+          var nextInput = this.nextElementSibling;
+          if (nextInput !== null) {
+            nextInput.focus();
+          }
+        }
+      });
+
+    })
+  }
+}
+
 /* clear form fields */
 function clearDownloadSurrenderForm(){
   var inputs = document.querySelectorAll('.surrender-form input');
-
+  var crossIcons = document.querySelectorAll('.surrender-form .cross-icon');
   if (inputs.length > 0) {
     inputs.forEach(function (eachInput) {
       eachInput.value = '';
@@ -294,5 +315,12 @@ function clearDownloadSurrenderForm(){
         (eachInput.closest('.input_wrapper').querySelector('.error-txt')).innerText = '';
       }
     });
+  }
+
+  /* hide cross icons */
+  if(crossIcons.length > 0){
+    crossIcons.forEach(function (eachIcon) {
+      eachIcon.style.display = 'none';  /* Hide the cross image if input is empty */
+    })
   }
 }
