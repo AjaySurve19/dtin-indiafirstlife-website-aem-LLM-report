@@ -25,37 +25,27 @@
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/container">
                                     <items jcr:primaryType="nt:unstructured">
-                                        <title
+                                        <titleCard
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                            fieldLabel="Enter Title Text"
-                                            name="./title"/>
+                                            fieldLabel="Enter Blog Title Text"
+                                            name="./titleCard"/>
                                         <viewallTxt
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel="View All CTA Text"
                                             name="./viewallTxt"/>
-                                        <viewallTxt
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                            fieldLabel="View All CTA Icon"
-                                            name="./viewallIcon"/>
-                                        <viewallLink
+                                        <viewallLinkCard
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel="View All CTA Link"
-                                            name="./viewallLink"/>
-                                        <blogtext
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                            fieldLabel="Enter Blog text"
-                                            name="./blogtext"/>
-                                        <basepagepath
+                                            name="./viewallLinkCard"/>
+                                        <basepagepathCard
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                             fieldLabel="Enter Base Page Path of topic whose listing needs to be fetched"
-                                            name="./basepagepath"/>
-                                        <cattags
+                                            name="./basepagepathCard"/>
+                                        <cattagsCard
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="cq/gui/components/coral/common/form/tagfield"
                                             allowBulkEdit="{Boolean}true"
@@ -63,13 +53,13 @@
                                             fieldDescription="Category Of Blog"
                                             fieldLabel="Category Of Blog"
                                             multiple="{Boolean}true"
-                                            name="./cat_type"/>
-                                        <typefields
+                                            name="./cat_typeCard"/>
+                                        <typefieldsCard
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/select"
                                             fieldDescription="Select The Identifier"
                                             fieldLabel="Select The Identifier"
-                                            name="./identifier"
+                                            name="./identifierCard"
                                             ordered="{Boolean}true"
                                             wrapperClass="foundation-toggleable">
                                             <items jcr:primaryType="nt:unstructured">
@@ -90,48 +80,12 @@
                                                     text="Videos"
                                                     value="videos"/>
                                             </items>
-                                        </typefields>
-                                        <count
+                                        </typefieldsCard>
+                                        <countCard
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel="Enter the count for Cards"
-                                            name="./count"/>
-                                        <checkbox
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
-                                            name="./checkbox"
-                                            text="Check if the Blogs will be visbile by paths"
-                                            value="{Boolean}true"/>
-                                        <isblogpage
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
-                                            name="./isblogpage"
-                                            text="Check if it is a blog page"
-                                            value="{Boolean}true"/>
-                                        <specific
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
-                                            composite="{Boolean}true"
-                                            fieldLabel="If Specific Blogs or Podcast needs to be fetched">
-                                            <field
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
-                                                name="./specificpath">
-                                                <items jcr:primaryType="nt:unstructured">
-                                                    <columns
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                        <items jcr:primaryType="nt:unstructured">
-                                                            <pagepath
-                                                                jcr:primaryType="nt:unstructured"
-                                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                                fieldLabel="Enter Specific Page Path"
-                                                                name="./pagepath"/>
-                                                        </items>
-                                                    </columns>
-                                                </items>
-                                            </field>
-                                        </specific>
+                                            name="./countCard"/>
                                     </items>
                                 </columns>
                             </items>
