@@ -162,14 +162,14 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 //			else if(identifier.trim().equals("videos")) {
 //
 //			}
-			if (Objects.nonNull(pagetags) && !pagetags.equals("")){
+			if (Objects.nonNull(pagetags) && !pagetags.equals("") && pagetags.size() > 0){
 				stringBuffer.append("and (");
 				for (int i=0;i<pagetags.size();i++) {
 					stringBuffer.append("s.[cat_type]='" + pagetags.get(i)+ "'");
 					stringBuffer.append(i==(pagetags.size()-1) ? ") " : " or ");
 				}
 			}
-			if (Objects.nonNull(tagstype) && !tagstype.equals("") && tagstype.size() > 0){
+			if (Objects.nonNull(tagstype) && !tagstype.equals("") && tagstype.size() > 0 && tagstype.get(0) !=""){
 				stringBuffer.append("and (");
 				for (int i=0;i<tagstype.size();i++) {
 					stringBuffer.append("s.[cat_type]='" + tagstype.get(i)+ "'");
@@ -177,9 +177,9 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				}
 			}
 
-			if(identifier.trim().equals("Blogs")){
+			if(identifier.trim().equalsIgnoreCase("Blogs")){
 				stringBuffer.append("order by s.[blog_date] desc");
-			} else if(identifier.trim().equals("podcast")) {
+			} else if(identifier.trim().equalsIgnoreCase("podcast")) {
 				stringBuffer.append("order by s.[podcastdate] desc");
 			}
 			int queryLimit = 1;
@@ -270,7 +270,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				}else {
 
 
-					if(Objects.nonNull(tagstype) && !tagstype.equals("") && tagstype.size() > 0){
+					if(Objects.nonNull(tagstype) && !tagstype.equals("") && tagstype.size() > 0 &&  tagstype.get(0) !=""){
 
 						List<String> pageListTags=tagstype;
 
@@ -304,7 +304,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				}
 				mainMap.put("details", objectList);
 			}
-			if(mainMap.get("details").size()!=0 && (objectList.size()  < Integer.parseInt(count))){
+			if(mainMap.get("details").size()!=0 && !Objects.equals(count,"") && (objectList.size()  < Integer.parseInt(count))){
 				int difference=Integer.parseInt(count)-objectList.size();
 				for(int i=0;i < difference;i++){
 					if(otherpages.size()!=0 && otherpages !=null){
