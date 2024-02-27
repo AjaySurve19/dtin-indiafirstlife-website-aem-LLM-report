@@ -268,6 +268,8 @@ function groupPolicyNoValidation(event) {
     var currentValue = _obj.value;
     var fvc = _obj.fvc;
 
+    currentValue = currentValue.replaceAll(/[^A-Za-z0-9]/g, '').replaceAll(/(\..*?)\..*/g, '$1');
+    event.currentTarget.value = currentValue;
     var pattern = /^[A-Z]{1}[0-9]{7,}$/;
     var letterpattern = /^[a-zA-Z]{1}/;
     if (currentValue !== "" && currentValue != undefined) {
@@ -491,6 +493,8 @@ function onlyAlphaValidation(event) {
     var currentValue = _obj.value;
     var fvc = _obj.fvc;
 
+    currentValue = currentValue.replaceAll(/[^A-Za-z\s]/g, '').replaceAll(/(\..*?)\..*/g, '$1');
+    event.currentTarget.value = currentValue;
     var pattern = /^[a-z\d\-_\s]+$/i;
     if (currentValue !== "" && currentValue != undefined) {
         if (!pattern.test(currentValue)) {
