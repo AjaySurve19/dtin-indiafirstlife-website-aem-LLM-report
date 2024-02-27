@@ -1,5 +1,5 @@
 <sly
-    data-sly-use.model="${'com.ifli.website.core.models.TreasureContentModel' @ path=currentPage.path,isCat='',byNameAscending='',byNameDescending=''}">
+    data-sly-use.model="${'com.ifli.website.core.models.TreasureContentModel' @ path=currentPage.path,isCat='',byNameAscending='',byNameDescending='',count=''}">
     <sly data-sly-list.keysetmap="${model.treasureContentList.keySet}">
         <sly data-sly-list.dataListitem="${model.treasureContentList[keysetmap]}">
 
@@ -33,15 +33,12 @@
                             </div>
                         </div>
                     </div>
-                    <div class="down-share">
+                    <div class="down-load">
                         <a href="${properties.pdfpath}">
                             <img src="/content/dam/ifliwebsite/icons/download-pdf.svg" alt="download-btn">
                         </a>
                     </div>
-                    <div class="down-share">
-                        <sly
-                            data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}" />
-                    </div>
+                    <sly data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}" />
                 </div>
                 <div class="line"></div>
                 <div class="author">
