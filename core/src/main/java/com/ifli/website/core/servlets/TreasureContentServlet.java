@@ -50,7 +50,8 @@ public class TreasureContentServlet extends SlingAllMethodsServlet {
         boolean isCategory=dataJson.get(IS_CATEGORY).getAsBoolean();
         boolean isNameAsc=dataJson.has(IS_NAME_ASC) ? dataJson.get(IS_NAME_ASC).getAsBoolean() : false;
         boolean isNameDesc=dataJson.has(IS_NAME_DESC) ? dataJson.get(IS_NAME_DESC).getAsBoolean() : false;
-        Map<String, List<Object>> finalMap=treasureContentModelService.treasureContentList(path,isCategory,isNameAsc,isNameDesc);
+        String count=dataJson.get("count").getAsString();
+        Map<String, List<Object>> finalMap=treasureContentModelService.treasureContentList(path,isCategory,isNameAsc,isNameDesc,count);
         response.getWriter().println(convertMapToJson(finalMap));
     }
     public JsonObject convertMapToJson(Map<String, List<Object>> finalMap) {
