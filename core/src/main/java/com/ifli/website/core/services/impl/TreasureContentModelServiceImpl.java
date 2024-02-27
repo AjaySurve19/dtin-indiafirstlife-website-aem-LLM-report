@@ -26,7 +26,7 @@ public class TreasureContentModelServiceImpl implements TreasureContentModelServ
     @Reference
     ResourceHelper resourceHelper;
     @Override
-    public Map<String, List<Object>> treasureContentList(String path, boolean isCategory,boolean byNameAsc,boolean byNameDesc) {
+    public Map<String, List<Object>> treasureContentList(String path, boolean isCategory,boolean byNameAsc,boolean byNameDesc,String count) {
         Map<String, List<Object>> finalMap=new LinkedHashMap<>();
         ResourceResolver resourceResolver=null;
         Session session=null;
@@ -49,6 +49,7 @@ public class TreasureContentModelServiceImpl implements TreasureContentModelServ
                 Query query = queryManager.createQuery(stringBuilder.toString(), Query.JCR_SQL2);
                 QueryResult queryResult = query.execute();
                 NodeIterator nodeIterator = queryResult.getNodes();
+                int queryLimit = 1;int catquerylimit = 1;
                 if (isCategory){
                     while (nodeIterator.hasNext()){
                         Map<String,Object> propertyMap=new HashMap<>();
@@ -58,7 +59,11 @@ public class TreasureContentModelServiceImpl implements TreasureContentModelServ
                             Property property=propertyIterator.nextProperty();
                             if (!property.getName().contains("cq:") && !property.getName().contains("jcr:")){
                                 if (!property.isMultiple()){
-                                    propertyMap.put(property.getName(),property.getValue().getString());
+                                    if(property.getName().contains("date")){
+                                        propertyMap.put(property.getName(),dateConversion(property.getValue().getString()));
+                                    }else {
+                                        propertyMap.put(property.getName(),property.getValue().getString());
+                                    }
                                 } else {
                                     Value[] values=property.getValues();
                                     List<String> tagList=new ArrayList<>();
@@ -86,7 +91,12 @@ public class TreasureContentModelServiceImpl implements TreasureContentModelServ
                                     propertyMap.put("viewcount",viewnode.getProperty("viewcount").getString());
                                 }
                             }
-                        blogList.add(propertyMap);
+                        if (Objects.equals(count, "")) {
+                            blogList.add(propertyMap);
+                        }else if (queryLimit <= Integer.parseInt(count) && blogList.size()<Integer.parseInt(count)) {
+                            blogList.add(propertyMap);
+                            queryLimit++;
+                        }
                     }
                     finalMap.put("blogList",blogList);
                 }else {
@@ -138,10 +148,21 @@ public class TreasureContentModelServiceImpl implements TreasureContentModelServ
                                 propertyMap.put("viewcount",viewnode.getProperty("viewcount").getString());
                             }
                         }
-                        objectList.add(propertyMap);
+
+                        if (Objects.equals(count, "")) {
+                            objectList.add(propertyMap);
+                        } else if (queryLimit <= Integer.parseInt(count) && objectList.size()<Integer.parseInt(count)) {
+                            objectList.add(propertyMap);
+                            queryLimit++;
+                        }
                         if (finalMap.containsKey(categoryName)){
                             List<Object> mainList=finalMap.get(categoryName);
-                            mainList.add(propertyMap);
+                            if(Objects.equals(count, "")){
+                                mainList.add(propertyMap);}
+                            else if (catquerylimit <= Integer.parseInt(count) && mainList.size()<Integer.parseInt(count)) {
+                                mainList.add(propertyMap);
+                                catquerylimit++;
+                            }
                         }else {
                             finalMap.put(categoryName,objectList);
                         }

@@ -133,6 +133,7 @@
                                                     jcr:primaryType="nt:unstructured"
                                                     allowBulkEdit="{Boolean}true"
                                                     cq-msm-lockable="jcr:description"/>
+                                    </treasuredescription>
                                     </items>
                             </treasure>
                         </items>

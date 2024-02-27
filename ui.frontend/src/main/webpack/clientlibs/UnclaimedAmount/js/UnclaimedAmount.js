@@ -78,21 +78,26 @@ function calenderInitialization() {
   }
 }
 
-function categoryDropdownClick(){
+function categoryDropdownClick() {
   var dropdownOptions = document.querySelectorAll(".dropdown-content");
-if (dropdownOptions.length > 0) {
-  dropdownOptions.forEach(function (element) {
-    element.addEventListener('click', function (event) {
-      var selectedDropdown = event.target.textContent;      
-      if(selectedDropdown == "Group"){
-        document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation','groupPolicyNumber');
-      }
-      if(selectedDropdown == "Retail"){
-        document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation','policyNumber');
-      }
+  if (dropdownOptions.length > 0) {
+    dropdownOptions.forEach(function (element) {
+      element.addEventListener('click', function (event) {
+        var selectedDropdown = event.target.textContent;
+
+        /* clear inputs */
+        clearInputValues();
+
+        /* change data validation */
+        if (selectedDropdown == "Group") {
+          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'groupPolicyNumber');
+        }
+        if (selectedDropdown == "Retail") {
+          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'policyNumber');
+        }
+      });
     });
-  });
-}
+  }
 }
 
 /* Login Click */
@@ -107,29 +112,29 @@ function loginButtonClickEvent() {
         let apiError = document.querySelector('.unclaimed-amount-container .getpolicydetails-error');
 
         callTokenizationGetUnclaimAmountApi().then(function (access_token) {
-          return callGetUnclaimAmountApi(access_token);   
+          return callGetUnclaimAmountApi(access_token);
         }).then(function (response) {
           /* decrypt response body */
           var responseJson = JSON.parse(aes.decrypt(secretKey, response));
-          if(!responseJson.message){
+          if (!responseJson.message) {
             renderPolicyDetails(responseJson);
             /*  show policy details container */
             document.querySelector('.unclaimed-amount-policy-container').classList.remove('dsp-none');
             apiError.style.display = 'none';    /* hide error */
             /* Hide Form */
             document.querySelector('.unclaimed-amount-contain').classList.add('dsp-none');
-          }else{
+          } else {
             /* Show Form */
-            document.querySelector('.unclaimed-amount-contain').classList.remove('dsp-none'); 
-            /* Show Error */      
+            document.querySelector('.unclaimed-amount-contain').classList.remove('dsp-none');
+            /* Show Error */
             document.querySelector('.unclaimed-amount-policy-container').classList.add('dsp-none');   /*  hide policy details container */
             apiError.textContent = responseJson.message;
             apiError.style.display = 'block';     /* show error */
-          }      
+          }
         }).catch(function (error) {
           /* Show Form */
           document.querySelector('.unclaimed-amount-contain').classList.remove('dsp-none');
-          if (error) {            
+          if (error) {
             document.querySelector('.unclaimed-amount-policy-container').classList.add('dsp-none');   /*  hide policy details container */
             apiError.textContent = error;
             apiError.style.display = 'block';     /* show error */
@@ -138,6 +143,23 @@ function loginButtonClickEvent() {
 
       }
 
+    });
+  }
+}
+
+/* Clear Input Values */
+function clearInputValues() {
+  var inputs = document.querySelectorAll('.unclm-form input');
+
+  if (inputs.length > 0) {
+    inputs.forEach(function (eachInput) {
+      eachInput.value = '';
+      if (eachInput.classList.contains("error-active")) {
+        eachInput.classList.remove('error-active');
+      }
+      if (eachInput.closest('.unclaimed-cnt').querySelector('.error-txt') && (eachInput.closest('.unclaimed-cnt').querySelector('.error-txt')).innerText != '') {
+        (eachInput.closest('.unclaimed-cnt').querySelector('.error-txt')).innerText = '';
+      }
     });
   }
 }

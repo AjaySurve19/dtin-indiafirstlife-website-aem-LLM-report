@@ -170,11 +170,15 @@ const cliArray = [
   {name: 'treasurescibanner' ,module:'treasure-content'},
   {name: 'loanAgainstPolicyForm' , module:'loan-against-policy'},
   {name: 'loanAgainstPolicyData' , module:'loan-against-policy'},
+  {name: 'otppopup', module: 'common'},
 
   
   {name: 'visualizeYourPlan', module:'blogdetailscomponents'},
 
   {name: 'sitemap', module:'sitemap'},
+  {name: 'trackyourlife', module:'trackapplication'},
+
+
 ]
 
 const libsArr = []

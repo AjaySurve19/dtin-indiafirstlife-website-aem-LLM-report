@@ -96,6 +96,7 @@ const commonComponents = {
   treasurescibanner: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-scibanner/main.ts',
   loanAgainstPolicyForm: SOURCE_ROOT + '/clientlibs/loan-against-policy/loan-against-policy-form/main.ts',
   loanAgainstPolicyData: SOURCE_ROOT + '/clientlibs/loan-against-policy/loan-against-policy-data/main.ts',
+  otppopup: SOURCE_ROOT + '/clientlibs/otp-popup/main.ts'
 
 }
 
@@ -137,6 +138,11 @@ const blogdetailscomponent = {
   newsletterinfo: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/newsletter-info/main.ts'
                                    
 }
+const trackapplication = {
+  trackyourlife: SOURCE_ROOT + '/clientlibs/trackapplication/trackyourlife/main.ts' 
+ 
+                                   
+}
 
 const sitemapComponent = {
   sitemap: SOURCE_ROOT + '/clientlibs/sitemap/main.ts' ,
@@ -151,7 +157,8 @@ const templateEntries = {
   ...podcastComponent,
   ...customerServiceComponent,
   ...blogdetailscomponent,
-  ...sitemapComponent
+  ...sitemapComponent,
+  ...trackapplication
 
 }
 
