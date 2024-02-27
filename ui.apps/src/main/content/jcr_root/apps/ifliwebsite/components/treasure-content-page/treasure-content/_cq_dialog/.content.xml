@@ -51,6 +51,7 @@
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                     fieldLabel=" language path"
+                                                                     rootPath="/content/ifliwebsite"
                                                                     name="./key"/>
                                                             </items>
                                                         </columns>
@@ -63,7 +64,8 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                 fieldDescription="PDF Path"
                                                 fieldLabel="PDF Path"
-                                                name="./pdfpath"/>
+                                                name="./pdfpath"
+                                                rootPath="/content/dam/ifliwebsite/"/>
                                         </items>
                                     </column>
                                 </items>
