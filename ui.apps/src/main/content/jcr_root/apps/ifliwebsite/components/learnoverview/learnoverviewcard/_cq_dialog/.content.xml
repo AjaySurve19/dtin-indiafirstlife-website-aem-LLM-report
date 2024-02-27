@@ -11,34 +11,40 @@
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="granite/ui/components/coral/foundation/container">
                 <items jcr:primaryType="nt:unstructured">
-                    <viewall
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="View All CTA Text"
-                        name="./viewall"/>
-                    <viewallLink
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="View All CTA Link"
-                        name="./viewallLink"/>
-                    <text
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="Text"
-                        name="./text"/>
-                    <blogtypeMultifield
+                    <learnOverviewCardMultifield
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
-                        composite="{Boolean}true">
+                        composite="{Boolean}true"
+                        fieldLabel="Learn Overview Card Multifield">
                         <field
                             jcr:primaryType="nt:unstructured"
                             sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
-                            name="./blogtypeMultifield">
+                            name="./learnOverviewCardMultifield">
                             <items jcr:primaryType="nt:unstructured">
                                 <columns
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/container">
                                     <items jcr:primaryType="nt:unstructured">
+                                        <title
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Enter Title Text"
+                                            name="./title"/>
+                                        <viewallTxt
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="View All CTA Text"
+                                            name="./viewallTxt"/>
+                                        <viewallTxt
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                            fieldLabel="View All CTA Icon"
+                                            name="./viewallIcon"/>
+                                        <viewallLink
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="View All CTA Link"
+                                            name="./viewallLink"/>
                                         <blogtext
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -130,7 +136,7 @@
                                 </columns>
                             </items>
                         </field>
-                    </blogtypeMultifield>
+                    </learnOverviewCardMultifield>
                 </items>
             </column>
         </items>
