@@ -11,18 +11,36 @@
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="granite/ui/components/foundation/container">
                 <items jcr:primaryType="nt:unstructured">
-                    <title
+                    <policynumb
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="Enter Title"
-                        fieldLabel="Enter Title"
-                        name="./title"/>
-                    <description
+                        fieldDescription="Label for policy no."
+                        fieldLabel="Label for policy no."
+                        name="./policynumb"/>
+                    <placeholdpolicyno
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="Enter SubTitle"
-                        fieldLabel="Enter SubTitle"
-                        name="./description"/>
+                        fieldDescription="Place holder name for Policy Number"
+                        fieldLabel="Place holder name for Policy Number"
+                        name="./placeholdpolicyno"/>   
+                    <dateofbirth
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Label for Date of Birth"
+                        fieldLabel="Label for Date of Birth"
+                        name="./dateofbirth"/>
+                    <placeholddob
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Place holder name for rDate Of Birth"
+                        fieldLabel="Place holder name for rDate Of Birth"
+                        name="./placeholddob"/>
+                    <loginbtn
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Log In button text"
+                        name="./loginbtn"
+                        rootPath="/content/dam/ifliwebsite/"/>
                 </items>
             </column>
         </items>
