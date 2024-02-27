@@ -1,87 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
     jcr:primaryType="nt:unstructured"
-    jcr:title="Breadcrumb"
-    sling:resourceType="cq/gui/components/authoring/dialog"
-    helpPath="https://www.adobe.com/go/aem_cmp_breadcrumb_v3"
-    trackingFeature="core-components:breadcrumb:v3">
+    jcr:title="Properties"
+    sling:resourceType="cq/gui/components/authoring/dialog">
     <content
         jcr:primaryType="nt:unstructured"
-        sling:resourceType="granite/ui/components/coral/foundation/container">
+        sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns">
         <items jcr:primaryType="nt:unstructured">
-            <tabs
+            <column
                 jcr:primaryType="nt:unstructured"
-                sling:resourceType="granite/ui/components/coral/foundation/tabs"
-                maximized="{Boolean}true">
+                sling:resourceType="granite/ui/components/coral/foundation/container">
                 <items jcr:primaryType="nt:unstructured">
-                    <heading
+                    <learnOverviewCardMultifield
                         jcr:primaryType="nt:unstructured"
-                        jcr:title="Heading"
-                        sling:resourceType="granite/ui/components/coral/foundation/container"
-                        margin="{Boolean}true">
-                        <items jcr:primaryType="nt:unstructured">
-                            <columns
-                                jcr:primaryType="nt:unstructured"
-                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
-                                margin="{Boolean}true">
-                                <items jcr:primaryType="nt:unstructured">
-                                    <column
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/container">
-                                        <items jcr:primaryType="nt:unstructured">
-                                            <title
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldDescription="Enter Title"
-                                                fieldLabel="Enter Title"
-                                                name="./title"/>
-                                            <blogCategory
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldDescription="Enter Blog Category"
-                                                fieldLabel="Enter Blog Catergory"
-                                                name="./blogCategory"/>
-                                        </items>
-                                    </column>
-                                </items>
-                            </columns>
-                        </items>
-                    </heading>
-                    <button
-                        jcr:primaryType="nt:unstructured"
-                        jcr:title="Button"
-                        sling:resourceType="granite/ui/components/coral/foundation/container"
-                        margin="{Boolean}true">
-                        <items jcr:primaryType="nt:unstructured">
-                            <columns
-                                jcr:primaryType="nt:unstructured"
-                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
-                                margin="{Boolean}true">
-                                <items jcr:primaryType="nt:unstructured">
-                                    <column
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/container">
-                                        <items jcr:primaryType="nt:unstructured">
-                                            <buttonText
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldDescription="Enter Button Text here"
-                                                fieldLabel="Enter Button Text here"
-                                                name="./buttonText"/>
-                                            <buttonIcon
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                fieldLabel="Enter Button Icon"
-                                                rootPath="/content/dam/"
-                                                name="./buttonIcon"/>
-                                        </items>
-                                    </column>
-                                </items>
-                            </columns>
-                        </items>
-                    </button>
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true"
+                        fieldLabel="Learn Overview Card Multifield">
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            name="./learnOverviewCardMultifield">
+                            <items jcr:primaryType="nt:unstructured">
+                                <columns
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <titleCard
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Enter Blog Title Text"
+                                            name="./titleCard"/>
+                                        <viewallTxt
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="View All CTA Text"
+                                            name="./viewallTxt"/>
+                                        <viewallLinkCard
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="View All CTA Link"
+                                            name="./viewallLinkCard"/>
+                                        <basepagepathCard
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                            fieldLabel="Enter Base Page Path of topic whose listing needs to be fetched"
+                                            name="./basepagepathCard"/>
+                                        <cattagsCard
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="cq/gui/components/coral/common/form/tagfield"
+                                            allowBulkEdit="{Boolean}true"
+                                            autocreateTag="{Boolean}true"
+                                            fieldDescription="Category Of Blog"
+                                            fieldLabel="Category Of Blog"
+                                            multiple="{Boolean}true"
+                                            name="./cat_typeCard"/>
+                                        <typefieldsCard
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                            fieldDescription="Select The Identifier"
+                                            fieldLabel="Select The Identifier"
+                                            name="./identifierCard"
+                                            ordered="{Boolean}true"
+                                            wrapperClass="foundation-toggleable">
+                                            <items jcr:primaryType="nt:unstructured">
+                                                <default
+                                                    jcr:primaryType="nt:unstructured"
+                                                    text="\0"
+                                                    value="\0"/>
+                                                <blogs
+                                                    jcr:primaryType="nt:unstructured"
+                                                    text="Blogs"
+                                                    value="Blogs"/>
+                                                <podcast
+                                                    jcr:primaryType="nt:unstructured"
+                                                    text="Podcast"
+                                                    value="podcast"/>
+                                                <video
+                                                    jcr:primaryType="nt:unstructured"
+                                                    text="Videos"
+                                                    value="videos"/>
+                                            </items>
+                                        </typefieldsCard>
+                                        <countCard
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Enter the count for Cards"
+                                            name="./countCard"/>
+                                    </items>
+                                </columns>
+                            </items>
+                        </field>
+                    </learnOverviewCardMultifield>
                 </items>
-            </tabs>
+            </column>
         </items>
     </content>
 </jcr:root>
