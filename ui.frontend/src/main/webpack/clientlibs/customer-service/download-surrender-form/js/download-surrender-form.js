@@ -208,6 +208,13 @@ function closeOtpPopup() {
       document.body.style.overflow = 'auto';
       clearDownloadSurrenderForm();
   })
+  document.querySelector(".surrender-otp-popup .otp-btn .cancel-btn").addEventListener('click', function (event) {
+   
+    clearOtpPopup();
+    otpPopup.style.display = 'none';
+    document.body.style.overflow = 'auto';
+    clearDownloadSurrenderForm();
+})
 } 
 
 function clearOtpPopup(){
