@@ -1208,7 +1208,7 @@
         >li:hover {
             background-color: #FFEFE4;
             a {
-                font-weight: map-get($font-weights, bold);
+                // font-weight: map-get($font-weights, bold);
                 // line-height: 18.56px;
             }
         }
