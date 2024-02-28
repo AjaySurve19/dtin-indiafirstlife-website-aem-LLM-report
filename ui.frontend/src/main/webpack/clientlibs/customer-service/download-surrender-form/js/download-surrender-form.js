@@ -6,9 +6,10 @@ document.addEventListener("DOMContentLoaded", function () {
   dobCalenderInitialization();
   sendOtpButtonClickEvent();
   resendOtpClickEvent();
-  /* closeOtpPopup(); */
+  closeOtpPopup(); 
   verifyOtpPopupEvent();  
   otpCursorShift();
+  // setupOtpCursorShift
   crossIconFunctionalityEvents();
 });
 
@@ -188,7 +189,7 @@ export function openOtpPopup() {
 }
 
 /* OTP popup outside Click close popup Start */
-/* function closeOtpPopup() {  
+function closeOtpPopup() {  
   if (otpPopup) {
     otpPopup.addEventListener('click', function (event) {
           if (event.target === otpPopup) {
@@ -200,7 +201,21 @@ export function openOtpPopup() {
           }
       });
   }
-} */
+  document.querySelector(".surrender-otp-popup .close-pop").addEventListener('click', function (event) {
+   
+      clearOtpPopup();
+      otpPopup.style.display = 'none';
+      document.body.style.overflow = 'auto';
+      clearDownloadSurrenderForm();
+  })
+  document.querySelector(".surrender-otp-popup .otp-btn .cancel-btn").addEventListener('click', function (event) {
+   
+    clearOtpPopup();
+    otpPopup.style.display = 'none';
+    document.body.style.overflow = 'auto';
+    clearDownloadSurrenderForm();
+})
+} 
 
 function clearOtpPopup(){
   var otpPopupInputs = document.querySelectorAll('.otp-validation input');
@@ -285,8 +300,9 @@ function resendOtpClickEvent(){
 function otpCursorShift() {
   var otpInputs = document.querySelectorAll('.otp-inputs');
   if (otpInputs.length > 0) {
-    otpInputs.forEach(function (eachOtpInput) {
+    otpInputs.forEach(function (eachOtpInput,index) {
       eachOtpInput.addEventListener('input', function () {
+        this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');
         var maxLength = parseInt(this.getAttribute('maxlength'));
         var currentLength = this.value.length;
         if (currentLength >= maxLength) {
@@ -296,10 +312,19 @@ function otpCursorShift() {
           }
         }
       });
-
+      eachOtpInput.addEventListener('keydown', function (event) {
+        if (event.keyCode === 8 && this.value.length === 0) {
+          var previousInput = this.previousElementSibling;
+          if (previousInput !== null && index > 0) {
+            previousInput.focus();
+          }
+        }
+      })
     })
   }
 }
+
+
 
 /* clear form fields */
 function clearDownloadSurrenderForm(){

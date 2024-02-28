@@ -317,6 +317,22 @@
                                             border-radius: 8px;
                                             border: 1px solid var(--Grays-Gray-100, #DEDCDD);
                                             background: var(--Grays-White, #FFF);
+                                            position: relative;
+                                        }
+                                        .right-icon-place{
+                                            position: absolute;
+                                            height: 24px;
+                                            width: 24px;
+                                            right: 3.5%;
+                                            top: 10px;
+
+                                        }
+                                        .cross-icon-place{
+                                            position: absolute;
+                                            height: 24px;
+                                            width: 24px;
+                                            right: 2%;
+                                            top: 10px;
                                         }
                                     }
 

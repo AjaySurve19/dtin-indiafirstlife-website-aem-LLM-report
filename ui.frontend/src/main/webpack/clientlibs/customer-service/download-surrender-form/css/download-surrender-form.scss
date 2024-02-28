@@ -287,6 +287,29 @@
         }
     }
 
+    .close-pop {
+        // display: flex;
+        // align-items: flex-end;
+        width: 100%;
+        text-align: right;
+
+        // @include mobile {
+        //     width: 100%;
+        //     justify-content: flex-end;
+        // }
+
+        .close-btn {
+            text-align: right;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+
+            @include mobile{
+                display: none;
+            }
+        }
+    }
+
     .form-popup {
         width: 100%;
         display: flex;
