@@ -1208,8 +1208,8 @@
         >li:hover {
             background-color: #FFEFE4;
             a {
-                font-weight: map-get($font-weights, bold);
-                line-height: 18.56px;
+                // font-weight: map-get($font-weights, bold);
+                // line-height: 18.56px;
             }
         }
         li {
@@ -1314,10 +1314,10 @@
             line-height: 21.6px;
             margin-bottom: 32px;
             &.active{
-                img[src="/content/dam/ifliwebsite/header/plus.svg"]{
+                img:nth-child(2){
                     display: none;
                 }
-                img[src="/content/dam/ifliwebsite/header/minus.svg"]{
+                img:nth-child(3){
                     display: block;
                 }
             }
@@ -1415,10 +1415,10 @@
                     padding-left: 20px;
                 }
                 &.active {
-                    img[src="/content/dam/ifliwebsite/header/plus.svg"]{
+                    img:nth-child(2){
                         display: none;
                     }
-                    img[src="/content/dam/ifliwebsite/header/minus.svg"]{
+                    img:nth-child(3){
                         display: block;
                     }
                 }
@@ -1509,11 +1509,11 @@
                 .menu-main_plans-name {
                     &.active {
                         font-weight: bold;
-                        img[src="/content/dam/ifliwebsite/header/plus.svg"] {
+                        img:nth-child(2) {
                             display: none;
                         }
                 
-                        img[src="/content/dam/ifliwebsite/header/minus.svg"] {
+                        img:nth-child(3) {
                             display: block;
                         }
                     }
