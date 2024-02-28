@@ -70,6 +70,7 @@
 
             .share-link__wrapper {
                 border-radius: 100px;
+
                 .share-link__button {
                     border: transparent;
                     width: 48px;
@@ -260,7 +261,7 @@
     .treasure-content-card-filter {
         display: flex;
         justify-content: space-between;
-        margin: 40px 0px;
+        margin-top: 40px;
 
         @include mobile {
             flex-direction: column;
@@ -348,7 +349,6 @@
     .treasure-contnet-cards {
         display: flex;
         flex-wrap: wrap;
-        margin-bottom: 32px;
 
         // @include mobile {
         //     .card:nth-of-type(n+3) {
@@ -361,9 +361,10 @@
             display: flex;
             flex-wrap: nowrap;
             gap: 24px;
-            margin-bottom: 80px;
             width: 48%;
             margin-right: 24px;
+            margin-top: 40px;
+            margin-bottom: 40px;
 
             @include tab {
                 width: 100%;
@@ -498,6 +499,7 @@
         padding: 16px;
         width: 100%;
         max-width: 343px;
+        max-height: 243px;
     }
 
     .cmp-container {
@@ -517,8 +519,8 @@
                 line-height: 35px;
 
                 @include mobile {
-                    font-size: rem(23px);
-                    line-height: 26px;
+                    font-size: rem(24px);
+                    line-height: 25.92px;
                 }
             }
         }
@@ -596,6 +598,10 @@
                         width: 100%;
                         display: flex;
                         position: relative;
+
+                        @include mobile {
+                            margin-bottom: 24px;
+                        }
 
                         .slick-slide {
                             margin-right: 8px;
