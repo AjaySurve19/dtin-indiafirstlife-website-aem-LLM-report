@@ -26,7 +26,7 @@
         // }
         .key-features-mobpd {
             >.cmp-container {
-                @include laptop {
+                @include tab {
                     padding: 0 16px;
                 }
             }
@@ -70,7 +70,7 @@
 
                 .teaser {
                     @include mobile {
-                        // width: calc((100% / 2) - 4px);
+                        width: calc((100% / 2) - 4px);
                     }
 
 
@@ -95,7 +95,7 @@
                         }
 
                         @include mobile {
-                            max-width: 167px;
+                            max-width: initial;
                             width: 100%;
                             padding: 16px;
                         }
