@@ -596,6 +596,9 @@
                         width: 100%;
                         display: flex;
                         position: relative;
+                        @include mobile {
+                            margin-bottom: 24px;
+                        }
 
                         .slick-slide {
                             margin-right: 8px;
