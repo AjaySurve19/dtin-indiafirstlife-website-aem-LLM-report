@@ -72,7 +72,7 @@
             <div class="unclaimed-cnt">
                 <label class="add-label" for="hraId">${properties.borrow}</label>
                 <div class="add-control">
-                    <input class="add-input" type="text" autocomplete="off" placeholder="${properties.borrowplace}" data-validation="onlyAlpha">
+                    <input class="add-input" type="text" autocomplete="off" maxlength="${properties.borrowMaxlength}" data-required="${properties.borrowDataRequired}" placeholder="${properties.borrowplace}" data-validation="onlyAlpha">
                     <span class="error-txt"></span>
                 </div>
             </div>
