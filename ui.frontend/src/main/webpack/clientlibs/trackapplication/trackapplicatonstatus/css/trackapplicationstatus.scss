@@ -493,36 +493,157 @@
                 .tracknow-section-desktop {
                     // padding: 24px;
                     padding: 16px;
-                    display: flex;
-                    gap: 12px;
                     margin-left: 24px;
+                    border-radius: 8px;
+                    border: 1px solid var(--Brand-orange-True-Orange, #F26E10);
+                    background: var(--Grays-White, #FFF);
 
-                    .left-stepper-section {
-                        position: relative;
+                    .stepper-data {
+                        display: flex;
+                        gap: 12px;
+
+                        .left-stepper-section {
+                            position: relative;
 
 
-                        &::after {
-                            width: 1px;
-                            height: 100px;
-                            background-color: #C7E0F8;
-                            content: "";
-                            height: 4px;
-                            left: 0;
-                            position: absolute;
-                            top: 50%;
-                            transform: translateY(-50%);
-                            width: 100%;
-                            z-index: -1;
-                            transform: rotate(90deg);
+                            &::before {
+                                width: 1px;
+                                height: 100%;
+                                background-color: #C7E0F8;
+                                content: "";
+                                left: 19px;
+                                position: absolute;
+                                top: 0%;
+                                transform: translateY(-50%);
+                                z-index: 1;
+                                transform: rotate(180deg);
+                            }
+
+                          
+                                .stepper-icon {
+                                    height: 40px;
+                                    width: 40px;
+                                    z-index: 2;
+                                    position: relative;
+                                }
+
+                                .status-rank {
+                                    height: 40px;
+                                    width: 40px;
+                                    border-radius: 32px;
+                                    border: 1px solid var(--Brand-Light-Blue-Light-Blue-100, #C7E0F8);
+                                    background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                    padding: 9px 8px;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    display: none;
+
+                                }
+                            
+
+
                         }
 
-                        .stepper-icon {
-                            height: 40px;
-                            width: 40px;
+                        .right-track-data {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 8px;
+                            padding-bottom: 24px;
+
+                            .datetime-label {
+                                color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 18.56px;
+
+                            }
+
+                            .date-time-value {
+                                color: var(--Grays-Gray-700, #615D5F);
+                                font-family: $gotham-pro;
+                                font-size: rem(12px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 13.92px;
+
+                            }
+
+                            .stepper-text {
+                                color: var(--Grays-Gray-600, #757172);
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 22.4px;
+
+                            }
+
+                            .upload-documents-section {
+                                max-width: 562px;
+                                width: 100%;
+                                padding: 8px 16px;
+                                border-radius: 8px;
+                                border: 1px solid var(--Brand-Light-Blue-Light-Blue-300, #7AB7E7);
+                                background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
+
+                                .documents-label {
+                                    color: var(--Grays-Black, #221F20);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(14px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 22.4px;
+                                    letter-spacing: -0.2px;
+
+                                }
+
+                                .document-list {
+                                    padding-left: 22px;
+
+                                    .document-name {
+                                        color: var(--Grays-Black, #221F20);
+                                        font-family: $gotham-pro;
+                                        font-size: rem(14px);
+                                        font-weight: map-get($font-weights, regular);
+                                        line-height: 22.4px;
+                                        letter-spacing: -0.2px;
+                                        list-style-type: disc;
+                                    }
+                                }
+                            }
+
+                            .upload-btn {
+                                max-width: 99px;
+                                width: 100%;
+                                height: 32px;
+                                color: var(--Flowkit-White, #FFF);
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 16.24px;
+                                border-radius: 100px;
+                                background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                padding: 8px 24px;
+                                border: none;
+
+                            }
                         }
                     }
 
-                    .right-track-data {}
+
+                }
+
+                .mobile-hidden {
+                    @include mobile {
+                        display: none;
+                    }
+                }
+
+                .desktop-hidden {
+                    display: none;
+
+                    @include mobile {
+                        display: block;
+                    }
                 }
 
             }
@@ -659,6 +780,137 @@
                         }
                     }
                 }
+
+                //mobile track now section  
+                .tracknow-section-desktop {
+                    // padding: 24px;
+                    padding: 16px;
+                    margin-left: 24px;
+                    border-radius: 8px;
+                    border: 1px solid var(--Brand-orange-True-Orange, #F26E10);
+                    background: var(--Grays-White, #FFF);
+
+                    .stepper-data {
+                        display: flex;
+                        gap: 12px;
+
+                        .left-stepper-section {
+                            position: relative;
+
+
+                            .stepper-icon {
+                               @include mobile{
+                                height: 40px;
+                                width: 40px;
+                                z-index: 2;
+                                position: relative;
+                               }
+                            }
+
+                            &::before {
+                                width: 1px;
+                                height: 100%;
+                                background-color: #C7E0F8;
+                                content: "";
+                                left: 19px;
+                                position: absolute;
+                                top: 0%;
+                                transform: translateY(-50%);
+                                z-index: 1;
+                                transform: rotate(180deg);
+                            }
+
+                        }
+
+                        .right-track-data {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 8px;
+                            padding-bottom: 24px;
+
+                            .datetime-label {
+                                color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 18.56px;
+
+                            }
+
+                            .date-time-value {
+                                color: var(--Grays-Gray-700, #615D5F);
+                                font-family: $gotham-pro;
+                                font-size: rem(12px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 13.92px;
+
+                                @include mobile {}
+
+                            }
+
+                            .stepper-text {
+                                color: var(--Grays-Gray-600, #757172);
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 22.4px;
+
+                            }
+
+                            .upload-documents-section {
+                                max-width: 562px;
+                                width: 100%;
+                                padding: 8px 16px;
+                                border-radius: 8px;
+                                border: 1px solid var(--Brand-Light-Blue-Light-Blue-300, #7AB7E7);
+                                background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
+
+                                .documents-label {
+                                    color: var(--Grays-Black, #221F20);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(14px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 22.4px;
+                                    letter-spacing: -0.2px;
+
+                                }
+
+                                .document-list {
+                                    padding-left: 22px;
+
+                                    .document-name {
+                                        color: var(--Grays-Black, #221F20);
+                                        font-family: $gotham-pro;
+                                        font-size: rem(14px);
+                                        font-weight: map-get($font-weights, regular);
+                                        line-height: 22.4px;
+                                        letter-spacing: -0.2px;
+                                        list-style-type: disc;
+                                    }
+                                }
+                            }
+
+                            .upload-btn {
+                                max-width: 99px;
+                                width: 100%;
+                                height: 32px;
+                                color: var(--Flowkit-White, #FFF);
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 16.24px;
+                                border-radius: 100px;
+                                background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                padding: 8px 24px;
+                                border: none;
+
+                            }
+                        }
+                    }
+
+
+                }
+
             }
 
 
