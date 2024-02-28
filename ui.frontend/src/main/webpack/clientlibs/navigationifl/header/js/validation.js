@@ -515,6 +515,15 @@ function onlyAlphaValidation(event) {
         fvc.querySelector("input").classList.add("error-active");
         fvc.classList.remove("valid");
     }
+
+    if($(currentElement).find('input').attr("data-required") == "no" || $(currentElement).find('input').attr("data-required") == undefined){
+        if (currentValue == '') {
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            $(currentElement).find(".error-txt").text("");
+            fvc.classList.add("valid");
+            event.currentTarget.classList.remove("error-active");
+        }
+    }
 }
 
 function alphanumberic(event) { 
