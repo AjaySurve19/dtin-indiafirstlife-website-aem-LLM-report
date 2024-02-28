@@ -126,7 +126,7 @@
                     justify-content: center;
 
                     &::before {
-                        content: url("/content/dam/ifliwebsite/trackapplication/filter-icon.svg");
+                        content: url("content/dam/ifliwebsite/track-application/filter-icon.svg");
                         position: absolute;
                         height: 16px;
                         width: 16px;
@@ -221,7 +221,7 @@
 
 
                         &::before {
-                            content: url("/content/dam/ifliwebsite/trackapplication/filter-icon.svg");
+                            content: url("content/dam/ifliwebsite/track-application/filter-icon.svg");
                             position: absolute;
                             height: 16px;
                             width: 16px;
@@ -323,6 +323,7 @@
 
                         }
                     }
+
                 }
 
                 .applino-data {
@@ -476,7 +477,7 @@
                                 width: 100%;
 
                                 &::after {
-                                    content: url("/content/dam/ifliwebsite/trackapplication/arrow-down.svg");
+                                    content: url("content/dam/ifliwebsite/track-application/arrow-down.svg");
                                     height: 20px;
                                     width: 20px;
                                     position: absolute;
@@ -489,9 +490,50 @@
                     }
                 }
 
+                .tracknow-section-desktop {
+                    // padding: 24px;
+                    padding: 16px;
+                    display: flex;
+                    gap: 12px;
+                    margin-left: 24px;
+
+                    .left-stepper-section {
+                        position: relative;
+
+
+                        &::after {
+                            width: 1px;
+                            height: 100px;
+                            background-color: #C7E0F8;
+                            content: "";
+                            height: 4px;
+                            left: 0;
+                            position: absolute;
+                            top: 50%;
+                            transform: translateY(-50%);
+                            width: 100%;
+                            z-index: -1;
+                            transform: rotate(90deg);
+                        }
+
+                        .stepper-icon {
+                            height: 40px;
+                            width: 40px;
+                        }
+                    }
+
+                    .right-track-data {}
+                }
+
             }
 
             .policyappli-status-mob {
+                display: none;
+
+                @include mobile {
+                    display: block;
+                }
+
                 .policy-status-section {
                     padding: 24px 0px;
                     border-top: 1px solid #B3B0B1;
@@ -499,7 +541,7 @@
                     flex-direction: column;
                     gap: 16px;
 
-                    &:last-child{
+                    &:last-child {
                         border-bottom: 1px solid #B3B0B1;
                     }
 
@@ -563,9 +605,9 @@
 
                     .date-time-wrapper {
                         display: flex;
-                        justify-content: space-between;    
+                        justify-content: space-between;
                         align-items: center;
-                       
+
 
                         .app-date-time {
                             color: var(--Grays-Black, #221F20);
@@ -591,6 +633,7 @@
 
                         }
                     }
+
                     .track-now-btn {
                         color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
                         font-family: $gotham-pro;
@@ -608,7 +651,7 @@
                         margin: auto;
 
                         &::after {
-                            content: url("/content/dam/ifliwebsite/trackapplication/arrow-down.svg");
+                            content: url("/content/dam/ifliwebsite/track-application/arrow-down.svg");
                             height: 20px;
                             width: 20px;
                             position: absolute;
