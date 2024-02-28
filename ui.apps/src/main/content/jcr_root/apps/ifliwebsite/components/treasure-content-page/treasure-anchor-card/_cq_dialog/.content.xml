@@ -23,8 +23,9 @@
                         name="./viewall"/>
                     <viewallLink
                         jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                         fieldLabel="View All CTA Link"
+                        rootPath="/content/ifliwebsite"
                         name="./viewallLink"/>
                     <count
                         jcr:primaryType="nt:unstructured"
@@ -54,7 +55,15 @@
                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                             fieldLabel="Enter Category Page Path of topic whose listing needs to be fetched"
                                             name="./catpagepath"/>
-                                    
+                                         <activetab
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                            composite="{Boolean}true"
+                                            fieldDescription="Select if tab needs to be active"
+                                            name="./activetab"
+                                            text="Select if tab needs to be active"
+                                            value="{Boolean}true"/>
+                                        
                                     </items>
                                 </columns>
                             </items>
