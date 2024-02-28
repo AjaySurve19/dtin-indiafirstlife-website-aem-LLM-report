@@ -141,13 +141,17 @@
                                             background: var(--Grays-White, #FFF);
                                             width: 100%;
                                             position: relative;
+                                            display: flex;
                                             .input-field{
                                                 width: 100%;
                                                 background: transparent;
                                                 position: relative;
                                                 z-index: 1;
                                                 cursor: pointer;
-
+                                            }
+                                            .cross-icon{
+                                              display: none;
+                                              cursor: pointer;
                                             }
                                         }
                 
