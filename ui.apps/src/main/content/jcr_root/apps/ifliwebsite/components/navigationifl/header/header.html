@@ -328,63 +328,68 @@
     <!-- desktop click humburger start -->
     <div class="desktopHumburger">
       <div class="deskHumbMenu">
-        <h3>More</h3>
-        <ul class="deskHumbList">
-          <li class="deskhum-drop-option">
-            <a href="https://publish-p121220-e1226757.adobeaemcloud.com/" class="submenu-list-inner">Treasure Content Microsite <div class="submenu-list-evt"> <span class="drop-plus"><img src="/content/dam/ifliwebsite/header/plus.svg" alt="plus"> </span><span class="drop-minus dsp-none"><img src="/content/dam/ifliwebsite/header/minus.svg" alt="minus"> </span> </div> <img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="right-arrow-icon"> </a>
-            <div class="deskhumb-drop-suboption-div dsp-none">
-              <ul>
-                <li><a href="#">Insurance ki Kitab<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">Podcasts<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">Awards and Recognition<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">Press release and Coverage<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">Download Forms<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">About Us<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">Awards and Recognition<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">Awards and Recognition<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">ESG<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">Career<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-              </ul>
-            </div>
-          </li>
-          <li class="submenu-list">
-            <a href="https://publish-p121220-e1226757.adobeaemcloud.com/" class="submenu-list-inner">Investments Category <div class="submenu-list-evt"> <span class="drop-plus"><img src="/content/dam/ifliwebsite/header/plus.svg" alt="plus"> </span><span class="drop-minus dsp-none"><img src="/content/dam/ifliwebsite/header/minus.svg" alt="minus"> </span> </div> <img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="right-arrow-icon"> </a>
-            <div class="deskhumb-drop-suboption-div dsp-none">
-              <ul>
-                <li><a href="#">Insurance ki Kitab<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">Podcasts<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">Awards and Recognition<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">Press release and Coverage<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">Download Forms<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">About Us<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">Awards and Recognition<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">Awards and Recognition<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">ESG<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-                <li><a href="#">Career<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
-                      alt="right-arrow-icon"></a></li>
-              </ul>
-            </div>
-          </li>
-        </ul>
+        <h3>${properties.hamTitle}</h3>
+        <sly data-sly-list.HamLinks="${resource.children}">
+          <sly data-sly-test="${HamLinks.name =='hamLvl1'}">
+            <ul data-sly-list.hamlvl1="${HamLinks.children}" class="deskHumbList">
+              <li class="deskhum-drop-option">
+                <a href="${hamlvl1.hamLink}" class="submenu-list-inner" target="${hamlvl1.hamTarget ? '_blank' : ''}">${hamlvl1.hamText} <div class="submenu-list-evt"> <span data-sly-test="${hamlvl1.children}" class="drop-plus"><img src="/content/dam/ifliwebsite/header/plus.svg" alt="plus"> </span><span data-sly-test="${hamlvl1.children}" class="drop-minus dsp-none"><img src="/content/dam/ifliwebsite/header/minus.svg" alt="minus"> </span> </div> <img data-sly-test="${!hamlvl1.children}" src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="right-arrow-icon"> </a>
+                <sly data-sly-list.hamAccordins="${hamlvl1.children}">
+                  <div data-sly-test="${hamAccordins.name =='hamLvl2'}" class="deskhumb-drop-suboption-div dsp-none">
+                    <ul data-sly-list.hamAccordin="${hamAccordins.children}">
+                      <li><a href="${hamAccordin.hamLink}" target="${hamAccordin.hamTarget ? '_blank' : ''}">${hamAccordin.hamText}<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="right-arrow-icon"></a></li>
+                      <!-- <li><a href="#">Podcasts<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                            alt="right-arrow-icon"></a></li>
+                      <li><a href="#">Awards and Recognition<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                            alt="right-arrow-icon"></a></li>
+                      <li><a href="#">Press release and Coverage<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                            alt="right-arrow-icon"></a></li>
+                      <li><a href="#">Download Forms<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                            alt="right-arrow-icon"></a></li>
+                      <li><a href="#">About Us<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                            alt="right-arrow-icon"></a></li>
+                      <li><a href="#">Awards and Recognition<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                            alt="right-arrow-icon"></a></li>
+                      <li><a href="#">Awards and Recognition<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                            alt="right-arrow-icon"></a></li>
+                      <li><a href="#">ESG<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                            alt="right-arrow-icon"></a></li>
+                      <li><a href="#">Career<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                            alt="right-arrow-icon"></a></li> -->
+                    </ul>
+                  </div>
+                </sly>
+              </li>
+              <!-- <li class="submenu-list">
+                <a href="https://publish-p121220-e1226757.adobeaemcloud.com/" class="submenu-list-inner">Investments Category <div class="submenu-list-evt"> <span class="drop-plus"><img src="/content/dam/ifliwebsite/header/plus.svg" alt="plus"> </span><span class="drop-minus dsp-none"><img src="/content/dam/ifliwebsite/header/minus.svg" alt="minus"> </span> </div> <img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="right-arrow-icon"> </a>
+                <div class="deskhumb-drop-suboption-div dsp-none">
+                  <ul>
+                    <li><a href="#">Insurance ki Kitab<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                          alt="right-arrow-icon"></a></li>
+                    <li><a href="#">Podcasts<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                          alt="right-arrow-icon"></a></li>
+                    <li><a href="#">Awards and Recognition<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                          alt="right-arrow-icon"></a></li>
+                    <li><a href="#">Press release and Coverage<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                          alt="right-arrow-icon"></a></li>
+                    <li><a href="#">Download Forms<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                          alt="right-arrow-icon"></a></li>
+                    <li><a href="#">About Us<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                          alt="right-arrow-icon"></a></li>
+                    <li><a href="#">Awards and Recognition<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                          alt="right-arrow-icon"></a></li>
+                    <li><a href="#">Awards and Recognition<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                          alt="right-arrow-icon"></a></li>
+                    <li><a href="#">ESG<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                          alt="right-arrow-icon"></a></li>
+                    <li><a href="#">Career<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                          alt="right-arrow-icon"></a></li>
+                  </ul>
+                </div>
+              </li> -->
+            </ul>
+          </sly>
+        </sly>
         <!--/* <ul class="deskHumbList-2">
           <li><a href="#">Insurance ki Kitab<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
                 alt="right-arrow-icon"></a></li>
@@ -458,7 +463,7 @@
                         <sly data-sly-list.hoverNavContentItems="${hoverNavItem.children}">
                           <sly data-sly-test="${hoverNavContentItems.name =='hoverNavContent'}">
                             <ul data-sly-list.hoverNavContent="${hoverNavContentItems.children}">
-                              <li class="${hoverNavContent.hoverNavtitleTag ? 'show-new':''}${hoverNavContent.hoverNavviewMore ? ' view-more':''}"><a href="${hoverNavContent.hoverNavContentTitleLink}" target="${hoverNavContent.titleLinkTarget ? '_blank':''}">${hoverNavContent.hoverNavContentTitle}</a><img data-sly-test="${hoverNavContent.hoverNavviewMore}" src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="xyx"></li>
+                              <li class="${hoverNavContent.hoverNavtitleTag ? 'show-new':''}${hoverNavContent.hoverNavViewMore ? ' view-more':''}"><a href="${hoverNavContent.hoverNavContentTitleLink}" target="${hoverNavContent.titleLinkTarget ? '_blank':''}">${hoverNavContent.hoverNavContentTitle}</a><img data-sly-test="${hoverNavContent.hoverNavViewMore}" src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="xyx"></li>
                               <!-- <li><a href="#">Life insurance</a></li>
                               <li><a href="#">NRI Life Insurance Plans</a></li> -->
                             </ul>
@@ -525,8 +530,8 @@
                 <div class="navbar-image__quest-div">
                   <p>${hoverDiv.hoverNavCardTitle}</p>
                   <div class="quest-div__btns">
-                    <a href="${hoverDiv.blueCtaLink}" target="${hoverDiv.blueCtaTarget ? '_blank' : ''}" class="quest-div__buy">${hoverDiv.blueCtaTitle}</a>
-                    <a href="${hoverDiv.orangeCtaLink}" target="${hoverDiv.orangeCtaTarget ? '_blank' : ''}" class="quest-div__select">${hoverDiv.orangeCtaTitle}</a>
+                    <a href="${hoverDiv.orangeCtaLink}" target="${hoverDiv.orangeCtaTarget ? '_blank' : ''}" class="quest-div__buy">${hoverDiv.orangeCtaTitle}</a>
+                    <a href="${hoverDiv.blueCtaLink}" target="${hoverDiv.blueCtaTarget ? '_blank' : ''}" class="quest-div__select">${hoverDiv.blueCtaTitle}</a>
                   </div>
                 </div>
               </div>
@@ -682,7 +687,7 @@
               <sly data-sly-test="${lvlOneItemMob.name =='levelone'}">
                 <ul data-sly-list.lvlOneMob="${lvlOneItemMob.children}" class="menu-main_redirection-plans">
                   <li>
-                    <a class="main-mobile_heading_evt" href="${lvlOneMob.level_link}" target="${lvlOneMob.checkbox ? '_blank' : ''}"><span>${lvlOneMob.levelname}</span> <img class="main-mobile_heading_toggle_evt" src="/content/dam/ifliwebsite/header/plus.svg" alt="plus"><img class="main-mobile_heading_toggle_evt dsp-none" src="/content/dam/ifliwebsite/header/minus.svg" alt="plus"></a>
+                    <a class="main-mobile_heading_evt" href="${lvlOneMob.level_link}" target="${lvlOneMob.checkbox ? '_blank' : ''}"><span>${lvlOneMob.levelname}</span> <img data-sly-test="${lvlOneMob.children}" class="main-mobile_heading_toggle_evt" src="/content/dam/ifliwebsite/header/plus.svg" alt="plus"><img data-sly-test="${lvlOneMob.children}" class="main-mobile_heading_toggle_evt dsp-none" src="/content/dam/ifliwebsite/header/minus.svg" alt="plus"></a>
                     <ul class="menu-main_plans dsp-none">
                       <sly data-sly-list.hoverNavItemsMob="${lvlOneMob.children}">
                         <sly data-sly-test="${hoverNavItemsMob.name =='hoverNavItems'}">
@@ -984,79 +989,87 @@
             <div class="menu-main_more-wrapper">
               <div class="more-wrapper_text-div">
                 <div class="more-wrapper_text-div-inner mobile_more_submenu-toggle-evt">
-                  <span>More</span>
+                  <span>${properties.hamTitle}</span>
                   <img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="arrow">
                 </div>
                 <div class="more-wrapper_list-div mobile_menu_submenu-evt dsp-none">
                   <div class="mobile_menu-heading_div">
                     <img class="mobile-menu-back-evt" src="/content/dam/ifliwebsite/header/arrow_back.svg" alt="back">
-                    <span>More</span>
+                    <span>${properties.hamTitle}</span>
                     <div class="heading_div-close mobile-menu-close-evt"><img src="/content/dam/ifliwebsite/header/discard-dark.png" alt="close"> </div>
                   </div>
-                  <ul class="menu-main_plans">
-                    <li>
-                      <a href="#" class="menu-main_plans-name more-submenu_list_evt"><span> Treasure Content Microsite </span> <img class="more-submenu_list_toggle_evt" src="/content/dam/ifliwebsite/header/plus.svg" alt="arrow"><img class="more-submenu_list_toggle_evt dsp-none" src="/content/dam/ifliwebsite/header/minus.svg" alt="plus"></a>
-                      <ul class="more-submenu_list dsp-none">
-                        <li><a href="#">Insurance ki Kitab</a></li>
-                        <li><a href="#">Podcasts</a></li>
-                        <li><a href="#">Awards and Recognition</a></li>
-                        <li><a href="#">Press release and Coverage</a></li>
+                  <sly data-sly-list.HamLinksMob="${resource.children}">
+                    <sly data-sly-test="${HamLinksMob.name =='hamLvl1'}">
+                      <ul data-sly-list.hamlvl1M="${HamLinksMob.children}" class="menu-main_plans">
+                        <li>
+                          <a href="${hamlvl1M.hamLink}" target="${hamlvl1M.hamTarget ? '_blank' : ''}" class="menu-main_plans-name more-submenu_list_evt"><span>${hamlvl1M.hamText}</span> <img data-sly-test="${hamlvl1M.children}" class="more-submenu_list_toggle_evt" src="/content/dam/ifliwebsite/header/plus.svg" alt="arrow"><img data-sly-test="${hamlvl1M.children}" class="more-submenu_list_toggle_evt dsp-none" src="/content/dam/ifliwebsite/header/minus.svg" alt="plus"></a>
+                          <sly data-sly-list.hamAccordinsMob="${hamlvl1M.children}">
+                            <sly data-sly-test="${hamAccordinsMob.name =='hamLvl2'}">
+                              <ul data-sly-list.hamAccordinMob="${hamAccordinsMob.children}" class="more-submenu_list dsp-none">
+                                <li><a href="${hamAccordinMob.hamLink}" target="${hamAccordinMob.hamTarget ? '_blank' : ''}">${hamAccordinMob.hamText}</a></li>
+                                <!-- <li><a href="#">Podcasts</a></li>
+                                <li><a href="#">Awards and Recognition</a></li>
+                                <li><a href="#">Press release and Coverage</a></li> -->
+                              </ul>
+                            </sly>
+                          </sly>
+                        </li>
+                        <!-- <li>
+                          <a href="#" class="menu-main_plans-name more-submenu_list_evt"><span> Investments Category  </span> <img class="more-submenu_list_toggle_evt" src="/content/dam/ifliwebsite/header/plus.svg" alt="arrow"><img class="more-submenu_list_toggle_evt dsp-none" src="/content/dam/ifliwebsite/header/minus.svg" alt="plus"></a>
+                          <ul class="more-submenu_list dsp-none">
+                            <li><a href="#">Insurance ki Kitab</a></li>
+                            <li><a href="#">Podcasts</a></li>
+                            <li><a href="#">Awards and Recognition</a></li>
+                            <li><a href="#">Press release and Coverage</a></li>
+                          </ul>
+                        </li>
+                        <li>
+                          <a href="#" class="menu-main_plans-name"><span> Blogs </span></a>
+                        </li>
+                        <li>
+                          <a href="#" class="menu-main_plans-name"><span> Insurance ki Kitab </span></a>
+                        </li>
+                        <li>
+                          <a href="#" class="menu-main_plans-name"><span> Podcasts </span></a>
+                        </li>
+                        <li>
+                          <a href="#" class="menu-main_plans-name"><span> Awards and Recognition </span></a>
+                        </li>
+                        <li>
+                          <a href="#" class="menu-main_plans-name"><span> Press release and Coverage </span></a>
+                        </li>
+                        <li>
+                          <a href="#" class="menu-main_plans-name"><span> Download Forms </span></a>
+                        </li>
+                        <li>
+                          <a href="#" class="menu-main_plans-name"><span> About Us </span></a>
+                        </li>
+                        <li>
+                          <a href="#" class="menu-main_plans-name"><span> Investor Relations </span></a>
+                        </li>
+                        <li>
+                          <a href="#" class="menu-main_plans-name"><span> ESG </span></a>
+                        </li>
+                        <li>
+                          <a href="#" class="menu-main_plans-name"><span> Career </span></a>
+                        </li> -->
                       </ul>
-                    </li>
-                    <li>
-                      <a href="#" class="menu-main_plans-name more-submenu_list_evt"><span> Investments Category  </span> <img class="more-submenu_list_toggle_evt" src="/content/dam/ifliwebsite/header/plus.svg" alt="arrow"><img class="more-submenu_list_toggle_evt dsp-none" src="/content/dam/ifliwebsite/header/minus.svg" alt="plus"></a>
-                      <ul class="more-submenu_list dsp-none">
-                        <li><a href="#">Insurance ki Kitab</a></li>
-                        <li><a href="#">Podcasts</a></li>
-                        <li><a href="#">Awards and Recognition</a></li>
-                        <li><a href="#">Press release and Coverage</a></li>
-                      </ul>
-                    </li>
-                    <li>
-                      <a href="#" class="menu-main_plans-name"><span> Blogs </span></a>
-                    </li>
-                    <li>
-                      <a href="#" class="menu-main_plans-name"><span> Insurance ki Kitab </span></a>
-                    </li>
-                    <li>
-                      <a href="#" class="menu-main_plans-name"><span> Podcasts </span></a>
-                    </li>
-                    <li>
-                      <a href="#" class="menu-main_plans-name"><span> Awards and Recognition </span></a>
-                    </li>
-                    <li>
-                      <a href="#" class="menu-main_plans-name"><span> Press release and Coverage </span></a>
-                    </li>
-                    <li>
-                      <a href="#" class="menu-main_plans-name"><span> Download Forms </span></a>
-                    </li>
-                    <li>
-                      <a href="#" class="menu-main_plans-name"><span> About Us </span></a>
-                    </li>
-                    <li>
-                      <a href="#" class="menu-main_plans-name"><span> Investor Relations </span></a>
-                    </li>
-                    <li>
-                      <a href="#" class="menu-main_plans-name"><span> ESG </span></a>
-                    </li>
-                    <li>
-                      <a href="#" class="menu-main_plans-name"><span> Career </span></a>
-                    </li>
-                  </ul>
+                    </sly>
+                  </sly>
                 </div>
               </div>
             </div>
             <a data-sly-test="${properties.rightCtaTitle || properties.rightCtaLink }" href="${properties.rightCtaLink}" target="${properties.rightCtaTarget ? '_blank' : ''}" class="ask-expert-div">
-              <span>Ask an Expert</span>
+              <span>${properties.rightCtaTitle}</span>
               <img src="/content/dam/ifliwebsite/header/Arrow-Button-dark.svg" alt="arrow">
             </a>
             <div class="navbar-image-section">
-              <img src="/content/dam/ifliwebsite/header/navabar-drop.png" alt="drop-header-img">
+              <img src="${properties.hamCardImage}" alt="drop-header-img">
               <div class="navbar-image__quest-div">
-                <p>Have a life insurance goal?</p>
-                <div class="quest-div__btns">
-                  <span class="quest-div__select">Select a goal</span>
-                  <span class="quest-div__buy">Buy now</span>
+                <p>${properties.hamCardTitle}</p>
+                <div class="quest-div__btns"> 
+                  <a href="${properties.hamblueCtaLink}" target="${properties.hamblueCtaTarget ? '_blank' : ''}" class="quest-div__select">${properties.hamblueCtaTitle}</a>
+                  <a href="${properties.hamorangeCtaLink}" target="${properties.hamorangeCtaTarget ? '_blank' : ''}" class="quest-div__buy">${properties.hamorangeCtaTitle}</a>
                 </div>
               </div>
             </div>

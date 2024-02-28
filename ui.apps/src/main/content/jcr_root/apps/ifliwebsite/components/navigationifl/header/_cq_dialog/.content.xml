@@ -755,6 +755,154 @@
                             </columns>
                         </items>
                     </leveltwo>
+                    <ham-menu
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Hamburger menu"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        margin="{Boolean}true">
+                        <items jcr:primaryType="nt:unstructured">
+                            <columns
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                margin="{Boolean}true">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <column
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <activeLang
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Hamburger Menu title"
+                                                name="./hamTitle"/>
+                                            <ham-level-1
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                composite="{Boolean}true"
+                                                fieldLabel="Hamburger Level 1">
+                                                <field
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                    name="./hamLvl1">
+                                                    <items jcr:primaryType="nt:unstructured">
+                                                        <columns
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                            <items jcr:primaryType="nt:unstructured">
+                                                                <loginname
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Text"
+                                                                    name="./hamText"/>
+                                                                <loginlink
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                    fieldLabel="Link"
+                                                                    name="./hamLink"/>
+                                                                <lang-target
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                    name="./hamTarget"
+                                                                    text="Select if link is external?"
+                                                                    uncheckedValue="false"
+                                                                    value="true"/>
+                                                                <ham-accordian
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                    composite="{Boolean}true"
+                                                                    fieldLabel="Hamburger Accordian">
+                                                                    <field
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                                        name="./hamLvl2">
+                                                                        <items jcr:primaryType="nt:unstructured">
+                                                                            <columns
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                                                <items jcr:primaryType="nt:unstructured">
+                                                                                    <loginname
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Text"
+                                                                                        name="./hamText"/>
+                                                                                    <loginlink
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                        fieldLabel="Link"
+                                                                                        name="./hamLink"/>
+                                                                                    <lang-target
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                        name="./hamTarget"
+                                                                                        text="Select if link is external?"
+                                                                                        uncheckedValue="false"
+                                                                                        value="true"/>
+                                                                                </items>
+                                                                            </columns>
+                                                                        </items>
+                                                                    </field>
+                                                                </ham-accordian>
+                                                            </items>
+                                                        </columns>
+                                                    </items>
+                                                </field>
+                                            </ham-level-1>
+                                            <nav-card-group
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/well">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <ham-card-image
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                        fieldLabel="Hamburger Card Image"
+                                                        name="./hamCardImage"/>
+                                                    <ham-card-title
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                        fieldLabel="Hamburger Card Title"
+                                                        name="./hamCardTitle"/>
+                                                    <blue-cta
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                        fieldLabel="Blue Cta"
+                                                        name="./hamblueCtaTitle"/>
+                                                    <blue-cta-link
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                        fieldLabel="Blue Cta Link"
+                                                        name="./hamblueCtaLink"/>
+                                                    <external-blue-link
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                        name="./hamblueCtaTarget"
+                                                        text="Select if link is external?"
+                                                        uncheckedValue="false"
+                                                        value="true"/>
+                                                    <orange-cta
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                        fieldLabel="orange Cta"
+                                                        name="./hamorangeCtaTitle"/>
+                                                    <orange-cta-link
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                        fieldLabel="orange Cta Link"
+                                                        name="./hamorangeCtaLink"/>
+                                                    <external-orange-link
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                        name="./hamorangeCtaTarget"
+                                                        text="Select if link is external?"
+                                                        uncheckedValue="false"
+                                                        value="true"/>
+                                                </items>
+                                            </nav-card-group>
+                                        </items>
+                                    </column>
+                                </items>
+                            </columns>
+                        </items>
+                    </ham-menu>
                 </items>
             </tabs>
         </items>

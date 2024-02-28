@@ -1214,10 +1214,12 @@
         }
         li {
             padding: 12px 16px;
+            cursor: pointer;
             &:first-child {
                 border-top: none;
             }
             a {
+                cursor: pointer;
                 display: flex;
                 align-items: center;
                 gap: 12px;
