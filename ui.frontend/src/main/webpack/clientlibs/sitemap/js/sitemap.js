@@ -78,3 +78,18 @@ function searchAndFilter(searchTerm) {
     }
 }
 
+document.addEventListener("DOMContentLoaded", function () {
+    var tabs = document.querySelectorAll('.cmp-tabs__tab');
+    var menuTab = document.querySelector('.menuTab');
+
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            tabs.forEach(function (t) {
+                t.classList.remove('activeTab');
+            });
+            tab.classList.add('activeTab');
+            menuTab.scrollLeft = tab.offsetLeft - (menuTab.offsetWidth - tab.offsetWidth) / 2;
+        });
+    });
+});
+
