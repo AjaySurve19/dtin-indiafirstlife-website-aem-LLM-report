@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
   /* closeOtpPopup(); */
   verifyOtpPopupEvent();  
   otpCursorShift();
+  // setupOtpCursorShift
   crossIconFunctionalityEvents();
 });
 
@@ -300,6 +301,8 @@ function otpCursorShift() {
     })
   }
 }
+
+
 
 /* clear form fields */
 function clearDownloadSurrenderForm(){
