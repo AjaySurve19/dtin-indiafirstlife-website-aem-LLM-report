@@ -124,11 +124,12 @@
             margin: 16px 0 32px 0px;
             display: flex;
             gap: 12px;
-            align-items: flex-start;
+            align-items: center;
   
             @include mobile {
                 margin-top: 16px;
                 margin-bottom: 16px;
+                align-items: flex-start;
             }
   
             .feeback-checkbox {
