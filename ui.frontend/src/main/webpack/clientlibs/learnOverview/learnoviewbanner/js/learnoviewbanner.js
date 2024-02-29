@@ -40,7 +40,7 @@ $(document).ready(function () {
       document.querySelectorAll('.learno-tabs a').forEach(function (link) {
         const href = link.getAttribute('href');
         if (href) {
-          const updatedHref = new URL(href, window.location.origin);
+          const updatedHref = new URL(href);
           updatedHref.searchParams.set('result', inputValue);
 
           // Set the updated href to the <a> element without converting to string
@@ -50,6 +50,20 @@ $(document).ready(function () {
 
       getAllCardDetails(dataDetails, inputValue);
     })
+
+    // Get the current URL
+    const currentUrl = window.location.href;
+
+    // Create a URLSearchParams object with the query parameters
+    const searchParams = new URLSearchParams(new URL(currentUrl).search);
+
+    // Get the value of a specific query parameter
+    const resultValue = searchParams.get('result');
+
+    if (resultValue !== "" && resultValue !== undefined && resultValue !== null) {
+      getAllCardDetails(dataDetails, resultValue);
+    }
+
   })
     .catch(function (error) {
       console.error(error);
