@@ -221,7 +221,14 @@ function closeOtpPopup() {
     otpPopup.style.display = 'none';
     document.body.style.overflow = 'auto';
     clearDownloadSurrenderForm();
-})
+  })
+  document.querySelector(".surrender-otp-popup .close-pop .close-btn").addEventListener('click', function (event) {
+
+    clearOtpPopup();
+    otpPopup.style.display = 'none';
+    document.body.style.overflow = 'auto';
+    clearDownloadSurrenderForm();
+  })
 document.querySelector(".surrender-otp-popup .mobile-wrap span").addEventListener('click', function (event) {
    
   clearOtpPopup();
