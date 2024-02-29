@@ -1,4 +1,5 @@
-import { callGetSearchApiCallBlogs } from './api'
+import { callGetSearchApiCallBlogs } from './api';
+import { getAllCardDetails } from './biz';
 
 var imgElement = document.querySelector('.right-icon-place');
 var emailElements = document.querySelector(".learn-bannersearch-input");
@@ -32,6 +33,8 @@ $(document).ready(function () {
 
   callGetSearchApiCallBlogs().then(function (res) {
     console.log(res)
+    let dataDetails = res?.details;
+    getAllCardDetails(dataDetails);
   })
     .catch(function (error) {
       console.error(error);

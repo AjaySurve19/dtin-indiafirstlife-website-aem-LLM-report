@@ -7,12 +7,9 @@ export function callGetSearchApiCallBlogs() {
 
         var requestJson = {
             "requestJson": requestData,
-            "headerJson": {
-                "Authorization": "Basic T01TOm9tc0AxMjM="
-            }
         };
 
-        callPostAPI(apiUrl, requestJson).then(function (resp) {
+        callPostAPI(apiUrl, requestJson, "form").then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
                 var response = resp.responseJson;
                 resolve(response);
