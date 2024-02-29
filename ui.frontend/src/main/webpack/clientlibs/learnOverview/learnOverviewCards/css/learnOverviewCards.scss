@@ -79,6 +79,10 @@
     display: flex;
     gap: 23px;
 
+    &.dsp-none {
+      display: none !important;
+    }
+
     @include tab{
       flex-direction: column;
     }
@@ -204,11 +208,11 @@
         }
 
         .card-details {
-          // display: flex;
-          // gap: 2px;
+          display: flex;
+          gap: 2px;
 
           @include mobile() {
-            // gap: 0;
+            gap: 0;
             margin-top: 8px;
           }
 
