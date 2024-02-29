@@ -64,6 +64,21 @@
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                     fieldLabel=" Key for Type of Life assured"
                                                                     name="./key" />
+                                                                <keyplaceholder
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Placehoder"
+                                                                    name="./keyplaceholder" />
+                                                                <keylabel
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Label"
+                                                                    name="./keylabel" />
+                                                                <datekey
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Date Label"
+                                                                    name="./datekey" />
                                                             </items>
                                                         </columns>
                                                     </items>
