@@ -25,7 +25,7 @@
                                 <div class="card_img-section card_video-section">
                                     <img src="${cardListitem.podcastimage || cardListitem.featuredImage}"
                                         alt="card-image" class="card-img">
-                                    <video width="411" controls class="card-video">
+                                    <video width="411" controls class="card-video" data-sly-test="${cardListitem.podcastaudio}">
                                         <source src="${cardListitem.podcastaudio}" type="video/mp4">
                                         <!-- <source src="mov_bbb.ogg" type="video/ogg"> -->
                                         Your browser does not support HTML video.

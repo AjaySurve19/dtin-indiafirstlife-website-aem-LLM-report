@@ -1,11 +1,18 @@
 export function renderBlogsData(cardObj, searchInputVal) {
     console.log(cardObj);
 
-    document.querySelector('.cards_wrapper').innerHTML = ""
+    $('.cards_wrapper').addClass('modelData');
+    $('.modelData').addClass('dsp-none');
+    if ($('.cards_wrapper').length == 1) {
+        $('.modelData').after($('.cards_wrapper').clone());
+        $('.modelData').eq(1).addClass('apiData');
+        $('.apiData').html('');
+        $('.apiData').removeClass('dsp-none');
+    }
     cardObj.forEach(function (cardEle) {
-        document.querySelector('.cards_wrapper').innerHTML += renderingHTML(cardEle, searchInputVal)
-    })
-
+        const html = renderingHTML(cardEle, searchInputVal);
+        $('.apiData').append(html); // Use .append() instead of += with .html()
+    });
 }
 
 function renderingHTML(data, searchInputVal) {
@@ -21,7 +28,7 @@ function renderingHTML(data, searchInputVal) {
         return false;
     });
 
-    console.log(isSearchValueIncluded);
+
     if (isSearchValueIncluded) {
         var stringHTML = '<a class="card" href="' + data.pageurl + '.html">' +
             '                                <div class="card_img-section card_video-section">' +
@@ -40,7 +47,6 @@ function renderingHTML(data, searchInputVal) {
             '                                    </div>' +
             '                                </div>' +
             '                            </a>';
-
         return stringHTML;
     } else {
         return "";
