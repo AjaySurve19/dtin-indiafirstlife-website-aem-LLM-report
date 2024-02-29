@@ -111,12 +111,14 @@ function loginButtonClickEvent() {
 
       document.querySelectorAll(".unclaimed-amount-container .unclm-form input").forEach(function (input) {
         if (input.hasAttribute("data-required")) {
-          if (input.getAttribute("data-required") == "no") {
-            if (input.classList.contains("error-active")) {
-              input.classList.remove("error-active");
-              input.nextElementSibling.classList.remove("d-block")
-              input.parentElement.querySelector("span").innerText = "";
-              input.parentElement.classList.add("valid")
+          if (input.value.trim() == "" || input.value == undefined) {
+            if (input.getAttribute("data-required") == "no") {
+              if (input.classList.contains("error-active")) {
+                input.classList.remove("error-active");
+                input.nextElementSibling.classList.remove("d-block")
+                input.parentElement.querySelector("span").innerText = "";
+                input.parentElement.classList.add("valid")
+              }
             }
           }
         }
