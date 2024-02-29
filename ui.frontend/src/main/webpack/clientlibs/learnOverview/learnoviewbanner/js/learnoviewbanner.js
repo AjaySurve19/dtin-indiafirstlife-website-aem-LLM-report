@@ -36,6 +36,18 @@ $(document).ready(function () {
     let dataDetails = res?.details;
     $('.learnoview-bannerbtn').on('click', function () {
       let inputValue = $(this).prev().find('.learn-bannersearch-input').val();
+
+      document.querySelectorAll('.learno-tabs a').forEach(function (link) {
+        const href = link.getAttribute('href');
+        if (href) {
+          const updatedHref = new URL(href, window.location.origin);
+          updatedHref.searchParams.set('result', inputValue);
+
+          // Set the updated href to the <a> element without converting to string
+          link.setAttribute('href', updatedHref.href);
+        }
+      });
+
       getAllCardDetails(dataDetails, inputValue);
     })
   })
@@ -43,7 +55,7 @@ $(document).ready(function () {
       console.error(error);
     });
 
-  $('.learn-bannersearch-input').on('input',function () {
+  $('.learn-bannersearch-input').on('input', function () {
     if ($(this).val().length == "") {
       $('.apiData').remove();
       $('.modelData').removeClass('dsp-none');

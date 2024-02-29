@@ -1,5 +1,5 @@
 export function renderBlogsData(cardObj, searchInputVal) {
-    console.log(cardObj);
+    // console.log(cardObj);
 
     $('.cards_wrapper').addClass('modelData');
     $('.modelData').addClass('dsp-none');
@@ -9,14 +9,24 @@ export function renderBlogsData(cardObj, searchInputVal) {
         $('.apiData').html('');
         $('.apiData').removeClass('dsp-none');
     }
+
+    let hasResults = false; // Flag to track if any results are found
+
     cardObj.forEach(function (cardEle) {
         const html = renderingHTML(cardEle, searchInputVal);
-        $('.apiData').append(html); // Use .append() instead of += with .html()
+        if (html !== "") {
+            $('.apiData').append(html); // Append HTML only if it's not empty
+            hasResults = true; // Set flag to true if results are found
+        }
     });
+
+    if (!hasResults) {
+        $('.apiData').append('<div id="noResultsMessage">No Result Found</div>');
+    }
 }
 
 function renderingHTML(data, searchInputVal) {
-    console.log(data);
+    // console.log(data);
 
     const isSearchValueIncluded = Object.values(data).some(value => {
         if (typeof value === "string" && value.toLowerCase().includes(searchInputVal.toLowerCase())) {

@@ -25,7 +25,7 @@ export function searchReqObj() {
 
 export function getAllCardDetails(cardObj, inputValue) {
     // console.log(cardObj);
-    renderBlogsData(cardObj, inputValue);
+    renderBlogsData(cardObj, inputValue );
 
     // Extract all blog tags from the array of blog posts
     const allBlogTags = cardObj.reduce((tags, post) => {
