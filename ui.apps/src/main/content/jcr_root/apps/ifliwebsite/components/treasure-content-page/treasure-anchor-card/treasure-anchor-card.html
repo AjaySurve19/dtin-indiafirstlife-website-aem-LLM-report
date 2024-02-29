@@ -16,7 +16,6 @@
 <sly data-sly-list.item="${resource.children}">
     <sly data-sly-test="${item.name=='treasurecat'}">
         <sly data-sly-list.card="${item.children}">
-            ==${card.activetab}
             <div id="tab${cardList.count}" class="tab-content ${card.activetab == 'true' ? 'active' : ''}">
                 <div class="treasure-contnet-cards">
                     <sly
