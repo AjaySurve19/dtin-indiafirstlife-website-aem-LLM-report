@@ -19,10 +19,10 @@
                                 <sly data-sly-test="${item.name=='tabs'}">
                                     <sly data-sly-list.category="${item.children}">
                                         <sly data-sly-test="${categoryList.count==1}">
-                                            <li data-category="${category.key}" class="active"><a>${category.type}</a></li>
+                                            <li data-category="${category.key}" class="active" data-keyplaceholder="${category.keyplaceholder}" data-keylabel="${category.keylabel}" data-dateplace="${category.datekey}" ><a>${category.type}</a></li>
                                         </sly>
                                         <sly data-sly-test="${categoryList.count!=1}">
-                                            <li data-category="${category.key}"><a>${category.type}</a></li>
+                                            <li data-category="${category.key}" data-keyplaceholder="${category.keyplaceholder}" data-keylabel="${category.keylabel}" data-dateplace="${category.datekey}"><a>${category.type}</a></li>
                                         </sly>
                                         
                                     </sly>
@@ -34,7 +34,8 @@
                 <p class="input-error "></p>
             </div>
             <div class="unclaimed-cnt" data-sly-test="${properties.date}">
-                <label class="add-label img-icn" for="date">${properties.date}
+                <label class="add-label img-icn" for="date">
+                    <p>${properties.date}</p>
                     <img class="label-img" src="/content/dam/ifliwebsite/icons/conjtion-icon.svg">
                     <a class="tooltrip-popup" href="#">${properties.tooltip}</a>
                 </label>
