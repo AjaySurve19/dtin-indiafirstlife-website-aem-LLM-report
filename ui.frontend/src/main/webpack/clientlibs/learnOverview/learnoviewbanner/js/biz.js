@@ -1,3 +1,5 @@
+import { renderBlogsData } from "./render";
+
 /* generateUnclaimAount request */
 export function searchReqObj() {
 
@@ -21,8 +23,9 @@ export function searchReqObj() {
     return searchReqObj;
 }
 
-export function getAllCardDetails(cardObj) {
-    console.log(cardObj);
+export function getAllCardDetails(cardObj, inputValue) {
+    // console.log(cardObj);
+    renderBlogsData(cardObj, inputValue);
 
     // Extract all blog tags from the array of blog posts
     const allBlogTags = cardObj.reduce((tags, post) => {
@@ -54,6 +57,7 @@ export function getAllCardDetails(cardObj) {
         });
     });
 
+    // renderBlogsData(filteredBlogPostsByTag);
     console.log(filteredBlogPostsByTag);
 
 }

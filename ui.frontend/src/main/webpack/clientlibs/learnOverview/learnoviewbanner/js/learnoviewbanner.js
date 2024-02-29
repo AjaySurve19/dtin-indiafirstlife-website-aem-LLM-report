@@ -32,9 +32,12 @@ if (imgElement != null) {
 $(document).ready(function () {
 
   callGetSearchApiCallBlogs().then(function (res) {
-    console.log(res)
+    // console.log(res)
     let dataDetails = res?.details;
-    getAllCardDetails(dataDetails);
+    $('.learnoview-bannerbtn').on('click', function () {
+      let inputValue = $(this).prev().find('.learn-bannersearch-input').val();
+      getAllCardDetails(dataDetails, inputValue);
+    })
   })
     .catch(function (error) {
       console.error(error);
