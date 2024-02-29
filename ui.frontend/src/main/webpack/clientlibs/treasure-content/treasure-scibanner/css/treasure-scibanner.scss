@@ -195,6 +195,10 @@
     .cmp-container {
         border-radius: 24px;
         margin: 24px 0px;
+        @include mobile {
+            margin-bottom: 24px;
+            margin-top: 16px;
+        }
 
         .teaser {
             .cmp-teaser {
