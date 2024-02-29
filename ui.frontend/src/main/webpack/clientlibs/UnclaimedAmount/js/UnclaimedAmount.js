@@ -96,6 +96,13 @@ function categoryDropdownClick() {
         if (selectedDropdown == "Retail") {
           document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'policyNumber');
         }
+        document.querySelector('.unclaimed-amount-sec #policy').setAttribute("placeholder",event.target.getAttribute("data-keyplaceholder"));
+        var spantext = "";
+        if(document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").querySelector("span") != null) {
+          spantext=document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").querySelector("span").innerHTML;
+        }
+        document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").innerHTML = event.target.getAttribute("data-keylabel") +"<span>"+spantext+"</span>";
+        document.querySelector('.unclaimed-amount-sec #cal-inp').parentElement.previousElementSibling.querySelector("p").innerHTML = event.target.getAttribute("data-dateplace");
       });
     });
   }
