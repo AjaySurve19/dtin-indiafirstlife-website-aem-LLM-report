@@ -1,114 +1,70 @@
-<sly data-sly-use.model="${'com.ifli.website.core.models.LearnOverviewCardModel'}">
-<div class="learnOverview__cards_section box-container">
-    <div class="heading_wrapper">
-        <div class="learnOverview__cards_title">
-            <h2>${model.title}</h2>
-        </div>
-        <div class="viewAll-btn">
-            <span class="viewAll-btn_text">${model.buttonText}</span>
-            <img src="${model.buttonIcon}" alt="arrow-right-circle">
-        </div>
-    </div>
-    <div class="cards_wrapper">
-        <div class="card">
-            <div class="card_img-section card_video-section">
-                <img src="/content/dam/ifliwebsite/in/en/knowledge-center/blog/from-tds-to-self-assessment-tax-–-your-complete-guide/featured-image.jpg"
-                    alt="card-image" class="card-img">
-                <video width="411" controls class="card-video">
-                    <source src="mov_bbb.mp4" type="video/mp4">
-                    <source src="mov_bbb.ogg" type="video/ogg">
-                    Your browser does not support HTML video.
-                </video>
-            </div>
-            <div class="card_content-section">
-                <div class="card-tag">
-                    <span class="icon orage"></span>
-                    <span class="tag-text">Investment</span>
+<sly data-sly-list.item="${resource.children}">
+    <sly data-sly-test="${item.name=='learnOverviewCardMultifield'}">
+        <sly data-sly-list.itemList="${item.children}">
+            <div class="learnOverview__cards_section box-container">
+                <div class="heading_wrapper">
+                    <div class="learnOverview__cards_title">
+                        <h2>${itemList.titleCard}</h2>
+                    </div>
+                    <a data-sly-attribute.href="${itemList.viewallLinkCard ? itemList.viewallLinkCard : ''}">
+                        <div class="viewAll-btn">
+                            <span class="viewAll-btn_text">${itemList.viewallTxt ? itemList.viewallTxt : 'View
+                                All'}</span>
+                            <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="arrow-right-circle">
+                        </div>
+                    </a>
                 </div>
-                <span class="card_title">IndiaFirst Life Guaranteed Pension Plan</span>
-                <div class="card-details">
-                    <span>IndiaFirst Life </span>
-                    <span>• 22 Aug 2023</span>
-                    <span>• 397 Views</span>
+                <div class="cards_wrapper">
+                    <sly data-sly-use.paretentContent="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier=(itemList.identifierCard ? itemList.identifierCard : ((itemList.titleCard=='Blogs' ? 'Blogs' : (itemList.titleCard=='Podcasts' ? 'podcast' : 'Blogs')))),
+                    tags=itemList.cat_typeCard,count='',
+                    basepagepath=(itemList.basepagepathCard ? itemList.basepagepathCard : ((itemList.titleCard=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center/blog' : (itemList.titleCard=='Podcasts' ? '/content/ifliwebsite/in/en/podcast' : '/content/ifliwebsite/in/en/knowledge-center/blog')))),
+                    specificpath='',pagepath='',pagetags=''}">
+                        <sly data-sly-list.cardListitem="${paretentContent.getListBlogDetails['details']}">
+                            <!--/* ${cardListitem} */-->
+                            <a class="card" href="${cardListitem.pageurl @ extension='html'}">
+                                <div class="card_img-section card_video-section">
+                                    <img src="${cardListitem.podcastimage || cardListitem.featuredImage}"
+                                        alt="card-image" class="card-img">
+                                    <video width="411" controls class="card-video" data-sly-test="${cardListitem.podcastaudio}">
+                                        <source src="${cardListitem.podcastaudio}" type="video/mp4">
+                                        <!-- <source src="mov_bbb.ogg" type="video/ogg"> -->
+                                        Your browser does not support HTML video.
+                                    </video>
+                                </div>
+                                <div class="card_content-section">
+                                    <div class="card-tag" data-sly-test="${tags}">
+                                        <span class="icon orage"></span>
+                                        <span class="tag-text">${tags}</span>
+                                    </div>
+                                    <span class="card_title">${cardListitem.podcasttitle ||
+                                        cardListitem.blogtitle}</span>
+                                    <div class="card-details">
+                                        <span>${cardListitem.poddesc || cardListitem.authorName} </span>
+                                        <span>• ${cardListitem.podcastdate || cardListitem.blog_date}</span>
+                                        <span>• ${cardListitem.viewcount} Views</span>
+                                    </div>
+                                    <div class="card-description">
+                                        <p>${cardListitem.blog_desc}</p>
+                                    </div>
+                                    <!-- <div class="card-button">
+                                        <button class="card_button-btn"><span class="card_button-text">Read
+                                                More</span></button>
+                                    </div> -->
+                                </div>
+                            </a>
+                        </sly>
+                    </sly>
                 </div>
-                <div class="card-description">
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                        labore
-                        et dolore magna aliqua. </p>
-                </div>
-                <div class="card-button">
-                    <button class="card_button-btn"><span class="card_button-text">Read More</span></button>
-                </div>
-            </div>
-        </div>
-        <div class="card">
-            <div class="card_img-section card_video-section">
-                <img src="/content/dam/ifliwebsite/in/en/knowledge-center/blog/from-tds-to-self-assessment-tax-–-your-complete-guide/featured-image.jpg"
-                    alt="card-image" class="card-img">
-                <video width="411" controls class="card-video">
-                    <source src="mov_bbb.mp4" type="video/mp4">
-                    <source src="mov_bbb.ogg" type="video/ogg">
-                    Your browser does not support HTML video.
-                </video>
-            </div>
-            <div class="card_content-section">
-                <div class="card-tag">
-                    <span class="icon orage"></span>
-                    <span class="tag-text">Investment</span>
-                </div>
-                <span class="card_title">IndiaFirst Life Guaranteed Pension Plan</span>
-                <div class="card-details">
-                    <span>IndiaFirst Life </span>
-                    <span>• 22 Aug 2023</span>
-                    <span>• 397 Views</span>
-                </div>
-                <div class="card-description">
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                        labore
-                        et dolore magna aliqua. </p>
-                </div>
-                <div class="card-button">
-                    <button class="card_button-btn"><span class="card_button-text">Read More</span></button>
+                <div class="mobile-viewAll-section">
+                    <a data-sly-attribute.href="${itemList.viewallLinkCard ? itemList.viewallLinkCard : ''}">
+                        <div class="viewAll-btn">
+                            <span class="viewAll-btn_text">${itemList.viewallTxt ? itemList.viewallTxt : 'View
+                                All'}</span>
+                            <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="arrow-right-circle">
+                        </div>
+                    </a>
                 </div>
             </div>
-        </div>
-        <div class="card">
-            <div class="card_img-section card_video-section">
-                <img src="/content/dam/ifliwebsite/in/en/knowledge-center/blog/from-tds-to-self-assessment-tax-–-your-complete-guide/featured-image.jpg"
-                    alt="card-image" class="card-img">
-                <video width="411" controls class="card-video">
-                    <source src="mov_bbb.mp4" type="video/mp4">
-                    <source src="mov_bbb.ogg" type="video/ogg">
-                    Your browser does not support HTML video.
-                </video>
-            </div>
-            <div class="card_content-section">
-                <div class="card-tag">
-                    <span class="icon orage"></span>
-                    <span class="tag-text">Investment</span>
-                </div>
-                <span class="card_title">IndiaFirst Life Guaranteed Pension Plan</span>
-                <div class="card-details">
-                    <span>IndiaFirst Life </span>
-                    <span>• 22 Aug 2023</span>
-                    <span>• 397 Views</span>
-                </div>
-                <div class="card-description">
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                        labore
-                        et dolore magna aliqua. </p>
-                </div>
-                <div class="card-button">
-                    <button class="card_button-btn"><span class="card_button-text">Read More</span></button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="mobile-viewAll-section">
-        <div class="viewAll-btn">
-            <span class="viewAll-btn_text">${model.buttonText}</span>            
-            <img src="${model.buttonIcon}" alt="arrow-right-circle">
-        </div>
-    </div>
-</div>
+        </sly>
+    </sly>
 </sly>

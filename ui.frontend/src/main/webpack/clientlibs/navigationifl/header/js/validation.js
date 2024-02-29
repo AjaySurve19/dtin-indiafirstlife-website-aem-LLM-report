@@ -73,6 +73,7 @@ export var validationobj = {
     onlyAlpha: onlyAlphaValidation,
     alphanumberic: alphanumberic,
     emailaddressValidation: emailaddressValidation,
+    panNumber: panCardValidation,
     /* otpValidation: otpValidation */
 };
 
@@ -267,6 +268,8 @@ function groupPolicyNoValidation(event) {
     var currentValue = _obj.value;
     var fvc = _obj.fvc;
 
+    currentValue = currentValue.replaceAll(/[^A-Za-z0-9]/g, '').replaceAll(/(\..*?)\..*/g, '$1');
+    event.currentTarget.value = currentValue;
     var pattern = /^[A-Z]{1}[0-9]{7,}$/;
     var letterpattern = /^[a-zA-Z]{1}/;
     if (currentValue !== "" && currentValue != undefined) {
@@ -490,6 +493,8 @@ function onlyAlphaValidation(event) {
     var currentValue = _obj.value;
     var fvc = _obj.fvc;
 
+    currentValue = currentValue.trimStart().replaceAll(/[^A-Za-z\s]/g, '').replaceAll(/(\..*?)\..*/g, '$1');
+    event.currentTarget.value = currentValue;
     var pattern = /^[a-z\d\-_\s]+$/i;
     if (currentValue !== "" && currentValue != undefined) {
         if (!pattern.test(currentValue)) {
@@ -510,6 +515,15 @@ function onlyAlphaValidation(event) {
         fvc.querySelector("input").classList.add("error-active");
         fvc.classList.remove("valid");
     }
+
+    // if($(currentElement).find('input').attr("data-required") == "no" || $(currentElement).find('input').attr("data-required") == undefined){
+    //     if (currentValue == '') {
+    //         $(currentElement).find(".error-txt").removeClass("d-block");
+    //         $(currentElement).find(".error-txt").text("");
+    //         fvc.classList.add("valid");
+    //         event.currentTarget.classList.remove("error-active");
+    //     }
+    // }
 }
 
 function alphanumberic(event) { 
@@ -628,4 +642,47 @@ function otpValidation(otpInputWrapper){
             otpInputWrapper.siblings('.error-txt').text("");
         }
     }     
+}
+
+/* Pan card validation */
+function panCardValidation(event) {
+    //GET ALL ELEMENTS
+    // debugger;
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    currentValue = currentValue.trimStart().replaceAll(/[^A-Za-z\s0-9]/g, '').replaceAll(/(\..*?)\..*/g, '$1');
+    event.currentTarget.value = currentValue;
+    var pattern = /[a-zA-z]{5}\d{4}[a-zA-Z]{1}/;
+    if (currentValue != "" && currentValue != undefined) {
+        if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please Enter Valid PAN number");
+            fvc.classList.remove("valid");
+            event.currentTarget.classList.add("error-active");
+        } else {
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            $(currentElement).find(".error-txt").text("");
+            fvc.classList.add("valid");
+            event.currentTarget.classList.remove("error-active");
+        }
+    } else { 
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").removeClass("d-none");
+        $(currentElement).find(".error-txt").text("Please Enter Valid PAN number");
+        fvc.classList.remove("valid");
+        event.currentTarget.classList.add("error-active");
+    }
+
+    // if($(currentElement).find('input').attr("data-required") == "no" || $(currentElement).find('input').attr("data-required") == undefined){
+    //     if (currentValue == '') {
+    //         $(currentElement).find(".error-txt").removeClass("d-block");
+    //         $(currentElement).find(".error-txt").text("");
+    //         fvc.classList.add("valid");
+    //         event.currentTarget.classList.remove("error-active");
+    //     }
+    // }
 }

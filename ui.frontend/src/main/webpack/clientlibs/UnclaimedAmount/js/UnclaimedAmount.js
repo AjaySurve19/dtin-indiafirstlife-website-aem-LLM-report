@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
   hidePolicyDetailsSection();
   categoryDropdownClick();
   loginButtonClickEvent();
+  crossIconFunctionalityEvents();
 });
 
 function hidePolicyDetailsSection() {
@@ -78,21 +79,33 @@ function calenderInitialization() {
   }
 }
 
-function categoryDropdownClick(){
+function categoryDropdownClick() {
   var dropdownOptions = document.querySelectorAll(".dropdown-content");
-if (dropdownOptions.length > 0) {
-  dropdownOptions.forEach(function (element) {
-    element.addEventListener('click', function (event) {
-      var selectedDropdown = event.target.textContent;      
-      if(selectedDropdown == "Group"){
-        document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation','groupPolicyNumber');
-      }
-      if(selectedDropdown == "Retail"){
-        document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation','policyNumber');
-      }
+  if (dropdownOptions.length > 0) {
+    dropdownOptions.forEach(function (element) {
+      element.addEventListener('click', function (event) {
+        var selectedDropdown = event.target.textContent;
+
+        /* clear inputs */
+        clearInputValues();
+
+        /* change data validation */
+        if (selectedDropdown == "Group") {
+          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'groupPolicyNumber');
+        }
+        if (selectedDropdown == "Retail") {
+          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'policyNumber');
+        }
+        document.querySelector('.unclaimed-amount-sec #policy').setAttribute("placeholder",event.target.getAttribute("data-keyplaceholder"));
+        var spantext = "";
+        if(document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").querySelector("span") != null) {
+          spantext=document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").querySelector("span").innerHTML;
+        }
+        document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").innerHTML = event.target.getAttribute("data-keylabel") +"<span>"+spantext+"</span>";
+        document.querySelector('.unclaimed-amount-sec #cal-inp').parentElement.previousElementSibling.querySelector("p").innerHTML = event.target.getAttribute("data-dateplace");
+      });
     });
-  });
-}
+  }
 }
 
 /* Login Click */
@@ -103,33 +116,57 @@ function loginButtonClickEvent() {
       var form = $('.unclaimed-amount-container .unclm-form');
       var formvaldation = isFormValid(form);
 
+      document.querySelectorAll(".unclaimed-amount-container .unclm-form input").forEach(function (input) {
+        if (input.hasAttribute("data-required")) {
+          if (input.value.trim() == "" || input.value == undefined) {
+            if (input.getAttribute("data-required") == "no") {
+              if (input.classList.contains("error-active")) {
+                input.classList.remove("error-active");
+                input.nextElementSibling.classList.remove("d-block")
+                input.parentElement.querySelector("span").innerText = "";
+                input.parentElement.classList.add("valid")
+              }
+            }
+          }
+        }
+      })
+      var validcounter = 0;
+      document.querySelectorAll(".unclaimed-amount-container .unclm-form input").forEach(function (input) {
+        if (input.parentElement.classList.contains("valid")) { 
+          validcounter++;
+        }
+      })
+      
+      if (validcounter == document.querySelectorAll(".unclaimed-amount-container .unclm-form input").length) { 
+        formvaldation = true;
+      }
       if (formvaldation) {
         let apiError = document.querySelector('.unclaimed-amount-container .getpolicydetails-error');
 
         callTokenizationGetUnclaimAmountApi().then(function (access_token) {
-          return callGetUnclaimAmountApi(access_token);   
+          return callGetUnclaimAmountApi(access_token);
         }).then(function (response) {
           /* decrypt response body */
           var responseJson = JSON.parse(aes.decrypt(secretKey, response));
-          if(!responseJson.message){
+          if (!responseJson.message) {
             renderPolicyDetails(responseJson);
             /*  show policy details container */
             document.querySelector('.unclaimed-amount-policy-container').classList.remove('dsp-none');
             apiError.style.display = 'none';    /* hide error */
             /* Hide Form */
             document.querySelector('.unclaimed-amount-contain').classList.add('dsp-none');
-          }else{
+          } else {
             /* Show Form */
-            document.querySelector('.unclaimed-amount-contain').classList.remove('dsp-none'); 
-            /* Show Error */      
+            document.querySelector('.unclaimed-amount-contain').classList.remove('dsp-none');
+            /* Show Error */
             document.querySelector('.unclaimed-amount-policy-container').classList.add('dsp-none');   /*  hide policy details container */
             apiError.textContent = responseJson.message;
             apiError.style.display = 'block';     /* show error */
-          }      
+          }
         }).catch(function (error) {
           /* Show Form */
           document.querySelector('.unclaimed-amount-contain').classList.remove('dsp-none');
-          if (error) {            
+          if (error) {
             document.querySelector('.unclaimed-amount-policy-container').classList.add('dsp-none');   /*  hide policy details container */
             apiError.textContent = error;
             apiError.style.display = 'block';     /* show error */
@@ -142,3 +179,64 @@ function loginButtonClickEvent() {
   }
 }
 
+/* Clear Input Values */
+function clearInputValues() {
+  var inputs = document.querySelectorAll('.unclm-form input');
+
+  if (inputs.length > 0) {
+    inputs.forEach(function (eachInput) {
+      eachInput.value = '';
+      if (eachInput.classList.contains("error-active")) {
+        eachInput.classList.remove('error-active');
+      }
+      if (eachInput.closest('.unclaimed-cnt').querySelector('.error-txt') && (eachInput.closest('.unclaimed-cnt').querySelector('.error-txt')).innerText != '') {
+        (eachInput.closest('.unclaimed-cnt').querySelector('.error-txt')).innerText = '';
+      }
+    });
+  }
+  if (document.querySelector(".unclaimed-amount-container .getpolicydetails-error").style.display == 'block') { 
+    document.querySelector(".unclaimed-amount-container .getpolicydetails-error").innerText = "";
+  }
+}
+
+
+// cross functionality
+
+/* Input cross icon funtionality */
+function crossIconFunctionalityEvents(){
+  var crossIcons = document.querySelectorAll('.unclm-form .cross-icon');
+  var inputFields = document.querySelectorAll('.unclm-form .add-control input');
+
+  if(crossIcons.length > 0){
+    crossIcons.forEach(function (eachCross) {
+      eachCross.addEventListener('click', function (event) {
+        var inputWrapper = event.target.closest('.add-control');
+        inputWrapper.querySelector('input').value = '';
+        inputWrapper.querySelector('input').classList.remove('error-active');
+        inputWrapper.querySelector('.error-txt').innerText = '';
+        eachCross.style.display = "none";
+
+        if (document.querySelector(".unclaimed-amount-container .getpolicydetails-error").style.display == 'block') { 
+          document.querySelector(".unclaimed-amount-container .getpolicydetails-error").innerText="";
+        }
+        
+      });
+    });
+  }
+  
+  if(inputFields.length > 0){
+    inputFields.forEach(function (eachInput) {
+      eachInput.addEventListener('input', function (event) {
+        var crossIcon = event.target.closest('.add-control').querySelector('.cross-icon'); 
+        if(crossIcon){
+          if (event.target.value.trim() !== '') {      /* Check if the input has a value */
+            crossIcon.style.display = 'block';  /* Display the cross image */
+          } else {
+            crossIcon.style.display = 'none';  /* Hide the cross image if input is empty */
+          }
+        }       
+      });
+    });
+  } 
+
+}

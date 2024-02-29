@@ -93,8 +93,9 @@ const commonComponents = {
   treasurefeaturestories: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-featured-stories/main.ts',
   bmichart: SOURCE_ROOT + '/clientlibs/bmicalculater/bmichart/main.ts',
   visualizeYourPlan: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/visualize-your-plans/main.ts',
-  treasurescibanner: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-scibanner/main.ts'
-
+  treasurescibanner: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-scibanner/main.ts',
+  loanAgainstPolicyForm: SOURCE_ROOT + '/clientlibs/loan-against-policy/loan-against-policy-form/main.ts',
+  loanAgainstPolicyData: SOURCE_ROOT + '/clientlibs/loan-against-policy/loan-against-policy-data/main.ts',
 
 }
 
@@ -136,6 +137,13 @@ const blogdetailscomponent = {
   newsletterinfo: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/newsletter-info/main.ts'
                                    
 }
+const trackapplication = {
+  trackyourlife: SOURCE_ROOT + '/clientlibs/trackapplication/trackyourlife/main.ts',
+  trackapplicationstatus: SOURCE_ROOT + '/clientlibs/trackapplication/trackapplicatonstatus/main.ts'
+
+ 
+                                   
+}
 
 const sitemapComponent = {
   sitemap: SOURCE_ROOT + '/clientlibs/sitemap/main.ts' ,
@@ -150,7 +158,8 @@ const templateEntries = {
   ...podcastComponent,
   ...customerServiceComponent,
   ...blogdetailscomponent,
-  ...sitemapComponent
+  ...sitemapComponent,
+  ...trackapplication
 
 }
 

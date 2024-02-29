@@ -11,9 +11,9 @@
         align-items: flex-start;
         padding: 16px 0px;
 
-        @include mobile {
-            padding: 24px 0px 32px 0px;
-        }
+        // @include mobile {
+        //     padding: 24px 0px 32px 0px;
+        // }
 
         .unclaimed-amount-sec1 {
             width: 40.6%;
@@ -61,7 +61,7 @@
 
                                 @include mobile {
                                     font-size: rem(24px);
-                                    line-height: 21.6px;
+                                    line-height: 25.92px;
                                 }
                             }
 
@@ -78,6 +78,7 @@
 
                                 @include mobile {
                                     font-size: rem(14px);
+                                    line-height: 20.72px;
                                 }
                             }
                         }
@@ -196,6 +197,12 @@
                                         font-weight: map-get($font-weights, regular);
                                         line-height: 19.6px;
                                         letter-spacing: -0.2px;
+                                        p{
+                                            .defaultSpan{
+                                                color: red;
+                                                
+                                            }
+                                        }
                                     }
 
                                     .dropdown-content {
@@ -316,6 +323,25 @@
                                             border-radius: 8px;
                                             border: 1px solid var(--Grays-Gray-100, #DEDCDD);
                                             background: var(--Grays-White, #FFF);
+                                            position: relative;
+                                        }
+                                        .right-icon-place{
+                                            position: absolute;
+                                            height: 24px;
+                                            width: 24px;
+                                            right: 3.5%;
+                                            top: 10px;
+
+                                        }
+                                        .cross-icon-place{
+                                            position: absolute;
+                                            height: 24px;
+                                            width: 24px;
+                                            right: 2%;
+                                            top: 10px;
+                                        }
+                                        .cross-icon{
+                                            display: none;
                                         }
                                     }
 
@@ -352,7 +378,7 @@
 
                             .unclaimed-amount-btn {
                                 width: 100%;
-                                margin-bottom: 16px;
+                                // margin-bottom: 16px;
 
                                 @include mobile {
                                     margin-bottom: 0px;

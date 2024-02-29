@@ -79,6 +79,10 @@
     display: flex;
     gap: 23px;
 
+    &.dsp-none {
+      display: none !important;
+    }
+
     @include tab{
       flex-direction: column;
     }
