@@ -83,6 +83,7 @@
                             line-height: 24px;
                             font-size: rem(16px);
                             font-weight: map-get($font-weights, medium);
+                            cursor: pointer;
 
                             @include mobile {
 
@@ -104,145 +105,158 @@
                         }
                     }
                 }
-                .appno-label {
-                    color: var(--Grays-Black, #221F20);
-                    font-family: $gotham-pro;
-                    font-size: rem(14px);
-                    font-weight: map-get($font-weights, regular);
-                    line-height: 19.6px;
-                    letter-spacing: -0.2px;
-                    margin-bottom: 8px;
-                }
 
-                .appNo-wrap {
-                    display: flex;
-                    flex-direction: column;
-                    margin-bottom: 32px;
-                    position: relative;
-
-                    @include mobile {
-                        margin-bottom: 24px;
-                    }
-
-                   
-
-                    .appno-input {
-                        border-radius: 8px;
-                        border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-                        background: var(--Grays-White, #FFF);
-                        padding: 10px 12px;
-                        color: #221F20;
-                        font-weight: map-get($font-weights, medium);
-                        height: 44px;
-                        font-size: rem(14px);
-                        line-height: 16.24px;
-                        letter-spacing: -0.2px;
-                        font-family: $gotham-pro;
-
-
-
-                        &::placeholder {
-                            color: var(--Grays-Gray-500, #898587);
-                            font-family: $gotham-pro;
-                            font-size: rem(14px);
-                            font-weight: map-get($font-weights, medium);
-                            line-height: 16.24px;
-                            letter-spacing: -0.2px;
-                        }
-                    }
-
-                    .right-icon-place {
-                        height: 24px;
-                        width: 24px;
-                        position: absolute;
-                        right: 3%;
-                        margin-left: 8px;
-                        display: none;
-                        cursor: pointer;
-                        top: 10px;
-                    }
-
-                }
-
-                .date-label {
-                    color: var(--Grays-Black, #221F20);
-                    font-family: $gotham-pro;
-                    font-size: rem(14px);
-                    font-weight: map-get($font-weights, regular);
-                    line-height: 19.6px;
-                    letter-spacing: -0.2px;
-
-                }
-
-                .date-wrap-cal {
-                    position: relative;
-                    margin-bottom: 32px;
-                    margin-top: 8px;
-
-                    @include mobile {
-                        margin-bottom: 24px;
-                    }
-
-                    .date-ip {
-                        z-index: 0;
-                        border-radius: 8px;
-                        border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-                        background: var(--Grays-White, #FFF);
-                        padding: 14px 12px;
-                        width: 100%;
-                        color: #221F20;
-                        font-weight: map-get($font-weights, medium);
-                        height: 44px;
-                        font-family: $gotham-pro;
-
-
-                        &::placeholder {
-                            color: var(--Grays-Gray-500, #898587);
-                            font-family: $gotham-pro;
-                            font-size: rem(14px);
-                            font-weight: map-get($font-weights, medium);
-                            line-height: 16.24px;
-                            letter-spacing: -0.2px;
-
-                        }
-
-                    }
-
-                    &::after {
-                        content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+                .tracktab-form {
+                    .appno-label {
                         display: block;
-                        height: 24px;
-                        width: 24px;
-                        position: absolute;
-                        right: 3%;
-                        margin-left: 8px;
-                        top: 10px;
-                        z-index: 0;
+                        color: var(--Grays-Black, #221F20);
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 19.6px;
+                        letter-spacing: -0.2px;
+                        margin-bottom: 8px;
                     }
-                }
 
-                .log-in-btn {
-                    border-radius: 100px;
-                    background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                    max-height: 48px;
-                    height: 100%;
-                    max-width: 520px;
-                    width: 100%;
-                    padding: 16px 0px;
-                    border: none;
-                    color: #fff;
-                    font-family: $gotham-pro;
-                    font-size: rem(14px);
-                    font-weight: map-get($font-weights, medium);
-                    line-height: 16.24px;
-                    margin-bottom: 63px;
 
-                    @include mobile {
-                        max-width: unset;
+                    .appNo-wrap {
+                        display: flex;
+                        flex-direction: column;
+                        margin-bottom: 32px;
+                        position: relative;
+
+                        @include mobile {
+                            margin-bottom: 24px;
+                        }
+
+
+
+                        .appno-input {
+                            border-radius: 8px;
+                            border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                            background: var(--Grays-White, #FFF);
+                            padding: 10px 12px;
+                            color: #221F20;
+                            font-weight: map-get($font-weights, medium);
+                            height: 44px;
+                            font-size: rem(14px);
+                            line-height: 16.24px;
+                            letter-spacing: -0.2px;
+                            font-family: $gotham-pro;
+
+
+
+                            &::placeholder {
+                                color: var(--Grays-Gray-500, #898587);
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 16.24px;
+                                letter-spacing: -0.2px;
+                            }
+                        }
+
+                        span {
+                            position: absolute;
+                            top: 45px;
+                        }
+
+                        .right-icon-place {
+                            height: 24px;
+                            width: 24px;
+                            position: absolute;
+                            right: 2%;
+                            margin-left: 8px;
+                            // display: none;
+                            cursor: pointer;
+                            top: 10px;
+                        }
+
+                    }
+
+                    .date-label {
+                        color: var(--Grays-Black, #221F20);
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 19.6px;
+                        letter-spacing: -0.2px;
+
+                    }
+
+                    .date-wrap-cal {
+                        position: relative;
+                        margin-bottom: 32px;
+                        margin-top: 8px;
+
+                        @include mobile {
+                            margin-bottom: 24px;
+                        }
+
+                        .date-ip {
+                            z-index: 0;
+                            border-radius: 8px;
+                            border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                            padding: 14px 12px;
+                            width: 100%;
+                            color: #221F20;
+                            font-weight: map-get($font-weights, medium);
+                            height: 44px;
+                            font-family: $gotham-pro;
+                            cursor: pointer;
+                            background: transparent;
+                            z-index: 1;
+                            position: relative;
+
+                            &::placeholder {
+                                color: var(--Grays-Gray-500, #898587);
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 16.24px;
+                                letter-spacing: -0.2px;
+
+                            }
+
+                        }
+
+                        &::after {
+                            content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+                            display: block;
+                            height: 24px;
+                            width: 24px;
+                            position: absolute;
+                            right: 3%;
+                            margin-left: 8px;
+                            top: 10px;
+                            z-index: 0;
+                        }
+                    }
+
+                    .log-in-btn {
+                        border-radius: 100px;
+                        background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                        max-height: 48px;
+                        height: 100%;
+                        max-width: 520px;
                         width: 100%;
-                        margin-bottom: 0px;
+                        padding: 16px 0px;
+                        border: none;
+                        color: #fff;
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 16.24px;
+                        margin-bottom: 63px;
+
+                        @include mobile {
+                            max-width: unset;
+                            width: 100%;
+                            margin-bottom: 0px;
+                        }
                     }
                 }
+
             }
         }
 
