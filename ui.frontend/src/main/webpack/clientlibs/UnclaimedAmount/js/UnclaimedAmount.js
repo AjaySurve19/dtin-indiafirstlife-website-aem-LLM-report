@@ -101,8 +101,12 @@ function categoryDropdownClick() {
         if(document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").querySelector("span") != null) {
           spantext=document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").querySelector("span").innerHTML;
         }
-        document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").innerHTML = event.target.getAttribute("data-keylabel") +"<span>"+spantext+"</span>";
-        document.querySelector('.unclaimed-amount-sec #cal-inp').parentElement.previousElementSibling.querySelector("p").innerHTML = event.target.getAttribute("data-dateplace");
+        document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").innerHTML = event.target.getAttribute("data-keylabel") + "<span class='defaultSpan'>" + spantext + "</span>";
+        var spantextdata = "";
+        if(document.querySelector('.unclaimed-amount-sec #cal-inp').parentElement.previousElementSibling.querySelector("p").querySelector("span") != null) {
+          spantextdata=document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").querySelector("span").innerHTML;
+        }
+        document.querySelector('.unclaimed-amount-sec #cal-inp').parentElement.previousElementSibling.querySelector("p").innerHTML = event.target.getAttribute("data-dateplace")+"<span class='defaultSpan'>"+spantextdata+"</span>";
       });
     });
   }

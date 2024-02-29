@@ -35,7 +35,7 @@
             </div>
             <div class="unclaimed-cnt" data-sly-test="${properties.date}">
                 <label class="add-label img-icn" for="date">
-                    <p>${properties.date}</p>
+                    ${properties.date @ context="html"}
                     <img class="label-img" src="/content/dam/ifliwebsite/icons/conjtion-icon.svg">
                     <a class="tooltrip-popup" href="#">${properties.tooltip}</a>
                 </label>
