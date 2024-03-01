@@ -84,6 +84,13 @@
                         width: 24px;
 
                     }
+                    .right-icon-place{
+                        position: absolute;
+                        right: 11px;
+                        top: 12px;
+                        display: none;
+                        
+                    }
                 }
 
 
@@ -126,7 +133,7 @@
                     justify-content: center;
 
                     &::before {
-                        content: url("content/dam/ifliwebsite/track-application/filter-icon.svg");
+                        content: url("/content/dam/ifliwebsite/track-application/filter-icon.svg");
                         position: absolute;
                         height: 16px;
                         width: 16px;
@@ -155,6 +162,7 @@
                     }
 
                     .policy-input-wrapper {
+                        position: relative;
                         @include mobile {
                             min-width: 224px;
                             width: 100%;
@@ -196,6 +204,13 @@
                             width: 24px;
 
                         }
+                        .right-icon-place{
+                            position: absolute;
+                            right: 11px;
+                            top: 12px;
+                            display: none;
+
+                        }
                     }
 
 
@@ -221,7 +236,7 @@
 
 
                         &::before {
-                            content: url("content/dam/ifliwebsite/track-application/filter-icon.svg");
+                            content: url("/content/dam/ifliwebsite/track-application/filter-icon.svg");
                             position: absolute;
                             height: 16px;
                             width: 16px;
