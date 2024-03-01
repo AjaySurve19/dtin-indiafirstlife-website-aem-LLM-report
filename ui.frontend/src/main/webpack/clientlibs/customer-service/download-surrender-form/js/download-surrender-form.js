@@ -184,6 +184,7 @@ const otpPopup = document.getElementById('popup');
 export function openOtpPopup() {
   if (otpPopup) {
     otpPopup.style.display = "block";
+    document.querySelector(".surrender-otp-popup #otpfirstfield").focus();
     document.body.style.overflow = "hidden";  /* Disable scrolling */
   }
 }
