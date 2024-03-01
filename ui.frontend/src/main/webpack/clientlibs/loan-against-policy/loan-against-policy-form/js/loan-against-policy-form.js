@@ -1,5 +1,10 @@
+import { isFormValid } from '../../../navigationifl/header/js/validation'
+import {callTokenizationLoanAgainstPolicyApi} from './api'
+
 document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
+    showHideDetailsOfForm();
+
   });
 
 // cross functionality
@@ -43,4 +48,27 @@ function crossIconFunctionalityEvents(){
     } 
   
   }
-  
+
+
+ function showHideDetailsOfForm() {
+    let logInBtn = document.querySelector(".login-buttn");
+    let formDetails = document.querySelector(".loan-policy-data-cont");
+    let cancelBtn= document.querySelector(".cancel-buttn");
+    let formWithLoginButton =document.querySelector(".loan-against-policy-cont");
+
+    logInBtn.addEventListener('click',function(){
+        var form = $(".left_side_inputs");
+        var formvaldation = isFormValid(form);
+        if(formvaldation){
+
+            callTokenizationLoanAgainstPolicyApi();
+            
+
+              
+        }
+    });
+    cancelBtn.addEventListener('click',function(){
+        formDetails.style.display = "none";
+        formWithLoginButton.style.display ="block";
+    });
+ }
