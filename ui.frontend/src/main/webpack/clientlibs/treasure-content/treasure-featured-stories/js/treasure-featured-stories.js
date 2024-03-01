@@ -50,3 +50,68 @@ window.addEventListener('resize', function () {
 });
 
 toggleParagraphs();
+document.addEventListener('DOMContentLoaded', function () { 
+    featuredreadpara()
+})
+export function featuredreadpara() { 
+    if (window.matchMedia("(max-width: 767px)").matches) { 
+        var maxLength = 10; // Maximum number of words to display initially
+        var showText = " Read more";
+        var hideText = " Read less";
+    
+        $(".feature-description").each(function () {
+            var $content = $(this).find(".featured-para").first();
+            var content = $content.text().replaceAll("\n").replace(" Read more","").replace(" Read less","").split(' ');
+            
+            // If content exceeds maxLength, truncate and add Read More link
+            if (content.length > maxLength) {
+                var truncatedText = content.slice(0, maxLength).join(' ');
+                $content.data('fullText', content.join(' ')); // Store full text
+                $content.text(truncatedText);
+                $content.append('<div class="featured-stories-readmore"></div>');
+                $content.find(".featured-stories-readmore").text(showText);
+            } else { 
+                $content.find(".featured-stories-readmore").hide();
+            }
+        });
+       
+            // Show full text or truncated text when "Read more" is clicked
+        // Iterate over each feature-description
+    
+        $(".featured-stories-readmore").click(function (e) {
+            tooglereadpara(e)
+        });
+
+    }
+}
+function tooglereadpara(e) { 
+    var maxLength = 10; // Maximum number of words to display initially
+    var showText = " Read more";
+    var hideText = " Read less";
+    e.preventDefault(); // Prevent the default link behavior
+    e.stopPropagation(); // Prevent event propagation
+    var $content = $(e.currentTarget).parent(".featured-para").first();
+    var content =$content.text().replaceAll("\n"," ").replace(" Read more","").replace(" Read less","");
+    var fullText =$(e.currentTarget).parent(".featured-para")[0].getAttribute("data-fulltext").replaceAll("\n"," ").trim();
+
+    if (content.trim() === fullText.trim()) {
+        // If showing full text, truncate
+        var truncatedText = fullText.split(' ').slice(0, maxLength).join(' ');
+        $content.text(truncatedText);
+        $content.append('<div class="featured-stories-readmore"> </div>');
+        $content.find(".featured-stories-readmore").text(showText);
+        $content.find(".featured-stories-readmore").click(function (e) {
+            tooglereadpara(e)
+        });
+
+    } else {
+        // If showing truncated text, show full text
+        $content.text(fullText);
+        $content.append('<div class="featured-stories-readmore"> </div>');
+        $content.find(".featured-stories-readmore").text(hideText);
+        $content.find(".featured-stories-readmore").click(function (e) {
+            tooglereadpara(e)
+        });
+
+    }
+}

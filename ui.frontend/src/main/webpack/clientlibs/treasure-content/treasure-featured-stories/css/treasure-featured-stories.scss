@@ -152,7 +152,7 @@
                                     }
                                 }
 
-                                p {
+                                .featured-para {
                                     font-family: $gotham-pro;
                                     font-size: rem(14px);
                                     font-weight: map-get($font-weights, regular);
@@ -170,7 +170,7 @@
                                     display: none;
 
                                     @include mobile {
-                                        display: block;
+                                        display: inline-block;
                                         font-family: $gotham-pro;
                                         font-size: rem(14px);
                                         font-weight: map-get($font-weights, medium);
