@@ -16,17 +16,7 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Text"
                         name="./text"/>
-                    <viewall
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="View All CTA Text"
-                        name="./viewall"/>
-                    <viewallLink
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                        fieldLabel="View All CTA Link"
-                        rootPath="/content/ifliwebsite"
-                        name="./viewallLink"/>
+                 
                     <count
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -63,6 +53,18 @@
                                             name="./activetab"
                                             text="Select if tab needs to be active"
                                             value="{Boolean}true"/>
+                                            <viewall
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="View All CTA Text"
+                                            name="./viewall"/>
+                                        <viewallLink
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                            fieldLabel="View All CTA Link"
+                                            rootPath="/content/ifliwebsite"
+                                            name="./viewallLink"/>
+
                                         
                                     </items>
                                 </columns>
