@@ -96,6 +96,17 @@ function categoryDropdownClick() {
         if (selectedDropdown == "Retail") {
           document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'policyNumber');
         }
+        document.querySelector('.unclaimed-amount-sec #policy').setAttribute("placeholder",event.target.getAttribute("data-keyplaceholder"));
+        var spantext = "";
+        if(document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").querySelector("span") != null) {
+          spantext=document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").querySelector("span").innerHTML;
+        }
+        document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").innerHTML = event.target.getAttribute("data-keylabel") + "<span class='defaultSpan'>" + spantext + "</span>";
+        var spantextdata = "";
+        if(document.querySelector('.unclaimed-amount-sec #cal-inp').parentElement.previousElementSibling.querySelector("p").querySelector("span") != null) {
+          spantextdata=document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").querySelector("span").innerHTML;
+        }
+        document.querySelector('.unclaimed-amount-sec #cal-inp').parentElement.previousElementSibling.querySelector("p").innerHTML = event.target.getAttribute("data-dateplace")+"<span class='defaultSpan'>"+spantextdata+"</span>";
       });
     });
   }
@@ -109,6 +120,30 @@ function loginButtonClickEvent() {
       var form = $('.unclaimed-amount-container .unclm-form');
       var formvaldation = isFormValid(form);
 
+      document.querySelectorAll(".unclaimed-amount-container .unclm-form input").forEach(function (input) {
+        if (input.hasAttribute("data-required")) {
+          if (input.value.trim() == "" || input.value == undefined) {
+            if (input.getAttribute("data-required") == "no") {
+              if (input.classList.contains("error-active")) {
+                input.classList.remove("error-active");
+                input.nextElementSibling.classList.remove("d-block")
+                input.parentElement.querySelector("span").innerText = "";
+                input.parentElement.classList.add("valid")
+              }
+            }
+          }
+        }
+      })
+      var validcounter = 0;
+      document.querySelectorAll(".unclaimed-amount-container .unclm-form input").forEach(function (input) {
+        if (input.parentElement.classList.contains("valid")) { 
+          validcounter++;
+        }
+      })
+      
+      if (validcounter == document.querySelectorAll(".unclaimed-amount-container .unclm-form input").length) { 
+        formvaldation = true;
+      }
       if (formvaldation) {
         let apiError = document.querySelector('.unclaimed-amount-container .getpolicydetails-error');
 
@@ -163,6 +198,9 @@ function clearInputValues() {
       }
     });
   }
+  if (document.querySelector(".unclaimed-amount-container .getpolicydetails-error").style.display == 'block') { 
+    document.querySelector(".unclaimed-amount-container .getpolicydetails-error").innerText = "";
+  }
 }
 
 
@@ -182,9 +220,8 @@ function crossIconFunctionalityEvents(){
         inputWrapper.querySelector('.error-txt').innerText = '';
         eachCross.style.display = "none";
 
-        if(apiError.textContent != ''){
-          apiError.textContent = '';
-          apiError.style.display = 'none';
+        if (document.querySelector(".unclaimed-amount-container .getpolicydetails-error").style.display == 'block') { 
+          document.querySelector(".unclaimed-amount-container .getpolicydetails-error").innerText="";
         }
         
       });

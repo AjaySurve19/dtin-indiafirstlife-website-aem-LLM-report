@@ -21,7 +21,8 @@
             "tokenizationGetUnclaimAmount":"https://uatgcpapi.indiafirstlife.com/website_data/oauth/token",
             "getUnclaimAmount":"https://uatgcpapi.indiafirstlife.com/website_data/unclaimAmount",
             "surrenderFormDownload": "https://uatgcpapi.indiafirstlife.com/oms_generatereport/",
-            "treasurecontent":"/content/ifliwebsite/in/treasurecontent.json"
+            "treasurecontent":"/content/ifliwebsite/in/treasurecontent.json",
+            "blogs":"/content/ifliwebsite/in/blogs.json"
         }
         return {
             apiConfig: apiConfig,

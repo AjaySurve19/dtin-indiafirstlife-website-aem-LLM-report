@@ -19,10 +19,10 @@
                                 <sly data-sly-test="${item.name=='tabs'}">
                                     <sly data-sly-list.category="${item.children}">
                                         <sly data-sly-test="${categoryList.count==1}">
-                                            <li data-category="${category.key}" class="active"><a>${category.type}</a></li>
+                                            <li data-category="${category.key}" class="active" data-keyplaceholder="${category.keyplaceholder}" data-keylabel="${category.keylabel}" data-dateplace="${category.datekey}" ><a>${category.type}</a></li>
                                         </sly>
                                         <sly data-sly-test="${categoryList.count!=1}">
-                                            <li data-category="${category.key}"><a>${category.type}</a></li>
+                                            <li data-category="${category.key}" data-keyplaceholder="${category.keyplaceholder}" data-keylabel="${category.keylabel}" data-dateplace="${category.datekey}"><a>${category.type}</a></li>
                                         </sly>
                                         
                                     </sly>
@@ -34,7 +34,8 @@
                 <p class="input-error "></p>
             </div>
             <div class="unclaimed-cnt" data-sly-test="${properties.date}">
-                <label class="add-label img-icn" for="date">${properties.date}
+                <label class="add-label img-icn" for="date">
+                    ${properties.date @ context="html"}
                     <img class="label-img" src="/content/dam/ifliwebsite/icons/conjtion-icon.svg">
                     <a class="tooltrip-popup" href="#">${properties.tooltip}</a>
                 </label>
@@ -51,7 +52,7 @@
         </div>
         <div class="unclaimed-amount-sec">
             <div class="unclaimed-cnt" data-sly-test="${properties.policy}">
-                <label class="add-label" for="policy">${properties.policy}</label>
+                <label class="add-label" for="policy">${properties.policy  @ context='html'}</label>
                 <div class="add-control">
                     <input data-key="${properties.policyDatakey}" class="add-input"
                         data-validation="${properties.policyValidation}" type="text" id="policy" autocomplete="off"
@@ -62,7 +63,7 @@
                 </div>
             </div>
             <div class="unclaimed-cnt" data-sly-test="${properties.pan}">
-                <label class="add-label" for="pan">${properties.pan}</label>
+                <label class="add-label"  for="pan">${properties.pan @ context='html'}</label>
                 <div class="add-control">
                     <input data-key="${properties.panDatakey}" data-validation="${properties.panValidation}" data-required="${properties.panDataRequired}"
                         class="add-input" id="pan" type="text" autocomplete="off" placeholder="${properties.panplace}" maxlength="10">
@@ -74,7 +75,7 @@
         </div>
         <div class="unclaimed-amount-sec" data-sly-test="${properties.borrow}">
             <div class="unclaimed-cnt">
-                <label class="add-label" for="hraId">${properties.borrow}</label>
+                <label class="add-label" for="hraId">${properties.borrow  @ context='html'}</label>
                 <div class="add-control">
                     <input class="add-input" type="text" autocomplete="off" maxlength="${properties.borrowMaxlength}" data-required="${properties.borrowDataRequired}" placeholder="${properties.borrowplace}" data-validation="onlyAlpha">
                     <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="cross-icon-place cross-icon">

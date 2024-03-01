@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
     jcr:primaryType="nt:unstructured"
     jcr:title="Properties"
     sling:resourceType="cq/gui/components/authoring/dialog">
@@ -11,8 +12,95 @@
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="granite/ui/components/coral/foundation/container">
                 <items jcr:primaryType="nt:unstructured">
-                  
-                   
+                    <!-- tabs multifield  -->
+                    <tabsmultissection
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Tabs Multifield"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true">
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            name="./tabsmulti">
+                            <items jcr:primaryType="nt:unstructured">
+                                <column
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <applicationTab
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldDescription="Enter Tab Name"
+                                            fieldLabel="Enter Tab Name"
+                                            name="./applicationTab" />
+                                            <datatab
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldDescription="Enter Tab ID"
+                                            fieldLabel="Enter Tab Id"
+                                            name="./datatab" />
+                                            
+                                        <tabsdatamultissection
+                                            jcr:primaryType="nt:unstructured"
+                                            jcr:title="Tabs Data Multifield"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                            composite="{Boolean}true">
+                                            <field
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                name="./tabsdatamultissection">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <column
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <fieldlabel
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldDescription="Enter Field Label"
+                                                                fieldLabel="Enter Field Label"
+                                                                name="./fieldlabel" />
+                                                            <fieldplaceholder
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldDescription="Enter Field Placeholder"
+                                                                fieldLabel="Enter Field Placeholder"
+                                                                name="./fieldplaceholder" />
+                                                                <datavalidation
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldDescription="Enter data validation for the Input"
+                                                                fieldLabel="Enter data validation for the Input"
+                                                                name="./datavalid" />
+
+                                                            <datelabel
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldDescription="Enter Date Label"
+                                                                fieldLabel="Enter Date Label"
+                                                                name="./datelabel" />
+                                                            <formbtn
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldDescription="Enter Button Name"
+                                                                fieldLabel="Enter Button Name"
+                                                                name="./formbtn" />
+                                                        </items>
+                                                    </column>
+                                                </items>
+                                            </field>
+                                        </tabsdatamultissection>
+                                    </items>
+                                </column>
+                            </items>
+                        </field>
+                    </tabsmultissection>
+                    <!-- tabs multifield  -->
+
+                    <!-- Tabs Data multifield  -->
+                    <!-- Tabs Data multifield  -->
+
+
                 </items>
             </column>
         </items>

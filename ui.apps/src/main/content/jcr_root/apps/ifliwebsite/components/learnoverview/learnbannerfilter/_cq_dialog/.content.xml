@@ -41,6 +41,11 @@
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel="Tabs Name"
                                             name="./tab"/>
+                                        <tabTag
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Tabs Tag Unquie ID"
+                                            name="./tabTag"/>
                                         <tabs_link
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"

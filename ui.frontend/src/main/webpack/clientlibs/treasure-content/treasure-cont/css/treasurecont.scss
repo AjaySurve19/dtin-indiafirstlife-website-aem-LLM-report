@@ -70,6 +70,7 @@
 
             .share-link__wrapper {
                 border-radius: 100px;
+
                 .share-link__button {
                     border: transparent;
                     width: 48px;
@@ -254,19 +255,19 @@
 
 .treasure-anchor-card {
     @include mobile {
-        padding: 24px 0px;
+        padding: 16px 0px;
     }
 
     .treasure-content-card-filter {
         display: flex;
         justify-content: space-between;
-        margin: 40px 0px;
+        margin-top: 40px;
 
         @include mobile {
             flex-direction: column;
             gap: 24px;
             margin-top: 0px;
-            margin-bottom: 32px;
+            margin-bottom: 16px;
         }
 
         .treasure-content-filter-title {
@@ -348,22 +349,22 @@
     .treasure-contnet-cards {
         display: flex;
         flex-wrap: wrap;
-        margin-bottom: 32px;
 
-        // @include mobile {
-        //     .card:nth-of-type(n+3) {
-        //         display: none;
-        //     }
-        // }
+        @include mobile {
+            .card:nth-of-type(n+3) {
+                display: none;
+            }
+        }
 
         .card {
             align-items: center;
             display: flex;
             flex-wrap: nowrap;
             gap: 24px;
-            margin-bottom: 80px;
             width: 48%;
             margin-right: 24px;
+            margin-top: 40px;
+            margin-bottom: 40px;
 
             @include tab {
                 width: 100%;
@@ -373,7 +374,8 @@
             @include mobile {
                 flex-direction: column;
                 width: 100%;
-                margin-bottom: 32px;
+                margin-bottom: 16px;
+                margin-top: 16px;
                 margin-right: 0;
             }
 
@@ -392,7 +394,8 @@
                     height: 100%;
 
                     @include mobile {
-                        max-width: 302px;
+                        max-width: 343px;
+                        max-height: 320px;
                     }
 
                 }
@@ -432,6 +435,11 @@
                     font-size: rem(24px);
                     line-height: 26px;
                     color: #221F20;
+
+                    @include mobile {
+                        font-size: rem(20px);
+                        line-height: 21.6px;
+                    }
                 }
 
                 p {
@@ -440,6 +448,10 @@
                     font-size: rem(14px);
                     line-height: 22px;
                     color: #221F20;
+
+                    @include mobile {
+                        line-height: 21px;
+                    }
                 }
             }
         }
@@ -454,6 +466,7 @@
             display: block;
             display: flex;
             justify-content: center;
+            margin-top: 16px;
         }
 
         .cmp-button__text {
@@ -498,6 +511,7 @@
         padding: 16px;
         width: 100%;
         max-width: 343px;
+        max-height: 243px;
     }
 
     .cmp-container {
@@ -517,8 +531,8 @@
                 line-height: 35px;
 
                 @include mobile {
-                    font-size: rem(23px);
-                    line-height: 26px;
+                    font-size: rem(24px);
+                    line-height: 25.92px;
                 }
             }
         }
@@ -596,6 +610,7 @@
                         width: 100%;
                         display: flex;
                         position: relative;
+
                         @include mobile {
                             margin-bottom: 24px;
                         }

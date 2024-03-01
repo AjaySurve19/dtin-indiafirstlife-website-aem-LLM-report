@@ -23,14 +23,17 @@ $(document).ready(function () {
     });
 
     // Trigger search on keyup in the search input field with minimum 2 characters
-    $('.sitemapSearch-input').keyup(function () {
-        var searchTerm = $(this).val(); // Get the search term from input field
-        // Check if the search term has a minimum of two characters
-        if (searchTerm.length >= 2) {
-            searchAndFilter(searchTerm); // Call search function with the search term
-        } else {
-            // If the search term has less than two characters, clear the search results
-            $('.innerTab_table-content').show(); // Show all contents
+    $('.sitemapSearch-input').keyup(function (event) {
+        if (event.keyCode == 13) {
+            var searchTerm = $(this).val(); // Get the search term from input field
+            // Check if the search term has a minimum of two characters
+            if (searchTerm.length >= 2) {
+                searchAndFilter(searchTerm); // Call search function with the search term
+            } else {
+                // If the search term has less than two characters, clear the search results
+                $('.innerTab_table-content').show(); // Show all contents4
+                $('.innerTab_table-content li').show();
+            }
         }
     });
 
@@ -42,6 +45,7 @@ $(document).ready(function () {
         } else {
             // If the search term has less than two characters, clear the search results
             $('.innerTab_table-content').show(); // Show all contents
+            $('.innerTab_table-content li').show();
         }
     });
 
@@ -58,23 +62,68 @@ function searchAndFilter(searchTerm) {
 
     // Loop through each innerTab_table-content
     $('.innerTab_table-content').each(function () {
-        var content = $(this).text().toLowerCase(); // Use $(this) to reference the current element
-        // Check if search term exists in the content of the current element
-        if (content.includes(searchTerm)) {
-            $(this).show(); // Show the current content if the search term is found
-            contentShown = true; // Set the flag to true
+        
+        if (this.querySelector(".innerTab_table-title").innerHTML.toLowerCase().includes(searchTerm)) {
+            $(this).show();
+            let headitemscounter = 0;
+            this.querySelectorAll("li").forEach(function (index) {
+                if ($(index).html().toLowerCase().includes(searchTerm)) {
+                    $(index).show();
+                    headitemscounter++;
+                } else {
+                    $(index).hide();
+                }
+            });
+            if (headitemscounter == 0) {
+                this.querySelectorAll("li").forEach(function (index) {
+                    $(index).show();
+                    headitemscounter++;
+                });
+            } else {
+                contentShown = true;
+            }
         } else {
-            $(this).hide(); // Hide the current content if the search term is not found
+            let listitemscounter = 0;
+            this.querySelectorAll("li").forEach(function (index) {
+                if ($(index).html().toLowerCase().includes(searchTerm)) {
+                    $(index).show();
+                    listitemscounter++;
+                } else { 
+                    $(index).hide();
+                }
+                
+            });
+            if (listitemscounter == 0) {
+                $(this).hide();
+            } else { 
+                contentShown = true;
+                $(this).show();
+            }
+        }
+        // Check if any content was shown
+        if (!contentShown) {
+            // If no content was shown, display "No results found" message
+            $(this).parent().find("#noResultsMessage").show();
+        } else {
+            // If content was shown, hide "No results found" message
+            $(this).parent().find("#noResultsMessage").hide();
         }
     });
-
-    // Check if any content was shown
-    if (!contentShown) {
-        // If no content was shown, display "No results found" message
-        $('#noResultsMessage').show();
-    } else {
-        // If content was shown, hide "No results found" message
-        $('#noResultsMessage').hide();
-    }
+    
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+    var tabs = document.querySelectorAll('.cmp-tabs__tab');
+    var menuTab = document.querySelector('.menuTab');
+
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            tabs.forEach(function (t) {
+                t.classList.remove('activeTab');
+            });
+            tab.classList.add('activeTab');
+            menuTab.scrollLeft = tab.offsetLeft - (menuTab.offsetWidth - tab.offsetWidth) / 2;
+        });
+    });
+});
 

@@ -184,14 +184,15 @@ const otpPopup = document.getElementById('popup');
 export function openOtpPopup() {
   if (otpPopup) {
     otpPopup.style.display = "block";
+    document.querySelector(".surrender-otp-popup #otpfirstfield").focus();
     document.body.style.overflow = "hidden";  /* Disable scrolling */
   }
 }
 
 /* OTP popup outside Click close popup Start */
 function closeOtpPopup() {  
-  if (otpPopup) {
-    otpPopup.addEventListener('click', function (event) {
+  /*if (otpPopup) {
+     otpPopup.addEventListener('click', function (event) {
           if (event.target === otpPopup) {
               clearOtpPopup();
               otpPopup.style.display = 'none';
@@ -200,11 +201,18 @@ function closeOtpPopup() {
               clearDownloadSurrenderForm();
           }
       });
-  }
-  document.querySelector(".surrender-otp-popup .close-pop").addEventListener('click', function (event) {
+  }*/
+  document.querySelector(".thnku-popup .close-pop").addEventListener('click', function (event) {
    
-      clearOtpPopup();
-      otpPopup.style.display = 'none';
+    //clearOtpPopup();
+    otpPopup.style.display = 'none';
+    document.body.style.overflow = 'auto';
+    clearDownloadSurrenderForm();
+})
+  document.querySelector(".download-surrender-form .thnku-popup .close-pop").addEventListener('click', function (event) {
+   
+      //clearOtpPopup();
+      document.querySelector(".download-surrender-form .thnku-popup").style.display = 'none';
       document.body.style.overflow = 'auto';
       clearDownloadSurrenderForm();
   })
@@ -214,6 +222,20 @@ function closeOtpPopup() {
     otpPopup.style.display = 'none';
     document.body.style.overflow = 'auto';
     clearDownloadSurrenderForm();
+  })
+  document.querySelector(".surrender-otp-popup .close-pop .close-btn").addEventListener('click', function (event) {
+
+    clearOtpPopup();
+    otpPopup.style.display = 'none';
+    document.body.style.overflow = 'auto';
+    clearDownloadSurrenderForm();
+  })
+document.querySelector(".surrender-otp-popup .mobile-wrap span").addEventListener('click', function (event) {
+   
+  clearOtpPopup();
+  otpPopup.style.display = 'none';
+  document.body.style.overflow = 'auto';
+  clearDownloadSurrenderForm();
 })
 } 
 

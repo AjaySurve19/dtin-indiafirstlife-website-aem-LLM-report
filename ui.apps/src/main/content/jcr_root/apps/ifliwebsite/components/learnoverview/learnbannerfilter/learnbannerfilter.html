@@ -3,6 +3,7 @@
             <sly data-sly-list.tabs="${model.getLearnTabs.learnTabList}">
                 <li class="learno-tabs ${tabs.checkbox?'active':''}">
                     <a data-sly-attribute.href="${tabs.tab_btn_link @ extension='html'}" class="${tabs.checkbox?'active':''}">${tabs.tab}</a>
+                    <input type="hidden" class="tagTag" value="${properties.tabTag}">
                 </li>
             </sly>
         </ul>
