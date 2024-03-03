@@ -1,7 +1,7 @@
-<div class="fund-detail-main">
+<div class="fund-detail-main" style="display: none;">
     <!--Orange Cards-->
     <div class="fund-detail individualcard">
-        <div class="fund-detail-cards">
+        <div class="fund-detail-cards orangecard">
             <div class="card-title">
                 <p data-fundetails="fundname">Equity1 fund</p>
             </div>
@@ -32,9 +32,9 @@
                 </li>
             </ul>
         </div>
+        <sly data-sly-include.products="products.html" />
+        <sly data-sly-include.chart="chart.html" />
+        <sly data-sly-include.fundfactsheet="fundfactsheet.html" />
+        <sly data-sly-include.otherfund="otherfund.html" />
     </div>
-    <sly data-sly-include.products="products.html" />
-    <sly data-sly-include.chart="chart.html" />
-    <sly data-sly-include.fundfactsheet="fundfactsheet.html" />
-    <sly data-sly-include.otherfund="otherfund.html" />
 </div>

@@ -7,9 +7,9 @@
                     <sly data-sly-list.item="${resource.children}">
                         <sly data-sly-test="${item.name=='tabs'}">
                             <sly data-sly-list.dropdown="${item.children}">
-                                <div class="input_wrapper"> <label for="searchInput"
+                                <div class="input_wrapper input_wrapper-drop" data-dropdown-key="${dropdown.key}"> <label for="searchInput"
                                         class="input_label">${dropdown.title}</label>
-                                    <div class="funds-drp">
+                                    <div class="funds-drp fundoptiondrp">
                                         <div class="dropdown_container">
                                             <div class="dropdown_wrap">
                                                 <p class="selectedText">${dropdown.title}</p>
@@ -17,7 +17,7 @@
                                                     <sly
                                                         data-sly-use.groupitems="${'com.ifli.website.core.models.GroupList' @ resourcePath=foldername,propertyname=dropdown.key,cflist=dataMap}">
                                                         <sly data-sly-list.keyName="${groupitems.getObjectList}">
-                                                            <li data-productname="${keyName}"><a>${keyName}</a></li>
+                                                            <li data-droptype="${dropdown.key}" data-productname="${keyName}"><a>${keyName}</a></li>
                                                         </sly>
                                                     </sly>
                                                 </ul>
@@ -33,6 +33,8 @@
         </sly>
     </sly>
     <!--/* Includes the cards */-->
-    <sly data-sly-include.cardsTemplate="categorycards.html" />
+    <div class="funddetails-cards">
+        <sly data-sly-include.cardsTemplate="categorycards.html" />
+    </div>
     <sly data-sly-include.funddetailtsTemplate="funddetails.html" />
 </div>

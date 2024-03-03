@@ -4,14 +4,14 @@
             <sly
                 data-sly-use.groupitems="${'com.ifli.website.core.models.GroupList' @ resourcePath=foldername,propertyname=properties.categorycards,cflist=dataMap}">
                 <sly data-sly-list.keyName="${groupitems.getObjectList}">
-                    <div class="funds pdtb-32-mb-16">
+                    <div class="funds fund-cat pdtb-32-mb-16">
                         <div class="title">
                             <p>${keyName} Funds</p>
                         </div>
                         <div class="fund-cards ${groupitems.getObjectList[keyName].size >  3 ? 'fundslick' :''} ">
                             <!-- fund-cards - for cards , fundslick - this class intializes the carousel-->
                             <sly data-sly-list.fundetails="${groupitems.getObjectList[keyName]}">
-                                <div class="cards" data-productname="${fundetails.productname}" data-fundcode="${fundetails.fundcode}" data-fundname="${fundetails.fundname}">
+                                <div class="cards" data-productname="${fundetails.productuin}" data-fundcode="${fundetails.fundcode}" data-fundname="${fundetails.fundname}" data-asset="${fundetails.assetallocation}" data-sfin="${fundetails.sfinnumber}">
                                     <div class="cards-wrap">
                                         <div class="card-title">
                                             <p  data-sly-test="${fundetails.productname}">${fundetails.productname}</p>
@@ -41,7 +41,7 @@
                                                     <li data-sly-test="${fundetails.fundmanager}">
                                                         <p>Fund Manager</p><span>${fundetails.fundmanager}</span>
                                                     </li>
-                                                    <li>
+                                                    <li data-checkreturns="returns">
                                                         <div>
                                                             <p>5 Years Returns</p><span>5.2%</span>
                                                         </div>
