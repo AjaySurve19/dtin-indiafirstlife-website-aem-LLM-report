@@ -25,6 +25,8 @@ if (imgElement != null) {
     if (document.querySelector('.learn-bannersearch-input') != null) {
 
       document.querySelector('.learn-bannersearch-input').value = "";
+      $('.apiData').remove();
+      $('.modelData').removeClass('dsp-none');
     }
   });
 }
@@ -34,22 +36,6 @@ $(document).ready(function () {
   callGetSearchApiCallBlogs().then(function (res) {
     // console.log(res)
     let dataDetails = res?.details;
-    $('.learnoview-bannerbtn').on('click', function () {
-      let inputValue = $(this).prev().find('.learn-bannersearch-input').val();
-
-      document.querySelectorAll('.learno-tabs a').forEach(function (link) {
-        const href = link.getAttribute('href');
-        if (href) {
-          const updatedHref = new URL(href);
-          updatedHref.searchParams.set('result', inputValue);
-
-          // Set the updated href to the <a> element without converting to string
-          link.setAttribute('href', updatedHref.href);
-        }
-      });
-
-      getAllCardDetails(dataDetails, inputValue);
-    })
 
     // Get the current URL
     const currentUrl = window.location.href;
@@ -63,6 +49,28 @@ $(document).ready(function () {
     if (resultValue !== "" && resultValue !== undefined && resultValue !== null) {
       getAllCardDetails(dataDetails, resultValue);
     }
+
+    $('.learnoview-bannerbtn').on('click', function () {
+      let inputValue = $(this).prev().find('.learn-bannersearch-input').val();
+
+      $('.learno-tabs a').each(function () {
+        const href = $(this).attr('href');
+        if (href) {
+          try {
+            const updatedHref = new URL(href, window.location.origin);
+            updatedHref.searchParams.set('result', inputValue);
+
+            // Set the updated href to the <a> element without converting to string
+            $(this).attr('href', updatedHref.href);
+          } catch (error) {
+            console.error('Error processing URL:', error);
+          }
+        }
+      });
+
+
+      getAllCardDetails(dataDetails, inputValue);
+    })
 
   })
     .catch(function (error) {
