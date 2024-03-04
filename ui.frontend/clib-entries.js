@@ -96,6 +96,7 @@ const commonComponents = {
   treasurescibanner: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-scibanner/main.ts',
   loanAgainstPolicyForm: SOURCE_ROOT + '/clientlibs/loan-against-policy/loan-against-policy-form/main.ts',
   loanAgainstPolicyData: SOURCE_ROOT + '/clientlibs/loan-against-policy/loan-against-policy-data/main.ts',
+  childplancalculator: SOURCE_ROOT + '/clientlibs/homepage/child-plan-calculator/main.ts',
 
 }
 

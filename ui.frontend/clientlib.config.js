@@ -170,15 +170,11 @@ const cliArray = [
   {name: 'treasurescibanner' ,module:'treasure-content'},
   {name: 'loanAgainstPolicyForm' , module:'loan-against-policy'},
   {name: 'loanAgainstPolicyData' , module:'loan-against-policy'},
-
-  
   {name: 'visualizeYourPlan', module:'blogdetailscomponents'},
-
   {name: 'sitemap', module:'sitemap'},
   {name: 'trackyourlife', module:'trackapplication'},
   {name: 'trackapplicationstatus', module:'trackapplication'},
-
-
+  {name: 'childplancalculator', module:'homepage'},
 
 ]
 
