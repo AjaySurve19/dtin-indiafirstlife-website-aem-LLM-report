@@ -37,13 +37,15 @@
                                             name="./viewallTxt"/>
                                         <viewallLinkCard
                                             jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                             fieldLabel="View All CTA Link"
+                                            rootPath="/content/dam/ifliwebsite/"
                                             name="./viewallLinkCard"/>
                                         <basepagepathCard
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                             fieldLabel="Enter Base Page Path of topic whose listing needs to be fetched"
+                                            rootPath="/content/dam/ifliwebsite/"
                                             name="./basepagepathCard"/>
                                         <cattagsCard
                                             jcr:primaryType="nt:unstructured"
@@ -86,6 +88,11 @@
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel="Enter the count for Cards"
                                             name="./countCard"/>
+                                        <wrapperID
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Enter Wrapper ID"
+                                            name="./wrapperID"/>
                                     </items>
                                 </columns>
                             </items>

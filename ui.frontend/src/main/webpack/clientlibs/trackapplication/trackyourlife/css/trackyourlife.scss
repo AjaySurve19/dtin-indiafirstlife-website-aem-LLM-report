@@ -23,35 +23,45 @@
                 }
 
                 .tracklife-header {
-                    color: var(--Grays-Black, #221F20);
-                    font-family: $gotham-pro;
-                    font-size: rem(28px);
-                    font-weight: map-get($font-weights, medium);
-                    line-height: 30.24px;
-                    margin: 32px 0px;
-
-                    @include mobile {
-                        font-size: rem(24);
-                        line-height: 25.92px;
-                        margin: 0px;
-                        margin-bottom: 32px;
-
+                    .cmp-title{
+                        .cmp-title__text{
+                            color: var(--Grays-Black, #221F20);
+                            font-family: $gotham-pro;
+                            font-size: rem(28px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 30.24px;
+                            margin: 32px 0px;
+        
+                            @include mobile {
+                                font-size: rem(24);
+                                line-height: 25.92px;
+                                margin: 0px;
+                                margin-bottom: 32px;
+        
+                            }
+                        }
                     }
+                   
 
                 }
 
                 .tracklife-subttitle {
-                    color: var(--IFL-Dark-blue, #00427E);
-                    font-family: "Gotham Pro";
-                    font-size: rem(32px);
-                    font-weight: map-get($font-weights, medium);
-                    line-height: 34.56px;
-                    margin-bottom: 24px;
-
-                    @include mobile {
-                        font-size: rem(20px);
-                        line-height: 21.6px;
+                    .cmp-title{
+                        .cmp-title__text{
+                            color: var(--IFL-Dark-blue, #00427E);
+                            font-family: "Gotham Pro";
+                            font-size: rem(32px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 34.56px;
+                            margin-bottom: 24px;
+        
+                            @include mobile {
+                                font-size: rem(20px);
+                                line-height: 21.6px;
+                            }
+                        }
                     }
+                   
 
                 }
 
@@ -103,6 +113,10 @@
                             }
 
                         }
+                        .active{
+                            background-color: #E4F5FC;
+                            color: #19417A;
+                        }
                     }
                 }
 
@@ -116,6 +130,11 @@
                         line-height: 19.6px;
                         letter-spacing: -0.2px;
                         margin-bottom: 8px;
+                        p{
+                            .defaultSpan{
+                                color: red;
+                            }
+                        }
                     }
 
 
@@ -167,9 +186,10 @@
                             position: absolute;
                             right: 2%;
                             margin-left: 8px;
-                            // display: none;
+                            display: none;
                             cursor: pointer;
                             top: 10px;
+                            
                         }
 
                     }
@@ -181,6 +201,11 @@
                         font-weight: map-get($font-weights, regular);
                         line-height: 19.6px;
                         letter-spacing: -0.2px;
+                        p{
+                            .defaultSpan{
+                                color: red;
+                            }
+                        }
 
                     }
 
@@ -219,6 +244,10 @@
                             }
 
                         }
+                        span{
+                            position: absolute;
+                            top: 45px;
+                        }
 
                         &::after {
                             content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
@@ -226,7 +255,7 @@
                             height: 24px;
                             width: 24px;
                             position: absolute;
-                            right: 3%;
+                            right: 2%;
                             margin-left: 8px;
                             top: 10px;
                             z-index: 0;

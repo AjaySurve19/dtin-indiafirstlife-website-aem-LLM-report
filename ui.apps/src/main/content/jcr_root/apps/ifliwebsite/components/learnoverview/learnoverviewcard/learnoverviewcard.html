@@ -1,7 +1,7 @@
 <sly data-sly-list.item="${resource.children}">
     <sly data-sly-test="${item.name=='learnOverviewCardMultifield'}">
         <sly data-sly-list.itemList="${item.children}">
-            <div class="learnOverview__cards_section box-container">
+            <div class="learnOverview__cards_section box-container"  id="${itemList.wrapperID}">
                 <div class="heading_wrapper">
                     <div class="learnOverview__cards_title">
                         <h2>${itemList.titleCard}</h2>
@@ -16,7 +16,7 @@
                 </div>
                 <div class="cards_wrapper">
                     <sly data-sly-use.paretentContent="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier=(itemList.identifierCard ? itemList.identifierCard : ((itemList.titleCard=='Blogs' ? 'Blogs' : (itemList.titleCard=='Podcasts' ? 'podcast' : 'Blogs')))),
-                    tags=itemList.cat_typeCard,count='',
+                    tags=itemList.cat_typeCard,count=(card.count ? card.count : '3'),
                     basepagepath=(itemList.basepagepathCard ? itemList.basepagepathCard : ((itemList.titleCard=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center/blog' : (itemList.titleCard=='Podcasts' ? '/content/ifliwebsite/in/en/podcast' : '/content/ifliwebsite/in/en/knowledge-center/blog')))),
                     specificpath='',pagepath='',pagetags=''}">
                         <sly data-sly-list.cardListitem="${paretentContent.getListBlogDetails['details']}">
@@ -25,7 +25,8 @@
                                 <div class="card_img-section card_video-section">
                                     <img src="${cardListitem.podcastimage || cardListitem.featuredImage}"
                                         alt="card-image" class="card-img">
-                                    <video width="411" controls class="card-video" data-sly-test="${cardListitem.podcastaudio}">
+                                    <video width="411" controls class="card-video"
+                                        data-sly-test="${cardListitem.podcastaudio}">
                                         <source src="${cardListitem.podcastaudio}" type="video/mp4">
                                         <!-- <source src="mov_bbb.ogg" type="video/ogg"> -->
                                         Your browser does not support HTML video.
