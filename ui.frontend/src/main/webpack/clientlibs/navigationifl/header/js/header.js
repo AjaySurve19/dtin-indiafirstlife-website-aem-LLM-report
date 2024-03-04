@@ -190,8 +190,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 // Header click events
-$('.submenu-list-evt').on('click', function () {
-  $(this).toggleClass('active').next('.deskhumb-drop-suboption-div').toggleClass('dsp-none');
+$('.submenu-list-evt').on('click', function (e) {
+  e.preventDefault();
+  $(this).parent().toggleClass('active').next('.deskhumb-drop-suboption-div').toggleClass('dsp-none');
 })
 
 $('.login-customer-evt').on('click', function (e) {
@@ -273,3 +274,110 @@ $('#header-search-evt').on('keyup', function () {
     $('.search_result_div-popular_searches_div').removeClass('dsp-none');
   }
 })
+
+function startDictation() {
+  if (window.hasOwnProperty('webkitSpeechRecognition')) {
+      var recognition = new webkitSpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      var originalPlaceholder; 
+      //recognition.lang = "en-US";
+      if (window.location.href.indexOf("/hi") > -1) {
+          recognition.lang = "hi";
+          var id = document.querySelectorAll('#header-search-evt');
+          for (var i = 0; i < id.length; i++) {
+              originalPlaceholder = id[i].placeholder;
+              id[i].placeholder = "अब बोलें...";
+          }
+      } else if (window.location.href.indexOf("/gujarati") > -1) {
+          recognition.lang = "gu";
+          var id = document.querySelectorAll('#header-search-evt');
+          for (var i = 0; i < id.length; i++) {
+            originalPlaceholder = id[i].placeholder;
+              id[i].placeholder = "હવે બોલો...";
+          }
+      } else if (window.location.href.indexOf("/oriya") > -1) {
+          recognition.lang = "or";
+          var id = document.querySelectorAll('#header-search-evt');
+          for (var i = 0; i < id.length; i++) {
+            originalPlaceholder = id[i].placeholder;
+              id[i].placeholder = "ଏବେ କୁହନ୍ତୁ...";
+          }
+      } else if (window.location.href.indexOf("/bengali") > -1) {
+          recognition.lang = "bn";
+          var id = document.querySelectorAll('#header-search-evt');
+          for (var i = 0; i < id.length; i++) {
+            originalPlaceholder = id[i].placeholder;
+              id[i].placeholder = "এখন বলো...";
+          }
+      } else if (window.location.href.indexOf("/tamil") > -1) {
+          recognition.lang = "ta";
+          var id = document.querySelectorAll('#header-search-evt');
+          for (var i = 0; i < id.length; i++) {
+            originalPlaceholder = id[i].placeholder;
+              id[i].placeholder = "இப்பொழுது பேசவும்...";
+          }
+      } else if (window.location.href.indexOf("/telugu") > -1) {
+          recognition.lang = "te";
+          var id = document.querySelectorAll('#header-search-evt');
+          for (var i = 0; i < id.length; i++) {
+            originalPlaceholder = id[i].placeholder;
+              id[i].placeholder = "ఇప్పుడు మాట్లాడు...";
+          }
+      } else if (window.location.href.indexOf("/marathi") > -1) {
+          recognition.lang = "mr";
+          var id = document.querySelectorAll('#header-search-evt');
+          for (var i = 0; i < id.length; i++) {
+            originalPlaceholder = id[i].placeholder;
+              id[i].placeholder = "आता बोला...";
+          }
+      } else if (window.location.href.indexOf("/kannada") > -1) {
+          recognition.lang = "kn";
+          var id = document.querySelectorAll('#header-search-evt');
+          for (var i = 0; i < id.length; i++) {
+            originalPlaceholder = id[i].placeholder;
+              id[i].placeholder = "ಈಗ ಮಾತನಾಡಿರಿ...";
+          }
+      } else if (window.location.href.indexOf("/malayalam") > -1) {
+          recognition.lang = "ml";
+          var id = document.querySelectorAll('#header-search-evt');
+          for (var i = 0; i < id.length; i++) {
+            originalPlaceholder = id[i].placeholder;
+              id[i].placeholder = "ഇപ്പോൾ സംസാരിക്കുക...";
+          }
+      } else {
+          recognition.lang = "en-US";
+          var id = document.querySelectorAll('#header-search-evt');
+          for (var i = 0; i < id.length; i++) {
+            originalPlaceholder = id[i].placeholder;
+              id[i].placeholder = "Speak Now...";
+          }
+      }
+      $(".search_input_div-speak_evt").prev().addClass("pulse-ring");
+      recognition.start();
+      recognition.onresult = function(e) {
+          //document.getElementById('test').style.display = 'block';
+          //document.getElementById('image').style.display = 'none';
+          //document.getElementById('loader').style.display = 'block';
+          var id = document.querySelectorAll('#header-search-evt');
+          for (var i = 0; i < id.length; i++) {
+              id[i].value = e.results[0][0].transcript;
+              id[i].placeholder = originalPlaceholder;
+          }
+          //document.getElementById('transcript').value = e.results[0][0].transcript;
+          $(".search_input_div-speak_evt").prev().removeClass("pulse-ring");
+          recognition.stop();
+          // searchRedirect(e.results[0][0].transcript+"&voicesearch=true");
+          //   document.getElementById('labnol').submit();
+          // getData();
+          console.log('e: ', e);
+      };
+      recognition.onerror = function(e) {
+        $(".search_input_div-speak_evt").prev().removeClass("pulse-ring");
+          recognition.stop();
+      }
+  }
+}
+$(".search_input_div-speak_evt").click(function() {
+  startDictation();
+});

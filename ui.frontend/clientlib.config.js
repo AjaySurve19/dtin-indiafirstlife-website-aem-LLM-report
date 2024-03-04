@@ -175,6 +175,9 @@ const cliArray = [
   {name: 'trackyourlife', module:'trackapplication'},
   {name: 'trackapplicationstatus', module:'trackapplication'},
   {name: 'childplancalculator', module:'homepage'},
+  { name: 'learnosearchcmp', module: 'learnOverview' },
+
+
 
 ]
 

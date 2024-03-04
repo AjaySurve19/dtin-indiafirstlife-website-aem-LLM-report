@@ -2,89 +2,110 @@
 @import './../../../common/common-style/css/fonts';
 @import './../../../common/common-style/css/color';
 
-.bmi-calc-working-main{
-    .cmp-container{
+.bmi-calc-working-main {
+    .cmp-container {
         display: flex;
-        @include mobile{
+
+        @include mobile {
             flex-direction: column;
         }
-        .text{
-            .cmp-text{
-                p{
-                    display: none;  
-                    @include mobile{
+
+        .text {
+            .cmp-text {
+                p {
+                    display: none;
+
+                    @include mobile {
                         display: block;
-                        color: #221F20; 
+                        color: #221F20;
                         font-family: $gotham-pro;
                         font-size: rem(24px);
                         font-weight: map-get($font-weights, medium);
-                        line-height: 34.56px; /* 34.56px */ 
-                        margin-bottom: 25px;   
+                        line-height: 34.56px;
+                        /* 34.56px */
+                        margin-bottom: 25px;
                     }
                 }
             }
         }
-        .content-cont{
-            .cmp-container{
-                .teaser{
-                    .cmp-teaser{
-                        @include mobile{
+
+        .content-cont {
+            .cmp-container {
+
+
+                .teaser {
+                    .cmp-teaser {
+                        @include mobile {
                             display: flex;
                             flex-direction: column-reverse;
                         }
-                        .cmp-teaser__content{
+
+                        .cmp-teaser__content {
                             display: flex;
                             flex-direction: column;
                             gap: 32px;
-                            .cmp-teaser__pretitle{
+
+                            .cmp-teaser__pretitle {
                                 color: #221F20;
                                 font-family: $gotham-pro;
                                 font-size: rem(32px);
                                 font-weight: map-get($font-weights, medium);
-                                line-height: 34.56px; /* 34.56px */
-                                @include mobile{
+                                line-height: 34.56px;
+
+                                /* 34.56px */
+                                @include mobile {
                                     display: none;
                                 }
                             }
-                            .cmp-teaser__title{
-                                color:  #221F20;
+
+                            .cmp-teaser__title {
+                                color: #221F20;
                                 font-family: $gotham-pro;
                                 font-size: rem(16px);
                                 font-weight: map-get($font-weights, regular);
-                                line-height: 25.6px; /* 25.6px */
+                                line-height: 25.6px;
+                                /* 25.6px */
                                 letter-spacing: -0.3px;
                             }
-                            .cmp-teaser__description{
-                                p{
+
+                            .cmp-teaser__description {
+                                p {
                                     color: var(--Grays-Black, #221F20);
                                     font-family: $gotham-pro;
                                     font-size: rem(18px);
                                     font-weight: map-get($font-weights, regular);
-                                    line-height: 24px; /* 133.333% */
-                                    img{
+                                    line-height: 24px;
+
+                                    /* 133.333% */
+                                    img {
                                         width: 100%;
                                     }
                                 }
-                                ul{
+
+                                ul {
                                     list-style: disc;
                                     // margin-top: 32px;
                                     padding-left: 22px;
-                                    li{
+
+                                    li {
                                         list-style: disc;
                                         color: #221F20;
                                         font-family: $gotham-pro;
                                         font-size: rem(18px);
-                                        font-weight:map-get($font-weights, regular) ;
-                                        line-height: 22.4px; /* 22.4px */
+                                        font-weight: map-get($font-weights, regular);
+                                        line-height: 22.4px;
+                                        /* 22.4px */
                                     }
                                 }
                             }
                         }
-                        .cmp-teaser__image{
-                            .cmp-image{
-                                img{
+
+                        .cmp-teaser__image {
+                            .cmp-image {
+                                img {
                                     display: none;
-                                    @include mobile{
+
+                                    @include mobile {
                                         display: block;
                                         margin-bottom: 25px;
                                     }
@@ -93,13 +114,61 @@
                         }
                     }
                 }
+                .calc-formula {
+                    .cmp-teaser {
+                        .cmp-teaser__content{
+                            .cmp-teaser__description {
+                                P {
+                                    &:first-child {
+                                        padding: 22px 30px;
+                                        color: #221F20;
+                                        font-size: 21.996px;
+                                        font-style: normal;
+                                        font-weight: map-get($font-weights, medium);
+                                        line-height: 29.328px;
+                                        letter-spacing: -0.44px;
+                                        background-color: $white-1;
+                                        border-radius: 80.651px;
+                                        background: var(--Grays-White, #FFF);
+                                        display: inline-block;
+                                        box-shadow: 0px 7.332px 14.664px 0px rgba(242, 226, 208, 0.90);
+                                        margin-bottom: 32px;
+                        
+                                        @include mobile {
+                                            padding: 22px 20px;
+                                            font-size: rem(16px);
+                                            font-weight: map-get($font-weights, bold);
+                                            line-height: 18.56px;
+                                            /* 18.56px */
+                                            letter-spacing: -0.2px;
+                                        }
+                        
+                                        sup {
+                                            font-size: rem(16px);
+                                            font-weight: map-get($font-weights, medium);
+                                            line-height: 10px;
+                                            vertical-align: super;
+                                            padding-left: 9.6px;
+                                        }
+                                    }
+                        
+                                }
+                            }
+                        }
+                    }
+                    
+                }
+
+
             }
         }
-        .custom-image-with-picture{
-            .cmp-image{
-                .cmp-image__image{
+
+        .custom-image-with-picture {
+            .cmp-image {
+                .cmp-image__image {
                     width: auto;
-                    @include mobile{
+
+                    @include mobile {
                         display: none;
                         // width: 100%;
                         // height: 200px;
@@ -108,4 +177,6 @@
             }
         }
     }
+
+    
 }

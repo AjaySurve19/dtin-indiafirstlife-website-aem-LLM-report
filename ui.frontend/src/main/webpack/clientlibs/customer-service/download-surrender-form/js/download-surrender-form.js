@@ -184,6 +184,7 @@ const otpPopup = document.getElementById('popup');
 export function openOtpPopup() {
   if (otpPopup) {
     otpPopup.style.display = "block";
+    document.querySelector(".surrender-otp-popup #otpfirstfield").focus();
     document.body.style.overflow = "hidden";  /* Disable scrolling */
   }
 }
@@ -221,7 +222,14 @@ function closeOtpPopup() {
     otpPopup.style.display = 'none';
     document.body.style.overflow = 'auto';
     clearDownloadSurrenderForm();
-})
+  })
+  document.querySelector(".surrender-otp-popup .close-pop .close-btn").addEventListener('click', function (event) {
+
+    clearOtpPopup();
+    otpPopup.style.display = 'none';
+    document.body.style.overflow = 'auto';
+    clearDownloadSurrenderForm();
+  })
 document.querySelector(".surrender-otp-popup .mobile-wrap span").addEventListener('click', function (event) {
    
   clearOtpPopup();

@@ -1,32 +1,68 @@
 <div class="trackyourlife">
     <div class="left-track-section">
-        <h1 class="tracklife-header">
-            Track your Life Insurance/Application Progress
-        </h1>
-        <p class="tracklife-subttitle">Welcome Back!</p>
+        <div class="tracklife-header">
+            <sly  data-sly-resource="${'header' @resourceType='/apps/ifliwebsite/components/title'}"/>
+        </div>
+        <div class="tracklife-subttitle">
+            <sly  data-sly-resource="${'subttitle' @resourceType='/apps/ifliwebsite/components/title'}"/>
+        </div>
+
         <div class="tracktab-section">
 
             <div class="tracktab-subsection">
-                <div class="tracktab">Application</div>
-                <div class="tracktab">Mobile</div>
-                <div class="tracktab">Email</div>
-                <div class="tracktab">PAN No.</div>
+                <sly data-sly-list.variable="${resource.listChildren}">
+                    <sly data-sly-test="${variable.name == 'tabsmulti'}">
+                        <sly data-sly-list.variableone="${variable.children}">
+                            <div class="tracktab ${variableone.activetab == 'true' ? 'active' : ''}"
+                                data-tab="tab${variableoneList.count}">${variableone.applicationTab}</div>
+                        </sly>
+                    </sly>
+                </sly>
+            </div>
 
 
+
+
+            <div class="tracktab-form">
+                <sly data-sly-list.variable="${resource.listChildren}">
+                    <sly data-sly-test="${variable.name == 'tabsmulti'}">
+                        <sly data-sly-list.variableone="${variable.children}">
+                            <div class="wrapper ${variableone.activetab == 'true' ? 'active' : 'dsp-none'}" id="tab${variableoneList.count}">
+                                <sly data-sly-list.variable2="${variableone.listChildren}">
+                                    <sly data-sly-test="${variable2.name == 'tabsdatamultissection'}">  
+                                        <sly data-sly-list.variabletwo="${variable2.children}">
+                                            <label class="appno-label" for="">${variabletwo.fieldlabel @
+                                                context='html'}</label>
+                                            <div class="appNo-wrap">
+                                                <input class="appno-input" type="text"
+                                                    data-validation="${variabletwo.datavalid}"
+                                                    maxlength="${variabletwo.Inputmaxlength}"
+                                                    placeholder="${variabletwo.fieldplaceholder}">
+                                                <span class="error-txt"></span>
+                                                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                                                    alt="right-icon-placeholder" class="right-icon-place">
+                                            </div>
+                                            <label for="" class="date-label">${variabletwo.datelabel @
+                                                context='html'}</label>
+                                            <div class="date-wrap-cal">
+                                                <input type="text" placeholder="${variabletwo.dateplaceholder}"
+                                                    class="date-ip" id="cal-inp" readonly
+                                                    data-validation="${variabletwo.datevalidation}">
+
+                                                <span class="error-txt"></span>
+                                            </div>
+                                            <button class="log-in-btn"> ${variabletwo.formbtn}</button>
+
+                                        </sly>
+                                    </sly>
+                                </sly>
+                            </div>
+                        </sly>
+                    </sly>
+                </sly>
             </div>
         </div>
-        <div class="appNo-wrap">
-            <label class="appno-label" for="">Application Number</label>
-            <input class="appno-input" type="text" placeholder="Enter Here">
-        </div>
-        <label for="" class="date-label">Enter Date of Birth</label>
-        <div class="date-wrap-cal">
-            <input type="text" placeholder="Enter Date" class="date-ip">
 
-            <!-- <span></span> -->
-        </div>
-        <button class="log-in-btn"> Log In</button>
+
     </div>
-
-   
 </div>

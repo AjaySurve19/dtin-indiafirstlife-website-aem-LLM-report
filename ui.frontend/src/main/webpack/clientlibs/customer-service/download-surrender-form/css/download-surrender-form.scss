@@ -152,6 +152,11 @@
                                     font-weight: map-get($font-weights, regular);
                                     line-height: 19.6px;
                                     letter-spacing: -0.2px;
+                                    p{
+                                        .defaultSpan{
+                                            color: red;
+                                        }
+                                    }
                                 }
 
                                 .input_wrapper {

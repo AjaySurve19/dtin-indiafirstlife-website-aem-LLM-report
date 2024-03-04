@@ -1,0 +1,85 @@
+<!--Nav History-->
+<div class="chart-table">
+    <div class="main-title">
+        <p>${properties.navsection}</p>
+    </div>
+    <div class="filters-main">
+        <ul class="filters">
+            <sly data-sly-list.item="${resource.children}">
+                <sly data-sly-test="${item.name=='navtab'}">
+                    <sly data-sly-list.navtab="${item.children}">
+                        <li class="${navtab.check ? 'active' : ''}" data-tabkey="${navtab.tabkey}">
+                            <p>${navtab.tabname}</p>
+                        </li>
+                    </sly>
+                </sly>
+            </sly>
+        </ul>
+        <ul class="tabs">
+            <li class="active c-tab" data-tab="graph"> <img class="white"
+                    src="/content/dam/ifliwebsite/icons/white-chart.svg" alt=""> <img class="gray"
+                    src="/content/dam/ifliwebsite/icons/blue-chart.svg" alt=""> </li>
+            <li class="c-tab" data-tab="table"> <img class="white"
+                    src="/content/dam/ifliwebsite/icons/white-table.svg" alt=""> <img class="gray"
+                    src="/content/dam/ifliwebsite/icons/blue-table.svg" alt=""> </li>
+        </ul>
+        <div class="date-wrap">
+            <div class="frm-date-wrap"> <label for="frm-cal">From Date</label>
+                <div class="calender-wrapper input_wrapper"> <input class="calender-input" id="frm-cal" type="text"
+                        placeholder="DD/MM/YYYY" data-validation="notEmpty" data-key="dob" readonly=""> <span
+                        class="error-txt"></span> </div>
+            </div>
+            <div class="to-date-wrap"> <label for="to-cal">To Date</label>
+                <div class="calender-wrapper input_wrapper"> <input class="calender-input" id="to-cal" type="text"
+                        placeholder="DD/MM/YYYY" data-validation="notEmpty" data-key="dob" readonly=""> <span
+                        class="error-txt"></span> </div>
+            </div>
+        </div>
+    </div>
+    <div class="tabs-data">
+        <p class="frm-to-date">Showing Data from <span class="frm-date">18/11/2009</span> - <span
+                class="to-date">22/12/2023</span></p>
+        <div class="chart-data tab-content active" id="graph">
+            <div id="chart"></div>
+        </div>
+        <div class=" tab-content" id="table">
+            <div class="table">
+                <table>
+                    <tr>
+                        <th>Date</th>
+                        <th>NAV (in Rs.)</th>
+                    </tr>
+                    <tr>
+                        <td>23-06-23</td>
+                        <td>40.1609</td>
+                    </tr>
+                    <tr>
+                        <td>23-06-23</td>
+                        <td>40.1609</td>
+                    </tr>
+                    <tr>
+                        <td>23-06-23</td>
+                        <td>40.1609</td>
+                    </tr>
+                    <tr>
+                        <td>23-06-23</td>
+                        <td>40.1609</td>
+                    </tr>
+                    <tr>
+                        <td>23-06-23</td>
+                        <td>40.1609</td>
+                    </tr>
+                    <tr>
+                        <td>23-06-23</td>
+                        <td>40.1609</td>
+                    </tr>
+                    <tr>
+                        <td>23-06-23</td>
+                        <td>40.1609</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="chart-disclaimer">${properties.disclaimer @ context='html'}</div>
+    </div>
+</div>
