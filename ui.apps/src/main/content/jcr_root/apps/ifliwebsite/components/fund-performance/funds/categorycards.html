@@ -1,0 +1,92 @@
+<sly data-sly-list.foldername="${properties.cfpath}">
+    <sly data-sly-use.content="${'com.ifli.website.core.models.CFListModel' @ resourcePath=foldername}">
+        <sly data-sly-set.dataMap="${content.data}">
+            <sly
+                data-sly-use.groupitems="${'com.ifli.website.core.models.GroupList' @ resourcePath=foldername,propertyname=properties.categorycards,cflist=dataMap}">
+                <sly data-sly-list.keyName="${groupitems.getObjectList}">
+                    <div class="funds fund-cat pdtb-32-mb-16">
+                        <div class="title">
+                            <p>${keyName} Funds</p>
+                        </div>
+                        <div class="fund-cards ${groupitems.getObjectList[keyName].size >  3 ? 'fundslick' :''} ">
+                            <!-- fund-cards - for cards , fundslick - this class intializes the carousel-->
+                            <sly data-sly-list.fundetails="${groupitems.getObjectList[keyName]}">
+                                <div class="cards" data-productname="${fundetails.productuin}" data-fundcode="${fundetails.fundcode}" data-fundname="${fundetails.fundname}" data-asset="${fundetails.assetallocation}" data-sfin="${fundetails.sfinnumber}">
+                                    <div class="cards-wrap">
+                                        <div class="card-title">
+                                            <p  data-sly-test="${fundetails.productname}">${fundetails.productname}</p>
+                                            <span data-sly-test="${fundetails.fundname}">${fundetails.fundname} fund</span>
+                                            <span data-sly-test="${fundetails.sfinnumber}">(SFIN:${fundetails.sfinnumber})</span>
+                                        </div>
+                                        <div class="risklevel">
+                                            <p class="high-risk risk-factor" data-sly-test="${fundetails.riskcategory}">${fundetails.riskcategory}</p>
+                                            <span class="perform-level" data-sly-test="${fundetails.highPerforming}">${fundetails.highPerforming}</span>
+                                        </div>
+                                        <div class="fund-data">
+                                            <div class="limit-data active">
+                                                <ul>
+                                                    <li data-sly-test="${fundetails.inceptiondate}">
+                                                        <p>Inception Date</p>
+                                                        <span>${fundetails.inceptiondate}</span>
+                                                    </li>
+                                                    <li>
+                                                        <p>As of Date</p><span>12 Dec 2023</span>
+                                                    </li>
+                                                    <li data-sly-test="${fundetails.fundnav}">
+                                                        <p>NAV</p><span>${fundetails.fundnav}</span>
+                                                    </li>
+                                                    <li data-sly-test="${fundetails.fundsize}">
+                                                        <p>Fund Size</p><span>${fundetails.fundsize}</span>
+                                                    </li>
+                                                    <li data-sly-test="${fundetails.fundmanager}">
+                                                        <p>Fund Manager</p><span>${fundetails.fundmanager}</span>
+                                                    </li>
+                                                    <li data-checkreturns="returns">
+                                                        <div>
+                                                            <p>5 Years Returns</p><span>5.2%</span>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="detailed-data">
+                                                <div class="main-title">
+                                                    <h2>Returns</h2>
+                                                </div>
+                                                <table style="width: 100%;">
+                                                    <tbody>
+                                                        <tr>
+                                                            <th>Period</th>
+                                                            <th>Liquid Fund <span>(Returns in %)</span></th>
+                                                            <th>Composite Benchmark* <span>(Returns in %)</span></th>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <p>1 Month</p>
+                                                            </td>
+                                                            <td class="green">5.22 <span>(-0.1%)</span></td>
+                                                            <td class="green">5.22 <span>(-0.1%)</span> </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <p>6 Month</p>
+                                                            </td>
+                                                            <td class="red">5.22 <span>(-0.1%)</span></td>
+                                                            <td class="red">5.22 <span>(-0.1%)</span> </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="view-morebtn"> <button class="view-btn">View More</button> <button
+                                                class="return-btn">Check Returns</a> </div>
+                                    </div>
+                                </div>
+
+                            </sly>
+                        </div>
+                    </div>
+                </sly>
+            </sly>
+        </sly>
+    </sly>
+</sly>
