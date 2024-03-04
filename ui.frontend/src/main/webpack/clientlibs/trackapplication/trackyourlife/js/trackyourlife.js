@@ -170,28 +170,46 @@ $(".log-in-btn").click(function (event) {
     if (formvaldation) {
         console.log("logged IN")
 
-        callGetApplicationApi().then(function (res) {
-            console.log(res);
-            let applicationResData = res?.getPolicyDetailsResponse;
-            console.log(applicationResData);
-        })
-            .catch(function (error) {
+        if ($('[data-tab="ApplicationTab"]:visible').length > 0) {
+
+            callGetApplicationApi().then(function (res) {
+                console.log(res);
+                let applicationResData = res?.getPolicyDetailsResponse;
+                console.log(applicationResData);
+            }).catch(function (error) {
                 console.error(error);
             })
 
-        callTokenizationGetEmailMobileApi().then(function (access_token) {
-            console.log(access_token);
+        } else if ($('[data-tab="emailTab"]:visible').length > 0) {
 
-            callGetEmailMobileApi(access_token).then(function (res) {
-                console.log(res);
-            })
-                .catch(function (error) {
+            callTokenizationGetEmailMobileApi('email').then(function (access_token) {
+                console.log(access_token);
+
+                callGetEmailMobileApi(access_token).then(function (res) {
+                    console.log(res);
+                }).catch(function (error) {
                     console.error(error);
                 })
-        })
-            .catch(function (error) {
+            }).catch(function (error) {
                 console.error(error);
             })
+
+        } else if ($('[data-tab="mobileTab"]:visible').length > 0) {
+
+            callTokenizationGetEmailMobileApi('mobile').then(function (access_token) {
+                console.log(access_token);
+
+                callGetEmailMobileApi(access_token).then(function (res) {
+                    console.log(res);
+                }).catch(function (error) {
+                    console.error(error);
+                })
+            }).catch(function (error) {
+                console.error(error);
+            })
+
+        }
+
     }
 
 })

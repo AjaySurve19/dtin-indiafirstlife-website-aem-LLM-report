@@ -13,13 +13,27 @@ export function generateApplicationRequest() {
     return applicationReqObj;
 }
 
-export function generateEmailMobileRequest() {
+export function generateEmailMobileRequest(identifier) {
 
-    let emailMobileReqObj = {
-        "dob": "20010523",
-        "mobileNumber": "9619829368",
-        "policySummary": "yes"
+    let emailMobileReqObj;
+    let dobInputVal = $('.date-ip:visible').val();
+    let mobileNumber = $('.appNo-wrap input:visible').val();
+    let EmailId = $('.appNo-wrap input:visible').val();
+
+    if (identifier === "email") {
+        emailMobileReqObj = {
+            "dob": dobInputVal,
+            "mobileNumber": mobileNumber,
+            "policySummary": "yes"
+        }
+    } else {
+        emailMobileReqObj = {
+            "dob": dobInputVal,
+            "email": EmailId,
+            "policySummary": "yes"
+        }
     }
+
 
 
     return emailMobileReqObj;

@@ -27,7 +27,7 @@
                 <sly data-sly-list.variable="${resource.listChildren}">
                     <sly data-sly-test="${variable.name == 'tabsmulti'}">
                         <sly data-sly-list.variableone="${variable.children}">
-                            <div class="wrapper ${variableone.activetab == 'true' ? 'active' : 'dsp-none'}" id="tab${variableoneList.count}">
+                            <div class="wrapper ${variableone.activetab == 'true' ? 'active' : 'dsp-none'}" id="tab${variableoneList.count}" data-tab="${variableone.datatab}">
                                 <sly data-sly-list.variable2="${variableone.listChildren}">
                                     <sly data-sly-test="${variable2.name == 'tabsdatamultissection'}">  
                                         <sly data-sly-list.variabletwo="${variable2.children}">

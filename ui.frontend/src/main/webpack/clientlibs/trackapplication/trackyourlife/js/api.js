@@ -52,9 +52,9 @@ export function callGetApplicationApi() {
     })
 }
 
-export function callGetEmailMobileApi(access_token) {
+export function callGetEmailMobileApi(access_token, identifier) {
     return new Promise(function (resolve, reject) {
-        var requestData = generateEmailMobileRequest();
+        var requestData = generateEmailMobileRequest(identifier);
 
         var requestJson = {
             "requestJson": requestData,
