@@ -26,9 +26,8 @@
       <source media="(max-width: 767px)" srcset="${properties.mobileImage}">
       <img src="${properties.fileReference}" alt="${properties.alt}">
     </picture>
-    <div data-sly-test.para="${properties.rte}">${properties.rte @ context='html'}</div>
+    <div class="picture-rte" data-sly-test.para="${properties.rte}">${properties.rte @ context='html'}</div>
     </div>
   </a>
 </div>
 <sly data-sly-call="${templates.placeholder @ isEmpty=!hasContent, classAppend='cmp-teaser'}"></sly>
-
