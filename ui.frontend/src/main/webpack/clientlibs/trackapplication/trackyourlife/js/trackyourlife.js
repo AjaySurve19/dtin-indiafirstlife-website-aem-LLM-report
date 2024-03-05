@@ -80,34 +80,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
+
+
+
+
 //tab-functionality
-// document.addEventListener('DOMContentLoaded', function () {
-//     var trackTabs = document.querySelectorAll('.tracktab');
 
-//     $('.tracktab-form .wrapper').eq(1).removeClass('dsp-none');
-
-//     trackTabs.forEach(function (tab) {
-//         tab.addEventListener('click', function (event) {
-//             // Remove background color and font color from all tabs
-//             $('.wrapper').addClass('dsp-none');
-//             $(`#${$(this).data('tab')}`).removeClass('dsp-none');
-
-//             $(".appno-input").removeClass('error-active');
-//             $(".appno-input").html('');
-//             $(".appNo-wrap span").html("");
-//             // $(".right-icon-place").css("display", "none");
-
-//             trackTabs.forEach(function (tab) {
-//                 tab.style.backgroundColor = '#ffffff'; // Reset background color
-//                 tab.style.color = '#221F20'; // Reset font color
-//             });
-
-//             // Set background color and font color for the clicked tab
-//             event.target.style.backgroundColor = '#E4F5FC';
-//             event.target.style.color = '#19417A';
-//         });
-//     });
-// });
 
 document.addEventListener('DOMContentLoaded', function () {
     var trackTabs = document.querySelectorAll('.tracktab');

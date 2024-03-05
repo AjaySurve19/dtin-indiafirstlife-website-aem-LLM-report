@@ -2,6 +2,9 @@
 @import './../../../common/common-style/css/fonts';
 @import './../../../common/common-style/css/color';
 
+
+
+
 .upload-section {
     position: fixed;
     top: 0;
@@ -14,6 +17,12 @@
     align-items: center;
     background: rgba(0, 0, 0, 0.5);
     display: none;
+
+    &.center-upload {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 
 
     .upload-documemts-section {
