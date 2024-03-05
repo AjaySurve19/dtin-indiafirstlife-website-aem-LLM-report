@@ -8,6 +8,7 @@
   flex-direction: column;
   row-gap: 40px;
   padding: 23px 0 46px 0;
+  width: 100%;
 
   @include mobile() {
     padding: 0;
@@ -393,6 +394,81 @@
               }
             }
           }
+        }
+      }
+    }
+  }
+}
+
+.download_period-main-container{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  @include mobile() {
+    row-gap: 24px;
+  }
+
+  .download_period-tab-wrap {
+    display: flex;
+    max-width: 1280px;
+    width: 100%;
+    height: max-content;
+    padding: 8px;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 16px;
+    border-radius: 48px;
+    background: #edf4fd;
+    @include tab{
+      padding: 24px 24px;
+    }
+    @include mobile{
+      display: flex;
+      // padding: 10px 16px 10px 11px;
+      justify-content: unset;
+      align-items: center;
+      gap: 24px;
+      align-self: stretch;
+      border-radius: 0px;
+      background: #edf4fd;
+      flex-wrap: nowrap;
+      overflow: scroll;
+      max-width: 100%;
+      padding: 24px 0px 0px 0px;
+    }
+    background: none;
+
+    .download_period-link {
+      display: block;
+      padding: 4px 0px 2px 0px;
+      background: none;
+      border-radius: 0;
+      color: $Eclipse;
+      font-family: $gotham-pro;
+      font-size: rem(16px);
+      font-weight: map-get($font-weights, regular);
+      line-height: 18.56px;
+      @include mobile{
+        font-size: rem(14px);
+        line-height: 16.24px;
+      }
+
+      &.active-tab {
+        display: block;
+        padding: 4px 0px 2px 0px;
+        border-bottom: 2px solid $honorable-blue;
+        background: none;
+        border-radius: 0;
+        color: $honorable-blue;
+        font-family: $gotham-pro;
+        font-size: rem(16px);
+        font-weight: map-get($font-weights, medium);
+        line-height: 18.56px;
+        @include mobile{
+          font-size: rem(14px);
+          line-height: 16.24px;
         }
       }
     }

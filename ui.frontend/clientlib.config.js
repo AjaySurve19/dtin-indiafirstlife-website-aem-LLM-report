@@ -177,6 +177,8 @@ const cliArray = [
   {name: 'sitemap', module:'sitemap'},
   {name: 'trackyourlife', module:'trackapplication'},
   {name: 'trackapplicationstatus', module:'trackapplication'},
+  { name: 'learnosearchcmp', module: 'learnOverview' },
+  {name: 'uploaddocuments', module:'trackapplication'},
 
 ]
 
