@@ -53,8 +53,10 @@ sharelinks.forEach(function (element) {
         }
         else if (document.querySelector(".podcast_details-leftContainer .podcast_titleDesc .podcast_title")) {
             title = document.querySelector(".podcast_details-leftContainer .podcast_titleDesc .podcast_title").innerHTML;
-        } else if (document.querySelector(".accidental-death-benefit .accidental-tittle p")) { 
+        } else if (document.querySelector(".accidental-death-benefit .accidental-tittle p")) {
             title = document.querySelector(".accidental-death-benefit .accidental-tittle p").innerHTML;
+        } else if (document.querySelector(".treasure-content .treasure-title")) { 
+            title = document.querySelector(".treasure-content .treasure-title").innerHTML;
         }
         var urlToRedirect;
         if (iconclicked == "copylink") {

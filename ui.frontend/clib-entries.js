@@ -93,8 +93,9 @@ const commonComponents = {
   treasurefeaturestories: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-featured-stories/main.ts',
   bmichart: SOURCE_ROOT + '/clientlibs/bmicalculater/bmichart/main.ts',
   visualizeYourPlan: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/visualize-your-plans/main.ts',
-  treasurescibanner: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-scibanner/main.ts'
-
+  treasurescibanner: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-scibanner/main.ts',
+  loanAgainstPolicyForm: SOURCE_ROOT + '/clientlibs/loan-against-policy/loan-against-policy-form/main.ts',
+  loanAgainstPolicyData: SOURCE_ROOT + '/clientlibs/loan-against-policy/loan-against-policy-data/main.ts',
 
 }
 
@@ -105,6 +106,7 @@ const learnOverviewComponents = {
   learnoviewbannerfilter: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverViewFilter/main.ts',
   notfound: SOURCE_ROOT + '/clientlibs/not-found/main.ts',
   learnoviewbannerfilterorange: SOURCE_ROOT + '/clientlibs/learnOverview/learnOverViewFilterOrange/main.ts',
+  learnosearchcmp: SOURCE_ROOT + '/clientlibs/learnOverview/learnosearchcmp/main.ts',
 
 }
 
@@ -120,7 +122,7 @@ const aboutUsComponent = {
   whyChooseComponent: SOURCE_ROOT + '/clientlibs/aboutUs/whyChooseComponent/main.ts',
   iconWithText: SOURCE_ROOT + '/clientlibs/aboutUs/iconWithText/main.ts',
   halfImageHalfContent : SOURCE_ROOT + '/clientlibs/aboutUs/halfImageHalfContent/main.ts',
-  
+  otppopup: SOURCE_ROOT+ '/clientlibs/otppopup/main.ts',
 }
 
 const podcastComponent = {
@@ -136,6 +138,18 @@ const blogdetailscomponent = {
   newsletterinfo: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/newsletter-info/main.ts'
                                    
 }
+const trackapplication = {
+  trackyourlife: SOURCE_ROOT + '/clientlibs/trackapplication/trackyourlife/main.ts',
+  trackapplicationstatus: SOURCE_ROOT + '/clientlibs/trackapplication/trackapplicatonstatus/main.ts',
+  uploaddocuments: SOURCE_ROOT + '/clientlibs/trackapplication/uploaddocuments/main.ts',
+
+ 
+                                   
+}
+
+const sitemapComponent = {
+  sitemap: SOURCE_ROOT + '/clientlibs/sitemap/main.ts' ,
+}
 
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
@@ -146,6 +160,8 @@ const templateEntries = {
   ...podcastComponent,
   ...customerServiceComponent,
   ...blogdetailscomponent,
+  ...sitemapComponent,
+  ...trackapplication
 
 }
 

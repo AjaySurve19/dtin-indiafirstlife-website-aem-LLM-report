@@ -23,7 +23,7 @@
     <form action="" class="surrender-form">
         <div class="sur-form-wrrp">
             <div class="main-form-wrapper">
-                <label for="policyInput-1" class="policylabel">${properties.policyLabel}</label>
+                <label for="policyInput-1" class="policylabel">${properties.policyLabel @ context='html'}</label>
                 <div class="input_wrapper">
                     <input type="text" class="policynm " placeholder="${properties.policyPlaceholder}" maxlength="8"
                         data-validation="${properties.policyDatavalidation}" data-key="${properties.policyDatakey}">
@@ -32,7 +32,7 @@
                 </div>
             </div>
             <div class="main-form-wrapper">
-                <label for="" class="policy-dob policylabel">${properties.dateofbirthLabel}</label>
+                <label for="" class="policy-dob policylabel">${properties.dateofbirthLabel @ context='html'}</label>
                 <div class="calender-wrapper input_wrapper">
                     <input class="calender-input policynm" id="cal-inp" type="text" placeholder="DD/MM/YYYY"
                         data-validation="notEmpty" data-key="${properties.dateofbirthDatakey}" readonly>
@@ -40,7 +40,7 @@
                 </div>
             </div>
             <div class="main-form-wrapper">
-                <label for="MobileInput-1" class="Mobilelabel policylabel">${properties.mobileLabel}</label>
+                <label for="MobileInput-1" class="Mobilelabel policylabel">${properties.mobileLabel @ context='html'}</label>
                 <div class="input_wrapper img-input">
                     <input type="text" class="Mobilenm policynm" data-validation="${properties.mobileDatavalidation}" data-key="${properties.mobileDatakey}" placeholder="${properties.mobilePlaceholder}" maxlength="10"
                         data-validation="mobileNo">
@@ -59,16 +59,19 @@
 
 <div class="surrender-otp-popup" id="popup">
     <div class="otp-popup form-popup">
+        <div class="close-pop">
+            <img class="close-btn" id="closePopupBtn" src="/content/dam/ifliwebsite/icons/discard-black.svg" alt="closebtn">
+        </div>
         <div class="mobile-wrap dsp-none"><span></span></div>
         <div class="otp-heading">
             <h6>${properties.verifyotp}</h6>
-            <p>${properties.textdigit}<span class="otp-mobile-number">+91 98802 15501</span> <a href="#">edit</a></p>
+            <p>${properties.textdigit}<span class="otp-mobile-number">+91 98802 15501</span></p>
         </div>
         <div class="sur-frm-wrps">
             <div class="otp-validation">
                 <p>${properties.enterotp}</p>
                 <div class="otp-input-wrapper input_wrapper" data-validation="otpValidation">
-                    <input type="text" class="otp-inputs" maxlength="1">
+                    <input type="text" class="otp-inputs" maxlength="1" id="otpfirstfield">
                     <input type="text" class="otp-inputs" maxlength="1">
                     <input type="text" class="otp-inputs" maxlength="1">
                     <input type="text" class="otp-inputs" maxlength="1">
@@ -76,8 +79,7 @@
                     <input type="text" class="otp-inputs" maxlength="1">
                 </div>
                 <span class="error-txt error-pop api-error"></span>
-                <div class="error-pop-mob">${properties.otpexpire}<span>60 sec</span>. Did not receive OTP? <a
-                        href="#">Resend</a></div>
+                <div class="error-pop-mob">Did not receive OTP? <a class="resend-otp" href="#">Resend</a></div>
             </div>
             <div class="otp-btn">
                 <button class=" cancel-btn dsp-none">${properties.cancelbtn}</button>

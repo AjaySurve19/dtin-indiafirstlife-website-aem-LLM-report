@@ -1,0 +1,46 @@
+
+    <div class="loan-policy-left">
+        <div class="loan-against-policy-title"
+            data-sly-resource="${'loan-against-policy-title' @resourceType='/apps/ifliwebsite/components/text'}">
+        </div>
+        <div class="loan-against-policy-subtitle"
+            data-sly-resource="${'loan-against-policy-subtitle' @resourceType='/apps/ifliwebsite/components/text'}">
+        </div>
+        <div class="loan-against-policy-form-cont">
+            <div class="left_side_wrapper">
+                <div class="left_side_inputs">
+                    <div class="left_side_inputs_wrap">
+                        <div class="input_wrapper">
+                            <label class="input_label" for="input-policy-numb">${properties.policynumb}</label>
+                            <div class="input-field-wrapper"> 
+                                <input id="input-policy-numb" type="text" class=" input-field policynm" data-validation="policyNumber" placeholder="${properties.placeholdpolicyno}"  >
+                                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place cross-icon">
+                                <span class="error-txt d-block"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="left_side_inputs_wrap">
+                        <div class="input_wrapper">
+                            <label for="searchInput" class="input_label">${properties.dateofbirth}</label>
+                            <div class="calender-wrapper">
+                                <input class="calender-input" id="cal-inp" type="text" placeholder="${properties.placeholddob}"
+                                    data-validation="notEmpty" data-key="dob" readonly="">
+                                <span class="error-txt d-block"></span>
+                          </div>
+                        </div>
+                    </div>
+                    <button class="login-buttn"><Span>${properties.loginbtn}</Span></button>
+                </div>
+            </div>
+        </div>
+    </div>   
+
+
+
+
+
+
+
+
+
+

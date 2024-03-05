@@ -12,10 +12,6 @@
             font-family: $gotham-pro;
             font-size: rem(18px);
             line-height: 24px;
-
-            @include mobile {
-                font-size: rem(15px);
-            }
         }
 
         .treasure-title {
@@ -43,6 +39,13 @@
 
                 .dropdown_container {
                     background-color: #FFFFFF;
+                    width: 101px;
+                    border-radius: 30px;
+
+                    &::after {
+                        width: 24px;
+                        height: 24px;
+                    }
 
                     .dropdown_wrap {
                         .selectedText {
@@ -52,11 +55,28 @@
                 }
             }
 
-            .down-share {
-                display: flex;
+            .down-load {
                 background: #FFFFFF;
                 padding: 16px;
+                border-radius: 50%;
+                width: 48px;
+                height: 48px;
+
+                img {
+                    width: 16px;
+                    height: 16px;
+                }
+            }
+
+            .share-link__wrapper {
                 border-radius: 100px;
+
+                .share-link__button {
+                    border: transparent;
+                    width: 48px;
+                    height: 48px;
+                }
+
             }
 
         }
@@ -103,6 +123,10 @@
     .cmp-container {
         padding: 40px 0px;
 
+        @include mobile {
+            padding: 16px 0px;
+        }
+
         .custom-image-with-picture.image {
             text-align: center;
             margin-bottom: 80px;
@@ -118,6 +142,12 @@
                         height: 100%;
                         max-width: 1062px;
                         max-height: 540px;
+
+                        @include mobile {
+                            max-height: 307px;
+                            max-width: 327px;
+                            border-radius: 16px;
+                        }
                     }
                 }
             }
@@ -127,6 +157,10 @@
         .treasure-description-section {
             border-bottom: 1px solid #A9A298;
             margin-bottom: 56px;
+
+            @include mobile {
+                margin-bottom: 32px;
+            }
 
             &:last-child {
                 border-bottom: none;
@@ -189,6 +223,11 @@
                                 font-size: rem(16px);
                                 line-height: 25.6px;
 
+                                @include mobile {
+                                    font-size: rem(14px);
+                                    line-height: 22.6px;
+                                }
+
                             }
                         }
                     }
@@ -204,6 +243,10 @@
         .border_bottom {
             .cmp-container {
                 margin-bottom: 56px;
+
+                @include mobile {
+                    margin-bottom: 32px;
+                }
             }
         }
 
@@ -211,14 +254,20 @@
 }
 
 .treasure-anchor-card {
+    @include mobile {
+        padding: 16px 0px;
+    }
+
     .treasure-content-card-filter {
         display: flex;
         justify-content: space-between;
-        margin: 40px 0px;
+        margin-top: 40px;
 
         @include mobile {
             flex-direction: column;
             gap: 24px;
+            margin-top: 0px;
+            margin-bottom: 16px;
         }
 
         .treasure-content-filter-title {
@@ -239,6 +288,14 @@
             gap: 16px;
             align-items: center;
 
+            @include mobile {
+                overflow-x: scroll;
+                display: -webkit-box;
+                height: 50px;
+                scrollbar-color: #ffff white;
+            }
+
+
             .blue-tab {
                 font-weight: map-get($font-weights, bold);
                 font-family: $gotham-pro;
@@ -250,7 +307,7 @@
                 border-radius: 45px;
             }
 
-            .dark-blue-tab {
+            .blue-tab.active {
                 font-weight: map-get($font-weights, bold);
                 font-family: $gotham-pro;
                 font-size: rem(14px);
@@ -262,8 +319,18 @@
             }
 
             .treasure-viewall {
+                display: none;
+
                 @include mobile {
                     display: none;
+                }
+
+                &.active {
+                    display: block;
+
+                    @include mobile {
+                        display: none;
+                    }
                 }
 
                 .cmp-button__text {
@@ -275,12 +342,12 @@
                     font-size: rem(16px);
                     line-height: 18.56px;
                     color: #221F20;
-
-
                 }
 
                 .cmp-button__text::after {
                     content: url("/content/dam/ifliwebsite/icons/blue-bg-arrow.svg");
+                    width: 32px;
+                    height: 32px;
                 }
             }
 
@@ -289,37 +356,87 @@
 
     .treasure-contnet-cards {
         display: flex;
-        gap: 24px;
         flex-wrap: wrap;
-        margin-bottom: 40px;
 
-        @include mobile {
-            gap: 32px;
-            // margin-bottom: 32px;
-
-
-        }
+        // @include mobile {
+        //     .card:nth-of-type(n+3) {
+        //         display: none;
+        //     }
+        // }
 
         .card {
             align-items: center;
-            width: 49%;
             display: flex;
             flex-wrap: nowrap;
             gap: 24px;
+            width: 48%;
+            margin-right: 24px;
+            margin-top: 40px;
+            margin-bottom: 40px;
 
             @include tab {
                 width: 100%;
+
             }
 
             @include mobile {
                 flex-direction: column;
                 width: 100%;
+                margin-bottom: 16px;
+                margin-top: 16px;
+                margin-right: 0;
+            }
+
+            .anchor-img-patch {
+                position: relative;
+                width: 50%;
+
+                @include mobile {
+                    width: 100%;
+                }
+
+                .anchor-card-img {
+                    min-width: 302px;
+                    max-height: 200px;
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 24px;
+
+                    @include mobile {
+                        max-width: 343px;
+                        max-height: 200px;
+                    }
+
+                }
+
+                .anchor-card-patch {
+                    position: absolute;
+                    width: 142px;
+                    height: 32px;
+                    padding: 8px 16px 8px 16px;
+                    border-radius: 45px;
+                    background: #EDF4FD;
+                    color: #19417A;
+                    font-family: $gotham-pro;
+                    font-size: rem(12px);
+                    font-weight: map-get($font-weights, bold);
+                    line-height: 16px;
+                    width: 144px;
+                    top: 12px;
+                    left: 9px;
+
+                }
             }
 
             .title-description {
                 display: flex;
                 flex-direction: column;
                 gap: 16px;
+                width: 50%;
+
+                @include mobile {
+                    width: 100%;
+                }
 
                 .treasure-card-title {
                     font-weight: map-get($font-weights, medium);
@@ -327,6 +444,11 @@
                     font-size: rem(24px);
                     line-height: 26px;
                     color: #221F20;
+
+                    @include mobile {
+                        font-size: rem(20px);
+                        line-height: 21.6px;
+                    }
                 }
 
                 p {
@@ -335,33 +457,32 @@
                     font-size: rem(14px);
                     line-height: 22px;
                     color: #221F20;
+
+                    @include mobile {
+                        line-height: 21px;
+                    }
                 }
             }
         }
     }
 
-    .card-space {
-        margin-bottom: 80px;
 
-        @include mobile {
-            margin-bottom: 32px;
-        }
-    }
-
-    .hide-card {
-        @include mobile {
-            display: none;
-        }
-    }
 
     .treasure-viewall-down {
         display: none;
 
         @include mobile {
-            display: block;
-            margin-bottom: 24px;
-            display: flex;
-            justify-content: center;
+            display: none;
+            margin-top: 16px;
+        }
+
+        &.active {
+            display: none;
+            @include mobile {
+                display: block;
+                display: flex;
+                justify-content: center;
+            }
         }
 
         .cmp-button__text {
@@ -381,6 +502,14 @@
 
 
     }
+
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
 }
 
 
@@ -389,11 +518,26 @@
     background: #F1F3FC;
     padding: 40px;
     border-radius: 24px;
+    margin-top: 32px;
+    margin-bottom: 32px;
+
+    @include mobile {
+        margin-top: 24px;
+        margin-bottom: 32px;
+        padding: 16px;
+        width: 100%;
+        max-width: 343px;
+        max-height: 243px;
+    }
 
     .cmp-container {
         display: flex;
         flex-direction: column;
-        gap: 29px;
+        gap: 24px;
+
+        @include mobile {
+            gap: 32px;
+        }
 
         .title {
             .cmp-title {
@@ -403,8 +547,8 @@
                 line-height: 35px;
 
                 @include mobile {
-                    font-size: rem(23px);
-                    line-height: 26px;
+                    font-size: rem(24px);
+                    line-height: 25.92px;
                 }
             }
         }
@@ -422,8 +566,8 @@
                     height: 40px;
 
                     &::before {
-                        content: url("/content/dam/ifliwebsite/icons/arrow-right-circle-icons1.svg");
-                        opacity: unset;
+                        content: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png");
+                        opacity: 1;
                         display: block;
                         height: 40px;
                         width: 40px;
@@ -431,36 +575,39 @@
                     }
                 }
 
-                .slick-next.slick-disabled::before {
-                    opacity: unset;
+                .slick-prev.slick-disabled:before {
+                    opacity: 0.25;
                 }
 
+                .slick-next.slick-disabled:before {
+                    cursor: auto;
+                    opacity: 0.25;
+                }
 
                 .slick-prev {
-                    left: 89%;
+                    left: 90.4%;
                     position: absolute;
                     top: -47px;
                     width: 40px;
                     height: 40px;
 
                     &::before {
-                        content: url("/content/dam/ifliwebsite/icons/left-arrow-bluebtn.svg");
-                        opacity: unset;
+                        content: url("/content/dam/ifliwebsite/icons/left-arrow-btn.png");
+                        opacity: 1;
                         display: block;
                         height: 40px;
                         width: 40px;
                     }
                 }
 
-                .slick-prev.slick-disabled::before {
-                    opacity: unset;
-                }
                 .slick-dots {
                     li {
                         border-radius: 50%;
                         height: 8px;
                         width: 8px;
-                        background: #F1F3FC;
+                        background: #FFFFFF;
+                        margin-right: 16px;
+
                         &.slick-active {
                             background: #F26E10;
                             height: 10px;
@@ -470,15 +617,24 @@
 
                 }
 
+                .slick-list.draggable {
+                    margin-right: -9px;
+                }
+
                 .slick-list {
                     .slick-track {
                         width: 100%;
                         display: flex;
                         position: relative;
-                        gap: 24px;
+
                         @include mobile {
-                            gap: 8px;
+                            margin-bottom: 24px;
                         }
+
+                        .slick-slide {
+                            margin-right: 8px;
+                        }
+
 
                         .teaser {
                             .cmp-teaser {
@@ -512,6 +668,16 @@
                                         img {
                                             max-width: 282px;
                                             max-height: 282px;
+                                            width: 100%;
+                                            height: 100%;
+
+                                            @include mobile {
+                                                min-width: 71.75px;
+                                                min-height: 73.51px;
+
+                                            }
+
+
                                         }
                                     }
                                 }

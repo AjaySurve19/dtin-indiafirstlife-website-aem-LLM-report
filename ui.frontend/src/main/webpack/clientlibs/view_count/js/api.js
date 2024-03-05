@@ -17,6 +17,8 @@ function callcountapi(){
             document.querySelectorAll(".podcast-info .info-list")[2].innerHTML = "• " + views + " Views";
         } else if (document.querySelectorAll(".custom-blog-banner .list-wrapper .listofli").length > 0) {
             document.querySelectorAll(".custom-blog-banner .list-wrapper .listofli")[2].innerHTML = "• " + views + " Views";
+        }else if (document.querySelector(".treasure-content-container .viewcounts .author-name")!=null) {
+            document.querySelector(".treasure-content-container .viewcounts .author-name").innerHTML =  views + " Views";
         }
     })
 }

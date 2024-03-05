@@ -5,14 +5,29 @@
 .treaure-collect-banner {
     .cmp-container {
         .teaser-with-picture-tag {
+            margin: 16px 0px;
+
+            @include mobile {
+                margin: 24px 0px;
+            }
+
             .cmp-teaser {
                 display: flex;
                 flex-direction: column-reverse;
                 gap: 32px;
                 margin-bottom: 40px;
 
+                @include mobile {
+                    margin-bottom: 24px;
+                }
+
                 .cmp-teaser__picture-wrap {
                     width: 100%;
+                    margin-bottom: 24px;
+
+                    @include mobile {
+                        margin-bottom: 0;
+                    }
 
                     .cmp-teaser__picture {
                         img {
@@ -26,13 +41,18 @@
                 .cmp-teaser__content {
                     display: flex;
                     flex-direction: column;
-                    gap: 24px;
 
                     .cmp-teaser__title {
                         font-family: $gotham-pro;
                         font-size: rem(32px);
                         font-weight: map-get($font-weights, medium);
-                        line-height: 35px;
+                        line-height: 34.56px;
+                        margin-bottom: 24px;
+
+                        @include mobile {
+                            font-size: rem(28px);
+                            line-height: 30px;
+                        }
                     }
 
                     .cmp-teaser__description {
@@ -40,6 +60,36 @@
                         font-size: rem(18px);
                         font-weight: map-get($font-weights, regular);
                         line-height: 24px;
+                        margin-bottom: 16px;
+
+                        @include mobile {
+                            margin-bottom: 0;
+                            font-size: 14px;
+                            line-height: 20.72px;
+                        }
+
+                        .cmp-teaser__action-link {
+                            @include mobile {
+                                display: inline-block;
+                                color: #19417A;
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, medium);
+                                // line-height: 116%;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .mobile_teaser_read_more {
+            .cmp-teaser {
+                .cmp-teaser__content {
+                    .cmp-teaser__action-container {
+                        display: none;
+                        @include mobile {
+                            display: block;
+                        }
                     }
                 }
             }
@@ -55,8 +105,11 @@
             .cmp-teaser {
                 display: flex;
                 gap: 24px;
+                padding: 16px 0px;
 
                 @include mobile {
+                    gap: 32px;
+                    padding: 24px 0px;
                     flex-direction: column-reverse;
                 }
 
@@ -68,8 +121,11 @@
                     gap: 35px;
                     justify-content: center;
                     display: flex;
+
                     @include mobile {
                         width: 100%;
+                        padding: 0px;
+                        gap: 24px;
                     }
 
                     .cmp-teaser__title {
@@ -78,6 +134,12 @@
                         font-weight: map-get($font-weights, medium);
                         line-height: 78px;
                         color: #221F20;
+                        width: 100%;
+
+                        @include mobile {
+                            font-size: rem(28px);
+                            line-height: 30px;
+                        }
                     }
 
                     .cmp-teaser__description {
@@ -89,15 +151,22 @@
                         text-align: left;
                         color: #221F20;
 
+                        @include mobile {
+                            font-size: rem(14px);
+                            line-height: 20.72px;
+                        }
+
                     }
 
                 }
 
                 .cmp-teaser__picture-wrap {
                     width: 55.7%;
+
                     @include mobile {
                         width: 100%;
                     }
+
                     picture {
                         width: 100%;
                         height: 100%;
@@ -120,10 +189,16 @@
 
 
 
+
+
 .treasure-authored {
     .cmp-container {
         border-radius: 24px;
         margin: 24px 0px;
+        @include mobile {
+            margin-bottom: 24px;
+            margin-top: 16px;
+        }
 
         .teaser {
             .cmp-teaser {
@@ -134,9 +209,16 @@
 
                 @include mobile {
                     flex-direction: column;
+                    gap: 0;
                 }
 
                 .cmp-teaser__content {
+                    flex: auto;
+
+                    @include mobile {
+                        flex: unset;
+                    }
+
                     .cmp-teaser__title {
                         font-family: $gotham-pro;
                         font-size: rem(12px);
@@ -158,6 +240,10 @@
                         letter-spacing: -0.10000000149011612px;
                         text-align: left;
                         color: #615D5F;
+
+                        @include mobile {
+                            margin-bottom: 24px;
+                        }
                     }
                 }
 
