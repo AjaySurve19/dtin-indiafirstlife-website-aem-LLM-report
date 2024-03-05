@@ -13,10 +13,24 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
-    $('.trackapplicationstatus').addClass('dsp-none');
-
+    // $('.trackapplicationstatus').addClass('dsp-none');
     $('.track-now-btn').on('click', function () {
-        $(this).parents('.applidata-lists').next().toggleClass('dsp-none')
-    })
+        var parentElement = $(this).closest('.applidata-lists').next();
+        parentElement.toggleClass('dsp-none');
+        $(this).parents('.policy-app-status').find('.applino-data').eq(0).css('background-color', '#FFEFE4');
+        $(this).parents('.policy-app-status').find('.track-now-btn').eq(0).css('background-color', '#FFEFE4');
+
+        $(this).parents('.policy-app-status').find('.applidata-lists').eq(0).css({
+            'background-color': '#FFEFE4',
+            'padding-bottom': '0'
+        });
+        
+
+
+
+
+    });
+    
+    
 });
 
