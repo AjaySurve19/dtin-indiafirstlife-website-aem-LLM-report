@@ -2,6 +2,9 @@
 
 <div class="surrender-otp-popup" id="popup">
     <div class="otp-popup form-popup">
+        <div class="close-pop">
+            <img class="close-btn" id="closePopupBtn" src="/content/dam/ifliwebsite/icons/discard-black.svg" alt="closebtn">
+        </div>
         <div class="mobile-wrap dsp-none"><span></span></div>
         <div class="otp-heading">
             <h6>${properties.verifyotp}</h6>
@@ -11,7 +14,7 @@
             <div class="otp-validation">
                 <p>${properties.enterotp}</p>
                 <div class="otp-input-wrapper input_wrapper" data-validation="otpValidation">
-                    <input type="text" class="otp-inputs" maxlength="1">
+                    <input type="text" class="otp-inputs" maxlength="1" id="otpfirstfield">
                     <input type="text" class="otp-inputs" maxlength="1">
                     <input type="text" class="otp-inputs" maxlength="1">
                     <input type="text" class="otp-inputs" maxlength="1">

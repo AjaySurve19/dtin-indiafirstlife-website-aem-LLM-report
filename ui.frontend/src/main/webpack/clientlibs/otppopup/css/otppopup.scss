@@ -4,6 +4,8 @@
 @import '../../common/common-style/css/color';
 
 
+
+
 .surrender-otp-popup {
     display: none;
 }
@@ -27,9 +29,32 @@
 
         @include mobile {
             left: 0;
-            bottom: 66px;
+            bottom: 0;
             top: initial;
             transform: initial;
+        }
+    }
+
+    .close-pop {
+        // display: flex;
+        // align-items: flex-end;
+        width: 100%;
+        text-align: right;
+
+        // @include mobile {
+        //     width: 100%;
+        //     justify-content: flex-end;
+        // }
+
+        .close-btn {
+            text-align: right;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+
+            @include mobile{
+                display: none;
+            }
         }
     }
 
@@ -192,6 +217,7 @@
                         font-weight: map-get($font-weights, medium);
                         line-height: 16.24px;
                         letter-spacing: -0.2px;
+                        cursor: pointer;
 
                         @include mobile {
                             color: var(--Grays-Black, #221F20);
@@ -377,7 +403,7 @@
 
         @include mobile {
             left: 0;
-            bottom: 66px;
+            bottom: 0;
             top: initial;
             transform: initial;
         }
@@ -430,5 +456,3 @@
         }
     }
 }
-
-// surrender-reg-popup2-css-end

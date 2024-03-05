@@ -3,6 +3,7 @@ import {callTokenizationLoanAgainstPolicyApi} from './api'
 
 document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
+    dobCalenderInitialization();
     showHideDetailsOfForm();
 
   });
@@ -49,7 +50,105 @@ function crossIconFunctionalityEvents(){
   
   }
 
+/* DOB calender Initialization */
+function dobCalenderInitialization() {
+    var currentDate = new Date();
+    if (document.querySelector("#cal-inp")) {
+      var airDatepicker = new AirDatepicker("#cal-inp", {
+        position: function ({ $datepicker, $target, $pointer, done }) {
+          let popper = Popper.createPopper($target, $datepicker, {
+            placement: "bottom",
+            modifiers: [
+              {
+                name: "flip",
+                options: {
+                  padding: {
+                    top: 10,
+                  },
+                  "z-index": 200,
+                },
+              },
+              {
+                name: "offset",
+                options: {
+                  offset: [0, 10],
+                },
+              },
+              {
+                name: "arrow",
+                options: {
+                  element: $pointer,
+                },
+              },
+            ],
+          });
+  
+          return function completeHide() {
+            popper.destroy();
+            done();
+          };
+        },
+        onSelect: function ({ date, formattedDate, datepicker }) {
+          var calendarInput = document.querySelector(".calender-wrapper input");
+          if (calendarInput.classList.contains("error-active")) {
+            calendarInput.classList.remove("error-active");
+            document.querySelector(".calender-wrapper span").innerHTML = "";
+          }
+        },
+        autoClose: true,
+         /* buttons: ['today', 'clear'], */
+        locale: {
+          days: [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+          ],
+          daysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+          daysMin: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+          months: [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December",
+          ],
+          monthsShort: [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec",
+          ],
+          dateFormat: "dd/MM/yyyy",
+          timeFormat: "hh:mm aa",
+          firstDay: 0,
+        },
+        maxDate: currentDate,
+      });
+  
+      airDatepicker.init();
+    }
+  }
 
+// to show and hide the form details on click of login Button and cancel button 
  function showHideDetailsOfForm() {
     let logInBtn = document.querySelector(".login-buttn");
     let formDetails = document.querySelector(".loan-policy-data-cont");
@@ -60,11 +159,8 @@ function crossIconFunctionalityEvents(){
         var form = $(".left_side_inputs");
         var formvaldation = isFormValid(form);
         if(formvaldation){
-
-            callTokenizationLoanAgainstPolicyApi();
             
-
-              
+            callTokenizationLoanAgainstPolicyApi();
         }
     });
     cancelBtn.addEventListener('click',function(){

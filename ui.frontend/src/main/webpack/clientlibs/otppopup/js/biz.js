@@ -1,8 +1,9 @@
+
 var customerDetailsRequest = {};
 /* getcustomerdetails request Start */
 export function generateGetCustomerDetailsRequest() {
     customerDetailsRequest = {};
-    var inputFieldsWithDataAttributes = document.querySelectorAll('.surrender-form [data-key]');
+    var inputFieldsWithDataAttributes = document.querySelectorAll('.loan-policy-data-form [data-key]');
 
     inputFieldsWithDataAttributes.forEach(function (input) {
         if (!input.classList.contains('dsp-none')) {
@@ -49,7 +50,7 @@ function changeDobFormate(dob) {
 
 export function toGenerateOtpRequest(){
     var generateOtpRequest = {};
-    var MobileNo = document.querySelector('.surrender-form [data-key=MobileNo]').value;
+    var MobileNo = document.querySelector('.loan-policy-data-form [data-key=MobileNo]').value;
     generateOtpRequest = {
         "ESBOTP":{
             "generateOTP":{
@@ -67,7 +68,7 @@ export function toGenerateOtpRequest(){
 
 export function toGenerateValidateOtpRequest() {
     let otpValue = '';
-    var MobileNo = document.querySelector('.surrender-form [data-key=MobileNo]').value;
+    var MobileNo = document.querySelector('.loan-policy-data-form [data-key=MobileNo]').value;
     document.querySelectorAll('.otp-input-wrapper input').forEach(function (eachDigitInput) {
         otpValue += eachDigitInput.value;
     });

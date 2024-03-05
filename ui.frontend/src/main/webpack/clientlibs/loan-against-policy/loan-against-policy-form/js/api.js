@@ -1,5 +1,6 @@
 // import { generateUnclaimAmountRequest } from './biz';
 
+
 /* Token unclaim Amount API Call Start */
 export function callTokenizationLoanAgainstPolicyApi() {
     
@@ -26,7 +27,7 @@ export function callLoanAgainstPolicyApi(access_token) {
     let formDetails = document.querySelector(".loan-policy-data-cont");
     let formWithLoginButton =document.querySelector(".loan-against-policy-cont");
 
-   
+    
     var requestData ={
             "dob": changeDobFormate(document.querySelector('.calender-input').value),
             "policyNumber": document.querySelector('.policynm').value,
@@ -48,6 +49,7 @@ export function callLoanAgainstPolicyApi(access_token) {
                 var response = resp.responseJson.getPolicySummaryResponse;
                 console.log(response);
 
+                document.querySelector(".mobileNumber").value =resp.responseJson.clientDetailsResponse[0].mobileNumber;
                 document.getElementById("policyNumb").textContent = resp.responseJson.getPolicySummaryResponse[0].policyNumber;
                 document.querySelectorAll(".policyHolderName").forEach(function(element) {
                     var clientDetails = resp.responseJson.clientDetailsResponse[0];
