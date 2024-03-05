@@ -1,4 +1,5 @@
-import { renderdropdown,individualfundDetails} from "./render";
+import { renderdropdown, individualfundDetails } from "./render";
+import { funddropdown } from "./fundfactsheet";
 var fundetails = null;
 /**Graphql  api to fetch the Data from fundPerformance content Fragment*/
 export function fundsapiquery(event,dropitem) { 
@@ -25,7 +26,10 @@ export function fundsapiquery(event,dropitem) {
                 fundsize,
                 fundmanager,
                 benchmark,
-                highPerforming
+                highPerforming,
+                asOfDate,
+                numberOfYearsRetur,
+                returnsPercentage
               }
             }
           }
@@ -56,4 +60,16 @@ export function dropdownitems(response) {
             }
         });
     });
+}
+
+export function fundfactsheetsapi(fundname){ 
+    var fundfact = document.querySelector(".ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet").getAttribute("data-fundfactpdf");
+    callGetAPI(apiConfig.apipdfDetail + "?path=" +fundfact+"/"+fundname.toLowerCase(), {}).then(function (resp) {
+        if (document.querySelectorAll(".ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet .input_wrapper[data-dropdown-key]").length != 0) {
+            funddropdown(resp); 
+        } 
+    }).catch(function (err) {
+        reject(err)
+    })
+
 }

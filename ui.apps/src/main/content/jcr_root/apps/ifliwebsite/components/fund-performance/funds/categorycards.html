@@ -11,11 +11,10 @@
                         <div class="fund-cards ${groupitems.getObjectList[keyName].size >  3 ? 'fundslick' :''} ">
                             <!-- fund-cards - for cards , fundslick - this class intializes the carousel-->
                             <sly data-sly-list.fundetails="${groupitems.getObjectList[keyName]}">
-                                <div class="cards" data-productname="${fundetails.productuin}" data-fundcode="${fundetails.fundcode}" data-fundname="${fundetails.fundname}" data-asset="${fundetails.assetallocation}" data-sfin="${fundetails.sfinnumber}">
+                                <div class="cards" data-productname="${fundetails.productuin}" data-fundType="${fundetails.fundcategorization}" data-fundcode="${fundetails.fundcode}" data-fundname="${fundetails.fundname}" data-asset="${fundetails.assetallocation}" data-sfin="${fundetails.sfinnumber}">
                                     <div class="cards-wrap">
                                         <div class="card-title">
-                                            <p  data-sly-test="${fundetails.productname}">${fundetails.productname}</p>
-                                            <span data-sly-test="${fundetails.fundname}">${fundetails.fundname} fund</span>
+                                            <p data-sly-test="${fundetails.fundname}">${fundetails.fundname} fund</p>
                                             <span data-sly-test="${fundetails.sfinnumber}">(SFIN:${fundetails.sfinnumber})</span>
                                         </div>
                                         <div class="risklevel">
@@ -29,8 +28,8 @@
                                                         <p>Inception Date</p>
                                                         <span>${fundetails.inceptiondate}</span>
                                                     </li>
-                                                    <li>
-                                                        <p>As of Date</p><span>12 Dec 2023</span>
+                                                    <li data-sly-test="${fundetails.asOfDate}">
+                                                        <p>As of Date</p><span>${fundetails.asOfDate}</span>
                                                     </li>
                                                     <li data-sly-test="${fundetails.fundnav}">
                                                         <p>NAV</p><span>${fundetails.fundnav}</span>
@@ -43,7 +42,7 @@
                                                     </li>
                                                     <li data-checkreturns="returns">
                                                         <div>
-                                                            <p>5 Years Returns</p><span>5.2%</span>
+                                                            <p>${fundetails.numberOfYearsRetur} Returns</p><span>${fundetails.returnsPercentage}</span>
                                                         </div>
                                                     </li>
                                                 </ul>
