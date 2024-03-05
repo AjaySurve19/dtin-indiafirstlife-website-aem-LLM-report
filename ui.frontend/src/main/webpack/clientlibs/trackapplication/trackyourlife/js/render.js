@@ -4,7 +4,7 @@ export function renderMyApplication(applicationObj) {
     let policyDetails = applicationObj?.policyDetails;
 
     policyDetails.forEach(function (policyDetailEle) {
-        $('.policy-app-status') += generateApplicationHTML(policyDetailEle);
+        $('.policy-app-status').append(generateApplicationHTML(policyDetailEle));
     })
 
 }
