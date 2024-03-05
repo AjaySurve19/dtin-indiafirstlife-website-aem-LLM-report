@@ -1,5 +1,6 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { callGetApplicationApi, callTokenizationGetEmailMobileApi, callGetEmailMobileApi } from "./api";
+import { getApplicationResp } from "./biz";
 
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -175,7 +176,9 @@ $(".log-in-btn").click(function (event) {
             callGetApplicationApi().then(function (res) {
                 console.log(res);
                 let applicationResData = res?.getPolicyDetailsResponse;
-                console.log(applicationResData);
+                getApplicationResp(applicationResData)
+
+                // console.log(applicationResData);
             }).catch(function (error) {
                 console.error(error);
             })
@@ -187,6 +190,8 @@ $(".log-in-btn").click(function (event) {
 
                 callGetEmailMobileApi(access_token, 'email').then(function (res) {
                     console.log(res);
+                    getApplicationResp(res);
+
                 }).catch(function (error) {
                     console.error(error);
                 })

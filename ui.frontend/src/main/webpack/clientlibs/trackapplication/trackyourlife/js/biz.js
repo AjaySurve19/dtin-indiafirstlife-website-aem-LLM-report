@@ -1,3 +1,5 @@
+import { renderMyApplication } from "./render";
+
 export function generateApplicationRequest() {
 
     let applicationInputVal = $('.appNo-wrap input:visible').val();
@@ -37,4 +39,10 @@ export function generateEmailMobileRequest(identifier) {
 
 
     return emailMobileReqObj;
+}
+
+export function getApplicationResp(applicationObj) {
+
+    renderMyApplication(applicationObj);
+
 }

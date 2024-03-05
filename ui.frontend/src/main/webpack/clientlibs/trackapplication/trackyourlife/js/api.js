@@ -41,7 +41,7 @@ export function callGetApplicationApi() {
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
-                var response = resp.responseJson.response;
+                var response = resp.responseJson;
                 resolve(response);
             } else {
                 reject(resp.responseJson.errorMessage);
@@ -68,7 +68,7 @@ export function callGetEmailMobileApi(access_token, identifier) {
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
-                var response = resp.responseJson.response;
+                var response = resp.responseJson;
                 resolve(response);
             } else {
                 reject(resp.responseJson.errorMessage);
