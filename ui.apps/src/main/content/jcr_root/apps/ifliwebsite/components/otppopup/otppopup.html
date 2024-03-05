@@ -1,0 +1,53 @@
+<!-- surrender-otp-popup-html-start -->
+
+<div class="surrender-otp-popup" id="popup">
+    <div class="otp-popup form-popup">
+        <div class="close-pop">
+            <img class="close-btn" id="closePopupBtn" src="/content/dam/ifliwebsite/icons/discard-black.svg" alt="closebtn">
+        </div>
+        <div class="mobile-wrap dsp-none"><span></span></div>
+        <div class="otp-heading">
+            <h6>${properties.verifyotp}</h6>
+            <p>${properties.textdigit}<span class="otp-mobile-number">+91 98802 15501</span></p>
+        </div>
+        <div class="sur-frm-wrps">
+            <div class="otp-validation">
+                <p>${properties.enterotp}</p>
+                <div class="otp-input-wrapper input_wrapper" data-validation="otpValidation">
+                    <input type="text" class="otp-inputs" maxlength="1" id="otpfirstfield">
+                    <input type="text" class="otp-inputs" maxlength="1">
+                    <input type="text" class="otp-inputs" maxlength="1">
+                    <input type="text" class="otp-inputs" maxlength="1">
+                    <input type="text" class="otp-inputs" maxlength="1">
+                    <input type="text" class="otp-inputs" maxlength="1">
+                </div>
+                <span class="error-txt error-pop api-error"></span>
+                <div class="error-pop-mob">Did not receive OTP? <a class="resend-otp" href="#">Resend</a></div>
+            </div>
+            <div class="otp-btn">
+                <button class=" cancel-btn dsp-none">${properties.cancelbtn}</button>
+                <button class="verify-btn " id="openPopupBtn">${properties.verifyotpbtn}</button>
+                <!-- <button class="verify-btn" id="verify-otp-btn">Verify OPT</button> -->
+
+            </div>
+            <p class="face-issues">${properties.faceingissue}<a href="${properties.clicklink}">${properties.clickhere}</a></p>
+        </div>
+    </div>
+</div>
+
+<div class="thnku-popup" id="popupreg">
+    <div class="Succes-popup reg-Succes">
+        <div class="close-pop">
+            <img class="close-btn" id="closePopupBtn" src="${properties.thnkupopimg}"
+                alt="closebtn">
+        </div>
+        <div class="regist-text">
+            <h5>${properties.registrationsuccess}</h5>
+            <p>${properties.registrationappli}<span>${properties.registrationNum}</span></p>
+            <p>${properties.applictiontext}</p>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="download-surrender-pdf" value="${properties.downloadSurrenderPdf}">
+<!-- surrender-otp-popup-html-end   -->

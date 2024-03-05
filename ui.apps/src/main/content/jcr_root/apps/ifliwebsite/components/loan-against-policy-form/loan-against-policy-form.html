@@ -11,10 +11,11 @@
                 <div class="left_side_inputs">
                     <div class="left_side_inputs_wrap">
                         <div class="input_wrapper">
-                            <label class="input_label" for="">${properties.policynumb}</label>
+                            <label class="input_label" for="input-policy-numb">${properties.policynumb}</label>
                             <div class="input-field-wrapper"> 
-                                <input type="text" class=" input-field policynm" placeholder="${properties.placeholdpolicyno}"  >
+                                <input id="input-policy-numb" type="text" class=" input-field policynm" data-validation="policyNumber" placeholder="${properties.placeholdpolicyno}"  >
                                 <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place cross-icon">
+                                <span class="error-txt d-block"></span>
                             </div>
                         </div>
                     </div>
@@ -24,7 +25,8 @@
                             <div class="calender-wrapper">
                                 <input class="calender-input" id="cal-inp" type="text" placeholder="${properties.placeholddob}"
                                     data-validation="notEmpty" data-key="dob" readonly="">
-                            </div>
+                                <span class="error-txt d-block"></span>
+                          </div>
                         </div>
                     </div>
                     <button class="login-buttn"><Span>${properties.loginbtn}</Span></button>

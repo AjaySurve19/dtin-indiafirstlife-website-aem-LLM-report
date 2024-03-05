@@ -123,7 +123,7 @@ const aboutUsComponent = {
   whyChooseComponent: SOURCE_ROOT + '/clientlibs/aboutUs/whyChooseComponent/main.ts',
   iconWithText: SOURCE_ROOT + '/clientlibs/aboutUs/iconWithText/main.ts',
   halfImageHalfContent : SOURCE_ROOT + '/clientlibs/aboutUs/halfImageHalfContent/main.ts',
-  
+  otppopup: SOURCE_ROOT+ '/clientlibs/otppopup/main.ts',
 }
 
 const podcastComponent = {
@@ -141,7 +141,8 @@ const blogdetailscomponent = {
 }
 const trackapplication = {
   trackyourlife: SOURCE_ROOT + '/clientlibs/trackapplication/trackyourlife/main.ts',
-  trackapplicationstatus: SOURCE_ROOT + '/clientlibs/trackapplication/trackapplicatonstatus/main.ts'
+  trackapplicationstatus: SOURCE_ROOT + '/clientlibs/trackapplication/trackapplicatonstatus/main.ts',
+  uploaddocuments: SOURCE_ROOT + '/clientlibs/trackapplication/uploaddocuments/main.ts',
 
  
                                    

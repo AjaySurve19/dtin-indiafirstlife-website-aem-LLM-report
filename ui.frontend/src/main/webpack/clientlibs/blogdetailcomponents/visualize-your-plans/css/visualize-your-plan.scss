@@ -59,6 +59,13 @@
                     justify-content: flex-start;
                     align-items: flex-start;
                     gap: 24px;
+                    overflow-x: scroll;
+                    flex-wrap: nowrap;
+                    padding-right: 5px;
+                    &::-webkit-scrollbar{
+                        display: none;
+                    }
+
 
                     .cmp-tabs__tab {
                         color: var(--Grays-Black, #221F20);
@@ -68,6 +75,8 @@
                         line-height: 24px;
                         padding: 0;
                         padding-bottom: 8px;
+                        min-width: max-content;
+                        width: auto;
 
                     }
 
