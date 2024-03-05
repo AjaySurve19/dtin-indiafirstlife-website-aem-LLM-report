@@ -22,7 +22,9 @@
             "getUnclaimAmount":"https://uatgcpapi.indiafirstlife.com/website_data/unclaimAmount",
             "surrenderFormDownload": "https://uatgcpapi.indiafirstlife.com/oms_generatereport/",
             "treasurecontent":"/content/ifliwebsite/in/treasurecontent.json",
-            "blogs":"/content/ifliwebsite/in/blogs.json"
+            "blogs":"/content/ifliwebsite/in/blogs.json",
+            "applicationNo":"https://uatgcpapi.indiafirstlife.com/api_getpolicydetails_idh/",
+            "emailMobile":"https://uatgcpapi.indiafirstlife.com/getcustomerdetails/",
         }
         return {
             apiConfig: apiConfig,
