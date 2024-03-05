@@ -29,7 +29,7 @@ export function generateEmailMobileRequest(identifier) {
     } else {
         emailMobileReqObj = {
             "dob": dobInputVal,
-            "email": EmailId,
+            "EmailId": EmailId,
             "policySummary": "yes"
         }
     }

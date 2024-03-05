@@ -182,10 +182,10 @@ $(".log-in-btn").click(function (event) {
 
         } else if ($('[data-tab="emailTab"]:visible').length > 0) {
 
-            callTokenizationGetEmailMobileApi('email').then(function (access_token) {
+            callTokenizationGetEmailMobileApi().then(function (access_token) {
                 console.log(access_token);
 
-                callGetEmailMobileApi(access_token).then(function (res) {
+                callGetEmailMobileApi(access_token, 'email').then(function (res) {
                     console.log(res);
                 }).catch(function (error) {
                     console.error(error);
@@ -196,10 +196,10 @@ $(".log-in-btn").click(function (event) {
 
         } else if ($('[data-tab="mobileTab"]:visible').length > 0) {
 
-            callTokenizationGetEmailMobileApi('mobile').then(function (access_token) {
+            callTokenizationGetEmailMobileApi().then(function (access_token) {
                 console.log(access_token);
 
-                callGetEmailMobileApi(access_token).then(function (res) {
+                callGetEmailMobileApi(access_token, 'mobile').then(function (res) {
                     console.log(res);
                 }).catch(function (error) {
                     console.error(error);
