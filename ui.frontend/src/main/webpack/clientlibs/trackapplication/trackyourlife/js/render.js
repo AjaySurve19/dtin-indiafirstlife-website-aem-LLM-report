@@ -4,7 +4,7 @@ export function renderMyApplication(applicationObj) {
     let policyDetails = applicationObj?.policyDetails;
 
     policyDetails.forEach(function (policyDetailEle) {
-        $('.policy-app-status') += generateApplicationHTML(policyDetailEle);
+        $('.policy-app-status').append(generateApplicationHTML(policyDetailEle));
     })
 
 }
@@ -17,9 +17,9 @@ function generateApplicationHTML(data) {
     var myApplicationHTML = '<div class="applino-data">' +
         '            <ul class="applidata-lists">' +
         '                <li class="applidata-srno">1</li>' +
-        '                <li class="applidata-no">8943028</li>' +
+        '                <li class="applidata-no">' + data.ApplicationNumber + '</li>' +
         '                <li class="applidata-data-time">23/11/2023 <span class="applidata-time">10:10 AM</span></li>' +
-        '                <li class="product-selected-data">IndiaFirst Life Radiance Smart Invest Plan</li>' +
+        '                <li class="product-selected-data">' + data.ProductName + '</li>' +
         '                <li class="applistatus">' +
         '                    <div class="rejectedwrapper">' +
         '                        <img src="/content/dam/ifliwebsite/track-application/rejected-status.svg" alt="" class="rejected-img">' +
