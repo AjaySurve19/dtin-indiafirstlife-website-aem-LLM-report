@@ -122,7 +122,7 @@ const aboutUsComponent = {
   whyChooseComponent: SOURCE_ROOT + '/clientlibs/aboutUs/whyChooseComponent/main.ts',
   iconWithText: SOURCE_ROOT + '/clientlibs/aboutUs/iconWithText/main.ts',
   halfImageHalfContent : SOURCE_ROOT + '/clientlibs/aboutUs/halfImageHalfContent/main.ts',
-  
+  otppopup: SOURCE_ROOT+ '/clientlibs/otppopup/main.ts',
 }
 
 const podcastComponent = {

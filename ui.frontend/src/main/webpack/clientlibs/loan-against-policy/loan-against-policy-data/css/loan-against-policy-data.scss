@@ -4,6 +4,7 @@
 
 
 .loan-policy-data-cont{
+  display: none;
   .cmp-container{
     .loan-against-policy-data{
       .loan-policy-data{
@@ -71,7 +72,7 @@
                   position: relative;
                   z-index: 1;   
               }
-              span{
+              p{
                 font-weight: map-get($font-weights, medium);
               }
             }
@@ -117,6 +118,9 @@
                 margin-top: 12px;
                 margin-bottom: 8px;
               } 
+            }
+            .hideinUI{
+              display: none;
             }
           }
 

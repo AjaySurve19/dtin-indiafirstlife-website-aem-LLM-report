@@ -9,47 +9,50 @@
         <div class="input_wrapper">
             <label class="input_label" for="">Your Policy Number</label>
             <div class="input-field-wrapper input-gray-background"> 
-                <input type="text" class=" input-field  policynm" placeholder="" readonly><span>00023145</span></input>
+                <input type="text"  class=" input-field  policynm" placeholder="" ><p id="policyNumb"></p></input>
             </div>
         </div>
 
         <div class="loan-policy-form-data">
             <div class="loan-policy-card">
                 <label for="">Policy Holder</label>
-                <p>John Doe</p>
+                <p class="policyHolderName"></p>
+            </div>
+            <div class="hideinUI">
+                <p class="mobileNumber" data-key="MobileNo"></p>
             </div>
             <div class="loan-policy-card">
                 <label for="">Policy Status</label>
-                <p>Inforce </p>
+                <p id="policyStat"></p>
             </div>
             <div class="loan-policy-card">
                 <label for="">Policy Issue Date</label>
-                <p>13 Oct 2023</p>
+                <p id="policyIssueDate">13 Oct 2023</p>
             </div>
             <div class="loan-policy-card">
                 <label for="">Policy Term</label>
-                <p>20 Yrs</p>
+                <p id="policyTerm"></p>
             </div>
             <div class="loan-policy-card">
                 <label for="">Policy Payment Term</label>
-                <p>20 Yrs</p>
+                <p id="policyPaymentTerm">20 Yrs</p>
             </div>
             <div class="loan-policy-card">
                 <label for="">Eligible Loan Amount</label>
-                <p>₹ 25, 000</p>
+                <p>₹ <span id="eligibleLoanAmt"></span></p>
             </div>    
         </div>
 
         <div class="input_wrapper">
             <label class="input_label" for="">Required Loan Amount</label>
             <div class="input-field-wrapper "> 
-                <input type="text" class="input-field  policynm" placeholder="" readonly ><span>₹ 25, 000</span></input>
+                <input type="text" class="input-field " placeholder=""><p>₹ <span id="requiredLoanAmt"></span></p></input>
             </div>
         </div>
 
         <form action="" class="feedback-check" >
             <input type="checkbox" id="vehicle1" class="feeback-checkbox" name="vehicle1" value="">
-            <label for="feed" class="feedback-text">I <b>Rakesh Maurya</b>, confirm that I have requested for Loan Against Policy, I have read the <b>Terms and Conditions</b> and agree by the same</label><br>
+            <label for="feed" class="feedback-text">I <b><span class="policyHolderName"></span></b>, confirm that I have requested for Loan Against Policy, I have read the <b>Terms and Conditions</b> and agree by the same</label><br>
         </form>
 
         <div class="loan-policy-buttons">
