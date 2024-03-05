@@ -8,6 +8,7 @@
   flex-direction: column;
   row-gap: 40px;
   padding: 23px 0 46px 0;
+  width: 100%;
 
   @include mobile() {
     padding: 0;
