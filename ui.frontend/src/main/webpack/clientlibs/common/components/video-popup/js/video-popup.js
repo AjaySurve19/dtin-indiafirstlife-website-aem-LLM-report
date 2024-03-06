@@ -31,5 +31,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // Add onclick functionality for the button in JavaScript to close the popup
-    document.getElementById('close-popup').onclick = closePopup;
+    try {
+        document.getElementById('close-popup').onclick = closePopup;
+    } catch (error) {
+        console.log(error);
+    }
 });
