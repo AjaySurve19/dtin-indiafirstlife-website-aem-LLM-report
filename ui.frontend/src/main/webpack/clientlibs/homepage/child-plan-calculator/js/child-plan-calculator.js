@@ -86,98 +86,29 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
-// popups-js-end
+// yes-no-tab-js-start
 
-//  // Function to open the specified tab
-//  function openTab(tabName) {
-//     const tabs = document.querySelectorAll('.tab');
-//     tabs.forEach(tab => {
-//         if (tab.id === tabName + 'Tab') {
-//             tab.classList.add('active');
-//         } else {
-//             tab.classList.remove('active');
-//         }
-//     });
+function handleChosenBtnClick(chosenBtnId) {
+  const chosenBtns = document.querySelectorAll(".chosenBtn");
+  chosenBtns.forEach((btn) => {
+    if (btn.id === chosenBtnId) {
+      btn.classList.add("active"); 
+    } else {
+      btn.classList.remove("active");
+    }
+  });
+}
+// yes-no-tab-js-end
 
-//     // Change the image of the active tab
-//     const activeTab = document.querySelector('#' + tabName + 'Tab');
-//     const img = activeTab.querySelector('img');
-//     switch (tabName) {
-//         case 'male':
-//             img.src = '/content/dam/ifliwebsite/icons/male-white.svg';
-//             break;
-//         case 'female':
-//             img.src = '/content/dam/ifliwebsite/icons/female-white.svg';
-//             break;
-//         case 'other':
-//             img.src = '/content/dam/ifliwebsite/icons/transgender-white.svg';
-//             break;
-//         default:
-//             break;
-//     }
-// }
-
-// // Event listener for tab clicks
-// document.addEventListener('DOMContentLoaded', function () {
-//     const tabButtons = document.querySelectorAll('.tab');
-//     tabButtons.forEach(tab => {
-//         tab.addEventListener('click', function () {
-//             openTab(tab.id.replace('Tab', ''));
-//         });
-//     });
-// });
-
-// // Function to open the specified tab
-// function openTab(tabName) {
-//     const tabs = document.querySelectorAll('.tab');
-//     tabs.forEach(tab => {
-//         if (tab.id === tabName + 'Tab') {
-//             tab.classList.add('active');
-//             // Change the image of the active tab
-//             const img = tab.querySelector('img');
-//             switch (tabName) {
-//                 case 'male':
-//                     img.src = '/content/dam/ifliwebsite/icons/male-white.svg';
-//                     break;
-//                 case 'female':
-//                     img.src = '/content/dam/ifliwebsite/icons/female-white.svg';
-//                     break;
-//                 case 'other':
-//                     img.src = '/content/dam/ifliwebsite/icons/transgender-white.svg';
-//                     break;
-//                 default:
-//                     break;
-//             }
-//         } else {
-//             tab.classList.remove('active');
-//             // Reset the image of the inactive tabs
-//             const img = tab.querySelector('img');
-//             switch (tab.id.replace('Tab', '')) {
-//                 case 'male':
-//                     img.src = '/content/dam/ifliwebsite/icons/male-grey.svg';
-//                     break;
-//                 case 'female':
-//                     img.src = '/content/dam/ifliwebsite/icons/female-grey.svg';
-//                     break;
-//                 case 'other':
-//                     img.src = '/content/dam/ifliwebsite/icons/other-grey.svg';
-//                     break;
-//                 default:
-//                     break;
-//             }
-//         }
-//     });
-// }
-
-// // Event listener for tab clicks
-// document.addEventListener('DOMContentLoaded', function () {
-//     const tabButtons = document.querySelectorAll('.tab');
-//     tabButtons.forEach(tab => {
-//         tab.addEventListener('click', function () {
-//             openTab(tab.id.replace('Tab', ''));
-//         });
-//     });
-// });
+// Add event listeners to chosen buttons
+document.addEventListener("DOMContentLoaded", function () {
+  const chosenBtns = document.querySelectorAll(".chosenBtn");
+  chosenBtns.forEach((btn) => {
+    btn.addEventListener("click", function () {
+      handleChosenBtnClick(btn.id);
+    });
+  });
+});
 
 // Function to open the specified tab
 function openTab(tabName) {
@@ -209,7 +140,7 @@ function openTab(tabName) {
           img.src = "/content/dam/ifliwebsite/icons/male-grey.svg";
           break;
         case "female":
-          img.src = "/content/dam/ifliwebsite/icons/female-grey.svg";
+          img.src = "/content/dam/ifliwebsite/icons/female-gery.svg";
           break;
         case "other":
           img.src = "/content/dam/ifliwebsite/icons/other-grey.svg";
@@ -221,15 +152,56 @@ function openTab(tabName) {
   });
 }
 
-// Set the active tab on page load
 document.addEventListener("DOMContentLoaded", function () {
-  openTab("male"); // Change 'male' to the desired default tab
+  openTab("male");
 });
 
-// Event listener for tab clicks
 const tabButtons = document.querySelectorAll(".tab");
 tabButtons.forEach((tab) => {
   tab.addEventListener("click", function () {
     openTab(tab.id.replace("Tab", ""));
+  });
+});
+
+// second-gender-form-start-js
+
+// Function to open the specified tab
+function openCustomTab(tabName) {
+  const customTabs = document.querySelectorAll(".custom-tab");
+  customTabs.forEach((customTab) => {
+    if (customTab.id === tabName + "CustomTab") {
+      customTab.classList.add("active");
+      const img = customTab.querySelector("img");
+      switch (tabName) {
+        case "male":
+          img.src = "/content/dam/ifliwebsite/icons/male-white.svg";
+          break;
+        case "female":
+          img.src = "/content/dam/ifliwebsite/icons/female-white.svg";
+          break;
+        case "other":
+          img.src = "/content/dam/ifliwebsite/icons/transgender-white.svg";
+          break;
+        default:
+          break;
+      }
+    } else {
+      customTab.classList.remove("active");
+      const img = customTab.querySelector("img");
+      const inactiveTabName = customTab.id.replace("CustomTab", "");
+      img.src = `/content/dam/ifliwebsite/icons/${inactiveTabName}-grey.svg`;
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  openCustomTab("male");
+});
+
+const customTabButtons = document.querySelectorAll(".custom-tab");
+customTabButtons.forEach((customTab) => {
+  customTab.addEventListener("click", function () {
+    const tabName = customTab.id.replace("CustomTab", "");
+    openCustomTab(tabName);
   });
 });

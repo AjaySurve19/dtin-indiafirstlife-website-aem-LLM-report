@@ -348,7 +348,8 @@
                                 border-radius: 8px;
                                 background: var(--Grays-White, #FFF);
 
-                                .tab {
+                                .tab,
+                                .chosenBtn {
                                     display: flex;
                                     padding: 8px;
                                     justify-content: center;
@@ -368,6 +369,10 @@
                                 }
 
                                 .tab.active {
+                                    background: var(--IFL-Dark-blue, #00427E);
+                                    color: white;
+                                }
+                                .chosenBtn.active {
                                     background: var(--IFL-Dark-blue, #00427E);
                                     color: white;
                                 }
