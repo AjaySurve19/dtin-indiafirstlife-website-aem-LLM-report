@@ -1,18 +1,61 @@
+import { callGetPolicyStatusApi } from "./api";
+
 export function renderMyApplication(applicationObj) {
     // console.log(applicationObj);
 
     let policyDetails = applicationObj?.policyDetails;
 
     policyDetails.forEach(function (policyDetailEle) {
-        $('.policy-app-status').append(generateApplicationHTML(policyDetailEle));
+
+        let applicationReqObj = {
+            "ESB_PolicyStatus_Req": {
+                "Application_No": policyDetailEle?.ApplicationNumber
+            }
+        }
+
+        callGetPolicyStatusApi(applicationReqObj).then(function (res) {
+
+            console.log(res);
+
+            res = {
+                "ESB_PolicyStatus_Resp": {
+                    "Status": "Inforce",
+                    "PolicyNumber": "10924423",
+                    "ContractStatus": "Contract Created Successfully."
+                }
+            }
+
+            let policyStatus = res?.ESB_PolicyStatus_Resp?.Status;
+
+            $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus));
+
+        }).catch(function (error) {
+
+            res = {
+                "ESB_PolicyStatus_Resp": {
+                    "Status": "Inforce",
+                    "PolicyNumber": "10924423",
+                    "ContractStatus": "Contract Created Successfully."
+                }
+            }
+
+            let policyStatus = res?.ESB_PolicyStatus_Resp?.Status;
+
+            $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus));
+
+            console.error(error);
+
+        })
+
     })
 
 }
 
 
-function generateApplicationHTML(data) {
+function generateApplicationHTML(data, policyStatus) {
 
     console.log(data);
+    console.log(policyStatus);
 
     var myApplicationHTML = '<div class="applino-data">' +
         '            <ul class="applidata-lists">' +
