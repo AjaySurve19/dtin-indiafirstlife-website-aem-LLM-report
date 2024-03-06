@@ -153,8 +153,12 @@ $(".log-in-btn").click(function (event) {
 
             callGetApplicationApi().then(function (res) {
                 console.log(res);
+
                 let applicationResData = res?.getPolicyDetailsResponse;
-                getApplicationResp(applicationResData)
+
+                localStorage.setItem('applicationRes', JSON.stringify(res));
+
+                getApplicationResp(applicationResData);
 
                 // console.log(applicationResData);
             }).catch(function (error) {
@@ -170,6 +174,8 @@ $(".log-in-btn").click(function (event) {
                     console.log(res);
                     getApplicationResp(res);
 
+                    localStorage.setItem('applicationRes', JSON.stringify(res));
+
                 }).catch(function (error) {
                     console.error(error);
                 })
@@ -184,6 +190,9 @@ $(".log-in-btn").click(function (event) {
 
                 callGetEmailMobileApi(access_token, 'mobile').then(function (res) {
                     console.log(res);
+
+                    localStorage.setItem('applicationRes', JSON.stringify(res));
+
                 }).catch(function (error) {
                     console.error(error);
                 })
