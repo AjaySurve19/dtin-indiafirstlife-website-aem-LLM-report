@@ -17,11 +17,17 @@
     align-items: center;
     background: rgba(0, 0, 0, 0.5);
     display: none;
+    
 
     &.center-upload {
         display: flex;
         align-items: center;
         justify-content: center;
+
+        @include mobile() {
+            // display: block;
+            overflow-y: scroll;
+        }
     }
 
 
@@ -33,9 +39,11 @@
         border-radius: 8px;
         background: white;
         opacity: unset;
-        @include mobile{
-            padding: 24px 16px;
-            
+
+        @include mobile {
+            padding: 24px 16px !important;
+            max-width: 91.5%;
+            width: 100%;
         }
 
 
@@ -71,7 +79,8 @@
                     display: flex;
                     justify-content: space-between;
                     gap: 8px;
-                    @include mobile{
+
+                    @include mobile {
                         flex-direction: column;
                         gap: 24px;
                     }
@@ -113,7 +122,8 @@
                             border-radius: 8px;
                             border: 1px solid var(--Grays-Gray-100, #DEDCDD);
                             background: var(--Grays-White, #FFF);
-                            @include mobile{
+
+                            @include mobile {
                                 height: 44px;
                                 max-width: unset;
                                 width: 100%;
@@ -139,7 +149,8 @@
                         gap: 8px;
                         justify-content: space-between;
                         flex-direction: column;
-                        @include mobile{
+
+                        @include mobile {
                             max-width: unset;
                             width: 100%;
                         }
@@ -246,6 +257,7 @@
                 border-top: 1px solid #D6DCF6;
                 display: flex;
                 justify-content: flex-end;
+
                 .sub-btn {
                     border-radius: 100px;
                     background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
@@ -259,7 +271,8 @@
                     font-weight: map-get($font-weights, medium);
                     line-height: 18.56px;
                     color: #ffffff;
-                    @include mobile{
+
+                    @include mobile {
                         max-width: unset;
                         width: 100%;
                     }
