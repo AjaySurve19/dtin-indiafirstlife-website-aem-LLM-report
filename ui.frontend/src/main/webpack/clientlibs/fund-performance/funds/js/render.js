@@ -1,10 +1,10 @@
 
-import { slickcardsinit, viewAllBtn, checkreturns ,productslick,otherfundsSlick} from "./fundscript";
-import { fundsapiquery,fundfactsheetsapi} from "./api"
+import { slickcardsinit, viewAllBtn, checkreturns,otherfundsSlick} from "./fundscript";
+import { fundsapiquery, fundfactsheetsapi,productsapi} from "./api"
 
 var fundetails = null;
 /**Group by function of object on bais of particular key */
-function groupBy(array, key) {
+export function groupBy(array, key) {
     return array.reduce((result, obj) => {
         (result[obj[key]] = result[obj[key]] || []).push(obj);
         return result;
@@ -82,7 +82,7 @@ export function renderdropdown(event, dropitem,response) {
             viewAllBtn();
             checkreturns();
             slickcardsinit();
-            productslick()
+            //productslick()
             document.querySelector(".ifl-fund-performance .funddetails-cards .title p").innerHTML = currentdrop;
         }
     }
@@ -107,8 +107,19 @@ function renderfundcardshtml(response,drop,key) {
     innerHTML +='<p data-sly-test="'+response.fundname+'">'+response.fundname+'</p>'
     innerHTML +='<span data-sly-test="'+response.sfinnumber+'">(SFIN:'+response.sfinnumber+')</span>'
     innerHTML +='</div>'
-    innerHTML +='<div class="risklevel">'
-    innerHTML += '<p class="high-risk risk-factor" data-sly-test="' + response.riskcategory + '">' + response.riskcategory + '</p>'
+    innerHTML += '<div class="risklevel">'
+    if (response.riskcategory == "High Risk") {
+        innerHTML += '<p class="high-risk risk-factor">' + response.riskcategory + '</p>'
+    } else if (response.riskcategory == "Medium Risk") { 
+        innerHTML += '<p class="medium-risk risk-factor">' + response.riskcategory + '</p>'
+    } else if (response.riskcategory == "Low Risk") { 
+        innerHTML += '<p class="v-low risk-factor">' + response.riskcategory + '</p>'
+    } else if (response.riskcategory == "Very High Risk") { 
+        innerHTML += '<p class="very-high risk-factor">' + response.riskcategory + '</p>'
+    }else { 
+        innerHTML += '<p class="high-risk risk-factor">' + response.riskcategory + '</p>'
+    }
+    
     if (response.highPerforming != null) { 
         innerHTML +='<span class="perform-level" data-sly-test="'+response.highPerforming+'">'+response.highPerforming+'</span>'
     }
@@ -166,7 +177,8 @@ export function individualfundDetails(carddetails,response) {
                 individualfundDetailshtml(obj)
             }
         });
-        fundfactsheetsapi((selectcardobj.fundname).replaceAll(" ","-"));
+        fundfactsheetsapi((selectcardobj.fundname).replaceAll(" ", "-"));
+        productsapi(selectcardobj.fundname);
         otherrelatedfunds(selecteddropdown,selectcardobj.productname, selectcardobj.fundname,selectedfund);
     } else { 
         fundsapiquery(carddetails);
@@ -238,13 +250,13 @@ function otherrelatedfunds(fundsobj,productname,fundname,currentfund) {
         }
         
     }
-    if (otherfundsobj.length > 3) { 
+    if (otherfundsobj.length >= 3) { 
         slickcardsinit();
     }
    
     viewAllBtn();
     checkreturns();
-    productslick();
+    //productslick();
     otherfundsSlick();
 }
 
@@ -257,7 +269,17 @@ function otherrelatedfundshtml(response) {
     otherinnerHTML +='<span data-sly-test="'+response.sfinnumber+'">(SFIN:'+response.sfinnumber+')</span>'
     otherinnerHTML +='</div>'
     otherinnerHTML +='<div class="risklevel">'
-    otherinnerHTML += '<p class="high-risk risk-factor" data-sly-test="' + response.riskcategory + '">' + response.riskcategory + '</p>'
+    if (response.riskcategory == "High Risk") {
+        otherinnerHTML += '<p class="high-risk risk-factor">' + response.riskcategory + '</p>'
+    } else if (response.riskcategory == "Medium Risk") { 
+        otherinnerHTML += '<p class="medium-risk risk-factor">' + response.riskcategory + '</p>'
+    } else if (response.riskcategory == "Low Risk") { 
+        otherinnerHTML += '<p class="v-low risk-factor">' + response.riskcategory + '</p>'
+    } else if (response.riskcategory == "Very High Risk") { 
+        otherinnerHTML += '<p class="very-high risk-factor">' + response.riskcategory + '</p>'
+    }else { 
+        otherinnerHTML += '<p class="high-risk risk-factor">' + response.riskcategory + '</p>'
+    }
     if (response.highPerforming != null) {
         otherinnerHTML +='<span class="perform-level" data-sly-test="'+response.highPerforming+'">'+response.highPerforming+'</span>'
     }
