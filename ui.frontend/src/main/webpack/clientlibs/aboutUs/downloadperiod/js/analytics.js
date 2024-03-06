@@ -13,7 +13,7 @@ try {
     if (searchInput) {
         searchInput.addEventListener('focusout', function (event) {
             var searchTerm = event.target.closest('.input_wrapper').querySelector('.searchbox-wrap input').value;
-            var componentName = event.target.closest('.download_section_bg').querySelector('.tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab--active').textContent.trim();
+            var componentName = event.target.closest('.download_section_bg').querySelector('.downloadperiod .download_period-main-container .download_period-tab-wrap .download_period-link.active-tab').textContent.trim();
             if(searchTerm != '')
                 inputfieldInteraction(searchTerm, componentName, '');
         });
@@ -22,7 +22,7 @@ try {
     if (searchButton) {
         searchButton.addEventListener('click', function (event) {
             var searchTerm = event.target.closest('.input_wrapper').querySelector('.searchbox-wrap input').value;
-            var componentName = event.target.closest('.download_section_bg').querySelector('.tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab--active').textContent.trim();
+            var componentName = event.target.closest('.download_section_bg').querySelector('.downloadperiod .download_period-main-container .download_period-tab-wrap .download_period-link.active-tab').textContent.trim();
             if(searchTerm != '')
                 internalSearch(searchTerm, componentName, '');
         });
@@ -32,7 +32,7 @@ try {
         pdfCards.forEach(function (element) {
             element.addEventListener('click', function (event) {
                 var pdfTitle = event.target.closest('.pdfCard_redirect').querySelector('.pdfCard_title').textContent.trim().replace(/\n/g, ' ').replace(/  +/g, ' ');
-                var tabTitle = event.target.closest('.cmp-tabs').querySelector('.cmp-tabs__tablist .cmp-tabs__tab--active').textContent.trim();
+                var tabTitle = event.target.closest('.download_period-main-container').querySelector('.download_period-tab-wrap .download_period-link.active-tab').textContent.trim();
                 pdfcardClick(pdfTitle,tabTitle,'download section',' ');
             });
         });
