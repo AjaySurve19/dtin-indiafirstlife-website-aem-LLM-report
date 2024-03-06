@@ -66,9 +66,16 @@ export function dropdownitems(response) {
 export function fundfactsheetsapi(fundname){ 
     var fundfact = document.querySelector(".ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet").getAttribute("data-fundfactpdf");
     callGetAPI(apiConfig.apipdfDetail + "?path=" +fundfact+"/"+fundname.toLowerCase(), {}).then(function (resp) {
-        if (document.querySelectorAll(".ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet .input_wrapper[data-dropdown-key]").length != 0) {
-            document.querySelector(".factsheet-card [data-fundpdf]").href = resp.responseJson[0].url + ".coredownload.inline.pdf";
+      if (document.querySelectorAll(".ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet .input_wrapper[data-dropdown-key]").length != 0) {
+        if (resp.responseJson.hasOwnProperty("message")) { 
+          document.querySelector(".fund-factsheet").style.display="none"
+        } else {
+          if (document.querySelector(".fund-factsheet").style.display == 'none') { 
+            document.querySelector(".fund-factsheet").style.display="block"
+          }
+          document.querySelector(".factsheet-card [data-fundpdf]").href = resp.responseJson[0].url + ".coredownload.inline.pdf";
             funddropdown(resp); 
+        }   
         } 
     }).catch(function (err) {
         reject(err)
@@ -154,8 +161,16 @@ export function productsDetailsApi(products) {
       `,
         variables: {}
     }
-    callgraphqlAPI(requestBody).then(function (response) {
-        productshtml(response.data.productConfiguratorList.items);
+  callgraphqlAPI(requestBody).then(function (response) {
+    if (response.data.productConfiguratorList.items.length > 0) { 
+      if (document.querySelector(".individualcard .poduct").style.display == 'none') { 
+        document.querySelector(".individualcard .poduct").style.display = "block";
+      }
+      productshtml(response.data.productConfiguratorList.items);
+    } else {
+      document.querySelector(".individualcard .poduct").style.display = "none";
+    }
+       
     }).catch(function (e) {
         console.log(e)
     })
