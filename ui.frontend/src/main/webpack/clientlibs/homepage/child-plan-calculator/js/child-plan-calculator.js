@@ -26,24 +26,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // open-close-popup-end
 
-
 // input-close-btn-start
 
-const inputs = document.querySelectorAll('.child-plan-input');
-inputs.forEach(input => {
-    const closeBtn = input.nextElementSibling;
-    input.addEventListener('input', function () {
-        closeBtn.style.display = input.value.trim() !== '' ? 'block' : 'none';
-    });
-    closeBtn.addEventListener('click', function () {
-        input.value = '';
-        closeBtn.style.display = 'none';
-    });
+const inputs = document.querySelectorAll(".child-plan-input");
+inputs.forEach((input) => {
+  const closeBtn = input.nextElementSibling;
+  input.addEventListener("input", function () {
+    closeBtn.style.display = input.value.trim() !== "" ? "block" : "none";
+  });
+  closeBtn.addEventListener("click", function () {
+    input.value = "";
+    closeBtn.style.display = "none";
+  });
 });
 
 // input-close-btn-end
-
-
 
 // popups-js-start
 document.addEventListener("DOMContentLoaded", function () {
@@ -91,42 +88,148 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // popups-js-end
 
+//  // Function to open the specified tab
+//  function openTab(tabName) {
+//     const tabs = document.querySelectorAll('.tab');
+//     tabs.forEach(tab => {
+//         if (tab.id === tabName + 'Tab') {
+//             tab.classList.add('active');
+//         } else {
+//             tab.classList.remove('active');
+//         }
+//     });
 
- // Function to open the specified tab
- function openTab(tabName) {
-    const tabs = document.querySelectorAll('.tab');
-    tabs.forEach(tab => {
-        if (tab.id === tabName + 'Tab') {
-            tab.classList.add('active');
-        } else {
-            tab.classList.remove('active');
-        }
-    });
+//     // Change the image of the active tab
+//     const activeTab = document.querySelector('#' + tabName + 'Tab');
+//     const img = activeTab.querySelector('img');
+//     switch (tabName) {
+//         case 'male':
+//             img.src = '/content/dam/ifliwebsite/icons/male-white.svg';
+//             break;
+//         case 'female':
+//             img.src = '/content/dam/ifliwebsite/icons/female-white.svg';
+//             break;
+//         case 'other':
+//             img.src = '/content/dam/ifliwebsite/icons/transgender-white.svg';
+//             break;
+//         default:
+//             break;
+//     }
+// }
 
-    // Change the image of the active tab
-    const activeTab = document.querySelector('#' + tabName + 'Tab');
-    const img = activeTab.querySelector('img');
-    switch (tabName) {
-        case 'male':
-            img.src = '/content/dam/ifliwebsite/icons/male-white.svg';
-            break;
-        case 'female':
-            img.src = '/content/dam/ifliwebsite/icons/female-white.svg';
-            break;
-        case 'other':
-            img.src = '/content/dam/ifliwebsite/icons/transgender-white.svg';
-            break;
+// // Event listener for tab clicks
+// document.addEventListener('DOMContentLoaded', function () {
+//     const tabButtons = document.querySelectorAll('.tab');
+//     tabButtons.forEach(tab => {
+//         tab.addEventListener('click', function () {
+//             openTab(tab.id.replace('Tab', ''));
+//         });
+//     });
+// });
+
+// // Function to open the specified tab
+// function openTab(tabName) {
+//     const tabs = document.querySelectorAll('.tab');
+//     tabs.forEach(tab => {
+//         if (tab.id === tabName + 'Tab') {
+//             tab.classList.add('active');
+//             // Change the image of the active tab
+//             const img = tab.querySelector('img');
+//             switch (tabName) {
+//                 case 'male':
+//                     img.src = '/content/dam/ifliwebsite/icons/male-white.svg';
+//                     break;
+//                 case 'female':
+//                     img.src = '/content/dam/ifliwebsite/icons/female-white.svg';
+//                     break;
+//                 case 'other':
+//                     img.src = '/content/dam/ifliwebsite/icons/transgender-white.svg';
+//                     break;
+//                 default:
+//                     break;
+//             }
+//         } else {
+//             tab.classList.remove('active');
+//             // Reset the image of the inactive tabs
+//             const img = tab.querySelector('img');
+//             switch (tab.id.replace('Tab', '')) {
+//                 case 'male':
+//                     img.src = '/content/dam/ifliwebsite/icons/male-grey.svg';
+//                     break;
+//                 case 'female':
+//                     img.src = '/content/dam/ifliwebsite/icons/female-grey.svg';
+//                     break;
+//                 case 'other':
+//                     img.src = '/content/dam/ifliwebsite/icons/other-grey.svg';
+//                     break;
+//                 default:
+//                     break;
+//             }
+//         }
+//     });
+// }
+
+// // Event listener for tab clicks
+// document.addEventListener('DOMContentLoaded', function () {
+//     const tabButtons = document.querySelectorAll('.tab');
+//     tabButtons.forEach(tab => {
+//         tab.addEventListener('click', function () {
+//             openTab(tab.id.replace('Tab', ''));
+//         });
+//     });
+// });
+
+// Function to open the specified tab
+function openTab(tabName) {
+  const tabs = document.querySelectorAll(".tab");
+  tabs.forEach((tab) => {
+    if (tab.id === tabName + "Tab") {
+      tab.classList.add("active");
+      // Change the image of the active tab
+      const img = tab.querySelector("img");
+      switch (tabName) {
+        case "male":
+          img.src = "/content/dam/ifliwebsite/icons/male-white.svg";
+          break;
+        case "female":
+          img.src = "/content/dam/ifliwebsite/icons/female-white.svg";
+          break;
+        case "other":
+          img.src = "/content/dam/ifliwebsite/icons/transgender-white.svg";
+          break;
         default:
-            break;
+          break;
+      }
+    } else {
+      tab.classList.remove("active");
+      // Reset the image of the inactive tabs
+      const img = tab.querySelector("img");
+      switch (tab.id.replace("Tab", "")) {
+        case "male":
+          img.src = "/content/dam/ifliwebsite/icons/male-grey.svg";
+          break;
+        case "female":
+          img.src = "/content/dam/ifliwebsite/icons/female-grey.svg";
+          break;
+        case "other":
+          img.src = "/content/dam/ifliwebsite/icons/other-grey.svg";
+          break;
+        default:
+          break;
+      }
     }
+  });
 }
 
+// Set the active tab on page load
+document.addEventListener("DOMContentLoaded", function () {
+  openTab("male"); // Change 'male' to the desired default tab
+});
+
 // Event listener for tab clicks
-document.addEventListener('DOMContentLoaded', function () {
-    const tabButtons = document.querySelectorAll('.tab');
-    tabButtons.forEach(tab => {
-        tab.addEventListener('click', function () {
-            openTab(tab.id.replace('Tab', ''));
-        });
-    });
+const tabButtons = document.querySelectorAll(".tab");
+tabButtons.forEach((tab) => {
+  tab.addEventListener("click", function () {
+    openTab(tab.id.replace("Tab", ""));
+  });
 });
