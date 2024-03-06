@@ -1,4 +1,6 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
+import { callGetApplicationApi, callTokenizationGetEmailMobileApi, callGetEmailMobileApi } from "./api";
+import { getApplicationResp } from "./biz";
 
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -146,6 +148,51 @@ $(".log-in-btn").click(function (event) {
     var formvaldation = isFormValid(form);
     if (formvaldation) {
         console.log("logged IN")
+
+        if ($('[data-tab="ApplicationTab"]:visible').length > 0) {
+
+            callGetApplicationApi().then(function (res) {
+                console.log(res);
+                let applicationResData = res?.getPolicyDetailsResponse;
+                getApplicationResp(applicationResData)
+
+                // console.log(applicationResData);
+            }).catch(function (error) {
+                console.error(error);
+            })
+
+        } else if ($('[data-tab="emailTab"]:visible').length > 0) {
+
+            callTokenizationGetEmailMobileApi().then(function (access_token) {
+                console.log(access_token);
+
+                callGetEmailMobileApi(access_token, 'email').then(function (res) {
+                    console.log(res);
+                    getApplicationResp(res);
+
+                }).catch(function (error) {
+                    console.error(error);
+                })
+            }).catch(function (error) {
+                console.error(error);
+            })
+
+        } else if ($('[data-tab="mobileTab"]:visible').length > 0) {
+
+            callTokenizationGetEmailMobileApi().then(function (access_token) {
+                console.log(access_token);
+
+                callGetEmailMobileApi(access_token, 'mobile').then(function (res) {
+                    console.log(res);
+                }).catch(function (error) {
+                    console.error(error);
+                })
+            }).catch(function (error) {
+                console.error(error);
+            })
+
+        }
+
     }
 
 })
@@ -160,7 +207,7 @@ function crossIconFunctionalityEvents() {
     var inputFields = $('.tracktab-form .appNo-wrap input, .search-btns-wrapper .policy-input-wrapper input');
 
     crossIcons.on('click', function (event) {
-        var inputWrapper = $(event.target).closest('.appNo-wrap, .policy-input-wrapper', );
+        var inputWrapper = $(event.target).closest('.appNo-wrap, .policy-input-wrapper',);
         inputWrapper.find('input').val('');
         inputWrapper.find('input').removeClass('error-active');
         inputWrapper.find('.error-txt').text('');

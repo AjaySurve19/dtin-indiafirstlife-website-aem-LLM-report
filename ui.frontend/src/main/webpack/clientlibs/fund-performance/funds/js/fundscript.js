@@ -12,12 +12,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
 /**Slick to init the fund details cards */
 export function slickcardsinit() {
-  if (document.querySelector(".fundslick") != null && document.querySelector(".fundslick") != undefined) {
-    if ($(".fundslick").hasClass('slick-initialized')) { 
-      $(".fundslick").slick('unslick');
+  if (document.querySelector(".funddetails-cards .fundslick") != null && document.querySelector(".funddetails-cards .fundslick") != undefined) {
+    if ($(".funddetails-cards .fundslick").hasClass('slick-initialized')) { 
+      $(".funddetails-cards .fundslick").slick('unslick');
     }
-    
-    $(".fundslick").slick({
+    $(".funddetails-cards .fundslick").slick({
       slidesToShow: 3,
       slidesToScroll: 1,
       infinite: false,
@@ -44,7 +43,7 @@ export function slickcardsinit() {
     });
   }
   if (window.matchMedia("(max-width: 767px)").matches) {
-    if (document.querySelector(".fundslick-mob") != null && document.querySelector(".fundslick") != undefined) {
+    if (document.querySelector(".fundslick-mob") != null && document.querySelector(".fundslick-mob") != undefined) {
       if ($(".fundslick-mob").hasClass('slick-initialized')) { 
         $(".fundslick-mob").slick('unslick');
       }
@@ -69,10 +68,56 @@ export function slickcardsinit() {
     }
   }
 }
+
+export function otherfundsSlick() { 
+  let initflag = false;
+  if (window.matchMedia("(max-width: 767px)").matches) {
+    if ($(".otherfunds .fundslick .cards").length > 1) {
+      initflag = true;
+    }
+  } else { 
+    if ($(".otherfunds .fundslick .cards").length > 3) {
+      initflag = true;
+    }
+  }
+  if (initflag == true) {
+    $(".otherfunds .fundslick").slick({
+      slidesToShow: 3,
+      slidesToScroll: 1,
+      infinite: false,
+      dots: false,
+      arrows: true,
+      responsive: [
+        {
+          breakpoint: 1024,
+          settings: {
+            slidesToShow: 3,
+            slidesToScroll: 1,
+  
+          }
+        },
+        {
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 1.18,
+            arrows: false,
+            dots: true,
+            slidesToScroll: 1
+          }
+        }]
+    });
+    initflag = false
+  }
+ 
+}
 /**Slick to init the Products suggestion cards*/
-function productslick() {
+export function productslick() {
+  
   // product suggestion slick
   if (window.matchMedia("(max-width: 767px)").matches) {
+    if ($(".prod-card-main").hasClass('slick-initialized')) { 
+      $(".prod-card-main").slick('unslick');
+    }
     // Viewport is less or equal to 700 pixels wide
     $(".prod-card-main").slick({
       slidesToShow: 3,
@@ -261,6 +306,8 @@ export function viewAllBtn() {
   document.querySelectorAll(".ifl-fund-performance .funds .view-morebtn .view-btn").forEach(function (params) {
 
     params.addEventListener("click", function (event) {
+      event.stopImmediatePropagation();
+      event.stopPropagation();
       if (document.querySelector(".ifl-fund-performance .fund-detail-main").style.display == 'none' || document.querySelector(".ifl-fund-performance .fund-detail-main").style.display == 'none') {
         document.querySelector(".ifl-fund-performance .fund-detail-main").style.display = 'block';
       }
@@ -268,7 +315,6 @@ export function viewAllBtn() {
         cards.style.display = 'none';
       });
       individualfundDetails(event);
-      $(".fundslick").slick('refresh');
     })
   })
 }
