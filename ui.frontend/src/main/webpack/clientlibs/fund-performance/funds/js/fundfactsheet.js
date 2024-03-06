@@ -29,6 +29,7 @@ function renderpdf(event, dropitem,response) {
             } else { 
                 currentdrop =  event.target.innerHTML;
             }
+            event.target.closest(".input_wrapper").nextElementSibling.querySelector(".selectedText").innerHTML = event.target.closest(".input_wrapper").nextElementSibling.querySelector(".input_label").innerHTML;
             const selectobj = groupedData[currentdrop.toLowerCase()];
             sortfundsRenderdropdown(Object.keys(groupBy(selectobj,nextelement)), event.target.closest(".input_wrapper").nextElementSibling, nextelement);
             for (var i = 0; i < selectobj.length;i++) { 
