@@ -271,6 +271,11 @@ a:not([href]) {
     cursor: auto;
 }
 
+
+.cmp-teaser__picture-wrap{
+    width: 100%;
+}
+
 button{
     cursor: pointer;
 }
@@ -288,6 +293,7 @@ button{
         font-size: rem(14px);
         font-weight: map-get($font-weights, regular);
         line-height: 19.6px;
+        /* 19.6px */
         letter-spacing: -0.2px;
        
     }
@@ -375,3 +381,5 @@ sup {
 sub{
     vertical-align: sub;
 }
+
+
