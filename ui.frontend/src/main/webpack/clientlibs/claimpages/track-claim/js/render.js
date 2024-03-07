@@ -76,31 +76,27 @@ export function renderClaimDetails(response) {
         if (response[j].status.includes("Approved")){
             innertext += document.querySelector(".disclamer-data").innerHTML;
         }
-        else{
+        if(response[j].hasOwnProperty("listOfDocument")){
             innertext += ' <div class="track-claim-card-doc-heading"> <h5 class="track-claim-card-doc-heading__title">Documents Required</h5></div>'
             innertext += ' <div class="track-claim-card__doc-input-wrapper">'
-            innertext += '    <div class="input_wrapper">'
-            innertext += '        <label for="claim-intimation-1" class="input_label">Claim Intimation Form (Provide Link to Document)*</label>'
-            innertext += '         <div class="input-field__wrapper jsFileInput">'
-            innertext += '           <p class="input-field upload-file active-state"><span>Select File</span><img src="/content/dam/ifliwebsite/icons/upload-black.svg" alt="upload"></p>'
-            innertext += '            <p class="input-field success-file"><img src="/content/dam/ifliwebsite/icons/input-file-green.svg" alt="upload"><span>Select File</span><img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-blue.svg" alt="upload"></p>'
-            innertext += '            <p class="input-field error-file"><img src="/content/dam/ifliwebsite/icons/input-file-red.svg" alt="upload"><span>Select File</span><img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-red.svg" alt="upload"></p>'
-            innertext += '            <input class="input-field hidden-input" type="file" id="claim-intimation-1" placeholder="Select File">'
-            innertext += '        </div>'
-            innertext += '    </div>'
-            innertext += '    <div class="input_wrapper">'
-            innertext += '        <label for="claim-intimation-2" class="input_label">Claim Intimation Form (Provide Link to Document)*</label>'
-            innertext += '        <div class="input-field__wrapper jsFileInput">'
-            innertext += '            <p class="input-field upload-file active-state"><span>Select File</span><img src="/content/dam/ifliwebsite/icons/upload-black.svg" alt="upload"></p>'
-            innertext += '            <p class="input-field success-file"><img src="/content/dam/ifliwebsite/icons/input-file-green.svg" alt="upload"><span>Select File</span><img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-blue.svg" alt="upload"></p>'
-            innertext += '            <p class="input-field error-file"><img src="/content/dam/ifliwebsite/icons/input-file-red.svg" alt="upload"><span>Select File</span><img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-red.svg" alt="upload"></p>'
-            innertext += '            <input class="hidden-input" type="file" id="claim-intimation-2" placeholder="Select File">'
-            innertext += '        </div>'
-            innertext += '    </div>'
-            innertext += '</div>'
+            if (response[j].listOfDocument.length > 0) { 
+
+                for (var i = 0; i < listOfDocument.length;i++){
+                    innertext += '    <div class="input_wrapper">'
+                    innertext += '        <label for="claim-intimation-1" class="input_label">'+listOfDocument[0].replaceAll("_"," ")+'</label>'
+                    innertext += '         <div class="input-field__wrapper jsFileInput">'
+                    innertext += '           <p class="input-field upload-file active-state"><span>Select File</span><img src="/content/dam/ifliwebsite/icons/upload-black.svg" alt="upload"></p>'
+                    innertext += '            <p class="input-field success-file"><img src="/content/dam/ifliwebsite/icons/input-file-green.svg" alt="upload"><span>Select File</span><img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-blue.svg" alt="upload"></p>'
+                    innertext += '            <p class="input-field error-file"><img src="/content/dam/ifliwebsite/icons/input-file-red.svg" alt="upload"><span>Select File</span><img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-red.svg" alt="upload"></p>'
+                    innertext += '            <input class="input-field hidden-input" type="file" id="claim-intimation-1" placeholder="Select File">'
+                    innertext += '        </div>'
+                    innertext += '    </div>'
+                    innertext += '</div>'
+                }
+            }
             innertext += '<div class="submit-button">'
             innertext += '    <button class="submit-button__button" type="button">Submit</button>'
-            innertext += '    <button class="submit-button__button download-crf" type="button">Download CFR Letter</button>'
+            // innertext += '    <button class="submit-button__button download-crf" type="button">Download CFR Letter</button>'
             innertext += ' </div>'
             innertext += ' </div>'
         }

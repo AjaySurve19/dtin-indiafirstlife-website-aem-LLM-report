@@ -27,6 +27,10 @@ export function setmaxlength(fieldtype, inputfield) {
         case 'applicationNumber':
             inputfield.setAttribute("maxlength", "9")
             break;
+        case 'bankaccountNumber':
+            inputfield.setAttribute("minlength", "9")
+            inputfield.setAttribute("maxlength", "18")
+            break;
     }
 }
 var arr;
@@ -74,7 +78,8 @@ export var validationobj = {
     alphanumberic: alphanumberic,
     emailaddressValidation: emailaddressValidation,
     panNumber: panCardValidation,
-    /* otpValidation: otpValidation */
+    bankaccountNumber:bankaccountNumberValidation
+     /* otpValidation: otpValidation */
 };
 
 // name validation
@@ -686,3 +691,32 @@ function panCardValidation(event) {
     //     }
     // }
 }
+
+function bankaccountNumberValidation(event) {
+    //GET ALL ELEMENTS
+    // debugger
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+    var numericValue = currentValue.replaceAll(/[^0-9]/g, '').replaceAll(/(\..*?)\..*/g, '$1');
+    event.currentTarget.value = numericValue;
+    
+    var pattern = /^\d{9,18}$/;
+    if (currentValue !== "" && currentValue != undefined) {
+      if (!pattern.test(currentValue)) {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").removeClass("d-none");
+        $(currentElement).find(".error-txt").text("Please enter valid Bank Account Number");
+        fvc.classList.remove("valid");
+      } else {
+        $(currentElement).find(".error-txt").text("");
+        $(currentElement).find(".error-txt").removeClass("d-block");
+        fvc.classList.add("valid");
+      }
+    } else {
+      $(currentElement).find(".error-txt").addClass("d-block");
+      $(currentElement).find(".error-txt").text("Please enter valid Bank Account Number");
+      fvc.classList.remove("valid");
+    }
+  }
