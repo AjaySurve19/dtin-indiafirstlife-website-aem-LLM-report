@@ -103,3 +103,28 @@ export function callGetPolicyStatusApi(requestData) {
         });
     })
 }
+
+export function callGetPtsDataApi(appNo) {
+    return new Promise(function (resolve, reject) {
+
+        var requestJson = {
+            "requestJson": '',
+            "headerJson": {
+                "Authorization": "Basic QVBJX1NJTVBMSUZZOmFwaXNpbXBsaWZ5QDEyMw==",
+            }
+        }
+
+        let apiUrl = apiConfig.trackPtsData + '?AppNo=' + appNo;
+
+        callPostAPI(apiUrl, requestJson).then(function (resp) {
+            if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
+                var response = resp.responseJson;
+                resolve(response);
+            } else {
+                reject(resp.responseJson.errorMessage);
+            }
+        }).catch(function (err) {
+            console.error(err);
+        });
+    })
+}
