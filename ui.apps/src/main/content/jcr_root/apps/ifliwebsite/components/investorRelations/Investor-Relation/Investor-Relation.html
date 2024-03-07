@@ -23,7 +23,7 @@
         
             <!-- For Orange color card -->
             <sly data-sly-list.cardmulsec="${model.getCardSections.cardSectionList}">
-                <a data-sly-test="${cardmulsec.contactdescriptionlink}" href="${cardmulsec.contactdescriptionlink}${cardmulsec.page?'.coredownload.inline.pdf':'.html'}" data-sly-attribute.target="${cardmulsec.page?'_blank':''}"
+                <a data-sly-test="${cardmulsec.contactdescriptionlink}" href="${cardmulsec.contactdescriptionlink}${cardmulsec.page?'.coredownload.inline.pdf':''}" data-sly-attribute.target="${cardmulsec.page?'_blank':''}"
                     class="Report-card bg-color-Orange Orange-static-card">
                     <div class="Report-par">
                         <p>${cardmulsec.heading}</p>
