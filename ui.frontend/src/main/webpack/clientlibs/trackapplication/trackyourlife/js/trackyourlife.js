@@ -203,8 +203,8 @@ $(".log-in-btn").click(function (event) {
 
 /* Input cross icon funtionality */
 function crossIconFunctionalityEvents() {
-    var crossIcons = $('.appNo-wrap .right-icon-place, .search-btns-wrapper .policy-input-wrapper .right-icon-place');
-    var inputFields = $('.tracktab-form .appNo-wrap input, .search-btns-wrapper .policy-input-wrapper input');
+    var crossIcons = $('.appNo-wrap .right-icon-place, .jswraper .policy-input-wrapper .right-icon-place');
+    var inputFields = $('.tracktab-form .appNo-wrap input, .jswraper .policy-input-wrapper input');
 
     crossIcons.on('click', function (event) {
         var inputWrapper = $(event.target).closest('.appNo-wrap, .policy-input-wrapper',);
@@ -228,6 +228,10 @@ function crossIconFunctionalityEvents() {
 
 
 }
+
+
+
+
 
 
 
