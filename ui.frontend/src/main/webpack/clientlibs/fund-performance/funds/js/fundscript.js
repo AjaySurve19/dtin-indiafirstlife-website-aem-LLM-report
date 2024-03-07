@@ -1,4 +1,4 @@
-import { dropdownitems } from "./api";
+import { dropdownitems,charttokenization} from "./api";
 import { individualfundDetails} from "./render"
 document.addEventListener('DOMContentLoaded', function () {
   slickcardsinit();
@@ -299,6 +299,11 @@ function charttabclick() {
     $("#" + activeTab).addClass("active");
     $(this).addClass("active");
   });
+  $(".chart-table .filters li").click(function (event) {
+    $(".chart-table .filters li").removeClass("active");
+    $(this).addClass("active")
+    charttokenization($(this).attr("data-tabkey"));
+  })
 }
 
 /**Add Click on Viw Call Button of Cards to show and hide details  Individual Fund Details  */
