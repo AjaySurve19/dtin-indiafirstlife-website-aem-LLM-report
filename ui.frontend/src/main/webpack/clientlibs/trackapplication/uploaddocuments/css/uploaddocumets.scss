@@ -27,6 +27,7 @@
         @include mobile() {
             // display: block;
             overflow-y: scroll;
+            align-items: flex-start;
         }
     }
 
@@ -44,6 +45,7 @@
             padding: 24px 16px !important;
             max-width: 91.5%;
             width: 100%;
+            margin: 73px 0;
         }
 
 

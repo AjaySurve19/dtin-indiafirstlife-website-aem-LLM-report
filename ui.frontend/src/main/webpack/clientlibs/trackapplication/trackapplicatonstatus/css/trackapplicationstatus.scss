@@ -245,7 +245,7 @@
 
                     .policy-filter {
 
-                        padding: 0px 20px 0px 25px;
+                        padding: 0px 20px 0px 16px;
                         border-radius: 100px;
                         background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
                         color: var(--Brand-Light-Blue-Light-Blue-900, #003E61);
@@ -258,6 +258,21 @@
                         border: none;
                         cursor: pointer;
                         position: relative;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        &::before {
+                            background: url("/content/dam/ifliwebsite/track-application/filter-icon.svg");
+                            height: 16px;
+                            width: 16px;
+                            content: "";
+                            display: block;
+                            background-repeat: no-repeat;
+                            background-size: cover;
+                            background-position: center;
+                            margin-right: 8px;
+                        }
 
 
 
