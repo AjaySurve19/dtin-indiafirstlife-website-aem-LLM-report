@@ -1,4 +1,6 @@
-$(".realstories-slick").slick({
+let classname="realstories-slick";
+if ($(this).has('.' + classname).length > 1){
+  $(this).slick({
     slidesToShow: 1,
     slidesToScroll: 1,
     infinite: false,
@@ -9,8 +11,9 @@ $(".realstories-slick").slick({
           breakpoint: 767,
           settings: {
             arrows:false,
-            dots: true
+            dots:true,
           }
         }]
 
 });
+}
