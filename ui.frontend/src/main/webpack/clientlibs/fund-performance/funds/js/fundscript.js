@@ -1,7 +1,7 @@
-import { dropdownitems } from "./api";
-import { individualfundDetails } from "./render"
+import { dropdownitems,charttokenization} from "./api";
+import { individualfundDetails} from "./render"
 document.addEventListener('DOMContentLoaded', function () {
-  // slickcardsinit();
+  slickcardsinit();
   productslick();
   calenderinit();
   checkreturns();
@@ -11,150 +11,113 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 /**Slick to init the fund details cards */
-// export function slickcardsinit() {
-//   if (document.querySelector(".fundslick") != null && document.querySelector(".fundslick") != undefined) {
-//     if ($(".fundslick").hasClass('slick-initialized')) { 
-//       $(".fundslick").slick('unslick');
-//     }
+export function slickcardsinit() {
+  if (document.querySelector(".funddetails-cards .fundslick") != null && document.querySelector(".funddetails-cards .fundslick") != undefined) {
+    if ($(".funddetails-cards .fundslick").hasClass('slick-initialized')) { 
+      $(".funddetails-cards .fundslick").slick('unslick');
+    }
+    $(".funddetails-cards .fundslick").slick({
+      slidesToShow: 3,
+      slidesToScroll: 1,
+      infinite: false,
+      dots: false,
+      arrows: true,
+      responsive: [
+        {
+          breakpoint: 1024,
+          settings: {
+            slidesToShow: 3,
+            slidesToScroll: 1,
 
-//     $(".fundslick").slick({
-//       slidesToShow: 3,
-//       slidesToScroll: 1,
-//       infinite: false,
-//       dots: false,
-//       arrows: true,
-//       responsive: [
-//         {
-//           breakpoint: 1024,
-//           settings: {
-//             slidesToShow: 3,
-//             slidesToScroll: 1,
-
-//           }
-//         },
-//         {
-//           breakpoint: 768,
-//           settings: {
-//             slidesToShow: 1.18,
-//             arrows: false,
-//             dots: true,
-//             slidesToScroll: 1
-//           }
-//         }]
-//     });
-//   }
-//   if (window.matchMedia("(max-width: 767px)").matches) {
-//     if (document.querySelector(".fundslick-mob") != null && document.querySelector(".fundslick") != undefined) {
-//       if ($(".fundslick-mob").hasClass('slick-initialized')) { 
-//         $(".fundslick-mob").slick('unslick');
-//       }
-//     // Viewport is less or equal to 700 pixels wide
-//       $(".fundslick-mob").slick({
-//         slidesToShow: 3,
-//         slidesToScroll: 1,
-//         infinite: false,
-//         dots: false,
-//         arrows: true,
-//         responsive: [
-//           {
-//             breakpoint: 768,
-//             settings: {
-//               slidesToShow: 1.18,
-//               arrows: false,
-//               dots: true,
-//               slidesToScroll: 1
-//             }
-//           }]
-//       });
-//     }
-//   }
-// }
-
-$(document).ready(function () {
-  function setBoundries(slick, state) {
-    if (state === 'default') {
-      slick.find('ul.slick-dots li').eq(4).addClass('n-small-1');
+          }
+        },
+        {
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 1.18,
+            arrows: false,
+            dots: true,
+            slidesToScroll: 1
+          }
+        }]
+    });
+  }
+  if (window.matchMedia("(max-width: 767px)").matches) {
+    if (document.querySelector(".fundslick-mob") != null && document.querySelector(".fundslick-mob") != undefined) {
+      if ($(".fundslick-mob").hasClass('slick-initialized')) { 
+        $(".fundslick-mob").slick('unslick');
+      }
+    // Viewport is less or equal to 700 pixels wide
+      $(".fundslick-mob").slick({
+        slidesToShow: 3,
+        slidesToScroll: 1,
+        infinite: false,
+        dots: false,
+        arrows: true,
+        responsive: [
+          {
+            breakpoint: 768,
+            settings: {
+              slidesToShow: 1.18,
+              arrows: false,
+              dots: true,
+              slidesToScroll: 1
+            }
+          }]
+      });
     }
   }
+}
 
-  // Slick Selector.
-  var slickSlider = $('.fundslick');
-  var maxDots = 4;
-  var transformXIntervalNext = -18;
-  var transformXIntervalPrev = 18;
-
-  slickSlider.on('init', function (event, slick) {
-    $(this).find('ul.slick-dots').wrap("<div class='slick-dots-container'></div>");
-    $(this).find('ul.slick-dots li').each(function (index) {
-      $(this).addClass('dot-index-' + index);
-    });
-    $(this).find('ul.slick-dots').css('transform', 'translateX(0)');
-    setBoundries($(this), 'default');
-  });
-
-  var transformCount = 0;
-  slickSlider.on('beforeChange', function (event, slick, currentSlide, nextSlide) {
-    var totalCount = $(this).find('.slick-dots li').length;
-    if (totalCount > maxDots) {
-      if (nextSlide > currentSlide) {
-        if ($(this).find('ul.slick-dots li.dot-index-' + nextSlide).hasClass('n-small-1')) {
-          if (!$(this).find('ul.slick-dots li:last-child').hasClass('n-small-1')) {
-            transformCount = transformCount + transformXIntervalNext;
-            $(this).find('ul.slick-dots li.dot-index-' + nextSlide).removeClass('n-small-1');
-            var nextSlidePlusOne = nextSlide + 1;
-            $(this).find('ul.slick-dots li.dot-index-' + nextSlidePlusOne).addClass('n-small-1');
-            $(this).find('ul.slick-dots').css('transform', 'translateX(' + transformCount + 'px)');
-            var pPointer = nextSlide - 3;
-            var pPointerMinusOne = pPointer - 1;
-            $(this).find('ul.slick-dots li').eq(pPointerMinusOne).removeClass('p-small-1');
-            $(this).find('ul.slick-dots li').eq(pPointer).addClass('p-small-1');
-          }
-        }
-      }
-      else {
-        if ($(this).find('ul.slick-dots li.dot-index-' + nextSlide).hasClass('p-small-1')) {
-          if (!$(this).find('ul.slick-dots li:first-child').hasClass('p-small-1')) {
-            transformCount = transformCount + transformXIntervalPrev;
-            $(this).find('ul.slick-dots li.dot-index-' + nextSlide).removeClass('p-small-1');
-            var nextSlidePlusOne = nextSlide - 1;
-            $(this).find('ul.slick-dots li.dot-index-' + nextSlidePlusOne).addClass('p-small-1');
-            $(this).find('ul.slick-dots').css('transform', 'translateX(' + transformCount + 'px)');
-            var nPointer = currentSlide + 3;
-            var nPointerMinusOne = nPointer - 1;
-            $(this).find('ul.slick-dots li').eq(nPointer).removeClass('n-small-1');
-            $(this).find('ul.slick-dots li').eq(nPointerMinusOne).addClass('n-small-1');
-          }
-        }
-      }
-    }
-  });
-
-  $('.fundslick').slick({
-    slidesToShow: 3,
-    slidesToScroll: 1,
-    arrows: true,
-    dots: false,
-    focusOnSelect: true,
-    infinite: false,
-    responsive: [
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 1.5,
-          slidesToScroll: 1,
-          infinite: true,
-          dots: true,
-          arrows: false,
-        }
-      }
-    ]
-  });
-});
-
-/**Slick to init the Products suggestion cards*/
-function productslick() {
-  // product suggestion slick
+export function otherfundsSlick() { 
+  let initflag = false;
   if (window.matchMedia("(max-width: 767px)").matches) {
+    if ($(".otherfunds .fundslick .cards").length > 1) {
+      initflag = true;
+    }
+  } else { 
+    if ($(".otherfunds .fundslick .cards").length >= 3) {
+      initflag = true;
+    }
+  }
+  if (initflag == true) {
+    $(".otherfunds .fundslick").slick({
+      slidesToShow: 3,
+      slidesToScroll: 1,
+      infinite: false,
+      dots: false,
+      arrows: true,
+      responsive: [
+        {
+          breakpoint: 1024,
+          settings: {
+            slidesToShow: 3,
+            slidesToScroll: 1,
+  
+          }
+        },
+        {
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 1.18,
+            arrows: false,
+            dots: true,
+            slidesToScroll: 1
+          }
+        }]
+    });
+    initflag = false
+  }
+ 
+}
+/**Slick to init the Products suggestion cards*/
+export function productslick() {
+  
+  // product suggestion slick
+  //if (window.matchMedia("(max-width: 767px)").matches) {
+    if ($(".prod-card-main").hasClass('slick-initialized')) { 
+      $(".prod-card-main").slick('unslick');
+    }
     // Viewport is less or equal to 700 pixels wide
     $(".prod-card-main").slick({
       slidesToShow: 3,
@@ -174,7 +137,7 @@ function productslick() {
           }
         }]
     });
-  }
+  //}
 }
 
 /**Function To init Calender of from and to date */
@@ -336,6 +299,11 @@ function charttabclick() {
     $("#" + activeTab).addClass("active");
     $(this).addClass("active");
   });
+  $(".chart-table .filters li").click(function (event) {
+    $(".chart-table .filters li").removeClass("active");
+    $(this).addClass("active")
+    charttokenization($(this).attr("data-tabkey"));
+  })
 }
 
 /**Add Click on Viw Call Button of Cards to show and hide details  Individual Fund Details  */
@@ -343,6 +311,8 @@ export function viewAllBtn() {
   document.querySelectorAll(".ifl-fund-performance .funds .view-morebtn .view-btn").forEach(function (params) {
 
     params.addEventListener("click", function (event) {
+      event.stopImmediatePropagation();
+      event.stopPropagation();
       if (document.querySelector(".ifl-fund-performance .fund-detail-main").style.display == 'none' || document.querySelector(".ifl-fund-performance .fund-detail-main").style.display == 'none') {
         document.querySelector(".ifl-fund-performance .fund-detail-main").style.display = 'block';
       }
@@ -350,7 +320,6 @@ export function viewAllBtn() {
         cards.style.display = 'none';
       });
       individualfundDetails(event);
-      $(".fundslick").slick('refresh');
     })
   })
 }
