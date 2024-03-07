@@ -165,7 +165,6 @@ tabButtons.forEach((tab) => {
 
 // second-gender-form-start-js
 
-// Function to open the specified tab
 function openCustomTab(tabName) {
   const customTabs = document.querySelectorAll(".custom-tab");
   customTabs.forEach((customTab) => {
@@ -204,4 +203,23 @@ customTabButtons.forEach((customTab) => {
     const tabName = customTab.id.replace("CustomTab", "");
     openCustomTab(tabName);
   });
+});
+
+// second-gender-form-end-js
+
+$(".chid-plan-calc-slick").slick({
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    infinite: false,
+    dots: false,
+    arrows: true,
+    responsive: [
+        {
+          breakpoint: 767,
+          settings: {
+            arrows:false,
+            dots: true
+          }
+        }]
+
 });

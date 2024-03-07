@@ -203,7 +203,7 @@ export function charttokenization(requestobj) {
 
 function chartdata(access_token, requestobj) {
 
-  var req;
+  var req={};
   var inceptionflag = false;
   if (requestobj.toLowerCase().includes("inception")) {
     inceptionflag = true;
