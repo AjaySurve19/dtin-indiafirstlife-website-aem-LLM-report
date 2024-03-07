@@ -462,6 +462,10 @@
                                 display: block;
 
                             }
+
+                            &.dsp-none {
+                                display: none !important;
+                            }
                         }
 
 
@@ -491,6 +495,10 @@
                                 position: relative;
                                 display: block;
 
+                            }
+
+                            &.dsp-none {
+                                display: none !important;
                             }
                         }
 
@@ -522,6 +530,10 @@
                                 display: block;
 
 
+                            }
+
+                            &.dsp-none {
+                                display: none !important;
                             }
                         }
 

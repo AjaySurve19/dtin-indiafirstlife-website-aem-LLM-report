@@ -22,7 +22,7 @@ export function generateEmailMobileRequest(identifier) {
     let mobileNumber = $('.appNo-wrap input:visible').val();
     let EmailId = $('.appNo-wrap input:visible').val();
 
-    if (identifier === "email") {
+    if (identifier == "mobile") {
         emailMobileReqObj = {
             "dob": dobInputVal,
             "mobileNumber": mobileNumber,

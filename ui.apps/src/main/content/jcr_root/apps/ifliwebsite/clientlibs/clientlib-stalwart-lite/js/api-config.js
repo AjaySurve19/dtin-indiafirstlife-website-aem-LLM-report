@@ -26,6 +26,7 @@
             "applicationNo":"https://uatgcpapi.indiafirstlife.com/api_getpolicydetails_idh/",
             "emailMobile":"https://uatgcpapi.indiafirstlife.com/getcustomerdetails/",
             "applicationStatus":"https://apig.indiafirstlife.com/api_policy_status/",
+            "trackPtsData":"https://api.indiafirstlife.com/api_trackcfr_ptsdata/",
         }
         return {
             apiConfig: apiConfig,
