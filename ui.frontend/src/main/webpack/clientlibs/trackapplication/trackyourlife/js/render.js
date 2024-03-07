@@ -80,7 +80,11 @@ export function renderMyApplication(applicationObj) {
 
 
         // $('.policy-app-status').html("");
-        $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index));
+        if (isMobile()) {
+            $('.policyappli-status-mob').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index));
+        } else {
+            $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index));
+        }
     });
 }
 
@@ -115,14 +119,13 @@ function generateApplicationHTML(data, policyStatus, ptsData, index) {
 
     // Check if it's mobile or desktop and call the respective function
     if (isMobile()) {
-        html += ptsHTMLMobile(ptsData);
+        console.log('Mobile');
     } else {
-        html += ptsHTMLDesktop(ptsData);
+        html += ptsHTMLDesktop(ptsData, 'desktop');
     }
 
     return html;
 }
-
 
 function isMobile() {
     // Add your logic to detect mobile devices
@@ -136,8 +139,8 @@ function isMobile() {
     }
 }
 
-function ptsHTMLDesktop(data) {
-    let html = '<div class="tracknow-section-desktop mobile-hidden dsp-none">';
+function ptsHTMLDesktop(data, identifier) {
+    let html = `<div class="tracknow-section-desktop ${identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden'} dsp-none">`;
 
     html += `<div class="stepper-data">
         <div class="left-stepper-section">
@@ -154,16 +157,37 @@ function ptsHTMLDesktop(data) {
     return html;
 }
 
-function ptsHTMLMobile(dataArray) {
-    let html = '';
+function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
+    let applicationDate = formatDate(data.ApplicationDate);
 
-    dataArray.forEach(function (data) {
-        html += `
-            <div class="tracknow-section-mobile desktop-hidden">
-                <!-- Mobile HTML content here -->
-            </div>
-        `;
-    });
+    let html = `<div class="policy-status-section">
+    <div class="appno-status-wrapper">
+        <div class="applicationno-wrap">
+            <label class="applino-label" for="">Application Number</label>
+            <p class="appli-no">${data.ApplicationNumber}</p>
+        </div>
+        <div class="app-status">
+            <img class="policy-status-icon" src="/content/dam/ifliwebsite/track-application/inprocess-img.svg" alt="">
+            <span class="status-text">${policyStatus}</span>
+        </div>
+    </div>
+
+    <div class="date-time-wrapper">
+        <label for="" class="app-date-time">Application Date &amp; Time</label>
+        <p class="datetimevalue">${applicationDate.date}</p>
+    </div>
+
+    <div class="date-time-wrapper">
+        <label for="" class="app-date-time">Product</label>
+        <p class="datetimevalue">${data.ProductName}</p>
+    </div>
+    <div class="track-btn-wrapper">
+        <!-- <button class="track-now-btn">Track Now</button> -->
+        <button class="track-now-btn">Track Now</button>
+    </div>
+    </div>`;
+
+    html += ptsHTMLDesktop(ptsData, 'mobile');
 
     return html;
 }
