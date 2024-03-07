@@ -33,7 +33,7 @@ export function productshtml(response) {
         }
     }
     if (window.matchMedia("(max-width: 767px)").matches) {
-        if ($(".ifl-fund-performance .productsuggestion .prod-card").length >= 1) {
+        if ($(".ifl-fund-performance .productsuggestion .prod-card").length > 1) {
             productslick();
         }
     } else {
