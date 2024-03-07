@@ -7,13 +7,12 @@ document.addEventListener("DOMContentLoaded", function () {
   sendOtpButtonClickEvent();
   resendOtpClickEvent();
   closeOtpPopup(); 
-  verifyOtpPopupEvent();  
+
   otpCursorShift();
-  // setupOtpCursorShift
-  // crossIconFunctionalityEvents();
+
 });
 
-
+/**Generate otp and open otp popup  */
 function sendOtpButtonClickEvent() {
   const sendOtpButton = document.querySelector(".otp-btn");
   if (sendOtpButton)
@@ -21,52 +20,6 @@ function sendOtpButtonClickEvent() {
       event.preventDefault();
       callOtpTokenApi();
     });
-}
-
-function verifyOtpPopupEvent() {
-  var openThankuPopupBtn = document.getElementById("openPopupBtn");
-  var closethankuPopupBtn = document.getElementById("closePopupBtn");
-  var thankYouPopup = document.getElementById("popupreg");
-
-  /* Open Thank You popup */
-  if(openThankuPopupBtn){
-    openThankuPopupBtn.addEventListener("click", function () {
-
-      var form = $(this).closest(".sur-frm-wrps");
-      var formvaldation = isOtpFormValid(form);
-
-      if(formvaldation){
-        callValidateOtpApi()
-        .then(function(resp) {
-          callTokenizationApiLeadCreation();          
-        })
-        .catch(function(error) {
-          showOtpErrorMessage(error);          
-        });
-      }else{
-        showOtpErrorMessage("Please Enter OTP");
-      }   
-    });
-  }
-
-  /* Close popup thank you popup cross click*/
-  if(closethankuPopupBtn){
-    closethankuPopupBtn.addEventListener("click", function () {
-      thankYouPopup.style.display = "none";
-      clearDownloadSurrenderForm();
-    });
-  }
-
-  /* Close popup if user clicks outside of it */
-  if(thankYouPopup){
-    thankYouPopup.addEventListener("click", function (event) {
-      if (event.target === thankYouPopup) {
-        thankYouPopup.style.display = "none";
-        clearDownloadSurrenderForm();
-      }
-    });
-  }
-  
 }
 
 /* OTP Popup Start */
