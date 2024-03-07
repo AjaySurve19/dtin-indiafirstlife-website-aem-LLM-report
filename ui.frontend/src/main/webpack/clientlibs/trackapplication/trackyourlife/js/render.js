@@ -3,7 +3,7 @@ import { callGetPolicyStatusApi, callGetPtsDataApi } from "./api";
 export function renderMyApplication(applicationObj) {
     let policyDetails = applicationObj?.policyDetails;
 
-    policyDetails.forEach(function (policyDetailEle) {
+    policyDetails.forEach(function (policyDetailEle, index) {
         let applicationReqObj = {
             "ESB_PolicyStatus_Req": {
                 "Application_No": policyDetailEle?.ApplicationNumber
@@ -76,19 +76,20 @@ export function renderMyApplication(applicationObj) {
         };
 
         let policyStatus = policyStatusRes?.ESB_PolicyStatus_Resp?.Status;
+        let ptsData = ptsDataRes?.PTS_DataResponse[0];
 
 
         // $('.policy-app-status').html("");
-        $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsDataRes));
+        $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index));
     });
 }
 
-function generateApplicationHTML(data, policyStatus, ptsData) {
+function generateApplicationHTML(data, policyStatus, ptsData, index) {
     let applicationDate = formatDate(data.ApplicationDate);
 
     let html = `<div class="applino-data">
             <ul class="applidata-lists">
-                <li class="applidata-srno">1</li>
+                <li class="applidata-srno">${index + 1}</li>
                 <li class="applidata-no">${data.ApplicationNumber}</li>
                 <li class="applidata-data-time">${applicationDate.date} <span class="applidata-time">${applicationDate.time}</span></li>
                 <li class="product-selected-data">${data.ProductName}</li>
@@ -113,59 +114,59 @@ function generateApplicationHTML(data, policyStatus, ptsData) {
         </div>`;
 
     // Check if it's mobile or desktop and call the respective function
-    // if (isMobile()) {
-    //     html += ptsHTMLMobile(ptsData.PTS_DataResponse);
-    // } else {
-    //     html += ptsHTMLDesktop(ptsData.PTS_DataResponse);
-    // }
+    if (isMobile()) {
+        html += ptsHTMLMobile(ptsData);
+    } else {
+        html += ptsHTMLDesktop(ptsData);
+    }
 
     return html;
 }
 
 
-// function isMobile() {
-//     // Add your logic to detect mobile devices
-//     // For example, you can use window.innerWidth or window.matchMedia()
-//     if ($(window).width() < 767) {
-//         // change functionality for smaller screens
-//         return true;
-//     } else {
-//         // change functionality for larger screens
-//         return false; // For demonstration, assuming it's not a mobile device
-//     }
-// }
+function isMobile() {
+    // Add your logic to detect mobile devices
+    // For example, you can use window.innerWidth or window.matchMedia()
+    if ($(window).width() < 767) {
+        // change functionality for smaller screens
+        return true;
+    } else {
+        // change functionality for larger screens
+        return false; // For demonstration, assuming it's not a mobile device
+    }
+}
 
-// function ptsHTMLDesktop(data) {
-//     let html = '<div class="tracknow-section-desktop mobile-hidden dsp-none">';
+function ptsHTMLDesktop(data) {
+    let html = '<div class="tracknow-section-desktop mobile-hidden dsp-none">';
 
-//     html += `<div class="stepper-data">
-//         <div class="left-stepper-section">
-//             <img class="stepper-icon" src="/content/dam/ifliwebsite/track-application/succes.png" alt="">
-//         </div>
-//         <div class="right-track-data">
-//             <p class="datetime-label">${data.DispatchCourierName} Time</p>
-//             <p class="date-time-value">${data.PTS_ReceivedTime}</p>
-//             <p class="stepper-text">${data.AppStatusDetail}</p>
-//         </div>
-//     </div>`;
+    html += `<div class="stepper-data">
+        <div class="left-stepper-section">
+            <img class="stepper-icon" src="/content/dam/ifliwebsite/track-application/succes.png" alt="">
+        </div>
+        <div class="right-track-data">
+            <p class="datetime-label">${data.DispatchCourierName} Time</p>
+            <p class="date-time-value">${data.PTS_ReceivedTime}</p>
+            <p class="stepper-text">${data.AppStatusDetail}</p>
+        </div>
+    </div>`;
 
-//     html += '</div>';
-//     return html;
-// }
+    html += '</div>';
+    return html;
+}
 
-// function ptsHTMLMobile(dataArray) {
-//     let html = '';
+function ptsHTMLMobile(dataArray) {
+    let html = '';
 
-//     dataArray.forEach(function (data) {
-//         html += `
-//             <div class="tracknow-section-mobile desktop-hidden">
-//                 <!-- Mobile HTML content here -->
-//             </div>
-//         `;
-//     });
+    dataArray.forEach(function (data) {
+        html += `
+            <div class="tracknow-section-mobile desktop-hidden">
+                <!-- Mobile HTML content here -->
+            </div>
+        `;
+    });
 
-//     return html;
-// }
+    return html;
+}
 
 function formatDate(inputDate) {
     const date = new Date(inputDate);
