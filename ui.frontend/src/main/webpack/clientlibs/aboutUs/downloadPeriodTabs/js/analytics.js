@@ -3,7 +3,7 @@ import { tabInteraction } from '../../../analytics/js/data-layer';
 import { ctaInteraction } from '../../../analytics/js/data-layer';
 
 try {
-    var downloadTabs = document.querySelectorAll('.download_section_bg .about_tabs_wrapper .cmp-tabs .cmp-tabs__tablist li');
+    var downloadTabs = document.querySelectorAll('.download_section_bg .downloadperiod .download_period-main-container .download_period-tab-wrap .download_period-link');
     var boardMemberList = document.querySelectorAll('.download_section_bg .about_tabs_wrapper .cmp-tabs__tabpanel--active .boards_memebr_list .cmp-text ul li');
 
     if (downloadTabs.length > 0) {

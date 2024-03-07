@@ -171,12 +171,11 @@ const cliArray = [
   {name: 'loanAgainstPolicyForm' , module:'loan-against-policy'},
   {name: 'loanAgainstPolicyData' , module:'loan-against-policy'},
   {name: 'otppopup', module:'common'},
-  
   {name: 'visualizeYourPlan', module:'blogdetailscomponents'},
-
   {name: 'sitemap', module:'sitemap'},
   {name: 'trackyourlife', module:'trackapplication'},
   {name: 'trackapplicationstatus', module:'trackapplication'},
+  {name: 'childplancalculator', module:'homepage'},
   { name: 'learnosearchcmp', module: 'learnOverview' },
   {name: 'uploaddocuments', module:'trackapplication'},
 

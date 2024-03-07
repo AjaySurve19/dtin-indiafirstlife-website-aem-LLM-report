@@ -76,7 +76,7 @@ export function otherfundsSlick() {
       initflag = true;
     }
   } else { 
-    if ($(".otherfunds .fundslick .cards").length > 3) {
+    if ($(".otherfunds .fundslick .cards").length >= 3) {
       initflag = true;
     }
   }
@@ -114,7 +114,7 @@ export function otherfundsSlick() {
 export function productslick() {
   
   // product suggestion slick
-  if (window.matchMedia("(max-width: 767px)").matches) {
+  //if (window.matchMedia("(max-width: 767px)").matches) {
     if ($(".prod-card-main").hasClass('slick-initialized')) { 
       $(".prod-card-main").slick('unslick');
     }
@@ -137,7 +137,7 @@ export function productslick() {
           }
         }]
     });
-  }
+  //}
 }
 
 /**Function To init Calender of from and to date */

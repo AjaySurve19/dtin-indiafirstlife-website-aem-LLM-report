@@ -106,7 +106,7 @@ export function rendercards(event, dropitem) {
     }
 
     /* search button click no record found */
-    if(document.querySelectorAll('.about_tabs_wrapper .cmp-tabs__tabpanel--active .pdfCard_redirect').length == 0){
+    if(document.querySelectorAll('.download_period-main-container .download_period-wrapper .lowerLayer_flex .pdfCard_redirect').length == 0){
         document.querySelector(".download_period-wrapper .lowerLayer_flex").innerHTML = '';
         document.querySelector(".download_period-wrapper .lowerLayer_flex").innerHTML = "No records found";
     }
