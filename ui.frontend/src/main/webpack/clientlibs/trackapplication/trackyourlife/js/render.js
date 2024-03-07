@@ -1,135 +1,122 @@
+import { callGetPolicyStatusApi, callGetPtsDataApi } from "./api";
+
 export function renderMyApplication(applicationObj) {
     // console.log(applicationObj);
 
     let policyDetails = applicationObj?.policyDetails;
 
     policyDetails.forEach(function (policyDetailEle) {
-        $('.policy-app-status').append(generateApplicationHTML(policyDetailEle));
+
+        let applicationReqObj = {
+            "ESB_PolicyStatus_Req": {
+                "Application_No": policyDetailEle?.ApplicationNumber
+            }
+        }
+
+        // callGetPolicyStatusApi(applicationReqObj).then(function (res) {
+
+        //     console.log(res);
+
+        //     res = {
+        //         "ESB_PolicyStatus_Resp": {
+        //             "Status": "Inforce",
+        //             "PolicyNumber": "10924423",
+        //             "ContractStatus": "Contract Created Successfully."
+        //         }
+        //     }
+
+        //     let policyStatus = res?.ESB_PolicyStatus_Resp?.Status;
+
+        //     $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus));
+
+        // }).catch(function (error) {
+
+        //     console.error(error);
+
+        // })
+
+        callGetPtsDataApi(policyDetailEle?.ApplicationNumber).then(function (res) {
+            console.log(res);
+        }).catch(function (error) {
+            console.error(error);
+        })
+
+        let res = {
+            "ESB_PolicyStatus_Resp": {
+                "Status": "Inforce",
+                "PolicyNumber": "10924423",
+                "ContractStatus": "Contract Created Successfully."
+            }
+        }
+
+        let policyStatus = res?.ESB_PolicyStatus_Resp?.Status;
+
+        $('.policy-app-status').html("");
+        $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus));
+
     })
 
 }
 
 
-function generateApplicationHTML(data) {
+function generateApplicationHTML(data, policyStatus) {
 
     console.log(data);
+    console.log(policyStatus);
+
+    let applicationDate = formatDate(data.ApplicationDate);
 
     var myApplicationHTML = '<div class="applino-data">' +
-        '            <ul class="applidata-lists">' +
-        '                <li class="applidata-srno">1</li>' +
-        '                <li class="applidata-no">' + data.ApplicationNumber + '</li>' +
-        '                <li class="applidata-data-time">23/11/2023 <span class="applidata-time">10:10 AM</span></li>' +
-        '                <li class="product-selected-data">' + data.ProductName + '</li>' +
-        '                <li class="applistatus">' +
-        '                    <div class="rejectedwrapper">' +
-        '                        <img src="/content/dam/ifliwebsite/track-application/rejected-status.svg" alt="" class="rejected-img">' +
-        '                        <span class="rejected-status">Rejected</span>' +
-        '                    </div>' +
-        '                    <button class="track-now-btn">Track Now</button>' +
-        '                </li>' +
-        '            </ul>' +
-        '' +
-        '            <!-- track now button popup for desktop view  -->' +
-        '' +
-        '            <div class="tracknow-section-desktop mobile-hidden dsp-none">' +
-        '                <!-- first row  -->' +
-        '                <div class="stepper-data">' +
-        '                    <div class="left-stepper-section">' +
-        '                        <img class="stepper-icon" src="/content/dam/ifliwebsite/track-application/succes.png" alt="">' +
-        '                    </div>' +
-        '                    <div class="right-track-data">' +
-        '                        <p class="datetime-label">Submitted with Date & Time</p>' +
-        '                        <p class="date-time-value">10:10 - 10 Jul 2023</p>' +
-        '                        <p class="stepper-text">Lorem Ipsum is simply dummy text of the printing and typesetting' +
-        '                            industry.</p>' +
-        '                    </div>' +
-        '                </div>' +
-        '                <!-- second row  -->' +
-        '                <div class="stepper-data">' +
-        '                    <div class="left-stepper-section">' +
-        '                        <img class="stepper-icon" src="/content/dam/ifliwebsite/track-application/succes.png" alt="">' +
-        '                    </div>' +
-        '                    <div class="right-track-data">' +
-        '                        <p class="datetime-label">Submitted with Date & Time</p>' +
-        '                        <p class="date-time-value">10:10 - 10 Jul 2023</p>' +
-        '                        <p class="stepper-text">Lorem Ipsum is simply dummy text of the printing and typesetting' +
-        '                            industry.</p>' +
-        '                        <div class="upload-documents-section">' +
-        '                            <p class="documents-label">Upload the following documents:</p>' +
-        '                            <ul class="document-list">' +
-        '                                <li class="document-name">Adhar Front Page</li>' +
-        '                                <li class="document-name">Adhar Back Page</li>' +
-        '                                <li class="document-name">Pancard Front Page</li>' +
-        '                                <li class="document-name">Passport Copy</li>' +
-        '                            </ul>' +
-        '                        </div>' +
-        '                        <button class="upload-btn">Upload</button>' +
-        '                    </div>' +
-        '                </div>' +
-        '' +
-        '                <!-- third row  -->' +
-        '                <div class="stepper-data">' +
-        '                    <div class="left-stepper-section">' +
-        '                        <img class="stepper-icon" src="/content/dam/ifliwebsite/track-application/succes.png" alt="">' +
-        '                    </div>' +
-        '                    <div class="right-track-data">' +
-        '                        <p class="datetime-label">Submitted with Date & Time</p>' +
-        '                        <p class="date-time-value">10:10 - 10 Jul 2023</p>' +
-        '                        <p class="stepper-text">Lorem Ipsum is simply dummy text of the printing and typesetting' +
-        '                            industry.</p>' +
-        '                    </div>' +
-        '                </div>' +
-        '                <!-- fourth row  -->' +
-        '                <div class="stepper-data">' +
-        '                    <div class="left-stepper-section">' +
-        '                        <img class="stepper-icon" src="/content/dam/ifliwebsite/track-application/succes.png" alt="">' +
-        '                    </div>' +
-        '                    <div class="right-track-data">' +
-        '                        <p class="datetime-label">Submitted with Date & Time</p>' +
-        '                        <p class="date-time-value">10:10 - 10 Jul 2023</p>' +
-        '                        <p class="stepper-text">Lorem Ipsum is simply dummy text of the printing and typesetting' +
-        '                            industry.</p>' +
-        '                    </div>' +
-        '                </div>' +
-        '' +
-        '                <!-- fifth row  -->' +
-        '                <div class="stepper-data">' +
-        '                    <div class="left-stepper-section">' +
-        '                        <img class="stepper-icon" src="/content/dam/ifliwebsite/track-application/succes.png" alt="">' +
-        '                    </div>' +
-        '                    <div class="right-track-data">' +
-        '                        <p class="datetime-label">Submitted with Date & Time</p>' +
-        '                        <p class="date-time-value">10:10 - 10 Jul 2023</p>' +
-        '                        <p class="stepper-text">Lorem Ipsum is simply dummy text of the printing and typesetting' +
-        '                            industry.</p>' +
-        '                    </div>' +
-        '                </div>' +
-        '' +
-        '                <!-- sixth row  -->' +
-        '                <div class="stepper-data">' +
-        '                    <div class="left-stepper-section">' +
-        '                        <div class="status-wrapper">' +
-        '                        <img class="stepper-icon" src="/content/dam/ifliwebsite/track-application/succes.png" alt="">' +
-        '                        <div class="status-rank">5</div>' +
-        '' +
-        '                        </div>' +
-        '                        </div>' +
-        '                    <div class="right-track-data">' +
-        '                        <p class="datetime-label">Submitted with Date & Time</p>' +
-        '                        <p class="date-time-value">10:10 - 10 Jul 2023</p>' +
-        '                        <p class="stepper-text">Lorem Ipsum is simply dummy text of the printing and typesetting' +
-        '                            industry.</p>' +
-        '                    </div>' +
-        '                </div>' +
-        '' +
-        '' +
-        '' +
+        '    <ul class="applidata-lists">' +
+        '        <li class="applidata-srno">1</li>' +
+        '        <li class="applidata-no' + data.ApplicationNumber + '</li>' +
+        '        <li class="applidata-data-time">' + applicationDate.date + ' <span class="applidata-time">' + applicationDate.time + '</span></li>' +
+        '        <li class="product-selected-data">' + data.ProductName + '</li>' +
+        '        <li class="applistatus">' +
+        '            <div class="rejectedwrapper">' +
+        '                <img src="/content/dam/ifliwebsite/track-application/rejected-status.svg" alt="" class="rejected-img">' +
+        '                <span class="rejected-status">Rejected</span>' +
+        '            </div>' +
+        '            <div class="approvedwrapper">' +
+        '                <img src="/content/dam/ifliwebsite/trackapplication/rejected-status.svg" alt="" class="rejected-img">' +
+        '                <span class="rejected-status">Approved</span>' +
+        '            </div>' +
+        '            <div class="inprocesswrapper">' +
+        '                <img src="/content/dam/ifliwebsite/trackapplication/rejected-status.svg" alt="" class="rejected-img">' +
+        '                <span class="rejected-status">In Process</span>' +
+        '            </div>' +
+        '            <div class="track-btn-wrapper">' +
+        '                <button class="track-now-btn">Track Now</button>' +
         '' +
         '            </div>' +
-        '            <!-- track now button popup for desktop view  -->' +
-        '' +
-        '' +
-        '        </div>';
+        '        </li>' +
+        '    </ul>' +
+        '</div>';
 
     return myApplicationHTML;
 }
+
+function formatDate(inputDate) {
+    // Create a Date object from the input string
+    const date = new Date(inputDate);
+
+    // Get the day, month, year, hours, and minutes from the Date object
+    const day = date.getDate();
+    const month = date.getMonth() + 1; // Months are zero-based, so add 1
+    const year = date.getFullYear();
+    const hours = date.getHours();
+    const minutes = date.getMinutes();
+
+    // Format the date and time components
+    const formattedDate = `${day.toString().padStart(2, '0')}/${month.toString().padStart(2, '0')}/${year}`;
+    const formattedTime = `${hours % 12 || 12}:${minutes.toString().padStart(2, '0')} ${hours < 12 ? 'AM' : 'PM'}`;
+
+    // Create an object to hold date and time
+    const formattedDateTime = {
+        date: formattedDate,
+        time: formattedTime
+    };
+
+    return formattedDateTime;
+}
+
