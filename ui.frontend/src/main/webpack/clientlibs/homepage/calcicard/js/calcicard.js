@@ -39,7 +39,8 @@ $('.calci-card-section .calci-card-section__wrapper .cmp-container').each(functi
                     settings: {
                         slidesToShow: 1.55,
                         arrows: false,
-                        slidesToScroll: 1
+                        slidesToScroll: 1,
+                        dots:true,
                     }
                 },
                 {

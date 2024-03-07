@@ -26,6 +26,7 @@
         gap: 24px;
         border-radius: 48px;
         background: #edf4fd;
+        z-index: 1;
 
         @include mobile() {
           display: flex;

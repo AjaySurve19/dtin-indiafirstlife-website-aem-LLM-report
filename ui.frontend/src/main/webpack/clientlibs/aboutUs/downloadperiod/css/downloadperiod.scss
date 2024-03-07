@@ -247,9 +247,11 @@
             border-radius: 8px;
             border: 1px solid #dedcdd;
             background: #fff;
-            width: 194px;
+            min-width: 194px;
+            width: 100%;
 
             @include mobile() {
+              min-width: auto;
               width: 100%;
             }
 

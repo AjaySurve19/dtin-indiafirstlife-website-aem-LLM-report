@@ -281,6 +281,7 @@
             max-width: 416px;
             min-width: 416px;
             max-height: 64px;
+            cursor: pointer;
 
             @include laptop {
                 max-width: 31.7%;

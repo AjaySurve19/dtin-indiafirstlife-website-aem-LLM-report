@@ -117,7 +117,8 @@
         @include mobile {
             display: flex !important;
             justify-content: center;
-            margin-top: 31px;
+            margin: 0px;
+            margin-top: 24px;
         }
 
         .cmp-button {
