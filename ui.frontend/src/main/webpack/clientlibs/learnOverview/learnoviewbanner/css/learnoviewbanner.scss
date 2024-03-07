@@ -126,7 +126,7 @@
                   @include mobile {
                     
                     font-size: rem(14px);
-                    line-height: 19.6px;
+                    line-height: 20px;
                     letter-spacing: -0.2px;
 
 
@@ -263,6 +263,11 @@
       .cmp-container {
         width: 100%;
 
+        .cmp-image{
+          @include mobile{
+            width: 100%;
+          }
+        }
         .image {
           @include laptop {
             width: 100%;

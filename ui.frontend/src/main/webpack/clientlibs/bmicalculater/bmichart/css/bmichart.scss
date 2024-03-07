@@ -1,0 +1,188 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+
+
+.bmichart-section {
+    .cmp-container {
+        .bmi-title {
+            .cmp-text {
+                h3 {
+                    color: $Aubergine;
+                    font-family: $gotham-pro;
+                    font-size: rem(32px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 34.56px;
+                    margin-bottom: 24px;
+
+                    @include mobile {
+                        font-size: rem(24px);
+                        line-height: 25.92px;
+
+                    }
+                }
+            }
+        }
+
+        .bmi-description {
+            .cmp-text {
+                p {
+                    color: var(--Grays-Black, #221F20);
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 22.4px;
+                    margin-bottom: 48px;
+
+                    @include mobile {
+                        display: none;
+
+                    }
+                }
+            }
+        }
+
+        .bmi-para {
+            .cmp-text {
+                p {
+                    color: var(--Grays-Black, #221F20);
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 25.6px;
+                    letter-spacing: -0.3px;
+
+                    @include mobile {
+                        font-size: rem(14px);
+                        line-height: 20.72px;
+                    }
+
+                    .spancontent {
+                        font-weight: map-get($font-weights, medium);
+
+                    }
+                }
+            }
+        }
+
+        .bmi-table {
+            max-width: 1280px;
+            width: 100%;
+
+            @include mobile {
+                max-width: unset;
+                overflow-x: scroll;
+                margin-right: -16px;
+            }
+
+            .cmp-text {
+                margin-top: 32px;
+                width: 100%;
+                margin-bottom: 48px;
+
+                table {
+                    width: 100%;
+                    border-radius: 8px;
+                    border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+
+                    tbody {
+                        tr {
+                            th {
+                                width: 16.7%;
+                                height: 50px;
+                                color: var(--Grays-Black, #221F20);
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 25.6px;
+                                letter-spacing: -0.3px;
+                                background: #ffffff;
+                                padding: 12px 16px;
+                                text-align: left;
+
+                            }
+
+                            td {
+                                padding: 12px 16px;
+                                width: 16.7%;
+                                height: 50px;
+
+                                &:nth-child(2) {
+                                    background-color: #003E61;
+                                    color: white;
+                                }
+
+                                &:nth-child(3) {
+                                    background-color: #44AC53;
+                                    color: white;
+                                }
+
+                                &:nth-child(4) {
+                                    background-color: #FFB952;
+                                    color: white;
+                                }
+
+                                &:nth-child(5) {
+                                    background-color: #F26E10;
+                                    color: white;
+                                }
+
+                                &:nth-child(6) {
+                                    background-color: #DA3832;
+                                    color: white;
+                                }
+
+
+
+                            }
+                        }
+                    }
+                }
+
+            }
+
+        }
+
+        .bmiimage {
+
+         
+
+            // max-width: 1280px;
+            // width: 100%;
+            @include mobile {
+               
+               
+                
+                margin-right: -16px;
+                margin-bottom: 32px;
+            }
+
+            .cmp-image {
+
+                margin-top: 48px;
+
+
+                @include mobile {
+                    margin-top: 32px;
+                    overflow: auto;
+                }
+
+                .cmp-image__image {
+                        max-width: 1280px;
+                        width: 100%;
+
+
+                    @include mobile {
+                        max-width: unset;
+                        width: 1280px;
+                        margin-bottom: 32px;
+                       
+                       
+                    }
+                }
+            }
+
+        }
+    }
+}

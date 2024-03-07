@@ -9,12 +9,12 @@
     gap: 24px;
     background: var(--brand-orange-orange-50, #FFEFE4);
     max-width: initial;
-    padding-top: 48px;
-    padding-bottom: 48px;
+    // padding-top: 48px;
+    // padding-bottom: 48px;
 
     @include mobile {
-        padding-top: 40px;
-        padding-bottom: 40px;
+        // padding-top: 40px;
+        // padding-bottom: 40px;
         max-width: 80pc;
         margin: 0 auto;
         align-items: initial;
@@ -640,6 +640,90 @@
             }
 
 
+
+        }
+        .term-plan-main{
+            >.cmp-container{
+                .slick-arrow{
+                    &::before{
+                        top: 50px;
+                    }
+                }
+                .slick-prev {
+                    z-index: 2;
+                    right: 0px;
+                    top: 0px;
+                    left: 100%;
+                    bottom: 100%;
+                    margin-left: -146px;
+        
+                    @include mobile {
+                        display: none;
+                    }
+                    &::before {
+                        content: url("/content/dam/ifliwebsite/icons/left-arrow-btn.png");
+                        height: 40px;
+                        width: 40px;
+                        position: absolute;
+                        left: 43px;
+                        opacity: 1;
+                        margin-top: 40px;
+                        @include mobile {
+                            display: none;
+                        }
+                    }
+                }
+                .slick-next {
+                    margin: 0px;
+                    margin-right: 44px;
+                    top: 0px;
+        
+                    &::before {
+                        content: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png");
+                        height: 20px;
+                        width: 20px;
+                        z-index: 1;
+                        position: absolute;
+                        opacity: 1;
+                        margin-top: 40px;
+                        left: -3px;
+        
+                        @include mobile {
+                            display: none;
+                        }
+                    }
+                }
+                .slick-disabled{
+                    opacity: 0.25;
+                    cursor: auto;
+                }
+                .slick-dots{
+        
+                  @include mobile{
+                    bottom: -15px;
+                  }
+                    li {
+                        button{
+                            background: #fff;
+                            height: 10px;
+                            width: 10px;
+                            border-radius: 50%;
+                            opacity: 0.25px;
+                        }
+                    }
+                    .slick-active{
+                        button{
+                            background: $pumpkin;
+                                height: 10px;
+                                width: 10px;
+                                border-radius: 50%;
+                                &::before{
+                                    content: "";
+                                }
+                        }
+                    }
+                }
+            }
 
         }
     }

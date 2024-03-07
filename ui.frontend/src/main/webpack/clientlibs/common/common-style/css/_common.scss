@@ -362,3 +362,16 @@ button{
     }
 
 }
+
+// for bullet points
+.bullet_points ul, .bullet_points ul li{
+    list-style: disc;
+    margin-left: 10px;
+}
+
+sup {
+    vertical-align: super;
+}
+sub{
+    vertical-align: sub;
+}

@@ -1,0 +1,313 @@
+package com.ifli.website.core.services.impl;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.ifli.website.core.constants.UserManagementConstants;
+import com.ifli.website.core.services.NavConfigurationService;
+import com.ifli.website.core.services.NavUpdateService;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.ClientProtocolException;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.config.RequestConfig;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.impl.client.HttpClientBuilder;
+import org.apache.sling.api.resource.LoginException;
+import org.apache.sling.api.resource.ResourceResolver;
+import org.apache.sling.api.resource.ResourceResolverFactory;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import javax.jcr.Node;
+import javax.jcr.NodeIterator;
+import javax.jcr.RepositoryException;
+import javax.jcr.Session;
+import javax.jcr.query.Query;
+import javax.jcr.query.QueryManager;
+import javax.jcr.query.QueryResult;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.Period;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+
+
+@Component(service = NavUpdateService.class, immediate = true)
+public class NavUpdateImpl implements NavUpdateService {
+
+	@Reference
+	NavConfigurationService navConfigurationService;
+
+	@Reference
+	ResourceResolverFactory resourceResolverFactory;
+
+	private final Logger logger = LoggerFactory.getLogger(NavUpdateImpl.class);
+	@Override
+	public boolean navUpdate(String resourcePath, String category) {
+
+		logger.debug("Nav Update API Response");
+		ResourceResolver resourceResolver = null;
+		Session session = null;
+		try {
+
+			List < Object > objectList = new ArrayList < > ();
+			Map < String, Object > map = new HashMap < > ();
+			map.put(ResourceResolverFactory.SUBSERVICE, UserManagementConstants.SUB_SERVICE);
+
+			resourceResolver = resourceResolverFactory.getServiceResourceResolver(map);
+			session = resourceResolver.adaptTo(Session.class);
+			String navdetails = navdetails();
+			JsonObject navobj = JsonParser.parseString(navdetails).getAsJsonObject();
+			JsonArray navjson = navobj.getAsJsonArray("getFundNavDetails");
+			for (JsonElement element: navjson) {
+				contentFragmentUpdate(session, element, "nav");
+			}
+			String navreturns=navreturn();
+			JsonObject navReturnsObj = JsonParser.parseString(navreturns).getAsJsonObject();
+			JsonArray navreturnsjson = navReturnsObj.getAsJsonArray("getFundIrrDetails");
+			for (JsonElement element: navreturnsjson) {
+				contentFragmentUpdate(session, element, "navreturns");
+			}
+
+			return false;
+		} catch (LoginException e) {
+			throw new RuntimeException(e);
+		} finally {
+			resourceResolver.close();
+			if (session.isLive()) {
+				session.logout();
+			}
+		}
+	}
+
+	public void contentFragmentUpdate(Session session, JsonElement navjson, String nav) {
+		JsonObject jsonObject = navjson.getAsJsonObject();
+		JsonObject cleanedJsonObject = new JsonObject();
+		for (String key: jsonObject.keySet()) {
+			String cleanedKey = key.trim().replaceAll("\\s+", "");
+			JsonElement value = jsonObject.get(key);
+			cleanedJsonObject.add(cleanedKey, value);
+		}
+
+		QueryManager queryManager = null;
+		try {
+			queryManager = session.getWorkspace().getQueryManager();
+
+			StringBuffer stringBuffer = new StringBuffer();
+
+			if (nav.equals("nav")) {
+				stringBuffer.append("SELECT * FROM [nt:unstructured] AS s WHERE ISDESCENDANTNODE([/content/dam/ifliwebsite/in/en/content-fragment/fund-details]) and s.[fundcode]='" + cleanedJsonObject.get("unitVirtualFund").getAsString() + "'");
+			}else if(nav.equals("navreturns")) {
+				stringBuffer.append("SELECT * FROM [nt:unstructured] AS s WHERE ISDESCENDANTNODE([/content/dam/ifliwebsite/in/en/content-fragment/fund-details]) and s.[fundcode]='" + cleanedJsonObject.get("fundcode").getAsString() +"'");
+			}
+
+			logger.debug("Fund Update QUERY {}", stringBuffer);
+			Query query = queryManager.createQuery(stringBuffer.toString(), Query.JCR_SQL2);
+			QueryResult queryResult = query.execute();
+			NodeIterator nodeIterator = queryResult.getNodes();
+			while (nodeIterator.hasNext()) {
+				Node node = nodeIterator.nextNode();
+				if (nav.equals("nav")) {
+					node.setProperty("fundnav", cleanedJsonObject.get("unitBarePrice").getAsString());
+					LocalDate date = LocalDate.parse(cleanedJsonObject.get("effectiveDate").getAsString());
+
+					// Define a formatter to format the date
+					DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH);
+
+					// Format the date using the defined formatter
+					String formattedDate = date.format(formatter);
+					node.setProperty("asOfDate", formattedDate);
+					session.save();
+				}
+				if(nav.equals("navreturns")){
+					if(cleanedJsonObject.get("calcperiod").getAsString().equals("5 Years Ago")){
+						node.setProperty("numberOfYearsRetur","5 Years");
+					}else {
+						LocalDate startDate = LocalDate.parse(cleanedJsonObject.get("calcstartdate").getAsString());
+						LocalDate endDate = LocalDate.parse(cleanedJsonObject.get("maxnavdate").getAsString());
+						Period period = Period.between(startDate, endDate);
+						String years="";
+						String months="";
+						if (period.getYears() > 0) {
+							years=period.getYears() + " year";
+							if (period.getYears() > 1) {
+								years+=("s");
+							}
+							years+=", ";
+						}
+
+						if (period.getMonths() > 0) {
+							months=period.getMonths() + " month";
+							if (period.getMonths() > 1) {
+								months+="s";
+							}
+						}
+						node.setProperty("numberOfYearsRetur",years +" "+months);
+					}
+
+					node.setProperty("returnsPercentage", cleanedJsonObject.get("irr").getAsString());
+					session.save();
+				}
+			}
+		} catch (RepositoryException e) {
+			logger.error("RepositoryException", e.getMessage());
+		}
+
+	}
+	public String navdetails() {
+		try {
+			HttpClientBuilder builder = HttpClientBuilder.create();
+			RequestConfig requestConfig = RequestConfig.custom().setConnectTimeout(10000).setSocketTimeout(10000).build();
+			builder.setDefaultRequestConfig(requestConfig);
+			HttpClient client = HttpClientBuilder.create().build();
+			builder.setDefaultRequestConfig(requestConfig);
+			HttpPost post = new HttpPost(navConfigurationService.getNavauthUrl());
+			post.addHeader("Content-Type", "application/x-www-form-urlencoded");
+			post.addHeader("Authorization", navConfigurationService.getNavauthHeader());
+			String param = "grant_type=" + URLEncoder.encode(navConfigurationService.getNavGrant_type(), "UTF-8");
+
+			post.setEntity(new StringEntity(param));
+			HttpResponse httpResponse = client.execute(post);
+			int statusCode = httpResponse.getStatusLine().getStatusCode();
+			BufferedReader br = new BufferedReader(new InputStreamReader((httpResponse.getEntity().getContent())));
+			String output;
+			String responseJsonString = "";
+
+			if (statusCode != 200 && statusCode != 201) {
+				if (httpResponse.getStatusLine().getStatusCode() == 401) {
+					logger.debug("Authorization Failed");
+				} else {
+					//throw new ServiceException(" Failed HTTP Resonse: " + httpResponse.toString());
+				}
+			}
+
+			while ((output = br.readLine()) != null) {
+				responseJsonString = responseJsonString + output;
+			}
+
+			JsonObject accessapi = JsonParser.parseString(responseJsonString).getAsJsonObject();
+			logger.debug("Access Token:" + accessapi);
+			HttpPost navpost = new HttpPost(navConfigurationService.getNavDetailsApiUrl());
+			navpost.addHeader("Content-Type", "application/json");
+			navpost.addHeader("Authorization", "Bearer " + accessapi.get("access_token").getAsString());
+			navpost.addHeader("EncryptedIsFalse", "true");
+			JsonObject jsonObject = new JsonObject();
+			LocalDate currentDate = LocalDate.now();
+
+			// Define the desired date format
+			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
+
+			// Format the current date using the defined formatter
+			String formattedDate = currentDate.format(formatter);
+			jsonObject.addProperty("effectiveDate", formattedDate);
+			String jsonString = jsonObject.toString();
+			navpost.setEntity(new StringEntity(jsonString));
+			HttpResponse navresp = client.execute(navpost);
+			int navstatusCode = navresp.getStatusLine().getStatusCode();
+			BufferedReader navbr = new BufferedReader(new InputStreamReader((navresp.getEntity().getContent())));
+			String navoutput;
+			String navresponseJsonString = "";
+
+			if (navstatusCode != 200 && navstatusCode != 201) {
+				if (navresp.getStatusLine().getStatusCode() == 401) {
+					logger.debug("Authorization Failed");
+				} else {
+					//throw new ServiceException(" Failed HTTP Resonse: " + httpResponse.toString());
+				}
+			}
+
+			while ((navoutput = navbr.readLine()) != null) {
+				navresponseJsonString = navresponseJsonString + navoutput;
+			}
+
+
+			logger.debug("Nav Details: ", navresponseJsonString);
+			return navresponseJsonString;
+		} catch (UnsupportedEncodingException e) {
+			throw new RuntimeException(e);
+		} catch (ClientProtocolException e) {
+			throw new RuntimeException(e);
+		} catch (IOException e) {
+			throw new RuntimeException(e);
+		}
+	}
+
+	public  String navreturn(){
+		try {
+			HttpClientBuilder builder = HttpClientBuilder.create();
+			RequestConfig requestConfig = RequestConfig.custom().setConnectTimeout(10000).setSocketTimeout(10000).build();
+			builder.setDefaultRequestConfig(requestConfig);
+			HttpClient client = HttpClientBuilder.create().build();
+			builder.setDefaultRequestConfig(requestConfig);
+			HttpPost post = new HttpPost(navConfigurationService.getNavReturnsauthUrl());
+			post.addHeader("Content-Type", "application/x-www-form-urlencoded");
+			post.addHeader("Authorization", navConfigurationService.getNavReturnsauthHeader());
+			String param = "grant_type=" + URLEncoder.encode(navConfigurationService.getNavGrant_type(), "UTF-8");
+
+			post.setEntity(new StringEntity(param));
+			HttpResponse httpResponse = client.execute(post);
+			int statusCode = httpResponse.getStatusLine().getStatusCode();
+			BufferedReader br = new BufferedReader(new InputStreamReader((httpResponse.getEntity().getContent())));
+			String output;
+			String responseJsonString = "";
+
+			if (statusCode != 200 && statusCode != 201) {
+				if (httpResponse.getStatusLine().getStatusCode() == 401) {
+					logger.debug("Authorization Failed");
+				} else {
+					//throw new ServiceException(" Failed HTTP Resonse: " + httpResponse.toString());
+				}
+			}
+
+			while ((output = br.readLine()) != null) {
+				responseJsonString = responseJsonString + output;
+			}
+
+			JsonObject accessapi = JsonParser.parseString(responseJsonString).getAsJsonObject();
+			logger.debug("Access Token:" + accessapi);
+			HttpGet navpost = new HttpGet(navConfigurationService.getNavReturnsApiUrl());
+			navpost.addHeader("Content-Type", "application/json");
+			navpost.addHeader("Authorization", "Bearer " + accessapi.get("access_token").getAsString());
+			navpost.addHeader("EncryptedIsFalse", "true");
+			HttpResponse navresp = client.execute(navpost);
+			int navstatusCode = navresp.getStatusLine().getStatusCode();
+			BufferedReader navbr = new BufferedReader(new InputStreamReader((navresp.getEntity().getContent())));
+			String navoutput;
+			String navresponseJsonString = "";
+
+			if (navstatusCode != 200 && navstatusCode != 201) {
+				if (navresp.getStatusLine().getStatusCode() == 401) {
+					logger.debug("Authorization Failed");
+				} else {
+					//throw new ServiceException(" Failed HTTP Resonse: " + httpResponse.toString());
+				}
+			}
+
+			while ((navoutput = navbr.readLine()) != null) {
+				navresponseJsonString = navresponseJsonString + navoutput;
+			}
+
+
+			logger.debug("Nav Returns Details: ", navresponseJsonString);
+			return navresponseJsonString;
+		} catch (UnsupportedEncodingException e) {
+			throw new RuntimeException(e);
+		} catch (ClientProtocolException e) {
+			throw new RuntimeException(e);
+		} catch (IOException e) {
+			throw new RuntimeException(e);
+		}
+	}
+
+}

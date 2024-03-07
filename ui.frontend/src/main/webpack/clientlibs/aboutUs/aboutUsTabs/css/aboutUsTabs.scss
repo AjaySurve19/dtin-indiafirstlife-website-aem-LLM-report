@@ -20,13 +20,16 @@
         max-width: 1280px;
         width: 100%;
         height: max-content;
-        padding: 24px 0;
+        padding: 8px;
         justify-content: flex-start;
         align-items: center;
-        gap: 24px;
+        gap: 16px;
         border-radius: 48px;
         background: #edf4fd;
         z-index: 1;
+        position: sticky;
+        top: 111px;
+        // z-index: 14;
 
         @include mobile() {
           display: flex;
@@ -35,7 +38,7 @@
           align-items: center;
           gap: 24px;
           align-self: stretch;
-          border-radius: 32px;
+          border-radius: 0px;
           background: #edf4fd;
           flex-wrap: nowrap;
           overflow: scroll;
@@ -46,7 +49,7 @@
           display: flex;
           padding: 8px 12px;
           align-items: center;
-          gap: 8px;
+          // gap: 8px;
           color: $yankees-blue;
           font-family: $gotham-pro;
           font-size: rem(16px);
@@ -65,18 +68,18 @@
             min-width: max-content;
           }
 
-          &::before {
-            content: "";
-            height: 24px;
-            background-image: url("/content/dam/ifliwebsite/icons/arrow-right.svg");
-          }
+          // &::before {
+          //   content: "";
+          //   height: 24px;
+          //   // background-image: url("../../../../content/dam/ifliwebsite/icons/right-tab-arrow.png");
+          // }
 
           &.cmp-tabs__tab--active {
             border: none;
             display: flex;
-            padding: 6px 12px;
+            padding: 8px 15px;
             align-items: center;
-            gap: 8px;
+            gap: 2.5px;
             border-radius: 40px;
             background: #c7e0f8;
             color: $yankees-blue;
@@ -99,7 +102,8 @@
               content: "";
               width: 24px;
               height: 24px;
-              background-image: url("/content/dam/ifliwebsite/icons/arrow-right.svg");
+              background-image: url("/content/dam/ifliwebsite/icons/right-tab-arrow.png");
+
             }
           }
         }
@@ -107,6 +111,7 @@
 
       .cmp-tabs__tabpanel {
         width: 100%;
+
         .text_img_wrapper {
           &.text_img_right_image {
             .cmp-container {
@@ -158,6 +163,7 @@
               }
             }
           }
+
           .cmp-container {
             display: grid;
             grid-template-areas:
@@ -170,6 +176,7 @@
               grid-area: heading;
               margin-bottom: 55px;
               margin-top: 65px;
+
               .cmp-title {
                 text-align: center;
                 max-width: 845px;
@@ -191,6 +198,7 @@
               &:nth-child(2) {
                 grid-area: leftDetails;
               }
+
               &:nth-child(3) {
                 grid-area: rightDetails;
               }
@@ -225,33 +233,39 @@
           }
         }
 
-        .border-bottom {
-        }
+        .border-bottom {}
       }
     }
   }
-  &.about-us-orange-tabs{
+
+  &.about-us-orange-tabs {
     // margin-bottom: 8px;
-    
-    @include mobile{
+
+    @include mobile {
       // margin-bottom: 2px;
     }
-    .cmp-tabs{
+
+    .cmp-tabs {
       width: 100%;
-      .cmp-tabs__tablist{
+
+      .cmp-tabs__tablist {
         align-items: flex-start;
-        background: var(--Grays-White,#fff);
+        background: var(--Grays-White, #fff);
         display: flex;
         padding: 8px 0 8px 0;
         flex-wrap: wrap;
         list-style: none;
-        @include mobile{
+        position: unset;
+        top: unset;
+        z-index: unset;
+        @include mobile {
           padding: 24px 0 8px;
-          border-bottom:1px solid #DEDCDD;
+          border-bottom: 1px solid #DEDCDD;
           margin-bottom: 40px;
         }
+
         .cmp-tabs__tab {
-          background: var(--Grays-White,#fff);
+          background: var(--Grays-White, #fff);
           border-radius: 8px 8px 1px 1px;
           color: #221f20;
           display: flex;
@@ -260,20 +274,30 @@
           font-weight: map-get($font-weights, regular);
           justify-content: center;
           line-height: 18px;
-          padding: 17px 24px 16px 24px; 
-          @include mobile{
+          padding: 17px 24px 16px 24px;
+
+          @include mobile {
             font-size: rem(14px);
             padding: 16px 20px;
           }
-          &.cmp-tabs__tab--active{
-            background: #FFEFE4;;
+
+          &.cmp-tabs__tab--active {
+            background: #FFEFE4;
+            ;
             font-weight: map-get($font-weights, medium);
             position: relative;
             left: 0;
             border-radius: 8px 8px 1px 1px;
             border-bottom: 3px solid orange;
             padding: 17px 24px 16px 24px;
-            @include mobile{
+            &::before {
+              content: "";
+              width: unset;
+              height: unset;
+              background-image: url("/content/dam/ifliwebsite/icons/right-tab-arrow.png");
+
+            }
+            @include mobile {
               padding: 20px 16px;
 
             }
@@ -281,5 +305,11 @@
         }
       }
     }
+  }
+}
+.non-stickey-tab{
+  .cmp-tabs__tablist{
+    position: sticky;
+    z-index: 1;
   }
 }

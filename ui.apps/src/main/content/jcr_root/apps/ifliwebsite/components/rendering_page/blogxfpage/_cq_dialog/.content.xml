@@ -78,6 +78,64 @@
                                     </description>
                                 </items>
                             </column>
+                             <treasure
+                                        jcr:primaryType="nt:unstructured"
+                                        jcr:title="Treasure Content"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset">
+                                        <items jcr:primaryType="nt:unstructured">
+                                    <treasuretitle
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Title for Treasure Content"
+                                        name="./treasuretitle"
+                                        renderReadOnly="{Boolean}true"/>
+                                    <treasureimage
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                        fieldLabel="Enter Featured Image Path for Treasure Content"
+                                        name="./treasureimage"
+                                        rootPath="/content/dam/"/>
+                                    <treasuretagging
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="cq/gui/components/coral/common/form/tagfield"
+                                        allowBulkEdit="{Boolean}true"
+                                        autocreateTag="{Boolean}true"
+                                        fieldDescription="Tagging for Treasure Content"
+                                        fieldLabel="Tagging for Treasure Content"
+                                        multiple="{Boolean}true"
+                                        name="./treasuretagging">
+                                        <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="cq:tags"/>
+                                    </treasuretagging>
+                                    <writtenby
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Writtenby Treasure Content"
+                                        name="./writtenby"
+                                        renderReadOnly="{Boolean}true"/>
+                                    <treasuredate
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/datepicker"
+                                        displayedFormat="MMMM DD, YYYY hh:mm a"
+                                        displayTimezoneMessage="{Boolean}true"
+                                        fieldLabel="Publish Date for Treasure Content"
+                                        name="./treasuredate"
+                                        renderReadOnly="{Boolean}true"
+                                        type="treasuredate"/>
+                                    <treasuredescription
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
+                                                fieldLabel="Description for Treasure Content"
+                                                name="./treasuredescription"
+                                                renderReadOnly="{Boolean}true">
+                                        <granite:data
+                                                    jcr:primaryType="nt:unstructured"
+                                                    allowBulkEdit="{Boolean}true"
+                                                    cq-msm-lockable="jcr:description"/>
+                                    </treasuredescription>
+                                    </items>
+                            </treasure>
                         </items>
                     </blogs>
                 </items>

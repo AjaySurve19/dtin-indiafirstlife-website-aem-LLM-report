@@ -16,12 +16,13 @@
     .ifl-title {
         .cmp-title__text {
             width: 85%;
-            margin-bottom: 0px;
+            // margin-bottom: 0px;
             color: $Aubergine;
             font-family: $gotham-pro;
             font-size: rem(32px);
             font-weight: map-get($font-weights, medium);
             line-height: 34.56px;
+            margin-bottom: 32px;
 
             /* 25.92px */
             @include tab {
@@ -43,12 +44,38 @@
     }
 
     &__wrapper {
+        // width: 100%;
+        // display: inline-flex;
+        // justify-content: flex-start;
+
         >.cmp-container {
             margin-bottom: 0;
+            // display: flex;
+            // justify-content: flex-start;
+            display: flex;
+            gap: 24px;
+            &.three-calci-cards{
+                .calci-card{
+                    width: calc((100% - 48px) / 3);
+                }
+            }
+            &.four-calci-cards{
+                .calci-card{
+                    width: calc((100% - 72px) / 4);
+                }
+            }
+            &.one-calci-cards{
+                .calci-card{
+                    width: calc((100% - 48px) / 3);
+                    @include mobile{
+                        width: 100%;
+                    }
+                }
+            }
 
             .slick-next {
                 position: absolute;
-                top: -28px;
+                top: -62px;
                 left: unset;
                 right: 20px;
                 z-index: 1;
@@ -69,7 +96,7 @@
 
             .slick-prev {
                 position: absolute;
-                top: -28px;
+                top: -62px;
                 left: unset;
                 right: 84px;
                 z-index: 1;
@@ -101,7 +128,7 @@
 
                 .slick-track {
                     display: flex;
-                    padding: 32px 0 0 0;
+                    // padding: 32px 0 0 0;
 
                     @include mobile {
                         padding-bottom: 16px;
@@ -246,6 +273,21 @@
                 }
             }
         }
+        &.dsk-four-card{
+            .cmp-container{
+                .calci-card{
+                    width: calc((100% - 72px) / 4);
+                }
+                &.one-calci-cards{
+                    .calci-card{
+                        @include mobile{
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+        }
+    
     }
 
     .slick-dots {

@@ -1,0 +1,73 @@
+<div class="loan-policy-data">
+    <div class="loant-policy-data-title"
+        data-sly-resource="${'loan-against-policy-data-title' @resourceType='/apps/ifliwebsite/components/text'}">
+    </div>
+    <div class="loan-policy-data-subtitle"
+        data-sly-resource="${'loan-against-policy-data-subtitle' @resourceType='/apps/ifliwebsite/components/text'}">
+    </div>
+    <div class="loan-policy-data-form">
+        <div class="input_wrapper">
+            <label class="input_label" for="">Your Policy Number</label>
+            <div class="input-field-wrapper input-gray-background"> 
+                <input type="text"  class=" input-field  policynm" placeholder="" ><p id="policyNumb"></p></input>
+            </div>
+        </div>
+
+        <div class="loan-policy-form-data">
+            <div class="loan-policy-card">
+                <label for="">Policy Holder</label>
+                <p class="policyHolderName"></p>
+            </div>
+            <div class="hideinUI">
+                <p class="mobileNumber" data-key="MobileNo"></p>
+            </div>
+            <div class="loan-policy-card">
+                <label for="">Policy Status</label>
+                <p id="policyStat"></p>
+            </div>
+            <div class="loan-policy-card">
+                <label for="">Policy Issue Date</label>
+                <p id="policyIssueDate">13 Oct 2023</p>
+            </div>
+            <div class="loan-policy-card">
+                <label for="">Policy Term</label>
+                <p id="policyTerm"></p>
+            </div>
+            <div class="loan-policy-card">
+                <label for="">Policy Payment Term</label>
+                <p id="policyPaymentTerm">20 Yrs</p>
+            </div>
+            <div class="loan-policy-card">
+                <label for="">Eligible Loan Amount</label>
+                <p>₹ <span id="eligibleLoanAmt"></span></p>
+            </div>    
+        </div>
+
+        <div class="input_wrapper">
+            <label class="input_label" for="">Required Loan Amount</label>
+            <div class="input-field-wrapper "> 
+                <input type="text" class="input-field " placeholder=""><p>₹ <span id="requiredLoanAmt"></span></p></input>
+            </div>
+        </div>
+
+        <form action="" class="feedback-check" >
+            <input type="checkbox" id="vehicle1" class="feeback-checkbox" name="vehicle1" value="">
+            <label for="feed" class="feedback-text">I <b><span class="policyHolderName"></span></b>, confirm that I have requested for Loan Against Policy, I have read the <b>Terms and Conditions</b> and agree by the same</label><br>
+        </form>
+
+        <div class="loan-policy-buttons">
+            <button class="cancel-buttn"><span>Cancel</span></button>
+            <button class="get-otp-buttn otp-btn"><Span>Get OTP</Span></button>
+        </div>
+    </div>
+</div>   
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,241 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.cards-with-direction-title {
+    .cmp-title__text {
+        color: var(--Grays-Black, #221F20);
+        font-family: $gotham-pro;
+        font-size: rem(32px);
+        font-weight: map-get($font-weights, medium);
+        line-height: 34.56px; /* 25.92px */
+
+        @include mobile {
+            font-size: 24px;
+            width: 100%;
+            line-height: 25.92px;
+        }
+    }
+}
+
+.cards-with-direction-cont {
+    margin-top: 24px;
+    
+    .cmp-container {
+        overflow-x: scroll;
+        padding-bottom: 24px;
+        display: flex;
+        @include mobile{
+            overflow-x: unset;
+        } 
+        
+            .slick-next {
+                position: absolute;
+                top: -62px;
+                left: unset;
+                right: 20px;
+                z-index: 1;
+
+                &::before {
+                    content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
+                    display: block;
+                    height: 40px;
+                    width: 40px;
+                    opacity: 1;
+                }
+
+                &.slick-disabled::before {
+                    cursor: auto;
+                    opacity: 0.25;
+                }
+            }
+    
+            .slick-prev {
+                position: absolute;
+                top: -62px;
+                left: unset;
+                right: 84px;
+                z-index: 1;
+
+                &::before {
+                    content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
+                    display: block;
+                    height: 40px;
+                    width: 40px;
+                    opacity: 1;
+                }
+
+                &.slick-disabled {
+                    cursor: auto;
+
+                    &::before {
+                        opacity: 0.25;
+                    }
+                }
+            }
+    
+            .slick-list {
+                @include mobile {
+                    margin-right: -16px;                   
+                }
+                .slick-track {
+                    @include mobile {
+                        display: flex;
+                        padding-bottom: 0;
+                        padding-top: 0;
+                    }
+
+                    .slick-slide {
+                        @include mobile {
+                            margin: 0 16px 0 0;
+                            width: 100%;
+                            height: auto;
+                            min-height: inherit;
+                        }
+                    }
+                }
+            }
+        
+        .cards-with-direction-teaser {
+            display: flex;
+            @include mobile{
+
+            }
+            &::after {
+                content: url("/content/dam/ifliwebsite/icons/arrow-pointer.svg");
+                margin: 0 24px;
+                width: 95px;
+                height: 36px;
+                display: flex;
+                align-self: center;
+                
+                @include mobile{
+                    display: none;
+                }
+            }
+        
+            &::after {
+                content: url("/content/dam/ifliwebsite/icons/arror-pointer-down.svg");
+                margin: 0 24px;
+                width: 95px;
+                height: 36px;
+                display: flex;
+                align-self: center;
+                
+                @include mobile{
+                    display: none;
+                }
+            }
+
+            &:last-child{
+                &::after {
+                    display: none;
+                }
+            }
+            
+            .cmp-teaser {
+                display: flex;
+                flex-direction: column-reverse;
+                padding: 32px;
+                gap: 16px;
+                border-radius: 24px;
+                border: 0.4px solid #B3B0B1;
+                background: #FFF;
+                width: 100%;
+                min-width: 331px;
+                justify-content: flex-end;
+                @include mobile{
+                    min-width: 100%;
+                }
+
+                .cmp-teaser__content {
+                    .cmp-teaser__pretitle {
+                        color: #221F20;
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 18.56px;
+                        /* 18.56px */
+                        letter-spacing: -0.2px;
+                        margin-bottom: 16px;
+                    }
+
+                    .cmp-teaser__title {
+                        color: #4D4B4C;
+                        font-family: "Gotham Pro";
+                        font-size: rem(14px);
+                        font-weight: 400;
+                        line-height: 19.6px;
+                        letter-spacing: -0.2px;
+                    }
+                }
+
+                .cmp-teaser__image {
+                    .cmp-image {
+                        .cmp-image__image {
+                            height: 40px;
+                            width: 40px;
+                        }
+                    }
+                }
+            }
+        }
+        
+    }
+    // scrollbar-css-start
+    ::-webkit-scrollbar {
+        width: 327px;
+        height: 8px;
+        @include mobile{
+            -webkit-appearance: none;
+        }
+    }
+    .slick-dots {
+        bottom: -16px;
+    
+        li.slick-active button:before {
+            background: #F26522;
+            height: 10px;
+            width: 10px;
+            content: "";
+    
+        }
+    
+        li {
+            width: 10px;
+            height: 10px;
+    
+            button {
+                height: 0px;
+                width: 0px;
+    
+                &:before {
+                    background: #FFD0AF;
+                    border-radius: 50%;
+                    content: "";
+                    width: 8px;
+                    height: 8px;
+                } 
+            }
+    
+    
+        }
+    }
+
+    ::-webkit-scrollbar-track {
+        width: 94px;
+        height: 8px;
+        border-radius: 8px;
+        background: var(--Grays-Gray-50, #F4F3F4);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        border-radius: 8px;
+        background: $twilight;
+
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: $black-12;
+    }
+}

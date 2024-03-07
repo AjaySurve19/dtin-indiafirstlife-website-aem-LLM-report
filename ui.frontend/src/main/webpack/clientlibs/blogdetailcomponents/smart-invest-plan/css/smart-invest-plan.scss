@@ -1,0 +1,204 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.smart-invest-plan-container.box-container {
+    @include mobile {
+        padding-right: 0;
+    }
+}
+
+.smart-invest-plan-container {
+    >.cmp-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 40px;
+        align-self: stretch;
+
+        @include mobile {
+            gap: 32px;
+        }
+
+        .smart-invest-plan-teaser {
+            .cmp-teaser {
+                .cmp-teaser__content {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 8px;
+                    align-self: stretch;
+
+                    @include mobile {
+                        gap: 16px;
+                    }
+
+                    .cmp-teaser__pretitle {
+                        color: var(--Grays-Gray-800, #4D4B4C);
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 25.6px;
+                        letter-spacing: -0.3px;
+
+                        @include mobile {
+                            color: $Edward;
+                            line-height: 28px;
+                            font-weight: map-get($font-weights, medium);
+                            letter-spacing: -0.32px;
+                        }
+                    }
+
+                    .cmp-teaser__title {
+                        color: $Aubergine;
+                        font-family: $gotham-pro;
+                        font-size: rem(32px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 34.56px;
+
+                        @include mobile {
+                            font-size: rem(24px);
+                            line-height: 25.92px;
+                        }
+                    }
+                }
+
+                .cmp-teaser__image {
+                    display: none;
+                }
+            }
+        }
+
+        .smart-invest-plan-table {
+            width: 100%;
+
+            .cmp-text {
+                max-width: 1280px;
+                padding-bottom: 8px;
+
+                @include tab {
+                    overflow-x: scroll;
+                    padding-bottom: 32px;
+                }
+
+                @include mobile {
+                    padding-right: 16px;
+                }
+
+                table {
+                    width: 100%;
+
+                    thead {
+                        tr {
+                            width: 100%;
+                            display: flex;
+                            align-items: center;
+                            gap: 4px;
+                            border-radius: 16px 16px 0px 0px;
+                            background: $honorable-blue;
+
+                            th {
+                                display: flex;
+                                flex-direction: column;
+                                padding: 24px 16px;
+                                justify-content: center;
+                                align-items: center;
+                                // gap: 8px;
+                                flex: 1 0 0;
+                                color: $primary-white;
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 24px;
+
+                                b {
+                                    font-size: rem(18px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 24px;
+                                }
+                            }
+                        }
+                    }
+
+                    tbody {
+                        width: 100%;
+
+                        tr {
+                            display: flex;
+                            align-items: flex-start;
+                            gap: 4px;
+                            border-bottom: 1px solid $yankees-blue;
+                            border-right: 2px solid $honorable-blue;
+                            border-left: 2px solid $honorable-blue;
+
+                            td {
+                                display: flex;
+                                width: 100%;
+                                max-width: 210px;
+                                padding: 24px 16px;
+                                justify-content: center;
+                                align-items: center;
+                                gap: 8px;
+                                align-self: stretch;
+                                color: $Aubergine;
+                                text-align: center;
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 24px;
+
+                                @include tab {
+                                    max-width: initial;
+                                    min-width: 210px;
+                                }
+
+                                // @include mobile {
+                                //     line-height: 48px;
+                                // }
+                            }
+
+                            td:first-child {
+                                line-height: 48px;
+                            }
+
+                            td:last-child {
+                                opacity: 0.63;
+                            }
+                        }
+
+                        tr:last-child {
+                            border-radius: 0px 0px 16px 16px;
+                            border-bottom: 2px solid $honorable-blue;
+                        }
+                    }
+                }
+
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 327px;
+            height: 8px;
+        }
+
+        // scrollbar-css-start
+        ::-webkit-scrollbar-track {
+            width: 94px;
+            height: 8px;
+            border-radius: 8px;
+            background: var(--Grays-Gray-50, #F4F3F4);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            border-radius: 8px;
+            background: $twilight;
+
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: $black-12;
+        }
+
+        // scrollbar-css-end
+    }
+}

@@ -1,0 +1,68 @@
+<div class="featured-stories-container">
+    <div class="title-drop">
+        <h3>${properties.text}</h3>
+        <div class="featured-sort-dropdown">
+            <p>${properties.droplabel}</p>
+            <!-- <div class="drop-arrow">
+                <p>Recently Posted</p>
+                <img src="/content/dam/ifliwebsite/icons/arrow-down.svg" alt="drop-arrow">
+            </div> -->
+            <!-- start  -->
+            <div class="dropdown_section category_select">
+                <div class="dropdown_container drop-arrow">
+                    <div class="dropdown_wrap">
+                        <sly data-sly-list.item="${resource.children}">
+                            <sly data-sly-test="${item.name=='dropdowncat'}">
+                                <sly data-sly-list.card="${item.children}">
+                                    <sly data-sly-test="${cardList.count == 1}">
+                                        <p class="selectedText" data-key="${card.dropkey}">${card.dropvalue}</p>
+                                    </sly>
+                                </sly>
+                            </sly>
+                        </sly>
+                        <ul class="dropdown-content dsp-none lang_dropdown">
+                            <sly data-sly-list.item="${resource.children}">
+                                <sly data-sly-test="${item.name=='dropdowncat'}">
+                                    <sly data-sly-list.card="${item.children}">
+                                        <li data-value="${card.dropkey}"><a>${card.dropvalue}</a>
+                                        </li>
+                                    </sly>
+                                </sly>
+                            </sly>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- end  -->
+        </div>
+    </div>
+
+    <div class="featured-stories-cards" id="paragraph-container">
+            <sly
+                data-sly-use.model="${'com.ifli.website.core.models.TreasureContentModel' @ path=properties.pagepath ? properties.pagepath : currentPage.path,isCat='',byNameAscending='',byNameDescending='',count=''}">
+                <sly data-sly-list.keysetmap="${model.treasureContentList.keySet}">
+                    <sly data-sly-list.dataListitem="${model.treasureContentList[keysetmap]}">
+                        <div class="featured-stories-card-show">
+                            <a href="${dataListitem.pagepath @ extension='html'}" class="featured-stories-card">
+                        
+                                <img src="${dataListitem.treasureimage}" alt="card-image">
+                                <div class="feature-description">
+                                    <h3 class="heading-featured-story">${dataListitem.treasuretitle}</h3>
+                                    <div class="featured-para" data-fullText="${dataListitem.treasuredescription}">${dataListitem.treasuredescription} 
+                                        <div class="featured-stories-readmore"> Read More</div>
+                                    </div>
+                                    
+                                </div>
+                            </a>
+                        </div>
+                    </sly>
+                </sly>
+            </sly>
+    </div>
+    <button class="treasure-featured-viewall" id="toggle-btn">
+        <p>${properties.viewall}
+        <p><img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" alt="view-all">
+    </button>
+    <input type="hidden" name="${properties.pagepath ? properties.pagepath : currentPage.path}" class="pagepath">
+</div>

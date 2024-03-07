@@ -1,0 +1,307 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.track-yourlife-section {
+    .cmp-container {
+        display: flex;
+        gap: 24px;
+
+        @include mobile {
+            display: unset;
+        }
+
+        .trackyourlife {
+
+            .left-track-section {
+                max-width: 520px;
+                width: 100%;
+
+                @include mobile {
+                    max-width: unset;
+                    width: 100%;
+                }
+
+                .tracklife-header {
+                    .cmp-title{
+                        .cmp-title__text{
+                            color: var(--Grays-Black, #221F20);
+                            font-family: $gotham-pro;
+                            font-size: rem(28px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 30.24px;
+                            margin: 32px 0px;
+        
+                            @include mobile {
+                                font-size: rem(24);
+                                line-height: 25.92px;
+                                margin: 0px;
+                                margin-bottom: 32px;
+        
+                            }
+                        }
+                    }
+                   
+
+                }
+
+                .tracklife-subttitle {
+                    .cmp-title{
+                        .cmp-title__text{
+                            color: var(--IFL-Dark-blue, #00427E);
+                            font-family: "Gotham Pro";
+                            font-size: rem(32px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 34.56px;
+                            margin-bottom: 24px;
+        
+                            @include mobile {
+                                font-size: rem(20px);
+                                line-height: 21.6px;
+                            }
+                        }
+                    }
+                   
+
+                }
+
+                .tracktab-section {
+                    .tracktab-subsection {
+                        display: flex;
+                        gap: 8px;
+                        margin-bottom: 32px;
+
+                        @include mobile {
+                            overflow-x: scroll;
+                            margin-bottom: 24px;
+
+                        }
+
+                        @include tab {
+                            overflow-x: scroll
+                        }
+
+                        .tracktab {
+                            border-radius: 24px;
+                            border: 1px solid rgba(0, 66, 126, 0.20);
+                            // background: #E4F5FC;
+                            font-family: $gotham-pro;
+                            max-width: 124px;
+                            width: 100%;
+                            padding: 13px;
+                            text-align: center;
+                            line-height: 24px;
+                            font-size: rem(16px);
+                            font-weight: map-get($font-weights, medium);
+                            cursor: pointer;
+
+                            @include mobile {
+
+
+                                height: 40px;
+                                border-radius: 100px;
+                                padding: 13px 5px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                font-size: rem(12px);
+                                line-height: 12px;
+                                letter-spacing: -0.2px;
+                                border: 1px solid #DEDCDD;
+
+
+                            }
+
+                        }
+                        .active{
+                            background-color: #E4F5FC;
+                            color: #19417A;
+                        }
+                    }
+                }
+
+                .tracktab-form {
+                    .appno-label {
+                        display: block;
+                        color: var(--Grays-Black, #221F20);
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 19.6px;
+                        letter-spacing: -0.2px;
+                        margin-bottom: 8px;
+                        p{
+                            .defaultSpan{
+                                color: red;
+                            }
+                        }
+                    }
+
+
+                    .appNo-wrap {
+                        display: flex;
+                        flex-direction: column;
+                        margin-bottom: 32px;
+                        position: relative;
+
+                        @include mobile {
+                            margin-bottom: 24px;
+                        }
+
+
+
+                        .appno-input {
+                            border-radius: 8px;
+                            border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                            background: var(--Grays-White, #FFF);
+                            padding: 10px 12px;
+                            color: #221F20;
+                            font-weight: map-get($font-weights, medium);
+                            height: 44px;
+                            font-size: rem(14px);
+                            line-height: 16.24px;
+                            letter-spacing: -0.2px;
+                            font-family: $gotham-pro;
+
+
+
+                            &::placeholder {
+                                color: var(--Grays-Gray-500, #898587);
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 16.24px;
+                                letter-spacing: -0.2px;
+                            }
+                        }
+
+                        span {
+                            position: absolute;
+                            top: 45px;
+                        }
+
+                        .right-icon-place {
+                            height: 24px;
+                            width: 24px;
+                            position: absolute;
+                            right: 2%;
+                            margin-left: 8px;
+                            display: none;
+                            cursor: pointer;
+                            top: 10px;
+                            
+                        }
+
+                    }
+
+                    .date-label {
+                        color: var(--Grays-Black, #221F20);
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 19.6px;
+                        letter-spacing: -0.2px;
+                        p{
+                            .defaultSpan{
+                                color: red;
+                            }
+                        }
+
+                    }
+
+                    .date-wrap-cal {
+                        position: relative;
+                        margin-bottom: 32px;
+                        margin-top: 8px;
+
+                        @include mobile {
+                            margin-bottom: 24px;
+                        }
+
+                        .date-ip {
+                            z-index: 0;
+                            border-radius: 8px;
+                            border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                            padding: 14px 12px;
+                            width: 100%;
+                            color: #221F20;
+                            font-weight: map-get($font-weights, medium);
+                            height: 44px;
+                            font-family: $gotham-pro;
+                            cursor: pointer;
+                            background: transparent;
+                            z-index: 1;
+                            position: relative;
+
+                            &::placeholder {
+                                color: var(--Grays-Gray-500, #898587);
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 16.24px;
+                                letter-spacing: -0.2px;
+
+                            }
+
+                        }
+                        span{
+                            position: absolute;
+                            top: 45px;
+                        }
+
+                        &::after {
+                            content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+                            display: block;
+                            height: 24px;
+                            width: 24px;
+                            position: absolute;
+                            right: 2%;
+                            margin-left: 8px;
+                            top: 10px;
+                            z-index: 0;
+                        }
+                    }
+
+                    .log-in-btn {
+                        border-radius: 100px;
+                        background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                        max-height: 48px;
+                        height: 100%;
+                        max-width: 520px;
+                        width: 100%;
+                        padding: 16px 0px;
+                        border: none;
+                        color: #fff;
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 16.24px;
+                        margin-bottom: 63px;
+
+                        @include mobile {
+                            max-width: unset;
+                            width: 100%;
+                            margin-bottom: 0px;
+                        }
+                    }
+                }
+
+            }
+        }
+
+        .tracklifeimg {
+            @include mobile {
+                display: none;
+            }
+
+            .cmp-image {
+                .cmp-image__image {
+                    max-width: 736px;
+                    width: 100%;
+                    max-height: 572px;
+                    height: 100%;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="PMJJBY Banner Form"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <column
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                    <productlabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Label"
+                        fieldLabel="Enter Product label text"
+                        name="./productlabel" />
+
+                    <!-- product dropdown -->
+                    <prodcutmultissection
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="select concern category Multifield"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true">
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            name="./productmulti">
+                            <items jcr:primaryType="nt:unstructured">
+                                <column
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <proddroplabel
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldDescription="Enter Product dropdown label "
+                                            fieldLabel="Enter Product dropdown label"
+                                            name="./proddropdownlabel" />
+                                        <proddropvalue
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldDescription="Enter Product dropdown value "
+                                            fieldLabel="Enter Product dropdown value"
+                                            name="./proddropdownvalue" />
+                                    </items>
+                                </column>
+                            </items>
+                        </field>
+                    </prodcutmultissection>
+                    <fyLabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Label"
+                        fieldLabel="Enter label text"
+                        name="./fyLabel" />
+                    <finalcialYear
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="select concern category Multifield"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true">
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            name="./finalcialYearMultifield">
+                            <items jcr:primaryType="nt:unstructured">
+                                <column
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <fyDropdownLabel
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldDescription="Enter Product dropdown label "
+                                            fieldLabel="Enter dropdown label"
+                                            name="./fyDropdownLabel" />
+                                        <fyDropdownValue
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldDescription="Enter Product dropdown value "
+                                            fieldLabel="Enter dropdown value"
+                                            name="./fyDropdownValue" />
+                                    </items>
+                                </column>
+                            </items>
+                        </field>
+                    </finalcialYear>
+                    <dobLabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Label"
+                        fieldLabel="Enter Dob label text"
+                        name="./dobLabel" />
+                    <ntLabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Label"
+                        fieldLabel="Enter Number Type label text"
+                        name="./ntLabel" />
+                    <numberType
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="select concern category Multifield"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true">
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            name="./numberTypeMultifield">
+                            <items jcr:primaryType="nt:unstructured">
+                                <column
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <ntDropdownLabel
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldDescription="Enter Product dropdown label "
+                                            fieldLabel="Enter dropdown label"
+                                            name="./ntDropdownLabel" />
+                                        <ntDropdownValue
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldDescription="Enter Product dropdown value "
+                                            fieldLabel="Enter dropdown value"
+                                            name="./ntDropdownValue" />
+                                    </items>
+                                </column>
+                            </items>
+                        </field>
+                    </numberType>
+                    <registerAcNoLabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Label"
+                        fieldLabel="Enter Register Account No label text"
+                        name="./registerAcNoLabel" />
+                    <colNumNoLabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Label"
+                        fieldLabel="Enter Col No label text"
+                        name="./colNumNoLabel" />
+                    <registerAcNo
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="select concern category Multifield"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true">
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            name="./registerAcNoMultifield">
+                            <items jcr:primaryType="nt:unstructured">
+                                <column
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <registerAcNoDropdownLabel
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldDescription="Enter Product dropdown label "
+                                            fieldLabel="Enter dropdown label"
+                                            name="./registerAcNoDropdownLabel" />
+                                        <registerAcNoDropdownValue
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldDescription="Enter Product dropdown value "
+                                            fieldLabel="Enter dropdown value"
+                                            name="./registerAcNoDropdownValue" />
+                                    </items>
+                                </column>
+                            </items>
+                        </field>
+                    </registerAcNo>
+                    <downloadText
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Label"
+                        fieldLabel="Enter Download Button Text"
+                        name="./downloadText" />
+                </items>
+            </column>
+        </items>
+    </content>
+</jcr:root>

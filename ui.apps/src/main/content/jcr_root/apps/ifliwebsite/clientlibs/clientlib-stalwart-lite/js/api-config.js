@@ -13,7 +13,18 @@
             "tokenizationGetCustomerDetails":"https://uatgcpapi.indiafirstlife.com/getcustomerdetails/oauth/token/",
             "getCustomerDetails":"https://uatgcpapi.indiafirstlife.com/getcustomerdetails/",
             "podcastSearch": "/content/ifliwebsite/in/podcast.json",
-            "viewCount":"/content/ifliwebsite/in/viewcount"
+            "viewCount":"/content/ifliwebsite/in/viewcount.json",
+            "getPolicyDetailsIdh":"https://uatgcpapi.indiafirstlife.com/api_getpolicydetails_idh/",
+            "otpTokenApi":"https://uatgcpapi.indiafirstlife.com/api_darapi_tokengenerate/oauth/token/",
+            "generateOtpApi":"https://uatgcpapi.indiafirstlife.com/api_generic_otpgenerate_module_token/",
+            "validateOtpApi":"https://uatgcpapi.indiafirstlife.com/api_generic_otpvalidate_module_token/",
+            "tokenizationGetUnclaimAmount":"https://uatgcpapi.indiafirstlife.com/website_data/oauth/token",
+            "getUnclaimAmount":"https://uatgcpapi.indiafirstlife.com/website_data/unclaimAmount",
+            "surrenderFormDownload": "https://uatgcpapi.indiafirstlife.com/oms_generatereport/",
+            "treasurecontent":"/content/ifliwebsite/in/treasurecontent.json",
+            "blogs":"/content/ifliwebsite/in/blogs.json",
+            "applicationNo":"https://uatgcpapi.indiafirstlife.com/api_getpolicydetails_idh/",
+            "emailMobile":"https://uatgcpapi.indiafirstlife.com/getcustomerdetails/",
         }
         return {
             apiConfig: apiConfig,

@@ -4,8 +4,11 @@
 
 .page-breadcrumb {
     // padding: 16px 0px;
-    padding: 24px 0px;
+    padding: 24px 10px;
     // padding-top: 7px;
+    @include laptop{
+        padding: 0;
+    }
 
     @include tab {
         padding: 16px 24px;

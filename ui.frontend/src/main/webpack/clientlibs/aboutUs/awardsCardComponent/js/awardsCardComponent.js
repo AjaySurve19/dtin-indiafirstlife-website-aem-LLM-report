@@ -1,20 +1,26 @@
 function awardsslick() {
-    $(".awards_card_container.award_card-slider .cmp-container").slick({
-        slidesToShow: 3,
-        slidesToScroll: 1,
-        infinite: false,
-        dots: false,
-        arrows: false,
-        responsive: [
-            {
-                breakpoint: 767,
-                settings: {
-                    slidesToShow: 1.25,
-                    dots: true
+    if ($(".awards_card_container.award_card-slider .cmp-container .cmp-teaser").length > 3) {
+        $(".awards_card_container.award_card-slider .cmp-container").slick({
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            infinite: false,
+            dots: false,
+            arrows: true,
+            responsive: [
+                {
+                    breakpoint: 767,
+                    settings: {
+                        slidesToShow: 1.25,
+                        dots: true
+                    }
                 }
-            }
-        ]
-    });
+            ]
+        });
+    } else { 
+        document.querySelectorAll(".awards_card_container.award_card-slider .cmp-container .cmp-teaser").forEach(item => { 
+            item.style.maxWidth='411px'
+        })
+    }
 }
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -85,20 +91,24 @@ function renderAwards(year) {
                 if (finalObject.data.awards_RecognitionIndiafirstLifeInsuranceList.itemsByYear.hasOwnProperty(year)) {
                     const itemsForYear = finalObject.data.awards_RecognitionIndiafirstLifeInsuranceList.itemsByYear[selectedyear];
                     itemsForYear.forEach(item => {
+                        let awardImage="";
+                        if(item.hasOwnProperty("awardImage")){
+                            awardImage=item.awardImage._path
+                        }
                         htmlstructure += '<div class="teaser">'
                         htmlstructure += '<div id="teaser-with-picture-tag-68c992cc68" class="cmp-teaser">'
                         htmlstructure += '<div class="cmp-teaser__content">'
                         htmlstructure += '<h2 class="cmp-teaser__title">' + item.awardsName + '</h2>'
                         htmlstructure += '<div class="cmp-teaser__description">' + item.awardsDescription.html + '</div>'
-                        htmlstructure += '<div class="cmp-teaser__action-container">'
-                        htmlstructure += '<a class="cmp-teaser__action-link" id="teaser-with-picture-tag-68c992cc68-cta-33a4398ca5"  tabindex="0">Read more</a>'
-                        htmlstructure += '</div>'
+                        // htmlstructure += '<div class="cmp-teaser__action-container">'
+                        // htmlstructure += '<a class="cmp-teaser__action-link" id="teaser-with-picture-tag-68c992cc68-cta-33a4398ca5"  tabindex="0">Read more</a>'
+                        // htmlstructure += '</div>'
                         htmlstructure += '</div>'
                         htmlstructure += '<picture class="cmp-teaser__picture">'
-                        htmlstructure += '<source media="(min-width: 1024px)" srcset="' + item.awardImage._path + '">'
+                        htmlstructure += '<source media="(min-width: 1024px)" srcset="' +awardImage+ '">'
                         htmlstructure += ' <source media="(min-width: 768px) and (max-width: 1023px)">'
-                        htmlstructure += '<source media="(max-width: 767px)" srcset="' + item.awardImage._path + '">'
-                        htmlstructure += '<img src="' + item.awardImage._path + '" alt="Guaranteed Pension Plan">'
+                        htmlstructure += '<source media="(max-width: 767px)" srcset="' +awardImage+'">'
+                        htmlstructure += '<img src="' +awardImage+ '" alt="Guaranteed Pension Plan">'
                         htmlstructure += '</picture> '
                         htmlstructure += '</div>'
                         htmlstructure += '</div>'

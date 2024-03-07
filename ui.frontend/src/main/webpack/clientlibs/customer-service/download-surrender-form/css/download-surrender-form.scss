@@ -66,7 +66,7 @@
 
                     @include mobile {
                         padding-top: 24px;
-                        padding-bottom: 32px;
+                        padding-bottom: 16px;
                         gap: 16px;
                     }
 
@@ -102,6 +102,7 @@
                                 }
                             }
                         }
+
                         /* h4 {
                             color: var(--Grays-Black, #221F20);
                             font-family: $gotham-pro;
@@ -151,6 +152,11 @@
                                     font-weight: map-get($font-weights, regular);
                                     line-height: 19.6px;
                                     letter-spacing: -0.2px;
+                                    p{
+                                        .defaultSpan{
+                                            color: red;
+                                        }
+                                    }
                                 }
 
                                 .input_wrapper {
@@ -163,7 +169,7 @@
                                     .policynm {
                                         width: 100%;
                                         padding: 10px 12px;
-                                        color: var(--Grays-Gray-500, #898587);
+                                        color: var(--Grays-Black, #221F20);
                                         font-family: $gotham-pro;
                                         font-size: rem(14px);
                                         font-weight: map-get($font-weights, medium);
@@ -175,14 +181,16 @@
                                         background: transparent;
                                         z-index: 1;
                                     }
-                                    .right-icon-place{
+
+                                    .right-icon-place {
                                         position: absolute;
                                         right: 2%;
                                         top: 10px;
                                         display: none;
                                         z-index: 1;
                                     }
-                                    .right-icon-img{
+
+                                    .right-icon-img {
                                         position: absolute;
                                         right: 2%;
                                         top: 10px;
@@ -191,24 +199,27 @@
 
 
                                     }
-                                    span{
+
+                                    span {
                                         position: absolute;
                                         top: 45px;
                                     }
 
                                 }
-                               
+
                                 .calender-wrapper {
 
-
-                                    &::after{                                  
-                                    content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");                                   display: block;
-                                    height: 24px;
-                                    width: 24px;
-                                    right: 3%;
-                                    margin-left: 8px;
-                                    position: absolute;
                                     cursor: pointer;
+
+                                    &::after {
+                                        content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+                                        display: block;
+                                        height: 24px;
+                                        width: 24px;
+                                        right: 3%;
+                                        margin-left: 8px;
+                                        position: absolute;
+                                        cursor: pointer;
                                     }
 
                                 }
@@ -235,7 +246,15 @@
                                     height: 40px;
                                 }
                             }
+                        }
 
+                        ::-ms-input-placeholder {
+                            /* Edge 12-18 */
+                            color: var(--Grays-Gray-500, #898587);
+                        }
+
+                        ::placeholder {
+                            color: var(--Grays-Gray-500, #898587);
                         }
                     }
                 }
@@ -255,7 +274,7 @@
     left: 0;
     top: 0;
     background: #221f20d6;
-    z-index: 10;
+    z-index: 16;
     opacity: 1;
 
     .otp-popup {
@@ -267,9 +286,32 @@
 
         @include mobile {
             left: 0;
-            bottom: 66px;
+            bottom: 0;
             top: initial;
             transform: initial;
+        }
+    }
+
+    .close-pop {
+        // display: flex;
+        // align-items: flex-end;
+        width: 100%;
+        text-align: right;
+
+        // @include mobile {
+        //     width: 100%;
+        //     justify-content: flex-end;
+        // }
+
+        .close-btn {
+            text-align: right;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+
+            @include mobile{
+                display: none;
+            }
         }
     }
 
@@ -355,9 +397,9 @@
                     line-height: 16.24px;
                     text-decoration-line: underline;
 
-                    @include mobile {
-                        display: none;
-                    }
+                    // @include mobile {
+                    //     display: none;
+                    // }
                 }
             }
 
@@ -401,7 +443,7 @@
                     }
                 }
 
-                ul {
+                .otp-input-wrapper {
                     display: flex;
                     align-items: flex-start;
                     gap: 16px;
@@ -411,15 +453,20 @@
                         gap: 8px;
                     }
 
-                    li {
+                    .otp-inputs {
+                        width: 100%;
+                        max-width: 62px;
+                        height: 46px;
                         display: flex;
+                        border-radius: 8px;
                         padding: 15px 16px;
                         justify-content: center;
                         align-items: center;
-                        gap: 8px;
+                        text-align: center;
+                        gap: 16px;
                         flex: 1 0 0;
                         border-radius: 8px;
-                        border: 1px solid var(--Brand-red-Tue-Red, #DA3832);
+                        border: 1px solid var(--Grays-Gray-100, #DEDCDD);
                         background: var(--Grays-White, #FFF);
                         color: var(--Grays-Gray-900, #3B3939);
                         font-family: $gotham-pro;
@@ -427,6 +474,7 @@
                         font-weight: map-get($font-weights, medium);
                         line-height: 16.24px;
                         letter-spacing: -0.2px;
+                        cursor: pointer;
 
                         @include mobile {
                             color: var(--Grays-Black, #221F20);
@@ -548,9 +596,9 @@
                 line-height: 24px;
                 gap: 5px;
 
-                @include mobile {
-                    display: none;
-                }
+                // @include mobile {
+                //     display: none;
+                // }
 
                 a {
                     color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
@@ -580,7 +628,7 @@
     left: 0;
     top: 0;
     background: rgba(34, 31, 32, 0.8392156863);
-    z-index: 11;
+    z-index: 16;
     opacity: 1;
 
     .Succes-popup {
@@ -612,7 +660,7 @@
 
         @include mobile {
             left: 0;
-            bottom: 66px;
+            bottom: 0;
             top: initial;
             transform: initial;
         }
@@ -623,7 +671,8 @@
         align-items: flex-end;
 
         @include mobile {
-            display: none;
+            width: 100%;
+            justify-content: flex-end;
         }
 
         .close-btn {

@@ -1,0 +1,74 @@
+<div class="treasure-content-card-filter">
+    <h3 class="treasure-content-filter-title">${properties.text}</h3>
+    <div class="treasure-card-filtertab">
+        <sly data-sly-list.item="${resource.children}">
+            <sly data-sly-test="${item.name=='treasurecat'}">
+                <sly data-sly-list.card="${item.children}">
+                    <p class="blue-tab ${cardList.index == 0 ? 'active' : ''}" data-tab="tab${cardList.count}">
+                        ${card.catname}</p>
+                </sly>
+            </sly>
+        </sly>
+        <sly data-sly-list.item="${resource.children}">
+            <sly data-sly-test="${item.name=='treasurecat'}">
+                <sly data-sly-list.card="${item.children}">
+                    <a href="${card.viewallLink @extension='html'}" class="treasure-viewall ${cardList.index == 0 ? 'active' : ''}" id="viewall${cardList.count}">
+                        <span class="cmp-button__text">${card.viewall}</span>
+                    </a>
+                </sly>
+            </sly>
+        </sly>
+
+        <!-- <a href="#" class="treasure-viewall" id="viewall2">
+            <span class="cmp-button__text">${properties.viewall}</span>
+        </a>
+        <a href="#" class="treasure-viewall" id="viewall3">
+            <span class="cmp-button__text">${properties.viewall}</span>
+        </a> -->
+    </div>
+</div>
+<sly data-sly-list.item="${resource.children}">
+    <sly data-sly-test="${item.name=='treasurecat'}">
+        <sly data-sly-list.card="${item.children}">
+            <div id="tab${cardList.count}" class="tab-content ${card.activetab == 'true' ? 'active' : ''}">
+                <div class="treasure-contnet-cards">
+                    <sly
+                        data-sly-use.model="${'com.ifli.website.core.models.TreasureContentModel' @ path=card.catpagepath,isCat='',byNameAscending='',byNameDescending='',count=properties.count}">
+                        <sly data-sly-list.keysetmap="${model.treasureContentList.keySet}">
+                            <sly data-sly-list.dataListitem="${model.treasureContentList[keysetmap]}">
+
+                                <a href="${dataListitem.pagepath @ extension='html'}" class="card">
+                                    <div class="anchor-img-patch">
+                                        <img class="anchor-card-img" src="${dataListitem.treasureimage}"
+                                            alt="card-image">
+                                        <sly data-sly-list.tagging="${dataListitem.treasuretagging}">
+                                            <p class="anchor-card-patch">${tagging}</p>
+                                        </sly>
+                                    </div>
+                                    <div class="title-description">
+                                        <h3 class="treasure-card-title">${dataListitem.treasuretitle}</h3>
+                                        <p>${dataListitem.treasuredescription} </p>
+                                    </div>
+                                </a>
+
+                            </sly>
+                        </sly>
+                    </sly>
+
+                </div>
+
+            </div>
+        </sly>
+    </sly>
+</sly>
+
+<sly data-sly-list.item="${resource.children}">
+    <sly data-sly-test="${item.name=='treasurecat'}">
+        <sly data-sly-list.card="${item.children}">
+            <a href="${card.viewallLink @extension='html'}" class="treasure-viewall-down ${cardList.index == 0 ? 'active' : ''}" id="viewalldown${cardList.count}">
+                <span class="cmp-button__text">${card.viewall}</span>
+            </a>
+
+        </sly>
+    </sly>
+</sly>

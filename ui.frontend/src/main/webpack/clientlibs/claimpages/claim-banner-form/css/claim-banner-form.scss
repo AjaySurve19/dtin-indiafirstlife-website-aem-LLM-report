@@ -23,7 +23,7 @@
         .claim-banner-form__title {
             margin-bottom: 40px;
 
-            @include laptop{
+            @include laptop {
                 margin-bottom: 10px;
             }
 
@@ -42,7 +42,8 @@
 
         .claim-banner-form__desc {
             margin-bottom: 24px;
-            @include laptop{
+
+            @include laptop {
                 margin-bottom: 10px;
             }
 
@@ -65,7 +66,7 @@
         justify-content: center;
         gap: 24px;
 
-        @include laptop{
+        @include laptop {
             gap: 10px;
         }
     }
@@ -93,7 +94,8 @@
             display: flex;
             gap: 8px;
             flex-direction: column;
-            @include laptop{
+
+            @include laptop {
                 gap: 0px;
             }
 
@@ -111,7 +113,8 @@
                 justify-content: space-between;
                 padding: 10px 12px;
                 position: relative;
-                @include laptop{
+
+                @include laptop {
                     padding: 7px 12px;
                 }
 
@@ -196,6 +199,10 @@
                         position: absolute;
                         right: 15px;
                         top: 10px;
+
+                        @include mobile {
+                            top: 6px; 
+                        }
                     }
 
                     #dobInput {
@@ -207,7 +214,8 @@
                         font-size: 14px;
                         outline: none;
                         cursor: pointer;
-                        @include laptop{
+
+                        @include laptop {
                             padding: 10px;
                         }
                     }
@@ -288,7 +296,8 @@
                 border: 0.4px solid $Lily;
                 background: $white-1;
                 padding: 14px 12px;
-                @include laptop{
+
+                @include laptop {
                     padding: 10px 12px;
                 }
 
@@ -319,7 +328,8 @@
             font-weight: map-get($font-weights, regular);
             line-height: 18.56px;
             border: none;
-            @include laptop{
+
+            @include laptop {
                 padding: 8px 24px;
             }
 
@@ -340,7 +350,8 @@
         border-radius: 12px;
         border: 1px solid #FFD0AF;
         background: #FFEFE4;
-        @include laptop{
+
+        @include laptop {
             padding: 10px 24px;
             margin-top: 0px;
         }
