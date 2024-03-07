@@ -73,6 +73,7 @@
       font-weight: map-get($font-weights, regular);
       line-height: 18.56px;
       color: $yankees-blue;
+      cursor: pointer;
 
       &.active {
         background: $Pattens-blue;
