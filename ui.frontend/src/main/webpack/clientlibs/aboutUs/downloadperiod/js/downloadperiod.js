@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 function clickEventSearchButton(){
-    var searchButton = document.querySelector('.about_tabs_wrapper .cmp-tabs__tabpanel--active .download_period-wrapper .search-button');
+    var searchButton = document.querySelector('.download_period-main-container .download_period-wrapper .search-button');
     if (searchButton) {
         searchButton.addEventListener('click', function (event) {
             rendercards(event, '');

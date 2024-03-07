@@ -18,7 +18,7 @@
                                             <span data-sly-test="${fundetails.sfinnumber}">(SFIN:${fundetails.sfinnumber})</span>
                                         </div>
                                         <div class="risklevel">
-                                            <p class="high-risk risk-factor" data-sly-test="${fundetails.riskcategory}">${fundetails.riskcategory}</p>
+                                            <p class="risk-factor ${fundetails.riskcategory=='High Risk'? 'high-risk' :''} ${fundetails.riskcategory=='Medium Risk'? 'medium-risk' :''} ${fundetails.riskcategory=='Low Risk'? 'v-low' :''} ${fundetails.riskcategory=='Very High Risk'? 'very-high' :''}" data-sly-test="${fundetails.riskcategory}">${fundetails.riskcategory}</p>
                                             <span class="perform-level" data-sly-test="${fundetails.highPerforming}">${fundetails.highPerforming}</span>
                                         </div>
                                         <div class="fund-data">
