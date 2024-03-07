@@ -1,6 +1,6 @@
 
 import { slickcardsinit, viewAllBtn, checkreturns,otherfundsSlick} from "./fundscript";
-import { fundsapiquery, fundfactsheetsapi,productsapi} from "./api"
+import { fundsapiquery, fundfactsheetsapi,productsapi,charttokenization} from "./api"
 
 var fundetails = null;
 /**Group by function of object on bais of particular key */
@@ -179,7 +179,8 @@ export function individualfundDetails(carddetails,response) {
         });
         fundfactsheetsapi((selectcardobj.fundname).replaceAll(" ", "-"));
         productsapi(selectcardobj.fundname);
-        otherrelatedfunds(selecteddropdown,selectcardobj.productname, selectcardobj.fundname,selectedfund);
+        otherrelatedfunds(selecteddropdown, selectcardobj.productname, selectcardobj.fundname, selectedfund);
+        charttokenization(document.querySelector(".chart-table .filters li.active").getAttribute("data-tabkey"));
     } else { 
         fundsapiquery(carddetails);
     }
@@ -188,7 +189,7 @@ export function individualfundDetails(carddetails,response) {
 /**Individual Fund Details Cards HTML */
 function individualfundDetailshtml(obj) { 
     var organecard = '';
-    organecard+='<div class="card-title"><p data-fundetails="fundname" data-fundType="'+obj.fundcategorization+'">'+obj.productuin+'</p></div>'
+    organecard+='<div class="card-title"><p data-fundetails="fundname" data-fundname="'+obj.fundname+'" data-fundcode="'+obj.fundcode+'" data-fundType="'+obj.fundcategorization+'">'+obj.productuin+'</p></div>'
     organecard+='<ul class="fund-detail-data">'
     organecard+='<li><p>Fund Name</p><span data-fundetails="fundname">'+obj.fundname+'</span></li>'
     organecard+='<li><p>NAV</p><span data-fundetails="fundnav">'+obj.fundnav+'</span></li>'

@@ -1,15 +1,24 @@
 document.addEventListener('DOMContentLoaded', function () {
-    var uploadBtn = document.querySelector('.upload-btn');
-    var hiddenBlock = document.querySelector('.upload-section');
+    var uploadBtns = document.querySelectorAll('.upload-btn');
+    var hiddenBlocks = document.querySelectorAll('.upload-section');
+    var body = document.querySelector('body');
 
-    uploadBtn.addEventListener('click', function () {
-        hiddenBlock.classList.add('center-upload');
+    uploadBtns.forEach(function(uploadBtn) {
+        uploadBtn.addEventListener('click', function () {
+            hiddenBlocks.forEach(function(hiddenBlock) {
+                hiddenBlock.classList.add('center-upload');
+            });
+            body.style.overflow = 'hidden';
+        });
     });
 
-    hiddenBlock.addEventListener('click', function (event) {
-        if (event.target === hiddenBlock) {
-            hiddenBlock.classList.remove('center-upload');
-        }
+    hiddenBlocks.forEach(function(hiddenBlock) {
+        hiddenBlock.addEventListener('click', function (event) {
+            if (event.target === hiddenBlock) {
+                hiddenBlock.classList.remove('center-upload');
+                body.style.overflow = '';
+            }
+        });
     });
 
 
@@ -26,11 +35,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         
 
-
-
-
     });
-    
     
 });
 
