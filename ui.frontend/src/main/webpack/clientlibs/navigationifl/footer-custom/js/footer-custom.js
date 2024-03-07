@@ -152,13 +152,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 acc.forEach(function (innerItem) {
                     if (innerItem !== item && innerItem.classList.contains("active")) {
                         innerItem.classList.remove("active");
-                        var panel = innerItem.nextElementSibling;
+                        var panel = innerItem.nextElementSibling.nextElementSibling;
                         panel.style.display = "none";
                     }
                 });
 
                 item.classList.toggle("active");
-                var panel = item.nextElementSibling;
+                var panel = item.nextElementSibling.nextElementSibling;
                 panel.style.display = panel.style.display === "block" ? "none" : "block";
             });
         });
