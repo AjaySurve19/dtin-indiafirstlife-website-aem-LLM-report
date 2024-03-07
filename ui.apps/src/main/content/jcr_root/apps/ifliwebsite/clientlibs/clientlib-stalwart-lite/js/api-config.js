@@ -25,7 +25,8 @@
             "blogs":"/content/ifliwebsite/in/blogs.json",
             "applicationNo":"https://uatgcpapi.indiafirstlife.com/api_getpolicydetails_idh/",
             "emailMobile": "https://uatgcpapi.indiafirstlife.com/getcustomerdetails/",
-            "fundhistory":"https://uatgcpapi.indiafirstlife.com/website_data/getFundDetails"
+            "fundhistory":"https://uatgcpapi.indiafirstlife.com/website_data/getFundDetails",
+            "trackPtsData":"https://api.indiafirstlife.com/api_trackcfr_ptsdata/",
         }
         return {
             apiConfig: apiConfig,
