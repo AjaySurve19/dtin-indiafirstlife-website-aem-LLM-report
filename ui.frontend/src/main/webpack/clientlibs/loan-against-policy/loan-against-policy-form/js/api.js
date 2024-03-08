@@ -47,7 +47,14 @@ export function callLoanAgainstPolicyApi(access_token) {
         let apiUrl = apiConfig.getCustomerDetails;
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
+
+            
             if (resp.statusCode == 200 && resp.responseJson.statusCode == 200 && !resp.responseJson.errorMessage) {
+                if(  document.querySelector('.iflloader-section')!="")
+                {
+                    document.querySelector('.iflloader-section').style.display="none";
+        
+                }
                 var response = resp.responseJson.getPolicySummaryResponse;
                 userdata=response;
 
@@ -205,11 +212,13 @@ function callCreateCaseApi(access_token) {
     let apiUrl = apiConfig.createcase_sf;
     let apiError = document.querySelector('.getcallback-container .createcaseapi-error');
     callPostAPI(apiUrl, requestJson).then(function (resp) {
+       
         if (resp.statusCode == 200 && resp.responseJson.hasOwnProperty('success')) {
             openThankyouPopup();
     
             /* clear inputs Book a time Popup */
             /* clearBookTimePopupValues();  */
+          
             if(apiError.style.display == 'block'){
                 apiError.style.display = 'none';
             }

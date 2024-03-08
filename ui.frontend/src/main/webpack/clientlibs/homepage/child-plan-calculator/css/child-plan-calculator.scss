@@ -169,6 +169,7 @@
                             }
 
                             .input_wrap {
+                                position: relative;
                                 display: flex;
                                 // padding: 10px 12px;
                                 align-items: center;
@@ -193,7 +194,19 @@
                                 .custom-close-btn {
                                     display: none;
                                     padding-right: 12px;
+                                    cursor: pointer;
                                 }
+                            }
+
+                            .calender-wrapper::after {
+                                content: url('/content/dam/ifliwebsite/icons/calender-24img.svg');
+                                display: block;
+                                height: 24px;
+                                width: 24px;
+                                right: 3%;
+                                position: absolute;
+                                cursor: pointer;
+                                pointer-events: none;
                             }
 
                             .custom-radio {
@@ -366,15 +379,43 @@
                                     line-height: 24px;
                                     letter-spacing: -0.2px;
                                     cursor: pointer;
+
+                                    img {
+                                        width: 24px;
+                                        height: 24px;
+                                    }
+
+                                    .gender-text {
+                                        // color: #000;
+                                        text-align: center;
+                                        font-family: $gotham-pro;
+                                        font-size: rem(12px);
+                                        font-weight: map-get($font-weights, medium);
+                                        line-height: 24px;
+                                        letter-spacing: -0.2px;
+                                    }
                                 }
 
                                 .tab.active {
                                     background: var(--IFL-Dark-blue, #00427E);
                                     color: white;
                                 }
+
                                 .chosenBtn.active {
                                     background: var(--IFL-Dark-blue, #00427E);
                                     color: white;
+                                }
+
+                                .img-white {
+                                    display: none;
+                                }
+
+                                .tab.active .img-white {
+                                    display: inline;
+                                }
+
+                                .tab.active .img-gray {
+                                    display: none;
                                 }
 
                                 /* Style the tabs container */
@@ -478,9 +519,9 @@
                     border: 0.4px solid var(--Grays-Gray-600, #757172);
                     color: var(--Brand-Dark-Blue-Dark-Blue-1000, #1C2945);
 
-                    @include mobile {
-                        display: none;
-                    }
+                    // @include mobile {
+                    //     display: none;
+                    // }
                 }
             }
 
