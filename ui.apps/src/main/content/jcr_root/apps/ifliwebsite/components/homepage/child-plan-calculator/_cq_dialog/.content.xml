@@ -184,11 +184,11 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="child pragraph text"
                                                 name="./pragraphtext"/>
-                                            <chnamelabel
+                                            <labelnm
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldLabel="child name label"
-                                                name="./chnamelabel"/>
+                                                fieldLabel="childs name label"
+                                                name="./labelnm"/>
                                             <chnameinput
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -290,11 +290,11 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="child pragraph text"
                                                 name="./pgtexts"/>
-                                            <chnamelabel
+                                            <amountlb
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldLabel="child name label"
-                                                name="./chnamelabel"/>
+                                                fieldLabel="amount name label"
+                                                name="./amountlb"/>
                                             <inputplace
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
