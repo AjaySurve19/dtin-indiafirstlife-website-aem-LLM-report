@@ -24,27 +24,36 @@ document.addEventListener('DOMContentLoaded', function () {
 
     $('.trackapplicationstatus').addClass('dsp-none');
 
-    $(document).on('click', '.track-now-btn', function () {
-        var $parentElement = $(this).closest('.applino-data').next();
-        $parentElement.toggleClass('dsp-none');
-        $(this).parents('.policy-app-status').find('.applino-data').eq(0).css('background-color', '#FFEFE4');
-        $(this).parents('.policy-app-status').find('.track-now-btn').eq(0).css('background-color', '#FFEFE4');
+    $(document).on('click', '.track-now-btn', function (e) {
+        var $parentElement = $(this).parents('.applidata-lists').next();
+        var $allNextElements = $('.applidata-lists').next();
 
-        $(this).parents('.policy-app-status').find('.applino-data').eq(0).css({
-            'background-color': '#FFEFE4',
-            'padding-bottom': '0'
+        // Check if all elements are hidden
+        var allHidden = $allNextElements.toArray().every(function (element) {
+            return $(element).hasClass('dsp-none');
         });
-        // Toggle button text between "Hide" and "Track Now"
+
+        // Close all other elements except the current one
+        $allNextElements.not($parentElement).addClass('dsp-none');
+
+        // Toggle the display of the current element
+        $parentElement.toggleClass('dsp-none');
+
+        // Apply styling to the current element
         if ($parentElement.hasClass('dsp-none')) {
-            $(this).text("Track Now");
+            $(this).parents('.applino-data').css('background-color', 'unset');
+            $(this).css('background-color', 'unset');
+            $(this).find('span').text("Track Now");
         } else {
-            $(this).text("Hide");
+            $('.applino-data').css('background-color', 'unset');
+            $('.track-now-btn').css('background-color', 'unset');
+            $('.track-now-btn span').text("Track Now");
+
+            $(this).parents('.applino-data').css('background-color', '#FFEFE4');
+            $(this).css('background-color', '#FFEFE4');
+            $(this).find('span').text("Hide");
         }
     });
-
-
-
-
 
 
 });
