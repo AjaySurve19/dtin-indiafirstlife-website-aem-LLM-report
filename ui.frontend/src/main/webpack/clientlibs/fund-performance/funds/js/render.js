@@ -258,7 +258,12 @@ function otherrelatedfunds(fundsobj,productname,fundname,currentfund) {
     viewAllBtn();
     checkreturns();
     //productslick();
-    otherfundsSlick();
+    if (document.querySelectorAll(".ifl-fund-performance .individualcard .otherfunds .fund-cards .cards").length <= 3) {
+        document.querySelector(".ifl-fund-performance .individualcard .otherfunds .fund-cards").classList.remove("fundslick")
+    }else{
+        otherfundsSlick();
+    }
+   
 }
 
 function otherrelatedfundshtml(response) { 

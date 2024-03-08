@@ -22,31 +22,30 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
-    // $('.trackapplicationstatus').addClass('dsp-none');
+    $('.trackapplicationstatus').addClass('dsp-none');
 
-    $('.track-now-btn').on('click', function () {
-        var parentElement = $(this).closest('.applidata-lists').next();
-        parentElement.toggleClass('dsp-none');
-        $(this).parents('.policy-app-status .policy-app-status').find('.applino-data').eq(0).css('background-color', '#FFEFE4');
-        $(this).parents('.policy-app-status .policy-app-status').find('.track-now-btn').eq(0).css('background-color', '#FFEFE4');
+    $(document).on('click', '.track-now-btn', function () {
+        var $parentElement = $(this).closest('.applino-data').next();
+        $parentElement.toggleClass('dsp-none');
+        $(this).parents('.policy-app-status').find('.applino-data').eq(0).css('background-color', '#FFEFE4');
+        $(this).parents('.policy-app-status').find('.track-now-btn').eq(0).css('background-color', '#FFEFE4');
 
-        $(this).parents('.policy-app-status').find('.applidata-lists').eq(0).css({
+        $(this).parents('.policy-app-status').find('.applino-data').eq(0).css({
             'background-color': '#FFEFE4',
             'padding-bottom': '0'
         });
         // Toggle button text between "Hide" and "Track Now"
-        if (parentElement.hasClass('dsp-none')) {
+        if ($parentElement.hasClass('dsp-none')) {
             $(this).text("Track Now");
         } else {
             $(this).text("Hide");
         }
-
-
     });
-   
-    
 
-   
-    
+
+
+
+
+
 });
 

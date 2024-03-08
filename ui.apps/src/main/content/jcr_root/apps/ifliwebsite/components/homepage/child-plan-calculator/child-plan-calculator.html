@@ -2,31 +2,29 @@
     <div class="chid-plan-main-content">
         <div class="chid-plan-section">
             <span class="close-btn" id="closePopupBtn"></span>
-            <p class="child-plan-tittle">Build wealth for your child’s future.</p>
+            <p class="child-plan-tittle">${properties.childplantittle}</p>
             <div class="child-plan-step popup1">
                 <div class="child-plan-content">
-                    <h6 class="child-plan-heading">Hi, great to know that you want to become the wind beneath your
-                        child’s
-                        wings.</h6>
-                    <p class="child-plan-text">Let us understand your requirement better:</p>
+                    <h6 class="child-plan-heading">${properties.childplanheading}</h6>
+                    <p class="child-plan-text">${properties.pratext}</p>
                 </div>
                 <form action="/" class="child-plan-form">
                     <div class="child-plan-form-wrrp">
                         <div class="child-plan-form-wrapper">
-                            <label for="yourchild" class="namelabel">How do you call your child?</label>
+                            <label for="yourchild" class="namelabel">${properties.chidnmlabel}</label>
                             <div class="input_wrap">
-                                <input type="text" class="child-plan-input " placeholder="Childs Name" maxlength="15"
-                                    data-validation="ChildsName" data-key="ChildsName">
+                                <input type="text" class="child-plan-input " placeholder="${properties.chinput}"
+                                    maxlength="15" data-validation="ChildsName" data-key="ChildsName">
                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                     alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
                                 <!-- <span class="error-txt"></span> -->
                             </div>
                         </div>
                         <div class="child-plan-form-wrapper">
-                            <label for="yourchild" class="namelabel">How do you call your child?</label>
+                            <label for="yourchild" class="namelabel">${properties.ynamelabel}</label>
                             <div class="input_wrap">
-                                <input type="text" class="child-plan-input " placeholder="Your Name" maxlength="15"
-                                    data-validation="ChildsName" data-key="ChildsName">
+                                <input type="text" class="child-plan-input " placeholder="${properties.yrinput}"
+                                    maxlength="15" data-validation="ChildsName" data-key="ChildsName">
                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                     alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
                                 <!-- <span class="error-txt"></span> -->
@@ -37,49 +35,56 @@
             </div>
             <div class="child-plan-step popup2">
                 <div class="child-plan-content">
-                    <h6 class="child-plan-heading">Hi, great to know that you want to become the wind beneath your
-                        child’s
-                        wings.</h6>
-                    <p class="child-plan-text">Let us understand your requirement better:</p>
+                    <h6 class="child-plan-heading">${properties.childplnheading}</h6>
+                    <p class="child-plan-text">${properties.pragtext}</p>
                 </div>
                 <form action="/" class="child-plan-form">
                     <div class="child-plan-form-wrrp">
-                        <div class="child-plan-form-wrapper">
-                            <label class="custom-radio">Pilot
+                        <sly data-sly-list="${resource.children}">
+                            <sly data-sly-test="${item.name=='BecomeMultifield'}">
+                                <sly data-sly-list.category="${item.children}">
+                                    <div class="child-plan-form-wrapper">
+                                        <label class="custom-radio">${category.checkboxNm}
+                                            <input class="radio-btn" type="radio" name="radio" checked>
+                                            <span class="checkmark"></span>
+                                        </label>
+                                    </div>
+                                </sly>
+                            </sly>
+                        </sly>
+                        <!-- <div class="child-plan-form-wrapper">
+                            <label class="custom-radio">${properties.checkboxNm}
                                 <input class="radio-btn" type="radio" name="radio" checked>
                                 <span class="checkmark"></span>
                             </label>
                         </div>
                         <div class="child-plan-form-wrapper">
-                            <label class="custom-radio">Doctor
+                            <label class="custom-radio">${properties.checkboxNm}
                                 <input class="radio-btn" type="radio" name="radio" checked>
                                 <span class="checkmark"></span>
                             </label>
-                        </div>
-                        <div class="child-plan-form-wrapper">
-                            <label class="custom-radio">Actor
-                                <input class="radio-btn" type="radio" name="radio" checked>
-                                <span class="checkmark"></span>
-                            </label>
-                        </div>
+                        </div> -->
                     </div>
                 </form>
             </div>
             <div class="child-plan-step popup3">
                 <div class="child-plan-content">
-                    <h6 class="child-plan-heading">Hi, great to know that you want to become the wind beneath your
-                        child’s
-                        wings.</h6>
-                    <p class="child-plan-text">Let us understand your requirement better:</p>
+                    <h6 class="child-plan-heading">${properties.childplheading}</h6>
+                    <p class="child-plan-text">${pragphtext}</p>
                 </div>
                 <form action="/" class="child-plan-form">
                     <div class="child-plan-form-wrrp">
                         <div class="tab-container">
-                            <p class="tab-tittle">What is their gender?</p>
+                            <p class="tab-tittle">${properties.gendertext}</p>
                             <div class="tab-content">
-                                <div class="tab" id="maleTab"><img src="/content/dam/ifliwebsite/icons/male-grey.svg" alt="male"> Male</div>
-                                <div class="tab " id="femaleTab"><img src="/content/dam/ifliwebsite/icons/female-gery.svg" alt="female">Female</div>
-                                <div class="tab" id="otherTab"><img src="/content/dam/ifliwebsite/icons/other-grey.svg" alt="transgender">Other</div>
+                                <div class="tab" id="maleTab"><img src="/content/dam/ifliwebsite/icons/male-grey.svg"
+                                        alt="male"> Male</div>
+                                <div class="tab " id="femaleTab"><img
+                                        src="/content/dam/ifliwebsite/icons/female-gery.svg" alt="female">Female
+                                </div>
+                                <div class="tab" id="otherTab"><img src="/content/dam/ifliwebsite/icons/other-grey.svg"
+                                        alt="transgender">Other
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -87,26 +92,28 @@
             </div>
             <div class="child-plan-step popup4">
                 <div class="child-plan-content">
-                    <h6 class="child-plan-heading">Great, when do you celebrate</h6>
-                    <p class="child-plan-text">Let us understand your requirement better:</p>
+                    <h6 class="child-plan-heading">${properties.childplanhead}</h6>
+                    <p class="child-plan-text">${properties.pragraphtext}</p>
                 </div>
                 <form action="/" class="child-plan-form">
                     <div class="child-plan-form-wrrp form-calender">
                         <div class="child-plan-form-wrapper">
-                            <label for="yourchild" class="namelabel">Rakesh’s Birthday</label>
+                            <label for="yourchild" class="namelabel">${properties.chnamelabel}</label>
                             <div class="input_wrap">
                                 <input type="text" class="child-plan-input " id="cal-inp" type="text"
-                                    placeholder="DD/MM/YYYY" data-validation="notEmpty" data-key="dob" readonly="">
+                                    placeholder="${properties.chnameinput}" data-validation="notEmpty" data-key="dob"
+                                    readonly="">
                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                     alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
                                 <!-- <span class="error-txt"></span> -->
                             </div>
                         </div>
                         <div class="child-plan-form-wrapper">
-                            <label for="yourchild" class="namelabel">Your birthday</label>
+                            <label for="yourchild" class="namelabel">${properties.yunamelbl}</label>
                             <div class="input_wrap">
                                 <input type="text" class="child-plan-input " id="cal-inp" type="text"
-                                    placeholder="DD/MM/YYYY" data-validation="notEmpty" data-key="dob" readonly="">
+                                    placeholder="${properties.yrplace}" data-validation="notEmpty" data-key="dob"
+                                    readonly="">
                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                     alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
                                 <!-- <span class="error-txt"></span> -->
@@ -117,28 +124,34 @@
             </div>
             <div class="child-plan-step popup5">
                 <div class="child-plan-content">
-                    <h6 class="child-plan-heading">How much do you earn annually?</h6>
-                    <p class="child-plan-text">Let us understand your requirement better:</p>
+                    <h6 class="child-plan-heading">${properties.childplanhd}</h6>
+                    <p class="child-plan-text">${properties.pgtext}</p>
                 </div>
                 <form action="/" class="child-plan-form ">
                     <div class="child-plan-form-wrrp">
-                        <div class="child-plan-form-wrapper">
+                        <!-- <div class="child-plan-form-wrapper">
                             <label for="yourchild" class="namelabel">Amount</label>
                             <div class="input_wrap">
                                 <input type="text" class="child-plan-input " placeholder="Amount" maxlength="15"
                                     data-validation="ChildsName" data-key="ChildsName">
                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                     alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
-                                <!-- <span class="error-txt"></span> -->
+                                <span class="error-txt"></span> 
                             </div>
-                        </div>
-                        <div class="child-plan-form-wrapper">
-                            <label class="custom-radio">5-10 Lakh
-                                <input class="radio-btn" type="radio" name="radio" checked>
-                                <span class="checkmark"></span>
-                            </label>
-                        </div>
-                        <div class="child-plan-form-wrapper">
+                        </div> -->
+                        <sly data-sly-list="${resource.children}">
+                            <sly data-sly-test="${item.name=='AnnuallyMultifield'}">
+                                <sly data-sly-list.category="${item.children}">
+                                    <div class="child-plan-form-wrapper">
+                                        <label class="custom-radio">${category.checkbxNM}
+                                            <input class="radio-btn" type="radio" name="radio" checked>
+                                            <span class="checkmark"></span>
+                                        </label>
+                                    </div>
+                                </sly>
+                            </sly>
+                        </sly>
+                        <!-- <div class="child-plan-form-wrapper">
                             <label class="custom-radio">10-15 Lakh
                                 <input class="radio-btn" type="radio" name="radio" checked>
                                 <span class="checkmark"></span>
@@ -155,21 +168,21 @@
                                 <input class="radio-btn" type="radio" name="radio" checked>
                                 <span class="checkmark"></span>
                             </label>
-                        </div>
+                        </div> -->
                     </div>
                 </form>
             </div>
             <div class="child-plan-step popup6">
                 <div class="child-plan-content">
-                    <h6 class="child-plan-heading">How much do you want to save for Rakesh’s future?</h6>
-                    <p class="child-plan-text">Let us understand your requirement better:</p>
+                    <h6 class="child-plan-heading">${properties.cldplanhead}</h6>
+                    <p class="child-plan-text">${properties.pgtexts}</p>
                 </div>
                 <form action="/" class="child-plan-form">
                     <div class="child-plan-form-wrrp">
                         <div class="child-plan-form-wrapper">
-                            <label for="yourchild" class="namelabel">Amount</label>
+                            <label for="yourchild" class="namelabel">${properties.chnamelabel}</label>
                             <div class="input_wrap">
-                                <input type="text" class="child-plan-input " placeholder="Amount" maxlength="15"
+                                <input type="text" class="child-plan-input " placeholder="${properties.inputplace}" maxlength="15"
                                     data-validation="ChildsName" data-key="ChildsName">
                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                     alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
@@ -182,44 +195,52 @@
             </div>
             <div class="child-plan-step popup7">
                 <div class="child-plan-content">
-                    <h6 class="child-plan-heading">What does Rakesh want to become in the future?</h6>
-                    <p class="child-plan-text">Let us understand your requirement better:</p>
+                    <h6 class="child-plan-heading">${properties.cldplanhd}</h6>
+                    <p class="child-plan-text">${properties.prtexts}</p>
                 </div>
                 <form action="/" class="child-plan-form">
                     <div class="child-plan-form-wrrp">
                         <div class="child-plan-varifd">
                             <div class="child-plan-form-wrapper">
-                                <label for="yourchild" class="namelabel">Your Mobile Number</label>
+                                <label for="yourchild" class="namelabel">${properties.chnamelbl}</label>
                                 <div class="input_wrap">
                                     <input type="text" class="child-plan-input " data-validation="mobileNo"
-                                        data-key="MobileNo" placeholder="Enter Mobile Number" maxlength="10">
+                                        data-key="MobileNo" placeholder="${properties.chinpplchdr}" maxlength="10">
                                     <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
-                                        alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
+                                        alt="right-icon-placeholder"
+                                        class="right-icon-place cross-icon custom-close-btn">
                                     <!-- <span class="error-txt"></span> -->
                                 </div>
                             </div>
                             <div class="child-plan-form-wrapper">
-                                <label for="yourchild" class="namelabel">Your Email ID</label>
+                                <label for="yourchild" class="namelabel">${properties.yurnamelbl}</label>
                                 <div class="input_wrap">
-                                    <input type="text" class="child-plan-input " placeholder="rakeshfather@domain.com"
+                                    <input type="text" class="child-plan-input " placeholder="${properties.yinputplchdr}"
                                         maxlength="15" data-validation="ChildsName" data-key="ChildsName">
                                     <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
-                                        alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
+                                        alt="right-icon-placeholder"
+                                        class="right-icon-place cross-icon custom-close-btn">
                                     <!-- <span class="error-txt"></span> -->
                                 </div>
                             </div>
                         </div>
                         <div class="tab-section">
                             <div class="tab-container">
-                                <p class="tab-tittle">What is their gender?</p>
+                                <p class="tab-tittle">${properties.gndrnmtext}</p>
                                 <div class="tab-content">
-                                    <div class="tab custom-tab" id="maleCustomTab"><img src="/content/dam/ifliwebsite/icons/male-grey.svg" alt="male"> Male</div>
-                                    <div class="tab custom-tab active" id="femaleCustomTab"><img src="/content/dam/ifliwebsite/icons/female-gery.svg" alt="male">Female</div>
-                                    <div class="tab custom-tab" id="otherCustomTab"><img src="/content/dam/ifliwebsite/icons/other-grey.svg" alt="male">Other</div>
+                                    <div class="tab custom-tab" id="maleCustomTab"><img
+                                            src="/content/dam/ifliwebsite/icons/male-grey.svg" alt="male"> Male
+                                    </div>
+                                    <div class="tab custom-tab active" id="femaleCustomTab"><img
+                                            src="/content/dam/ifliwebsite/icons/female-gery.svg" alt="male">Female
+                                    </div>
+                                    <div class="tab custom-tab" id="otherCustomTab"><img
+                                            src="/content/dam/ifliwebsite/icons/other-grey.svg" alt="male">Other
+                                    </div>
                                 </div>
                             </div>
                             <div class="tab-container">
-                                <p class="tab-tittle">Are you ready to invest in a market linked plan?</p>
+                                <p class="tab-tittle">${properties.ysnotext}</p>
                                 <div class="tab-content">
                                     <div class="chosenBtn active" id="maleTab">Yes</div>
                                     <div class="chosenBtn" id="femaleTab">No</div>
