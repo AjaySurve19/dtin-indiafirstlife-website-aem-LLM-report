@@ -113,18 +113,19 @@ function generateApplicationHTML(data, policyStatus, ptsData, index) {
                         <span class="rejected-status">In Process</span>
                     </div>
                     <div class="track-btn-wrapper">
-                        <button class="track-now-btn">Track Now</button>
+                        <button class="track-now-btn"><span>Track Now</span</button>
                     </div>
                 </li>
             </ul>
+            ${!isMobile() ? ptsHTMLDesktop(ptsData, 'desktop') : ''}
         </div>`;
 
     // Check if it's mobile or desktop and call the respective function
-    if (isMobile()) {
-        console.log('Mobile');
-    } else {
-        html += ptsHTMLDesktop(ptsData, 'desktop');
-    }
+    // if (isMobile()) {
+    //     console.log('Mobile');
+    // } else {
+    //     html += ptsHTMLDesktop(ptsData, 'desktop');
+    // }
 
     return html;
 }
@@ -185,7 +186,7 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
     </div>
     <div class="track-btn-wrapper">
         <!-- <button class="track-now-btn">Track Now</button> -->
-        <button class="track-now-btn">Track Now</button>
+        <button class="track-now-btn"><span>Track Now</span></button>
     </div>
     </div>`;
 

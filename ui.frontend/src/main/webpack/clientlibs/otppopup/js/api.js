@@ -4,7 +4,7 @@ import { toUpdateOtpPopup } from './render'
 
 var otp_access_token;
 
-
+/**OTP Token api */
 export function callOtpTokenApi() {
     return new Promise(function (resolve, reject) {
         let apiUrl = apiConfig.otpTokenApi;
@@ -70,7 +70,7 @@ function callGenerateOtpApi(otp_access_token) {
             });
     });
 }
-
+/**Token  Genrate to validate otp*/
 export function callValidateOtpApi(){
     return new Promise(function (resolve, reject) {
         var requestData = toGenerateValidateOtpRequest();

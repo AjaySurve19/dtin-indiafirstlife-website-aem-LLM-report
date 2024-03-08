@@ -25,24 +25,28 @@ document.addEventListener('DOMContentLoaded', function () {
     $('.trackapplicationstatus').addClass('dsp-none');
 
     $(document).on('click', '.track-now-btn', function () {
-        var $parentElement = $(this).closest('.applino-data').next();
-        $parentElement.toggleClass('dsp-none');
-        $(this).parents('.policy-app-status').find('.applino-data').eq(0).css('background-color', '#FFEFE4');
-        $(this).parents('.policy-app-status').find('.track-now-btn').eq(0).css('background-color', '#FFEFE4');
+        var $currentTrackBtn = $(this);
+        var $currentAppliData = $currentTrackBtn.closest('.applino-data');
 
-        $(this).parents('.policy-app-status').find('.applino-data').eq(0).css({
-            'background-color': '#FFEFE4',
-            'padding-bottom': '0'
-        });
+        // Toggle the current element
+        $currentAppliData.siblings().addClass('dsp-none');
+        $('.track-now-btn').find('span').text("Track Now");
+        $('.applino-data').css('background-color', 'unset');
+        $('.track-now-btn').css('background-color', 'unset');
+
+        $currentTrackBtn.parents('.applidata-lists').next().toggleClass('dsp-none');
+
+        // Apply styling to the current element
+        $currentAppliData.css('background-color', '#FFEFE4');
+        $currentTrackBtn.css('background-color', '#FFEFE4');
+
         // Toggle button text between "Hide" and "Track Now"
-        if ($parentElement.hasClass('dsp-none')) {
-            $(this).text("Track Now");
+        if ($currentTrackBtn.parents('.applidata-lists').next().hasClass('dsp-none')) {
+            $currentTrackBtn.find('span').text("Track Now");
         } else {
-            $(this).text("Hide");
+            $currentTrackBtn.find('span').text("Hide");
         }
     });
-
-
 
 
 
