@@ -296,6 +296,20 @@ function calenderinit() {
           done();
         }
       }, onSelect({ date, formattedDate, datepicker }) {
+
+        let end;
+        if (document.querySelector("#to-cal").value != "") {
+          end = formatDateToYYYYMMDD(document.querySelector("#to-cal").value);
+        } else { 
+          end = datepickerformat(new Date());
+        } 
+          
+        let req = {
+          "StartDate": datepickerformat(datepicker.focusDate),
+          "EndDate": end,
+          "calender":true
+        }
+        charttokenization(req);
         if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
           document.querySelector(".calender-wrapper input").classList.remove("error-active");
           document.querySelector(".calender-wrapper span").innerHTML = '';
@@ -358,6 +372,16 @@ function calenderinit() {
           done();
         }
       }, onSelect({ date, formattedDate, datepicker }) {
+        let start;
+        if (document.querySelector("#frm-cal").value != "") {
+          start = formatDateToYYYYMMDD(document.querySelector("#frm-cal").value);
+        } 
+        let req = {
+          "StartDate":start,
+          "EndDate":datepickerformat(datepicker.focusDate),
+          "calender":true
+        }
+        charttokenization(req);
         if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
           document.querySelector(".calender-wrapper input").classList.remove("error-active");
           document.querySelector(".calender-wrapper span").innerHTML = '';
@@ -439,4 +463,28 @@ export function viewAllBtn() {
   })
 }
 
+function datepickerformat(dateString) {
+  // Create a new Date object from the provided date string
+  var dateObject = new Date(dateString);
+  
+  // Extract year, month, and day from the date object
+  var yyyy = dateObject.getFullYear();
+  var mm = ('0' + (dateObject.getMonth() + 1)).slice(-2); // Month is zero-based
+  var dd = ('0' + dateObject.getDate()).slice(-2);
+  
+  // Concatenate the components to form the desired format
+  return yyyy + mm + dd;
+}
 
+function formatDateToYYYYMMDD(dateString) {
+  // Split the date string into components
+  var parts = dateString.split("/");
+  
+  // Rearrange the components to form the desired format
+  var yyyy = parts[2];
+  var mm = parts[0].padStart(2, '0'); // Ensure two digits for month
+  var dd = parts[1].padStart(2, '0'); // Ensure two digits for day
+  
+  // Concatenate the components with no separator
+  return yyyy + mm + dd;
+}
