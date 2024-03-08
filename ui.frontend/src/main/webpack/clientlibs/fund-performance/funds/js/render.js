@@ -258,12 +258,20 @@ function otherrelatedfunds(fundsobj,productname,fundname,currentfund) {
     viewAllBtn();
     checkreturns();
     //productslick();
-    if (document.querySelectorAll(".ifl-fund-performance .individualcard .otherfunds .fund-cards .cards").length <= 3) {
-        document.querySelector(".ifl-fund-performance .individualcard .otherfunds .fund-cards").classList.remove("fundslick")
-    }else{
-        otherfundsSlick();
-    }
-   
+    if (window.matchMedia("(max-width: 767px)").matches) { 
+        if (document.querySelectorAll(".ifl-fund-performance .individualcard .otherfunds .fund-cards .cards").length == 1 ) {
+            document.querySelector(".ifl-fund-performance .individualcard .otherfunds .fund-cards").classList.remove("fundslick")
+        }else{
+            otherfundsSlick();
+        }
+       
+    } else {
+        if (document.querySelectorAll(".ifl-fund-performance .individualcard .otherfunds .fund-cards .cards").length <= 3) {
+            document.querySelector(".ifl-fund-performance .individualcard .otherfunds .fund-cards").classList.remove("fundslick")
+        }else{
+            otherfundsSlick();
+        }
+    }   
 }
 
 function otherrelatedfundshtml(response) { 
