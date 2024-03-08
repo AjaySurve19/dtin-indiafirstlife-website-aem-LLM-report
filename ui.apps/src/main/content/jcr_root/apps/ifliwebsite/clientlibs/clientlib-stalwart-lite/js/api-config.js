@@ -26,7 +26,11 @@
             "applicationNo":"https://uatgcpapi.indiafirstlife.com/api_getpolicydetails_idh/",
             "emailMobile": "https://uatgcpapi.indiafirstlife.com/getcustomerdetails/",
             "fundhistory":"https://uatgcpapi.indiafirstlife.com/website_data/getFundDetails",
-            "trackPtsData":"https://api.indiafirstlife.com/api_trackcfr_ptsdata/",
+            "trackPtsData": "https://api.indiafirstlife.com/api_trackcfr_ptsdata/",
+            "darapitoken": "https://uatgcpapi.indiafirstlife.com/api_darapi_tokengenerate/oauth/token/",
+            "track_claim_status": "https://uatgcpapi.indiafirstlife.com/api_track_claim_status_token/",
+            "omnitoken": "https://uatgcpapi.indiafirstlife.com/buyonlineoauth/oauth/token/",
+            "omniupload":"https://uatgcpapi.indiafirstlife.com/buyonline_uploaddoc/"
         }
         return {
             apiConfig: apiConfig,

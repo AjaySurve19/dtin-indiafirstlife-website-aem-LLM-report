@@ -1,5 +1,9 @@
+var chart=null;
 export function chartgenerate(fund, fundname) {
 
+  if (chart != null) { 
+    chart.destroy();
+  }
   // Example data with date and value pairs for two series
   var series1 = [
     { x: '2024-06-01', y: 28 },
@@ -18,9 +22,6 @@ export function chartgenerate(fund, fundname) {
   ];
 
   fund.forEach(function (obj) {
-    var dateParts = obj.EffectiveDate.match(/(\d{4})(\d{2})(\d{2})/);
-    var formattedDate = dateParts[1] + '-' + dateParts[2] + '-' + dateParts[3];
-    obj.EffectiveDate = formattedDate;
     obj.x = obj.EffectiveDate;
     delete obj.EffectiveDate;
     obj.y = obj.UnitPrice;
@@ -134,7 +135,9 @@ export function chartgenerate(fund, fundname) {
   };
 
 
-  var chart = new ApexCharts(document.querySelector("#chart"), options);
+  chart = new ApexCharts(document.querySelector("#chart"), options);
+  document.querySelector(".chart-table .frm-date").innerHTML = formattedMinDate.replaceAll("-","/");
+  document.querySelector(".chart-table .to-date").innerHTML = formattedMaxDate.replaceAll("-","/");
   chart.render();
   renderNavTable(series2);
 }
