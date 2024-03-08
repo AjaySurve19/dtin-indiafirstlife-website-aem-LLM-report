@@ -85,141 +85,159 @@ document.addEventListener("DOMContentLoaded", function () {
       previousPopup();
     });
 });
+// popups-js-end
 
-// yes-no-tab-js-start
+// gender-section-js-start
 
-function handleChosenBtnClick(chosenBtnId) {
-  const chosenBtns = document.querySelectorAll(".chosenBtn");
-  chosenBtns.forEach((btn) => {
-    if (btn.id === chosenBtnId) {
-      btn.classList.add("active"); 
-    } else {
-      btn.classList.remove("active");
-    }
-  });
+document.addEventListener('DOMContentLoaded', function () {
+    handleTabClicks('.option1 .tab');
+    handleTabClicks('.option2 .tab');
+});
+
+function handleTabClicks(selector) {
+    const tabs = document.querySelectorAll(selector);
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function () {
+            tabs.forEach(t => {
+                t.classList.remove('active');
+                t.querySelector('.img-white').style.display = 'none';
+                t.querySelector('.img-gray').style.display = 'inline';
+            });
+            tab.classList.add('active');
+            tab.querySelector('.img-white').style.display = 'inline';
+            tab.querySelector('.img-gray').style.display = 'none';
+        });
+    });
 }
-// yes-no-tab-js-end
+
+// gender-section-js-end
+
+
+// yes-no-tab-section-js-start
+
+ // Function to handle tab click event
+ function handleChosenBtnClick(chosenBtnId) {
+    const chosenBtns = document.querySelectorAll('.chosenBtn');
+    chosenBtns.forEach(btn => {
+        if (btn.id === chosenBtnId) {
+            btn.classList.add('active'); // Activate the clicked tab
+        } else {
+            btn.classList.remove('active'); // Deactivate other tabs
+        }
+    });
+}
 
 // Add event listeners to chosen buttons
-document.addEventListener("DOMContentLoaded", function () {
-  const chosenBtns = document.querySelectorAll(".chosenBtn");
-  chosenBtns.forEach((btn) => {
-    btn.addEventListener("click", function () {
-      handleChosenBtnClick(btn.id);
+document.addEventListener('DOMContentLoaded', function() {
+    const chosenBtns = document.querySelectorAll('.chosenBtn');
+    chosenBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            handleChosenBtnClick(btn.id);
+        });
     });
-  });
+    dobCalenderInitialization();
 });
 
-// Function to open the specified tab
-function openTab(tabName) {
-  const tabs = document.querySelectorAll(".tab");
-  tabs.forEach((tab) => {
-    if (tab.id === tabName + "Tab") {
-      tab.classList.add("active");
-      // Change the image of the active tab
-      const img = tab.querySelector("img");
-      switch (tabName) {
-        case "male":
-          img.src = "/content/dam/ifliwebsite/icons/male-white.svg";
-          break;
-        case "female":
-          img.src = "/content/dam/ifliwebsite/icons/female-white.svg";
-          break;
-        case "other":
-          img.src = "/content/dam/ifliwebsite/icons/transgender-white.svg";
-          break;
-        default:
-          break;
-      }
-    } else {
-      tab.classList.remove("active");
-      // Reset the image of the inactive tabs
-      const img = tab.querySelector("img");
-      switch (tab.id.replace("Tab", "")) {
-        case "male":
-          img.src = "/content/dam/ifliwebsite/icons/male-grey.svg";
-          break;
-        case "female":
-          img.src = "/content/dam/ifliwebsite/icons/female-gery.svg";
-          break;
-        case "other":
-          img.src = "/content/dam/ifliwebsite/icons/other-grey.svg";
-          break;
-        default:
-          break;
-      }
-    }
-  });
+// yes-no-tab-section-js-end
+
+
+/* DOB calender Initialization */
+function dobCalenderInitialization() {
+    var currentDate = new Date();
+    var calInputs = document.querySelectorAll(".cal-inp");
+
+    calInputs.forEach(function(calInput) {
+        var airDatepicker = new AirDatepicker(calInput, {
+            position: function ({ $datepicker, $target, $pointer, done }) {
+                let popper = Popper.createPopper($target, $datepicker, {
+                    placement: "bottom",
+                    modifiers: [
+                        {
+                            name: "flip",
+                            options: {
+                                padding: {
+                                    top: 10,
+                                },
+                                "z-index": 200,
+                            },
+                        },
+                        {
+                            name: "offset",
+                            options: {
+                                offset: [0, 10],
+                            },
+                        },
+                        {
+                            name: "arrow",
+                            options: {
+                                element: $pointer,
+                            },
+                        },
+                    ],
+                });
+
+                return function completeHide() {
+                    popper.destroy();
+                    done();
+                };
+            },
+            onSelect: function ({ date, formattedDate, datepicker }) {
+                var calendarInput = calInput.closest(".calender-wrapper").querySelector("input");
+                if (calendarInput.classList.contains("error-active")) {
+                    calendarInput.classList.remove("error-active");
+                    calInput.closest(".calender-wrapper").querySelector("span").innerHTML = "";
+                }
+            },
+            autoClose: true,
+            locale: {
+                days: [
+                    "Sunday",
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                    "Saturday",
+                ],
+                daysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+                daysMin: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+                months: [
+                    "January",
+                    "February",
+                    "March",
+                    "April",
+                    "May",
+                    "June",
+                    "July",
+                    "August",
+                    "September",
+                    "October",
+                    "November",
+                    "December",
+                ],
+                monthsShort: [
+                    "Jan",
+                    "Feb",
+                    "Mar",
+                    "Apr",
+                    "May",
+                    "Jun",
+                    "Jul",
+                    "Aug",
+                    "Sep",
+                    "Oct",
+                    "Nov",
+                    "Dec",
+                ],
+                dateFormat: "dd/MM/yyyy",
+                timeFormat: "hh:mm aa",
+                firstDay: 0,
+            },
+            maxDate: currentDate,
+        });
+
+        airDatepicker.init();
+    });
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-  openTab("male");
-});
-
-const tabButtons = document.querySelectorAll(".tab");
-tabButtons.forEach((tab) => {
-  tab.addEventListener("click", function () {
-    openTab(tab.id.replace("Tab", ""));
-  });
-});
-
-// second-gender-form-start-js
-
-function openCustomTab(tabName) {
-  const customTabs = document.querySelectorAll(".custom-tab");
-  customTabs.forEach((customTab) => {
-    if (customTab.id === tabName + "CustomTab") {
-      customTab.classList.add("active");
-      const img = customTab.querySelector("img");
-      switch (tabName) {
-        case "male":
-          img.src = "/content/dam/ifliwebsite/icons/male-white.svg";
-          break;
-        case "female":
-          img.src = "/content/dam/ifliwebsite/icons/female-white.svg";
-          break;
-        case "other":
-          img.src = "/content/dam/ifliwebsite/icons/transgender-white.svg";
-          break;
-        default:
-          break;
-      }
-    } else {
-      customTab.classList.remove("active");
-      const img = customTab.querySelector("img");
-      const inactiveTabName = customTab.id.replace("CustomTab", "");
-      img.src = `/content/dam/ifliwebsite/icons/${inactiveTabName}-grey.svg`;
-    }
-  });
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-  openCustomTab("male");
-});
-
-const customTabButtons = document.querySelectorAll(".custom-tab");
-customTabButtons.forEach((customTab) => {
-  customTab.addEventListener("click", function () {
-    const tabName = customTab.id.replace("CustomTab", "");
-    openCustomTab(tabName);
-  });
-});
-
-// second-gender-form-end-js
-
-$(".chid-plan-calc-slick").slick({
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    infinite: false,
-    dots: false,
-    arrows: true,
-    responsive: [
-        {
-          breakpoint: 767,
-          settings: {
-            arrows:false,
-            dots: true
-          }
-        }]
-
-});
