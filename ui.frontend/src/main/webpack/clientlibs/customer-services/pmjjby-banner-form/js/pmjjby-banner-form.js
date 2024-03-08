@@ -26,6 +26,7 @@ $(document).ready(function () {
             // console.log(res);
             if (res.code == 200 && res.message.toLowerCase() == "success") {
                 const base64String = res.byteStream; // Assuming x.byteStream contains the Base64 string representing the PDF data
+                $('.popup-thankyou').css('display','block');
                 downloadPdf(base64String, 'surrender_form.pdf');
             } else {
                 console.log('Error');
@@ -62,6 +63,4 @@ function downloadPdf(base64String, fileName) {
     // Cleanup when URL is no longer needed
     URL.revokeObjectURL(pdfUrl);
 }
-
-downloadPdf(base64String, fileName);
 
