@@ -24,10 +24,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     $('.trackapplicationstatus').addClass('dsp-none');
 
-    $(document).on('click', '.track-now-btn', function () {
+    $(document).on('click', '.track-now-btn', function (e) {
         // Toggle the current element
-
-        $(this).parents('.policy-app-status').find('.applino-data ul').next().addClass('dsp-none');
+        
+        $('.applino-data ul').next().addClass('dsp-none');
         $('.track-now-btn').find('span').text("Track Now");
         $('.applino-data').css({
             'background-color': 'unset',
