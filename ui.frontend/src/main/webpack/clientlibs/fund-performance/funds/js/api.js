@@ -205,17 +205,26 @@ function chartdata(access_token, requestobj) {
 
   var req={};
   var inceptionflag = false;
-  if (requestobj.toLowerCase().includes("inception")) {
-    inceptionflag = true;
+
+  if (requestobj.hasOwnProperty("calender")) {
+    delete requestobj.calender;
+    req = requestobj;
   } else { 
-    req = calculateDates(requestobj);
+    if (requestobj.toLowerCase().includes("inception")) {
+      inceptionflag = true;
+      req["StartDate"] = "";
+      req["EndDate"] = "";
+    } else { 
+      req = calculateDates(requestobj);
+    }
+    
   }
  
   req['fundcode'] =document.querySelector(".ifl-fund-performance .individualcard [data-fundcode]").getAttribute("data-fundcode");
   req['inception'] = inceptionflag;
   
   var requestJson = {
-    "requestJson": {"data":req},
+    "requestJson": req,
     "headerJson": {
       "Authorization": "Bearer " + access_token
     }
@@ -223,14 +232,15 @@ function chartdata(access_token, requestobj) {
   let apiUrl = apiConfig.fundhistory;
 
   callPostAPI(apiUrl, requestJson).then(function (resp) {
-    var resp = [
-      { "EffectiveDate": '20240601', "UnitPrice": "28.5" },
-      { "EffectiveDate": '20240626', "UnitPrice": "30" },
-      { "EffectiveDate": '20230605', "UnitPrice": "28.75" },
-      { "EffectiveDate": '20230608', "UnitPrice": "28.65" },
-      { "EffectiveDate": '20230615', "UnitPrice": "29.55" },
-      { "EffectiveDate": '20230618', "UnitPrice": "29.4"}
-  ]
+  //   var resp = [
+  //     { "EffectiveDate": '20240601', "UnitPrice": "28.5" },
+  //     { "EffectiveDate": '20240626', "UnitPrice": "30" },
+  //     { "EffectiveDate": '20230605', "UnitPrice": "28.75" },
+  //     { "EffectiveDate": '20230608', "UnitPrice": "28.65" },
+  //     { "EffectiveDate": '20230615', "UnitPrice": "29.55" },
+  //     { "EffectiveDate": '20230618', "UnitPrice": "29.4"}
+    // ]
+    var resp = resp.responseJson;
     chartgenerate(resp,document.querySelector(".ifl-fund-performance .individualcard [data-fundname]").getAttribute("data-fundname"));
     // if (resp.statusCode == 200 && resp.responseJson.header.responseMessage == 'SUCCESS' && !resp.responseJson.errorMessage) {
     //   var response = resp.responseJson.response;
