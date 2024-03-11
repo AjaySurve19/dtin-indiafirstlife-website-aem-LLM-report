@@ -51,6 +51,16 @@
                     }
                     .dropdown-content {
                         z-index: 1;
+                        max-height: 250px;
+                        overflow-y: scroll;
+                        &::-webkit-scrollbar {
+                            width: 2px;               /* width of the entire scrollbar */
+                          }
+                        &::-webkit-scrollbar-thumb{
+                            background-color: #19417A;
+                        
+                        }
+
                         li {
                             padding: 14px 16px;
                             height: 44px;
@@ -103,6 +113,9 @@
             row-gap: 28px;
             margin-right: -16px;
 
+            @include mobile{
+                // row-gap: unset;
+            }
             .cards {
 
                 background: $white-1;
@@ -389,7 +402,7 @@
                         @include mobile {
                             padding: 16px;
                             flex-direction: column;
-                            gap: 30px;
+                            gap: 24px;
                         }
 
                         .view-btn {
@@ -497,7 +510,8 @@
             overflow: hidden;
             display: block;
             padding: 0;
-            margin: 0.625rem auto;
+            // margin: 0.625rem auto;
+            margin: 0 auto;
             height: 0.875rem;
             position: relative;
         }
@@ -558,7 +572,7 @@
             margin: 0 -12px;
 
             @include mobile {
-                margin: 0 -16px 24px -0px;
+                margin: 0 -16px 0 -0px;
 
             }
 
@@ -705,6 +719,9 @@
                     background: #FFEFE4;
 
                     .card-title {
+                        @include mobile{
+                            padding-bottom: 16px;
+                        }
                         p {
                             color: $Aubergine;
                             font-size: rem(24px);
@@ -731,6 +748,7 @@
 
                         @include mobile {
                             row-gap: 28px;
+                            padding-top: 14px;
                             flex-direction: column;
                         }
 
