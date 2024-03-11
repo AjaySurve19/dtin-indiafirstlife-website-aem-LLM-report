@@ -414,13 +414,14 @@ export function checkreturns() {
     var card = $(this).closest('.cards'); // Find the closest parent with the class 'cards'
     var limitData = card.find('.limit-data');
     var detailedData = card.find('.detailed-data');
-
     if (limitData.hasClass('active')) {
       limitData.removeClass('active');
       detailedData.addClass('active');
+      $(this).text("View Details"); // Change button text to "View Limit"
     } else if (detailedData.hasClass('active')) {
       detailedData.removeClass('active');
       limitData.addClass('active');
+      $(this).text("Check Return"); // Change button text to "View Details"
     }
   });
 }

@@ -8,6 +8,7 @@
     .fp-Input {
         display: flex;
         gap: 24px;
+       
 
         @include mobile {
             flex-direction: column;
@@ -37,9 +38,9 @@
                     justify-content: left;
 
                     width: 100%;
-                    padding: 10px 16px;
+                    padding: 13px 16px;
                     border-radius: 8px;
-                    z-index: 1;
+                    z-index: unset;
 
                     &::after {
                         position: absolute;
@@ -48,24 +49,31 @@
                         width: 24px;
                         margin-right: 16px;
                     }
-
-                    li {
-                        padding: 14px 16px;
-                        height: 44px;
-                        display: flex;
-                        align-items: center;
-                        font-size: rem(16px);
-                        line-height: 25.6px;
-                        letter-spacing: -0.3px;
-                        font-weight: map-get($font-weights, regular);
-
-                        &:hover {
-                            background: #FFEFE4;
+                    .dropdown-content {
+                        z-index: 1;
+                        li {
+                            padding: 14px 16px;
+                            height: 44px;
+                            display: flex;
+                            align-items: center;
+                            font-size: rem(16px);
+                            line-height: 25.6px;
+                            letter-spacing: -0.3px;
+                            font-weight: map-get($font-weights, regular);
+    
+                            &:hover {
+                                background: #FFEFE4;
+                            }
                         }
+
                     }
+
                 }
             }
         }
+    }
+   .pd-tp24-btm16{
+    padding: 24px 0 16px 0;
     }
 
     .funds {
@@ -407,10 +415,10 @@
                                 content: url('/content/dam/ifliwebsite/icons/arrow-right-circle.png');
                                 margin-left: 10px;
                                 display: block;
-                                width: 24px;
-                                height: 24px;
+                                width: 32px;
+                                height: 32px;
                                 position: relative;
-                                top: -7px;
+                                top: -3px;
 
                             }
                         }
@@ -567,6 +575,8 @@
 
                 right: 84px;
                 opacity: 1;
+                height: 40px;
+                width: 40px;
 
                 &:hover {
                     opacity: 1;
@@ -575,8 +585,8 @@
                 &::before {
                     content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
                     display: block;
-                    height: 24px;
-                    width: 24px;
+                    height: 40px;
+                    width: 40px;
                     opacity: 1;
                 }
             }
@@ -629,14 +639,15 @@
 
             .slick-next {
                 right: 20px;
+                height: 40px;
+                    width: 40px;
 
                 &::before {
                     content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
                     display: block;
-                    height: 24px;
-
                     opacity: 1;
-                    width: 24px;
+                    height: 40px;
+                    width: 40px;
 
                 }
 
@@ -725,11 +736,15 @@
 
                         li {
                             width: 25%;
+                            display: flex;
+                            flex-direction: column;
+                            gap: 8px;
 
                             @include mobile {
                                 width: 100%;
-                                display: flex;
+                              
                                 justify-content: space-between;
+                                flex-direction: row;
                             }
 
                             p {
@@ -794,7 +809,7 @@
 
                     .prod-card {
                         border-radius: 8px;
-                        border: 1px solid #EAEAEA;
+                        // border: 1px solid #EAEAEA;
                         width: 32%;
 
                         @include mobile {
@@ -804,7 +819,7 @@
 
                         .prod-img {
                             // max-width: 408px;
-                            max-height: 147px;
+                            max-height: 171px;
                             width: 100%;
                             height: 100%;
                             position: relative;
@@ -860,12 +875,16 @@
                                 color: $black-1;
                                 font-size: rem(12px);
                                 font-weight: map-get($font-weights, regular);
-                                line-height: 17.04px;
+                                line-height: 16px;
                                 /* 17.04px */
                                 letter-spacing: -0.3px;
                                 margin-bottom: 16px;
                                 display: block;
+                                @include mobile{
+                                    line-height: 17.04px;
+                                }
                             }
+
 
                             .prod-points {
                                 display: flex;
@@ -1319,7 +1338,7 @@
 
                     .tab-content.active {
                         display: block;
-                        padding: 24px 0;
+                       
 
                         table {
                             width: 100%;
@@ -1327,7 +1346,7 @@
                             border-radius: 16px;
                             overflow: hidden;
                             border-collapse: separate;
-
+                            padding: 24px 0;
                             tbody {
                                 border: 1px solid #19417A;
                                 border-collapse: separate;
@@ -1348,7 +1367,7 @@
                                         width: 50%;
                                         text-align: center;
                                         border-top: 1px solid #19417A;
-                                        font-size: rem(14px);
+                                        font-size: rem(16px);
                                         line-height: 24px;
                                         color: $Aubergine;
                                         font-weight: map-get($font-weights, regular);
