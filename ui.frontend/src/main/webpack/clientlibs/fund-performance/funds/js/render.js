@@ -128,11 +128,19 @@ function renderfundcardshtml(response,drop,key) {
     innerHTML +='<div class="limit-data active">'
     innerHTML +='<ul>'
     innerHTML +='<li data-sly-test="'+response.inceptiondate+'"><p>Inception Date</p><span>'+response.inceptiondate+'</span></li>'
-    innerHTML +='<li><p>As of Date</p><span>'+response.asOfDate+'</span></li>'
-    innerHTML +='<li data-sly-test="'+response.fundnav+'"><p>NAV</p><span>'+response.fundnav+'</span></li>'
+    innerHTML += '<li><p>As of Date</p><span>'
+    innerHTML +=response.asOfDate==null?"NA":response.asOfDate
+    innerHTML +='</span></li>'
+    innerHTML += '<li data-sly-test="' + response.fundnav + '"><p>NAV</p><span>'
+    innerHTML += response.fundnav==null?"NA":response.fundnav
+    innerHTML +='</span></li>'
     innerHTML +='<li data-sly-test="'+response.fundsize+'"><p>Fund Size</p><span>'+response.fundsize+'</span></li>'
     innerHTML +='<li data-sly-test="'+response.fundmanager+'"><p>Fund Manager</p><span>'+response.fundmanager+'</span></li>'
-    innerHTML +='<li><div><p>'+response.numberOfYearsRetur+'</p><span>'+response.returnsPercentage+'</span></div></li>'
+    innerHTML += '<li><div><p>'
+    innerHTML += response.numberOfYearsRetur==null ?"NA":response.numberOfYearsRetur
+    innerHTML +=     '</p><span>'
+    innerHTML += response.returnsPercentage==null ?"NA":response.returnsPercentage
+    innerHTML +=  '</span></div></li>'
     innerHTML +='</ul>'
     innerHTML +='</div>'
     innerHTML +='<div class="detailed-data"><div class="main-title"><h2>Returns</h2></div>'

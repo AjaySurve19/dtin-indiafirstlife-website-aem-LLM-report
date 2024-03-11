@@ -14,7 +14,7 @@
                                 <div class="cards" data-productname="${fundetails.productuin}" data-fundType="${fundetails.fundcategorization}" data-fundcode="${fundetails.fundcode}" data-fundname="${fundetails.fundname}" data-asset="${fundetails.assetallocation}" data-sfin="${fundetails.sfinnumber}">
                                     <div class="cards-wrap">
                                         <div class="card-title">
-                                            <p data-sly-test="${fundetails.fundname}">${fundetails.fundname} fund</p>
+                                            <p data-sly-test="${fundetails.fundname}">${fundetails.fundname}</p>
                                             <span data-sly-test="${fundetails.sfinnumber}">(SFIN:${fundetails.sfinnumber})</span>
                                         </div>
                                         <div class="risklevel">
@@ -28,11 +28,11 @@
                                                         <p>Inception Date</p>
                                                         <span>${fundetails.inceptiondate}</span>
                                                     </li>
-                                                    <li data-sly-test="${fundetails.asOfDate}">
-                                                        <p>As of Date</p><span>${fundetails.asOfDate}</span>
+                                                    <li>
+                                                        <p>As of Date</p><span>${fundetails.asOfDate=="" ? 'NA' : fundetails.asOfDate}</span>
                                                     </li>
-                                                    <li data-sly-test="${fundetails.fundnav}">
-                                                        <p>NAV</p><span>${fundetails.fundnav}</span>
+                                                    <li>
+                                                        <p>NAV</p><span>${fundetails.fundnav=="" ? 'NA' : fundetails.fundnav}</span>
                                                     </li>
                                                     <li data-sly-test="${fundetails.fundsize}">
                                                         <p>Fund Size</p><span>${fundetails.fundsize}</span>
@@ -42,7 +42,7 @@
                                                     </li>
                                                     <li data-checkreturns="returns">
                                                         <div>
-                                                            <p>${fundetails.numberOfYearsRetur} Returns</p><span>${fundetails.returnsPercentage}</span>
+                                                            <p>${fundetails.numberOfYearsRetur} Returns</p><span>${fundetails.returnsPercentage == "" ? "NA" : fundetails.returnsPercentage}</span>
                                                         </div>
                                                     </li>
                                                 </ul>
