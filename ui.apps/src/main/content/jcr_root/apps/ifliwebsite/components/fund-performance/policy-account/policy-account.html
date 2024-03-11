@@ -1,70 +1,95 @@
-
-
 <div class="policy-account-download">
     <div class="fund-factsheet">
-        
+
         <div class="fp-Input pdtb-32-mb-16">
-            <div class="input_wrapper">
-                <label for="searchInput" class="input_label">Select product</label>
-                <div class="funds-drp">
-                    <div class="dropdown_container">
-                        <div class="dropdown_wrap">
-                            <p class="selectedText">select product</p>
-                            <ul class="dropdown-content dsp-none">
-                                <li data-value="hindi"><a><a>IndiaFirst Life Money Balance </a></li>
-                                <li data-value="hindi"><a>IndiaFirst Smart Save Plan - 143L010V01</a></li>
-                                <li data-value="hindi"><a>IndiaFirst Balance</a></li>
-                                <li data-value="hindi"><a>IndiaFirst Smart invest Plan - 143L1</a></li>
-                            </ul>
+            <sly data-sly-list.item="${resource.children}">
+                <sly data-sly-test="${item.name=='tabs'}">
+                    <sly data-sly-list.dropdown="${item.children}">
+                        <div class="input_wrapper">
+                            <label for="searchInput" class="input_label">${dropdown.title}</label>
+                            <div class="funds-drp">
+                                <div class="dropdown_container">
+                                    <div class="dropdown_wrap">
+                                        <sly data-sly-list.foldername="${properties.cfpath}">
+                                            <sly
+                                                data-sly-use.content="${'com.ifli.website.core.models.CFListModel' @ resourcePath=foldername}">
+                                                <sly data-sly-set.dataMap="${content.data}">
+                                                    <sly
+                                                        data-sly-use.groupitems="${'com.ifli.website.core.models.GroupList' @ resourcePath=foldername,propertyname=dropdown.key,cflist=dataMap}">
+                                                        <sly data-sly-list.keyName="${groupitems.getObjectList}">
+                                                            <sly data-sly-test="${keyNameList.count ==1}">
+                                                                <p class="selectedText">${keyName}</p>
+                                                            </sly>
+                                                        </sly>
+                                                    </sly>
+                                                    <ul class="dropdown-content dsp-none">
+
+                                                        <sly
+                                                            data-sly-use.groupitems="${'com.ifli.website.core.models.GroupList' @ resourcePath=foldername,propertyname=dropdown.key,cflist=dataMap}">
+                                                            <sly data-sly-list.keyName="${groupitems.getObjectList}">
+                                                                <li data-droptype="${dropdown.key}"
+                                                                    data-productname="${keyName}"><a>${keyName}</a></li>
+                                                            </sly>
+                                                        </sly>
+
+                                                    </ul>
+                                                </sly>
+                                            </sly>
+                                        </sly>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-            
+                    </sly>
+                </sly>
+            </sly>
         </div>
+        <div class="vip-funds">
+            <sly data-sly-list.foldername="${properties.cfpath}">
+                <sly data-sly-use.content="${'com.ifli.website.core.models.CFListModel' @ resourcePath=foldername}">
+                    <sly data-sly-set.dataMap="${content.data}">
 
-        <div class="fund-detail">
-            <div class="fund-detail-cards">
-                <div class="card-title">
-                    <p>Equity1 fund</p>
-                </div>
-                <ul class="fund-detail-data">
-                    <li>
-                        <p>Fund Name</p><span>Balanced 1 Fund</span>
-                    </li>
-                    <li>
-                        <p>NAV</p><span>30.5071</span>
-                    </li>
-                    <li>
-                        <p>As of Date</p><span>23.11.2023, 10:10 AM</span>
-                    </li>
-                    <li>
-                        <p>SFIN number</p><span>ULIF010010910DEBT01FUND143</span>
-                    </li>
-                    <li>
-                        <p>Risk Category</p><span>Moderate</span>
-                    </li>
-                    <li>
-                        <p>Fund Manager</p><span>Bhavesh Singh</span>
-                    </li>
-                    <li>
-                        <p>Fund Size</p><span>₹38,193 Cr.</span>
-                    </li>
-                </ul>
-            </div>
-        </div>
-        <div class="download-cards-main">
-            <div class="download-cards">
-                <a href="#" class="cards">
-                    <p>VIP Historic Individual Fund Value</p>
-                    <img src="/content/dam/ifliwebsite/icons/investor-relation-icons.svg" alt="">
-                </a>
-                <a href="#" class="cards">
-                    <p>VIP Historic Individual Fund Value</p>
-                    <img src="/content/dam/ifliwebsite/icons/investor-relation-icons.svg" alt="">
-                </a>
-            </div>
+                        <sly data-sly-list.item=${dataMap}>
+                            <div class="vipfund ${itemList.count == 1 ? 'dsp-block' : 'dsp-none'}" data-vip="${item.productName}">
+                                <div class="fund-detail">
+                                    <div class="fund-detail-cards">
+                                        <div class="card-title">
+                                            <p>${item.productName}</p>
+                                        </div>
+                                        <ul class="fund-detail-data">
+                                            <li>
+                                                <p>SAIN NUMBER</p><span>${item.sainNumber}</span>
+                                            </li>
+                                            <li>
+                                                <p>AS OF DATE</p><span>${item.asOfDate}</span>
+                                            </li>
+                                            <li>
+                                                <p>POLICY ACCOUNT VALUE</p><span>${item.policyAccountValue}</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="download-cards-main">
+                                    <div class="download-cards">
+                                        <sly data-sly-list.pdf="${item.pdf}">
+                                            ${item.pdf.size}
+                                            <div class="cards">
+                                                ${pdf @ context="html"}
+                                                <!-- <img src="/content/dam/ifliwebsite/icons/investor-relation-icons.svg" alt=""> -->
+                                            </div>
+                                        </sly>
+                                        <!-- <a href="#" class="cards">
+                                    <p>VIP Historic Individual Fund Value</p>
+                                    <img src="/content/dam/ifliwebsite/icons/investor-relation-icons.svg" alt="">
+                                </a> -->
+                                    </div>
 
+                                </div>
+                            </div>
+                        </sly>
+                    </sly>
+                </sly>
+            </sly>
         </div>
     </div>
 </div>

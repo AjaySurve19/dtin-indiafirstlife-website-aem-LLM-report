@@ -138,36 +138,50 @@
 
     .download-cards-main {
         margin-top: 24px;
+
         .download-cards {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 24px;
+           
 
             .cards {
                 display: flex;
-                padding: 16px 24px;
-                min-height: 108px;
-                max-width: 302px;
-                align-items: center;
-                border-radius: 8px;
-                gap: 16px;
-                background: $un-blue;
+                flex-wrap: wrap;
+                gap: 24px;
+
                 @include mobile{
-                    max-width: 100%;
+                    gap: 16px;
                 }
 
                 p {
-                    color: $honorable-blue;
-                    font-size: rem(16px);
-                    font-weight: map-get($font-weights, medium );
-                    line-height: 18.56px;
-                    letter-spacing: -0.2px;
+                    a {
+                        color: $honorable-blue;
+                        font-size: rem(16px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 18.56px;
+                        letter-spacing: -0.2px;
+                        display: flex;
+                        padding: 16px 24px;
+                        min-height: 108px;
+                        max-width: 302px;
+                        align-items: center;
+                        border-radius: 8px;
+                        gap: 16px;
+                        background: $un-blue;
+
+                        @include mobile {
+                            max-width: 100%;
+                        }
+
+                        &::after {
+                            content: url("/content/dam/ifliwebsite/icons/investor-relation-icons.svg");
+                            width: 36px;
+                            height: 36px;
+                            position: relative;
+                        }
+
+                    }
                 }
 
-                img {
-                    width: 36px;
-                    height: 36px;
-                }
+
             }
         }
 
