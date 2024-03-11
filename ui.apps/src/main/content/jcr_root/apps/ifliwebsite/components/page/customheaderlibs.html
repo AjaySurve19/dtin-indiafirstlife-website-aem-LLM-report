@@ -1,18 +1,19 @@
-<!--/*
-    Copyright 2017 Adobe Systems Incorporated
+<meta name="robots" content="noindex, nofollow"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-    Licensed under the Apache License, Version 2.0 (the "License");
-    you may not use this file except in compliance with the License.
-    You may obtain a copy of the License at
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/content/dam/ifliwebsite/icons/favicon.png" />
+<link rel="shortcut icon" href="/content/dam/ifliwebsite/icons/favicon.png"
+    type="image/x-icon" />
 
-        http://www.apache.org/licenses/LICENSE-2.0
-
-    Unless required by applicable law or agreed to in writing, software
-    distributed under the License is distributed on an "AS IS" BASIS,
-    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-    See the License for the specific language governing permissions and
-    limitations under the License.
-*/-->
+<!--Meta Tags Start here -->
+<sly data-sly-list.metaTags="${resource.children}">
+    <sly data-sly-test="${metaTags.name=='metaTags'}">
+        <sly data-sly-list="${metaTags.children}">
+            <meta name="${item.metaName}" content="${item.metaContent}" />
+        </sly>
+    </sly>
+</sly>
 
 <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Black.woff2" rel="preload"
     type="font/woff2">
@@ -66,8 +67,21 @@
         font-display: swap;
     }
 </style>
-<sly data-sly-use.clientlib="core/wcm/components/commons/v1/templates/clientlib.html">
-    <sly data-sly-call="${clientlib.css @ categories='ifliwebsite.base'}" />
-</sly>
+<!-- Analytics Page Data Call Start -->
+<sly data-sly-use.data="${'com.ifli.website.core.models.AnalyticsModel'}">
+    <input type="hidden" id="name" value="${data.name}">
+    <input type="hidden" id="siteSection" value="${data.siteSection}">
+    <input type="hidden" id="pageType" value="${data.pagetype}">
+    <input type="hidden" id="siteSubSection" value="${data.siteSubSection}">
+    <input type="hidden" id="pageURL" value="${data.pageURL}">
+    <input type="hidden" id="pathName" value="${data.pathName}">
+  </sly>
+  <!-- Analytics Page Data Call End -->
 
+  <sly data-sly-test="${pageProperties.orgschema}">
+    <script type="application/ld+json">${pageProperties.orgschema @context="scriptComment"} </script>
+ </sly>
+ <sly data-sly-test="${!pageProperties.orgschema}">
+    <script type="application/ld+json">${inheritedPageProperties.orgschema @context="scriptComment"} </script>
+ </sly> 
 <sly data-sly-resource="${'contexthub' @ resourceType='granite/contexthub/components/contexthub'}" />
