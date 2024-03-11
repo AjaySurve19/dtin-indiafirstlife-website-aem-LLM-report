@@ -3,537 +3,554 @@
 @import '../../../common/common-style/css/color';
 
 
-.child-plan-calculator-container {
-    background: rgba(34, 31, 32, .839);
+.child-plan-calculator {
     display: none;
-    height: 100%;
-    left: 0;
-    opacity: 1;
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 16;
 
-    .chid-plan-main-content {
-        position: relative;
-        display: flex;
+    .child-plan-calculator-container {
+        background: rgba(34, 31, 32, .839);
+        // display: none;
+        height: 100%;
+        left: 0;
+        opacity: 1;
+        position: fixed;
+        top: 0;
         width: 100%;
-        max-width: 1280px;
-        margin: 0 auto;
-        height: 824px;
-        padding: 32px 24px;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 24px;
-        flex-shrink: 0;
-        border-radius: 16px;
-        background: var(--Brand-orange-Orange-50, #FFEFE4);
+        z-index: 16;
+        animation: slideIn 0.5s ease forwards;
 
-        @include mobile {
-            padding: 24px;
-            height: 100%;
-            justify-content: flex-end;
-            border-radius: 24px 24px 0px 0px;
-        }
-
-        .chid-plan-section {
+        .chid-plan-main-content {
+            position: relative;
+            display: flex;
             width: 100%;
-            max-width: 778px;
+            max-width: 1280px;
+            margin: 0 auto;
+            height: 824px;
+            padding: 32px 24px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            flex-shrink: 0;
+            border-radius: 16px;
+            background: var(--Brand-orange-Orange-50, #FFEFE4);
 
-            .child-plan-tittle {
+            @include mobile {
+                padding: 24px;
+                height: 100%;
+                justify-content: flex-end;
+                border-radius: 24px 24px 0px 0px;
+            }
+
+            .chid-plan-section {
                 width: 100%;
-                color: var(--Brand-orange-True-Orange, #F26E10);
-                font-family: $gotham-pro;
-                font-size: rem(14px);
-                font-style: normal;
-                font-weight: map-get($font-weights, medium);
-                line-height: 16.24px;
-                letter-spacing: -0.2px;
-                padding-bottom: 24px;
+                max-width: 778px;
 
-                @include mobile {
-                    padding-bottom: 16px;
-                }
-            }
-
-            .close-btn {
-                color: #aaa;
-                float: right;
-                width: 24px;
-                height: 24px;
-                font-weight: $gotham-pro;
-                font-size: 25px;
-                font-weight: 500;
-                cursor: pointer;
-                position: absolute;
-                top: 15px;
-                right: 15px;
-                background: url('/content/dam/ifliwebsite/icons/discard-black.svg');
-                background-size: contain;
-                background-repeat: no-repeat;
-
-                @include mobile {
-                    background: url('/content/dam/ifliwebsite/icons/child-plan-Line.svg');
-                    width: 30px;
-                    height: 4px;
-                    right: initial;
-                    left: 50%;
-                    -ms-transform: translate(-50%, -50%);
-                    transform: translate(-50%, -50%);
-                }
-            }
-
-            .close-btn:hover,
-            .close-btn:focus {
-                color: black;
-                text-decoration: none;
-                cursor: pointer;
-            }
-
-            /* Show the popup when the checkbox is checked */
-            #openPopupBtn:checked+.popup {
-                display: block;
-            }
-
-            .child-plan-step {
-                display: flex;
-                width: 100%;
-                // max-width: 778px;
-                flex-direction: column;
-                align-items: flex-start;
-                // gap: 24px;
-
-                .child-plan-content {
+                .child-plan-tittle {
                     width: 100%;
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: center;
-                    align-items: flex-start;
-                    gap: 8px;
-                    flex: 1 0 0;
-                    border-bottom: 1px solid var(--Grays-Black, #221F20);
+                    color: var(--Brand-orange-True-Orange, #F26E10);
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-style: normal;
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 16.24px;
+                    letter-spacing: -0.2px;
                     padding-bottom: 24px;
 
-                    .child-plan-heading {
-                        color: var(--Brand-orange-Orange-900, #6C1F00);
-                        font-family: $gotham-pro;
-                        font-size: 24px;
-                        font-style: normal;
-                        font-weight: map-get($font-weights, medium);
-                        line-height: 25.92px;
+                    @include mobile {
+                        padding-bottom: 16px;
+                    }
+                }
 
-                        @include mobile {
-                            font-size: rem(20px);
-                            line-height: 21.6px;
+                .close-btn {
+                    color: #aaa;
+                    float: right;
+                    width: 24px;
+                    height: 24px;
+                    font-weight: $gotham-pro;
+                    font-size: 25px;
+                    font-weight: 500;
+                    cursor: pointer;
+                    position: absolute;
+                    top: 15px;
+                    right: 15px;
+                    background: url('/content/dam/ifliwebsite/icons/discard-black.svg');
+                    background-size: contain;
+                    background-repeat: no-repeat;
+
+                    @include mobile {
+                        background: url('/content/dam/ifliwebsite/icons/child-plan-Line.svg');
+                        width: 30px;
+                        height: 4px;
+                        right: initial;
+                        left: 50%;
+                        -ms-transform: translate(-50%, -50%);
+                        transform: translate(-50%, -50%);
+                    }
+                }
+
+                .close-btn:hover,
+                .close-btn:focus {
+                    color: black;
+                    text-decoration: none;
+                    cursor: pointer;
+                }
+
+                /* Show the popup when the checkbox is checked */
+                #openPopupBtn:checked+.popup {
+                    display: block;
+                }
+
+                .child-plan-step {
+                    display: flex;
+                    width: 100%;
+                    // max-width: 778px;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    // gap: 24px;
+
+                    .child-plan-content {
+                        width: 100%;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                        align-items: flex-start;
+                        gap: 8px;
+                        flex: 1 0 0;
+                        border-bottom: 1px solid var(--Grays-Black, #221F20);
+                        padding-bottom: 24px;
+
+                        .child-plan-heading {
+                            color: var(--Brand-orange-Orange-900, #6C1F00);
+                            font-family: $gotham-pro;
+                            font-size: 24px;
+                            font-style: normal;
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 25.92px;
+
+                            @include mobile {
+                                font-size: rem(20px);
+                                line-height: 21.6px;
+                            }
+                        }
+
+                        .child-plan-text {
+                            color: var(--Grays-Black, #221F20);
+                            font-family: $gotham-pro;
+                            font-size: 14px;
+                            font-style: normal;
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 19.6px;
+                            letter-spacing: -0.2px;
                         }
                     }
 
-                    .child-plan-text {
-                        color: var(--Grays-Black, #221F20);
-                        font-family: $gotham-pro;
-                        font-size: 14px;
-                        font-style: normal;
-                        font-weight: map-get($font-weights, regular);
-                        line-height: 19.6px;
-                        letter-spacing: -0.2px;
-                    }
-                }
+                    .child-plan-form {
+                        padding-top: 24px;
+                        width: 100%;
 
-                .child-plan-form {
-                    padding-top: 24px;
-                    width: 100%;
-
-                    .child-plan-form-wrrp {
-                        display: flex;
-                        flex-direction: column;
-                        align-items: flex-start;
-                        gap: 16px;
-                        align-self: stretch;
-
-                        .child-plan-form-wrapper {
+                        .child-plan-form-wrrp {
                             display: flex;
                             flex-direction: column;
                             align-items: flex-start;
-                            gap: 8px;
+                            gap: 16px;
                             align-self: stretch;
 
-                            .namelabel {
-                                color: var(--Grays-Black, #221F20);
-                                font-family: $gotham-pro;
-                                font-size: rem(14px);
-                                font-style: normal;
-                                font-weight: 400;
-                                line-height: 19.6px;
-                                letter-spacing: -0.2px;
-                            }
-
-                            .input_wrap {
-                                position: relative;
+                            .child-plan-form-wrapper {
                                 display: flex;
-                                // padding: 10px 12px;
-                                align-items: center;
+                                flex-direction: column;
+                                align-items: flex-start;
                                 gap: 8px;
                                 align-self: stretch;
-                                border-radius: 8px;
-                                background: var(--Grays-White, #FFF);
 
-                                .child-plan-input {
-                                    width: 100%;
+                                .namelabel {
+                                    color: var(--Grays-Black, #221F20);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(14px);
+                                    font-style: normal;
+                                    font-weight: 400;
+                                    line-height: 19.6px;
+                                    letter-spacing: -0.2px;
+                                }
+
+                                .input_wrap {
+                                    position: relative;
+                                    display: flex;
+                                    // padding: 10px 12px;
+                                    align-items: center;
+                                    gap: 8px;
+                                    align-self: stretch;
+                                    border-radius: 8px;
+                                    background: var(--Grays-White, #FFF);
+
+                                    .child-plan-input {
+                                        width: 100%;
+                                        padding: 10px 12px;
+                                        color: var(--Grays-Black, #221F20);
+                                        font-family: $gotham-pro;
+                                        font-size: rem(14px);
+                                        font-weight: map-get($font-weights, medium);
+                                        line-height: 16.24px;
+                                        letter-spacing: -0.2px;
+                                        border-radius: 8px;
+                                        height: 44px;
+                                    }
+
+                                    .custom-close-btn {
+                                        display: none;
+                                        padding-right: 12px;
+                                        cursor: pointer;
+                                    }
+                                }
+
+                                .calender-wrapper::after {
+                                    content: url('/content/dam/ifliwebsite/icons/calender-24img.svg');
+                                    display: block;
+                                    height: 24px;
+                                    width: 24px;
+                                    right: 3%;
+                                    position: absolute;
+                                    cursor: pointer;
+                                    pointer-events: none;
+                                }
+
+                                .custom-radio {
+                                    display: flex;
                                     padding: 10px 12px;
+                                    flex-direction: row-reverse;
+                                    justify-content: flex-end;
+                                    align-items: center;
+                                    gap: 8px;
+                                    align-self: stretch;
+                                    border-radius: 8px;
+                                    background: var(--Grays-White, #FFF);
                                     color: var(--Grays-Black, #221F20);
                                     font-family: $gotham-pro;
                                     font-size: rem(14px);
                                     font-weight: map-get($font-weights, medium);
                                     line-height: 16.24px;
                                     letter-spacing: -0.2px;
-                                    border-radius: 8px;
-                                    height: 44px;
+
+                                    // .checkmark {
+                                    //     display: none;
+                                    // }
                                 }
 
-                                .custom-close-btn {
-                                    display: none;
-                                    padding-right: 12px;
+                                /* Custom radio button */
+                                .custom-radio {
+                                    position: relative;
+                                    display: inline-block;
+                                    padding-left: 44px;
+                                    // margin-right: 15px;
                                     cursor: pointer;
                                 }
+
+                                .custom-radio input {
+                                    position: absolute;
+                                    opacity: 0;
+                                    cursor: pointer;
+                                }
+
+                                .custom-radio .checkmark {
+                                    position: absolute;
+                                    top: 6px;
+                                    left: 12px;
+                                    height: 24px;
+                                    width: 24px;
+                                    background-color: #fff;
+                                    border-radius: 100px;
+                                    border: 2px solid var(--Grays-Gray-500, #898587);
+                                }
+
+                                .custom-radio input:checked~.checkmark {
+                                    // border-radius: 100px;
+                                    background: #F26522;
+                                    border: none;
+                                }
+
+                                .custom-radio .checkmark:after {
+                                    content: "";
+                                    position: absolute;
+                                    display: none;
+                                }
+
+                                .custom-radio input:checked~.checkmark:after {
+                                    display: block;
+                                }
+
+                                .custom-radio .checkmark:after {
+                                    top: 5.6px;
+                                    left: 4.9px;
+                                    width: 13px;
+                                    height: 13px;
+                                    border-radius: 100%;
+                                    background: white;
+                                }
+
+                                /* Custom checkbox */
+                                .custom-checkbox {
+                                    position: relative;
+                                    display: inline-block;
+                                    padding-left: 25px;
+                                    margin-right: 15px;
+                                    cursor: pointer;
+                                }
+
+                                .custom-checkbox input {
+                                    position: absolute;
+                                    opacity: 0;
+                                    cursor: pointer;
+                                }
+
+                                .custom-checkbox .checkmark {
+                                    position: absolute;
+                                    top: 0;
+                                    left: 0;
+                                    height: 20px;
+                                    width: 20px;
+                                    background-color: #eee;
+                                }
+
+                                .custom-checkbox input:checked~.checkmark {
+                                    background-color: #2196F3;
+                                }
+
+                                .custom-checkbox .checkmark:after {
+                                    content: "";
+                                    position: absolute;
+                                    display: none;
+                                }
+
+                                .custom-checkbox input:checked~.checkmark:after {
+                                    display: block;
+                                }
+
+                                .custom-checkbox .checkmark:after {
+                                    left: 7px;
+                                    top: 3px;
+                                    width: 5px;
+                                    height: 10px;
+                                    border: solid white;
+                                    border-width: 0 2px 2px 0;
+                                    transform: rotate(45deg);
+                                }
+
                             }
 
-                            .calender-wrapper::after {
-                                content: url('/content/dam/ifliwebsite/icons/calender-24img.svg');
-                                display: block;
-                                height: 24px;
-                                width: 24px;
-                                right: 3%;
-                                position: absolute;
-                                cursor: pointer;
-                                pointer-events: none;
-                            }
-
-                            .custom-radio {
-                                display: flex;
-                                padding: 10px 12px;
-                                flex-direction: row-reverse;
-                                justify-content: flex-end;
-                                align-items: center;
-                                gap: 8px;
-                                align-self: stretch;
-                                border-radius: 8px;
-                                background: var(--Grays-White, #FFF);
-                                color: var(--Grays-Black, #221F20);
-                                font-family: $gotham-pro;
-                                font-size: rem(14px);
-                                font-weight: map-get($font-weights, medium);
-                                line-height: 16.24px;
-                                letter-spacing: -0.2px;
-
-                                // .checkmark {
-                                //     display: none;
-                                // }
-                            }
-
-                            /* Custom radio button */
-                            .custom-radio {
-                                position: relative;
-                                display: inline-block;
-                                padding-left: 44px;
-                                // margin-right: 15px;
-                                cursor: pointer;
-                            }
-
-                            .custom-radio input {
-                                position: absolute;
-                                opacity: 0;
-                                cursor: pointer;
-                            }
-
-                            .custom-radio .checkmark {
-                                position: absolute;
-                                top: 6px;
-                                left: 12px;
-                                height: 24px;
-                                width: 24px;
-                                background-color: #fff;
-                                border-radius: 100px;
-                                border: 2px solid var(--Grays-Gray-500, #898587);
-                            }
-
-                            .custom-radio input:checked~.checkmark {
-                                // border-radius: 100px;
-                                background: #F26522;
-                                border: none;
-                            }
-
-                            .custom-radio .checkmark:after {
-                                content: "";
-                                position: absolute;
-                                display: none;
-                            }
-
-                            .custom-radio input:checked~.checkmark:after {
-                                display: block;
-                            }
-
-                            .custom-radio .checkmark:after {
-                                top: 5.6px;
-                                left: 4.9px;
-                                width: 13px;
-                                height: 13px;
-                                border-radius: 100%;
-                                background: white;
-                            }
-
-                            /* Custom checkbox */
-                            .custom-checkbox {
-                                position: relative;
-                                display: inline-block;
-                                padding-left: 25px;
-                                margin-right: 15px;
-                                cursor: pointer;
-                            }
-
-                            .custom-checkbox input {
-                                position: absolute;
-                                opacity: 0;
-                                cursor: pointer;
-                            }
-
-                            .custom-checkbox .checkmark {
-                                position: absolute;
-                                top: 0;
-                                left: 0;
-                                height: 20px;
-                                width: 20px;
-                                background-color: #eee;
-                            }
-
-                            .custom-checkbox input:checked~.checkmark {
-                                background-color: #2196F3;
-                            }
-
-                            .custom-checkbox .checkmark:after {
-                                content: "";
-                                position: absolute;
-                                display: none;
-                            }
-
-                            .custom-checkbox input:checked~.checkmark:after {
-                                display: block;
-                            }
-
-                            .custom-checkbox .checkmark:after {
-                                left: 7px;
-                                top: 3px;
-                                width: 5px;
-                                height: 10px;
-                                border: solid white;
-                                border-width: 0 2px 2px 0;
-                                transform: rotate(45deg);
-                            }
-
-                        }
-
-                        /* Style the tabs container */
-                        .tab-container {
-                            width: 100%;
-                            display: flex;
-                            flex-direction: column;
-                            align-items: flex-start;
-                            gap: 8px;
-                            align-self: stretch;
-
-                            .tab-tittle {
-                                color: var(--Grays-Black, #221F20);
-                                font-family: $gotham-pro;
-                                font-size: rem(14px);
-                                font-weight: map-get($font-weights, regular);
-                                line-height: 19.6px;
-                                letter-spacing: -0.2px;
-                            }
-
-                            .tab-content {
+                            /* Style the tabs container */
+                            .tab-container {
                                 width: 100%;
                                 display: flex;
-                                height: 44px;
-                                padding: 4px;
-                                justify-content: space-between;
-                                align-items: center;
+                                flex-direction: column;
+                                align-items: flex-start;
+                                gap: 8px;
                                 align-self: stretch;
-                                border-radius: 8px;
-                                background: var(--Grays-White, #FFF);
 
-                                .tab,
-                                .chosenBtn {
-                                    display: flex;
-                                    padding: 8px;
-                                    justify-content: center;
-                                    align-items: center;
-                                    gap: 4px;
-                                    flex: 1 0 0;
-                                    align-self: stretch;
-                                    border-radius: 4px;
+                                .tab-tittle {
                                     color: var(--Grays-Black, #221F20);
-                                    text-align: center;
                                     font-family: $gotham-pro;
-                                    font-size: rem(12px);
-                                    font-weight: map-get($font-weights, medium);
-                                    line-height: 24px;
+                                    font-size: rem(14px);
+                                    font-weight: map-get($font-weights, regular);
+                                    line-height: 19.6px;
                                     letter-spacing: -0.2px;
-                                    cursor: pointer;
+                                }
 
-                                    img {
-                                        width: 24px;
-                                        height: 24px;
-                                    }
+                                .tab-content {
+                                    width: 100%;
+                                    display: flex;
+                                    height: 44px;
+                                    padding: 4px;
+                                    justify-content: space-between;
+                                    align-items: center;
+                                    align-self: stretch;
+                                    border-radius: 8px;
+                                    background: var(--Grays-White, #FFF);
 
-                                    .gender-text {
-                                        // color: #000;
+                                    .tab,
+                                    .chosenBtn {
+                                        display: flex;
+                                        padding: 8px;
+                                        justify-content: center;
+                                        align-items: center;
+                                        gap: 4px;
+                                        flex: 1 0 0;
+                                        align-self: stretch;
+                                        border-radius: 4px;
+                                        color: var(--Grays-Black, #221F20);
                                         text-align: center;
                                         font-family: $gotham-pro;
                                         font-size: rem(12px);
                                         font-weight: map-get($font-weights, medium);
                                         line-height: 24px;
                                         letter-spacing: -0.2px;
+                                        cursor: pointer;
+
+                                        img {
+                                            width: 24px;
+                                            height: 24px;
+                                        }
+
+                                        .gender-text {
+                                            // color: #000;
+                                            text-align: center;
+                                            font-family: $gotham-pro;
+                                            font-size: rem(12px);
+                                            font-weight: map-get($font-weights, medium);
+                                            line-height: 24px;
+                                            letter-spacing: -0.2px;
+                                        }
                                     }
-                                }
 
-                                .tab.active {
-                                    background: var(--IFL-Dark-blue, #00427E);
-                                    color: white;
-                                }
+                                    .tab.active {
+                                        background: var(--IFL-Dark-blue, #00427E);
+                                        color: white;
+                                    }
 
-                                .chosenBtn.active {
-                                    background: var(--IFL-Dark-blue, #00427E);
-                                    color: white;
-                                }
+                                    .chosenBtn.active {
+                                        background: var(--IFL-Dark-blue, #00427E);
+                                        color: white;
+                                    }
 
-                                .img-white {
-                                    display: none;
-                                }
+                                    .img-white {
+                                        display: none;
+                                    }
 
-                                .tab.active .img-white {
-                                    display: inline;
-                                }
+                                    .tab.active .img-white {
+                                        display: inline;
+                                    }
 
-                                .tab.active .img-gray {
-                                    display: none;
-                                }
+                                    .tab.active .img-gray {
+                                        display: none;
+                                    }
 
-                                /* Style the tabs container */
+                                    /* Style the tabs container */
+                                }
                             }
                         }
-                    }
 
-                    .child-plan-form-wrrp.form-calender {
-                        display: flex;
-                        align-items: flex-start;
-                        gap: 24px;
-                        align-self: stretch;
-                        flex-direction: initial;
-
-                        @include mobile {
-                            flex-direction: column;
-                            justify-content: flex-end;
-                            align-items: center;
-                            flex-shrink: 0;
-                        }
-
-                        .child-plan-form-wrapper {
-                            width: 50%;
+                        .child-plan-form-wrrp.form-calender {
+                            display: flex;
+                            align-items: flex-start;
+                            gap: 24px;
+                            align-self: stretch;
+                            flex-direction: initial;
 
                             @include mobile {
-                                width: 100%;
+                                flex-direction: column;
+                                justify-content: flex-end;
+                                align-items: center;
+                                flex-shrink: 0;
+                            }
+
+                            .child-plan-form-wrapper {
+                                width: 50%;
+
+                                @include mobile {
+                                    width: 100%;
+                                }
                             }
                         }
-                    }
 
-                    .child-plan-varifd {
-                        width: 100%;
-                        display: flex;
-                        align-items: flex-start;
-                        gap: 24px;
-                        align-self: stretch;
+                        .child-plan-varifd {
+                            width: 100%;
+                            display: flex;
+                            align-items: flex-start;
+                            gap: 24px;
+                            align-self: stretch;
 
-                        .child-plan-form-wrapper {
-                            width: 50%;
+                            .child-plan-form-wrapper {
+                                width: 50%;
+
+                                @include mobile {
+                                    width: 100%;
+                                }
+                            }
 
                             @include mobile {
-                                width: 100%;
+                                flex-direction: column;
+                            }
+
+                        }
+
+                        .tab-section {
+                            display: flex;
+                            align-items: flex-start;
+                            gap: 24px;
+                            align-self: stretch;
+
+                            @include mobile {
+                                flex-direction: column;
                             }
                         }
-
-                        @include mobile {
-                            flex-direction: column;
-                        }
-
                     }
 
-                    .tab-section {
-                        display: flex;
-                        align-items: flex-start;
-                        gap: 24px;
-                        align-self: stretch;
-
-                        @include mobile {
-                            flex-direction: column;
-                        }
-                    }
                 }
 
-            }
-
-            .child-plan-form-btn {
-                display: flex;
-                width: 100%;
-                justify-content: flex-end;
-                align-items: center;
-                gap: 16px;
-                padding-top: 24px;
-
-                .plan-btn {
+                .child-plan-form-btn {
                     display: flex;
-                    height: 48px;
-                    padding: 0px 24px;
-                    justify-content: center;
+                    width: 100%;
+                    justify-content: flex-end;
                     align-items: center;
-                    border-radius: 100px;
-                    background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                    color: var(--Flowkit-White, #FFF);
-                    font-family: $gotham-pro;
-                    font-size: rem(16px);
-                    font-weight: map-get($font-weights, medium);
-                    line-height: 18.56px;
-                    cursor: pointer;
+                    gap: 16px;
+                    padding-top: 24px;
 
-                    @include mobile {
-                        width: 100%;
-                        height: 40px;
-                        flex: 1 0 0;
-                        font-size: rem(14px);
-                        line-height: 16.24px;
+                    .plan-btn {
+                        display: flex;
+                        height: 48px;
+                        padding: 0px 24px;
+                        justify-content: center;
+                        align-items: center;
+                        border-radius: 100px;
+                        background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                        color: var(--Flowkit-White, #FFF);
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 18.56px;
+                        cursor: pointer;
+
+                        @include mobile {
+                            width: 100%;
+                            height: 40px;
+                            flex: 1 0 0;
+                            font-size: rem(14px);
+                            line-height: 16.24px;
+                        }
+                    }
+
+                    .plan-btn.transprent-btn {
+                        background: transparent;
+                        border-radius: 100px;
+                        border: 0.4px solid var(--Grays-Gray-600, #757172);
+                        color: var(--Brand-Dark-Blue-Dark-Blue-1000, #1C2945);
+
+                        // @include mobile {
+                        //     display: none;
+                        // }
                     }
                 }
 
-                .plan-btn.transprent-btn {
-                    background: transparent;
-                    border-radius: 100px;
-                    border: 0.4px solid var(--Grays-Gray-600, #757172);
-                    color: var(--Brand-Dark-Blue-Dark-Blue-1000, #1C2945);
 
-                    // @include mobile {
-                    //     display: none;
-                    // }
+                .popup2,
+                .popup3,
+                .popup4,
+                .popup5,
+                .popup6,
+                .popup7 {
+                    display: none;
                 }
-            }
-
-
-            .popup2,
-            .popup3,
-            .popup4,
-            .popup5,
-            .popup6,
-            .popup7 {
-                display: none;
             }
         }
+    }
+}
+
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(100%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
