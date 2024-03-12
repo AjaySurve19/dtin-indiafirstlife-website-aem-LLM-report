@@ -18,30 +18,30 @@ export function renderMyApplication(applicationObj) {
             callGetPtsDataApi(policyDetailEle?.ApplicationNumber)
         ]).then(function (responses) {
 
-            let policyStatusRes = {
-                "ESB_PolicyStatus_Resp": {
-                    "Status": "Inforce",
-                    "PolicyNumber": "10924423",
-                    "ContractStatus": "Contract Created Successfully."
-                }
-            };
-            let ptsDataRes = {
-                "PTS_DataResponse": [
-                    {
-                        "AppNo": "UB8157648",
-                        "policyno": "10897303",
-                        "PTS_ReceivedTime": "2024-01-02 11:41:00",
-                        "AppStatusDetail": "Policy Issued",
-                        "PolicyIssuedt": "2023-12-31 00:00:00",
-                        "Dispatchdt": "2024-01-05 00:00:00",
-                        "DispatchAWBNo": "AX271683864IN",
-                        "DispatchCourierName": "Speed Post",
-                        "PODdt": ""
-                    }
-                ],
-                "Status": "success",
-                "StatusCode": "0000"
-            };
+            // let policyStatusRes = {
+            //     "ESB_PolicyStatus_Resp": {
+            //         "Status": "Inforce",
+            //         "PolicyNumber": "10924423",
+            //         "ContractStatus": "Contract Created Successfully."
+            //     }
+            // };
+            // let ptsDataRes = {
+            //     "PTS_DataResponse": [
+            //         {
+            //             "AppNo": "UB8157648",
+            //             "policyno": "10897303",
+            //             "PTS_ReceivedTime": "2024-01-02 11:41:00",
+            //             "AppStatusDetail": "Policy Issued",
+            //             "PolicyIssuedt": "2023-12-31 00:00:00",
+            //             "Dispatchdt": "2024-01-05 00:00:00",
+            //             "DispatchAWBNo": "AX271683864IN",
+            //             "DispatchCourierName": "Speed Post",
+            //             "PODdt": ""
+            //         }
+            //     ],
+            //     "Status": "success",
+            //     "StatusCode": "0000"
+            // };
 
             let policyStatus = policyStatusRes?.ESB_PolicyStatus_Resp?.Status;
 
@@ -113,18 +113,19 @@ function generateApplicationHTML(data, policyStatus, ptsData, index) {
                         <span class="rejected-status">In Process</span>
                     </div>
                     <div class="track-btn-wrapper">
-                        <button class="track-now-btn">Track Now</button>
+                        <button class="track-now-btn"><span>Track Now</span</button>
                     </div>
                 </li>
             </ul>
+            ${!isMobile() ? ptsHTMLDesktop(ptsData, 'desktop') : ''}
         </div>`;
 
     // Check if it's mobile or desktop and call the respective function
-    if (isMobile()) {
-        console.log('Mobile');
-    } else {
-        html += ptsHTMLDesktop(ptsData, 'desktop');
-    }
+    // if (isMobile()) {
+    //     console.log('Mobile');
+    // } else {
+    //     html += ptsHTMLDesktop(ptsData, 'desktop');
+    // }
 
     return html;
 }
@@ -142,18 +143,30 @@ function isMobile() {
 }
 
 function ptsHTMLDesktop(data, identifier) {
+    let index = 0;
     let html = `<div class="tracknow-section-desktop ${identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden'} dsp-none">`;
 
-    html += `<div class="stepper-data">
-        <div class="left-stepper-section">
-            <img class="stepper-icon" src="/content/dam/ifliwebsite/track-application/succes.png" alt="">
-        </div>
-        <div class="right-track-data">
-            <p class="datetime-label">${data.DispatchCourierName} Time</p>
-            <p class="date-time-value">${data.PTS_ReceivedTime}</p>
-            <p class="stepper-text">${data.AppStatusDetail}</p>
-        </div>
-    </div>`;
+    for (let key in data) {
+        if (data.hasOwnProperty(key) && key !== "AppNo" && key !== "policyno") {
+            let value = data[key] !== "" ? data[key] : "N/A";
+            let displayClass = data[key] !== "" ? "" : "dsp-none";
+
+            html += `<div class="stepper-data ${displayClass}">
+                <div class="left-stepper-section">
+                    <div class="status-change-wrapper">
+                        <img class="stepper-icon dsp-none" src="/content/dam/ifliwebsite/track-application/succes.png" alt="">
+                        <div class="status-number">${index + 1}</div>
+                    </div>
+                </div>
+                <div class="right-track-data">
+                    <p class="datetime-label">${key} Time</p>
+                    <p class="date-time-value dsp-none"></p>
+                    <p class="stepper-text">${value}</p>
+                </div>
+            </div>`;
+            index++; // Increment index for each valid key
+        }
+    }
 
     html += '</div>';
     return html;
@@ -185,7 +198,7 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
     </div>
     <div class="track-btn-wrapper">
         <!-- <button class="track-now-btn">Track Now</button> -->
-        <button class="track-now-btn">Track Now</button>
+        <button class="track-now-btn"><span>Track Now</span></button>
     </div>
     </div>`;
 

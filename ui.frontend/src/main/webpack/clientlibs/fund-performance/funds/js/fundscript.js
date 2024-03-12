@@ -16,6 +16,63 @@ export function slickcardsinit() {
     if ($(".funddetails-cards .fundslick").hasClass('slick-initialized')) { 
       $(".funddetails-cards .fundslick").slick('unslick');
     }
+    function setBoundries(slick, state) {
+      if (state === 'default') {
+        slick.find('ul.slick-dots li').eq(4).addClass('n-small-1');
+      }
+    }
+  
+    // Slick Selector.
+    var slickSlider = $('.funddetails-cards .fundslick');
+    var maxDots = 4;
+    var transformXIntervalNext = -18;
+    var transformXIntervalPrev = 18;
+  
+    slickSlider.on('init', function (event, slick) {
+      $(this).find('ul.slick-dots').wrap("<div class='slick-dots-container'></div>");
+      $(this).find('ul.slick-dots li').each(function (index) {
+        $(this).addClass('dot-index-' + index);
+      });
+      $(this).find('ul.slick-dots').css('transform', 'translateX(0)');
+      setBoundries($(this), 'default');
+    });
+  
+    var transformCount = 0;
+    slickSlider.on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+      var totalCount = $(this).find('.slick-dots li').length;
+      if (totalCount > maxDots) {
+        if (nextSlide > currentSlide) {
+          if ($(this).find('ul.slick-dots li.dot-index-' + nextSlide).hasClass('n-small-1')) {
+            if (!$(this).find('ul.slick-dots li:last-child').hasClass('n-small-1')) {
+              transformCount = transformCount + transformXIntervalNext;
+              $(this).find('ul.slick-dots li.dot-index-' + nextSlide).removeClass('n-small-1');
+              var nextSlidePlusOne = nextSlide + 1;
+              $(this).find('ul.slick-dots li.dot-index-' + nextSlidePlusOne).addClass('n-small-1');
+              $(this).find('ul.slick-dots').css('transform', 'translateX(' + transformCount + 'px)');
+              var pPointer = nextSlide - 3;
+              var pPointerMinusOne = pPointer - 1;
+              $(this).find('ul.slick-dots li').eq(pPointerMinusOne).removeClass('p-small-1');
+              $(this).find('ul.slick-dots li').eq(pPointer).addClass('p-small-1');
+            }
+          }
+        }
+        else {
+          if ($(this).find('ul.slick-dots li.dot-index-' + nextSlide).hasClass('p-small-1')) {
+            if (!$(this).find('ul.slick-dots li:first-child').hasClass('p-small-1')) {
+              transformCount = transformCount + transformXIntervalPrev;
+              $(this).find('ul.slick-dots li.dot-index-' + nextSlide).removeClass('p-small-1');
+              var nextSlidePlusOne = nextSlide - 1;
+              $(this).find('ul.slick-dots li.dot-index-' + nextSlidePlusOne).addClass('p-small-1');
+              $(this).find('ul.slick-dots').css('transform', 'translateX(' + transformCount + 'px)');
+              var nPointer = currentSlide + 3;
+              var nPointerMinusOne = nPointer - 1;
+              $(this).find('ul.slick-dots li').eq(nPointer).removeClass('n-small-1');
+              $(this).find('ul.slick-dots li').eq(nPointerMinusOne).addClass('n-small-1');
+            }
+          }
+        }
+      }
+    });
     $(".funddetails-cards .fundslick").slick({
       slidesToShow: 3,
       slidesToScroll: 1,
@@ -47,6 +104,64 @@ export function slickcardsinit() {
       if ($(".fundslick-mob").hasClass('slick-initialized')) { 
         $(".fundslick-mob").slick('unslick');
       }
+      
+      function setBoundries(slick, state) {
+        if (state === 'default') {
+          slick.find('ul.slick-dots li').eq(4).addClass('n-small-1');
+        }
+      }
+    
+      // Slick Selector.
+      var slickSlider = $('.fundslick-mob');
+      var maxDots = 4;
+      var transformXIntervalNext = -18;
+      var transformXIntervalPrev = 18;
+    
+      slickSlider.on('init', function (event, slick) {
+        $(this).find('ul.slick-dots').wrap("<div class='slick-dots-container'></div>");
+        $(this).find('ul.slick-dots li').each(function (index) {
+          $(this).addClass('dot-index-' + index);
+        });
+        $(this).find('ul.slick-dots').css('transform', 'translateX(0)');
+        setBoundries($(this), 'default');
+      });
+    
+      var transformCount = 0;
+      slickSlider.on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+        var totalCount = $(this).find('.slick-dots li').length;
+        if (totalCount > maxDots) {
+          if (nextSlide > currentSlide) {
+            if ($(this).find('ul.slick-dots li.dot-index-' + nextSlide).hasClass('n-small-1')) {
+              if (!$(this).find('ul.slick-dots li:last-child').hasClass('n-small-1')) {
+                transformCount = transformCount + transformXIntervalNext;
+                $(this).find('ul.slick-dots li.dot-index-' + nextSlide).removeClass('n-small-1');
+                var nextSlidePlusOne = nextSlide + 1;
+                $(this).find('ul.slick-dots li.dot-index-' + nextSlidePlusOne).addClass('n-small-1');
+                $(this).find('ul.slick-dots').css('transform', 'translateX(' + transformCount + 'px)');
+                var pPointer = nextSlide - 3;
+                var pPointerMinusOne = pPointer - 1;
+                $(this).find('ul.slick-dots li').eq(pPointerMinusOne).removeClass('p-small-1');
+                $(this).find('ul.slick-dots li').eq(pPointer).addClass('p-small-1');
+              }
+            }
+          }
+          else {
+            if ($(this).find('ul.slick-dots li.dot-index-' + nextSlide).hasClass('p-small-1')) {
+              if (!$(this).find('ul.slick-dots li:first-child').hasClass('p-small-1')) {
+                transformCount = transformCount + transformXIntervalPrev;
+                $(this).find('ul.slick-dots li.dot-index-' + nextSlide).removeClass('p-small-1');
+                var nextSlidePlusOne = nextSlide - 1;
+                $(this).find('ul.slick-dots li.dot-index-' + nextSlidePlusOne).addClass('p-small-1');
+                $(this).find('ul.slick-dots').css('transform', 'translateX(' + transformCount + 'px)');
+                var nPointer = currentSlide + 3;
+                var nPointerMinusOne = nPointer - 1;
+                $(this).find('ul.slick-dots li').eq(nPointer).removeClass('n-small-1');
+                $(this).find('ul.slick-dots li').eq(nPointerMinusOne).addClass('n-small-1');
+              }
+            }
+          }
+        }
+      });
     // Viewport is less or equal to 700 pixels wide
       $(".fundslick-mob").slick({
         slidesToShow: 3,
@@ -181,6 +296,20 @@ function calenderinit() {
           done();
         }
       }, onSelect({ date, formattedDate, datepicker }) {
+
+        let end;
+        if (document.querySelector("#to-cal").value != "") {
+          end = formatDateToYYYYMMDD(document.querySelector("#to-cal").value);
+        } else { 
+          end = datepickerformat(new Date());
+        } 
+          
+        let req = {
+          "StartDate": datepickerformat(datepicker.focusDate),
+          "EndDate": end,
+          "calender":true
+        }
+        charttokenization(req);
         if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
           document.querySelector(".calender-wrapper input").classList.remove("error-active");
           document.querySelector(".calender-wrapper span").innerHTML = '';
@@ -243,6 +372,16 @@ function calenderinit() {
           done();
         }
       }, onSelect({ date, formattedDate, datepicker }) {
+        let start;
+        if (document.querySelector("#frm-cal").value != "") {
+          start = formatDateToYYYYMMDD(document.querySelector("#frm-cal").value);
+        } 
+        let req = {
+          "StartDate":start,
+          "EndDate":datepickerformat(datepicker.focusDate),
+          "calender":true
+        }
+        charttokenization(req);
         if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
           document.querySelector(".calender-wrapper input").classList.remove("error-active");
           document.querySelector(".calender-wrapper span").innerHTML = '';
@@ -275,13 +414,14 @@ export function checkreturns() {
     var card = $(this).closest('.cards'); // Find the closest parent with the class 'cards'
     var limitData = card.find('.limit-data');
     var detailedData = card.find('.detailed-data');
-
     if (limitData.hasClass('active')) {
       limitData.removeClass('active');
       detailedData.addClass('active');
+      $(this).text("View Details"); // Change button text to "View Limit"
     } else if (detailedData.hasClass('active')) {
       detailedData.removeClass('active');
       limitData.addClass('active');
+      $(this).text("Check Return"); // Change button text to "View Details"
     }
   });
 }
@@ -324,4 +464,28 @@ export function viewAllBtn() {
   })
 }
 
+function datepickerformat(dateString) {
+  // Create a new Date object from the provided date string
+  var dateObject = new Date(dateString);
+  
+  // Extract year, month, and day from the date object
+  var yyyy = dateObject.getFullYear();
+  var mm = ('0' + (dateObject.getMonth() + 1)).slice(-2); // Month is zero-based
+  var dd = ('0' + dateObject.getDate()).slice(-2);
+  
+  // Concatenate the components to form the desired format
+  return yyyy + mm + dd;
+}
 
+function formatDateToYYYYMMDD(dateString) {
+  // Split the date string into components
+  var parts = dateString.split("/");
+  
+  // Rearrange the components to form the desired format
+  var yyyy = parts[2];
+  var mm = parts[0].padStart(2, '0'); // Ensure two digits for month
+  var dd = parts[1].padStart(2, '0'); // Ensure two digits for day
+  
+  // Concatenate the components with no separator
+  return yyyy + mm + dd;
+}

@@ -1,225 +1,239 @@
-// open-close-popup
 
-function initializePopup(popupId, openBtnId, closeBtnId) {
-  var popup = document.getElementById(popupId);
-  var openBtn = document.getElementById(openBtnId);
-  var closeBtn = document.getElementById(closeBtnId);
-
-  openBtn.addEventListener("click", function () {
-    popup.style.display = "block";
-  });
-
-  closeBtn.addEventListener("click", function () {
-    popup.style.display = "none";
-  });
-
-  window.addEventListener("click", function (event) {
-    if (event.target == popup) {
-      popup.style.display = "none";
-    }
-  });
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-  initializePopup("popup", "openPopupBtn", "closePopupBtn");
-});
-
-// open-close-popup-end
-
-// input-close-btn-start
-
-const inputs = document.querySelectorAll(".child-plan-input");
-inputs.forEach((input) => {
-  const closeBtn = input.nextElementSibling;
-  input.addEventListener("input", function () {
-    closeBtn.style.display = input.value.trim() !== "" ? "block" : "none";
-  });
-  closeBtn.addEventListener("click", function () {
-    input.value = "";
-    closeBtn.style.display = "none";
-  });
-});
-
-// input-close-btn-end
-
-// popups-js-start
-document.addEventListener("DOMContentLoaded", function () {
-  const popups = document.querySelectorAll(".child-plan-step");
-  let currentPopupIndex = 0;
-
-  function showPopup(index) {
-    popups.forEach((popup, i) => {
-      if (i === index) {
-        popup.style.display = "block";
-      } else {
-        popup.style.display = "none";
-      }
+// Function to handle input-close buttons
+function handleInputCloseButtons() {
+  const inputs = document.querySelectorAll(".child-plan-input");
+  if (inputs.length > 0) {
+    inputs.forEach((input) => {
+      const closeBtn = input.nextElementSibling;
+      input.addEventListener(
+        "input",
+        () =>
+          (closeBtn.style.display =
+            input.value.trim() !== "" ? "block" : "none")
+      );
+      closeBtn.addEventListener("click", () => {
+        input.value = "";
+        closeBtn.style.display = "none";
+      });
     });
   }
+}
 
-  function nextPopup() {
-    if (currentPopupIndex < popups.length - 1) {
-      currentPopupIndex++;
-      showPopup(currentPopupIndex);
+// Function to handle popups
+function handlePopups() {
+  const popups = document.querySelectorAll(".child-plan-step");
+  if (popups.length > 0) {
+    let currentPopupIndex = 0;
+
+    function showPopup(index) {
+      popups.forEach(
+        (popup, i) => (popup.style.display = i === index ? "block" : "none")
+      );
     }
-  }
 
-  function previousPopup() {
-    if (currentPopupIndex > 0) {
-      currentPopupIndex--;
-      showPopup(currentPopupIndex);
+    function nextPopup() {
+      if (currentPopupIndex < popups.length - 1) {
+        currentPopupIndex++;
+        showPopup(currentPopupIndex);
+      }
     }
-  }
 
-  document
-    .getElementById("continueBtn")
-    .addEventListener("click", function (e) {
+    function previousPopup() {
+      if (currentPopupIndex > 0) {
+        currentPopupIndex--;
+        showPopup(currentPopupIndex);
+      }
+    }
+
+    document.getElementById("continueBtn").addEventListener("click", (e) => {
       e.preventDefault();
       nextPopup();
     });
 
-  document
-    .getElementById("previousBtn")
-    .addEventListener("click", function (e) {
+    document.getElementById("previousBtn").addEventListener("click", (e) => {
       e.preventDefault();
       previousPopup();
     });
-});
+  }
+}
 
-// yes-no-tab-js-start
-
-function handleChosenBtnClick(chosenBtnId) {
-  const chosenBtns = document.querySelectorAll(".chosenBtn");
-  chosenBtns.forEach((btn) => {
-    if (btn.id === chosenBtnId) {
-      btn.classList.add("active"); 
-    } else {
-      btn.classList.remove("active");
+// Function to handle gender section tab clicks
+function handleGenderTabClicks() {
+  function handleTabClicks(selector) {
+    const tabs = document.querySelectorAll(selector);
+    if (tabs.length > 0) {
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => {
+            t.classList.remove("active");
+            t.querySelector(".img-white").style.display = "none";
+            t.querySelector(".img-gray").style.display = "inline";
+          });
+          tab.classList.add("active");
+          tab.querySelector(".img-white").style.display = "inline";
+          tab.querySelector(".img-gray").style.display = "none";
+        });
+      });
     }
+  }
+
+  handleTabClicks(".option1 .tab");
+  handleTabClicks(".option2 .tab");
+}
+
+// Function to handle yes-no tab section
+function handleYesNoTabSection() {
+  // Function to handle tab click event
+  function handleChosenBtnClick(chosenBtnId) {
+    const chosenBtns = document.querySelectorAll(".chosenBtn");
+    if (chosenBtns.length > 0) {
+      chosenBtns.forEach((btn) => {
+        if (btn.id === chosenBtnId) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+    }
+  }
+
+  // Add event listeners to chosen buttons
+  const chosenBtns = document.querySelectorAll(".chosenBtn");
+
+  chosenBtns.forEach((btn) => {
+    btn.addEventListener("click", () => handleChosenBtnClick(btn.id));
   });
 }
-// yes-no-tab-js-end
 
-// Add event listeners to chosen buttons
+// Initialize functions on DOMContentLoaded
+document.addEventListener("DOMContentLoaded", () => {
+  //   initializePopup("popup","closePopupBtn");
+  handleInputCloseButtons();
+  handlePopups();
+  handleGenderTabClicks();
+  handleYesNoTabSection();
+  dobCalenderInitialization();
+});
+
+/* DOB calender Initialization */
+function dobCalenderInitialization() {
+  const currentDate = new Date();
+  const calInputs = document.querySelectorAll(".cal-inp");
+  if (calInputs.length > 0) {
+    calInputs.forEach(function (calInput) {
+      const airDatepicker = new AirDatepicker(calInput, {
+        position: ({ $datepicker, $target, $pointer, done }) => {
+          let popper = Popper.createPopper($target, $datepicker, {
+            placement: "bottom",
+            modifiers: [
+              {
+                name: "flip",
+                options: { padding: { top: 10 }, "z-index": 200 },
+              },
+              { name: "offset", options: { offset: [0, 10] } },
+              { name: "arrow", options: { element: $pointer } },
+            ],
+          });
+          return () => {
+            popper.destroy();
+            done();
+          };
+        },
+        onSelect: ({ date, formattedDate, datepicker }) => {
+          const calendarInput = calInput
+            .closest(".calender-wrapper")
+            .querySelector("input");
+          if (calendarInput.classList.contains("error-active")) {
+            calendarInput.classList.remove("error-active");
+            calInput
+              .closest(".calender-wrapper")
+              .querySelector("span").innerHTML = "";
+          }
+        },
+        autoClose: true,
+        locale: {
+          days: [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+          ],
+          daysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+          daysMin: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+          months: [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December",
+          ],
+          monthsShort: [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec",
+          ],
+          dateFormat: "dd/MM/yyyy",
+          timeFormat: "hh:mm aa",
+          firstDay: 0,
+        },
+        maxDate: currentDate,
+      });
+
+      airDatepicker.init();
+    });
+  }
+}
+/* DOB calender Initialization */
+
+// by the clicking of the teaser populate the card according to the id
 document.addEventListener("DOMContentLoaded", function () {
-  const chosenBtns = document.querySelectorAll(".chosenBtn");
-  chosenBtns.forEach((btn) => {
-    btn.addEventListener("click", function () {
-      handleChosenBtnClick(btn.id);
+  const teasers = document.querySelectorAll(
+    ".banner-cards .cmp-container .teaser.banner-cards__item"
+  );
+  const popups = document.querySelectorAll(".child-plan-calculator");
+
+  teasers.forEach((teaser, index) => {
+    teaser.addEventListener("click", function () {
+      // Hide all popups
+      popups.forEach((popup) => {
+        popup.style.display = "none";
+      });
+      // Display the corresponding popup based on index
+      if (popups[index]) {
+        popups[index].style.display = "block";
+      }
     });
   });
-});
 
-// Function to open the specified tab
-function openTab(tabName) {
-  const tabs = document.querySelectorAll(".tab");
-  tabs.forEach((tab) => {
-    if (tab.id === tabName + "Tab") {
-      tab.classList.add("active");
-      // Change the image of the active tab
-      const img = tab.querySelector("img");
-      switch (tabName) {
-        case "male":
-          img.src = "/content/dam/ifliwebsite/icons/male-white.svg";
-          break;
-        case "female":
-          img.src = "/content/dam/ifliwebsite/icons/female-white.svg";
-          break;
-        case "other":
-          img.src = "/content/dam/ifliwebsite/icons/transgender-white.svg";
-          break;
-        default:
-          break;
-      }
-    } else {
-      tab.classList.remove("active");
-      // Reset the image of the inactive tabs
-      const img = tab.querySelector("img");
-      switch (tab.id.replace("Tab", "")) {
-        case "male":
-          img.src = "/content/dam/ifliwebsite/icons/male-grey.svg";
-          break;
-        case "female":
-          img.src = "/content/dam/ifliwebsite/icons/female-gery.svg";
-          break;
-        case "other":
-          img.src = "/content/dam/ifliwebsite/icons/other-grey.svg";
-          break;
-        default:
-          break;
-      }
-    }
-  });
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-  openTab("male");
-});
-
-const tabButtons = document.querySelectorAll(".tab");
-tabButtons.forEach((tab) => {
-  tab.addEventListener("click", function () {
-    openTab(tab.id.replace("Tab", ""));
-  });
-});
-
-// second-gender-form-start-js
-
-function openCustomTab(tabName) {
-  const customTabs = document.querySelectorAll(".custom-tab");
-  customTabs.forEach((customTab) => {
-    if (customTab.id === tabName + "CustomTab") {
-      customTab.classList.add("active");
-      const img = customTab.querySelector("img");
-      switch (tabName) {
-        case "male":
-          img.src = "/content/dam/ifliwebsite/icons/male-white.svg";
-          break;
-        case "female":
-          img.src = "/content/dam/ifliwebsite/icons/female-white.svg";
-          break;
-        case "other":
-          img.src = "/content/dam/ifliwebsite/icons/transgender-white.svg";
-          break;
-        default:
-          break;
-      }
-    } else {
-      customTab.classList.remove("active");
-      const img = customTab.querySelector("img");
-      const inactiveTabName = customTab.id.replace("CustomTab", "");
-      img.src = `/content/dam/ifliwebsite/icons/${inactiveTabName}-grey.svg`;
-    }
-  });
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-  openCustomTab("male");
-});
-
-const customTabButtons = document.querySelectorAll(".custom-tab");
-customTabButtons.forEach((customTab) => {
-  customTab.addEventListener("click", function () {
-    const tabName = customTab.id.replace("CustomTab", "");
-    openCustomTab(tabName);
-  });
-});
-
-// second-gender-form-end-js
-
-$(".chid-plan-calc-slick").slick({
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    infinite: false,
-    dots: false,
-    arrows: true,
-    responsive: [
-        {
-          breakpoint: 767,
-          settings: {
-            arrows:false,
-            dots: true
-          }
-        }]
-
+  const closeButtons = document.querySelectorAll("#closePopupBtn");
+  if (closeButtons.length > 0) {
+    closeButtons.forEach((button) => {
+      button.addEventListener("click", function () {
+        // Hide the corresponding popup when close button is clicked
+        const popup = button.closest(".child-plan-calculator");
+        if (popup) {
+          popup.style.display = "none";
+        }
+      });
+    });
+  }
 });

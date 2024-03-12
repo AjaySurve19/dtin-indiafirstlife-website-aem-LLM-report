@@ -1,7 +1,7 @@
-// import { generateUnclaimAmountRequest } from './biz';
 
+import { toWords,openThankyouPopup } from "./loan-against-policy-form";
 
-/* Token unclaim Amount API Call Start */
+/* Token API on click of login  */
 export function callTokenizationLoanAgainstPolicyApi() {
     
         let apiUrl = apiConfig.tokenizationGetCustomerDetails;
@@ -22,6 +22,8 @@ export function callTokenizationLoanAgainstPolicyApi() {
         xhr.send(data);
 }
 
+var userdata=null;
+/**After Token is generation will fetch data  */
 export function callLoanAgainstPolicyApi(access_token) {
 
     let formDetails = document.querySelector(".loan-policy-data-cont");
@@ -45,9 +47,16 @@ export function callLoanAgainstPolicyApi(access_token) {
         let apiUrl = apiConfig.getCustomerDetails;
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
+
+            
             if (resp.statusCode == 200 && resp.responseJson.statusCode == 200 && !resp.responseJson.errorMessage) {
+                if(  document.querySelector('.iflloader-section')!="")
+                {
+                    document.querySelector('.iflloader-section').style.display="none";
+        
+                }
                 var response = resp.responseJson.getPolicySummaryResponse;
-                console.log(response);
+                userdata=response;
 
                 document.querySelector(".mobileNumber").value =resp.responseJson.clientDetailsResponse[0].mobileNumber;
                 document.getElementById("policyNumb").textContent = resp.responseJson.getPolicySummaryResponse[0].policyNumber;
@@ -97,4 +106,131 @@ function changeDobFormate(dob) {
     return formattedDate;
 }
 
+/**After  OTP verify*/
+export function websiteotp(){
+    let apiUrl = apiConfig.tokenizationGetUnclaimAmount;
+    var data = "grant_type=client_credentials&client_id=ff82fdc39d4a4a36a31683ab5f60aedf&client_secret=YWIyOWE3YjMtZGFjYS00MmM3LWIyM2MtYjA5NmVmZmZhZjhl";
+  
+    var xhr = new XMLHttpRequest();
+  
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        var access_token = JSON.parse(this.responseText).access_token;
+        omnidocs(access_token);
+      }
+    });
+  
+    xhr.open("POST", apiUrl);
+    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhr.setRequestHeader("Authorization", "Basic ZmY4MmZkYzM5ZDRhNGEzNmEzMTY4M2FiNWY2MGFlZGY6WVdJeU9XRTNZak10WkdGallTMDBNbU0zTFdJeU0yTXRZakE1Tm1WbVptWmhaamhs");
+  
+    xhr.send(data);
+}
 
+/**Generate and upload PDF For loan against*/
+export function omnidocs(access_token){
+    
+    userdata =userdata.responseJson;
+    var requestobj={
+        "policyNumber": userdata.getPolicySummaryResponse[0].policyNumber,
+        "date": userdata.getPolicySummaryResponse[0].dateOfBirth,
+        "username": userdata.getPolicySummaryResponse[0].firstName+userdata.getPolicySummaryResponse[0].lastName,
+        "mobileNumber": userdata.getPolicySummaryResponse[0].mobileNumber,
+        "emailID": userdata.getPolicySummaryResponse[0].emailID,
+        "TRUE": "true",
+        "premiumDueAmount": userdata.getPolicySummaryResponse[0].premiumDueAmount,
+        "premiumDueAmountWords": toWords(Number(userdata.getPolicySummaryResponse[0].premiumDueAmount)),
+        "Verified by OTP (Default Text)": "Verified OTP",
+        "pincode": userdata.clientDetailsResponse[0].pincode
+    }
+    var requestJson = {
+        "requestJson": {"data":requestobj},
+        "headerJson": {
+          "Authorization": "Bearer " + access_token
+        }
+      }
+      let apiUrl = apiConfig.fundhistory;
+      callPostAPI(apiUrl, requestJson).then(function (resp) {
+        
+        var response=JSON.parse(resp);
+        response=JSON.parse(resp.Message);
+        if(response.hasOwnProperty("Omni_Response")){
+
+            if(response.Omni_Response="Document(s) uploaded successfully"){
+                callTokenizationCreateCaseApi();
+            }
+        }else{
+
+        }
+      })
+
+}
+
+/* Token createcase API Call Start */
+export function callTokenizationCreateCaseApi() {
+    let apiUrl = apiConfig.tokenization;
+    var data = "grant_type=client_credentials";
+
+    var xhr = new XMLHttpRequest();
+
+    xhr.addEventListener("readystatechange", function () {
+        if (this.readyState === 4) {
+            var access_token = JSON.parse(this.responseText).access_token;
+            callCreateCaseApi(access_token);
+        }
+    });
+
+    xhr.open("POST", apiUrl);
+    xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
+    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+
+    xhr.send(data);
+}
+
+/* createcase API Call */
+function callCreateCaseApi(access_token) {
+
+    var requestData={
+        "source":"Website",
+        "channel":"Website",
+        "comments":"Loan against Policy",
+        "email": userdata.getPolicySummaryResponse[0].emailID,
+        "mobile":userdata.getPolicySummaryResponse[0].mobileNumber,
+        "policyNumber":userdata.getPolicySummaryResponse[0].policyNumber,
+        "caseSubType":"Policy Loans",
+        "caseType":"Policy Servicing",
+        "category":"Request"
+      }
+
+    var requestJson = {
+        "requestJson": requestData,
+        "headerJson": {
+            "Authorization": "Bearer " + access_token
+        }
+    }
+
+    let apiUrl = apiConfig.createcase_sf;
+    let apiError = document.querySelector('.getcallback-container .createcaseapi-error');
+    callPostAPI(apiUrl, requestJson).then(function (resp) {
+       
+        if (resp.statusCode == 200 && resp.responseJson.hasOwnProperty('success')) {
+            openThankyouPopup();
+    
+            /* clear inputs Book a time Popup */
+            /* clearBookTimePopupValues();  */
+          
+            if(apiError.style.display == 'block'){
+                apiError.style.display = 'none';
+            }
+        } else {
+            if (resp.responseJson.error) {
+                apiError.textContent = resp.responseJson.error;
+                apiError.style.display = 'block';
+            } else {
+                apiError.style.display = 'block';
+            }
+        }
+    }).catch(function (err) {
+        console.error(err);
+    });
+}
