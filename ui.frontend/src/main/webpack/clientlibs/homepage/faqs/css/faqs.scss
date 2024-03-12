@@ -87,8 +87,8 @@
     .faq-without-tabs-conatiner {
         .contentfragmentlist {
             @include mobile {
-                padding-right: 16px;
-                padding-left: 16px;
+                // padding-right: 16px;
+                // padding-left: 16px;
             }
 
             .cmp-contentfragment {
@@ -373,7 +373,7 @@
                 flex-direction: row;
                 flex-basis: 100%;
                 max-width: 100%;
-                padding-left: 16px;
+                // padding-left: 16px;
 
             }
 

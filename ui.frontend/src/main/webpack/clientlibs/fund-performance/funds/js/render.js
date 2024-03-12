@@ -128,11 +128,19 @@ function renderfundcardshtml(response,drop,key) {
     innerHTML +='<div class="limit-data active">'
     innerHTML +='<ul>'
     innerHTML +='<li data-sly-test="'+response.inceptiondate+'"><p>Inception Date</p><span>'+response.inceptiondate+'</span></li>'
-    innerHTML +='<li><p>As of Date</p><span>'+response.asOfDate+'</span></li>'
-    innerHTML +='<li data-sly-test="'+response.fundnav+'"><p>NAV</p><span>'+response.fundnav+'</span></li>'
+    innerHTML += '<li><p>As of Date</p><span>'
+    innerHTML +=response.asOfDate==null?"NA":response.asOfDate
+    innerHTML +='</span></li>'
+    innerHTML += '<li data-sly-test="' + response.fundnav + '"><p>NAV</p><span>'
+    innerHTML += response.fundnav==null?"NA":response.fundnav
+    innerHTML +='</span></li>'
     innerHTML +='<li data-sly-test="'+response.fundsize+'"><p>Fund Size</p><span>'+response.fundsize+'</span></li>'
     innerHTML +='<li data-sly-test="'+response.fundmanager+'"><p>Fund Manager</p><span>'+response.fundmanager+'</span></li>'
-    innerHTML +='<li><div><p>'+response.numberOfYearsRetur+'</p><span>'+response.returnsPercentage+'</span></div></li>'
+    innerHTML += '<li><div><p>'
+    innerHTML += response.numberOfYearsRetur==null ?"NA":response.numberOfYearsRetur
+    innerHTML +=     '</p><span>'
+    innerHTML += response.returnsPercentage==null ?"NA":response.returnsPercentage
+    innerHTML +=  '</span></div></li>'
     innerHTML +='</ul>'
     innerHTML +='</div>'
     innerHTML +='<div class="detailed-data"><div class="main-title"><h2>Returns</h2></div>'
@@ -192,8 +200,12 @@ function individualfundDetailshtml(obj) {
     organecard+='<div class="card-title"><p data-fundetails="fundname" data-fundname="'+obj.fundname+'" data-fundcode="'+obj.fundcode+'" data-fundType="'+obj.fundcategorization+'">'+obj.productuin+'</p></div>'
     organecard+='<ul class="fund-detail-data">'
     organecard+='<li><p>Fund Name</p><span data-fundetails="fundname">'+obj.fundname+'</span></li>'
-    organecard+='<li><p>NAV</p><span data-fundetails="fundnav">'+obj.fundnav+'</span></li>'
-    organecard+='<li><p>As of Date</p><span data-fundetails="fundname">'+obj.asOfDate+'</span></li>'
+    organecard += '<li><p>NAV</p><span data-fundetails="fundnav">'
+    organecard +=obj.fundnav==null ?"NA":obj.fundnav
+    organecard +='</span></li>'
+    organecard += '<li><p>As of Date</p><span data-fundetails="fundname">'
+    organecard +=obj.asOfDate==null ?"NA":obj.asOfDate
+    organecard +='</span></li>'
     organecard+='<li><p>SFIN number</p><span data-fundetails="sfinnumber">'+obj.sfinnumber+'</span></li>'
     organecard+='<li><p>Risk Category</p><span data-fundetails="riskcategory">'+obj.riskcategory+'</span></li>'
     organecard+='<li><p>Fund Manager</p><span data-fundetails="fundmanager">'+obj.fundmanager+'</span></li>'
@@ -302,11 +314,17 @@ function otherrelatedfundshtml(response) {
     otherinnerHTML +='<div class="limit-data active">'
     otherinnerHTML +='<ul>'
     otherinnerHTML +='<li data-sly-test="'+response.inceptiondate+'"><p>Inception Date</p><span>'+response.inceptiondate+'</span></li>'
-    otherinnerHTML +='<li><p>As of Date</p><span>'+response.asOfDate+'</span></li>'
-    otherinnerHTML +='<li data-sly-test="'+response.fundnav+'"><p>NAV</p><span>'+response.fundnav+'</span></li>'
+    otherinnerHTML += '<li><p>As of Date</p><span>'
+    otherinnerHTML +=  response.asOfDate==null ?"NA":response.asOfDate 
+    otherinnerHTML += '</span></li>'
+    otherinnerHTML += '<li data-sly-test="' + response.fundnav + '"><p>NAV</p><span>'
+    otherinnerHTML += response.fundnav==null ?"NA":response.fundnav 
+    otherinnerHTML +='</span></li>'
     otherinnerHTML +='<li data-sly-test="'+response.fundsize+'"><p>Fund Size</p><span>'+response.fundsize+'</span></li>'
     otherinnerHTML +='<li data-sly-test="'+response.fundmanager+'"><p>Fund Manager</p><span>'+response.fundmanager+'</span></li>'
-    otherinnerHTML +='<li><div><p>'+response.numberOfYearsRetur+' Returns</p><span>'+response.returnsPercentage+'</span></div></li>'
+    otherinnerHTML += '<li><div><p>' + response.numberOfYearsRetur + ' Returns</p><span>'
+    otherinnerHTML += response.returnsPercentage==null ?"NA":response.returnsPercentage 
+    otherinnerHTML +='</span></div></li>'
     otherinnerHTML +='</ul>'
     otherinnerHTML +='</div>'
     otherinnerHTML +='<div class="detailed-data"><div class="main-title"><h2>Returns</h2></div>'

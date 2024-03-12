@@ -306,6 +306,9 @@
        
         .footer-cust-main > .footer-lv2 > .row > .col-sm-3:nth-child(n+6) {
             border-bottom: none;
+            @include mobile {
+                border-bottom: solid 1px var(--Brand-Light-Blue-Light-Blue-200, #A1CBF1);
+            }
         }
         
         
