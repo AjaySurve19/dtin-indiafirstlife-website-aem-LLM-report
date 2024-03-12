@@ -84,4 +84,14 @@
  <sly data-sly-test="${!pageProperties.orgschema}">
     <script type="application/ld+json">${inheritedPageProperties.orgschema @context="scriptComment"} </script>
  </sly> 
+ <sly data-sly-test="${!wcmmode.edit}">
+    <sly data-sly-include="ldscript.html"></sly>
+    <sly data-sly-use.data="${'com.ifli.website.core.models.IFLConfigModel'}">
+        var ocdObj = {
+        <sly data-sly-list.apimap="${data.getConfigMap}">
+            ${apimap}:"${data.getConfigMap[apimap]}",
+        </sly>
+        }
+    </sly>
+    </script>
 <sly data-sly-resource="${'contexthub' @ resourceType='granite/contexthub/components/contexthub'}" />
