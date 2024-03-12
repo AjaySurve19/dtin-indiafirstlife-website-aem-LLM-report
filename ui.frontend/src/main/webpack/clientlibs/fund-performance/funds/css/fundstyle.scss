@@ -8,7 +8,7 @@
     .fp-Input {
         display: flex;
         gap: 24px;
-       
+
 
         @include mobile {
             flex-direction: column;
@@ -49,16 +49,20 @@
                         width: 24px;
                         margin-right: 16px;
                     }
+
                     .dropdown-content {
                         z-index: 1;
                         max-height: 250px;
                         overflow-y: scroll;
+
                         &::-webkit-scrollbar {
-                            width: 2px;               /* width of the entire scrollbar */
-                          }
-                        &::-webkit-scrollbar-thumb{
+                            width: 2px;
+                            /* width of the entire scrollbar */
+                        }
+
+                        &::-webkit-scrollbar-thumb {
                             background-color: #19417A;
-                        
+
                         }
 
                         li {
@@ -70,7 +74,7 @@
                             line-height: 25.6px;
                             letter-spacing: -0.3px;
                             font-weight: map-get($font-weights, regular);
-    
+
                             &:hover {
                                 background: #FFEFE4;
                             }
@@ -82,8 +86,9 @@
             }
         }
     }
-   .pd-tp24-btm16{
-    padding: 24px 0 16px 0;
+
+    .pd-tp24-btm16 {
+        padding: 24px 0 16px 0;
     }
 
     .funds {
@@ -113,9 +118,10 @@
             row-gap: 28px;
             margin-right: -16px;
 
-            @include mobile{
+            @include mobile {
                 // row-gap: unset;
             }
+
             .cards {
 
                 background: $white-1;
@@ -530,20 +536,21 @@
         }
 
         .slick-dots-container>ul li {
-            width: 8px;
-            height: 8px;
+            width: 9px;
+            height: 9px;
             margin: 0 0.25rem;
             background-color: #FFEFE4;
             border: none;
             border-radius: 50%;
         }
 
+
         .slick-dots-container>ul li button {
             font-size: 0;
             line-height: 0;
             display: block;
-            width: 1.25rem;
-            height: 1.25rem;
+            width: 8px;
+            height: 8px;
             padding: 0.3125rem;
             cursor: pointer;
             color: transparent;
@@ -552,15 +559,22 @@
             background: 0 0;
         }
 
+        .slick-dots-container>ul li.slick-active button {
+            width: 10px;
+            height: 10px;
+        }
+
         .slick-dots-container>ul li.p-small-1,
         .slick-dots-container>ul li.n-small-1 {
             transform: scale(0.8);
         }
 
         .slick-dots-container>ul li.slick-active {
-            transform: scale(1.3);
+            transform: scale(1);
             transform-origin: center;
             background: #F26E10;
+            width: 10px;
+            height: 10px;
         }
 
         .slick-dots li button:before {
@@ -654,7 +668,7 @@
             .slick-next {
                 right: 20px;
                 height: 40px;
-                    width: 40px;
+                width: 40px;
 
                 &::before {
                     content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
@@ -719,9 +733,10 @@
                     background: #FFEFE4;
 
                     .card-title {
-                        @include mobile{
+                        @include mobile {
                             padding-bottom: 16px;
                         }
+
                         p {
                             color: $Aubergine;
                             font-size: rem(24px);
@@ -760,7 +775,7 @@
 
                             @include mobile {
                                 width: 100%;
-                              
+
                                 justify-content: space-between;
                                 flex-direction: row;
                             }
@@ -898,7 +913,8 @@
                                 letter-spacing: -0.3px;
                                 margin-bottom: 16px;
                                 display: block;
-                                @include mobile{
+
+                                @include mobile {
                                     line-height: 17.04px;
                                 }
                             }
@@ -1356,7 +1372,7 @@
 
                     .tab-content.active {
                         display: block;
-                       
+
 
                         table {
                             width: 100%;
@@ -1365,6 +1381,7 @@
                             overflow: hidden;
                             border-collapse: separate;
                             padding: 24px 0;
+
                             tbody {
                                 border: 1px solid #19417A;
                                 border-collapse: separate;
