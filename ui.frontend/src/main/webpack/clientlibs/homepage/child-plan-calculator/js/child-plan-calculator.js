@@ -212,7 +212,6 @@ chidPlanSections.forEach((section) => {
     if (continueBtn && previousBtn) {
         continueBtn.addEventListener("click", (e) => {
             e.preventDefault();
-            debugger
             var form = $('.child-plan-form:visible');
             var formvaldation = isFormValid(form);
             if (formvaldation) {
