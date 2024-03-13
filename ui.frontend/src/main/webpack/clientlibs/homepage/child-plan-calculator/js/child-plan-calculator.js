@@ -212,8 +212,12 @@ chidPlanSections.forEach((section) => {
     if (continueBtn && previousBtn) {
         continueBtn.addEventListener("click", (e) => {
             e.preventDefault();
-            nextPopup();
-            console.log(cookieObj);
+            debugger
+            var form = $('.child-plan-form:visible');
+            var formvaldation = isFormValid(form);
+            if (formvaldation) {
+                nextPopup();
+            }
         });
 
         previousBtn.addEventListener("click", (e) => {
