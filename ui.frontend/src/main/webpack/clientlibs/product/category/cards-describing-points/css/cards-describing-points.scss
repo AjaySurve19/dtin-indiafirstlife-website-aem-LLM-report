@@ -37,13 +37,13 @@
             gap: 24px;
 
             @include mobile {
-                margin-bottom: 74px;
+                margin-bottom: 0px;
                 margin-right: -16px;
             }
 
             .slick-track {
                 @include mobile {
-                    width: 2000px !important;
+                    width: 4000px !important;
                 }
             }
 
