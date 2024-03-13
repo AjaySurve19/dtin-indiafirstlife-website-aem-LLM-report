@@ -1,6 +1,33 @@
+import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { callGetFSurrenderForm } from './api'
 
 $(document).ready(function () {
+    
+    const closeThankYouBtn = document.querySelectorAll('.cross-img-popup');
+    const thankYouPopup = document.querySelector('.popup-thankyou');
+    if (closeThankYouBtn) {
+        closeThankYouBtn.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                thankYouPopup.style.display = "none";
+                document.querySelector(".pmjjby-banner-form #cal-inp").value = "";
+                document.querySelector(".pmjjby-banner-form .register-wrapper .register-input").value = "";
+                document.body.style.overflow = 'auto';
+            })
+        })
+    }
+    if (document.querySelector(".popup-thankyou") != null) {
+        document.querySelector(".popup-thankyou").addEventListener('click', function (event) {
+            if (event.target === document.querySelector(".popup-thankyou")) {
+                thankYouPopup.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Enable scrolling
+            } else if (event.target === document.querySelector(".popup-thankyou-section")) {
+                thankYouPopup.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Enable scrolling
+            }
+            document.querySelector(".pmjjby-banner-form #cal-inp").value = "";
+            document.querySelector(".pmjjby-banner-form .register-wrapper .register-input").value = "";
+        })
+    }
     // Loop through each dropdown container
     $('.dropdown_container').each(function () {
         // Set the default value to the first option within this dropdown
@@ -22,19 +49,30 @@ $(document).ready(function () {
     })
 
     $('.download-buttn').on('click', function (event) {
-        callGetFSurrenderForm().then(function (res) {
-            // console.log(res);
-            if (res.code == 200 && res.message.toLowerCase() == "success") {
-                const base64String = res.byteStream; // Assuming x.byteStream contains the Base64 string representing the PDF data
-                $('.popup-thankyou').css('display','block');
-                downloadPdf(base64String, 'surrender_form.pdf');
-            } else {
-                console.log('Error');
-            }
-        })
-            .catch(function (error) {
+
+        var form = $(this).parents('.left_side_inputs');
+        var formvaldation = isFormValid(form);
+        if (formvaldation) {
+
+            callGetFSurrenderForm().then(function (res) {
+                // console.log(res);
+                if (res.code == 200 && res.message.toLowerCase() == "success") {
+                    const base64String = res.byteStream; // Assuming x.byteStream contains the Base64 string representing the PDF data
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+              
+                    }
+                    document.querySelector('.popup-thankyou').style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                    downloadPdf(base64String, 'PMJJBY_COI_form.pdf');
+                } else {
+                    console.log('Error');
+                }
+            }).catch(function (error) {
                 console.error(error);
             });
+        }
+
     });
 });
 

@@ -9,6 +9,7 @@
         display: flex;
         gap: 24px;
 
+
         @include mobile {
             flex-direction: column;
         }
@@ -37,9 +38,9 @@
                     justify-content: left;
 
                     width: 100%;
-                    padding: 10px 16px;
+                    padding: 13px 16px;
                     border-radius: 8px;
-                    z-index: 1;
+                    z-index: unset;
 
                     &::after {
                         position: absolute;
@@ -49,23 +50,51 @@
                         margin-right: 16px;
                     }
 
-                    li {
-                        padding: 14px 16px;
-                        height: 44px;
-                        display: flex;
-                        align-items: center;
-                        font-size: rem(16px);
-                        line-height: 25.6px;
-                        letter-spacing: -0.3px;
-                        font-weight: map-get($font-weights, regular);
+                    .dropdown-content {
+                        z-index: 1;
+                        max-height: 250px;
+                        overflow-y: scroll;
 
-                        &:hover {
-                            background: #FFEFE4;
+                        &::-webkit-scrollbar {
+                            width: 2px;
+                            /* width of the entire scrollbar */
                         }
+
+                        &::-webkit-scrollbar-thumb {
+                            background-color: #19417A;
+
+                        }
+
+                        li {
+                            padding: 14px 16px;
+                            height: 44px;
+                            display: flex;
+                            align-items: center;
+                            font-size: rem(16px);
+                            line-height: 25.6px;
+                            letter-spacing: -0.3px;
+                            font-weight: map-get($font-weights, regular);
+
+                            &:hover {
+                                background: #FFEFE4;
+                            }
+                        }
+
                     }
+
                 }
             }
         }
+    }
+
+    .pd-tp24-btm16 {
+        padding: 24px 0 16px 0;
+    }
+
+    .tp-spacing {
+        padding: 24px 0;
+
+        @include mobile {}
     }
 
     .funds {
@@ -95,6 +124,10 @@
             row-gap: 28px;
             margin-right: -16px;
 
+            @include mobile {
+                // row-gap: unset;
+            }
+
             .cards {
 
                 background: $white-1;
@@ -102,6 +135,7 @@
 
                 @include mobile {
                     margin-right: 16px;
+                    width: 100%;
                 }
 
                 .cards-wrap {
@@ -299,71 +333,74 @@
                                 }
                             }
 
-                            table {
-                                tbody {
-                                    tr {
-                                        display: flex;
-                                        align-items: center;
-                                        border-bottom: 1px solid #DEDCDD;
-                                        padding: 16px 0;
+                            .table {
+                                table {
+                                    tbody {
+                                        tr {
+                                            display: flex;
+                                            align-items: center;
+                                            border-bottom: 1px solid #DEDCDD;
+                                            padding: 16px 0;
 
-                                        &:first-child {
-                                            background: #F4F3F4;
-                                            border-bottom: none;
-                                        }
+                                            &:first-child {
+                                                background: #F4F3F4;
+                                                border-bottom: none;
+                                            }
 
-                                        &:last-child {
-                                            border-bottom: none;
-                                        }
+                                            &:last-child {
+                                                border-bottom: none;
+                                            }
 
-                                        th {
-                                            color: $Aubergine;
-                                            font-size: rem(12px);
-                                            font-weight: map-get($font-weights, bold);
-                                            line-height: 16px;
-                                            letter-spacing: -0.1px;
-                                            width: 34%;
-
-
-                                            span {
-                                                font-size: rem(10px);
-                                                font-weight: map-get($font-weights, regular);
+                                            th {
+                                                color: $Aubergine;
+                                                font-size: rem(12px);
+                                                font-weight: map-get($font-weights, bold);
                                                 line-height: 16px;
                                                 letter-spacing: -0.1px;
-                                                display: block;
+                                                width: 34%;
+
+
+                                                span {
+                                                    font-size: rem(10px);
+                                                    font-weight: map-get($font-weights, regular);
+                                                    line-height: 16px;
+                                                    letter-spacing: -0.1px;
+                                                    display: block;
+                                                }
                                             }
-                                        }
 
-                                        td {
-                                            color: $Aubergine;
-                                            font-size: rem(12px);
-                                            font-weight: map-get($font-weights, medium);
-                                            line-height: 16px;
-                                            letter-spacing: -0.1px;
-                                            width: 34%;
-                                            text-align: center;
-
-
-                                            p {
+                                            td {
+                                                color: $Aubergine;
                                                 font-size: rem(12px);
-                                                font-weight: map-get($font-weights, regular);
+                                                font-weight: map-get($font-weights, medium);
                                                 line-height: 16px;
-                                            }
-                                        }
+                                                letter-spacing: -0.1px;
+                                                width: 34%;
+                                                text-align: center;
 
-                                        .red {
-                                            span {
-                                                color: #DA3832;
-                                            }
-                                        }
 
-                                        .green {
-                                            span {
-                                                color: #44AC53;
+                                                p {
+                                                    font-size: rem(12px);
+                                                    font-weight: map-get($font-weights, regular);
+                                                    line-height: 16px;
+                                                }
+                                            }
+
+                                            .red {
+                                                span {
+                                                    color: #DA3832;
+                                                }
+                                            }
+
+                                            .green {
+                                                span {
+                                                    color: #44AC53;
+                                                }
                                             }
                                         }
                                     }
                                 }
+
                             }
                         }
 
@@ -381,7 +418,7 @@
                         @include mobile {
                             padding: 16px;
                             flex-direction: column;
-                            gap: 30px;
+                            gap: 24px;
                         }
 
                         .view-btn {
@@ -407,10 +444,10 @@
                                 content: url('/content/dam/ifliwebsite/icons/arrow-right-circle.png');
                                 margin-left: 10px;
                                 display: block;
-                                width: 24px;
-                                height: 24px;
+                                width: 32px;
+                                height: 32px;
                                 position: relative;
-                                top: -7px;
+                                top: -3px;
 
                             }
                         }
@@ -489,7 +526,8 @@
             overflow: hidden;
             display: block;
             padding: 0;
-            margin: 0.625rem auto;
+            // margin: 0.625rem auto;
+            margin: 0 auto;
             height: 0.875rem;
             position: relative;
         }
@@ -550,7 +588,7 @@
             margin: 0 -12px;
 
             @include mobile {
-                margin: 0 -16px 24px -0px;
+                margin: 0 -16px 0 -0px;
 
             }
 
@@ -567,6 +605,8 @@
 
                 right: 84px;
                 opacity: 1;
+                height: 40px;
+                width: 40px;
 
                 &:hover {
                     opacity: 1;
@@ -575,8 +615,8 @@
                 &::before {
                     content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
                     display: block;
-                    height: 24px;
-                    width: 24px;
+                    height: 40px;
+                    width: 40px;
                     opacity: 1;
                 }
             }
@@ -629,54 +669,22 @@
 
             .slick-next {
                 right: 20px;
+                height: 40px;
+                width: 40px;
 
                 &::before {
                     content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
                     display: block;
-                    height: 24px;
-
                     opacity: 1;
-                    width: 24px;
+                    height: 40px;
+                    width: 40px;
 
                 }
 
             }
 
-            // slick dots
-            // .slick-dots {
-            //     display: flex;
-            //     // gap: 16px;
-            //     justify-content: center;
-            //     bottom: -46px;
-
-            //     li {
-            //         button {
-            //             &::before {
-            //                 background-color: #F4F3F4;
-            //                 border-radius: 50%;
-            //                 width: 8px;
-            //                 height: 8px;
-            //                 content: "";
-            //                 opacity: .75;
-            //             }
-            //         }
-            //     }
-
-            //     li.slick-active {
-            //         button {
-            //             &::before {
-            //                 content: "";
-            //                 width: 10px;
-            //                 height: 10px;
-            //                 background-color: #F26E10;
-            //                 border-radius: 50%;
-            //                 opacity: 1;
-            //             }
-            //         }
-            //     }
 
 
-            // }
         }
     }
 
@@ -694,6 +702,10 @@
                     background: #FFEFE4;
 
                     .card-title {
+                        @include mobile {
+                            padding-bottom: 16px;
+                        }
+
                         p {
                             color: $Aubergine;
                             font-size: rem(24px);
@@ -720,16 +732,21 @@
 
                         @include mobile {
                             row-gap: 28px;
+                            padding-top: 14px;
                             flex-direction: column;
                         }
 
                         li {
                             width: 25%;
+                            display: flex;
+                            flex-direction: column;
+                            gap: 8px;
 
                             @include mobile {
                                 width: 100%;
-                                display: flex;
+
                                 justify-content: space-between;
+                                flex-direction: row;
                             }
 
                             p {
@@ -794,7 +811,7 @@
 
                     .prod-card {
                         border-radius: 8px;
-                        border: 1px solid #EAEAEA;
+                        // border: 1px solid #EAEAEA;
                         width: 32%;
 
                         @include mobile {
@@ -804,7 +821,7 @@
 
                         .prod-img {
                             // max-width: 408px;
-                            max-height: 147px;
+                            max-height: 171px;
                             width: 100%;
                             height: 100%;
                             position: relative;
@@ -860,12 +877,17 @@
                                 color: $black-1;
                                 font-size: rem(12px);
                                 font-weight: map-get($font-weights, regular);
-                                line-height: 17.04px;
+                                line-height: 16px;
                                 /* 17.04px */
                                 letter-spacing: -0.3px;
                                 margin-bottom: 16px;
                                 display: block;
+
+                                @include mobile {
+                                    line-height: 17.04px;
+                                }
                             }
+
 
                             .prod-points {
                                 display: flex;
@@ -1119,6 +1141,12 @@
                     line-height: 30.24px;
                     /* 30.24px */
                     margin-bottom: 12px;
+
+                    @include mobile {
+                        font-size: rem(20px);
+                        line-height: 21.6px;
+                        /* 21.6px */
+                    }
                 }
 
                 .filters-main {
@@ -1319,47 +1347,50 @@
 
                     .tab-content.active {
                         display: block;
-                        padding: 24px 0;
 
-                        table {
-                            width: 100%;
-                            border: 1px solid #19417A;
-                            border-radius: 16px;
-                            overflow: hidden;
-                            border-collapse: separate;
+                        .table {
+                            padding: 24px 0;
 
-                            tbody {
+                            table {
+                                width: 100%;
                                 border: 1px solid #19417A;
+                                border-radius: 16px;
+                                overflow: hidden;
                                 border-collapse: separate;
 
-                                tr {
+                                tbody {
                                     border: 1px solid #19417A;
+                                    border-collapse: separate;
 
-                                    th {
-                                        padding: 24px 0;
-                                        background: #19417A;
-                                        color: #FFF;
-                                        font-size: rem(18px);
-                                        line-height: 24px;
-                                        font-weight: map-get($font-weights, medium);
-                                    }
+                                    tr {
+                                        border: 1px solid #19417A;
 
-                                    td {
-                                        width: 50%;
-                                        text-align: center;
-                                        border-top: 1px solid #19417A;
-                                        font-size: rem(14px);
-                                        line-height: 24px;
-                                        color: $Aubergine;
-                                        font-weight: map-get($font-weights, regular);
-                                        padding: 8px 0;
+                                        th {
+                                            padding: 24px 0;
+                                            background: #19417A;
+                                            color: #FFF;
+                                            font-size: rem(18px);
+                                            line-height: 24px;
+                                            font-weight: map-get($font-weights, medium);
+                                        }
+
+                                        td {
+                                            width: 50%;
+                                            text-align: center;
+                                            border-top: 1px solid #19417A;
+                                            font-size: rem(16px);
+                                            line-height: 24px;
+                                            color: $Aubergine;
+                                            font-weight: map-get($font-weights, regular);
+                                            padding: 8px 0;
 
 
+                                        }
                                     }
                                 }
+
+
                             }
-
-
                         }
                     }
 
@@ -1380,6 +1411,46 @@
                             font-weight: map-get($font-weights , bold);
                         }
                     }
+                }
+            }
+
+            .otherfunds {
+                .fundslick {
+
+                    // .slick-dots {
+                    //     display: flex;
+                    //     // gap: 16px;
+                    //     justify-content: center;
+                    //     bottom: -46px;
+
+                    //     li {
+                    //         button {
+                    //             &::before {
+                    //                 background-color: #F4F3F4;
+                    //                 border-radius: 50%;
+                    //                 width: 8px;
+                    //                 height: 8px;
+                    //                 content: "";
+                    //                 opacity: .75;
+                    //             }
+                    //         }
+                    //     }
+
+                    //     li.slick-active {
+                    //         button {
+                    //             &::before {
+                    //                 content: "";
+                    //                 width: 10px;
+                    //                 height: 10px;
+                    //                 background-color: #F26E10;
+                    //                 border-radius: 50%;
+                    //                 opacity: 1;
+                    //             }
+                    //         }
+                    //     }
+
+
+                    // }
                 }
             }
         }

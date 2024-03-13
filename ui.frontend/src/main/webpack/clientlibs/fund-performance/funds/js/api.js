@@ -28,7 +28,7 @@ export function fundsapiquery(event, dropitem) {
                 fundsize,
                 fundmanager,
                 benchmark,
-                highPerforming,
+                highperforming,
                 asOfDate,
                 numberOfYearsRetur,
                 returnsPercentage
