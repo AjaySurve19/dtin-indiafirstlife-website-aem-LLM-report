@@ -78,7 +78,8 @@ export var validationobj = {
     alphanumberic: alphanumberic,
     emailaddressValidation: emailaddressValidation,
     panNumber: panCardValidation,
-    bankaccountNumber:bankaccountNumberValidation
+    bankaccountNumber:bankaccountNumberValidation,
+    numericValidation:numericValidation
      /* otpValidation: otpValidation */
 };
 
@@ -558,6 +559,35 @@ function alphanumberic(event) {
         fvc.classList.add("valid");
     } 
 }
+
+function numericValidation(event) { 
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    var pattern = /^\d+$/;
+    if (currentValue !== "" && currentValue != undefined) {
+        if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter a valid numeric value!");
+            fvc.classList.remove("valid");
+            fvc.querySelector("input").classList.add("error-active");
+        } else {
+            $(currentElement).find(".error-txt").text("");
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.querySelector("input").classList.remove("error-active");
+            fvc.classList.add("valid");
+        }
+    } else { 
+        $(currentElement).find(".error-txt").text("");
+        $(currentElement).find(".error-txt").removeClass("d-block");
+        fvc.querySelector("input").classList.remove("error-active");
+        fvc.classList.add("valid");
+    } 
+}
+
 
 //email address
 function emailaddressValidation(event) {

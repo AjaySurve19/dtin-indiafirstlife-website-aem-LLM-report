@@ -1,3 +1,6 @@
+import { isFormValid } from "../../../navigationifl/header/js/validation";
+import { callTokenization, callGetLeadCreationApi } from "./api";
+
 // Function to handle input-close buttons
 function handleInputCloseButtons() {
     const inputs = document.querySelectorAll(".child-plan-input");
@@ -21,7 +24,7 @@ function handleInputCloseButtons() {
 // Function to handle popups
 // function handlePopups() {
 //     const popups = document.querySelectorAll(".child-plan-step");
-    
+
 //         let currentPopupIndex = 0;
 //         function showPopup(index) {
 //             popups.forEach(
@@ -52,10 +55,12 @@ function handleInputCloseButtons() {
 //             e.preventDefault();
 //             previousPopup();
 //         });
-    
+
 // }
 
 const chidPlanSections = document.querySelectorAll(".chid-plan-section");
+let cookieObj = {};
+
 chidPlanSections.forEach((section) => {
     const childPlanSteps = section.querySelectorAll(".child-plan-step");
 
@@ -70,8 +75,127 @@ chidPlanSections.forEach((section) => {
 
     function nextPopup() {
         if (currentPopupIndex < popups.length - 1) {
+            var input = popups[currentPopupIndex].querySelectorAll('input');
+
+            if (input.length > 0) {
+
+                input.forEach(function (inputEle) {
+                    if (inputEle && inputEle.type == 'text') {
+                        var inputName = inputEle.name;
+                        var inputValue = inputEle.value;
+
+                        // Check if the input has a value
+                        if (inputValue.trim() !== "") {
+                            // Store the input value in the object with its key name
+                            cookieObj[inputName] = inputValue;
+                        }
+                    } else if (inputEle && inputEle.type == 'radio') {
+                        var inputName = inputEle.name;
+                        var inputValue = inputEle.parentElement.textContent.trim();
+
+                        // Check if the input has a value
+                        if (inputValue.trim() !== "") {
+                            // Store the input value in the object with its key name
+                            cookieObj[inputName] = inputValue;
+                        }
+                    }
+                })
+
+            } else {
+                if ($('.tab.custom-tab:visible').hasClass('active')) {
+                    var inputName = 'gender';
+                    var inputValue = $('.tab.custom-tab.active:visible').find('.gender-text').text().trim();
+
+                    // Check if the input has a value
+                    if (inputValue.trim() !== "") {
+                        // Store the input value in the object with its key name
+                        cookieObj[inputName] = inputValue;
+                    }
+                }
+                else if ($('.tab-content .chosenBtn:visible').hasClass('active')) {
+                    var inputName = 'invest in a market linked plan?';
+                    var inputValue = $('.tab-content .chosenBtn.active:visible').text().trim();
+
+                    // Check if the input has a value
+                    if (inputValue.trim() !== "") {
+                        // Store the input value in the object with its key name
+                        cookieObj[inputName] = inputValue;
+                    }
+                } else if ($('.tab-content .gender-tab:visible').hasClass('active')) {
+                    var inputName = 'gender';
+                    var inputValue = $('.tab-content .gender-tab.active:visible').text().trim();
+
+                    // Check if the input has a value
+                    if (inputValue.trim() !== "") {
+                        // Store the input value in the object with its key name
+                        cookieObj[inputName] = inputValue;
+                    }
+                }
+            }
+
+
             currentPopupIndex++;
             showPopup(currentPopupIndex);
+        }
+        else {
+
+            var input = popups[currentPopupIndex].querySelectorAll('input');
+
+            input.forEach(function (inputEle) {
+                if (inputEle && inputEle.type == 'text') {
+                    var inputName = inputEle.name;
+                    var inputValue = inputEle.value;
+
+                    // Check if the input has a value
+                    if (inputValue.trim() !== "") {
+                        // Store the input value in the object with its key name
+                        cookieObj[inputName] = inputValue;
+                    }
+                }
+            })
+
+            if ($('.tab-content .chosenBtn:visible').hasClass('active')) {
+                var inputName = 'invest';
+                var inputValue = $('.tab-content .chosenBtn.active:visible').text().trim();
+
+                // Check if the input has a value
+                if (inputValue.trim() !== "") {
+                    // Store the input value in the object with its key name
+                    cookieObj[inputName] = inputValue;
+                }
+            }
+
+            if ($('.tab-content .gender-tab:visible').hasClass('active')) {
+                var inputName = 'thereGender';
+                var inputValue = $('.tab-content .gender-tab.active:visible').text().trim();
+
+                // Check if the input has a value
+                if (inputValue.trim() !== "") {
+                    // Store the input value in the object with its key name
+                    cookieObj[inputName] = inputValue;
+                }
+            }
+
+            let objString = JSON.stringify(cookieObj);
+
+            localStorage.setItem('cookieObj', objString);
+
+            document.cookie = "*.indiafirst.com=" + encodeURIComponent(objString) + "; domain=*." +
+                location.hostname.split('.').reverse()[1] + "." +
+                location.hostname.split('.').reverse()[0] + "; path=/"
+
+            callTokenization().then(function (access_token) {
+
+                callGetLeadCreationApi(access_token).then(function (res) {
+                    console.log(res);
+                }).catch(function (error) {
+                    console.log(error);
+                })
+
+            }).catch(function (error) {
+                console.error(error);
+            })
+
         }
     }
 
@@ -88,7 +212,11 @@ chidPlanSections.forEach((section) => {
     if (continueBtn && previousBtn) {
         continueBtn.addEventListener("click", (e) => {
             e.preventDefault();
-            nextPopup();
+            var form = $('.child-plan-form:visible');
+            var formvaldation = isFormValid(form);
+            if (formvaldation) {
+                nextPopup();
+            }
         });
 
         previousBtn.addEventListener("click", (e) => {
@@ -97,7 +225,6 @@ chidPlanSections.forEach((section) => {
         });
     }
 });
-
 
 // Function to handle gender section tab clicks
 function handleGenderTabClicks() {
