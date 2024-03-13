@@ -7,7 +7,6 @@ document.addEventListener("DOMContentLoaded", function () {
   sendOtpButtonClickEvent();
   resendOtpClickEvent();
   closeOtpPopup(); 
-
   otpCursorShift();
 
 });
@@ -172,45 +171,3 @@ function clearDownloadSurrenderForm(){
     })
   }
 }
-
-
-// /* Input cross icon funtionality */
-// function crossIconFunctionalityEvents(){
-//   var crossIcons = document.querySelectorAll('.surrender-form-wrapper .cross-icon');
-//   var inputFields = document.querySelectorAll('.surrender-form-wrapper .input_wrapper input');
-//   let apiError = document.querySelector('.surrender-form .surrender-form-api-error');
-
-//   if(crossIcons.length > 0){
-//     crossIcons.forEach(function (eachCross) {
-//       eachCross.addEventListener('click', function (event) {
-//         var inputWrapper = event.target.closest('.input_wrapper');
-//         inputWrapper.querySelector('input').value = '';
-//         inputWrapper.querySelector('input').classList.remove('error-active');
-//         inputWrapper.querySelector('.error-txt').innerText = '';
-//         eachCross.style.display = "none";
-
-//         if(apiError.textContent != ''){
-//           apiError.textContent = '';
-//           apiError.style.display = 'none';
-//         }
-        
-//       });
-//     });
-//   }
-  
-//   if(inputFields.length > 0){
-//     inputFields.forEach(function (eachInput) {
-//       eachInput.addEventListener('input', function (event) {
-//         var crossIcon = event.target.closest('.input_wrapper').querySelector('.cross-icon'); 
-//         if(crossIcon){
-//           if (event.target.value.trim() !== '') {      /* Check if the input has a value */
-//             crossIcon.style.display = 'block';  /* Display the cross image */
-//           } else {
-//             crossIcon.style.display = 'none';  /* Hide the cross image if input is empty */
-//           }
-//         }       
-//       });
-//     });
-//   } 
-
-// }
