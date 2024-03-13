@@ -40,6 +40,7 @@ $(document).ready(function () {
             // console.log($(ele));
             $('#numberType .input_label').addClass('dsp-none');
             $(`.${$(ele).attr('value')}`).removeClass('dsp-none');
+            $(`.${$(this).attr('value')}`).next().find('input').val('')
         }
     })
 
