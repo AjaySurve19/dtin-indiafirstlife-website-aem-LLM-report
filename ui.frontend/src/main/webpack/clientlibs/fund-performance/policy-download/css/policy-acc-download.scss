@@ -4,7 +4,11 @@
 
 .policy-account-download {
     font-family: $gotham-pro;
-
+    .fund-factsheet{
+        .fp-Input {
+            margin-bottom: 24px;
+        }
+    }
     .input_wrapper {
         max-width: 411px;
         width: 100%;
@@ -38,6 +42,18 @@
                     height: 24px;
                     width: 24px;
                     margin-right: 16px;
+                    @include mobile{
+                        right: 10px;
+                        margin-right: unset;
+                    }
+                }
+                .dropdown_wrap {
+                    p{
+                        @include mobile{
+                            padding-right: 10px;
+                            text-align: left;
+                        }
+                    }
                 }
 
                 li {
@@ -65,6 +81,7 @@
             background: #FFEFE4;
 
             .card-title {
+                padding-bottom: 16px;
                 p {
                     color: $Aubergine;
                     font-size: rem(24px);

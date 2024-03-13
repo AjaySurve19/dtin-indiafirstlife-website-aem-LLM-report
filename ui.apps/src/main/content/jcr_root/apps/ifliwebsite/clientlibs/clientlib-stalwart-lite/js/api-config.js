@@ -30,7 +30,8 @@
             "darapitoken": "https://uatgcpapi.indiafirstlife.com/api_darapi_tokengenerate/oauth/token/",
             "track_claim_status": "https://uatgcpapi.indiafirstlife.com/api_track_claim_status_token/",
             "omnitoken": "https://uatgcpapi.indiafirstlife.com/buyonlineoauth/oauth/token/",
-            "omniupload":"https://uatgcpapi.indiafirstlife.com/buyonline_uploaddoc/"
+            "omniupload":"https://uatgcpapi.indiafirstlife.com/buyonline_uploaddoc/",
+            "leadCreation": "https://uatgcpapi.indiafirstlife.com/api_leadcreation_crm_sf/",
         }
         return {
             apiConfig: apiConfig,
