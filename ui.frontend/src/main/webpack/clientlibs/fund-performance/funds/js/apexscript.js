@@ -152,7 +152,7 @@ function renderNavTable(series2) {
   tableinnerhtml += ' </tr>';
   for (var i = 0; i < series2.length; i++) { 
     tableinnerhtml += ' <tr>';
-    tableinnerhtml += ' <td>'+series2[i].x+'</td>';
+    tableinnerhtml += ' <td>'+series2[i].x.replace("00:00:00.0","")+'</td>';
     tableinnerhtml += ' <td>'+series2[i].y+'</td>';
     tableinnerhtml += ' </tr>';
   }

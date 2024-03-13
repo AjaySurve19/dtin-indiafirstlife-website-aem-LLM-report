@@ -120,8 +120,8 @@ function renderfundcardshtml(response,drop,key) {
         innerHTML += '<p class="high-risk risk-factor">' + response.riskcategory + '</p>'
     }
     
-    if (response.highPerforming != null) { 
-        innerHTML +='<span class="perform-level" data-sly-test="'+response.highPerforming+'">'+response.highPerforming+'</span>'
+    if (response.highperforming != null) { 
+        innerHTML +='<span class="perform-level" data-sly-test="'+response.highperforming+'">'+response.highperforming+'</span>'
     }
     innerHTML +='</div>'
     innerHTML +='<div class="fund-data">'
@@ -306,8 +306,8 @@ function otherrelatedfundshtml(response) {
     }else { 
         otherinnerHTML += '<p class="high-risk risk-factor">' + response.riskcategory + '</p>'
     }
-    if (response.highPerforming != null) {
-        otherinnerHTML +='<span class="perform-level" data-sly-test="'+response.highPerforming+'">'+response.highPerforming+'</span>'
+    if (response.highperforming != null) {
+        otherinnerHTML +='<span class="perform-level" data-sly-test="'+response.highperforming+'">'+response.highperforming+'</span>'
     }
     otherinnerHTML +='</div>'
     otherinnerHTML +='<div class="fund-data">'
