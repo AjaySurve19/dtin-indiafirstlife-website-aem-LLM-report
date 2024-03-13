@@ -37,19 +37,18 @@
             gap: 24px;
 
             @include mobile {
-                margin-bottom: 74px;
-                margin-right: -16px;
-            }
-
-            .slick-track {
                 @include mobile {
-                    width: 2000px !important;
+                    margin: 0px auto;
+                    // width: 500px;
                 }
             }
 
-            .slick-slide {
-                width: initial !important;
-            }
+            // .slick-track {
+            //     @include mobile {
+            //         width: 4000px !important;
+            //     }
+            // }
+            
 
             .card-data {
                 width: calc((100% - 48px) / 3);
@@ -60,8 +59,7 @@
 
                 @include mobile {
                     // width: 60%;
-                    width: 100%;
-                    max-width: 226px;
+                   width: unset;
                     margin-right: 8px;
                 }
 
@@ -140,43 +138,125 @@
                 }
             }
 
-
-            .slick-dots {
-                @include mobile {
-                    // margin-top: 16px;
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    gap: 16px;
-                    bottom: -32px;
-                }
-
-                li {
-                    width: 8px;
-                    height: 8px;
-
-                    button {
-                        height: inherit;
-                        width: inherit;
-
-                        &::before {
-                            font-size: rem(40px);
-                            //color: #FFEFE4; //COMENTED BECAUSE DOTS WERE NOT VISIBLE
-                        }
-                    }
-
-                    &.slick-active {
-                        width: 10px;
-                        height: 10px;
-
-                        button {
-                            &::before {
-                                color: #F26E10;
-                            }
-                        }
-                    }
-                }
+            .slick-dots-container {
+                width: 5.5rem;
+                overflow: hidden;
+                display: block;
+                padding: 0;
+                // margin: 0.625rem auto;
+                margin: 0 auto;
+                height: 0.875rem;
+                position: relative;
             }
+            .slick-dots-container>ul {
+                padding: 0;
+                display: flex;
+                transition: all 0.25s;
+                position: relative;
+                margin: 0;
+                list-style: none;
+                transform: translateX(0);
+                align-items: center;
+                bottom: unset;
+                height: 100%;
+            }
+            .slick-dots-container>ul li {
+                width: 9px;
+                height: 9px;
+                margin: 0 0.25rem;
+                background-color: #FFEFE4;
+                border: none;
+                border-radius: 50%;
+            }
+            .slick-dots-container>ul li button {
+                font-size: 0;
+                line-height: 0;
+                display: block;
+                width: 8px;
+                height: 8px;
+                padding: 0.3125rem;
+                cursor: pointer;
+                color: transparent;
+                border: 0;
+                outline: 0;
+                background: 0 0;
+            }
+            .slick-dots-container>ul li.slick-active button {
+                width: 10px;
+                height: 10px;
+            }
+            .slick-dots-container>ul li.p-small-1,
+            .slick-dots-container>ul li.n-small-1 {
+                transform: scale(0.8);
+            }
+            .slick-dots-container>ul li.slick-active {
+                transform: scale(1);
+                transform-origin: center;
+                background: #F26E10;
+                width: 10px;
+                height: 10px;
+            }
+            .slick-dots li button:before {
+                display: none;
+            }
+
+            // .slick-dots {
+            //     @include mobile {
+            //         // margin-top: 16px;
+            //         display: flex;
+            //         justify-content: center;
+            //         align-items: center;
+            //         gap: 16px;
+            //         bottom: -32px;
+            //     }
+
+            //     li {
+            //         width: 10px;
+            //         height: 10px;
+
+            //         button {
+            //             height: inherit;
+            //             width: inherit;
+
+            //             &::before {
+            //                 font-size: rem(40px);
+            //                 //color: #FFEFE4; //COMENTED BECAUSE DOTS WERE NOT VISIBLE
+            //                 background: #D0D0D0;
+            //                 border-radius: 50%;
+            //                 content: "";
+            //                 width: 8px;
+            //                 height: 8px;
+            //                 font-family: slick;
+            //                 font-size: 6px;
+            //                 line-height: 20px;
+            //                 position: absolute;
+            //                 top: 0;
+            //                 left: 0;
+            //                 text-align: center;
+            //                 opacity: .25;
+            //                 color: #000;
+            //                 -webkit-font-smoothing: antialiased;
+            //                 -moz-osx-font-smoothing: grayscale;
+            //             }
+            //         }
+
+            //         &.slick-active {
+            //             background: #F26522;
+            //             height: 10px;
+            //             width: 10px;
+            //             opacity: .75;
+            //             color: #000;
+            //             border-radius: 50%;
+
+            //             button {
+            //                 &::before {
+            //                     color: #F26E10;
+            //                     border-radius: 50%;
+            //                 }
+            //             }
+            //         }
+            //     }
+            // }
 
             .slick-disabled {
                 cursor: auto;
@@ -185,3 +265,4 @@
     }
 
 }
+

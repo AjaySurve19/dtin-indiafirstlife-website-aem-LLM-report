@@ -56,7 +56,8 @@ export function callLoanAgainstPolicyApi(access_token) {
         
                 }
                 var response = resp.responseJson.getPolicySummaryResponse;
-                userdata=response;
+                // userdata=response;
+                userdata = resp;
 
                 document.querySelector(".mobileNumber").value =resp.responseJson.clientDetailsResponse[0].mobileNumber;
                 document.getElementById("policyNumb").textContent = resp.responseJson.getPolicySummaryResponse[0].policyNumber;
@@ -130,33 +131,33 @@ export function websiteotp(){
 /**Generate and upload PDF For loan against*/
 export function omnidocs(access_token){
     
-    userdata =userdata.responseJson;
+    let details=userdata.responseJson;
     var requestobj={
-        "policyNumber": userdata.getPolicySummaryResponse[0].policyNumber,
-        "date": userdata.getPolicySummaryResponse[0].dateOfBirth,
-        "username": userdata.getPolicySummaryResponse[0].firstName+userdata.getPolicySummaryResponse[0].lastName,
-        "mobileNumber": userdata.getPolicySummaryResponse[0].mobileNumber,
-        "emailID": userdata.getPolicySummaryResponse[0].emailID,
+        "policyNumber": details.getPolicySummaryResponse[0].policyNumber,
+        "date": details.clientDetailsResponse[0].dateOfBirth,
+        "username": details.clientDetailsResponse[0].firstName+details.clientDetailsResponse[0].lastName,
+        "mobileNumber": details.clientDetailsResponse[0].mobileNumber,
+        "emailID": details.clientDetailsResponse[0].emailID,
         "TRUE": "true",
-        "premiumDueAmount": userdata.getPolicySummaryResponse[0].premiumDueAmount,
-        "premiumDueAmountWords": toWords(Number(userdata.getPolicySummaryResponse[0].premiumDueAmount)),
+        "premiumDueAmount": details.getPolicySummaryResponse[0].premiumDueAmount,
+        "premiumDueAmountWords": toWords(Number(details.getPolicySummaryResponse[0].premiumDueAmount)),
         "Verified by OTP (Default Text)": "Verified OTP",
-        "pincode": userdata.clientDetailsResponse[0].pincode
+        "pincode": details.clientDetailsResponse[0].pincode
     }
     var requestJson = {
-        "requestJson": {"data":requestobj},
+        "requestJson": {"data": aes.encrypt(secretKey, JSON.stringify(requestobj))},
         "headerJson": {
           "Authorization": "Bearer " + access_token
         }
       }
-      let apiUrl = apiConfig.fundhistory;
+      let apiUrl = apiConfig.loanpdf;
       callPostAPI(apiUrl, requestJson).then(function (resp) {
         
-        var response=JSON.parse(resp);
-        response=JSON.parse(resp.Message);
+        var response=JSON.parse(aes.decrypt(secretKey,resp.responseJson.response));
+        response=JSON.parse(response.Message);
         if(response.hasOwnProperty("Omni_Response")){
 
-            if(response.Omni_Response="Document(s) uploaded successfully"){
+            if(response.Omni_Response="Document(s) uploaded successfully."){
                 callTokenizationCreateCaseApi();
             }
         }else{
@@ -194,9 +195,9 @@ function callCreateCaseApi(access_token) {
         "source":"Website",
         "channel":"Website",
         "comments":"Loan against Policy",
-        "email": userdata.getPolicySummaryResponse[0].emailID,
-        "mobile":userdata.getPolicySummaryResponse[0].mobileNumber,
-        "policyNumber":userdata.getPolicySummaryResponse[0].policyNumber,
+        "email": userdata.responseJson.clientDetailsResponse[0].emailID,
+        "mobile":userdata.responseJson.clientDetailsResponse[0].mobileNumber,
+        "policyNumber":userdata.responseJson.getPolicySummaryResponse[0].policyNumber,
         "caseSubType":"Policy Loans",
         "caseType":"Policy Servicing",
         "category":"Request"

@@ -27,10 +27,11 @@
             "emailMobile": ocdObj['tyk_ndp_apiDomain']+"/getcustomerdetails/",
             "fundhistory":ocdObj['tyk_ndp_apiDomain']+"/website_data/getFundDetails",
             "trackPtsData": "https://api.indiafirstlife.com/api_trackcfr_ptsdata/",
-            "darapitoken":ocdObj['tyk_ndp_apiDomain']+"/api_darapi_tokengenerate/oauth/token/",
-            "track_claim_status": ocdObj['tyk_ndp_apiDomain']+"/api_track_claim_status_token/",
-            "omnitoken": ocdObj['tyk_ndp_apiDomain']+"/buyonlineoauth/oauth/token/",
-            "omniupload": ocdObj['tyk_ndp_apiDomain']+"/buyonline_uploaddoc/"
+            "darapitoken": "https://uatgcpapi.indiafirstlife.com/api_darapi_tokengenerate/oauth/token/",
+            "track_claim_status": "https://uatgcpapi.indiafirstlife.com/api_track_claim_status_token/",
+            "omnitoken": "https://uatgcpapi.indiafirstlife.com/buyonlineoauth/oauth/token/",
+            "omniupload":"https://uatgcpapi.indiafirstlife.com/buyonline_uploaddoc/",
+            "leadCreation": "https://uatgcpapi.indiafirstlife.com/api_leadcreation_crm_sf/",
         }
         return {
             apiConfig: apiConfig,
