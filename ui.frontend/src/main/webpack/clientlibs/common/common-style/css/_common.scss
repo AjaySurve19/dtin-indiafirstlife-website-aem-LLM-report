@@ -386,3 +386,9 @@ sub{
 .slick-dots li button:before{
     content: "";
 }
+
+.lightblue-bgcolor{
+    .cmp-container{
+        background: $kodama-white !important;
+    }
+}
