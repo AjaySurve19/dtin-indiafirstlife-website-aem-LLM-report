@@ -14,7 +14,7 @@
                             <label for="yourchild" class="namelabel">${properties.chidnmlabel}</label>
                             <div class="input_wrap">
                                 <input type="text" class="child-plan-input " placeholder="${properties.chinput}"
-                                    maxlength="15" data-validation="ChildsName" data-key="ChildsName">
+                                    maxlength="15" data-validation="notEmpty" data-key="name" name="childsName">
                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                     alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
                                 <!-- <span class="error-txt"></span> -->
@@ -24,7 +24,7 @@
                             <label for="yourchild" class="namelabel">${properties.ynamelabel}</label>
                             <div class="input_wrap">
                                 <input type="text" class="child-plan-input " placeholder="${properties.yrinput}"
-                                    maxlength="15" data-validation="ChildsName" data-key="ChildsName">
+                                    maxlength="15" data-validation="notEmpty" data-key="name" name="yourName">
                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                     alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
                                 <!-- <span class="error-txt"></span> -->
@@ -45,7 +45,7 @@
                                 <sly data-sly-list.category="${item.children}">
                                     <div class="child-plan-form-wrapper">
                                         <label class="custom-radio">${category.checkboxNm}
-                                            <input class="radio-btn" type="radio" name="radio" checked>
+                                            <input class="radio-btn" type="radio" name="becomeFuture" checked>
                                             <span class="checkmark"></span>
                                         </label>
                                     </div>
@@ -109,7 +109,7 @@
                             <div class="input_wrap calender-wrapper">
                                 <input type="text" class="child-plan-input cal-inp" type="text"
                                     placeholder="${properties.chnameinput}" data-validation="notEmpty" data-key="dob"
-                                    readonly="">
+                                    readonly="" name="childBDay">
                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                     alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
                                 <!-- <span class="error-txt"></span> -->
@@ -120,7 +120,7 @@
                             <div class="input_wrap calender-wrapper">
                                 <input type="text" class="child-plan-input cal-inp" id="cal-inp" type="text"
                                     placeholder="${properties.yrplace}" data-validation="notEmpty" data-key="dob"
-                                    readonly="">
+                                    readonly="" name="yourBDay">
                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                     alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
                                 <!-- <span class="error-txt"></span> -->
@@ -151,7 +151,7 @@
                                 <sly data-sly-list.category="${item.children}">
                                     <div class="child-plan-form-wrapper">
                                         <label class="custom-radio">${category.checkbxNM}
-                                            <input class="radio-btn" type="radio" name="radio" checked>
+                                            <input class="radio-btn" type="radio" name="annuallyEarn" checked>
                                             <span class="checkmark"></span>
                                         </label>
                                     </div>
@@ -190,7 +190,7 @@
                             <label for="yourchild" class="namelabel">${properties.amountlb}</label>
                             <div class="input_wrap">
                                 <input type="text" class="child-plan-input " placeholder="${properties.inputplace}"
-                                    maxlength="15" data-validation="ChildsName" data-key="ChildsName">
+                                    maxlength="15" data-validation="notEmpty" name="amount">
                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                     alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
                                 <!-- <span class="error-txt"></span> -->
@@ -212,7 +212,7 @@
                                 <label for="yourchild" class="namelabel">${properties.chnamelbl}</label>
                                 <div class="input_wrap">
                                     <input type="text" class="child-plan-input " data-validation="mobileNo"
-                                        data-key="MobileNo" placeholder="${properties.chinpplchdr}" maxlength="10">
+                                        data-key="MobileNo" placeholder="${properties.chinpplchdr}" maxlength="10" name="mobileNo">
                                     <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                         alt="right-icon-placeholder"
                                         class="right-icon-place cross-icon custom-close-btn">
@@ -224,7 +224,7 @@
                                 <div class="input_wrap">
                                     <input type="text" class="child-plan-input "
                                         placeholder="${properties.yinputplchdr}" maxlength="15"
-                                        data-validation="ChildsName" data-key="ChildsName">
+                                        data-validation="notEmpty" data-key="emailaddressValidation" name="email">
                                     <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                         alt="right-icon-placeholder"
                                         class="right-icon-place cross-icon custom-close-btn">
