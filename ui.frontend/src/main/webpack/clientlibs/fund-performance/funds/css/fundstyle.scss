@@ -333,7 +333,7 @@
                                 }
                             }
 
-                            .table {
+                            
                                 table {
                                     tbody {
                                         tr {
@@ -401,7 +401,7 @@
                                     }
                                 }
 
-                            }
+                            
                         }
 
                         .active {
@@ -514,12 +514,12 @@
         //      margin-right: 20px
         //  }
 
-        .slick-slider {
-            @include mobile {
-                margin: 25px auto;
-                // width: 500px;
-            }
-        }
+        // .fundslick {
+        //     @include mobile {
+        //         margin: 25px auto;
+        //         // width: 500px;
+        //     }
+        // }
 
         .slick-dots-container {
             width: 5.5rem;
@@ -546,8 +546,8 @@
         }
 
         .slick-dots-container>ul li {
-            width: 9px;
-            height: 9px;
+            width: 10px;
+            height: 10px;
             margin: 0 0.25rem;
             background-color: #FFEFE4;
             border: none;
