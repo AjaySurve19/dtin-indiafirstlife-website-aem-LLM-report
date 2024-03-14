@@ -48,6 +48,18 @@
                         height: 24px;
                         width: 24px;
                         margin-right: 16px;
+                        @include mobile{
+                            right: 10px;
+                            margin-right: unset;
+                        }
+                    }
+                    .dropdown_wrap {
+                        p{ text-align: left;
+                            @include mobile{
+                                padding-right: 12px;
+                                
+                            }
+                        }
                     }
 
                     .dropdown-content {
