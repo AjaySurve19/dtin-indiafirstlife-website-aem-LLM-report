@@ -186,11 +186,11 @@ function verifyOtpLoanAgainst() {
       var formvaldation = isOtpFormValid(form);
       if(formvaldation){
 
-        if(document.querySelector('.iflloader-section')!='' && document.querySelector('.iflloader-section')!=null)
-        {
-          document.querySelector('.iflloader-section').style.display="block";
+        // if(document.querySelector('.iflloader-section')!='' && document.querySelector('.iflloader-section')!=null)
+        // {
+        //   document.querySelector('.iflloader-section').style.display="block";
   
-        }
+        // }
         callValidateOtpApi()
         .then(function(resp) {
           websiteotp();          

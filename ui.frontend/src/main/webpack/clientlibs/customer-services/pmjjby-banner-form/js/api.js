@@ -4,10 +4,10 @@ export function callGetFSurrenderForm() {
     return new Promise(function (resolve, reject) {
         var requestData = generateSurrenderFormRequest();
 
-        if (document.querySelector('.iflloader-section') != "") {
-            document.querySelector('.iflloader-section').style.display = "block";
+        // if (document.querySelector('.iflloader-section') != "") {
+        //     document.querySelector('.iflloader-section').style.display = "block";
   
-          }
+        //   }
         var requestJson = {
             "requestJson": requestData,
             "headerJson": {
@@ -22,7 +22,7 @@ export function callGetFSurrenderForm() {
                 var response = resp.responseJson;
                 resolve(response);
             } else {
-                reject(resp.responseJson);
+                reject(resp);
             }
         }).catch(function (err) {
             console.error(err);

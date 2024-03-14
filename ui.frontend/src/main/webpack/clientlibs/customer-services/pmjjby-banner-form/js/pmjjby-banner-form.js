@@ -2,7 +2,7 @@ import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { callGetFSurrenderForm } from './api'
 
 $(document).ready(function () {
-    
+
     const closeThankYouBtn = document.querySelectorAll('.cross-img-popup');
     const thankYouPopup = document.querySelector('.popup-thankyou');
     if (closeThankYouBtn) {
@@ -40,6 +40,7 @@ $(document).ready(function () {
             // console.log($(ele));
             $('#numberType .input_label').addClass('dsp-none');
             $(`.${$(ele).attr('value')}`).removeClass('dsp-none');
+            $(`.${$(this).attr('value')}`).next().find('input').val('')
         }
     })
 
@@ -60,13 +61,20 @@ $(document).ready(function () {
                     const base64String = res.byteStream; // Assuming x.byteStream contains the Base64 string representing the PDF data
                     if (document.querySelector('.iflloader-section') != "") {
                         document.querySelector('.iflloader-section').style.display = "none";
-              
+
                     }
                     document.querySelector('.popup-thankyou').style.display = 'block';
                     document.body.style.overflow = 'hidden';
                     downloadPdf(base64String, 'PMJJBY_COI_form.pdf');
                 } else {
                     console.log('Error');
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+
+                    }
+                    document.querySelector('.popup-thankyou').style.display = 'none';
+                    document.body.style.overflow = 'hidden';
+                    $('.download-buttn').after(`<span class="error2-txt">${res?.eoorM}</span>`)
                 }
             }).catch(function (error) {
                 console.error(error);
@@ -74,6 +82,8 @@ $(document).ready(function () {
         }
 
     });
+
+    crossIconFunctionalityEvents();
 });
 
 function downloadPdf(base64String, fileName) {
@@ -102,3 +112,27 @@ function downloadPdf(base64String, fileName) {
     URL.revokeObjectURL(pdfUrl);
 }
 
+function crossIconFunctionalityEvents() {
+    var crossIcons = $('.register-wrapper .right-icon-place');
+    var inputFields = $('.register-wrapper input');
+
+    crossIcons.on('click', function (event) {
+        var inputWrapper = $(event.target).closest('.register-wrapper');
+        inputWrapper.find('input').val('');
+        inputWrapper.find('input').removeClass('error-active');
+        inputWrapper.find('.error-txt').text('');
+        $(this).hide();
+    });
+
+    inputFields.on('input', function (event) {
+        var crossIcon = $(event.target).closest('.register-wrapper').find('.right-icon-place');
+        if (crossIcon.length) {
+            if ($(event.target).val().trim() !== '') {
+                crossIcon.show();
+            } else {
+                crossIcon.hide();
+            }
+        }
+    });
+
+}
