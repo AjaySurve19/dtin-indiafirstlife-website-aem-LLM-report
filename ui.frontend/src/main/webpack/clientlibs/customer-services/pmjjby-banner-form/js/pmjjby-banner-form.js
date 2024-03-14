@@ -40,14 +40,14 @@ $(document).ready(function () {
             // console.log($(ele));
             $('#numberType .input_label').addClass('dsp-none');
             $(`.${$(ele).attr('value')}`).removeClass('dsp-none');
-            $(`.${$(this).attr('value')}`).next().find('input').val('')
+            $(`.${$(this).attr("value")}`).parent().find('input').val('');
         }
     })
 
     $('#numberType .dropdown_wrap ul li').on('click', function (e) {
         $('.label label').addClass('dsp-none');
         $(`.${$(this).attr('value')}`).removeClass('dsp-none');
-        $(`.${$(this).attr('value')}`).next().find('input').val('')
+        $(`.${$(this).attr("value")}`).parent().find('input').val('')
     })
 
     $('.download-buttn').on('click', function (event) {
