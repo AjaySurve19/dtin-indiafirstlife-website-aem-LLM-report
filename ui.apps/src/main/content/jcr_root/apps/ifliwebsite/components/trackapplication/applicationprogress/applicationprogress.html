@@ -1,0 +1,84 @@
+<div class="application-main-section">
+    <div class="application-progress">
+        <div class="header-wrapper">
+            <h1 class="application-header">
+               ${properties.applicationheader}
+            </h1>
+            <img class="cross-img" src="/content/dam/ifliwebsite/icons/cross-image.png" alt="">
+        </div>
+        <div class="subtitle-wrapper">
+            <h3 class="application-subtitle">
+                ${properties.applicationsubtitle}
+            </h3>
+        </div>
+
+        <div class="application-tabs-section">
+            <div class="tabs-section">
+                <sly data-sly-list.variable="${resource.listChildren}">
+                    <sly data-sly-test="${variable.name == 'tabsmultitab'}">
+                        <sly data-sly-list.variableone="${variable.children}">
+                            <div class="appli-tab ${variableone.activetab == 'true' ? 'active' : ''}"
+                                data-tab="newTab${variableoneList.count}">${variableone.applicationTab}</div>
+                            <!-- <div class="appli-tab">Mobile</div>
+                <div class="appli-tab">Email</div>
+                <div class="appli-tab">PAN</div> -->
+                        </sly>
+                    </sly>
+                </sly>
+            </div>
+            <div class="tab-form-section">
+
+                <sly data-sly-list.variable="${resource.listChildren}">
+                    <sly data-sly-test="${variable.name == 'tabsmultitab'}">
+                        <sly data-sly-list.variableone="${variable.children}">
+
+
+                            <sly data-sly-list.variable2="${variableone.listChildren}">
+                                <sly data-sly-test="${variable2.name == 'tabsdatamultissection'}">
+                                    <sly data-sly-list.variabletwo="${variable2.children}">
+                                        <div class="form-wrapper ${variableone.activetab == 'true' ? 'active' : 'dsp-none'}"
+                                        id="newTab${variableoneList.count}" data-tab="${variableone.datatab}">
+
+                                        <div class="input-label-wrap">
+                                            <label for="" class="tab-label"> ${variabletwo.fieldlabel @
+                                                context='html'}</label>
+
+                                            <input type="text" class="tab-input"
+                                                data-validation="${variabletwo.datavalid}"
+                                                maxlength="${variabletwo.Inputmaxlength}"
+                                                placeholder="${variabletwo.fieldplaceholder}">
+                                            <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                                                alt="right-icon-placeholder" class="right-icon-place">
+                                                <span class="error-txt"></span>
+                                        </div>
+                                        <div class="applical-wraper">
+                                            <label for="" class="tab-callabel">${variabletwo.datelabell @
+                                                context='html'}</label>
+                                            <input type="text" class="tab-calinput" id="appl-calenderinput"
+                                                placeholder="${variabletwo.dateplaceholder}" readonly
+                                                data-validation="${variabletwo.datevalidation}">
+                                                <span class="error-txt"></span>
+
+                                        </div>
+                                        <button class="login-btn">${variabletwo.formbtn}</button>
+                                    </div>
+
+                                    </sly>
+                                </sly>
+                            </sly>
+
+            </div>
+            </sly>
+            </sly>
+            </sly>
+
+
+        </div>
+
+
+
+
+
+
+    </div>
+</div>

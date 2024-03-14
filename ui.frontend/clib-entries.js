@@ -143,6 +143,8 @@ const trackapplication = {
   trackyourlife: SOURCE_ROOT + '/clientlibs/trackapplication/trackyourlife/main.ts',
   trackapplicationstatus: SOURCE_ROOT + '/clientlibs/trackapplication/trackapplicatonstatus/main.ts',
   uploaddocuments: SOURCE_ROOT + '/clientlibs/trackapplication/uploaddocuments/main.ts',
+  applicationprogress: SOURCE_ROOT + '/clientlibs/trackapplication/applicationprogress/main.ts',
+
 
  
                                    
