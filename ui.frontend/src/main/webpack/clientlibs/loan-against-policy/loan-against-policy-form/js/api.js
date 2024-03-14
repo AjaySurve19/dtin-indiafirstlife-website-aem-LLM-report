@@ -1,40 +1,40 @@
 
-import { toWords,openThankyouPopup } from "./loan-against-policy-form";
+import { toWords, openThankyouPopup } from "./loan-against-policy-form";
 
 /* Token API on click of login  */
 export function callTokenizationLoanAgainstPolicyApi() {
-    
-        let apiUrl = apiConfig.tokenizationGetCustomerDetails;
-        var data = "grant_type=client_credentials";
-        var xhr = new XMLHttpRequest();
 
-        xhr.addEventListener("readystatechange", function () {
-            if (this.readyState === 4) {
-                var token = JSON.parse(this.responseText).access_token;
-                callLoanAgainstPolicyApi(token);
-            }
-        });
+    let apiUrl = apiConfig.tokenizationGetCustomerDetails;
+    var data = "grant_type=client_credentials";
+    var xhr = new XMLHttpRequest();
 
-        xhr.open("POST", apiUrl);
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhr.setRequestHeader("Authorization",  "Basic ZDlhNmMyMjcwNmE4NDlmM2IxZmNiZWM2YTE0MjgxMjU6TkRkbU56SXdPVGd0Wm1Rd1pDMDBabVZqTFRreE1XWXRNRFV5WkRrM1ptSTNNMlEw");
-        
-        xhr.send(data);
+    xhr.addEventListener("readystatechange", function () {
+        if (this.readyState === 4) {
+            var token = JSON.parse(this.responseText).access_token;
+            callLoanAgainstPolicyApi(token);
+        }
+    });
+
+    xhr.open("POST", apiUrl);
+    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhr.setRequestHeader("Authorization", "Basic ZDlhNmMyMjcwNmE4NDlmM2IxZmNiZWM2YTE0MjgxMjU6TkRkbU56SXdPVGd0Wm1Rd1pDMDBabVZqTFRreE1XWXRNRFV5WkRrM1ptSTNNMlEw");
+
+    xhr.send(data);
 }
 
-var userdata=null;
+var userdata = null;
 /**After Token is generation will fetch data  */
 export function callLoanAgainstPolicyApi(access_token) {
 
     let formDetails = document.querySelector(".loan-policy-data-cont");
-    let formWithLoginButton =document.querySelector(".loan-against-policy-cont");
+    let formWithLoginButton = document.querySelector(".loan-against-policy-cont");
 
-    
-    var requestData ={
-            "dob": changeDobFormate(document.querySelector('.calender-input').value),
-            "policyNumber": document.querySelector('.policynm').value,
-            "policySummary": "Yes"
-        }
+
+    var requestData = {
+        "dob": changeDobFormate(document.querySelector('.calender-input').value),
+        "policyNumber": document.querySelector('.policynm').value,
+        "policySummary": "Yes"
+    }
 
     var requestJson = {
         "requestJson": requestData,
@@ -44,46 +44,54 @@ export function callLoanAgainstPolicyApi(access_token) {
         }
     }
 
-        let apiUrl = apiConfig.getCustomerDetails;
+    let apiUrl = apiConfig.getCustomerDetails;
 
-        callPostAPI(apiUrl, requestJson).then(function (resp) {
-
-            
-            if (resp.statusCode == 200 && resp.responseJson.statusCode == 200 && !resp.responseJson.errorMessage) {
-                if(  document.querySelector('.iflloader-section')!="")
-                {
-                    document.querySelector('.iflloader-section').style.display="none";
-        
-                }
-                var response = resp.responseJson.getPolicySummaryResponse;
-                // userdata=response;
-                userdata = resp;
-
-                document.querySelector(".mobileNumber").value =resp.responseJson.clientDetailsResponse[0].mobileNumber;
-                document.getElementById("policyNumb").textContent = resp.responseJson.getPolicySummaryResponse[0].policyNumber;
-                document.querySelectorAll(".policyHolderName").forEach(function(element) {
-                    var clientDetails = resp.responseJson.clientDetailsResponse[0];
-                    var fullName = clientDetails.firstName + " " + clientDetails.lastName;
-                    element.textContent = fullName;
-                });
-                document.getElementById("policyStat").textContent = resp.responseJson.getPolicySummaryResponse[0].policyStatus;
-                // document.getElementById("policyIssueDate").textContent = resp.responseJson.getPolicySummaryResponse[0].policyStatus;
-                document.getElementById("policyTerm").textContent = resp.responseJson.getPolicySummaryResponse[0].policyTerm;
-                document.getElementById("policyPaymentTerm").textContent = resp.responseJson.getPolicySummaryResponse[0].premiumTerm;
-                document.getElementById("eligibleLoanAmt").textContent = resp.responseJson.getPolicySummaryResponse[0].premiumDueAmount;
-                document.getElementById("requiredLoanAmt").textContent = resp.responseJson.getPolicySummaryResponse[0].premiumDueAmount;
+    callPostAPI(apiUrl, requestJson).then(function (resp) {
 
 
-                formDetails.style.display = "block";
-                formWithLoginButton.style.display="none";
-            
-                //resolve(response);
-            } else {
-               // reject(resp.responseJson.errorMessage);
+        if (resp.statusCode == 200 && resp.responseJson.statusCode == 200 && !resp.responseJson.errorMessage) {
+            document.querySelector(".loan-against-policy-form-cont .getpolicydetails-error").innerHTML = "";
+            if (document.querySelector('.iflloader-section') != "") {
+                document.querySelector('.iflloader-section').style.display = "none";
+
             }
-        }).catch(function (err) {
-            console.error(err);
-        });
+            if (resp.responseJson.hasOwnProperty("clientDetailsResponse")) {
+                if (resp.responseJson.clientDetailsResponse.length > 0) {
+                    //var response = resp.responseJson.getPolicySummaryResponse;
+                    // userdata=response;
+                    userdata = resp;
+
+                    document.querySelector(".mobileNumber").value = resp.responseJson.clientDetailsResponse[0].mobileNumber;
+                    document.getElementById("policyNumb").textContent = resp.responseJson.getPolicySummaryResponse[0].policyNumber;
+                    document.querySelectorAll(".policyHolderName").forEach(function (element) {
+                        var clientDetails = resp.responseJson.clientDetailsResponse[0];
+                        var fullName = clientDetails.firstName + " " + clientDetails.lastName;
+                        element.textContent = fullName;
+                    });
+                    document.getElementById("policyStat").textContent = resp.responseJson.getPolicySummaryResponse[0].policyStatus;
+                    // document.getElementById("policyIssueDate").textContent = resp.responseJson.getPolicySummaryResponse[0].policyStatus;
+                    document.getElementById("policyTerm").textContent = resp.responseJson.getPolicySummaryResponse[0].policyTerm;
+                    document.getElementById("policyPaymentTerm").textContent = resp.responseJson.getPolicySummaryResponse[0].premiumTerm;
+                    document.getElementById("eligibleLoanAmt").textContent = resp.responseJson.getPolicySummaryResponse[0].premiumDueAmount;
+                    document.getElementById("requiredLoanAmt").textContent = resp.responseJson.getPolicySummaryResponse[0].premiumDueAmount;
+
+
+                    formDetails.style.display = "block";
+                    formWithLoginButton.style.display = "none";
+                } else {
+                    document.querySelector(".loan-against-policy-form-cont .getpolicydetails-error").innerHTML = resp.responseJson.message;
+                }
+            } else {
+                document.querySelector(".loan-against-policy-form-cont .getpolicydetails-error").innerHTML = resp.responseJson.message;
+            }
+
+            //resolve(response);
+        } else {
+            // reject(resp.responseJson.errorMessage);
+        }
+    }).catch(function (err) {
+        console.error(err);
+    });
 
 }
 
@@ -108,34 +116,34 @@ function changeDobFormate(dob) {
 }
 
 /**After  OTP verify*/
-export function websiteotp(){
+export function websiteotp() {
     let apiUrl = apiConfig.tokenizationGetUnclaimAmount;
     var data = "grant_type=client_credentials&client_id=ff82fdc39d4a4a36a31683ab5f60aedf&client_secret=YWIyOWE3YjMtZGFjYS00MmM3LWIyM2MtYjA5NmVmZmZhZjhl";
-  
+
     var xhr = new XMLHttpRequest();
-  
+
     xhr.addEventListener("readystatechange", function () {
-      if (this.readyState === 4) {
-        var access_token = JSON.parse(this.responseText).access_token;
-        omnidocs(access_token);
-      }
+        if (this.readyState === 4) {
+            var access_token = JSON.parse(this.responseText).access_token;
+            omnidocs(access_token);
+        }
     });
-  
+
     xhr.open("POST", apiUrl);
     xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
     xhr.setRequestHeader("Authorization", "Basic ZmY4MmZkYzM5ZDRhNGEzNmEzMTY4M2FiNWY2MGFlZGY6WVdJeU9XRTNZak10WkdGallTMDBNbU0zTFdJeU0yTXRZakE1Tm1WbVptWmhaamhs");
-  
+
     xhr.send(data);
 }
 
 /**Generate and upload PDF For loan against*/
-export function omnidocs(access_token){
-    
-    let details=userdata.responseJson;
-    var requestobj={
+export function omnidocs(access_token) {
+
+    let details = userdata.responseJson;
+    var requestobj = {
         "policyNumber": details.getPolicySummaryResponse[0].policyNumber,
         "date": details.clientDetailsResponse[0].dateOfBirth,
-        "username": details.clientDetailsResponse[0].firstName+details.clientDetailsResponse[0].lastName,
+        "username": details.clientDetailsResponse[0].firstName + details.clientDetailsResponse[0].lastName,
         "mobileNumber": details.clientDetailsResponse[0].mobileNumber,
         "emailID": details.clientDetailsResponse[0].emailID,
         "TRUE": "true",
@@ -145,25 +153,28 @@ export function omnidocs(access_token){
         "pincode": details.clientDetailsResponse[0].pincode
     }
     var requestJson = {
-        "requestJson": {"data": aes.encrypt(secretKey, JSON.stringify(requestobj))},
+        "requestJson": { "data": aes.encrypt(secretKey, JSON.stringify(requestobj)) },
         "headerJson": {
-          "Authorization": "Bearer " + access_token
+            "Authorization": "Bearer " + access_token
         }
-      }
-      let apiUrl = apiConfig.loanpdf;
-      callPostAPI(apiUrl, requestJson).then(function (resp) {
-        
-        var response=JSON.parse(aes.decrypt(secretKey,resp.responseJson.response));
+    }
+    let apiUrl = apiConfig.loanpdf;
+    callPostAPI(apiUrl, requestJson).then(function (resp) {
+
+        var response = JSON.parse(aes.decrypt(secretKey, resp.responseJson.response));
         response=JSON.parse(response.Message);
-        if(response.hasOwnProperty("Omni_Response")){
+        if (response.hasOwnProperty("Omni_Response")) {
 
-            if(response.Omni_Response="Document(s) uploaded successfully."){
+            if (response.Omni_Response = "Document(s) uploaded successfully.") {
                 callTokenizationCreateCaseApi();
+            }else{
+                var errorsrep=JSON.parse(response.Message);
+                document.querySelector(".surrender-otp-popup .verify-otp-error").innerHTML=errorsrep.Doc_Status;
             }
-        }else{
-
+        } else {
+            document.querySelector(".surrender-otp-popup .verify-otp-error").innerHTML=response.error;
         }
-      })
+    })
 
 }
 
@@ -191,17 +202,17 @@ export function callTokenizationCreateCaseApi() {
 /* createcase API Call */
 function callCreateCaseApi(access_token) {
 
-    var requestData={
-        "source":"Website",
-        "channel":"Website",
-        "comments":"Loan against Policy",
+    var requestData = {
+        "source": "Website",
+        "channel": "Website",
+        "comments": "Loan against Policy",
         "email": userdata.responseJson.clientDetailsResponse[0].emailID,
-        "mobile":userdata.responseJson.clientDetailsResponse[0].mobileNumber,
-        "policyNumber":userdata.responseJson.getPolicySummaryResponse[0].policyNumber,
-        "caseSubType":"Policy Loans",
-        "caseType":"Policy Servicing",
-        "category":"Request"
-      }
+        "mobile": userdata.responseJson.clientDetailsResponse[0].mobileNumber,
+        "policyNumber": userdata.responseJson.getPolicySummaryResponse[0].policyNumber,
+        "caseSubType": "Policy Loans",
+        "caseType": "Policy Servicing",
+        "category": "Request"
+    }
 
     var requestJson = {
         "requestJson": requestData,
@@ -213,22 +224,23 @@ function callCreateCaseApi(access_token) {
     let apiUrl = apiConfig.createcase_sf;
     let apiError = document.querySelector('.getcallback-container .createcaseapi-error');
     callPostAPI(apiUrl, requestJson).then(function (resp) {
-       
+
         if (resp.statusCode == 200 && resp.responseJson.hasOwnProperty('success')) {
             openThankyouPopup();
-    
+
             /* clear inputs Book a time Popup */
             /* clearBookTimePopupValues();  */
-          
-            if(apiError.style.display == 'block'){
-                apiError.style.display = 'none';
+
+            if ( document.querySelector(".surrender-otp-popup .verify-otp-error").style.display == 'block') {
+                document.querySelector(".surrender-otp-popup .verify-otp-error").style.display = 'none';
             }
         } else {
             if (resp.responseJson.error) {
-                apiError.textContent = resp.responseJson.error;
-                apiError.style.display = 'block';
+                
+                document.querySelector(".surrender-otp-popup .verify-otp-error").textContent = resp.responseJson.error;
+                document.querySelector(".surrender-otp-popup .verify-otp-error").style.display = 'block';
             } else {
-                apiError.style.display = 'block';
+                document.querySelector(".surrender-otp-popup .verify-otp-error").style.display = 'block';
             }
         }
     }).catch(function (err) {
