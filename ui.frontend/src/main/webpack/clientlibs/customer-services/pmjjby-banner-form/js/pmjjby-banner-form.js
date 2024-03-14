@@ -68,6 +68,13 @@ $(document).ready(function () {
                     downloadPdf(base64String, 'PMJJBY_COI_form.pdf');
                 } else {
                     console.log('Error');
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+
+                    }
+                    document.querySelector('.popup-thankyou').style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                    $('.download-buttn').after(`<span class="error2-txt">${res?.eoorM}</span>`)
                 }
             }).catch(function (error) {
                 console.error(error);

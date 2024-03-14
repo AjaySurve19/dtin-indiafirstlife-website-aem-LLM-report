@@ -22,7 +22,7 @@ export function callGetFSurrenderForm() {
                 var response = resp.responseJson;
                 resolve(response);
             } else {
-                reject(resp.responseJson);
+                reject(resp);
             }
         }).catch(function (err) {
             console.error(err);
