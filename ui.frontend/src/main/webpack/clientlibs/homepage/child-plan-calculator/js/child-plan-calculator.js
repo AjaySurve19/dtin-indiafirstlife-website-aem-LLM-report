@@ -65,6 +65,7 @@ chidPlanSections.forEach((section) => {
     const childPlanSteps = section.querySelectorAll(".child-plan-step");
 
     let currentPopupIndex = 0;
+
     const popups = Array.from(childPlanSteps);
 
     function showPopup(index) {
@@ -188,6 +189,10 @@ chidPlanSections.forEach((section) => {
 
                 callGetLeadCreationApi(access_token).then(function (res) {
                     console.log(res);
+
+                    let redirectionLink = $('.tab-container .tab-content .chosenBtn.active:visible').attr('redirect');
+                    location.href = redirectionLink;
+
                 }).catch(function (error) {
                     console.log(error);
                 })

@@ -256,8 +256,8 @@
                             <div class="tab-container">
                                 <p class="tab-tittle">${properties.ysnotext}</p>
                                 <div class="tab-content">
-                                    <div class="chosenBtn active" id="maleBtn">Yes</div>
-                                    <div class="chosenBtn" id="femaleBtn">No</div>
+                                    <div class="chosenBtn active" id="maleBtn" data-redirect="${properties.redirectYes}">Yes</div>
+                                    <div class="chosenBtn" id="femaleBtn" data-redirect="${properties.redirectNo}">No</div>
                                 </div>
                             </div>
                         </div>
@@ -265,8 +265,8 @@
                 </form>
             </div>
             <div class="child-plan-form-btn">
-                <a href="#" class="plan-btn transprent-btn" id="previousBtn" data-sly-test="${properties.previousBtn}">${properties.previousBtn}</a>
-                <a href="#" class="plan-btn" id="continueBtn" data-sly-test="${properties.nextBtn}">${properties.nextBtn}</a>
+                <a href="#" class="plan-btn transprent-btn" id="previousBtn">${properties.previousBtn}</a>
+                <a href="#" class="plan-btn" id="continueBtn">${properties.nextBtn}</a>
             </div>
         </div>
     </div>
