@@ -79,17 +79,22 @@
                             <div class="tab-content option1">
                                 <div class="tab gender-tab" id="maleCustomTab">
                                     <img class="img-gray" src="/content/dam/ifliwebsite/icons/male-grey.svg" alt="male">
-                                    <img class="img-white" src="/content/dam/ifliwebsite/icons/male-white.svg" alt="male">
+                                    <img class="img-white" src="/content/dam/ifliwebsite/icons/male-white.svg"
+                                        alt="male">
                                     <p class="gender-text">Male</p>
                                 </div>
                                 <div class="tab gender-tab active" id="femaleCustomTab">
-                                    <img class="img-gray" src="/content/dam/ifliwebsite/icons/female-gery.svg" alt="female">
-                                    <img class="img-white" src="/content/dam/ifliwebsite/icons/female-white.svg" alt="female">
+                                    <img class="img-gray" src="/content/dam/ifliwebsite/icons/female-gery.svg"
+                                        alt="female">
+                                    <img class="img-white" src="/content/dam/ifliwebsite/icons/female-white.svg"
+                                        alt="female">
                                     <p class="gender-text">Female</p>
                                 </div>
                                 <div class="tab gender-tab" id="otherCustomTab">
-                                    <img class="img-gray" src="/content/dam/ifliwebsite/icons/other-grey.svg" alt="other">
-                                    <img class="img-white" src="/content/dam/ifliwebsite/icons/transgender-white.svg" alt="other">
+                                    <img class="img-gray" src="/content/dam/ifliwebsite/icons/other-grey.svg"
+                                        alt="other">
+                                    <img class="img-white" src="/content/dam/ifliwebsite/icons/transgender-white.svg"
+                                        alt="other">
                                     <p class="gender-text">Transgender</p>
                                 </div>
                             </div>
@@ -190,7 +195,8 @@
                             <label for="yourchild" class="namelabel">${properties.amountlb}</label>
                             <div class="input_wrap">
                                 <input type="text" class="child-plan-input " placeholder="${properties.inputplace}"
-                                    maxlength="15" data-validation="notEmpty" data-key="numericValidation" name="income">
+                                    maxlength="15" data-validation="notEmpty" data-key="numericValidation"
+                                    name="income">
                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                     alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
                                 <span class="error-txt"></span>
@@ -212,7 +218,8 @@
                                 <label for="yourchild" class="namelabel">${properties.chnamelbl}</label>
                                 <div class="input_wrap">
                                     <input type="text" class="child-plan-input " data-validation="mobileNo"
-                                        data-key="MobileNo" placeholder="${properties.chinpplchdr}" maxlength="10" name="mobileNo">
+                                        data-key="MobileNo" placeholder="${properties.chinpplchdr}" maxlength="10"
+                                        name="mobileNo">
                                     <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                         alt="right-icon-placeholder"
                                         class="right-icon-place cross-icon custom-close-btn">
@@ -223,8 +230,8 @@
                                 <label for="yourchild" class="namelabel">${properties.yurnamelbl}</label>
                                 <div class="input_wrap">
                                     <input type="text" class="child-plan-input "
-                                        placeholder="${properties.yinputplchdr}"
-                                        data-validation="notEmpty" data-key="emailaddressValidation" name="email">
+                                        placeholder="${properties.yinputplchdr}" data-validation="notEmpty"
+                                        data-key="emailaddressValidation" name="email">
                                     <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                         alt="right-icon-placeholder"
                                         class="right-icon-place cross-icon custom-close-btn">
@@ -237,29 +244,43 @@
                                 <p class="tab-tittle">${properties.gndrnmtext}</p>
                                 <div class="tab-content option2">
                                     <div class="tab custom-tab" id="maleCustomTab">
-                                        <img class="img-gray" src="/content/dam/ifliwebsite/icons/male-grey.svg" alt="male">
-                                        <img class="img-white" src="/content/dam/ifliwebsite/icons/male-white.svg" alt="male">
+                                        <img class="img-gray" src="/content/dam/ifliwebsite/icons/male-grey.svg"
+                                            alt="male">
+                                        <img class="img-white" src="/content/dam/ifliwebsite/icons/male-white.svg"
+                                            alt="male">
                                         <p class="gender-text">Male</p>
                                     </div>
                                     <div class="tab custom-tab active" id="femaleCustomTab">
-                                        <img class="img-gray" src="/content/dam/ifliwebsite/icons/female-gery.svg" alt="female">
-                                        <img class="img-white" src="/content/dam/ifliwebsite/icons/female-white.svg" alt="female">
+                                        <img class="img-gray" src="/content/dam/ifliwebsite/icons/female-gery.svg"
+                                            alt="female">
+                                        <img class="img-white" src="/content/dam/ifliwebsite/icons/female-white.svg"
+                                            alt="female">
                                         <p class="gender-text">Female</p>
                                     </div>
                                     <div class="tab custom-tab" id="otherCustomTab">
-                                        <img class="img-gray" src="/content/dam/ifliwebsite/icons/other-grey.svg" alt="other">
-                                        <img class="img-white" src="/content/dam/ifliwebsite/icons/transgender-white.svg" alt="other">
+                                        <img class="img-gray" src="/content/dam/ifliwebsite/icons/other-grey.svg"
+                                            alt="other">
+                                        <img class="img-white"
+                                            src="/content/dam/ifliwebsite/icons/transgender-white.svg" alt="other">
                                         <p class="gender-text">Transgender</p>
                                     </div>
                                 </div>
                             </div>
-                            <div class="tab-container">
-                                <p class="tab-tittle">${properties.ysnotext}</p>
-                                <div class="tab-content">
-                                    <div class="chosenBtn active" id="maleBtn" data-redirect="${properties.redirectYes}">Yes</div>
-                                    <div class="chosenBtn" id="femaleBtn" data-redirect="${properties.redirectNo}">No</div>
-                                </div>
-                            </div>
+                            <sly data-sly-list="${resource.children}">
+                                <sly data-sly-test="${item.name=='questionMultifield'}">
+                                    <sly data-sly-list.listItem="${item.children}">
+                                        <div class="tab-container">
+                                            <p class="tab-tittle">${listItem.ysnotext}</p>
+                                            <div class="tab-content">
+                                                <div class="chosenBtn active" id="maleBtn"
+                                                    data-redirect="${listItem.redirectYes}">Yes</div>
+                                                <div class="chosenBtn" id="femaleBtn"
+                                                    data-redirect="${listItem.redirectNo}">No</div>
+                                            </div>
+                                        </div>
+                                    </sly>
+                                </sly>
+                            </sly>
                         </div>
                     </div>
                 </form>
