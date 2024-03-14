@@ -22,7 +22,7 @@ export function generateLeadCreationRequest() {
         "middlename": "",
         "lastname": cookieObj.yourName,
         "mobileNumber": cookieObj.mobileNo,
-        "income": cookieObj.income,
+        "income": cookieObj.income ? Number(cookieObj.income) : "",
         "gender": cookieObj.gender,
         "AnnualSavingsRequiredforCRM": "",
         "applicationno": "",
