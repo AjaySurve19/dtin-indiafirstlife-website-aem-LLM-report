@@ -72,7 +72,7 @@ $(document).ready(function () {
                         document.querySelector('.iflloader-section').style.display = "none";
 
                     }
-                    document.querySelector('.popup-thankyou').style.display = 'block';
+                    document.querySelector('.popup-thankyou').style.display = 'none';
                     document.body.style.overflow = 'hidden';
                     $('.download-buttn').after(`<span class="error2-txt">${res?.eoorM}</span>`)
                 }
