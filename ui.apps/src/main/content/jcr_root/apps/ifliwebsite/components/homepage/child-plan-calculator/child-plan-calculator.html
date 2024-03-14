@@ -10,7 +10,7 @@
                 </div>
                 <form action="/" class="child-plan-form">
                     <div class="child-plan-form-wrrp">
-                        <div class="child-plan-form-wrapper">
+                        <div class="child-plan-form-wrapper" data-sly-test="${properties.chidnmlabel}">
                             <label for="yourchild" class="namelabel">${properties.chidnmlabel}</label>
                             <div class="input_wrap">
                                 <input type="text" class="child-plan-input " placeholder="${properties.chinput}"
@@ -20,7 +20,7 @@
                                 <span class="error-txt"></span>
                             </div>
                         </div>
-                        <div class="child-plan-form-wrapper">
+                        <div class="child-plan-form-wrapper" data-sly-test="${properties.ynamelabel}">
                             <label for="yourchild" class="namelabel">${properties.ynamelabel}</label>
                             <div class="input_wrap">
                                 <input type="text" class="child-plan-input " placeholder="${properties.yrinput}"
@@ -43,7 +43,7 @@
                         <sly data-sly-list="${resource.children}">
                             <sly data-sly-test="${item.name=='BecomeMultifield'}">
                                 <sly data-sly-list.category="${item.children}">
-                                    <div class="child-plan-form-wrapper">
+                                    <div class="child-plan-form-wrapper" data-sly-test="${category.checkboxNm}">
                                         <label class="custom-radio">${category.checkboxNm}
                                             <input class="radio-btn" type="radio" name="becomeFuture" checked>
                                             <span class="checkmark"></span>
@@ -104,7 +104,7 @@
                 </div>
                 <form action="/" class="child-plan-form">
                     <div class="child-plan-form-wrrp form-calender">
-                        <div class="child-plan-form-wrapper">
+                        <div class="child-plan-form-wrapper" data-sly-test="${properties.labelnm}">
                             <label for="yourchild" class="namelabel">${properties.labelnm}</label>
                             <div class="input_wrap calender-wrapper">
                                 <input type="text" class="child-plan-input cal-inp" type="text"
@@ -115,7 +115,7 @@
                                 <!-- <span class="error-txt"></span> -->
                             </div>
                         </div>
-                        <div class="child-plan-form-wrapper">
+                        <div class="child-plan-form-wrapper" data-sly-test="${properties.yunamelbl}">
                             <label for="yourchild" class="namelabel">${properties.yunamelbl}</label>
                             <div class="input_wrap calender-wrapper">
                                 <input type="text" class="child-plan-input cal-inp" id="cal-inp" type="text"
@@ -149,7 +149,7 @@
                         <sly data-sly-list="${resource.children}">
                             <sly data-sly-test="${item.name=='AnnuallyMultifield'}">
                                 <sly data-sly-list.category="${item.children}">
-                                    <div class="child-plan-form-wrapper">
+                                    <div class="child-plan-form-wrapper" data-sly-test="${category.checkbxNM}">
                                         <label class="custom-radio">${category.checkbxNM}
                                             <input class="radio-btn" type="radio" name="annuallyEarn" checked>
                                             <span class="checkmark"></span>
@@ -186,7 +186,7 @@
                 </div>
                 <form action="/" class="child-plan-form">
                     <div class="child-plan-form-wrrp">
-                        <div class="child-plan-form-wrapper">
+                        <div class="child-plan-form-wrapper" data-sly-test="${properties.amountlb}">
                             <label for="yourchild" class="namelabel">${properties.amountlb}</label>
                             <div class="input_wrap">
                                 <input type="text" class="child-plan-input " placeholder="${properties.inputplace}"
@@ -265,8 +265,8 @@
                 </form>
             </div>
             <div class="child-plan-form-btn">
-                <a href="#" class="plan-btn transprent-btn" id="previousBtn">Previous</a>
-                <a href="#" class="plan-btn" id="continueBtn">Continue</a>
+                <a href="#" class="plan-btn transprent-btn" id="previousBtn" data-sly-test="${properties.previousBtn}">${properties.previousBtn}</a>
+                <a href="#" class="plan-btn" id="continueBtn" data-sly-test="${properties.nextBtn}">${properties.nextBtn}</a>
             </div>
         </div>
     </div>

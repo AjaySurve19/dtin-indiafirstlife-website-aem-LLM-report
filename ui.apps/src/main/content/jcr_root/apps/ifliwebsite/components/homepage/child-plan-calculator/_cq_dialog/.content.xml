@@ -67,6 +67,16 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="Your name input placeholder"
                                                 name="./yrinput"/>
+                                            <previousBtn
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Enter Previous Button Text"
+                                                name="./previousBtn"/>
+                                            <nextBtn
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Enter Next Button Text"
+                                                name="./nextBtn"/>
                                         </items>
                                     </column>
                                 </items>
