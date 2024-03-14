@@ -48,6 +48,18 @@
                         height: 24px;
                         width: 24px;
                         margin-right: 16px;
+                        @include mobile{
+                            right: 10px;
+                            margin-right: unset;
+                        }
+                    }
+                    .dropdown_wrap {
+                        p{ text-align: left;
+                            @include mobile{
+                                padding-right: 12px;
+                                
+                            }
+                        }
                     }
 
                     .dropdown-content {
@@ -333,75 +345,75 @@
                                 }
                             }
 
-                            .table {
-                                table {
-                                    tbody {
-                                        tr {
-                                            display: flex;
-                                            align-items: center;
-                                            border-bottom: 1px solid #DEDCDD;
-                                            padding: 16px 0;
 
-                                            &:first-child {
-                                                background: #F4F3F4;
-                                                border-bottom: none;
-                                            }
+                            table {
+                                tbody {
+                                    tr {
+                                        display: flex;
+                                        align-items: center;
+                                        border-bottom: 1px solid #DEDCDD;
+                                        padding: 16px 0;
 
-                                            &:last-child {
-                                                border-bottom: none;
-                                            }
+                                        &:first-child {
+                                            background: #F4F3F4;
+                                            border-bottom: none;
+                                        }
 
-                                            th {
-                                                color: $Aubergine;
-                                                font-size: rem(12px);
-                                                font-weight: map-get($font-weights, bold);
+                                        &:last-child {
+                                            border-bottom: none;
+                                        }
+
+                                        th {
+                                            color: $Aubergine;
+                                            font-size: rem(12px);
+                                            font-weight: map-get($font-weights, bold);
+                                            line-height: 16px;
+                                            letter-spacing: -0.1px;
+                                            width: 34%;
+
+
+                                            span {
+                                                font-size: rem(10px);
+                                                font-weight: map-get($font-weights, regular);
                                                 line-height: 16px;
                                                 letter-spacing: -0.1px;
-                                                width: 34%;
-
-
-                                                span {
-                                                    font-size: rem(10px);
-                                                    font-weight: map-get($font-weights, regular);
-                                                    line-height: 16px;
-                                                    letter-spacing: -0.1px;
-                                                    display: block;
-                                                }
+                                                display: block;
                                             }
+                                        }
 
-                                            td {
-                                                color: $Aubergine;
+                                        td {
+                                            color: $Aubergine;
+                                            font-size: rem(12px);
+                                            font-weight: map-get($font-weights, medium);
+                                            line-height: 16px;
+                                            letter-spacing: -0.1px;
+                                            width: 34%;
+                                            text-align: center;
+
+
+                                            p {
                                                 font-size: rem(12px);
-                                                font-weight: map-get($font-weights, medium);
+                                                font-weight: map-get($font-weights, regular);
                                                 line-height: 16px;
-                                                letter-spacing: -0.1px;
-                                                width: 34%;
-                                                text-align: center;
-
-
-                                                p {
-                                                    font-size: rem(12px);
-                                                    font-weight: map-get($font-weights, regular);
-                                                    line-height: 16px;
-                                                }
                                             }
+                                        }
 
-                                            .red {
-                                                span {
-                                                    color: #DA3832;
-                                                }
+                                        .red {
+                                            span {
+                                                color: #DA3832;
                                             }
+                                        }
 
-                                            .green {
-                                                span {
-                                                    color: #44AC53;
-                                                }
+                                        .green {
+                                            span {
+                                                color: #44AC53;
                                             }
                                         }
                                     }
                                 }
-
                             }
+
+
                         }
 
                         .active {
@@ -472,62 +484,15 @@
 
 
             }
-
-            // .slick-dots {
-            //     display: flex;
-            //     // gap: 16px;
-            //     justify-content: center;
-            //     bottom: -46px;
-
-            //     li {
-            //         button {
-            //             &::before {
-            //                 background-color: #F4F3F4;
-            //                 border-radius: 50%;
-            //                 width: 8px;
-            //                 height: 8px;
-            //                 content: "";
-            //                 opacity: .75;
-            //             }
-            //         }
-            //     }
-
-            //     li.slick-active {
-            //         button {
-            //             &::before {
-            //                 content: "";
-            //                 width: 10px;
-            //                 height: 10px;
-            //                 background-color: #F26E10;
-            //                 border-radius: 50%;
-            //                 opacity: 1;
-            //             }
-            //         }
-            //     }
-
-
-            // }
         }
 
-        // .cards {
-        //     text-align: center;
-        //      margin-right: 20px
-        //  }
-
-        .slick-slider {
-            @include mobile {
-                margin: 25px auto;
-                // width: 500px;
-            }
-        }
-
+        // slick-slider limit dots
         .slick-dots-container {
             width: 5.5rem;
             overflow: hidden;
             display: block;
             padding: 0;
-            // margin: 0.625rem auto;
-            margin: 0 auto;
+            margin: 0.625rem auto;
             height: 0.875rem;
             position: relative;
         }
@@ -546,35 +511,12 @@
         }
 
         .slick-dots-container>ul li {
-            width: 9px;
-            height: 9px;
+            width: 10px;
+            height: 10px;
             margin: 0 0.25rem;
             background-color: #FFEFE4;
             border: none;
             border-radius: 50%;
-        }
-
-        .slick-dots-container>ul li button {
-            font-size: 0;
-            line-height: 0;
-            display: block;
-            width: 8px;
-            height: 8px;
-            padding: 0.3125rem;
-            cursor: pointer;
-            color: transparent;
-            border: 0;
-            outline: 0;
-            background: 0 0;
-        }
-        .slick-dots-container>ul li.slick-active button {
-            width: 10px;
-            height: 10px;
-        }
-
-        .slick-dots-container>ul li.p-small-1,
-        .slick-dots-container>ul li.n-small-1 {
-            transform: scale(0.8);
         }
 
         .slick-dots-container>ul li.slick-active {
@@ -583,6 +525,30 @@
             background: #F26E10;
             width: 10px;
             height: 10px;
+        }
+
+        .slick-dots-container>ul li.slick-active button {
+            width: 10px;
+            height: 10px;
+        }
+
+        .slick-dots-container>ul li button {
+            font-size: 0;
+            line-height: 0;
+            display: block;
+            width: 9px;
+            height: 9px;
+            padding: 0.3125rem;
+            cursor: pointer;
+            color: transparent;
+            border: 0;
+            outline: 0;
+            background: 0 0;
+        }
+
+        .slick-dots-container>ul li.p-small-1,
+        .slick-dots-container>ul li.n-small-1 {
+            transform: scale(1);
         }
 
         .slick-dots li button:before {
@@ -638,31 +604,6 @@
                     opacity: 0.25;
                 }
             }
-
-            .slick-list.draggable {
-                // @include mobile {
-                //     margin-right: -74px;
-                // }
-            }
-
-            .slick-track {
-                // @include mobile {
-                //     margin-left: 255px;
-                // }
-            }
-
-            // .slick-track {
-            //     display: flex !important;
-            //     flex-direction: row !important;
-            //     flex-wrap: nowrap !important;
-            //     align-items: stretch !important;
-            //     padding-bottom: 2px;
-            //     margin: unset;
-
-            //     .slick-slide {
-            //         height: auto !important;
-            //     }
-            // }
 
             .cards {
                 margin: 0 12px;
@@ -947,41 +888,6 @@
                             }
                         }
                     }
-
-                    // .slick-dots {
-                    //     display: flex;
-                    //     // gap: 16px;
-                    //     justify-content: center;
-                    //     bottom: -46px;
-
-                    //     li {
-                    //         button {
-                    //             &::before {
-                    //                 background-color: #F4F3F4;
-                    //                 border-radius: 50%;
-                    //                 width: 8px;
-                    //                 height: 8px;
-                    //                 content: "";
-                    //                 opacity: .75;
-                    //             }
-                    //         }
-                    //     }
-
-                    //     li.slick-active {
-                    //         button {
-                    //             &::before {
-                    //                 content: "";
-                    //                 width: 10px;
-                    //                 height: 10px;
-                    //                 background-color: #F26E10;
-                    //                 border-radius: 50%;
-                    //                 opacity: 1;
-                    //             }
-                    //         }
-                    //     }
-
-
-                    // }
                 }
             }
 
@@ -1423,24 +1329,17 @@
             .otherfunds {
                 .fundslick {
 
-                    .slick-slider {
-                        @include mobile {
-                            margin: 25px auto;
-                            // width: 500px;
-                        }
-                    }
-            
+                    // slick-slider limit dots
                     .slick-dots-container {
                         width: 5.5rem;
                         overflow: hidden;
                         display: block;
                         padding: 0;
-                        // margin: 0.625rem auto;
-                        margin: 0 auto;
+                        margin: 0.625rem auto;
                         height: 0.875rem;
                         position: relative;
                     }
-            
+
                     .slick-dots-container>ul {
                         padding: 0;
                         display: flex;
@@ -1453,39 +1352,16 @@
                         bottom: unset;
                         height: 100%;
                     }
-            
+
                     .slick-dots-container>ul li {
-                        width: 9px;
-                        height: 9px;
+                        width: 10px;
+                        height: 10px;
                         margin: 0 0.25rem;
                         background-color: #FFEFE4;
                         border: none;
                         border-radius: 50%;
                     }
-            
-                    .slick-dots-container>ul li button {
-                        font-size: 0;
-                        line-height: 0;
-                        display: block;
-                        width: 8px;
-                        height: 8px;
-                        padding: 0.3125rem;
-                        cursor: pointer;
-                        color: transparent;
-                        border: 0;
-                        outline: 0;
-                        background: 0 0;
-                    }
-                    .slick-dots-container>ul li.slick-active button {
-                        width: 10px;
-                        height: 10px;
-                    }
-            
-                    .slick-dots-container>ul li.p-small-1,
-                    .slick-dots-container>ul li.n-small-1 {
-                        transform: scale(0.8);
-                    }
-            
+
                     .slick-dots-container>ul li.slick-active {
                         transform: scale(1);
                         transform-origin: center;
@@ -1493,45 +1369,36 @@
                         width: 10px;
                         height: 10px;
                     }
-            
+
+
+                    .slick-dots-container>ul li.slick-active button {
+                        width: 10px;
+                        height: 10px;
+                    }
+
+                    .slick-dots-container>ul li button {
+                        font-size: 0;
+                        line-height: 0;
+                        display: block;
+                        width: 9px;
+                        height: 9px;
+                        padding: 0.3125rem;
+                        cursor: pointer;
+                        color: transparent;
+                        border: 0;
+                        outline: 0;
+                        background: 0 0;
+                    }
+
+                    .slick-dots-container>ul li.p-small-1,
+                    .slick-dots-container>ul li.n-small-1 {
+                        transform: scale(1);
+                    }
+
+
                     .slick-dots li button:before {
                         display: none;
                     }
-
-                    // .slick-dots {
-                    //     display: flex;
-                    //     // gap: 16px;
-                    //     justify-content: center;
-                    //     bottom: -46px;
-
-                    //     li {
-                    //         button {
-                    //             &::before {
-                    //                 background-color: #F4F3F4;
-                    //                 border-radius: 50%;
-                    //                 width: 8px;
-                    //                 height: 8px;
-                    //                 content: "";
-                    //                 opacity: .75;
-                    //             }
-                    //         }
-                    //     }
-
-                    //     li.slick-active {
-                    //         button {
-                    //             &::before {
-                    //                 content: "";
-                    //                 width: 10px;
-                    //                 height: 10px;
-                    //                 background-color: #F26E10;
-                    //                 border-radius: 50%;
-                    //                 opacity: 1;
-                    //             }
-                    //         }
-                    //     }
-
-
-                    // }
                 }
             }
         }

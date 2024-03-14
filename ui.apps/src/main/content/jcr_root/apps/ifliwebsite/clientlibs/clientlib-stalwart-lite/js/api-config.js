@@ -32,6 +32,7 @@
             "omnitoken": "https://uatgcpapi.indiafirstlife.com/buyonlineoauth/oauth/token/",
             "omniupload":"https://uatgcpapi.indiafirstlife.com/buyonline_uploaddoc/",
             "leadCreation": "https://uatgcpapi.indiafirstlife.com/api_leadcreation_crm_sf/",
+            "loanpdf":"https://uatgcpapi.indiafirstlife.com/website_data/downloadPDF"
         }
         return {
             apiConfig: apiConfig,

@@ -25,9 +25,9 @@ function crossIconFunctionalityEvents(){
           inputWrapper.querySelector('.error-txt').innerText = '';
           eachCross.style.display = "none";
   
-          if(apiError.textContent != ''){
-            apiError.textContent = '';
-            apiError.style.display = 'none';
+          if(document.querySelector(".loan-against-policy-form-cont .getpolicydetails-error").textContent != ''){
+            document.querySelector(".loan-against-policy-form-cont .getpolicydetails-error").textContent = '';
+            //apiError.style.display = 'none';
           }
           
         });
@@ -159,6 +159,7 @@ function dobCalenderInitialization() {
     logInBtn.addEventListener('click',function(){
         var form = $(".left_side_inputs");
         var formvaldation = isFormValid(form);
+        document.querySelector(".loan-against-policy-form-cont .getpolicydetails-error").innerHTML='';
         if(formvaldation){
           if(document.querySelector('.iflloader-section')!='' && document.querySelector('.iflloader-section')!=null)
           {

@@ -208,7 +208,6 @@
                         text-align: center;
                         gap: 16px;
                         flex: 1 0 0;
-                        border-radius: 8px;
                         border: 1px solid var(--Grays-Gray-100, #DEDCDD);
                         background: var(--Grays-White, #FFF);
                         color: var(--Grays-Gray-900, #3B3939);
@@ -255,6 +254,12 @@
                         color: var(--Brand-red-Tue-Red, #DA3832);
                         font-weight: map-get($font-weights, medium);
                         padding-left: 2px;
+                    }
+                    &.margin-class{
+                        margin-top: 20px;
+                        @include mobile{
+                            margin-top: 0;
+                        }
                     }
 
                     a {
@@ -338,6 +343,7 @@
                 font-weight: map-get($font-weights, medium);
                 line-height: 24px;
                 gap: 5px;
+                margin-top: 10px;
 
                 // @include mobile {
                 //     display: none;

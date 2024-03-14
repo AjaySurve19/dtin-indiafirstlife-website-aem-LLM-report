@@ -530,6 +530,10 @@
                             font-size: rem(14px);
                             line-height: 16.24px;
                         }
+
+                        &.dsp-none {
+                            display: none !important;
+                        }
                     }
 
                     .plan-btn.transprent-btn {

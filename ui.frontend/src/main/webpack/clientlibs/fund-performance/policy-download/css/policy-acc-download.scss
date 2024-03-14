@@ -48,10 +48,10 @@
                     }
                 }
                 .dropdown_wrap {
-                    p{
+                    p{ text-align: left;
                         @include mobile{
-                            padding-right: 10px;
-                            text-align: left;
+                            padding-right: 12px;
+                           
                         }
                     }
                 }

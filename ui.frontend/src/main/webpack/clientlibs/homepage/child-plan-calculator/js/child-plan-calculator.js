@@ -65,6 +65,7 @@ chidPlanSections.forEach((section) => {
     const childPlanSteps = section.querySelectorAll(".child-plan-step");
 
     let currentPopupIndex = 0;
+
     const popups = Array.from(childPlanSteps);
 
     function showPopup(index) {
@@ -74,6 +75,7 @@ chidPlanSections.forEach((section) => {
     }
 
     function nextPopup() {
+        $('#previousBtn').removeClass('dsp-none');
         if (currentPopupIndex < popups.length - 1) {
             var input = popups[currentPopupIndex].querySelectorAll('input');
 
@@ -188,6 +190,10 @@ chidPlanSections.forEach((section) => {
 
                 callGetLeadCreationApi(access_token).then(function (res) {
                     console.log(res);
+
+                    let redirectionLink = $('.tab-container .tab-content .chosenBtn.active:visible').data('redirect');
+                    location.href = redirectionLink;
+
                 }).catch(function (error) {
                     console.log(error);
                 })
@@ -389,6 +395,9 @@ document.addEventListener("DOMContentLoaded", function () {
             // Display the corresponding popup based on index
             if (popups[index]) {
                 popups[index].style.display = "block";
+            }
+            if (index == 0) {
+                $('#previousBtn').addClass('dsp-none');
             }
         });
     });

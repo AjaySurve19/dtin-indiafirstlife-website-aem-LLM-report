@@ -178,6 +178,10 @@ const cliArray = [
   {name: 'childplancalculator', module:'homepage'},
   { name: 'learnosearchcmp', module: 'learnOverview' },
   {name: 'uploaddocuments', module:'trackapplication'},
+  {name: 'applicationprogress', module:'trackapplication'},
+
+
+
 
 ]
 

@@ -40,13 +40,14 @@ $(document).ready(function () {
             // console.log($(ele));
             $('#numberType .input_label').addClass('dsp-none');
             $(`.${$(ele).attr('value')}`).removeClass('dsp-none');
-            $(`.${$(this).attr('value')}`).next().find('input').val('')
+            $(`.${$(this).attr("value")}`).parent().find('input').val('');
         }
     })
 
     $('#numberType .dropdown_wrap ul li').on('click', function (e) {
         $('.label label').addClass('dsp-none');
         $(`.${$(this).attr('value')}`).removeClass('dsp-none');
+        $(`.${$(this).attr("value")}`).parent().find('input').val('')
     })
 
     $('.download-buttn').on('click', function (event) {
@@ -72,7 +73,7 @@ $(document).ready(function () {
                         document.querySelector('.iflloader-section').style.display = "none";
 
                     }
-                    document.querySelector('.popup-thankyou').style.display = 'block';
+                    document.querySelector('.popup-thankyou').style.display = 'none';
                     document.body.style.overflow = 'hidden';
                     $('.download-buttn').after(`<span class="error2-txt">${res?.eoorM}</span>`)
                 }
