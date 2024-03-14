@@ -115,12 +115,29 @@ $(document).ready(function () {
 
   if (window.matchMedia("(max-width: 767px)").matches) {
     $(".cards-describing-points .card-data-container .cmp-container").slick({
-      slidesToShow: 1.18,
+      slidesToShow: 3,
+      slidesToScroll: 1,
       infinite: false,
-      dots: true,
-      arrows: false,
-      fade: false,
-      focusOnSelect: true,
+      dots: false,
+      arrows: true,
+      responsive: [
+        {
+          breakpoint: 1024,
+          settings: {
+            slidesToShow: 3,
+            slidesToScroll: 1,
+
+          }
+        },
+        {
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 1.18,
+            arrows: false,
+            dots: true,
+            slidesToScroll: 1
+          }
+        }]
     });
   }
 });
