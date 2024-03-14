@@ -47,6 +47,7 @@ $(document).ready(function () {
     $('#numberType .dropdown_wrap ul li').on('click', function (e) {
         $('.label label').addClass('dsp-none');
         $(`.${$(this).attr('value')}`).removeClass('dsp-none');
+        $(`.${$(this).attr('value')}`).next().find('input').val('')
     })
 
     $('.download-buttn').on('click', function (event) {
