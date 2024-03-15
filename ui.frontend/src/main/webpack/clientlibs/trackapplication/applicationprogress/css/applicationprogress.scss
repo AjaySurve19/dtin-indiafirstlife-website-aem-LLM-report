@@ -45,9 +45,10 @@
         .header-wrapper {
             display: flex;
             border-bottom: 1px solid var(--Grays-Gray-100, #DEDCDD);
-            padding: 19px 0px;
+            padding: 19px 24px;
             justify-content: flex-end;
             gap: 91px;
+            width: 100%;
 
             @include mobile {
                 padding: 24px;
