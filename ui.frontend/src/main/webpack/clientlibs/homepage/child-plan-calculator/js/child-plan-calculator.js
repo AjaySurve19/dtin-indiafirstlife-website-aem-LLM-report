@@ -222,6 +222,7 @@ chidPlanSections.forEach((section) => {
             var formvaldation = isFormValid(form);
             if (formvaldation) {
                 nextPopup();
+                $('span.name').text(cookieObj.name)
             }
         });
 
