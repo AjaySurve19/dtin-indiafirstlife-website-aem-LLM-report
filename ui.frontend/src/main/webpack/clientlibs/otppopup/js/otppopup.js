@@ -113,6 +113,11 @@ function resendOtpClickEvent(){
   if(resendOtp){
     resendOtp.addEventListener('click', function (event) {
       event.preventDefault();
+      var otpInputs = document.querySelectorAll('.otp-inputs');
+    if (otpInputs.length > 0) {
+      otpInputs.forEach(function (eachOtpInput,index) {
+        eachOtpInput.value="";
+      })}
       callOtpTokenApi();
     })
   }  
