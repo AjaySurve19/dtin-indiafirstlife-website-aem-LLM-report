@@ -10,7 +10,7 @@ $(document).ready(function () {
             btn.addEventListener('click', function () {
                 thankYouPopup.style.display = "none";
                 document.querySelector(".pmjjby-banner-form #cal-inp").value = "";
-                document.querySelector(".pmjjby-banner-form .register-wrapper .register-input").value = "";
+                document.querySelector(".pmjjby-banner-form .register-wrapper input").value = "";
                 document.body.style.overflow = 'auto';
             })
         })
@@ -25,7 +25,7 @@ $(document).ready(function () {
                 document.body.style.overflow = 'auto'; // Enable scrolling
             }
             document.querySelector(".pmjjby-banner-form #cal-inp").value = "";
-            document.querySelector(".pmjjby-banner-form .register-wrapper .register-input").value = "";
+            document.querySelector(".pmjjby-banner-form .register-wrapper input").value = "";
         })
     }
     // Loop through each dropdown container
@@ -39,15 +39,19 @@ $(document).ready(function () {
         if ($(ele).text().trim() == $('#numberType .selectedText').text().trim()) {
             // console.log($(ele));
             $('#numberType .input_label').addClass('dsp-none');
-            $(`.${$(ele).attr('value')}`).removeClass('dsp-none');
-            $(`.${$(this).attr("value")}`).parent().find('input').val('');
         }
     })
 
     $('#numberType .dropdown_wrap ul li').on('click', function (e) {
         $('.label label').addClass('dsp-none');
         $(`.${$(this).attr('value')}`).removeClass('dsp-none');
-        $(`.${$(this).attr("value")}`).parent().find('input').val('')
+        let eleID = $(`.${$(this).attr('value')}`).attr('id');
+        $('.register-wrapper input').addClass('dsp-none');
+        $(`.register-wrapper #${eleID}`).removeClass('dsp-none');
+        $(`.register-wrapper #${eleID}`).val('');
+        $(`.register-wrapper .error-txt`).removeClass('d-block');
+        $(`.register-wrapper #${eleID}`).removeClass('error-active');
+        $(`.register-wrapper .error-txt`).html('');
     })
 
     $('.download-buttn').on('click', function (event) {
@@ -74,7 +78,16 @@ $(document).ready(function () {
 
                     }
                     document.querySelector('.popup-thankyou').style.display = 'none';
-                    $('.pmjjby-banner-subheading').after(`<span class="error2-txt">${res?.eoorM}</span>`);
+                    // Check if any error messages with class 'error2-txt' exist
+                    var existingErrorMessages = $('.error2-txt');
+
+                    if (existingErrorMessages.length > 1) {
+                        // If more than one error message exists, remove all except one
+                        existingErrorMessages.slice(1).remove();
+                    } else if (existingErrorMessages.length === 0) {
+                        // If no error messages exist, append the error message
+                        $('.pmjjby-banner-subheading').after(`<span class="error2-txt">${res?.eoorM}</span>`);
+                    }
                 }
             }).catch(function (error) {
                 console.error(error);
