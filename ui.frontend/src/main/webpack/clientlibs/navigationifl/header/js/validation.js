@@ -81,6 +81,7 @@ export var validationobj = {
     bankaccountNumber: bankaccountNumberValidation,
     numericValidation: numericValidation,
     coialphanumberic: coialphanumberic,
+    onlynumeric: onlynumeric,
     /* otpValidation: otpValidation */
 };
 
@@ -631,6 +632,38 @@ function coialphanumberic(event) {
         $(currentElement).find(".error-txt").addClass("d-block");
         $(currentElement).find(".error-txt").text("Please enter valid COI number");
         fvc.querySelector(".coi-input").classList.add("error-active");
+        fvc.classList.remove("valid");
+    }
+}
+
+function onlynumeric(event) {
+
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    // Remove non-numeric characters from the input value 
+    var numericValue = currentValue.replaceAll(/[^0-9]/g, '').replaceAll(/(\..*?)\..*/g, '$1');
+    event.currentTarget.value = numericValue;
+    var pattern = /^[0-9]{8,}$/;
+    if (currentValue !== "" && currentValue != undefined) {
+        if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter valid amount");
+            fvc.querySelector("input").classList.add("error-active");
+            fvc.classList.remove("valid");
+        } else {
+            $(currentElement).find(".error-txt").text("");
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.querySelector("input").classList.remove("error-active");
+            fvc.classList.add("valid");
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Please enter valid amount");
+        fvc.querySelector("input").classList.add("error-active");
         fvc.classList.remove("valid");
     }
 }

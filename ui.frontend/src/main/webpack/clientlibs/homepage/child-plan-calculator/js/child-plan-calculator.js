@@ -72,6 +72,11 @@ chidPlanSections.forEach((section) => {
         popups.forEach(
             (popup, i) => (popup.style.display = i === index ? "block" : "none")
         );
+        if (index == 0) {
+            $("#previousBtn").addClass('dsp-none');
+        } else {
+            $("#previousBtn").removeClass('dsp-none');
+        }
     }
 
     function nextPopup() {
@@ -222,6 +227,7 @@ chidPlanSections.forEach((section) => {
             var formvaldation = isFormValid(form);
             if (formvaldation) {
                 nextPopup();
+                $('span.name').text(cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName);
             }
         });
 
@@ -394,6 +400,8 @@ document.addEventListener("DOMContentLoaded", function () {
             });
             // Display the corresponding popup based on index
             if (popups[index]) {
+                popups[index].querySelectorAll('.child-plan-step')[0].style.display = 'block';
+                popups[index].querySelector('form').reset();
                 popups[index].style.display = "block";
             }
             if (index == 0) {
@@ -409,6 +417,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 // Hide the corresponding popup when close button is clicked
                 const popup = button.closest(".child-plan-calculator");
                 if (popup) {
+                    popup.querySelectorAll('.child-plan-step').forEach(function(step) {
+                        step.style.display = 'none';
+                    });                    
                     popup.style.display = "none";
                 }
             });
