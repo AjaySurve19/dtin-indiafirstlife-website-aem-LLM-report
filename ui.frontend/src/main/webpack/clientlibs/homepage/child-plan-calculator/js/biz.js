@@ -14,13 +14,17 @@ export function generateLeadCreationRequest() {
         commentVal = commentVal + ' ready to invest in a market linked plan'
     }
 
+    let fullName = cookieObj.yourName.split(" ");
+    let firstName = fullName[0].trim();
+    let lastName = fullName[1].trim();
+
     let leadCreationReqObj = {
         "source": "Website",
         "DOB": cookieObj.yourBDay,
         "emailid": cookieObj.email,
-        "firstname": cookieObj.yourName,
+        "firstname": firstName,
         "middlename": "",
-        "lastname": cookieObj.yourName,
+        "lastname": lastName,
         "mobileNumber": cookieObj.mobileNo,
         "income": cookieObj.income ? Number(cookieObj.income) : "",
         "gender": cookieObj.gender,
