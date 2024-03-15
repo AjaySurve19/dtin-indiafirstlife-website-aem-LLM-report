@@ -47,6 +47,7 @@
             }
 
             .cmp-teaser__description {
+                display: none;
                 @include mobile {
                     display: none;
                 }
@@ -667,6 +668,7 @@
             display: flex;
             justify-content: center;
             margin-top: 31px;
+            display: none;
         }
 
         .cmp-button {
