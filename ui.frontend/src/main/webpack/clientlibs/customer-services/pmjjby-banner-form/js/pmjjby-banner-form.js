@@ -78,7 +78,16 @@ $(document).ready(function () {
 
                     }
                     document.querySelector('.popup-thankyou').style.display = 'none';
-                    $('.pmjjby-banner-subheading').after(`<span class="error2-txt">${res?.eoorM}</span>`);
+                    // Check if any error messages with class 'error2-txt' exist
+                    var existingErrorMessages = $('.error2-txt');
+
+                    if (existingErrorMessages.length > 1) {
+                        // If more than one error message exists, remove all except one
+                        existingErrorMessages.slice(1).remove();
+                    } else if (existingErrorMessages.length === 0) {
+                        // If no error messages exist, append the error message
+                        $('.pmjjby-banner-subheading').after(`<span class="error2-txt">${res?.eoorM}</span>`);
+                    }
                 }
             }).catch(function (error) {
                 console.error(error);
