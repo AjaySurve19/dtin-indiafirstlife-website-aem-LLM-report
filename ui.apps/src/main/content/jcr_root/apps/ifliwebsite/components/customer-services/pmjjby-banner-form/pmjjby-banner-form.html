@@ -96,8 +96,8 @@
                     </div>
                 </div>
                 <div class="input_wrapper label">
-                    <label for="searchInput" class="input_label registerLabel">${properties.registerAcNoLabel}</label>
-                    <label for="searchInput" class="input_label colNumberLabel dsp-none">${properties.colNumNoLabel}</label>
+                    <label for="searchInput" class="input_label registerLabel" id="registerLabel">${properties.registerAcNoLabel}</label>
+                    <label for="searchInput" class="input_label colNumberLabel dsp-none" id="colNumberLabel">${properties.colNumNoLabel}</label>
                     <!-- <div class="input_wrap">
                         <input type="text" placeholder="Enter Number">
                     </div> -->
@@ -118,8 +118,10 @@
                         </div>
                     </div> */-->
                     <div class="register-wrapper">
-                        <input class="register-input" type="text" placeholder="Enter Number"
-                            data-validation="notEmpty" data-key="register">
+                        <input class="register-input numberType-inputs" type="text" placeholder="Enter Number"
+                            data-validation="numericValidation" maxlength="14" id="registerLabel">
+                        <input class="coi-input numberType-inputs dsp-none" type="text" placeholder="Enter Number"
+                            data-validation="coialphanumberic" maxlength="11" id="colNumberLabel">
                             <span class="error-txt"></span>
                             <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place">
                     </div>

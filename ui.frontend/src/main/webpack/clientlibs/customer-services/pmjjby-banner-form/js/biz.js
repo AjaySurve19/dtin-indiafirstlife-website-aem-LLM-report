@@ -21,7 +21,7 @@ export function generateSurrenderFormRequest() {
             "Start_Date": startDate,
             "dob": dobVal,
             "End_Date": endDate,
-            "COI_Num": !$('.colNumberLabel').hasClass('dsp-none') ? $('.register-input').val() : "",
+            "COI_Num": !$('.colNumberLabel').hasClass('dsp-none') ? $('.coi-input').val() : "",
             "Reg_Account_Number": !$('.registerLabel').hasClass('dsp-none') ? $('.register-input').val() : ""
         }
     };

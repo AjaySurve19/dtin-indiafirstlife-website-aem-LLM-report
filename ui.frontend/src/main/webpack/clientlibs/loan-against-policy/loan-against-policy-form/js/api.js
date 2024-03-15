@@ -70,8 +70,8 @@ export function callLoanAgainstPolicyApi(access_token) {
                     });
                     document.getElementById("policyStat").textContent = resp.responseJson.getPolicySummaryResponse[0].policyStatus;
                     // document.getElementById("policyIssueDate").textContent = resp.responseJson.getPolicySummaryResponse[0].policyStatus;
-                    document.getElementById("policyTerm").textContent = resp.responseJson.getPolicySummaryResponse[0].policyTerm;
-                    document.getElementById("policyPaymentTerm").textContent = resp.responseJson.getPolicySummaryResponse[0].premiumTerm;
+                    document.getElementById("policyTerm").textContent = resp.responseJson.getPolicySummaryResponse[0].policyTerm+"Yrs";
+                    document.getElementById("policyPaymentTerm").textContent = resp.responseJson.getPolicySummaryResponse[0].premiumTerm+"Yrs";
                     document.getElementById("eligibleLoanAmt").textContent = resp.responseJson.getPolicySummaryResponse[0].premiumDueAmount;
                     document.getElementById("requiredLoanAmt").textContent = resp.responseJson.getPolicySummaryResponse[0].premiumDueAmount;
 
