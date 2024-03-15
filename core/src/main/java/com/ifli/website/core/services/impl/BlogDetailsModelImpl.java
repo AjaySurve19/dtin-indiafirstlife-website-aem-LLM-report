@@ -41,26 +41,28 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 			resourceResolver = resourceResolverFactory.getServiceResourceResolver(map);
 			session = resourceResolver.adaptTo(Session.class);
 
+			Node expnode=resourceResolver.getResource(currentPage+"/"+JcrConstants.JCR_CONTENT).adaptTo(Node.class);
+			Map<String, Object> blogDetail = new HashMap<>();
 			QueryManager queryManager = session.getWorkspace().getQueryManager();
-			StringBuffer stringBuffer = new StringBuffer();
-			if(!currentPage.startsWith("/content/experience-fragments")){
-				stringBuffer.append("SELECT * FROM [nt:unstructured] AS s WHERE ISDESCENDANTNODE([" + currentPage.trim() + "/jcr:content/root/container/container]) and s.[fragmentVariationPath] IS NOT NULL");
-			}else {
-				stringBuffer.append("SELECT * FROM [cq:PageContent] AS s WHERE ISDESCENDANTNODE([" + currentPage.trim() +"])");
-			}
-			LOGGER.debug("Query of Blog Details {}",stringBuffer);
-			Query query = queryManager.createQuery(stringBuffer.toString(), Query.JCR_SQL2);
-			QueryResult queryResult = query.execute();
-			NodeIterator nodeIterator = queryResult.getNodes();
-			while (nodeIterator.hasNext()) {
-				Map<String, Object> blogDetail = new HashMap<>();
-				Node node = nodeIterator.nextNode();
-				Node expnode = null;
-				if(!currentPage.startsWith("/content/experience-fragments")){
-					expnode=resourceResolver.getResource(node.getProperty("fragmentVariationPath").getString()+"/"+JcrConstants.JCR_CONTENT).adaptTo(Node.class);
-				}else {
-					expnode=resourceResolver.getResource(node.getPath()).adaptTo(Node.class);
-				}
+//			StringBuffer stringBuffer = new StringBuffer();
+//			if(!currentPage.startsWith("/content/experience-fragments")){
+//				stringBuffer.append("SELECT * FROM [nt:unstructured] AS s WHERE ISDESCENDANTNODE([" + currentPage.trim() + "/jcr:content/root/container/container]) and s.[fragmentVariationPath] IS NOT NULL");
+//			}else {
+//				stringBuffer.append("SELECT * FROM [cq:PageContent] AS s WHERE ISDESCENDANTNODE([" + currentPage.trim() +"])");
+//			}
+//			LOGGER.debug("Query of Blog Details {}",stringBuffer);
+//			Query query = queryManager.createQuery(stringBuffer.toString(), Query.JCR_SQL2);
+//			QueryResult queryResult = query.execute();
+//			NodeIterator nodeIterator = queryResult.getNodes();
+//			while (nodeIterator.hasNext()) {
+//				Map<String, Object> blogDetail = new HashMap<>();
+//				Node node = nodeIterator.nextNode();
+//				Node expnode = null;
+//				if(!currentPage.startsWith("/content/experience-fragments")){
+//					expnode=resourceResolver.getResource(node.getProperty("fragmentVariationPath").getString()+"/"+JcrConstants.JCR_CONTENT).adaptTo(Node.class);
+//				}else {
+//					expnode=resourceResolver.getResource(node.getPath()).adaptTo(Node.class);
+//				}
 
 				PropertyIterator propertyIterator=expnode.getProperties();
 				while (propertyIterator.hasNext()) {
@@ -96,7 +98,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 								blogDetail.put("blogtags",tags);
 								StringBuffer viewcount=new StringBuffer();
 								viewcount.append("SELECT * FROM [nt:unstructured] AS s WHERE ISDESCENDANTNODE([/content/ifliwebsite/in/counts])");
-								viewcount.append("AND s.[pagePath]='"+node.getPath().replace("/jcr:content","")+"'");
+								viewcount.append("AND s.[pagePath]='"+expnode.getPath().replace("/jcr:content","")+"'");
 								Query viewquery = queryManager.createQuery(viewcount.toString(), Query.JCR_SQL2);
 								QueryResult viewqueryResult = viewquery.execute();
 								NodeIterator viewnodeIterator = viewqueryResult.getNodes();
@@ -113,7 +115,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				}
 				objectList.add(blogDetail);
 				mainMap.put("blogdetails", objectList);
-			}
+			//}
 		} catch (LoginException e) {
 			logger.error("LoginException"+e.getMessage());
 		} catch (InvalidQueryException e) {
@@ -183,19 +185,21 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				stringBuffer.append("order by s.[podcastdate] desc");
 			}
 			int queryLimit = 1;
-			LOGGER.debug("Query of Tab Name {}" + stringBuffer);
+			logger.debug("Query of Tab Name {}" + stringBuffer);
 			Query query = queryManager.createQuery(stringBuffer.toString(), Query.JCR_SQL2);
 			List<Object> otherpages=new ArrayList<>();
 			//query.setLimit(Long.parseLong(count));
 			QueryResult queryResult = query.execute();
 
-			NodeIterator nodeIterator = queryResult.getNodes();
+			NodeIterator nodeIterator = queryResult.getNodes();try{
 			while (nodeIterator.hasNext()) {
-				try{
+
 				Map<String, Object> blogDetail = new HashMap<>();
 				Node node = nodeIterator.nextNode();
+					logger.error("Blog Page Path" + node.getPath());
 				PropertyIterator propertyIterator = node.getProperties();
 				while (propertyIterator.hasNext()) {
+					logger.error("Property Iterator Blog Page Path");
 					Property property = propertyIterator.nextProperty();
 					if (!property.getName().contains("cq:")) {
 						if (!property.isMultiple()) {
@@ -213,12 +217,15 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 								if (tagname != null) {
 									TagManager tagManager = resourceResolver.adaptTo(TagManager.class);
 									for (int i = 0, n = tagname.length; i < n; i++) {
+										logger.error("Tags Name:"+tagname[i].toString());
 										Tag tag = tagManager.resolve(tagname[i].toString());
 										if (tag != null) {
+											logger.error("Tags Pages:");
 											tags.add(tag.getTitle());
 											tagspath.add(tagname[i].toString());
 											Node cftag = resourceResolver.getResource("/content/dam/ifliwebsite/in/en/content-fragment/tagging").adaptTo(Node.class);
 											if (cftag.hasNode(tag.getName())) {
+
 												ContentFragment cf = resourceResolver.getResource("/content/dam/ifliwebsite/in/en/content-fragment/tagging/" + tag.getName()).adaptTo(ContentFragment.class);
 												tagurl.add(cf.getElement("pagePath").getContent().toString());
 												blogDetail.put(tag.getTitle(), tagurl);
@@ -226,6 +233,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 										}
 									}
 								}
+								logger.error("Tags Data"+tagspath+tags);
 								blogDetail.put("textTag", tagspath);
 								blogDetail.put("blogtags", tags);
 							}
@@ -238,11 +246,13 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 							while (viewnodeIterator.hasNext()) {
 								Node viewnode = viewnodeIterator.nextNode();
 								if (viewnode.hasProperty("viewcount")) {
+									logger.error("Inside View Count");
 									blogDetail.put("viewcount", viewnode.getProperty("viewcount").getString());
 								}
 							}
 						}
 					}
+					logger.error("View Count pageurl");
 					blogDetail.put("pageurl", node.getParent().getPath());
 				}
 
@@ -275,7 +285,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 					if (Objects.nonNull(tagstype) && !tagstype.equals("") && tagstype.size() > 0 && tagstype.get(0) != "") {
 
 						List<String> pageListTags = tagstype;
-
+						logger.error("Page Tags");
 						if (blogDetail.containsKey("textTag")) {
 							Object value = blogDetail.get("textTag");
 							List<Object> textTagValues = (List<Object>) value;
@@ -305,19 +315,24 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 						}
 					}
 				}
+					logger.error("Blog ObjectList:"+objectList);
 				mainMap.put("details", objectList);
-			}catch(Exception e){
-					logger.error("While loop Exception"+e.getMessage().toString());
+
 			}
-			}
+			logger.error("Main map Details");
 			if(mainMap.get("details").size()!=0 && !Objects.equals(count,"") && (objectList.size()  < Integer.parseInt(count))){
+				LOGGER.error("Inside Main map");
 				int difference=Integer.parseInt(count)-objectList.size();
 				for(int i=0;i < difference;i++){
 					if(otherpages.size()!=0 && otherpages !=null){
 						objectList.add(otherpages.get(i));
 					}
 				}
+				LOGGER.error("Final ObjectList"+objectList);
 				mainMap.put("details", objectList);
+			}
+			}catch(Exception e){
+				logger.error("While loop Exception"+e.getMessage().toString());
 			}
 		} catch (LoginException e) {
 			logger.error("LoginException"+e.getMessage().toString());
@@ -325,6 +340,8 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 			logger.error("InvalidQueryException"+e.getMessage().toString());
 		} catch (RepositoryException e) {
 			logger.error("RepositoryException"+e.getMessage().toString());
+		} catch (Exception e) {
+			logger.error("Exception"+e.getMessage().toString());
 		}finally {
 			resourceResolver.close();
 			if(session.isLive()){
