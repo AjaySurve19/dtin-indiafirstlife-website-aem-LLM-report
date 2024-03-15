@@ -8,7 +8,6 @@
 
     .child-plan-calculator-container {
         background: rgba(34, 31, 32, .839);
-        // display: none;
         height: 100%;
         left: 0;
         opacity: 1;
@@ -16,7 +15,6 @@
         top: 0;
         width: 100%;
         z-index: 16;
-        // animation: slideIn 0.5s ease forwards;
 
         .chid-plan-main-content {
             position: relative;
@@ -54,7 +52,7 @@
                     font-weight: map-get($font-weights, medium);
                     line-height: 16.24px;
                     letter-spacing: -0.2px;
-                    padding-bottom: 24px;
+                    padding-bottom: 32px;
 
                     @include mobile {
                         padding-bottom: 16px;
@@ -103,10 +101,8 @@
                 .child-plan-step {
                     display: flex;
                     width: 100%;
-                    // max-width: 778px;
                     flex-direction: column;
                     align-items: flex-start;
-                    // gap: 24px;
 
                     .child-plan-content {
                         width: 100%;
@@ -118,6 +114,10 @@
                         flex: 1 0 0;
                         border-bottom: 1px solid var(--Grays-Black, #221F20);
                         padding-bottom: 24px;
+
+                        @include mobile {
+                            gap: 16px;
+                        }
 
                         .child-plan-heading {
                             color: var(--Brand-orange-Orange-900, #6C1F00);
@@ -136,11 +136,16 @@
                         .child-plan-text {
                             color: var(--Grays-Black, #221F20);
                             font-family: $gotham-pro;
-                            font-size: 14px;
-                            font-style: normal;
+                            font-size: rem(14px);
                             font-weight: map-get($font-weights, regular);
                             line-height: 19.6px;
                             letter-spacing: -0.2px;
+
+                            @include mobile {
+                                font-size: rem(14px);
+                                line-height: 16px;
+                                letter-spacing: -0.1px;
+                            }
                         }
                     }
 
@@ -175,7 +180,6 @@
                                 .input_wrap {
                                     position: relative;
                                     display: flex;
-                                    // padding: 10px 12px;
                                     align-items: center;
                                     gap: 8px;
                                     align-self: stretch;
@@ -229,7 +233,7 @@
                                 }
 
                                 .custom-radio {
-                                    display: flex;
+                                    display: inline-flex;
                                     padding: 10px 12px;
                                     flex-direction: row-reverse;
                                     justify-content: flex-end;
@@ -244,19 +248,14 @@
                                     font-weight: map-get($font-weights, medium);
                                     line-height: 16.24px;
                                     letter-spacing: -0.2px;
-
-                                    // .checkmark {
-                                    //     display: none;
-                                    // }
                                 }
 
                                 /* Custom radio button */
                                 .custom-radio {
                                     position: relative;
-                                    display: inline-block;
                                     padding-left: 44px;
-                                    // margin-right: 15px;
                                     cursor: pointer;
+                                    height: 44px;
                                 }
 
                                 .custom-radio input {
@@ -267,7 +266,7 @@
 
                                 .custom-radio .checkmark {
                                     position: absolute;
-                                    top: 6px;
+                                    top: 10px;
                                     left: 12px;
                                     height: 24px;
                                     width: 24px;
@@ -277,7 +276,6 @@
                                 }
 
                                 .custom-radio input:checked~.checkmark {
-                                    // border-radius: 100px;
                                     background: #F26522;
                                     border: none;
                                 }
@@ -405,7 +403,6 @@
                                         }
 
                                         .gender-text {
-                                            // color: #000;
                                             text-align: center;
                                             font-family: $gotham-pro;
                                             font-size: rem(12px);
@@ -541,10 +538,6 @@
                         border-radius: 100px;
                         border: 0.4px solid var(--Grays-Gray-600, #757172);
                         color: var(--Brand-Dark-Blue-Dark-Blue-1000, #1C2945);
-
-                        // @include mobile {
-                        //     display: none;
-                        // }
                     }
                 }
 
@@ -559,17 +552,5 @@
                 }
             }
         }
-    }
-}
-
-@keyframes slideIn {
-    0% {
-        opacity: 0;
-        transform: translateY(100%);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0);
     }
 }
