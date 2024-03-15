@@ -85,4 +85,11 @@
  <sly data-sly-test="${!pageProperties.orgschema}">
     <script type="application/ld+json">${inheritedPageProperties.orgschema @context="scriptComment"} </script>
  </sly> 
+
+  <sly data-sly-test="${pageProperties.webschema}">
+    <script type="application/ld+json">${pageProperties.webschema @context="scriptComment"} </script>
+ </sly>
+ <sly data-sly-test="${!pageProperties.webschema}">
+    <script type="application/ld+json">${inheritedPageProperties.webschema @context="scriptComment"} </script>
+ </sly> 
 <sly data-sly-resource="${'contexthub' @ resourceType='granite/contexthub/components/contexthub'}" />
