@@ -1,0 +1,7 @@
+{
+  "apiEndpoint":"https://uatgcpapi.indiafirstlife.com/website_data/oauth/token",
+  "siteNameIdentifier":"WebsiteToken",
+  "clientSecret":"YWIyOWE3YjMtZGFjYS00MmM3LWIyM2MtYjA5NmVmZmZhZjhl",
+  "apiKey":"WebsiteToken",
+  "clientID":"ff82fdc39d4a4a36a31683ab5f60aedf"
+}
