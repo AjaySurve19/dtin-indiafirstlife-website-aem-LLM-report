@@ -72,13 +72,13 @@ document.addEventListener('DOMContentLoaded', function () {
             },
             maxDate: currentDate,
         });
-        
+
         airDatepicker.init();
     });
 });
 
 // airdatepicker z index 17 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     var datePickerContainer = document.querySelector('.air-datepicker-global-container');
     if (datePickerContainer) {
         datePickerContainer.style.zIndex = '17';
@@ -125,10 +125,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 span.innerHTML = '';
             });
             // remove cross  icon 
-                document.querySelectorAll(".right-icon-place").forEach(function (icon) {
-                  
-                    icon.style.display = "none";
-                });
+            document.querySelectorAll(".right-icon-place").forEach(function (icon) {
+
+                icon.style.display = "none";
+            });
 
         });
     });
@@ -183,19 +183,42 @@ document.addEventListener('DOMContentLoaded', function () {
 
     crossImages.forEach(function (crossImg) {
         crossImg.addEventListener('click', function () {
-            var applicationSections = document.querySelectorAll('.application-main-section');
-            applicationSections.forEach(function (section) {
-                section.style.display = 'none';
-            });
+            var applicationSection = document.querySelector('.application-none');
+            applicationSection.style.display = 'none';
         });
     });
 });
 
 
-document.addEventListener('DOMContentLoaded', function () {
-    var applicationSection = document.querySelector('.application-main-section');
 
-    applicationSection.addEventListener('click', function () {
-        this.style.display = 'none';
+//application tracker btn functionality
+document.addEventListener('DOMContentLoaded', function () {
+    var applicationTracker = document.querySelector('.menu_sec .logo-href');
+    var applicationSection = document.querySelector('.application-none');
+
+    applicationTracker.addEventListener('click', function () {
+
+        applicationSection.style.display = 'block';
+
     });
 });
+
+// on click of body pupup will close
+
+document.addEventListener('DOMContentLoaded', function () {
+    var applicationSection = document.querySelector('.application-main-section');
+    var app = document.querySelector('.application-none');
+
+    applicationSection.addEventListener('click', function (e) {
+        // Check if the clicked element or any of its ancestors contain the 'application-progress' class
+        if (e.target.closest('.application-progress')) {
+            // If the 'application-progress' class is found, do nothing
+            return;
+        }
+
+        // Hide the application section if it does not contain the 'application-progress' class
+        app.style.display = 'none';
+    });
+});
+
+
