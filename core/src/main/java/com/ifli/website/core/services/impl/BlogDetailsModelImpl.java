@@ -185,13 +185,15 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				stringBuffer.append("order by s.[podcastdate] desc");
 			}
 			int queryLimit = 1;
-			logger.debug("Query of Tab Name {}" + stringBuffer);
+			logger.error("Query of Tab Name {}" + stringBuffer);
 			Query query = queryManager.createQuery(stringBuffer.toString(), Query.JCR_SQL2);
 			List<Object> otherpages=new ArrayList<>();
 			//query.setLimit(Long.parseLong(count));
 			QueryResult queryResult = query.execute();
 
-			NodeIterator nodeIterator = queryResult.getNodes();try{
+			NodeIterator nodeIterator = queryResult.getNodes();
+			logger.error("Query of Tab Name Size {}" + nodeIterator.getSize());
+			try{
 			while (nodeIterator.hasNext()) {
 
 				Map<String, Object> blogDetail = new HashMap<>();
@@ -240,6 +242,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 							StringBuffer viewcount = new StringBuffer();
 							viewcount.append("SELECT * FROM [nt:unstructured] AS s WHERE ISDESCENDANTNODE([/content/ifliwebsite/in/counts])");
 							viewcount.append("AND s.[pagePath]='" + node.getPath().replace("/jcr:content", "") + "'");
+							logger.error("Query of viewcount{}" + viewcount);
 							Query viewquery = queryManager.createQuery(viewcount.toString(), Query.JCR_SQL2);
 							QueryResult viewqueryResult = viewquery.execute();
 							NodeIterator viewnodeIterator = viewqueryResult.getNodes();
