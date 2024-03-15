@@ -74,8 +74,7 @@ $(document).ready(function () {
 
                     }
                     document.querySelector('.popup-thankyou').style.display = 'none';
-                    document.body.style.overflow = 'hidden';
-                    $('.download-buttn').after(`<span class="error2-txt">${res?.eoorM}</span>`)
+                    $('.pmjjby-banner-subheading').after(`<span class="error2-txt">${res?.eoorM}</span>`);
                 }
             }).catch(function (error) {
                 console.error(error);
