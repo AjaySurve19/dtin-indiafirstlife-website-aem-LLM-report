@@ -204,10 +204,16 @@
                                 <items jcr:primaryType="nt:unstructured">
                                     <orgschema
                                         jcr:primaryType="nt:unstructured"
-                                        jcr:title="Website Schema"
+                                        jcr:title="Organisation Schema"
                                         sling:resourceType="granite/ui/components/foundation/form/textarea"
                                         fieldLabel="orgschema"
                                         name="./orgschema"/>
+                                    <webschema
+                                        jcr:primaryType="nt:unstructured"
+                                        jcr:title="Website Schema"
+                                        sling:resourceType="granite/ui/components/foundation/form/textarea"
+                                        fieldLabel="webschema"
+                                        name="./webschema"/>
                                 </items>
                             </column>
                         </items>
