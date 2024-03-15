@@ -426,3 +426,21 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+// // Function to refresh data
+
+// document.addEventListener("DOMContentLoaded", function() {
+//     function refreshData() {
+//         console.log("Refreshing data...");
+//     }
+//     var continueButton = document.getElementById("continueBtn");
+//     if (continueButton) { // Check if the button exists
+//         continueButton.addEventListener("click", function() {
+//             refreshData();
+//         });
+//     } else {
+//         console.error("Button with ID 'continueBtn' not found.");
+//     }
+// });
+
+// // Function to refresh data end

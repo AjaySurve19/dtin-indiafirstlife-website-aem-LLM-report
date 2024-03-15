@@ -365,7 +365,7 @@
                                             <pragphtext
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldLabel="child pragraph text"
+                                                fieldLabel="child pragraph texts"
                                                 name="./pragphtext"/>
                                             <gendertext
                                                 jcr:primaryType="nt:unstructured"
