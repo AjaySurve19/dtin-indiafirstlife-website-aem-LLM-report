@@ -72,6 +72,11 @@ chidPlanSections.forEach((section) => {
         popups.forEach(
             (popup, i) => (popup.style.display = i === index ? "block" : "none")
         );
+        if (index == 0) {
+            $("#previousBtn").addClass('dsp-none');
+        } else {
+            $("#previousBtn").removeClass('dsp-none');
+        }
     }
 
     function nextPopup() {
@@ -222,7 +227,7 @@ chidPlanSections.forEach((section) => {
             var formvaldation = isFormValid(form);
             if (formvaldation) {
                 nextPopup();
-                $('span.name').text(cookieObj.name)
+                $('span.name').text(cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName);
             }
         });
 

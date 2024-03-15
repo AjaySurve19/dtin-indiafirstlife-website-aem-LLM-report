@@ -186,7 +186,7 @@
             </div>
             <div class="child-plan-step popup6">
                 <div class="child-plan-content">
-                    <h6 class="child-plan-heading">${properties.cldplanhead}</h6>
+                    <h6 class="child-plan-heading">${properties.cldplanhead @context='html'}</h6>
                     <p class="child-plan-text">${properties.pgtexts}</p>
                 </div>
                 <form action="/" class="child-plan-form">
@@ -194,8 +194,7 @@
                         <div class="child-plan-form-wrapper" data-sly-test="${properties.amountlb}">
                             <label for="yourchild" class="namelabel">${properties.amountlb}</label>
                             <div class="input_wrap">
-                                <input type="text" class="child-plan-input " placeholder="${properties.inputplace}"
-                                    maxlength="15" data-validation="notEmpty" data-key="numericValidation"
+                                <input type="text" class="child-plan-input " placeholder="${properties.inputplace}" data-validation="onlynumeric"
                                     name="income">
                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                     alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
@@ -208,7 +207,7 @@
             </div>
             <div class="child-plan-step popup7">
                 <div class="child-plan-content">
-                    <h6 class="child-plan-heading">${properties.cldplanhd}</h6>
+                    <h6 class="child-plan-heading">${properties.cldplanhd @context='html'}</h6>
                     <p class="child-plan-text">${properties.prtexts}</p>
                 </div>
                 <form action="/" class="child-plan-form">
@@ -230,7 +229,7 @@
                                 <label for="yourchild" class="namelabel">${properties.yurnamelbl}</label>
                                 <div class="input_wrap">
                                     <input type="text" class="child-plan-input "
-                                        placeholder="${properties.yinputplchdr}" data-validation="notEmpty"
+                                        placeholder="${properties.yinputplchdr}" data-validation="emailaddressValidation"
                                         data-key="emailaddressValidation" name="email">
                                     <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                         alt="right-icon-placeholder"
