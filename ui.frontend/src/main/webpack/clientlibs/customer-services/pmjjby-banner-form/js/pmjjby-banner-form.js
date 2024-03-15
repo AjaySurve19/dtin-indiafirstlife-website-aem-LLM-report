@@ -64,6 +64,7 @@ $(document).ready(function () {
                 // console.log(res);
                 if (res.code == 200 && res.message.toLowerCase() == "success") {
                     const base64String = res.byteStream; // Assuming x.byteStream contains the Base64 string representing the PDF data
+                    $('.error2-txt').remove();
                     if (document.querySelector('.iflloader-section') != "") {
                         document.querySelector('.iflloader-section').style.display = "none";
 
