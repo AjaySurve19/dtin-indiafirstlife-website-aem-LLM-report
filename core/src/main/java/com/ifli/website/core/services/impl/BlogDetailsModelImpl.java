@@ -331,8 +331,10 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 						objectList.add(otherpages.get(i));
 					}
 				}
+				if(Objects.nonNull(objectList)){
 				LOGGER.error("Final ObjectList"+objectList);
 				mainMap.put("details", objectList);
+				}
 			}
 			}catch(Exception e){
 				logger.error("While loop Exception"+e.getMessage().toString());
