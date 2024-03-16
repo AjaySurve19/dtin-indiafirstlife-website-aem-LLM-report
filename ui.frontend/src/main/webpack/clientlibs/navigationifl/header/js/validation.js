@@ -646,7 +646,7 @@ function onlynumeric(event) {
     // Remove non-numeric characters from the input value 
     var numericValue = currentValue.replaceAll(/[^0-9]/g, '').replaceAll(/(\..*?)\..*/g, '$1');
     event.currentTarget.value = numericValue;
-    var pattern = /^[0-9]{8,}$/;
+    var pattern = /^[0-9]$/;
     if (currentValue !== "" && currentValue != undefined) {
         if (!pattern.test(currentValue)) {
             $(currentElement).find(".error-txt").addClass("d-block");
