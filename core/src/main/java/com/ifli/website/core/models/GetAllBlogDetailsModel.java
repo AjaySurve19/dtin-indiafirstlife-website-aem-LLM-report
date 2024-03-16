@@ -1,6 +1,7 @@
 package com.ifli.website.core.models;
 
 import com.ifli.website.core.models.services.BlogDetailsModelService;
+import com.ifli.website.core.services.impl.BlogDetailsModelImpl;
 import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.api.resource.ResourceResolverFactory;
@@ -9,6 +10,8 @@ import org.apache.sling.models.annotations.DefaultInjectionStrategy;
 import org.apache.sling.models.annotations.Model;
 import org.apache.sling.models.annotations.injectorspecific.OSGiService;
 import org.apache.sling.models.annotations.injectorspecific.SlingObject;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.annotation.PostConstruct;
 import javax.inject.Inject;
@@ -17,6 +20,7 @@ import java.util.*;
 @Model(adaptables = SlingHttpServletRequest.class,defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
 public class GetAllBlogDetailsModel {
 
+	private static final Logger LOGGER = LoggerFactory.getLogger(GetAllBlogDetailsModel.class);
 	@OSGiService
 	BlogDetailsModelService blogDetailsModelService;
 	@Inject
@@ -61,15 +65,21 @@ public class GetAllBlogDetailsModel {
 
 	@PostConstruct
 	protected void init(){
+		try{
 		boolean specificpath=Boolean.parseBoolean(this.specificpath);
 		boolean blogpage=Boolean.parseBoolean(this.blogpage);
 
 		List<String> tagList=new ArrayList<>();
-		if(!tags[0].isEmpty()){
+		if(Objects.nonNull(tags)){
+			if(!tags[0].isEmpty()){
 
-			tagList=new ArrayList<>(Arrays.asList(this.tags));
+				tagList=new ArrayList<>(Arrays.asList(this.tags));
+			}
 		}
-		dataMap=blogDetailsModelService.getListBlogDetails(identifier,tagList,count,basepagepath,specificpath,pagepath,blogpage,pagetags,blogpagepath,resResolverFactory);;
+		dataMap=blogDetailsModelService.getListBlogDetails(identifier,tagList,count,basepagepath,specificpath,pagepath,blogpage,pagetags,blogpagepath,resResolverFactory);
+		} catch (Exception e) {
+			LOGGER.error("Get all Blogs Deatils error: {}"+e.getMessage());
+		}
 	}
 
 	public Map<String, List<Object>> getListBlogDetails() {
