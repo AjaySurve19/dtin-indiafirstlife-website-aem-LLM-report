@@ -72,13 +72,13 @@ public class GetAllBlogDetailsModel {
 		List<String> tagList=new ArrayList<>();
 		if(Objects.nonNull(tags)){
 			if(!tags[0].isEmpty()){
-
+				LOGGER.info("Tag List"+this.tags);
 				tagList=new ArrayList<>(Arrays.asList(this.tags));
 			}
 		}
 		dataMap=blogDetailsModelService.getListBlogDetails(identifier,tagList,count,basepagepath,specificpath,pagepath,blogpage,pagetags,blogpagepath,resResolverFactory);
 		} catch (Exception e) {
-			LOGGER.error("Get all Blogs Deatils error: {}"+e.getMessage());
+			LOGGER.info("Get all Blogs Deatils error: {}"+e.getMessage());
 			dataMap = new HashMap<>();
 		}
 	}
