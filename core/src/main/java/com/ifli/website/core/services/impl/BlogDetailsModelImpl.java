@@ -323,17 +323,19 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 
 			}
 			logger.error("Main map Details");
-			if(mainMap.get("details").size()!=0 && !Objects.equals(count,"") && (objectList.size()  < Integer.parseInt(count))){
-				LOGGER.error("Inside Main map");
-				int difference=Integer.parseInt(count)-objectList.size();
-				for(int i=0;i < difference;i++){
-					if(otherpages.size()!=0 && otherpages !=null){
-						objectList.add(otherpages.get(i));
+			if(Objects.nonNull(mainMap)){
+				if(mainMap.get("details").size()!=0 && !Objects.equals(count,"") && (objectList.size()  < Integer.parseInt(count))){
+					LOGGER.error("Inside Main map");
+					int difference=Integer.parseInt(count)-objectList.size();
+					for(int i=0;i < difference;i++){
+						if(otherpages.size()!=0 && otherpages !=null){
+							objectList.add(otherpages.get(i));
+						}
 					}
-				}
-				if(Objects.nonNull(objectList)){
-				LOGGER.error("Final ObjectList"+objectList);
-				mainMap.put("details", objectList);
+					if(Objects.nonNull(objectList)){
+					LOGGER.error("Final ObjectList"+objectList);
+					mainMap.put("details", objectList);
+					}
 				}
 			}
 			}catch(Exception e){
