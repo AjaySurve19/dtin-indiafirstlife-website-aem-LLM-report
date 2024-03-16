@@ -8,10 +8,14 @@
         gap: 24px;
 
         @include mobile {
-            display: unset;
+            display: block;
         }
 
         .trackyourlife {
+            width: 100%;
+            @include mobile() {
+                padding: 24px 0;
+            }
 
             .left-track-section {
                 max-width: 520px;
@@ -290,6 +294,7 @@
         }
 
         .tracklifeimg {
+            width: 100%;
             @include mobile {
                 display: none;
             }
