@@ -199,6 +199,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				Map<String, Object> blogDetail = new HashMap<>();
 				Node node = nodeIterator.nextNode();
 					logger.error("Blog Page Path" + node.getPath());
+				if(Objects.nonNull(node)){
 				PropertyIterator propertyIterator = node.getProperties();
 				while (propertyIterator.hasNext()) {
 					logger.error("Property Iterator Blog Page Path");
@@ -257,7 +258,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 					}
 					logger.error("View Count pageurl");
 					blogDetail.put("pageurl", node.getParent().getPath());
-				}
+				}}
 
 				if (Objects.nonNull(pagetags) && !pagetags.equals("") && pagetags.size() != 0) {
 
