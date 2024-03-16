@@ -79,6 +79,7 @@ public class GetAllBlogDetailsModel {
 		dataMap=blogDetailsModelService.getListBlogDetails(identifier,tagList,count,basepagepath,specificpath,pagepath,blogpage,pagetags,blogpagepath,resResolverFactory);
 		} catch (Exception e) {
 			LOGGER.error("Get all Blogs Deatils error: {}"+e.getMessage());
+			dataMap = new HashMap<>();
 		}
 	}
 
