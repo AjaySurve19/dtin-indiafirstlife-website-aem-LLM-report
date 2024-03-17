@@ -1,8 +1,8 @@
 <sly data-sly-use.model="${'com.ifli.website.core.models.KnowledgeCenterModel'}">
-    <div class="knowledgecenter-main">
+    <div class="knowledgecenter-main" itemscope  itemtype="https://schema.org/ItemList">
         <div class="knowledgecenter-heading">
             <div class="kldc-lhs">
-                <p class="kldc-title">${model.text}</p>
+                <p class="kldc-title" itemprop="name">${model.text}</p>
             </div>
             <div class="kldc-rhs">
                 <div class="kldc-type">
@@ -20,6 +20,7 @@
                 </a>
             </div>
         </div>
+        <link itemprop="itemListOrder" href="https://schema.org/ItemListOrderDescending" />
         <div class="klc-body-main">
            <!--/* On basis of dailog properties and not individual page */-->
             <sly
@@ -36,7 +37,7 @@
                                 specificpath=card.checkbox,pagepath='',pagetags=''}">
                                         <sly data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
                                             <div class="kldc-card">
-                                                <a href="${dataListitem.pageurl @ extension='html'}">
+                                                <a href="${dataListitem.pageurl @ extension='html'}" >
                                                     <div class="kldc-card-head">
                                                         <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
                                                             alt="blog-one">
@@ -47,7 +48,7 @@
                                                                 <p class="chip-text">${tags}</p>
                                                             </sly>
                                                         </div>
-                                                        <p class="kldc-card-title"> ${dataListitem.podcasttitle ||
+                                                        <p class="kldc-card-title" itemprop="itemListElement"> ${dataListitem.podcasttitle ||
                                                             dataListitem.blogtitle}</p>
                                                         <p class="views">${dataListitem.poddesc ||
                                                             dataListitem.authorName}
@@ -72,7 +73,7 @@
                                                     <sly
                                                         data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
                                                         <div class="kldc-card">
-                                                            <a href="${dataListitem.pageurl @ extension='html'}">
+                                                            <a href="${dataListitem.pageurl @ extension='html'}" >
                                                                 <div class="kldc-card-head">
                                                                     <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
                                                                         alt="blog-one">
@@ -84,7 +85,7 @@
                                                                             <p class="chip-text">${tags}</p>
                                                                         </sly>
                                                                     </div>
-                                                                    <p class="kldc-card-title">
+                                                                    <p class="kldc-card-title" itemprop="itemListElement">
                                                                         ${dataListitem.podcasttitle
                                                                         ||
                                                                         dataListitem.blogtitle}</p>
@@ -135,7 +136,7 @@
                                                     <p class="chip-text">${tags}</p>
                                                 </sly>
                                             </div>
-                                            <p class="kldc-card-title"> ${dataListitem.podcasttitle
+                                            <p class="kldc-card-title" itemprop="itemListElement"> ${dataListitem.podcasttitle
                                                 ||
                                                 dataListitem.blogtitle}</p>
                                             <p class="views">${dataListitem.poddesc ||
@@ -155,6 +156,7 @@
                 </div>
             </sly>
         </div>
+        
     </div>
 </sly>
 

@@ -92,4 +92,7 @@
  <sly data-sly-test="${!pageProperties.webschema}">
     <script type="application/ld+json">${inheritedPageProperties.webschema @context="scriptComment"} </script>
  </sly> 
+ <sly data-sly-test="${pageProperties.categoryschema}">
+    <script type="application/ld+json">${pageProperties.categoryschema @context="scriptComment"} </script>
+ </sly>
 <sly data-sly-resource="${'contexthub' @ resourceType='granite/contexthub/components/contexthub'}" />
