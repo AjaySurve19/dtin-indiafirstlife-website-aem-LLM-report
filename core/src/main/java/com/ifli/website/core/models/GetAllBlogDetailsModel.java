@@ -71,7 +71,15 @@ public class GetAllBlogDetailsModel {
 
 		List<String> tagList=new ArrayList<>();
 		if(Objects.nonNull(tags)){
-			if(!tags[0].isEmpty()){
+
+			boolean isEmpty = true;
+			for (String tag : tags) {
+				if (!tag.isEmpty()) {
+					isEmpty = false;
+					break;
+				}
+			}
+			if(isEmpty==false){
 				LOGGER.info("Tag List"+this.tags);
 				tagList=new ArrayList<>(Arrays.asList(this.tags));
 			}
