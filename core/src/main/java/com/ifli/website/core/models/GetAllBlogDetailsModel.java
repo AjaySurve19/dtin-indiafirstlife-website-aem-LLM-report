@@ -71,8 +71,6 @@ public class GetAllBlogDetailsModel {
 			LOGGER.info(" Inside Get all Blogs Deatils Count{}:"+count);
 			LOGGER.info(" Inside Get all Blogs Deatils basepagepath{}:"+basepagepath);
 			LOGGER.info(" Inside Get all Blogs Deatils pagepath{}:"+pagepath);
-
-			LOGGER.info(" Inside Get all Blogs Deatils pagetags{}:"+pagetags);
 			boolean specificpaths=Boolean.parseBoolean(specificpath);
 			LOGGER.info(" Inside Get all Blogs Deatils specificpaths{}");
 		boolean blogpages=Boolean.parseBoolean(blogpage);
@@ -80,7 +78,7 @@ public class GetAllBlogDetailsModel {
 		List<String> tagList=new ArrayList<>();
 			LOGGER.info(" Inside Get all Blogs Deatils Taglist{}");
 		if(Objects.nonNull(tags)){
-
+			LOGGER.info(" tags {}");
 			boolean isEmpty = true;
 			for (String tag : tags) {
 				if (!tag.isEmpty()) {
@@ -96,7 +94,8 @@ public class GetAllBlogDetailsModel {
 			LOGGER.info(" Inside Get all getListBlogDetails{}");
 		dataMap=blogDetailsModelService.getListBlogDetails(identifier,tagList,count,basepagepath,specificpaths,pagepath,blogpages,pagetags,blogpagepath,resResolverFactory);
 		} catch (Exception e) {
-			LOGGER.info("Get all Blogs Deatils error: {}"+e.getStackTrace());
+			LOGGER.info("Get all Blogs Deatils error: {}"+e.getMessage());
+			e.printStackTrace();
 			dataMap = new HashMap<>();
 		}
 	}
