@@ -34,7 +34,7 @@
                                     <sly data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier=(card.identifier ? card.identifier : ((card.blogtext=='Blogs' ? 'Blogs' : (card.blogtext=='Podcasts' ? 'podcast' : 'Blogs')))),
                                 tags=card.cat_type,count=(card.count ? card.count : '3'),
                                 basepagepath=(card.basepagepath ? card.basepagepath : ((card.blogtext=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center/blog' : (card.blogtext=='Podcasts' ? '/content/ifliwebsite/in/en/podcast' : '/content/ifliwebsite/in/en/knowledge-center/blog')))),
-                                specificpath=card.checkbox,pagepath='',pagetags=''}">
+                                specificpath=card.checkbox,pagepath='',pagetags='',blogpage='false'}">
                                         <sly data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
                                             <div class="kldc-card">
                                                 <a href="${dataListitem.pageurl @ extension='html'}" >
@@ -77,7 +77,7 @@
                                                 <sly data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier=(card.identifier ? card.identifier : ((card.blogtext=='Blogs' ? 'Blogs' : (card.blogtext=='Podcasts' ? 'podcast' : '')))),
                                 tags=card.cat_type,count=(card.count ? card.count : '3'),
                                 basepagepath=(card.basepagepath ? card.basepagepath : ((card.blogtext=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center/blog' : (card.blogtext=='Podcasts' ? '/content/ifliwebsite/in/en/podcast' : '')))),
-                                specificpath=card.checkbox,pagepath=specificpath.pagepath,pagetags='',blogpage=''}">
+                                specificpath=card.checkbox,pagepath=specificpath.pagepath,pagetags='',blogpage='false'}">
                                                     <sly
                                                         data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
                                                         <div class="kldc-card">
