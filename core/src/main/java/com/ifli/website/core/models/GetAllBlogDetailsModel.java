@@ -66,10 +66,19 @@ public class GetAllBlogDetailsModel {
 	@PostConstruct
 	protected void init(){
 		try{
-		boolean specificpath=Boolean.parseBoolean(this.specificpath);
-		boolean blogpage=Boolean.parseBoolean(this.blogpage);
+			LOGGER.info(" Inside Get all Blogs Deatils {}");
+			LOGGER.info(" Inside Get all Blogs Deatils Identifier{}:"+identifier);
+			LOGGER.info(" Inside Get all Blogs Deatils Count{}:"+count);
+			LOGGER.info(" Inside Get all Blogs Deatils basepagepath{}:"+basepagepath);
+			LOGGER.info(" Inside Get all Blogs Deatils pagepath{}:"+pagepath);
 
+			LOGGER.info(" Inside Get all Blogs Deatils pagetags{}:"+pagetags);
+			boolean specificpaths=Boolean.parseBoolean(specificpath);
+			LOGGER.info(" Inside Get all Blogs Deatils specificpaths{}");
+		boolean blogpages=Boolean.parseBoolean(blogpage);
+			LOGGER.info(" Inside Get all Blogs Deatils blogpages{}");
 		List<String> tagList=new ArrayList<>();
+			LOGGER.info(" Inside Get all Blogs Deatils Taglist{}");
 		if(Objects.nonNull(tags)){
 
 			boolean isEmpty = true;
@@ -84,7 +93,8 @@ public class GetAllBlogDetailsModel {
 				tagList=new ArrayList<>(Arrays.asList(this.tags));
 			}
 		}
-		dataMap=blogDetailsModelService.getListBlogDetails(identifier,tagList,count,basepagepath,specificpath,pagepath,blogpage,pagetags,blogpagepath,resResolverFactory);
+			LOGGER.info(" Inside Get all getListBlogDetails{}");
+		dataMap=blogDetailsModelService.getListBlogDetails(identifier,tagList,count,basepagepath,specificpaths,pagepath,blogpages,pagetags,blogpagepath,resResolverFactory);
 		} catch (Exception e) {
 			LOGGER.info("Get all Blogs Deatils error: {}"+e);
 			dataMap = new HashMap<>();
