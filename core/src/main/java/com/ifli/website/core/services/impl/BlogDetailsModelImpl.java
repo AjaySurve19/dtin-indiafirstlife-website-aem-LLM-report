@@ -120,6 +120,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 		Map<String, List<Object>> mainMap=new LinkedHashMap<>();
 		ResourceResolver resourceResolver=null;
 		Session session=null;
+		logger.info(" Inside Get all getListBlogDetails Impl{}");
 		try {
 
 			List<Object> objectList = new ArrayList<>();
@@ -131,7 +132,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 
 			QueryManager queryManager = session.getWorkspace().getQueryManager();
 			StringBuffer stringBuffer = new StringBuffer();
-
+			logger.info(" Inside Get all getListBlogDetails stringBuffer{}");
 			if(specificpath==true){
 				stringBuffer.append("SELECT * FROM [cq:PageContent] AS s WHERE ISDESCENDANTNODE([" + pagepath.trim()+"])");
 			}else {
@@ -145,18 +146,22 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 					stringBuffer.append("SELECT * FROM  [dam:Asset] AS s WHERE ISDESCENDANTNODE([" + basepagepath.trim()+"])");
 				}
 			}
+			logger.info(" Inside Get all getListBlogDetails stringBuffer{}"+stringBuffer);
 			if(blogpage==true){
 				stringBuffer.append("AND NOT s.[jcr:path] Like '"+blogpagepath+"/"+ JcrConstants.JCR_CONTENT+"'");
 			}
-
+			logger.info(" Inside Get all getListBlogDetails stringBuffer{}"+stringBuffer);
 			if(!identifier.trim().equals("videos")){
+				logger.info(" Inside Get all getListBlogDetails Page Tags{}");
 				if (Objects.nonNull(pagetags) && !pagetags.equals("") && pagetags.size() > 0){
+					logger.info(" Inside Get all getListBlogDetails Page Tags{}");
 					stringBuffer.append("and (");
 					for (int i=0;i<pagetags.size();i++) {
 						stringBuffer.append("s.[cat_type]='" + pagetags.get(i)+ "'");
 						stringBuffer.append(i==(pagetags.size()-1) ? ") " : " or ");
 					}
 				}
+				logger.info(" Inside Get all getListBlogDetails Page Tags{}");
 				if (Objects.nonNull(tagstype) && !tagstype.equals("") && tagstype.size() > 0 && tagstype.get(0) !=""){
 					stringBuffer.append("and (");
 					for (int i=0;i<tagstype.size();i++) {
@@ -171,6 +176,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 			} else if(identifier.trim().equalsIgnoreCase("podcast")) {
 				stringBuffer.append("order by s.[podcastdate] desc");
 			}
+			logger.info(" Inside Get all getListBlogDetails Sort Query{}"+stringBuffer);
 			int queryLimit = 1;
 			logger.info("Query of Tab Name {}" + stringBuffer);
 			Query query = queryManager.createQuery(stringBuffer.toString(), Query.JCR_SQL2);
