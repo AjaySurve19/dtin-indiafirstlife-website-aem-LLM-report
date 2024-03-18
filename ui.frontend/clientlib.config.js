@@ -179,7 +179,7 @@ const cliArray = [
   { name: 'learnosearchcmp', module: 'learnOverview' },
   {name: 'uploaddocuments', module:'trackapplication'},
   {name: 'applicationprogress', module:'trackapplication'},
-
+  {name: 'quickpaycomponent', module:'quickpaycomponent'},
 
 
 
