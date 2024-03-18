@@ -285,7 +285,7 @@
                                             line-height: 24px;
                                             // border-radius: 16px 16px 0px 0px;
                                             background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                                            border-right: 1px solid;
+                                            // border-right: 1px solid;
                                             padding: 24px 16px;
 
                                             @include mobile {
@@ -301,11 +301,20 @@
                                         // align-items: center;
                                         // gap: 8px;
                                         // align-self: stretch;
-                                        border-bottom: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                                        border-right: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                                        border-left: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                        // border-bottom: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                        // border-right: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                        // border-left: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
                                         background: var(--Grays-White, #FFF);
                                         
+                                        th {
+                                            border: 1px solid;
+                                            &:first-child {
+                                                border-top-left-radius: 25px;
+                                            }
+                                            &:last-child {
+                                                border-top-right-radius: 25px;
+                                            }
+                                        }
 
                                         td {
                                             // display: flex;
@@ -320,7 +329,7 @@
                                             font-size: rem(16px);
                                             font-weight: map-get($font-weights, regular);
                                             line-height: 24px;
-                                            border-right: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                            border: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
                                             vertical-align: middle;
 
                                             @include mobile {
@@ -330,7 +339,7 @@
                                     }
 
                                     tr:last-child {
-                                        border-radius: 0px 0px 16px 16px;
+                                        // border-radius: 0px 0px 16px 16px;
 
                                         // td:nth-last-child(-n + 2) {
                                         //     font-size: rem(16px);
