@@ -214,6 +214,12 @@
                                         sling:resourceType="granite/ui/components/foundation/form/textarea"
                                         fieldLabel="webschema"
                                         name="./webschema"/>
+                                    <categoryschema
+                                        jcr:primaryType="nt:unstructured"
+                                        jcr:title="FinancialProduct  / Category Page Schema"
+                                        sling:resourceType="granite/ui/components/foundation/form/textarea"
+                                        fieldLabel="FinancialProduct  / Category Page Schema"
+                                        name="./categoryschema"/>
                                 </items>
                             </column>
                         </items>

@@ -17,6 +17,7 @@ function sendOtpButtonClickEvent() {
   if (sendOtpButton)
     sendOtpButton.addEventListener("click", function (event) {
       event.preventDefault();
+      document.querySelector(".surrender-otp-popup #otpfirstfield").focus();
       callOtpTokenApi();
     });
 }
@@ -46,11 +47,22 @@ function closeOtpPopup() {
   }*/
   document.querySelector(".thnku-popup .close-pop").addEventListener('click', function (event) {
     //clearOtpPopup();
-    otpPopup.style.display = 'none';
+    if (otpPopup.style.display = "block") { 
+      otpPopup.style.display = 'none';
+    }
+    if (document.querySelector(".otppopup .thnku-popup").style.display == "block") {
+      document.querySelector(".otppopup .thnku-popup").style.display = 'none';
+    }
     document.body.style.overflow = 'auto';
     clearDownloadSurrenderForm();
   })
 
+  document.addEventListener('click', function (event) {
+    if (!document.querySelector(".thnku-popup .Succes-popup").contains(event.target)) {
+      // Close the popup or perform any action you want
+      document.querySelector('.thnku-popup').style.display = "none"; // Assuming 'show' class makes the popup visible
+    }
+  });
   document.querySelector(".surrender-otp-popup .close-pop").addEventListener('click', function (event) {
       //clearOtpPopup();
       document.querySelector(".download-surrender-form .thnku-popup").style.display = 'none';
@@ -163,9 +175,9 @@ function clearDownloadSurrenderForm(){
       if (eachInput.classList.contains("error-active")) {
         eachInput.classList.remove('error-active');
       }
-      if (eachInput.closest('.input_wrapper').querySelector('.error-txt') && (eachInput.closest('.input_wrapper').querySelector('.error-txt')).innerText != '') {
-        (eachInput.closest('.input_wrapper').querySelector('.error-txt')).innerText = '';
-      }
+      // if (eachInput.closest('.input_wrapper').querySelector('.error-txt') && (eachInput.closest('.input_wrapper').querySelector('.error-txt')).innerText != '') {
+      //   (eachInput.closest('.input_wrapper').querySelector('.error-txt')).innerText = '';
+      // }
     });
   }
 

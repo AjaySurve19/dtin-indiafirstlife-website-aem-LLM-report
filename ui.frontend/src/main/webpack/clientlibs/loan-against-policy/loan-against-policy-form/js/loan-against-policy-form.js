@@ -1,6 +1,6 @@
 import { isFormValid,isOtpFormValid} from '../../../navigationifl/header/js/validation'
 import {callTokenizationLoanAgainstPolicyApi,websiteotp} from './api'
-import {callValidateOtpApi} from  "../../../otppopup/js/api.js"
+import {callValidateOtpApi} from  "./api"
 
 document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();

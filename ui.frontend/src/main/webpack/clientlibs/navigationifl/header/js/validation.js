@@ -81,6 +81,7 @@ export var validationobj = {
     bankaccountNumber: bankaccountNumberValidation,
     numericValidation: numericValidation,
     coialphanumberic: coialphanumberic,
+    onlynumeric: onlynumeric,
     /* otpValidation: otpValidation */
 };
 
@@ -631,6 +632,40 @@ function coialphanumberic(event) {
         $(currentElement).find(".error-txt").addClass("d-block");
         $(currentElement).find(".error-txt").text("Please enter valid COI number");
         fvc.querySelector(".coi-input").classList.add("error-active");
+        fvc.classList.remove("valid");
+    }
+}
+
+function onlynumeric(event) {
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    // Remove non-numeric characters from the input value 
+    var numericValue = currentValue.replaceAll(/[^0-9]/g, '');
+    event.currentTarget.value = numericValue;
+
+    // Define the pattern to match only numeric characters
+    var pattern = /^[0-9]+$/;
+
+    if (currentValue !== "" && currentValue !== undefined) {
+        // Check if the input value matches the numeric pattern
+        if (!pattern.test(currentValue)) {
+            // Display error message and mark input as invalid
+            $(currentElement).find(".error-txt").addClass("d-block").text("Please enter a valid amount");
+            fvc.querySelector("input").classList.add("error-active");
+            fvc.classList.remove("valid");
+        } else {
+            // Hide error message and mark input as valid
+            $(currentElement).find(".error-txt").removeClass("d-block").text("");
+            fvc.querySelector("input").classList.remove("error-active");
+            fvc.classList.add("valid");
+        }
+    } else {
+        // Display error message if input is empty and mark input as invalid
+        $(currentElement).find(".error-txt").addClass("d-block").text("Please enter a valid amount");
+        fvc.querySelector("input").classList.add("error-active");
         fvc.classList.remove("valid");
     }
 }
