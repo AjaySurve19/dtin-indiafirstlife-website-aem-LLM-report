@@ -73,29 +73,34 @@ public class GetAllBlogDetailsModel {
 			LOGGER.info(" Inside Get all Blogs Deatils pagepath{}:"+pagepath);
 			boolean specificpaths=Boolean.parseBoolean(specificpath);
 			LOGGER.info(" Inside Get all Blogs Deatils specificpaths{}");
-		boolean blogpages=Boolean.parseBoolean(blogpage);
+			boolean blogpages=Boolean.parseBoolean(blogpage);
 			LOGGER.info(" Inside Get all Blogs Deatils blogpages{}");
-		List<String> tagList=new ArrayList<>();
+			List<String> tagList=new ArrayList<>();
 			LOGGER.info(" Inside Get all Blogs Deatils Taglist{}");
-		if(Objects.nonNull(tags)){
-			LOGGER.info(" tags {}");
-			boolean isEmpty = true;
-			for (String tag : tags) {
-				if (!tag.isEmpty()) {
-					isEmpty = false;
-					break;
+			if(Objects.nonNull(tags)){
+				LOGGER.info(" tags {}");
+				boolean isEmpty = true;
+				for (String tag : tags) {
+					if (!tag.isEmpty()) {
+						isEmpty = false;
+						break;
+					}
+				}
+				if(isEmpty==false){
+					LOGGER.info("Tag List"+this.tags);
+					tagList=new ArrayList<>(Arrays.asList(this.tags));
 				}
 			}
-			if(isEmpty==false){
-				LOGGER.info("Tag List"+this.tags);
-				tagList=new ArrayList<>(Arrays.asList(this.tags));
+			LOGGER.info(" Inside Get all Page Tags{}");
+			List<String> pageList=new ArrayList<>();
+			if (pagetags != null && !pagetags.isEmpty()) {
+				LOGGER.info(" Inside Get all Page Tags{}"+pagetags);
+				pageList=pagetags;
 			}
-		}
 			LOGGER.info(" Inside Get all getListBlogDetails{}");
-		dataMap=blogDetailsModelService.getListBlogDetails(identifier,tagList,count,basepagepath,specificpaths,pagepath,blogpages,pagetags,blogpagepath,resResolverFactory);
+			dataMap=blogDetailsModelService.getListBlogDetails(identifier,tagList,count,basepagepath,specificpaths,pagepath,blogpages,pageList,blogpagepath,resResolverFactory);
 		} catch (Exception e) {
-			LOGGER.info("Get all Blogs Deatils error: {}"+e.getMessage());
-			e.printStackTrace();
+			LOGGER.info("Get all Blogs Deatils error: {}",e.getMessage());
 			dataMap = new HashMap<>();
 		}
 	}
