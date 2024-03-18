@@ -3,6 +3,6 @@
       "com.ifli.website.core.services.impl.BlogDetailsModelImpl"
     ],
     "org.apache.sling.commons.log.file":"logs/blogerror.log",
-    "org.apache.sling.commons.log.level":"error",
+    "org.apache.sling.commons.log.level":"ERROR",
     "org.apache.sling.commons.log.additiv":"false"
   }
