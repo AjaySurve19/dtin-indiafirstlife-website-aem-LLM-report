@@ -191,6 +191,27 @@
     .kldc-card-head {
       margin-bottom: 23px;
 
+      &[data-video-link] {
+        position: relative;
+
+        &::after {
+          content: url("/content/dam/ifliwebsite/icons/play-button.svg");
+          cursor: pointer;
+          display: block;
+          // height: 5pc;
+          left: 40%;
+          position: absolute;
+          top: 36%;
+          // width: 5pc;
+          transform: scale(0.7);
+          @include mobile{
+            left: 32%;
+            top: 22%;
+            transform: scale(0.5);
+          }
+        }
+      }
+
       @include laptop {
         margin-bottom: 16px;
       }
@@ -216,6 +237,7 @@
 
       }
     }
+
 
     .kldc-card-body {
       display: flex;
