@@ -153,20 +153,24 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 			logger.info(" Inside Get all getListBlogDetails stringBuffer{}"+stringBuffer);
 			if(!identifier.trim().equals("videos")){
 				logger.info(" Inside Get all getListBlogDetails Page Tags{}");
-				if (Objects.nonNull(pagetags) && !pagetags.equals("") && pagetags.size() > 0){
-					logger.info(" Inside Get all getListBlogDetails Page Tags{}");
-					stringBuffer.append("and (");
-					for (int i=0;i<pagetags.size();i++) {
-						stringBuffer.append("s.[cat_type]='" + pagetags.get(i)+ "'");
-						stringBuffer.append(i==(pagetags.size()-1) ? ") " : " or ");
+				if (Objects.nonNull(pagetags)){
+					if(!pagetags.equals("") && pagetags.size() > 0){
+						logger.info(" Inside Get all getListBlogDetails Page Tags{}");
+						stringBuffer.append("and (");
+						for (int i=0;i<pagetags.size();i++) {
+							stringBuffer.append("s.[cat_type]='" + pagetags.get(i)+ "'");
+							stringBuffer.append(i==(pagetags.size()-1) ? ") " : " or ");
+						}
 					}
 				}
 				logger.info(" Inside Get all getListBlogDetails Page Tags{}");
-				if (Objects.nonNull(tagstype) && !tagstype.equals("") && tagstype.size() > 0 && tagstype.get(0) !=""){
-					stringBuffer.append("and (");
-					for (int i=0;i<tagstype.size();i++) {
-						stringBuffer.append("s.[cat_type]='" + tagstype.get(i)+ "'");
-						stringBuffer.append(i==(tagstype.size()-1) ? ") " : " or ");
+				if (Objects.nonNull(tagstype)){
+					if(!tagstype.equals("") && tagstype.size() > 0 && tagstype.get(0) !=""){
+						stringBuffer.append("and (");
+						for (int i=0;i<tagstype.size();i++) {
+							stringBuffer.append("s.[cat_type]='" + tagstype.get(i)+ "'");
+							stringBuffer.append(i==(tagstype.size()-1) ? ") " : " or ");
+						}
 					}
 				}
 			}
