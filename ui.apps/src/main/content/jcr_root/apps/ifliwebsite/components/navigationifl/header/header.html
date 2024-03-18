@@ -182,16 +182,18 @@
 <!--Static HTML -->
 
 <header class="header_desktop header_container">
-  <sly data-sly-list="${resource.children}">
-    <sly data-sly-test="${item.name == 'searchList'}">
-      <sly data-sly-list.listItem="${item.children}">
-        <input type="text" value="${listItem.resultCount}" />
-        <input type="text" value="${listItem.pageRootPaths}" />
-        <input type="text" value="${listItem.pdfRootPaths}" />
-        <input type="text" value="${listItem.cfRootPaths}" />
+  <div class="search_paths">
+    <sly data-sly-list="${resource.children}">
+      <sly data-sly-test="${item.name == 'searchPaths'}">
+        <sly data-sly-list.itemList="${item.children}">
+          <input type="text" value="${itemList.resultCount}" id="resultCount" hidden />
+          <input type="text" value="${itemList.pageRootPaths}" id="pageRootPaths" hidden />
+          <input type="text" value="${itemList.pdfRootPaths}" id="pdfRootPaths" hidden />
+          <input type="text" value="${itemList.cfRootPaths}" id="cfRootPaths" hidden />
+        </sly>
       </sly>
     </sly>
-  </sly>
+  </div>
   <div class="top_header_wrapper box-container">
     <div class="header-logo">
       <a href="${properties.logolink}" class="logo-href">
@@ -1227,7 +1229,7 @@
     </div>
     <div class="search_result_div-no_results dsp-none">
       <p class="no_results-heading">${properties.noResultTitle ? properties.noResultTitle : 'No results for Car
-        insurance'}</p>
+        insurance' @context='html'}</p>
       <p class="no_results-description">${properties.noResultDesc ? properties.noResultTitle : 'Check that your search
         query has been entered correctly or try another search.'}</p>
     </div>

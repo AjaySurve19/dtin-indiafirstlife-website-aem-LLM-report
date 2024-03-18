@@ -107,27 +107,32 @@ function closeDropdown(selectContainer) {
 document.addEventListener("DOMContentLoaded", function () {
 
   // Search Result logic
-  $('#header-search-evt').on('input', function () {
+  $('#header-search-evt').on('keyup', function () {
     var inputValue = $(this).val();
+
+    // Check if input value is at least 3 characters long and if result count exists
     if (inputValue.length >= 3) {
+      var count = $('#resultCount').val() || 6; // Default to 4 if result count is not provided
 
-      callGetSearchResultApi(inputValue).then(function (res) {
-        console.log(res);
+      callGetSearchResultApi(inputValue)
+        .then(function (res) {
+          let resultData = res?.searchResult || [];
+          let assetData = res?.assetResult || [];
 
-        let resultData = res?.searchResult;
-
-        if (resultData && resultData.length > 0) {
-          renderSearchResult(resultData, 5);
-          $('.search_result_div-no_results').addClass('dsp-none'); // Hide the "No Results" message
-        } else {
-          $('.search_result_div-no_results').removeClass('dsp-none'); // Show the "No Results" message
-        }
-
-      }).catch(function (error) {
-        console.error(error);
-      });
+          if (resultData.length > 0) {
+            renderSearchResult(resultData, count);
+            $('.search_result_div-no_results').addClass('dsp-none'); // Hide the "No Results" message
+          } else {
+            $('.search_result_div-default').addClass('dsp-none'); 
+            $('.search_result_div-no_results').removeClass('dsp-none'); // Show the "No Results" message
+            $('.search_result_div-no_results .no-result').html(inputValue);
+          }
+        })
+        .catch(function (error) {
+          console.error(error);
+        });
     }
-  })
+  });
   // Search Result logic
 
   const hoverItems = document.querySelectorAll('.hover-trigger');
