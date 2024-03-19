@@ -36,6 +36,10 @@
         }
     }
 
+    button#read-more-less {
+        display: none;  
+    }
+
     &__left {
         width: 42%;
 
@@ -820,6 +824,22 @@
 
                             @include laptop {
                                 max-height: 270px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .hompage-shaped-img{
+            .cmp-teaser {
+                .cmp-teaser__picture-wrap{
+                    .cmp-teaser__picture{
+                        display: flex;
+                        justify-content: flex-end;
+                        img{
+                            width: 93%;
+                            @include mobile{
+                                width: 100%;
                             }
                         }
                     }
