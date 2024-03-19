@@ -224,7 +224,7 @@ function chartdata(access_token, requestobj) {
   req['inception'] = inceptionflag;
   
   var requestJson = {
-    "requestJson": req,
+    "requestJson": { "data": aes.encrypt(secretKey, JSON.stringify(req)) },
     "headerJson": {
       "Authorization": "Bearer " + access_token
     }
@@ -240,7 +240,8 @@ function chartdata(access_token, requestobj) {
   //     { "EffectiveDate": '20230615', "UnitPrice": "29.55" },
   //     { "EffectiveDate": '20230618', "UnitPrice": "29.4"}
     // ]
-    var resp = resp.responseJson;
+    var resp = JSON.parse(aes.decrypt(secretKey, resp.responseJson.response));
+    resp = resp['fundList'];
     chartgenerate(resp,document.querySelector(".ifl-fund-performance .individualcard [data-fundname]").getAttribute("data-fundname"));
     // if (resp.statusCode == 200 && resp.responseJson.header.responseMessage == 'SUCCESS' && !resp.responseJson.errorMessage) {
     //   var response = resp.responseJson.response;
