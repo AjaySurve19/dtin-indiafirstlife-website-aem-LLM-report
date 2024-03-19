@@ -1,0 +1,167 @@
+@import "../../common/common-style/css/reset";
+@import "../../common/common-style/css/color";
+@import "../../common/common-style/css/fonts";
+@import "../../common/common-style/css/responsive";
+
+.quick-pay-main-container {
+  >.cmp-container {
+    display: flex;
+    padding: 32px 0px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    @include mobile{
+      // display: block;
+    }
+
+    .quick-pay-tabs {
+      >.cmp-tabs {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+
+        .cmp-tabs__tablist {
+          display: flex;
+          padding: 8px 16px 0px 0px;
+          align-items: flex-start;
+          align-self: stretch;
+
+          @include mobile {
+            // overflow-x: scroll;
+            // width: 100%;
+            // width: 430px;
+            flex-wrap: wrap;
+          }
+
+          .cmp-tabs__tab {
+            display: flex;
+            padding: 18px 16px 17px 16px;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px 8px 1px 1px;
+            background: var(--Grays-White, #FFF);
+            color: var(--Grays-Black, #221F20);
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-weight: map-get($font-weights, regular);
+            line-height: 20.72px;
+          }
+
+          .cmp-tabs__tab--active {
+            padding: 20px 16px;
+            border-radius: 8px 8px 1px 1px;
+            background: var(--Brand-orange-Orange-50, #FFEFE4);
+            font-weight: map-get($font-weights, medium);
+            border-bottom: 3px solid #F26E10;
+          }
+        }
+
+        .quick-pay-tab-container {
+          .cmp-container {
+            display: flex;
+            align-items: flex-start;
+            padding: 40px 0px;
+            gap: 24px;
+            align-self: stretch;
+
+            @include mobile {
+              padding: 24px 0px;
+              // display: block;
+            }
+
+            // &::before {
+            //   content: initial;
+            // }
+            // &::after {
+            //   content: initial;
+            // }
+
+            .quick-pay-card-teaser {
+              max-width: 628px;
+              width: 100%;
+              display: flex;
+              padding: 32px;
+              flex-direction: column;
+              align-items: flex-start;
+              gap: 8px;
+              flex: 1 0 0;
+              align-self: stretch;
+              border-radius: 24px;
+              border: 0.4px solid var(--Grays-Gray-300, #B3B0B1);
+              background: var(--Grays-White, #FFF);
+              height: 100%;
+
+              @include mobile {
+                max-width: 296px;
+                margin-right: 16px;
+                padding: 24px 16px;
+                // display: block;
+              }
+
+              .cmp-teaser {
+                display: flex;
+                flex-direction: column-reverse;
+                align-items: flex-start;
+                gap: 16px;
+
+                .cmp-teaser__content {
+                  .cmp-teaser__description {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 16px;
+                    align-self: stretch;
+                    color: var(--Grays-Gray-800, #4D4B4C);
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 19.6px;
+                    letter-spacing: -0.2px;
+
+                    u {
+                      color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                      line-height: 16.24px;
+                      letter-spacing: -0.2px;
+                      text-decoration-line: underline;
+                    }
+
+                    b {
+                      color: var(--Grays-Gray-800, #4D4B4C);
+                      font-weight: map-get($font-weights, medium);
+                      line-height: 16.24px;
+                    }
+                  }
+                }
+
+                .cmp-teaser__picture-wrap {
+                  display: flex;
+                  padding: 6px 1px;
+                  align-items: center;
+                  gap: 16px;
+                  align-self: stretch;
+
+                  .cmp-teaser__picture {
+                    img {
+                      width: 37.143px;
+                      height: 27.143px;
+                    }
+                  }
+
+                  .picture-rte {
+                    color: var(--Grays-Black, #221F20);
+                    font-family: $gotham-pro;
+                    font-size: rem(20px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 23.2px;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+  }
+}
