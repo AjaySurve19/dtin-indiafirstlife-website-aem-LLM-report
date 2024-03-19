@@ -295,7 +295,7 @@ $('.more-submenu_list_toggle_evt').on('click', function (e) {
 $('#header-search-evt').on('keyup', function () {
   if ($(this).val() != '') {
     $('.search_result_div-typing_state').removeClass('dsp-none');
-    $('.search_result_div-popular_searches_div').addClass('dsp-none');
+    // $('.search_result_div-popular_searches_div').addClass('dsp-none');
   } else {
     $('.search_result_div-typing_state').addClass('dsp-none');
     $('.search_result_div-popular_searches_div').removeClass('dsp-none');

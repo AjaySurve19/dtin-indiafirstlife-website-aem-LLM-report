@@ -1,17 +1,24 @@
 export function generateSearchResultRequest(searchText) {
+    var pageRootPathsArray = $('.pageRootPaths').map(function () {
+        return $(this).val().trim();
+    }).get();
+    var pdfRootPathsArray = $('.pdfRootPaths').map(function () {
+        return $(this).val().trim();
+    }).get();
+    var cfRootPathsArray = $('.cfRootPaths').map(function () {
+        return $(this).val().trim();
+    }).get();
 
-    let searchResultReqObj = {};
-    searchResultReqObj = {
+    let searchResultReqObj = {
         "data": {
             "requestJson": {
-                "pageRootPaths": ["/content/ifliwebsite/in/en"],
-                "pdfRootPaths": ["/content/dam/ifliwebsite"],
-                "cfRootPaths": [""],
+                "pageRootPaths": pageRootPathsArray,
+                "pdfRootPaths": pdfRootPathsArray,
+                "cfRootPaths": cfRootPathsArray,
                 "searchText": searchText
             }
         }
-    }
+    };
 
     return searchResultReqObj;
-
 }

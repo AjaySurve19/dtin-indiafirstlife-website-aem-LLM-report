@@ -187,10 +187,10 @@
     <sly data-sly-list="${resource.children}">
       <sly data-sly-test="${item.name == 'searchPaths'}">
         <sly data-sly-list.itemList="${item.children}">
-          <input type="text" value="${itemList.resultCount}" id="resultCount" hidden />
-          <input type="text" value="${itemList.pageRootPaths}" id="pageRootPaths" hidden />
-          <input type="text" value="${itemList.pdfRootPaths}" id="pdfRootPaths" hidden />
-          <input type="text" value="${itemList.cfRootPaths}" id="cfRootPaths" hidden />
+          <input type="text" value="${itemList.resultCount}" class="resultCount" hidden />
+          <input type="text" value="${itemList.pageRootPaths}" class="pageRootPaths" hidden />
+          <input type="text" value="${itemList.pdfRootPaths}" class="pdfRootPaths" hidden />
+          <input type="text" value="${itemList.cfRootPaths}" class="cfRootPaths" hidden />
         </sly>
       </sly>
     </sly>

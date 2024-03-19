@@ -1,11 +1,20 @@
 export function generateSearchResultRequest(searchText) {
 
-    let searchResultReqObj = {};
-    searchResultReqObj = {
+    var pageRootPathsArray = $('.pageRootPaths').map(function () {
+        return $(this).val().trim();
+    }).get();
+    var pdfRootPathsArray = $('.pdfRootPaths').map(function () {
+        return $(this).val().trim();
+    }).get();
+    var cfRootPathsArray = $('.cfRootPaths').map(function () {
+        return $(this).val().trim();
+    }).get();
+
+    let searchResultReqObj = {
         "data": {
             "requestJson": {
-                "pageRootPaths": ["/content/ifliwebsite/in/en"],
-                "pdfRootPaths": ["/content/dam/ifliwebsite"],
+                "pageRootPaths": pageRootPathsArray,
+                "pdfRootPaths": pdfRootPathsArray,
                 "cfRootPaths": [{
                     "productName": "",
                     "productImage": "productImage",
@@ -17,8 +26,8 @@ export function generateSearchResultRequest(searchText) {
                 "searchText": searchText
             }
         }
-    }
+    };
 
     return searchResultReqObj;
-
 }
+

@@ -12,17 +12,21 @@ export function renderSearchPageFn(resultData, assetData) {
 function generateResultHTML(data) {
     // Generate HTML for each data item
 
+    let blogTitle = data.blogtitle != '' ? data.blogtitle : data.title;
+    let featureImage = data.featuredImage;
+    let redirection = data.url;
+
     var blogHTML = '<div class="blogs_section-blog_wrapper">' +
-        '            <img src="/content/dam/ifliwebsite/search-result/blogs-banner.png" alt="banner">' +
+        '            <img src="' + featureImage + '" alt="banner">' +
         '            <div class="blog_wrapper-blog_details">' +
         '                <div class="blog_details-blog_detail_tab"><span>Investment</span></div>' +
-        '                <h3>Life Insurance Guide</h3>' +
+        '                <h3>' + blogTitle + '</h3>' +
         '                <div class="blog_details-blog_date_div">' +
         '                    <span>IndiaFirst Life</span>' +
         '                    <span> â€¢ 22 Aug 2023 </span>' +
         '                    <span> â€¢ 397 Views</span>' +
         '                </div>' +
-        '                <a href="#" class="blog_details-read_more">' +
+        '                <a href="' + redirection + '" class="blog_details-read_more">' +
         '                    <span>Read more</span>' +
         '                </a>' +
         '            </div>' +
