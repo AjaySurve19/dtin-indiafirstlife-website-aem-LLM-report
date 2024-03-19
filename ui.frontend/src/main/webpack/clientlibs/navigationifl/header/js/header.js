@@ -110,7 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var inputValue = $(this).next().val().trim();
     var resultPagePath = $('#resultPagePath').val().trim();
     if (inputValue) {
-      window.location.href = `${resultPagePath}.html?searchResult=${inputValue}`; // Redirect to the result page
+      window.location.href = `${resultPagePath}.html?result=${inputValue}`; // Redirect to the result page
     }
   })
 
@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var inputValue = $(this).val().trim();
       var resultPagePath = $('#resultPagePath').val().trim();
       if (inputValue) {
-        window.location.href = `${resultPagePath}.html?searchResult=${inputValue}`; // Redirect to the result page
+        window.location.href = `${resultPagePath}.html?result=${inputValue}`; // Redirect to the result page
       }
     } else {
       var inputValue = $(this).val().trim();
