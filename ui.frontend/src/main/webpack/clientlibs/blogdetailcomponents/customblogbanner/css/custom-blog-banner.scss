@@ -100,6 +100,8 @@
 
                     @include mobile {
                         gap: 0px;
+                        display: flex;
+                        flex-wrap: wrap;
                     }
 
                     .listofli {
@@ -111,6 +113,7 @@
 
                         @include mobile {
                             line-height: 20px;
+                            width: max-content;
                         }
                     }
 
