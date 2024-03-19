@@ -110,28 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
   $('#header-search-evt').on('keyup', function () {
     var inputValue = $(this).val();
 
-    // Check if input value is at least 3 characters long and if result count exists
-    if (inputValue.length >= 3) {
-      var count = $('#resultCount').val() || 6; // Default to 4 if result count is not provided
-
-      callGetSearchResultApi(inputValue)
-        .then(function (res) {
-          let resultData = res?.searchResult || [];
-          let assetData = res?.assetResult || [];
-
-          if (resultData.length > 0) {
-            renderSearchResult(resultData, count);
-            $('.search_result_div-no_results').addClass('dsp-none'); // Hide the "No Results" message
-          } else {
-            $('.search_result_div-default').addClass('dsp-none'); 
-            $('.search_result_div-no_results').removeClass('dsp-none'); // Show the "No Results" message
-            $('.search_result_div-no_results .no-result').html(inputValue);
-          }
-        })
-        .catch(function (error) {
-          console.error(error);
-        });
-    }
+    searchResultFn(inputValue);
   });
   // Search Result logic
 
@@ -396,6 +375,7 @@ function startDictation() {
       for (var i = 0; i < id.length; i++) {
         id[i].value = e.results[0][0].transcript;
         id[i].placeholder = originalPlaceholder;
+        searchResultFn(id[0].value);
       }
       //document.getElementById('transcript').value = e.results[0][0].transcript;
       $(".search_input_div-speak_evt").prev().removeClass("pulse-ring");
@@ -414,3 +394,28 @@ function startDictation() {
 $(".search_input_div-speak_evt").click(function () {
   startDictation();
 });
+
+function searchResultFn(inputValue) {
+  // Check if input value is at least 3 characters long and if result count exists
+  if (inputValue.length >= 3) {
+    var count = $('#resultCount').val() || 6; // Default to 4 if result count is not provided
+
+    callGetSearchResultApi(inputValue)
+      .then(function (res) {
+        let resultData = res?.searchResult || [];
+        let assetData = res?.assetResult || [];
+
+        if (resultData.length > 0 || assetData.length > 0) {
+          renderSearchResult(resultData, assetData, count);
+          $('.search_result_div-no_results').addClass('dsp-none'); // Hide the "No Results" message
+        } else {
+          $('.search_result_div-default').addClass('dsp-none');
+          $('.search_result_div-no_results').removeClass('dsp-none'); // Show the "No Results" message
+          $('.search_result_div-no_results .no-result').html(inputValue);
+        }
+      })
+      .catch(function (error) {
+        console.error(error);
+      });
+  }
+}
