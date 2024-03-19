@@ -9,6 +9,7 @@ import org.apache.sling.api.resource.ResourceResolverFactory;
 import org.apache.sling.models.annotations.Default;
 import org.apache.sling.models.annotations.DefaultInjectionStrategy;
 import org.apache.sling.models.annotations.Model;
+import org.apache.sling.models.annotations.Optional;
 import org.apache.sling.models.annotations.injectorspecific.OSGiService;
 import org.apache.sling.models.annotations.injectorspecific.SlingObject;
 import org.slf4j.Logger;
@@ -37,7 +38,7 @@ public class GetAllBlogDetailsModel {
 	private String[] tags;;
 
 	@Inject
-	@Default(values = "")
+	@Optional
 	private List<String>  pagetags;
 
 	@Inject
