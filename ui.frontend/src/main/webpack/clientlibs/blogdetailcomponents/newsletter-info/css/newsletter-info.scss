@@ -59,12 +59,12 @@
 
                         .input-btn-wrapper {
                             display: flex;
-                            gap: 16px;
+                            gap: 8px;
                             align-items: center;
 
                             @include mobile {
                                 flex-direction: column;
-                                gap: 16px;
+                                gap: 8px;
 
                             }
 
