@@ -183,6 +183,7 @@
 
 <header class="header_desktop header_container">
   <div class="search_paths">
+    <input type="text" value="${properties.resultPagePath}" id="resultPagePath" hidden />
     <sly data-sly-list="${resource.children}">
       <sly data-sly-test="${item.name == 'searchPaths'}">
         <sly data-sly-list.itemList="${item.children}">

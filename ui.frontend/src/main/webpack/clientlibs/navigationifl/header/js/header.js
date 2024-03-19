@@ -106,11 +106,26 @@ function closeDropdown(selectContainer) {
 // JavaScript for handling hover and showing dropdown menu
 document.addEventListener("DOMContentLoaded", function () {
 
-  // Search Result logic
-  $('#header-search-evt').on('keyup', function () {
-    var inputValue = $(this).val();
+  $('.search_input_div-icon').on('click', function (event) {
+    var inputValue = $(this).next().val().trim();
+    var resultPagePath = $('#resultPagePath').val().trim();
+    if (inputValue) {
+      window.location.href = `${resultPagePath}.html?searchResult=${inputValue}`; // Redirect to the result page
+    }
+  })
 
-    searchResultFn(inputValue);
+  // Search Result logic
+  $('#header-search-evt').on('keyup', function (event) {
+    if (event.key === 'Enter') {
+      var inputValue = $(this).val().trim();
+      var resultPagePath = $('#resultPagePath').val().trim();
+      if (inputValue) {
+        window.location.href = `${resultPagePath}.html?searchResult=${inputValue}`; // Redirect to the result page
+      }
+    } else {
+      var inputValue = $(this).val().trim();
+      searchResultFn(inputValue);
+    }
   });
   // Search Result logic
 
