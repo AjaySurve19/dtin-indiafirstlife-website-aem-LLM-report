@@ -826,6 +826,22 @@
                 }
             }
         }
+        .hompage-shaped-img{
+            .cmp-teaser {
+                .cmp-teaser__picture-wrap{
+                    .cmp-teaser__picture{
+                        display: flex;
+                        justify-content: flex-end;
+                        img{
+                            width: 93%;
+                            @include mobile{
+                                width: 100%;
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     &.customer-services-banner__main-container {
