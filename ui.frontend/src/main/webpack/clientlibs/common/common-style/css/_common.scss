@@ -392,3 +392,47 @@ sub{
         background: $kodama-white !important;
     }
 }
+
+.mask1 {
+    // image with picture tag
+    .custom-image-with-picture image{
+        .cmp-image__picture{
+            img{
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;  
+            }
+        }
+    
+    }
+
+    // teaser with picture tag
+    .teaser-with-picture-tag {
+        .cmp-teaser__picture-wrap{
+            .cmp-teaser__picture{
+                img{
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;  
+                }
+            }
+        }
+    }
+
+    // image tag
+    .image{
+        .cmp-image{
+            img{
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;  
+            }
+        }
+
+    }
+   
+
+  }
