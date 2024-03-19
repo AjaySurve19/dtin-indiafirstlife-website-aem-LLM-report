@@ -1,5 +1,5 @@
 import { callPodcastSearchAPI } from './api';
-import {podcastCardsHtmlTemplate } from './render'
+import { podcastCardsHtmlTemplate } from './render'
 
 document.addEventListener('DOMContentLoaded', function () {
     clearLocalStoragePodcastData();
@@ -8,12 +8,12 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 /* Load More Button Click Event */
-function loadMoreButtonClickEvent(){
+function loadMoreButtonClickEvent() {
     document.querySelector(".load-morebtn").addEventListener("click", function (e) {
         var hiddenCards = document.querySelectorAll('.card');
-        var cardsshow = parseInt(document.querySelector(".podcastload").value); 
+        var cardsshow = parseInt(document.querySelector(".podcastload").value);
         var currentcard = 1;
-    
+
         for (var i = 0; i < hiddenCards.length; i++) {
             if (hiddenCards[i].style.display === 'none') {
                 if (currentcard <= cardsshow) {
@@ -22,14 +22,14 @@ function loadMoreButtonClickEvent(){
                 currentcard++;
             }
         }
-    
+
         var total = 0;
         for (var j = 0; j < hiddenCards.length; j++) {
             if (hiddenCards[j].style.display !== 'none' || hiddenCards[j].style.display === '') {
                 total++;
             }
         }
-    
+
         if (total === hiddenCards.length) {
             document.querySelector(".load-morebtn").style.display = "none";
         }
@@ -43,9 +43,9 @@ function searchButtonClickEvent() {
     if (searchButton) {
         searchButton.addEventListener('click', function () {
             var podcastCardData = JSON.parse(localStorage.getItem('podcastData'));
-            if(podcastCardData != undefined && podcastCardData != "" && podcastCardData != null){
+            if (podcastCardData != undefined && podcastCardData != "" && podcastCardData != null) {
                 podcastCardsHtmlTemplate(podcastCardData);
-            }else{
+            } else {
                 callPodcastSearchAPI();
             }
             if (window.matchMedia("(max-width: 767px)").matches) {
@@ -66,9 +66,23 @@ function searchButtonClickEvent() {
 }
 
 /* Clear Local Storage podcastData*/
-function clearLocalStoragePodcastData(){
+function clearLocalStoragePodcastData() {
     var podcastCardData = JSON.parse(localStorage.getItem('podcastData'));
-    if(podcastCardData != undefined && podcastCardData != "" && podcastCardData != null){
+    if (podcastCardData != undefined && podcastCardData != "" && podcastCardData != null) {
         localStorage.removeItem('podcastData');
     }
 }
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    var inputField = document.querySelector(".learn-bannersearch-input");
+    var paragraphTag = document.querySelector(".cards_wrapper p");
+
+    inputField.addEventListener("keydown", function (event) {
+        if (event.key === "Backspace" && inputField.value === "") {
+            paragraphTag.innerHTML = "";
+        }
+    });
+});
+

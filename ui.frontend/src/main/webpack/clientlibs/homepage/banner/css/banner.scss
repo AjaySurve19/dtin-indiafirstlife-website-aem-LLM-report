@@ -35,6 +35,10 @@
             gap: 16px;
         }
     }
+    
+    button#read-more-less {
+        display: none;
+    }
 
     &__left {
         width: 42%;
