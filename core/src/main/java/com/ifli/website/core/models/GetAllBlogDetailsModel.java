@@ -70,14 +70,14 @@ public class GetAllBlogDetailsModel {
 			LOGGER.info(" Inside Get all Blogs Deatils Identifier{}:"+identifier);
 			LOGGER.info(" Inside Get all Blogs Deatils Count{}:"+count);
 			LOGGER.info(" Inside Get all Blogs Deatils basepagepath{}:"+basepagepath);
-			LOGGER.info(" Inside Get all Blogs Deatils pagepath{}:"+pagepath);
+			LOGGER.info(" Inside Get all Blogs Deatils pagepath{}:");
 			boolean specificpaths=Boolean.parseBoolean(specificpath);
 			LOGGER.info(" Inside Get all Blogs Deatils specificpaths{}");
 			boolean blogpages=Boolean.parseBoolean(blogpage);
 			LOGGER.info(" Inside Get all Blogs Deatils blogpages{}");
 			List<String> tagList=new ArrayList<>();
 			LOGGER.info(" Inside Get all Blogs Deatils Taglist{}");
-			if(Objects.nonNull(tags)){
+			/*if(Objects.nonNull(tags)){
 				LOGGER.info(" tags {}");
 				boolean isEmpty = true;
 				for (String tag : tags) {
@@ -90,7 +90,7 @@ public class GetAllBlogDetailsModel {
 					LOGGER.info("Tag List"+this.tags);
 					tagList=new ArrayList<>(Arrays.asList(this.tags));
 				}
-			}
+			}*/
 			LOGGER.info(" Inside Get all Page Tags{}");
 			List<String> pageList=new ArrayList<>();
 			if (pagetags != null && !pagetags.isEmpty()) {
