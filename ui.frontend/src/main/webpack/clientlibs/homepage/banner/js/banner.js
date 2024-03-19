@@ -41,4 +41,4 @@ readMoreElements.forEach(function(element) {
             e.target.textContent = document.querySelector(".prod-detl-banleft .cmp-button .cmp-button__text").innerHTML;
         }
     });
-});
+}); 

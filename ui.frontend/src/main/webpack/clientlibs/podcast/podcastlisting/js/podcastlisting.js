@@ -72,17 +72,3 @@ function clearLocalStoragePodcastData() {
         localStorage.removeItem('podcastData');
     }
 }
-
-
-
-document.addEventListener("DOMContentLoaded", function () {
-    var inputField = document.querySelector(".learn-bannersearch-input");
-    var paragraphTag = document.querySelector(".cards_wrapper p");
-
-    inputField.addEventListener("keydown", function (event) {
-        if (event.key === "Backspace" && inputField.value === "") {
-            paragraphTag.innerHTML = "";
-        }
-    });
-});
-
