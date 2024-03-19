@@ -1,5 +1,6 @@
 package com.ifli.website.core.models;
 
+import com.drew.lang.annotations.NotNull;
 import com.ifli.website.core.models.services.BlogDetailsModelService;
 import com.ifli.website.core.services.impl.BlogDetailsModelImpl;
 import org.apache.sling.api.SlingHttpServletRequest;
@@ -98,9 +99,15 @@ public class GetAllBlogDetailsModel {
 				pageList=pagetags;
 			}
 			LOGGER.info(" Inside Get all getListBlogDetails{}");
-			dataMap=blogDetailsModelService.getListBlogDetails(identifier,tagList,count,basepagepath,specificpaths,pagepath,blogpages,pageList,blogpagepath,resResolverFactory);
+			if(Objects.nonNull(blogDetailsModelService)){
+				dataMap=blogDetailsModelService.getListBlogDetails(identifier,tagList,count,basepagepath,specificpaths,pagepath,blogpages,pageList,blogpagepath,resResolverFactory);
+			}else{
+				LOGGER.info("Inside Objects.nonNull()");
+			}
 		} catch (Exception e) {
 			LOGGER.error("Get all Blogs Deatils error: {}",e);
+			LOGGER.info("ERROR" ,e.getMessage());
+			e.printStackTrace();
 			dataMap = new HashMap<>();
 		}
 	}
