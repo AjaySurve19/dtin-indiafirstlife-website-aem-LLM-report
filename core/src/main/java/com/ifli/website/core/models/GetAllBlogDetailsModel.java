@@ -100,7 +100,7 @@ public class GetAllBlogDetailsModel {
 			LOGGER.info(" Inside Get all getListBlogDetails{}");
 			dataMap=blogDetailsModelService.getListBlogDetails(identifier,tagList,count,basepagepath,specificpaths,pagepath,blogpages,pageList,blogpagepath,resResolverFactory);
 		} catch (Exception e) {
-			LOGGER.info("Get all Blogs Deatils error: {}",e.getMessage());
+			LOGGER.error("Get all Blogs Deatils error: {}",e);
 			dataMap = new HashMap<>();
 		}
 	}
