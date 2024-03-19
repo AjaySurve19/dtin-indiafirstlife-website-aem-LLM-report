@@ -380,13 +380,13 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				}
 			}
 		} catch (LoginException e) {
-			logger.error("LoginException"+e.getMessage().toString());
+			logger.error("LoginException"+e);
 		} catch (InvalidQueryException e) {
-			logger.error("InvalidQueryException"+e.getMessage().toString());
+			logger.error("InvalidQueryException"+e);
 		} catch (RepositoryException e) {
-			logger.error("RepositoryException"+e.getMessage().toString());
+			logger.error("RepositoryException"+e);
 		} catch (Exception e) {
-			logger.error("Exception"+e.getMessage().toString());
+			logger.error("Exception"+e);
 		}finally {
 			resourceResolver.close();
 			if(session.isLive()){
