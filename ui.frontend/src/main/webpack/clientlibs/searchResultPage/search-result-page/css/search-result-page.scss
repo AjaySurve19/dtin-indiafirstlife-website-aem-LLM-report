@@ -272,6 +272,7 @@
 
         .blogs_section-blog_wrapper {
             max-width: calc(33% - 12px);
+            width: 100%;
             @include tab {
                 display: flex;
                 flex-direction: row-reverse;
@@ -434,6 +435,7 @@
 
         .podcasts_section-podcast_wrapper {
             max-width: calc(33% - 12px);
+            width: 100%;
             @include tab {
                 display: flex;
                 max-width: 100%;
