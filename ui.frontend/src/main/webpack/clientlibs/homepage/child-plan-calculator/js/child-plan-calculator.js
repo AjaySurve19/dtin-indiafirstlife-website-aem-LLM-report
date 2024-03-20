@@ -197,7 +197,9 @@ chidPlanSections.forEach((section) => {
                     console.log(res);
 
                     let redirectionLink = $('.tab-container .tab-content .chosenBtn.active:visible').data('redirect');
-                    location.href = redirectionLink;
+                    if (redirectionLink != "" && redirectionLink !== undefined) {
+                        location.href = redirectionLink;
+                    }
 
                 }).catch(function (error) {
                     console.log(error);
@@ -222,7 +224,7 @@ chidPlanSections.forEach((section) => {
 
     if (continueBtn && previousBtn) {
         continueBtn.addEventListener("click", (e) => {
-            e.preventDefault();
+            e.stopPropagation();
             var form = $('.child-plan-form:visible');
             var formvaldation = isFormValid(form);
             if (formvaldation) {
@@ -232,7 +234,7 @@ chidPlanSections.forEach((section) => {
         });
 
         previousBtn.addEventListener("click", (e) => {
-            e.preventDefault();
+            e.stopPropagation();
             previousPopup();
         });
     }
@@ -417,9 +419,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 // Hide the corresponding popup when close button is clicked
                 const popup = button.closest(".child-plan-calculator");
                 if (popup) {
-                    popup.querySelectorAll('.child-plan-step').forEach(function(step) {
+                    popup.querySelectorAll('.child-plan-step').forEach(function (step) {
                         step.style.display = 'none';
-                    });                    
+                    });
                     popup.style.display = "none";
                 }
             });
