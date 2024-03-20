@@ -34,26 +34,36 @@
                 </form>
             </div>
             <div class="child-plan-step popup2">
-                <div class="child-plan-content">
-                    <h6 class="child-plan-heading">${properties.childplnheading @ context='html'}</h6>
-                    <p class="child-plan-text">${properties.pragtext}</p>
-                </div>
-                <form action="/" class="child-plan-form">
-                    <div class="child-plan-form-wrrp">
-                        <sly data-sly-list="${resource.children}">
-                            <sly data-sly-test="${item.name=='BecomeMultifield'}">
-                                <sly data-sly-list.category="${item.children}">
-                                    <div class="child-plan-form-wrapper" data-sly-test="${category.checkboxNm}">
-                                        <label class="custom-radio">${category.checkboxNm}
-                                            <input class="radio-btn" type="radio" name="becomeFuture" checked>
-                                            <span class="checkmark"></span>
-                                        </label>
+                <sly data-sly-list="${resource.children}">
+                    <sly data-sly-test="${item.name=='futureOptionMultifield'}">
+                        <sly data-sly-list.popup2="${item.children}">
+                            <div class="popup-wrapper">
+                                <div class="child-plan-content">
+                                    <h6 class="child-plan-heading">${popup2.childplnheading @ context='html'}</h6>
+                                    <p class="child-plan-text">${popup2.pragtext}</p>
+                                </div>
+                                <form action="/" class="child-plan-form">
+                                    <div class="child-plan-form-wrrp">
+                                        <sly data-sly-list="${popup2.children}">
+                                            <sly data-sly-test="${item.name=='BecomeMultifield'}">
+                                                <sly data-sly-list.category="${item.children}">
+                                                    <div class="child-plan-form-wrapper"
+                                                        data-sly-test="${category.checkboxNm}">
+                                                        <label class="custom-radio">${category.checkboxNm}
+                                                            <input class="radio-btn" type="radio" name="becomeFuture"
+                                                                checked>
+                                                            <span class="checkmark"></span>
+                                                        </label>
+                                                    </div>
+                                                </sly>
+                                            </sly>
+                                        </sly>
                                     </div>
-                                </sly>
-                            </sly>
+                                </form>
+                            </div>
                         </sly>
-                    </div>
-                </form>
+                    </sly>
+                </sly>
             </div>
             <div class="child-plan-step popup3">
                 <div class="child-plan-content">
@@ -123,126 +133,163 @@
                 </form>
             </div>
             <div class="child-plan-step popup5">
-                <div class="child-plan-content">
-                    <h6 class="child-plan-heading">${properties.childplanhd}</h6>
-                    <p class="child-plan-text">${properties.pgtext}</p>
-                </div>
-                <form action="/" class="child-plan-form ">
-                    <div class="child-plan-form-wrrp">
-                        <sly data-sly-list="${resource.children}">
-                            <sly data-sly-test="${item.name=='AnnuallyMultifield'}">
-                                <sly data-sly-list.category="${item.children}">
-                                    <div class="child-plan-form-wrapper" data-sly-test="${category.checkbxNM}">
-                                        <label class="custom-radio">${category.checkbxNM}
-                                            <input class="radio-btn" type="radio" name="annuallyEarn" checked>
-                                            <span class="checkmark"></span>
-                                        </label>
+                <sly data-sly-list="${resource.children}">
+                    <sly data-sly-test="${item.name=='AnnuallyIncomeMultifield'}">
+                        <sly data-sly-list.popup5="${item.children}">
+                            <div class="popup-wrapper">
+                                <div class="child-plan-content">
+                                    <h6 class="child-plan-heading">${popup5.childplanhd}</h6>
+                                    <p class="child-plan-text">${popup5.pgtext}</p>
+                                </div>
+                                <form action="/" class="child-plan-form ">
+                                    <div class="child-plan-form-wrrp">
+                                        <sly data-sly-list="${popup5.children}">
+                                            <sly data-sly-test="${item.name=='AnnuallyMultifield'}">
+                                                <sly data-sly-list.category="${item.children}">
+                                                    <div class="child-plan-form-wrapper"
+                                                        data-sly-test="${category.checkbxNM}">
+                                                        <label class="custom-radio">${category.checkbxNM}
+                                                            <input class="radio-btn" type="radio" name="annuallyEarn"
+                                                                checked>
+                                                            <span class="checkmark"></span>
+                                                        </label>
+                                                    </div>
+                                                </sly>
+                                            </sly>
+                                        </sly>
                                     </div>
-                                </sly>
-                            </sly>
+                                </form>
+                            </div>
                         </sly>
-                    </div>
-                </form>
+                    </sly>
+                </sly>
             </div>
             <div class="child-plan-step popup6">
-                <div class="child-plan-content">
-                    <h6 class="child-plan-heading">${properties.cldplanhead @context='html'}</h6>
-                    <p class="child-plan-text">${properties.pgtexts}</p>
-                </div>
-                <form action="/" class="child-plan-form">
-                    <div class="child-plan-form-wrrp">
-                        <div class="child-plan-form-wrapper" data-sly-test="${properties.amountlb}">
-                            <label for="yourchild" class="namelabel">${properties.amountlb}</label>
-                            <div class="input_wrap">
-                                <input type="text" class="child-plan-input " placeholder="${properties.inputplace}" data-validation="onlynumeric" pattern="\d*" data-key="numericValidation"
-                                    name="income">
-                                <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
-                                    alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
-                                <span class="error-txt"></span>
-                            </div>
-                        </div>
-
-                    </div>
-                </form>
-            </div>
-            <div class="child-plan-step popup7">
-                <div class="child-plan-content">
-                    <h6 class="child-plan-heading">${properties.cldplanhd @context='html'}</h6>
-                    <p class="child-plan-text">${properties.prtexts}</p>
-                </div>
-                <form action="/" class="child-plan-form">
-                    <div class="child-plan-form-wrrp">
-                        <div class="child-plan-varifd">
-                            <div class="child-plan-form-wrapper">
-                                <label for="yourchild" class="namelabel">${properties.chnamelbl}</label>
-                                <div class="input_wrap">
-                                    <input type="text" class="child-plan-input " data-validation="mobileNo"
-                                        data-key="MobileNo" placeholder="${properties.chinpplchdr}" maxlength="10"
-                                        name="mobileNo">
-                                    <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
-                                        alt="right-icon-placeholder"
-                                        class="right-icon-place cross-icon custom-close-btn">
-                                    <span class="error-txt"></span>
+                <sly data-sly-list="${resource.children}">
+                    <sly data-sly-test="${item.name=='savingFutureMultifield'}">
+                        <sly data-sly-list.popup6="${item.children}">
+                            <div class="popup-wrapper">
+                                <div class="child-plan-content">
+                                    <h6 class="child-plan-heading">${popup6.cldplanhead @context='html'}</h6>
+                                    <p class="child-plan-text">${popup6.pgtexts}</p>
                                 </div>
-                            </div>
-                            <div class="child-plan-form-wrapper">
-                                <label for="yourchild" class="namelabel">${properties.yurnamelbl}</label>
-                                <div class="input_wrap">
-                                    <input type="text" class="child-plan-input "
-                                        placeholder="${properties.yinputplchdr}" data-validation="emailaddressValidation"
-                                        data-key="emailaddressValidation" name="email">
-                                    <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
-                                        alt="right-icon-placeholder"
-                                        class="right-icon-place cross-icon custom-close-btn">
-                                    <span class="error-txt"></span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="tab-section">
-                            <div class="tab-container">
-                                <p class="tab-tittle">${properties.gndrnmtext}</p>
-                                <div class="tab-content option2">
-                                    <div class="tab custom-tab" id="maleCustomTab">
-                                        <img class="img-gray" src="/content/dam/ifliwebsite/icons/male-grey.svg"
-                                            alt="male">
-                                        <img class="img-white" src="/content/dam/ifliwebsite/icons/male-white.svg"
-                                            alt="male">
-                                        <p class="gender-text">Male</p>
-                                    </div>
-                                    <div class="tab custom-tab active" id="femaleCustomTab">
-                                        <img class="img-gray" src="/content/dam/ifliwebsite/icons/female-gery.svg"
-                                            alt="female">
-                                        <img class="img-white" src="/content/dam/ifliwebsite/icons/female-white.svg"
-                                            alt="female">
-                                        <p class="gender-text">Female</p>
-                                    </div>
-                                    <div class="tab custom-tab" id="otherCustomTab">
-                                        <img class="img-gray" src="/content/dam/ifliwebsite/icons/other-grey.svg"
-                                            alt="other">
-                                        <img class="img-white"
-                                            src="/content/dam/ifliwebsite/icons/transgender-white.svg" alt="other">
-                                        <p class="gender-text">Transgender</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <sly data-sly-list="${resource.children}">
-                                <sly data-sly-test="${item.name=='questionMultifield'}">
-                                    <sly data-sly-list.listItem="${item.children}">
-                                        <div class="tab-container">
-                                            <p class="tab-tittle">${listItem.ysnotext}</p>
-                                            <div class="tab-content">
-                                                <div class="chosenBtn active" id="maleBtn"
-                                                    data-redirect="${listItem.redirectYes}">Yes</div>
-                                                <div class="chosenBtn" id="femaleBtn"
-                                                    data-redirect="${listItem.redirectNo}">No</div>
+                                <form action="/" class="child-plan-form">
+                                    <div class="child-plan-form-wrrp">
+                                        <div class="child-plan-form-wrapper" data-sly-test="${popup6.amountlb}">
+                                            <label for="yourchild" class="namelabel">${popup6.amountlb}</label>
+                                            <div class="input_wrap">
+                                                <input type="text" class="child-plan-input "
+                                                    placeholder="${popup6.inputplace}" data-validation="onlynumeric"
+                                                    pattern="\d*" data-key="numericValidation" name="income">
+                                                <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
+                                                    alt="right-icon-placeholder"
+                                                    class="right-icon-place cross-icon custom-close-btn">
+                                                <span class="error-txt"></span>
                                             </div>
                                         </div>
-                                    </sly>
-                                </sly>
-                            </sly>
-                        </div>
-                    </div>
-                </form>
+
+                                    </div>
+                                </form>
+                            </div>
+                        </sly>
+                    </sly>
+                </sly>
+            </div>
+            <div class="child-plan-step popup7">
+                <sly data-sly-list="${resource.children}">
+                    <sly data-sly-test="${item.name=='futureDetailsMultifield'}">
+                        <sly data-sly-list.popup7="${item.children}">
+                            <div class="popup-wrapper">
+                                <div class="child-plan-content">
+                                    <h6 class="child-plan-heading">${popup7.cldplanhd @context='html'}</h6>
+                                    <p class="child-plan-text">${popup7.prtexts}</p>
+                                </div>
+                                <form action="/" class="child-plan-form">
+                                    <div class="child-plan-form-wrrp">
+                                        <div class="child-plan-varifd">
+                                            <div class="child-plan-form-wrapper">
+                                                <label for="yourchild" class="namelabel">${popup7.chnamelbl}</label>
+                                                <div class="input_wrap">
+                                                    <input type="text" class="child-plan-input "
+                                                        data-validation="mobileNo" data-key="MobileNo"
+                                                        placeholder="${popup7.chinpplchdr}" maxlength="10"
+                                                        name="mobileNo">
+                                                    <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
+                                                        alt="right-icon-placeholder"
+                                                        class="right-icon-place cross-icon custom-close-btn">
+                                                    <span class="error-txt"></span>
+                                                </div>
+                                            </div>
+                                            <div class="child-plan-form-wrapper">
+                                                <label for="yourchild"
+                                                    class="namelabel">${popup7.yurnamelbl}</label>
+                                                <div class="input_wrap">
+                                                    <input type="text" class="child-plan-input "
+                                                        placeholder="${popup7.yinputplchdr}"
+                                                        data-validation="emailaddressValidation"
+                                                        data-key="emailaddressValidation" name="email">
+                                                    <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
+                                                        alt="right-icon-placeholder"
+                                                        class="right-icon-place cross-icon custom-close-btn">
+                                                    <span class="error-txt"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="tab-section">
+                                            <div class="tab-container">
+                                                <p class="tab-tittle">${popup7.gndrnmtext}</p>
+                                                <div class="tab-content option2">
+                                                    <div class="tab custom-tab" id="maleCustomTab">
+                                                        <img class="img-gray"
+                                                            src="/content/dam/ifliwebsite/icons/male-grey.svg"
+                                                            alt="male">
+                                                        <img class="img-white"
+                                                            src="/content/dam/ifliwebsite/icons/male-white.svg"
+                                                            alt="male">
+                                                        <p class="gender-text">Male</p>
+                                                    </div>
+                                                    <div class="tab custom-tab active" id="femaleCustomTab">
+                                                        <img class="img-gray"
+                                                            src="/content/dam/ifliwebsite/icons/female-gery.svg"
+                                                            alt="female">
+                                                        <img class="img-white"
+                                                            src="/content/dam/ifliwebsite/icons/female-white.svg"
+                                                            alt="female">
+                                                        <p class="gender-text">Female</p>
+                                                    </div>
+                                                    <div class="tab custom-tab" id="otherCustomTab">
+                                                        <img class="img-gray"
+                                                            src="/content/dam/ifliwebsite/icons/other-grey.svg"
+                                                            alt="other">
+                                                        <img class="img-white"
+                                                            src="/content/dam/ifliwebsite/icons/transgender-white.svg"
+                                                            alt="other">
+                                                        <p class="gender-text">Transgender</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <sly data-sly-list="${popup7.children}">
+                                                <sly data-sly-test="${item.name=='questionMultifield'}">
+                                                    <sly data-sly-list.listItem="${item.children}">
+                                                        <div class="tab-container">
+                                                            <p class="tab-tittle">${listItem.ysnotext}</p>
+                                                            <div class="tab-content">
+                                                                <div class="chosenBtn active" id="maleBtn"
+                                                                    data-redirect="${listItem.redirectYes}">Yes</div>
+                                                                <div class="chosenBtn" id="femaleBtn"
+                                                                    data-redirect="${listItem.redirectNo}">No</div>
+                                                            </div>
+                                                        </div>
+                                                    </sly>
+                                                </sly>
+                                            </sly>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </sly>
+                    </sly>
+                </sly>
             </div>
             <div class="child-plan-form-btn">
                 <a href="#" class="plan-btn transprent-btn" id="previousBtn">${properties.previousBtn}</a>

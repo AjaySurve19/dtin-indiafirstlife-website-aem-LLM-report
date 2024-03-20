@@ -3,14 +3,25 @@
 @import "../../common/common-style/css/fonts";
 @import "../../common/common-style/css/responsive";
 
+.quick-pay-main-container.box-container {
+  max-width: initial;
+  background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
+}
+
 .quick-pay-main-container {
+  position: relative;
+
   >.cmp-container {
     display: flex;
-    padding: 32px 0px;
+    max-width: 1280px;
+    margin: 0 auto;
+    // padding: 32px 0px;
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
-    @include mobile{
+    margin-top: 32px;
+
+    @include mobile {
       // display: block;
     }
 
@@ -19,19 +30,47 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 16px;
+        // gap: 16px;
 
         .cmp-tabs__tablist {
+          width: 100%;
           display: flex;
           padding: 8px 16px 0px 0px;
           align-items: flex-start;
           align-self: stretch;
+          background: var(--Grays-White, #FFF);
+          padding-bottom: 16px;
+          // position: relative;
+          z-index: 1;
+          // overflow-x: scroll;
 
           @include mobile {
-            // overflow-x: scroll;
-            // width: 100%;
-            // width: 430px;
-            flex-wrap: wrap;
+            overflow-x: scroll;
+            width: 100%;
+            width: 430px;
+            // flex-wrap: wrap;
+          }
+
+          &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0px;
+            background-color: #fff;
+            width: 40%;
+            height: 87.11px;
+            z-index: -1;
+          }
+
+          &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #fff;
+            width: 40%;
+            height: 87.11px;
+            z-index: -1;
           }
 
           .cmp-tabs__tab {
@@ -63,7 +102,7 @@
             align-items: flex-start;
             padding: 40px 0px;
             gap: 24px;
-            align-self: stretch;
+            align-items: stretch;
 
             @include mobile {
               padding: 24px 0px;
@@ -76,6 +115,9 @@
             // &::after {
             //   content: initial;
             // }
+            // .slick-track {
+            //   width: 1000px !important;
+            // }
 
             .quick-pay-card-teaser {
               max-width: 628px;
@@ -83,14 +125,13 @@
               display: flex;
               padding: 32px;
               flex-direction: column;
-              align-items: flex-start;
+              align-items: stretch;
               gap: 8px;
               flex: 1 0 0;
-              align-self: stretch;
               border-radius: 24px;
               border: 0.4px solid var(--Grays-Gray-300, #B3B0B1);
               background: var(--Grays-White, #FFF);
-              height: 100%;
+              height: auto;
 
               @include mobile {
                 max-width: 296px;
@@ -104,6 +145,7 @@
                 flex-direction: column-reverse;
                 align-items: flex-start;
                 gap: 16px;
+                align-self: stretch;
 
                 .cmp-teaser__content {
                   .cmp-teaser__description {
@@ -154,6 +196,10 @@
                     font-size: rem(20px);
                     font-weight: map-get($font-weights, medium);
                     line-height: 23.2px;
+
+                    @include mobile {
+                      line-height: 21px;
+                    }
                   }
                 }
               }

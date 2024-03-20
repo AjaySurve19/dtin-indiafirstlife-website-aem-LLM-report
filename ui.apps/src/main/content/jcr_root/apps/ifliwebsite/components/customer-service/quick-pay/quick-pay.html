@@ -1,5 +1,6 @@
 <sly data-sly-use.model="${'com.ifli.website.core.models.QuickPayModel'}">
 <div class="quick_pay_wapper">
+    <input type="text" value="${properties.pathlink}" class="pathLink" hidden>
     <div class="left_side_container">
         <div class="headings_warpper">
             <h2>${model.title}</h2>
@@ -9,58 +10,62 @@
             <div class="left_side_inputs">
                 <div class="left_side_inputs_wrap">
                     <div class="input_wrapper">
-                        <label for="searchInput" class="input_label">Policy Number</label>
+                        <label for="searchInput" class="input_label">${properties.policylabel @
+                            context='html'}</label>
                         <div class="input_wrap">
-                            <input type="text" placeholder="Policy Number">
+                            <input type="text" placeholder="${properties.policyplaceholder}" maxlength="${properties.policymaxwidth}" data-validation="${properties.policyvalidation}" class="policyNumber">
+                            <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place">
+                            <span class="error-txt"></span>
                         </div>
                     </div>
                     <div class="input_wrapper">
-                        <label for="searchInput" class="input_label">Date of Birth</label>
-                        <div class="input_wrap">
-                            <input type="text" placeholder="Date of Birth">
-                            <img src="/content/dam/ifliwebsite/customer-service/icons/calender.svg" alt="calender-icon"
-                                class="calender-icon">
+                        <label for="searchInput" class="input_label">${properties.datelabel @ context='html'}</label>
+                        <div class="input_wrap calender-wrap">
+                            <input type="text" class="datecal" placeholder="${properties.dateplaceholder}" data-validation="${properties.datevalidation}"  readonly  id="cal-inp">
+                           
+
+                            
+                            <!-- <img src="/content/dam/ifliwebsite/customer-service/icons/calender.svg"  alt="calender-icon"
+                                class="calender-icon"> -->
+                                <span class="error-txt"></span>
                         </div>
                     </div>
                 </div>
                 <div class="left_side_inputs_wrap">
                     <div class="input_wrapper">
-                        <label for="searchInput" class="input_label">Mobile Number</label>
+                        <label for="searchInput" class="input_label">${properties.mobilelabel}</label>
                         <div class="input_wrap">
-                            <div class="code_wrap">
-                                <span>+91</span>
-                                <img src="/content/dam/ifliwebsite/customer-service/icons/blue-down-arrow.svg" alt="dropdown-icon"
-                                class="dropdown-icon">
-                            </div>
-                            <input type="text" placeholder="Mobile Number">
+                           
+                            <input type="text" placeholder="${properties.mobileplaceholder}" maxlength="${properties.mobilemaxlength}" data-validation="${properties.mobilevalidation}">
+                            <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place">
+                            <span class="error-txt"></span>
+
                         </div>
                     </div>
                     <div class="input_wrapper">
-                        <label for="searchInput" class="input_label">Text Varification</label>
+                        <label for="searchInput" class="input_label">${properties.textlabel}</label>
                         <div class="input_wrap">
-                            <input type="text" placeholder="Add Text Varification">
+                            <input type="text" placeholder="${properties.textplaceholder}" maxlength="${properties.textmaxlength}" data-validation="${properties.emailvalidation}">
+                            <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place">
+                            <span class="error-txt"></span>
+
                         </div>
                     </div>
                 </div>
-                <div class="captcha_wrapper">
-                    <div class="captcha_img">
-                        <img src="/content/dam/ifliwebsite/customer-service/images/captcha.png" alt="captchaImg">
-                    </div>
-                    <img src="/content/dam/ifliwebsite/customer-service/icons/refresh.svg" alt="refresh">
-                </div>
-                <button class="submit_button"><span>Submit</span></button>
+              
+                <button class="submit_button" data-sly-test="${properties.formbtn}"><span>${properties.formbtn}</span></button>
             </div>
 
             <div class="click_section">
-                <p>Facing issues with signing in?</p>
-                <a href="#">Click Here</a>
+                <p>${properties.issuemesg}</p>
+                <a href="${properties.issuemesgredirect}">${properties.clickherebtn}</a>
             </div>
         </div>
 
     </div>
 
-    <div class="right_side_container">
+    <!-- <div class="right_side_container">
         <img src="/content/dam/ifliwebsite/customer-service/images/quick-pay.png" alt="banner">
-    </div>
+    </div> -->
 </div>
 </sly>

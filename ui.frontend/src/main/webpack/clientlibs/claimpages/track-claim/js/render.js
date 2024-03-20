@@ -23,7 +23,7 @@ export function renderClaimDetails(response) {
             innertext += '<div class="status approved">'
             innertext += '   <p class="status-tag">' + response[j].status + '</p>'
             innertext += ' </div>'
-        } else if (response[j].status.includes("Rejected")) {
+        } else if (response[j].status.includes("Rejected") || response[j].status.includes("Repudiated")) {
             innertext += '<div class="status rejected">'
             innertext += '   <p class="status-tag">' + response[j].status + '</p>'
             innertext += ' </div>'

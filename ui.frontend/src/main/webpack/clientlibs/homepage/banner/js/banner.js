@@ -14,3 +14,31 @@ $('.banner .jsBannerSlider > .cmp-container').slick({
             }
         }]
 });
+
+
+// read more function for left side paragraph 
+var readMoreElements = document.querySelectorAll(".banner .cmp-container .prod-detl-banleft .prod-detail-leftupper .radiance-smart-invest-plan-teser .cmp-teaser .cmp-teaser__content .cmp-teaser__description p");
+
+readMoreElements.forEach(function(element) {
+    var content = element.innerHTML;
+    var maxLength = 120; // Maximum length of content before truncation
+    element.querySelector(".radiance-smart-invest-plan-teser ")
+    if (content.length > maxLength) {
+        var truncatedContent = content.substring(0, maxLength);
+        // var truncatedContentHtml = truncatedContent + '<span class="read-more-content" style="display: none;">' + content.substring(maxLength) + '</span>';
+        var truncatedContentHtml = truncatedContent + '<span class="read-more-content" style="display: none;">' + content.substring(maxLength) + '</span>';
+        element.innerHTML = truncatedContentHtml + '<a class="read-more-link">'+document.querySelector(".prod-detl-banleft .cmp-button .cmp-button__text").innerHTML+'</a>';
+    }
+
+    element.closest(".cmp-teaser__content").querySelector('.read-more-link').addEventListener('click', function(e) {
+        e.preventDefault();
+        var moreContent = element.querySelector('.read-more-content');
+        if (moreContent.style.display === "none") {
+            moreContent.style.display = "inline";
+            e.target.textContent =document.querySelector(".prod-detl-banleft .cmp-button ").getAttribute("aria-label");
+        } else {
+            moreContent.style.display = "none";
+            e.target.textContent = document.querySelector(".prod-detl-banleft .cmp-button .cmp-button__text").innerHTML;
+        }
+    });
+}); 
