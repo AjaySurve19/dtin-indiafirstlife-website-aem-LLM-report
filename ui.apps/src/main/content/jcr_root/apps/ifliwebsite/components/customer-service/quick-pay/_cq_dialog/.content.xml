@@ -356,6 +356,27 @@
                     fieldLabel="Enter Email  validation"
                     name="./emailvalidation" />
 
+                    <issuemesg
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                    fieldDescription="Enter Issue Mesg"
+                    fieldLabel="Enter Issue Mesg"
+                    name="./issuemesg" />
+
+                    <clickherebtn
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                    fieldDescription="Enter Button text"
+                    fieldLabel="Enter Button Text"
+                    name="./clickherebtn" />
+
+                    <issuemesgredirect
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                    fieldDescription="Enter Issue redirection Link"
+                    fieldLabel="Enter Issue redirection Link"
+                    name="./issuemesgredirect" />
+
                     <formbtn
                     jcr:primaryType="nt:unstructured"
                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
