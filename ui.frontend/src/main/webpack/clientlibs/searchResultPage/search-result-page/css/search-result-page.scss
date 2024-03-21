@@ -259,6 +259,28 @@
             }
         }
     }
+    .viewMore {
+        padding: 16px;
+        max-width: 182px;
+        margin: 0 auto;
+        border: 0.4px solid #757172;
+        border-radius: 100px;
+        text-align: center;
+        cursor: pointer;
+        margin-bottom: 24px;
+        margin-top: 24px;
+        span {
+            color: $yankees-blue;
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-weight: 400;
+            line-height: 16px;
+        }
+        @include tab {
+            margin-top: 32px;
+            max-width: 206px;
+        }
+    }
 }
 
 .result_page-blogs_section {
@@ -389,46 +411,32 @@
                     }
                 }
 
-                .blog_details-read_more {
-                    display: block;
-                    padding: 14.5px 24px;
-                    border-radius: 100px;
-                    border: 0.4px solid #757172;
-                    cursor: pointer;
-                    width: max-content;
-                    @include tab {
-                        display: none;
-                    }
-                    span {
-                        color: $yankees-blue;
-                        font-family: $gotham-pro;
-                        font-size: rem(16px);
-                        font-weight: 500;
-                        line-height: 19px;
-                    }
-                }
-            }
-        }
-
-        .blogs_section-view_all {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            span {
-                font-family: $gotham-pro;
-                font-size: rem(16px);
-                font-weight: 400;
-                line-height: 19px;
-                color: $Aubergine;
-            }
-            @include tab {
-                display: flex;
             }
         }
     }
+    .viewMore {
+        padding: 16px;
+        max-width: 182px;
+        margin: 0 auto;
+        border: 0.4px solid #757172;
+        border-radius: 100px;
+        text-align: center;
+        cursor: pointer;
+        margin-bottom: 24px;
+        margin-top: 24px;
+        span {
+            color: $yankees-blue;
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-weight: 400;
+            line-height: 16px;
+        }
+        @include tab {
+            margin-top: 32px;
+            max-width: 206px;
+        }
+    }
 }
-
 
 .result_page-podcasts_section {
     margin-top: 38px;
@@ -579,7 +587,7 @@
         }
 
     }
-    .podcasts_section-load_more {
+    .viewMore {
         padding: 16px;
         max-width: 182px;
         margin: 0 auto;
@@ -588,6 +596,7 @@
         text-align: center;
         cursor: pointer;
         margin-bottom: 24px;
+        margin-top: 24px;
         span {
             color: $yankees-blue;
             font-family: $gotham-pro;
@@ -669,7 +678,7 @@
         }
     }
 
-    .others_section-load_more {
+    .viewMore {
         // display: none;
         padding: 16px;
         max-width: 206px;
