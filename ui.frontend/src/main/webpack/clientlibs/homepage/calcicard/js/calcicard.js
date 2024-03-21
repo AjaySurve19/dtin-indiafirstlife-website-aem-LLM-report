@@ -43,7 +43,7 @@ $('.calci-card-section .calci-card-section__wrapper .cmp-container').each(functi
                 slidesToShow: 3,
                 slidesToScroll: 1,
                 infinite: false,
-                dots: true,
+                dots: false,
                 arrows: true,
                 responsive: [
                     {
@@ -51,7 +51,9 @@ $('.calci-card-section .calci-card-section__wrapper .cmp-container').each(functi
                         settings: {
                             slidesToShow: 1.55,
                             arrows: false,
-                            slidesToScroll: 1
+                            slidesToScroll: 1,
+                            dots: true
+
                         }
                     },
                     {
