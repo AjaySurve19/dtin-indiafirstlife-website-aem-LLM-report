@@ -40,6 +40,20 @@
                                                 rootPath="/content/ifliwebsite"/>
                                         </items>
                                     </errorpages>
+                                     <searchtags
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="cq/gui/components/coral/common/form/tagfield"
+                                        allowBulkEdit="{Boolean}true"
+                                        autocreateTag="{Boolean}true"
+                                        fieldDescription="Global Search tags"
+                                        fieldLabel="Global Search tags"
+                                        multiple="{Boolean}true"
+                                        name="./searchtags">
+                                        <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="cq:tags"/>
+                                     </searchtags>
+
                                 </items>
                             </column>
                         </items>
