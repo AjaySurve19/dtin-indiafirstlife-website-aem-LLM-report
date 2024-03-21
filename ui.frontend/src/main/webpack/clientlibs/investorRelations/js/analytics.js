@@ -9,6 +9,9 @@ export function downloadPdfAnalytics(e){
         var selectedMonth = e.currentTarget.closest(".invester-relation").querySelector(".financial-year [data-dropdown-key=\"parent_folder_name\"] .dropdown_cont .dropdown_wep .selectedTex") ? e.currentTarget.closest(".invester-relation").querySelector(".financial-year [data-dropdown-key=\"parent_folder_name\"] .dropdown_cont .dropdown_wep .selectedTex").innerText.trim() : "";
         var selectedYear = e.currentTarget.closest(".invester-relation").querySelector(".financial-year [data-dropdown-key=\"currentfolder_name\"] .dropdown_cont .dropdown_wep .selectedTex") ? e.currentTarget.closest(".invester-relation").querySelector(".financial-year [data-dropdown-key=\"currentfolder_name\"] .dropdown_cont .dropdown_wep .selectedTex").innerText.trim() : "";
         var componentName = window.location.href.split(".")[0].split("/").pop();
+        if(e.currentTarget.closest(".investment-tab-container")){
+            componentName = "funds and nav";
+        }
         var productId='';
         downloadDocument(documentTitle,selectedMonth,selectedYear,componentName,productId);
     }
@@ -17,6 +20,9 @@ export function downloadPdfAnalytics(e){
         var selectedMonth = "";
         var selectedYear = e.currentTarget.closest(".invester-relation").querySelector(".financial-year [data-dropdown-key=\"currentfolder_name\"] .dropdown_cont .dropdown_wep .selectedTex").innerText.trim();
         var componentName = window.location.href.split(".")[0].split("/").pop();
+        if(e.currentTarget.closest(".investment-tab-container")){
+            componentName = "funds and nav";
+        }
         var productId='';
         downloadDocument(documentTitle,selectedMonth,selectedYear,componentName,productId);
     }
@@ -30,6 +36,9 @@ export function downloadPdfFilterAnalytics(e){
         var filterValue = e.currentTarget.innerText.trim();
         var ctaTitle = e.currentTarget.closest(".medi-addr").querySelector(".add-label").innerText.trim();
         var componentName = "download section";
+        if(e.currentTarget.closest(".investment-tab-container")){
+            componentName = e.currentTarget.closest(".investment-tab-container").querySelector(".sms-service-tabs").firstElementChild.querySelector(".cmp-tabs__tab--active").textContent.trim();
+        }
         var productId='';
         filterAppy(filterValue,ctaTitle,componentName,productId);
 }
