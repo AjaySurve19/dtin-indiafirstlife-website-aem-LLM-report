@@ -28,7 +28,20 @@
     }
 
 
-    .contentfragmentlist.insurance-container {
+    .insurance-container {
+        .cmp-container{
+            .contentfragmentlist{
+                .cmp-contentfragment:last-child {
+                    .cmp-contentfragment__elements {
+                        border: none;
+                    }
+                }
+            }
+        }
+
+       
+        // .cmp-container{
+        // }
         .cmp-contentfragmentlist {
             .slick-list.draggable {
                 margin-right: -16px;
