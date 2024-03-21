@@ -45,7 +45,7 @@ export function callGetCustomerDetailsApi(access_token) {
 
         callPostAPI(apiUrl, requestJson)
             .then(function (resp) {
-                console.log(resp)
+                resolve(resp)
             })
             .catch(function (err) {
                 console.error(err);
