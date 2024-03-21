@@ -15,14 +15,7 @@ export function generateSearchResultRequest(searchText) {
             "requestJson": {
                 "pageRootPaths": pageRootPathsArray,
                 "pdfRootPaths": pdfRootPathsArray,
-                "cfRootPaths": [{
-                    "productName": "",
-                    "productImage": "productImage",
-                    "productDescription": "productDescription",
-                    "productBenefits": "productBenefits",
-                    "productBuyNowUrlAndCtaText": "productBuyNowUrlAndCtaText",
-                    "porductDetailPageUrl": "porductDetailPageUrl"
-                }],
+                "cfRootPaths": cfRootPathsArray,
                 "searchText": searchText
             }
         }

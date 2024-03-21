@@ -28,3 +28,4 @@ function generateResultPdfHTML(data) {
     // Generate HTML for each data item
     return `<h3><a href="${data.url}.coredownload.inline.pdf" target="_blank">${data.heading}</a></h3>`;
 }
+``

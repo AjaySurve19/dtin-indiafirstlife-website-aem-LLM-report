@@ -36,10 +36,11 @@ function searchResultFn(inputValue) {
         callGetSearchResultApi(inputValue)
             .then(function (res) {
                 let resultData = res?.searchResult || [];
-                let assetData = res?.assetResult || [];
+                let assetData = res?.assetResult || []; 
+                let cfResult = res?.cfResult || [];
 
                 console.log(res);
-                renderSearchPageFn(resultData, assetData);
+                renderSearchPageFn(resultData, assetData, cfResult);
             })
             .catch(function (error) {
                 console.error(error);
