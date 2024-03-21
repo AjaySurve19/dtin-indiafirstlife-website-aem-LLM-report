@@ -1,6 +1,8 @@
 import { generateLeadCreationRequest , updateGenerateLeadCreationRequest } from "../js/biz"
 import { openThankYouPopup } from "../js/getcallbacktab";
 import { closeBookTimePopup } from "../../../../customer-service/popup/js/popup";
+import { getCallBackButtons } from "../js/analytics";
+import { bookaCallButton } from "../js/analytics";
 
 /* Tocken API Call Start */
 
@@ -53,7 +55,12 @@ function getLeadCreationApi(access_token , bookCallData) {
             openThankYouPopup();
             /* Close Book time Popup */
             if(bookCallData){
+                bookaCallButton(bookCallData.target);
                 closeBookTimePopup();
+            }
+            else{
+                var analyticsElem = document.querySelector('.getcallback-tab-section .submit-feedback-btn');
+                getCallBackButtons(analyticsElem);
             }
             /* clear inputs Book a time Popup */
             /* clearBookTimePopupValues();  */

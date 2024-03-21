@@ -3,9 +3,10 @@ import { generateCreateCaseRequest , updateCreateCaseRequest } from "../js/biz";
 import { openThankYouPopup } from "../js/getcallback";
 import { customerPolicyDetailsHtmlTemplate } from "../js/render";
 import { closeBookTimePopup } from "../../../../customer-service/popup/js/popup";
+import { feedbackFormButton } from "../js/analytics";
 
 /* Token getcustomerdetails API Call Start */
-export function callTokenizationGetCustomerDetails() {
+export function callTokenizationGetCustomerDetails(analyticsElem) {
     let apiUrl = apiConfig.tokenizationGetCustomerDetails;
     var data = "grant_type=client_credentials";
 
@@ -14,7 +15,7 @@ export function callTokenizationGetCustomerDetails() {
     xhr.addEventListener("readystatechange", function () {
         if (this.readyState === 4) {
             var access_token = JSON.parse(this.responseText).access_token;
-            callGetCustomerDetailsApi(access_token);
+            callGetCustomerDetailsApi(access_token,analyticsElem);
         }
     });
 
@@ -26,7 +27,7 @@ export function callTokenizationGetCustomerDetails() {
 }
 
 /* get customer Details API Call */
-function callGetCustomerDetailsApi(access_token) {
+function callGetCustomerDetailsApi(access_token,analyticsElem) {
 
     var requestData = generateGetCustomerDetailsRequest();
 
@@ -61,6 +62,7 @@ function callGetCustomerDetailsApi(access_token) {
                 if(apiError.style.display == 'block'){
                     apiError.style.display = 'none';
                 }
+                feedbackFormButton(analyticsElem);
             }            
         } else {
             if (resp.responseJson.error) {

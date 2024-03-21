@@ -1,8 +1,10 @@
 import { isFormValid } from "../../../../navigationifl/header/js/validation";
 import { callTokenizationGetCustomerDetails, callTokenizationCreateCaseApi } from "../js/api";
 import { clearBookTimePopupValues } from "../../../../customer-service/popup/js/popup";
+import { FeedbackDateAnalytics } from "../js/analytics";
 
 var imgElement = document.querySelector('.right-icon-place');
+var DobAnalyticsFlag = true;
 
 if (imgElement != null) {
   imgElement.addEventListener('click', function (event) {
@@ -282,7 +284,7 @@ document.addEventListener('DOMContentLoaded', function () {
       
 
 
-      callTokenizationGetCustomerDetails();
+      callTokenizationGetCustomerDetails(event);
     }
     else {
       form.find(".email-date-wrapper input").each(function () {
@@ -343,6 +345,13 @@ document.addEventListener('DOMContentLoaded', function () {
         if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
           document.querySelector(".calender-wrapper input").classList.remove("error-active");
           document.querySelector(".calender-wrapper span").innerHTML = '';
+        }
+        if(DobAnalyticsFlag){
+          FeedbackDateAnalytics(datepicker.$el);
+          DobAnalyticsFlag = false;
+        }
+        else{
+          DobAnalyticsFlag = true;
         }
       },
       autoClose: true,

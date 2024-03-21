@@ -362,7 +362,8 @@
                                 align-items: flex-start;
                                 gap: 8px;
                                 align-self: stretch;
-
+                                width: 48%;
+                                justify-content: end;
                                 .tab-tittle {
                                     color: var(--Grays-Black, #221F20);
                                     font-family: $gotham-pro;
@@ -441,6 +442,10 @@
 
                                     /* Style the tabs container */
                                 }
+                                
+                            }
+                            .step1-gender{
+                                width: 100%;
                             }
                         }
 
@@ -493,7 +498,8 @@
                             align-items: flex-start;
                             gap: 24px;
                             align-self: stretch;
-
+                            width: 100%;
+                            flex-wrap: wrap;
                             @include mobile {
                                 flex-direction: column;
                             }
@@ -552,7 +558,7 @@
                 .popup4,
                 .popup5,
                 .popup6,
-                .popup7 {
+                .popup7,.popups-list {
                     display: none;
                 }
             }
