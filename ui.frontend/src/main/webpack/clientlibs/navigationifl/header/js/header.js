@@ -413,7 +413,9 @@ $(".search_input_div-speak_evt").click(function () {
 function searchResultFn(inputValue) {
   // Check if input value is at least 3 characters long and if result count exists
   if (inputValue.length >= 3) {
-    var count = $('#resultCount').val() || 6; // Default to 4 if result count is not provided
+    var count = $('.resultCount').map(function () {
+      return $(this).val().trim();
+    }).get();
 
     callGetSearchResultApi(inputValue)
       .then(function (res) {

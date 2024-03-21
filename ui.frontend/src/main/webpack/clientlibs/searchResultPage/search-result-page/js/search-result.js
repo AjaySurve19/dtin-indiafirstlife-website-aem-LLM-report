@@ -36,11 +36,14 @@ function searchResultFn(inputValue) {
         callGetSearchResultApi(inputValue)
             .then(function (res) {
                 let resultData = res?.searchResult || [];
-                let assetData = res?.assetResult || []; 
+                let assetData = res?.assetResult || [];
                 let cfResult = res?.cfResult || [];
+                var count = $('.resultCount').map(function () {
+                    return $(this).val().trim();
+                }).get();
 
                 console.log(res);
-                renderSearchPageFn(resultData, assetData, cfResult);
+                renderSearchPageFn(resultData, assetData, cfResult, count);
             })
             .catch(function (error) {
                 console.error(error);
