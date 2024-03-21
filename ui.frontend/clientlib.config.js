@@ -180,7 +180,7 @@ const cliArray = [
   {name: 'uploaddocuments', module:'trackapplication'},
   {name: 'applicationprogress', module:'trackapplication'},
   {name: 'quickpaycomponent', module:'quickpaycomponent'},
-
+  {name: 'quickpayoption', module:'quickpayoption'},
 
 
 ]
