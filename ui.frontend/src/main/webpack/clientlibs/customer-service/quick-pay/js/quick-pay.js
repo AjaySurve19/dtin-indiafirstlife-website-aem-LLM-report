@@ -140,3 +140,13 @@ function submitButtonClickEvent() {
         });
 }
 
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileNumberInput = document.querySelector('.mobileip');
+    
+    mobileNumberInput.addEventListener('input', function() {
+      // Remove non-numeric characters from the input value
+      let inputValue = mobileNumberInput.value.replace(/\D/g, '');
+      // Update the input value with only numeric characters
+      mobileNumberInput.value = inputValue;
+    });
+  });

@@ -28,9 +28,9 @@
         // padding-bottom: 32px;
         // margin-top: 32px;
 
-        @include mobile {
-            padding-bottom: 18px;
-        }
+        // @include mobile {
+        //     padding-bottom: 18px;
+        // }
 
         .quickpay-option-tab {
             width: 100%;
@@ -48,6 +48,10 @@
                     max-width: 1280px;
                     margin: 0 auto;
                     width: 100%;
+
+                    @include tab() {
+                        max-width: 93%;
+                    }
 
                     @media screen and (max-width: 1366px) and (min-width: 1025px) {
                         max-width: 93%;
@@ -131,9 +135,18 @@
                     padding: 40px 0px;
                     align-self: stretch;
 
+                    @include tab() {
+                        max-width: 93%;
+                    }
+
+                    @media screen and (max-width: 1366px) and (min-width: 1025px) {
+                        max-width: 93%;
+                    }
+
                     @include mobile {
                         padding: 24px 0px;
                         padding-left: 16px;
+                        max-width: 100%;
                     }
 
                     .cmp-container {
@@ -208,6 +221,7 @@
                                 padding: 24px 16px;
                                 margin-right: 1pc;
                                 min-width: 296px;
+                                margin-bottom: 24px;
                             }
 
                             .cmp-teaser {
