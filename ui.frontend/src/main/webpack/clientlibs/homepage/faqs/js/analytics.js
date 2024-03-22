@@ -23,7 +23,11 @@ try {
                 var ctaTitle = '';
                 if(document.querySelector(".faq-component .cmp-teaser__title"))
                     ctaTitle = document.querySelector(".faq-component .cmp-teaser__title").textContent.trim();
-                widgetInteraction(ctaText, ctaTitle, 'faq component', ' ');
+                if (event.currentTarget.closest(".tab-analytics-fix")) {
+                    widgetInteraction(ctaText, ctaTitle, 'fund portfolio', ' ');
+                } else {
+                    widgetInteraction(ctaText, ctaTitle, 'faq component', ' ');
+                }
             });
         });
     }

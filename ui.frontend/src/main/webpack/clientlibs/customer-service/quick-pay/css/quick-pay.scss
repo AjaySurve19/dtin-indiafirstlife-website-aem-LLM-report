@@ -4,6 +4,10 @@
 
 
 .quick-pay-section {
+    padding-bottom: 48px;
+    @include mobile{
+        padding-bottom: 36px;
+    }
     .cmp-container {
         display: flex;
         justify-content: space-between;
@@ -42,7 +46,7 @@
                         display: flex;
                         flex-direction: column;
                         align-items: flex-start;
-                        gap: 8px;
+                        gap: 16px;
                         align-self: stretch;
 
                         h2 {
@@ -146,7 +150,7 @@
                                             cursor: pointer;
                                         }
 
-                                       
+
 
 
                                         .error-txt {
@@ -195,20 +199,26 @@
                                             height: 44px;
                                             border-radius: 8px;
                                             border: 1px solid #DEDCDD;
+                                            padding-right: 34px;
+                                            padding-left: 12px;
+                                            padding-top:10px;
+                                            padding-bottom: 10px;
 
 
                                         }
-                                        .datecal{
+
+                                        .datecal {
                                             background: transparent;
                                             z-index: 1;
                                         }
 
                                     }
+
                                     .calender-wrap {
-                                         
-                                        &::after{
+
+                                        &::after {
                                             position: relative;
-                                            content: url("/content/dam/ifliwebsite/customer-service/icons/calender.svg");
+                                            content: url("/content/dam/ifliwebsite/icons/quickpcal.svg");
                                             display: block;
                                             height: 24px;
                                             width: 24px;

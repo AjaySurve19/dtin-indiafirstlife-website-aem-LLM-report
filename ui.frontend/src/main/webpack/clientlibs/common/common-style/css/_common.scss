@@ -378,6 +378,11 @@ button{
     list-style: disc;
     margin-left: 10px;
 }
+.numeric_points ol, .numeric_points ol li{
+    list-style: decimal;
+    margin-left: 10px;
+
+}
 
 sup {
     vertical-align: super;
