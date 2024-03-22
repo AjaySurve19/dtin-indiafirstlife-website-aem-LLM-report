@@ -475,3 +475,17 @@ document.addEventListener("DOMContentLoaded", function () {
 // });
 
 // // Function to refresh data end
+
+ // Function to format the input value with commas for every thousand separator and validate the input
+ function formatAndValidateAmountInput(input) {
+    let value = input.value.replace(/[^\d]/g, ''); 
+    value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ','); 
+    if (value.startsWith('0')) {
+        value = value.slice(1);
+    }
+    input.value = value;
+ }
+
+ document.getElementById('amountInput').addEventListener('input', function() {
+    formatAndValidateAmountInput(this);
+ });

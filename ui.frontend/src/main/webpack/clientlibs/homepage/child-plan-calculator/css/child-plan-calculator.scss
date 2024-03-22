@@ -22,7 +22,7 @@
             width: 100%;
             max-width: 1280px;
             margin: 0 auto;
-            height: 824px;
+            height: 100%;
             padding: 32px 24px;
             flex-direction: column;
             justify-content: center;
@@ -302,6 +302,10 @@
                                     height: 13px;
                                     border-radius: 100%;
                                     background: white;
+
+                                    @include mobile {
+                                        left: 5.1px;
+                                    }
                                 }
 
                                 /* Custom checkbox */
@@ -364,6 +368,7 @@
                                 align-self: stretch;
                                 width: 48%;
                                 justify-content: end;
+
                                 .tab-tittle {
                                     color: var(--Grays-Black, #221F20);
                                     font-family: $gotham-pro;
@@ -442,9 +447,10 @@
 
                                     /* Style the tabs container */
                                 }
-                                
+
                             }
-                            .step1-gender{
+
+                            .step1-gender {
                                 width: 100%;
                             }
                         }
@@ -500,6 +506,7 @@
                             align-self: stretch;
                             width: 100%;
                             flex-wrap: wrap;
+
                             @include mobile {
                                 flex-direction: column;
                             }
@@ -558,7 +565,8 @@
                 .popup4,
                 .popup5,
                 .popup6,
-                .popup7,.popups-list {
+                .popup7,
+                .popups-list {
                     display: none;
                 }
             }
