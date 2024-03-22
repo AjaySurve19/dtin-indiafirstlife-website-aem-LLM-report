@@ -197,7 +197,7 @@
                                             border: 1px solid #DEDCDD;
                                             padding-right: 34px;
                                             padding-left: 12px;
-                                            padding-top:10px;
+                                            padding-top: 10px;
                                             padding-bottom: 10px;
 
 
@@ -306,5 +306,11 @@
                 }
             }
         }
+    }
+}
+
+.pd-16 {
+    @include mobile {
+        padding: 24px 16px;
     }
 }
