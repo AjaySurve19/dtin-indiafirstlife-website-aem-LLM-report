@@ -28,9 +28,9 @@
         // padding-bottom: 32px;
         // margin-top: 32px;
 
-        @include mobile {
-            padding-bottom: 18px;
-        }
+        // @include mobile {
+        //     padding-bottom: 18px;
+        // }
 
         .quickpay-option-tab {
             width: 100%;
@@ -221,6 +221,7 @@
                                 padding: 24px 16px;
                                 margin-right: 1pc;
                                 min-width: 296px;
+                                margin-bottom: 24px;
                             }
 
                             .cmp-teaser {
