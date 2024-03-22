@@ -91,7 +91,7 @@
                         <items jcr:primaryType="nt:unstructured">
                             <columns
                                 jcr:primaryType="nt:unstructured"
-                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
                                 margin="{Boolean}true">
                                 <items jcr:primaryType="nt:unstructured">
                                     <column
@@ -267,7 +267,7 @@
                         <items jcr:primaryType="nt:unstructured">
                             <columns
                                 jcr:primaryType="nt:unstructured"
-                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
                                 margin="{Boolean}true">
                                 <items jcr:primaryType="nt:unstructured">
                                     <column
@@ -405,7 +405,7 @@
                         <items jcr:primaryType="nt:unstructured">
                             <columns
                                 jcr:primaryType="nt:unstructured"
-                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
                                 margin="{Boolean}true">
                                 <items jcr:primaryType="nt:unstructured">
                                     <column
@@ -456,7 +456,7 @@
                         <items jcr:primaryType="nt:unstructured">
                             <columns
                                 jcr:primaryType="nt:unstructured"
-                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
                                 margin="{Boolean}true">
                                 <items jcr:primaryType="nt:unstructured">
                                     <column
@@ -487,6 +487,21 @@
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                     fieldLabel="child pragraph text"
                                                                     name="./pgtext"/>
+                                                                <childamount
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="text/amount"
+                                                                    name="./childamount"/>
+                                                                <childamountvalidation
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Validation of text/amount"
+                                                                    name="./childamountvalidation"/>
+                                                                <childamountvalidationpatten
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Validation of Pattern"
+                                                                    name="./childamountvalidationPattern"/>
                                                                 <multifield_checkbox
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
@@ -551,6 +566,11 @@
                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                         fieldLabel="Amount Placehoder"
                                                                                         name="./incomequesinamount"/>
+                                                                                    <incomequesinamountvalidation
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Validation for the field"
+                                                                                        name="./incomequesinamountvalidation"/>
                                                                                     <incomeques
                                                                                         jcr:primaryType="nt:unstructured"
                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
@@ -570,6 +590,12 @@
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                             fieldLabel="Options for Questions"
                                                                                                             name="./incomequesin"/>
+                                                                                                        <subquestionredirect
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                                            fieldLabel="Enter Redirection for Subqestion"
+                                                                                                            name="./subquestionredirect"
+                                                                                                            rootPath="/content/ifliwebsite/"/>
                                                                                                     </items>
                                                                                                 </columns>
                                                                                             </items>
@@ -599,7 +625,7 @@
                         <items jcr:primaryType="nt:unstructured">
                             <columns
                                 jcr:primaryType="nt:unstructured"
-                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
                                 margin="{Boolean}true">
                                 <items jcr:primaryType="nt:unstructured">
                                     <column
@@ -761,7 +787,7 @@
                         <items jcr:primaryType="nt:unstructured">
                             <columns
                                 jcr:primaryType="nt:unstructured"
-                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
                                 margin="{Boolean}true">
                                 <items jcr:primaryType="nt:unstructured">
                                     <column

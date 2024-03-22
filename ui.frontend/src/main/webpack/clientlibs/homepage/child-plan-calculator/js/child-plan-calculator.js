@@ -90,41 +90,57 @@ chidPlanSections.forEach((section) => {
                     loopingresult = loopingresult.nextElementSibling;
                 }
                 var relatedquestion = popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-relatedquestion");
+                if (relatedquestion == "lastpopup") {
+                    popups[currentPopupIndex].style.display = "none";
+                    popups[currentPopupIndex].classList.add("terminaldecison");
+                    popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "block";
+                    popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.add("lastquestiondecision");
+                } else {
 
-                var nextadataid = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
+                    var nextadataid = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
 
-                if (nextadataid.style.display == "block") {
-                    nextadataid.style.display = "none";
-                    var nextSibling = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
+                    if (nextadataid.style.display == "block") {
+                        nextadataid.style.display = "none";
+                        var nextSibling = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
 
-                    while (nextSibling !== null) {
-                        if (!nextSibling.hasAttribute("data-id")) {
-                            nextSibling.style.display = "block";
-                            currentPopupIndex++
-                            break;
+                        while (nextSibling !== null) {
+                            if (!nextSibling.hasAttribute("data-id")) {
+                                nextSibling.style.display = "block";
+                                currentPopupIndex++
+                                break;
+                            }
+
+                            // Move to the next sibling
+                            nextSibling = nextSibling.nextElementSibling;
                         }
 
-                        // Move to the next sibling
-                        nextSibling = nextSibling.nextElementSibling;
+                    } else {
+                        nextadataid.style.display = "block";
                     }
 
-                } else {
-                    nextadataid.style.display = "block";
+                    popups[currentPopupIndex].style.display = "none";
+                    nextadataid.classList.add("closestrelated");
+                    popups[currentPopupIndex].classList.add("closestblock");
+                    if (e.currentTarget != null) {
+                        if (e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
+                            if (e.currentTarget.getAttribute("data-sucess-redirect") != null) {
+                                e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                            }
+                        }
+                        if (!e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
+                            e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                        }
+                    } else {
+                        if (e.target.hasAttribute(("data-sucess-redirect"))) {
+                            if (e.target.getAttribute("data-sucess-redirect") != null) {
+                                e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                            }
+                        }
+                        if (!e.target.hasAttribute(("data-sucess-redirect"))) {
+                            e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                        }
+                    }
                 }
-
-                popups[currentPopupIndex].style.display = "none";
-                nextadataid.classList.add("closestrelated");
-                popups[currentPopupIndex].classList.add("closestblock");
-                if (e.currentTarget != null) {
-                    if (!e.currentTarget.hasAttribute(("data-sucess-redirect"))) { 
-                        e.currentTarget.setAttribute("data-sucess-redirect",popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
-                    }
-                } else {
-                    if (!e.target.hasAttribute(("data-sucess-redirect"))) {
-                        e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
-                    }
-                }
-
             } else {
                 if (input.length > 0) {
 
@@ -316,7 +332,12 @@ chidPlanSections.forEach((section) => {
 
                     currentPopupIndex--;
                 } else if (popups[currentPopupIndex].nextElementSibling.querySelector("input[type='radio']:checked")) {
-
+                    if (popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.contains("lastquestiondecision")) {
+                        popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.remove("lastquestiondecision");
+                        popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "block";
+                        popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
+                        currentPopupIndex--;
+                    }else{
                     if (popups[currentPopupIndex].nextElementSibling.querySelector("input[type='radio']:checked").hasAttribute("data-relatedquestion")) {
                         if (popups[currentPopupIndex].nextElementSibling.classList.contains("closestblock")) {
 
@@ -326,17 +347,36 @@ chidPlanSections.forEach((section) => {
                         } else {
                             popups[currentPopupIndex].style.display = "none";
                             popups[currentPopupIndex].previousElementSibling.style.display = "block";
+                            if (popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display == "block") { 
+                                popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "none";
+                            }
 
                         }
+                        currentPopupIndex--;
+                    } else {
+                        if (popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.contains("lastquestiondecision")) {
+                            popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.remove("lastquestiondecision");
+                            popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "block";
+                            popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
+                            currentPopupIndex--;
+                        } else {
+                            currentPopupIndex--;
+                            showPopup(currentPopupIndex);
+                        }
+                        
+                    }
+                }
+                }
+                else {
+                    if (popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.contains("lastquestiondecision")) {
+                        popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.remove("lastquestiondecision");
+                        popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "block";
+                        popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
                         currentPopupIndex--;
                     } else {
                         currentPopupIndex--;
                         showPopup(currentPopupIndex);
                     }
-                }
-                else {
-                    currentPopupIndex--;
-                    showPopup(currentPopupIndex);
                 }
 
             }
@@ -445,6 +485,11 @@ document.addEventListener("DOMContentLoaded", () => {
     handleGenderTabClicks();
     handleYesNoTabSection();
     dobCalenderInitialization();
+    document.querySelectorAll('.amountformat').forEach((amountin) => {
+        amountin.addEventListener('input', function (event) {
+            formatAndValidateAmountInput(this);
+        })
+     });
 });
 
 /* DOB calender Initialization */
@@ -588,8 +633,3 @@ function formatAndValidateAmountInput(input) {
     input.value = value;
  }
 
-document.querySelectorAll('.amountInput')((amountin) => {
-    amountin.addEventListener('input', function (event) {
-        formatAndValidateAmountInput(event);
-    })
- });

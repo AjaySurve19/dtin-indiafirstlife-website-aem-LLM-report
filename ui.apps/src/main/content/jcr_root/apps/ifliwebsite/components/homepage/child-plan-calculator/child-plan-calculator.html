@@ -145,6 +145,19 @@
                                 </div>
                                 <form action="/" class="child-plan-form ">
                                     <div class="child-plan-form-wrrp">
+                                        <div class="child-plan-form-wrapper">
+                                            <div class="input_wrap"
+                                                data-sly-test="${popup5.childamount}">
+                                                <input type="text" class="child-plan-input amountformat"
+                                                    placeholder="${popup5.childamount}"
+                                                    data-validation="${popup5.childamountvalidation}" pattern="${popup5.childamountvalidationPattern}"
+                                                    data-key="numericValidation" name="amountincome">
+                                                <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
+                                                    alt="right-icon-placeholder"
+                                                    class="right-icon-place cross-icon custom-close-btn">
+                                                <span class="error-txt"></span>
+                                            </div>
+                                        </div>
                                         <sly data-sly-list="${popup5.children}">
                                             <sly data-sly-test="${item.name=='AnnuallyMultifield'}">
                                                 <sly data-sly-list.category="${item.children}">
@@ -180,7 +193,7 @@
                                                             data-sly-test="${subquestion.incomequesinamount}">
                                                             <input type="text" class="child-plan-input amountformat"
                                                                 placeholder="${subquestion.incomequesinamount}"
-                                                                data-validation="onlynumeric" pattern="\d*"
+                                                                data-validation="${subquestion.incomequesinamountvalidation}" pattern="\d*"
                                                                 data-key="numericValidation" name="amountincome">
                                                             <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                                                 alt="right-icon-placeholder"
@@ -195,7 +208,7 @@
                                                                     data-sly-test="${category.incomequesin}">
                                                                     <label class="custom-radio">${category.incomequesin}
                                                                         <input class="radio-btn" type="radio"
-                                                                            name="annuallyEarn" checked>
+                                                                            name="annuallyEarn" data-sectionredirection="${category.subquestionredirect}" checked>
                                                                         <span class="checkmark"></span>
                                                                     </label>
                                                                 </div>
