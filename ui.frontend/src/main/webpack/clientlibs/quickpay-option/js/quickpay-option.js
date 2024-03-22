@@ -47,7 +47,7 @@ function initializeSlickSlider() {
         breakpoint: 767,
         settings: {
           slidesToShow: 4,
-          slidesToShow: 1.10,
+          slidesToShow: 1.20,
           arrows: false,
           dots: true,
         },
