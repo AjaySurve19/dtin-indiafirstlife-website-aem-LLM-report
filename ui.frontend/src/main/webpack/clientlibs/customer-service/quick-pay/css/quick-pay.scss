@@ -4,6 +4,10 @@
 
 
 .quick-pay-section {
+    padding-bottom: 48px;
+    @include mobile{
+        padding-bottom: 36px;
+    }
     .cmp-container {
         display: flex;
         justify-content: space-between;
