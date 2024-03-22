@@ -49,19 +49,22 @@ export function renderSearchPageFn(resultData, assetData, cfData, count) {
     updateResultNumbers(resultData, assetData, cfData, blogs, podcasts, others);
 
 
-    // if (blogs.length === 0) {
-    //     $blogSearches.append('<span>No results found</span>');
-    // }
-    // if (podcasts.length === 0) {
-    //     $podcastSearches.append('<span>No results found</span>');
-    //     $('.podcasts_section-load_more').addClass('dsp-none');
-    // }
-    // if (others.length === 0) {
-    //     $othersSearches.append('<span>No results found</span>');
-    // }
-    // if (assetData.length === 0) {
-    //     $documentSearches.append('<span>No results found</span>');
-    // }
+    if (blogs.length === 0) {
+        $blogSearches.append('<span>No results found</span>');
+        $('.viewMore').addClass('dsp-none');
+    }
+    if (podcasts.length === 0) {
+        $podcastSearches.append('<span>No results found</span>');
+        $('.viewMore').addClass('dsp-none');
+    }
+    if (others.length === 0) {
+        $othersSearches.append('<span>No results found</span>');
+        $('.viewMore').addClass('dsp-none');
+    }
+    if (assetData.length === 0) {
+        $documentSearches.append('<span>No results found</span>');
+        $('.viewMore').addClass('dsp-none');
+    }
 
     // $('.result_page-heading_div-subheading .result-number').text(resultData.length + assetData.length + cfData.length);
     // $('[data-result-tab=blogs] sup').text(blogs.length);
