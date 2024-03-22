@@ -52,6 +52,17 @@
             }
         }
 
+        .key-features-text-para {
+            .cmp-text {
+                p {
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 25.6px;
+                }
+            }
+        }
+
         .key-features-mainteaser {
             .cmp-container {
                 display: flex;
@@ -349,10 +360,10 @@
 
                 .how-to-buy-main {
                     .teaser {
-                        @include laptop{
+                        @include laptop {
                             width: 23.5%;
                         }
-                       
+
                         .cmp-teaser {
                             background-color: #FFEFE4;
                         }
@@ -499,6 +510,7 @@
                 .how-to-buy-main {
                     .teaser {
                         width: 23.5%;
+
                         .cmp-teaser {
                             background-color: #FFF;
                         }

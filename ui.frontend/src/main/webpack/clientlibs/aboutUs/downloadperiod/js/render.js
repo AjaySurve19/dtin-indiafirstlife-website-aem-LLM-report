@@ -70,15 +70,15 @@ export function rendercards(event, dropitem) {
     } else {
         for (let i = 0; i < cards.length; i++) {
             /* Search Button Click */
-            if(event.target.closest(".input_wrapper").querySelector('#searchInput') && event.target.closest(".input_wrapper").querySelector('#searchInput').value != ''){
-            
-                let searchText = event.target.closest(".input_wrapper").querySelector('#searchInput').value.trim();
+            if (event.target.closest(".input_wrapper").querySelector('#searchInput') && event.target.closest(".input_wrapper").querySelector('#searchInput').value != '') {
+
+                let searchText = event.target.closest(".input_wrapper").querySelector('#searchInput').value.toLowerCase().trim();
                 let selectedYearValue = event.target.closest('.download_period-wrapper').querySelector('.rightSideInput .input_wrapper[data-dropdown-key="parent_folder_name"] .selectedText').innerText;
                 let cardYearValue = cards[i]['parent_folder_name'];
                 let selectedMonthValue = event.target.closest('.download_period-wrapper').querySelector('.rightSideInput .input_wrapper[data-dropdown-key="currentfolder_name"] .selectedText').innerText.toLocaleLowerCase();
                 let cardMonthValue = cards[i]['currentfolder_name'].toLocaleLowerCase();
                 let cardHeading = cards[i].heading.toLocaleLowerCase();
-                
+
                 const searchTextArray = searchText.split(" ");
                 var searchTextPdf;
                 searchTextArray.forEach(function (word) {
@@ -87,8 +87,8 @@ export function rendercards(event, dropitem) {
                 if (searchTextPdf && selectedYearValue == cardYearValue && (selectedMonthValue.includes(cardMonthValue) || selectedMonthValue == 'select month')) {
                     rendercardsHTML(cards[i]);
                 }
-                
-            }else{
+
+            } else {
                 let currentdrop = event.target.querySelector("a");
                 if (currentdrop == null) {
                     currentdrop = event.target.innerHTML;
@@ -101,12 +101,12 @@ export function rendercards(event, dropitem) {
                     rendercardsHTML(cards[i]);
                 }
             }
-            
+
         }
     }
 
     /* search button click no record found */
-    if(document.querySelectorAll('.download_period-main-container .download_period-wrapper .lowerLayer_flex .pdfCard_redirect').length == 0){
+    if (document.querySelectorAll('.download_period-main-container .download_period-wrapper .lowerLayer_flex .pdfCard_redirect').length == 0) {
         document.querySelector(".download_period-wrapper .lowerLayer_flex").innerHTML = '';
         document.querySelector(".download_period-wrapper .lowerLayer_flex").innerHTML = "No records found";
     }
@@ -159,15 +159,58 @@ function sortRenderdropdown(currentFolderNamesArray, drop) {
         return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
     });
 
-    drop.querySelector(".dropdown_wrap .dropdown-content").innerHTML = '';
+    // drop.querySelector(".dropdown_wrap .dropdown-content").innerHTML = '';
 
     // Render HTML For Dropdown on basis of data-dropdown-key attribute
     camelCaseArray.forEach((currentValue, index) => {
         let dropitems = '<li class=""><a>' + currentValue + '</a></li>';
         drop.querySelector(".dropdown_wrap .dropdown-content").innerHTML += dropitems;
     });
+
+    if (camelCaseArray.length > 4) {
+        drop.querySelector('.dropdown_container .dropdown-content').classList.add('overflow-scroll')
+    }
+
 }
+
 /*Custom Sort For Descending  */
+// function customSort(itemA, itemB) {
+//     function extractValues(item) {
+//         const regexYearRange = /(\d{4})-(\d{4})/;
+//         const regexYear = /(\d{4})/;
+//         const regexMonthDay = /([a-zA-Z]+)-(\d{1,2})/;
+
+//         const matchYearRange = item.match(regexYearRange);
+//         const matchYear = item.match(regexYear);
+//         const matchMonthDay = item.match(regexMonthDay);
+
+//         if (matchYearRange) {
+//             return [parseInt(matchYearRange[1]), parseInt(matchYearRange[2]), 'year-range'];
+//         } else if (matchYear) {
+//             return [parseInt(matchYear[1]), parseInt(matchYear[1]), 'year'];
+//         } else if (matchMonthDay) {
+//             return [0, parseInt(matchMonthDay[2]), 'month-day'];
+//         } else {
+//             return [];
+//         }
+//     }
+
+//     function compareValues(valueA, valueB) {
+//         if (valueA[2] !== valueB[2]) {
+//             return valueA[2] === 'year' ? -1 : 1;
+//         }
+
+//         // If both are of the same type, compare their values
+//         return valueB[0] - valueA[0] || valueB[1] - valueA[1];
+//     }
+
+//     const valuesA = extractValues(itemA);
+//     const valuesB = extractValues(itemB);
+
+//     return compareValues(valuesA, valuesB);
+// }
+
+/* Custom Sort For Descending */
 function customSort(itemA, itemB) {
     function extractValues(item) {
         const regexYearRange = /(\d{4})-(\d{4})/;
@@ -183,7 +226,9 @@ function customSort(itemA, itemB) {
         } else if (matchYear) {
             return [parseInt(matchYear[1]), parseInt(matchYear[1]), 'year'];
         } else if (matchMonthDay) {
-            return [0, parseInt(matchMonthDay[2]), 'month-day'];
+            const month = matchMonthDay[1].toLowerCase();
+            const monthIndex = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'].indexOf(month);
+            return [monthIndex, parseInt(matchMonthDay[2]), 'month-day'];
         } else {
             return [];
         }
@@ -191,7 +236,7 @@ function customSort(itemA, itemB) {
 
     function compareValues(valueA, valueB) {
         if (valueA[2] !== valueB[2]) {
-            return valueA[2] === 'year' ? -1 : 1;
+            return valueA[2] === 'month-day' ? -1 : 1; // Prioritize month over year
         }
 
         // If both are of the same type, compare their values
@@ -203,3 +248,4 @@ function customSort(itemA, itemB) {
 
     return compareValues(valuesA, valuesB);
 }
+
