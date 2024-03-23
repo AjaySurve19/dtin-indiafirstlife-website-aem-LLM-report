@@ -82,7 +82,7 @@
                                         </searchtags>
 
                                         </items>
-                                    </Analytics>
+                                    </searchtagsfield>
                                     <facebookver
                                         jcr:primaryType="nt:unstructured"
                                         jcr:title="Facebook domain verification"
