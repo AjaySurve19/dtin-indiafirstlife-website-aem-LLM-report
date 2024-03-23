@@ -58,10 +58,11 @@ export function callGetEmailMobileApi(access_token, identifier) {
         var requestData = generateEmailMobileRequest(identifier);
 
         var requestJson = {
-            "requestJson": requestData,
+            "requestJson": {
+                "data": dataAes.encrypt(JSON.stringify(requestData))
+            },
             "headerJson": {
                 "Authorization": "Bearer " + access_token,
-                "encryptedIsFalse": true,
             }
         }
 
@@ -69,7 +70,8 @@ export function callGetEmailMobileApi(access_token, identifier) {
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
-                var response = resp.responseJson;
+                var response = dataAes.decrypt(resp.responseJson.data);
+                response = JSON.parse(response);
                 resolve(response);
             } else {
                 reject(resp.responseJson.errorMessage);
