@@ -190,6 +190,7 @@ $(".log-in-btn").click(function (event) {
 
                 callGetEmailMobileApi(access_token, 'mobile').then(function (res) {
                     console.log(res);
+                    getApplicationResp(res);
 
                     localStorage.setItem('applicationRes', JSON.stringify(res));
 
