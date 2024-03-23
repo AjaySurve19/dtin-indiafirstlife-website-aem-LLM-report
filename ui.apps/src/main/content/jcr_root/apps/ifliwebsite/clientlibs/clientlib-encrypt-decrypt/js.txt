@@ -1,3 +1,4 @@
 #base=js
 crypto.js
 encrypt-decrypt.js
+encryptFn-decryptFn.js
