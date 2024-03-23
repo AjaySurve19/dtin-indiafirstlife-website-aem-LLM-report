@@ -151,7 +151,7 @@
                                                 <input type="text" class="child-plan-input amountformat"
                                                     placeholder="${popup5.childamount}"
                                                     data-validation="${popup5.childamountvalidation}" pattern="${popup5.childamountvalidationPattern}"
-                                                    data-key="numericValidation" name="amountincome">
+                                                    data-key="${popup5.childamountvalidation ? popup5.childamountvalidation : 'numericValidation'}" name="amountincome">
                                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                                     alt="right-icon-placeholder"
                                                     class="right-icon-place cross-icon custom-close-btn">
@@ -337,10 +337,10 @@
                                                             <div class="tab-content">
                                                                 <div class="chosenBtn active"
                                                                     id="maleBtn-${listItemList.count}"
-                                                                    data-redirect="${listItem.redirectYes}">Yes</div>
+                                                                    data-redirect="${listItem.redirectYes}" data-sectionredirection="${listItem.redirectYes}">Yes</div>
                                                                 <div class="chosenBtn"
                                                                     id="femaleBtn${listItemList.count}"
-                                                                    data-redirect="${listItem.redirectNo}">No</div>
+                                                                    data-redirect="${listItem.redirectNo}"  data-sectionredirection="${listItem.redirectYes}">No</div>
                                                             </div>
                                                         </div>
                                                     </sly>
