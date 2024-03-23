@@ -26,6 +26,10 @@
     display: none;
 }
 
+b {
+    font-weight: bold !important;
+}
+
 .dsp-block {
     display: block;
 }
@@ -373,6 +377,11 @@ button{
 .bullet_points ul, .bullet_points ul li{
     list-style: disc;
     margin-left: 10px;
+}
+.numeric_points ol, .numeric_points ol li{
+    list-style: decimal;
+    margin-left: 10px;
+
 }
 
 sup {

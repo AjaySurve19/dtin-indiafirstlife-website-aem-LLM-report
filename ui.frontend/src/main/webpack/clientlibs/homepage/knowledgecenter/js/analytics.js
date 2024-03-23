@@ -6,7 +6,8 @@ import { knowledgecenterInteraction } from '../../../analytics/js/data-layer';
 try {
     var viewAllCta = document.querySelector('.knowledgecenter-main .adv-click');
     var knowledgeCenterTabs = document.querySelectorAll('.knowledgecenter-main .kldc-rhs .kldc-type span');
-    var knowledgeCenterCardButton = document.querySelectorAll('.knowledgecenter-main .kldc-body .kldc-card .kldc-rdm-btn');
+    // var knowledgeCenterCardButton = document.querySelectorAll('.knowledgecenter-main .kldc-body .kldc-card .kldc-rdm-btn'); // analytics changes
+    var knowledgeCenterCardButton = document.querySelectorAll('.knowledgecenter-main .kldc-body .kldc-card .kldc-card-link');
 
     if (viewAllCta) {
         viewAllCta.addEventListener('click', function (event) {

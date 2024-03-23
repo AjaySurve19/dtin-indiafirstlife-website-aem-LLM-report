@@ -1,6 +1,8 @@
 import { isFormValid } from "../../../../navigationifl/header/js/validation";
 import { callTokenizationApiIFLI } from "../js/api";
 import { clearBookTimePopupValues } from "../../../../customer-service/popup/js/popup";
+import { FeedbackDateAnalytics } from "../../getcallbackcmp/js/analytics";
+import { getCallBackButtons } from "../js/analytics";
 
 document.addEventListener('DOMContentLoaded', function () {
     calenderInitialization();
@@ -12,6 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 function calenderInitialization() {
     var currentDate = new Date();
+    var DobAnalyticsFlag = true;
 
     if (document.querySelector('#datecalender')) {
         var airDatepicker = new AirDatepicker('#datecalender', {
@@ -64,6 +67,13 @@ function calenderInitialization() {
                 if (formattedDate != '') {
                     document.querySelector(".dateofb-wrapper input").classList.remove("error-active");
                     document.querySelector(".dateofb-wrapper span").innerHTML = '';
+                }
+                if(DobAnalyticsFlag){
+                    FeedbackDateAnalytics(formattedDate.datepicker.$el);
+                    DobAnalyticsFlag = false;
+                }
+                else{
+                    DobAnalyticsFlag = true;
                 }
             }
         });
@@ -193,8 +203,9 @@ function bookTimeEvent() {
             if (formValidation) {
                 bookTimeSlotPopup.setAttribute('data-key', event.target.getAttribute("data-key"));
                 bookTimeSlotPopup.style.display = 'block';
-                document.body.style.overflow = 'hidden'
-                $('#air-datepicker-global-container').addClass('z-index-max')
+                document.body.style.overflow = 'hidden';
+                $('#air-datepicker-global-container').addClass('z-index-max');
+                getCallBackButtons(event.target);
             }// Disable scrolling
         });
     }

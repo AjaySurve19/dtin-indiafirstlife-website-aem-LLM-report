@@ -1,3 +1,6 @@
+import { callGetSearchResultApi } from "./api";
+import { renderSearchResult } from "./render";
+
 /* var header = document.querySelector('.header_container');
 
 window.onscroll = function () {
@@ -75,7 +78,7 @@ document.addEventListener('click', function (event) {
   if (!event.target.closest('.dropdown_container')) {
     closeDropdown();
   }
-  
+
   if ($(event.target).hasClass("notif_img_evt") || $(event.target).parents().hasClass("notificication_wrapper-evt")) {
     console.log('');
   } else {
@@ -102,6 +105,30 @@ function closeDropdown(selectContainer) {
 // hover navbar js start
 // JavaScript for handling hover and showing dropdown menu
 document.addEventListener("DOMContentLoaded", function () {
+
+  $('.search_input_div-icon').on('click', function (event) {
+    var inputValue = $(this).next().val().trim();
+    var resultPagePath = $('#resultPagePath').val().trim();
+    if (inputValue) {
+      window.location.href = `${resultPagePath}.html?result=${inputValue}`; // Redirect to the result page
+    }
+  })
+
+  // Search Result logic
+  $('#header-search-evt').on('keyup', function (event) {
+    if (event.key === 'Enter') {
+      var inputValue = $(this).val().trim();
+      var resultPagePath = $('#resultPagePath').val().trim();
+      if (inputValue) {
+        window.location.href = `${resultPagePath}.html?result=${inputValue}`; // Redirect to the result page
+      }
+    } else {
+      var inputValue = $(this).val().trim();
+      searchResultFn(inputValue);
+    }
+  });
+  // Search Result logic
+
   const hoverItems = document.querySelectorAll('.hover-trigger');
   const navbarOverlay = document.getElementById('navbar-overlay-evt');
 
@@ -118,7 +145,7 @@ document.addEventListener("DOMContentLoaded", function () {
     item.addEventListener('mouseout', function () {
       item.classList.remove('active');
       content.classList.remove('show');
-      if(!$('.menu-image').hasClass('turnImg')) {
+      if (!$('.menu-image').hasClass('turnImg')) {
         navbarOverlay.classList.add('dsp-none');
       }
     });
@@ -132,7 +159,7 @@ document.addEventListener("DOMContentLoaded", function () {
     content.addEventListener('mouseout', function () {
       item.classList.remove('active');
       content.classList.remove('show');
-      if(!$('.menu-image').hasClass('turnImg')) {
+      if (!$('.menu-image').hasClass('turnImg')) {
         navbarOverlay.classList.add('dsp-none');
       }
     });
@@ -163,29 +190,29 @@ document.addEventListener("DOMContentLoaded", function () {
 
   //Option open after opening the humburger start
   var dropdownBtn = document.getElementById("dropdown-btn");
-      var dropdownContent = document.getElementById("dropdown-content");
+  var dropdownContent = document.getElementById("dropdown-content");
 
-      dropdownBtn.addEventListener("click", function () {
-        if (dropdownContent.classList.contains("show")) {
-          dropdownContent.classList.remove("show");
-          dropdownBtn.innerText = "+";
-        } else {
-          dropdownContent.classList.add("show");
-          dropdownBtn.innerText = "-";
-        }
-      });
+  dropdownBtn.addEventListener("click", function () {
+    if (dropdownContent.classList.contains("show")) {
+      dropdownContent.classList.remove("show");
+      dropdownBtn.innerText = "+";
+    } else {
+      dropdownContent.classList.add("show");
+      dropdownBtn.innerText = "-";
+    }
+  });
 
-      // Close the dropdown if the user clicks outside of it
-      window.addEventListener("click", function (event) {
-        if (!event.target.matches('#dropdown-btn')) {
-          if (dropdownContent.classList.contains("show")) {
-            dropdownContent.classList.remove("show");
-            dropdownBtn.innerText = "+";
-          }
-        }
-      });
-      //Option open after opening the humburger end
-  
+  // Close the dropdown if the user clicks outside of it
+  window.addEventListener("click", function (event) {
+    if (!event.target.matches('#dropdown-btn')) {
+      if (dropdownContent.classList.contains("show")) {
+        dropdownContent.classList.remove("show");
+        dropdownBtn.innerText = "+";
+      }
+    }
+  });
+  //Option open after opening the humburger end
+
 });
 
 
@@ -244,7 +271,7 @@ $('.notif_img_evt').on('click', function () {
   $('.notificication_wrapper-evt').toggleClass('dsp-none')
 })
 
-$('.header-search-open-evt').on('click', function() {
+$('.header-search-open-evt').on('click', function () {
   $('.search-search_wrapper_evt').removeClass('dsp-none');
 })
 
@@ -266,9 +293,9 @@ $('.more-submenu_list_toggle_evt').on('click', function (e) {
 })
 
 $('#header-search-evt').on('keyup', function () {
-  if($(this).val() != '') {
+  if ($(this).val() != '') {
     $('.search_result_div-typing_state').removeClass('dsp-none');
-    $('.search_result_div-popular_searches_div').addClass('dsp-none');
+    // $('.search_result_div-popular_searches_div').addClass('dsp-none');
   } else {
     $('.search_result_div-typing_state').addClass('dsp-none');
     $('.search_result_div-popular_searches_div').removeClass('dsp-none');
@@ -277,107 +304,135 @@ $('#header-search-evt').on('keyup', function () {
 
 function startDictation() {
   if (window.hasOwnProperty('webkitSpeechRecognition')) {
-      var recognition = new webkitSpeechRecognition();
-      recognition.continuous = false;
-      recognition.interimResults = false;
-      var originalPlaceholder; 
-      //recognition.lang = "en-US";
-      if (window.location.href.indexOf("/hi") > -1) {
-          recognition.lang = "hi";
-          var id = document.querySelectorAll('#header-search-evt');
-          for (var i = 0; i < id.length; i++) {
-              originalPlaceholder = id[i].placeholder;
-              id[i].placeholder = "अब बोलें...";
-          }
-      } else if (window.location.href.indexOf("/gujarati") > -1) {
-          recognition.lang = "gu";
-          var id = document.querySelectorAll('#header-search-evt');
-          for (var i = 0; i < id.length; i++) {
-            originalPlaceholder = id[i].placeholder;
-              id[i].placeholder = "હવે બોલો...";
-          }
-      } else if (window.location.href.indexOf("/oriya") > -1) {
-          recognition.lang = "or";
-          var id = document.querySelectorAll('#header-search-evt');
-          for (var i = 0; i < id.length; i++) {
-            originalPlaceholder = id[i].placeholder;
-              id[i].placeholder = "ଏବେ କୁହନ୍ତୁ...";
-          }
-      } else if (window.location.href.indexOf("/bengali") > -1) {
-          recognition.lang = "bn";
-          var id = document.querySelectorAll('#header-search-evt');
-          for (var i = 0; i < id.length; i++) {
-            originalPlaceholder = id[i].placeholder;
-              id[i].placeholder = "এখন বলো...";
-          }
-      } else if (window.location.href.indexOf("/tamil") > -1) {
-          recognition.lang = "ta";
-          var id = document.querySelectorAll('#header-search-evt');
-          for (var i = 0; i < id.length; i++) {
-            originalPlaceholder = id[i].placeholder;
-              id[i].placeholder = "இப்பொழுது பேசவும்...";
-          }
-      } else if (window.location.href.indexOf("/telugu") > -1) {
-          recognition.lang = "te";
-          var id = document.querySelectorAll('#header-search-evt');
-          for (var i = 0; i < id.length; i++) {
-            originalPlaceholder = id[i].placeholder;
-              id[i].placeholder = "ఇప్పుడు మాట్లాడు...";
-          }
-      } else if (window.location.href.indexOf("/marathi") > -1) {
-          recognition.lang = "mr";
-          var id = document.querySelectorAll('#header-search-evt');
-          for (var i = 0; i < id.length; i++) {
-            originalPlaceholder = id[i].placeholder;
-              id[i].placeholder = "आता बोला...";
-          }
-      } else if (window.location.href.indexOf("/kannada") > -1) {
-          recognition.lang = "kn";
-          var id = document.querySelectorAll('#header-search-evt');
-          for (var i = 0; i < id.length; i++) {
-            originalPlaceholder = id[i].placeholder;
-              id[i].placeholder = "ಈಗ ಮಾತನಾಡಿರಿ...";
-          }
-      } else if (window.location.href.indexOf("/malayalam") > -1) {
-          recognition.lang = "ml";
-          var id = document.querySelectorAll('#header-search-evt');
-          for (var i = 0; i < id.length; i++) {
-            originalPlaceholder = id[i].placeholder;
-              id[i].placeholder = "ഇപ്പോൾ സംസാരിക്കുക...";
-          }
-      } else {
-          recognition.lang = "en-US";
-          var id = document.querySelectorAll('#header-search-evt');
-          for (var i = 0; i < id.length; i++) {
-            originalPlaceholder = id[i].placeholder;
-              id[i].placeholder = "Speak Now...";
-          }
+    var recognition = new webkitSpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    var originalPlaceholder;
+    //recognition.lang = "en-US";
+    if (window.location.href.indexOf("/hi") > -1) {
+      recognition.lang = "hi";
+      var id = document.querySelectorAll('#header-search-evt');
+      for (var i = 0; i < id.length; i++) {
+        originalPlaceholder = id[i].placeholder;
+        id[i].placeholder = "अब बोलें...";
       }
-      $(".search_input_div-speak_evt").prev().addClass("pulse-ring");
-      recognition.start();
-      recognition.onresult = function(e) {
-          //document.getElementById('test').style.display = 'block';
-          //document.getElementById('image').style.display = 'none';
-          //document.getElementById('loader').style.display = 'block';
-          var id = document.querySelectorAll('#header-search-evt');
-          for (var i = 0; i < id.length; i++) {
-              id[i].value = e.results[0][0].transcript;
-              id[i].placeholder = originalPlaceholder;
-          }
-          //document.getElementById('transcript').value = e.results[0][0].transcript;
-          $(".search_input_div-speak_evt").prev().removeClass("pulse-ring");
-          recognition.stop();
-          // searchRedirect(e.results[0][0].transcript+"&voicesearch=true");
-          //   document.getElementById('labnol').submit();
-          // getData();
-          console.log('e: ', e);
-      };
-      recognition.onerror = function(e) {
-        $(".search_input_div-speak_evt").prev().removeClass("pulse-ring");
-          recognition.stop();
+    } else if (window.location.href.indexOf("/gujarati") > -1) {
+      recognition.lang = "gu";
+      var id = document.querySelectorAll('#header-search-evt');
+      for (var i = 0; i < id.length; i++) {
+        originalPlaceholder = id[i].placeholder;
+        id[i].placeholder = "હવે બોલો...";
       }
+    } else if (window.location.href.indexOf("/oriya") > -1) {
+      recognition.lang = "or";
+      var id = document.querySelectorAll('#header-search-evt');
+      for (var i = 0; i < id.length; i++) {
+        originalPlaceholder = id[i].placeholder;
+        id[i].placeholder = "ଏବେ କୁହନ୍ତୁ...";
+      }
+    } else if (window.location.href.indexOf("/bengali") > -1) {
+      recognition.lang = "bn";
+      var id = document.querySelectorAll('#header-search-evt');
+      for (var i = 0; i < id.length; i++) {
+        originalPlaceholder = id[i].placeholder;
+        id[i].placeholder = "এখন বলো...";
+      }
+    } else if (window.location.href.indexOf("/tamil") > -1) {
+      recognition.lang = "ta";
+      var id = document.querySelectorAll('#header-search-evt');
+      for (var i = 0; i < id.length; i++) {
+        originalPlaceholder = id[i].placeholder;
+        id[i].placeholder = "இப்பொழுது பேசவும்...";
+      }
+    } else if (window.location.href.indexOf("/telugu") > -1) {
+      recognition.lang = "te";
+      var id = document.querySelectorAll('#header-search-evt');
+      for (var i = 0; i < id.length; i++) {
+        originalPlaceholder = id[i].placeholder;
+        id[i].placeholder = "ఇప్పుడు మాట్లాడు...";
+      }
+    } else if (window.location.href.indexOf("/marathi") > -1) {
+      recognition.lang = "mr";
+      var id = document.querySelectorAll('#header-search-evt');
+      for (var i = 0; i < id.length; i++) {
+        originalPlaceholder = id[i].placeholder;
+        id[i].placeholder = "आता बोला...";
+      }
+    } else if (window.location.href.indexOf("/kannada") > -1) {
+      recognition.lang = "kn";
+      var id = document.querySelectorAll('#header-search-evt');
+      for (var i = 0; i < id.length; i++) {
+        originalPlaceholder = id[i].placeholder;
+        id[i].placeholder = "ಈಗ ಮಾತನಾಡಿರಿ...";
+      }
+    } else if (window.location.href.indexOf("/malayalam") > -1) {
+      recognition.lang = "ml";
+      var id = document.querySelectorAll('#header-search-evt');
+      for (var i = 0; i < id.length; i++) {
+        originalPlaceholder = id[i].placeholder;
+        id[i].placeholder = "ഇപ്പോൾ സംസാരിക്കുക...";
+      }
+    } else {
+      recognition.lang = "en-US";
+      var id = document.querySelectorAll('#header-search-evt');
+      for (var i = 0; i < id.length; i++) {
+        originalPlaceholder = id[i].placeholder;
+        id[i].placeholder = "Speak Now...";
+      }
+    }
+    $(".search_input_div-speak_evt").prev().addClass("pulse-ring");
+    recognition.start();
+    recognition.onresult = function (e) {
+      //document.getElementById('test').style.display = 'block';
+      //document.getElementById('image').style.display = 'none';
+      //document.getElementById('loader').style.display = 'block';
+      var id = document.querySelectorAll('#header-search-evt');
+      for (var i = 0; i < id.length; i++) {
+        id[i].value = e.results[0][0].transcript;
+        id[i].placeholder = originalPlaceholder;
+        searchResultFn(id[0].value);
+      }
+      //document.getElementById('transcript').value = e.results[0][0].transcript;
+      $(".search_input_div-speak_evt").prev().removeClass("pulse-ring");
+      recognition.stop();
+      // searchRedirect(e.results[0][0].transcript+"&voicesearch=true");
+      //   document.getElementById('labnol').submit();
+      // getData();
+      console.log('e: ', e);
+    };
+    recognition.onerror = function (e) {
+      $(".search_input_div-speak_evt").prev().removeClass("pulse-ring");
+      recognition.stop();
+    }
   }
 }
-$(".search_input_div-speak_evt").click(function() {
+$(".search_input_div-speak_evt").click(function () {
   startDictation();
 });
+
+function searchResultFn(inputValue) {
+  // Check if input value is at least 3 characters long and if result count exists
+  if (inputValue.length >= 3) {
+    var count = $('.resultCount').map(function () {
+      return $(this).val().trim();
+    }).get();
+
+    callGetSearchResultApi(inputValue)
+      .then(function (res) {
+        let resultData = res?.searchResult || [];
+        let assetData = res?.assetResult || [];
+
+        if (resultData.length > 0 || assetData.length > 0) {
+          renderSearchResult(resultData, assetData, count);
+          $('.search_result_div-no_results').addClass('dsp-none'); // Hide the "No Results" message
+        } else {
+          $('.search_result_div-default').addClass('dsp-none');
+          $('.search_result_div-no_results').removeClass('dsp-none'); // Show the "No Results" message
+          $('.search_result_div-no_results .no-result').html(inputValue);
+        }
+      })
+      .catch(function (error) {
+        console.error(error);
+      });
+  }
+}

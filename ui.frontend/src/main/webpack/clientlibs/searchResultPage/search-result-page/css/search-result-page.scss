@@ -100,7 +100,7 @@
             margin-bottom: 16px;
         }
     }
-    .products_section-product_wrapper {
+    .products_section-product_card {
         display: flex;
         padding: 24px 0px;
         border-bottom: 1px solid #DEDCDD;
@@ -111,6 +111,9 @@
             border-radius: 8px;
             border-bottom: none;
             margin-bottom: 24px;
+        }
+        &.dsp-none {
+            display: none !important;
         }
         &:last-child {
             border-bottom: none;
@@ -208,6 +211,16 @@
                         font-size: rem(14px);
                     }
                 }
+                a {
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: 400;
+                    line-height: 19px;
+                    color: $white-1;
+                    @include tab {
+                        font-size: rem(14px);
+                    }
+                }
                 @include tab {
                     width: 100%;
                     padding: 12px;
@@ -229,11 +242,43 @@
                         font-size: rem(14px);
                     }
                 }
+                a {
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: 400;
+                    line-height: 19px;
+                    color: $yankees-blue;
+                    @include tab {
+                        font-size: rem(14px);
+                    }
+                }
                 @include tab {
                     width: 100%;
                     padding: 12px;
                 }
             }
+        }
+    }
+    .viewMore {
+        padding: 16px;
+        max-width: 182px;
+        margin: 0 auto;
+        border: 0.4px solid #757172;
+        border-radius: 100px;
+        text-align: center;
+        cursor: pointer;
+        margin-bottom: 24px;
+        margin-top: 24px;
+        span {
+            color: $yankees-blue;
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-weight: 400;
+            line-height: 16px;
+        }
+        @include tab {
+            margin-top: 32px;
+            max-width: 206px;
         }
     }
 }
@@ -269,15 +314,22 @@
             flex-direction: column;
             row-gap: 24px;
         }
+        &.dsp-none {
+            display: none !important;
+        }
 
         .blogs_section-blog_wrapper {
             max-width: calc(33% - 12px);
+            width: 100%;
             @include tab {
                 display: flex;
                 flex-direction: row-reverse;
                 justify-content: space-between;
                 max-width: 100%;
                 gap: 10px;
+            }
+            &.dsp-none {
+                display: none !important;
             }
 
             img {
@@ -359,46 +411,32 @@
                     }
                 }
 
-                .blog_details-read_more {
-                    display: block;
-                    padding: 14.5px 24px;
-                    border-radius: 100px;
-                    border: 0.4px solid #757172;
-                    cursor: pointer;
-                    width: max-content;
-                    @include tab {
-                        display: none;
-                    }
-                    span {
-                        color: $yankees-blue;
-                        font-family: $gotham-pro;
-                        font-size: rem(16px);
-                        font-weight: 500;
-                        line-height: 19px;
-                    }
-                }
-            }
-        }
-
-        .blogs_section-view_all {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            span {
-                font-family: $gotham-pro;
-                font-size: rem(16px);
-                font-weight: 400;
-                line-height: 19px;
-                color: $Aubergine;
-            }
-            @include tab {
-                display: flex;
             }
         }
     }
+    .viewMore {
+        padding: 16px;
+        max-width: 182px;
+        margin: 0 auto;
+        border: 0.4px solid #757172;
+        border-radius: 100px;
+        text-align: center;
+        cursor: pointer;
+        margin-bottom: 24px;
+        margin-top: 24px;
+        span {
+            color: $yankees-blue;
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-weight: 400;
+            line-height: 16px;
+        }
+        @include tab {
+            margin-top: 32px;
+            max-width: 206px;
+        }
+    }
 }
-
 
 .result_page-podcasts_section {
     margin-top: 38px;
@@ -434,10 +472,15 @@
 
         .podcasts_section-podcast_wrapper {
             max-width: calc(33% - 12px);
+            width: 100%;
             @include tab {
                 display: flex;
                 max-width: 100%;
                 gap: 16px;
+            }
+
+            &.dsp-none {
+                display: none !important;
             }
 
             img {
@@ -544,7 +587,7 @@
         }
 
     }
-    .podcasts_section-load_more {
+    .viewMore {
         padding: 16px;
         max-width: 182px;
         margin: 0 auto;
@@ -553,6 +596,7 @@
         text-align: center;
         cursor: pointer;
         margin-bottom: 24px;
+        margin-top: 24px;
         span {
             color: $yankees-blue;
             font-family: $gotham-pro;
@@ -580,6 +624,7 @@
         color: $primary-charcoal;
         font-weight: 500;
         line-height: 35px;
+        padding-bottom: 32px;
 
         @include tab {
             font-size: rem(24px);
@@ -591,8 +636,11 @@
         padding-bottom: 32px;
         border-bottom: 1px solid #DEDCDD;
 
-        &:nth-last-child(2) {
+        &:last-child {
             border-bottom: none;
+        }
+        &:first-child {
+            padding-top: 0;
         }
 
         @include tab {
@@ -630,8 +678,8 @@
         }
     }
 
-    .others_section-load_more {
-        display: none;
+    .viewMore {
+        // display: none;
         padding: 16px;
         max-width: 206px;
         margin: 0 auto;
@@ -640,6 +688,7 @@
         text-align: center;
         cursor: pointer;
         margin-bottom: 24px;
+        margin-top: 24px;
         span {
             color: $yankees-blue;
             font-family: $gotham-pro;
