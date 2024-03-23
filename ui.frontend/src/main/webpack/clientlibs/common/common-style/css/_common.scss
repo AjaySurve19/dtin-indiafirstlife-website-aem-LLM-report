@@ -430,6 +430,8 @@ sub{
         }
     }
 
+    
+
     // image tag
     .image{
         .cmp-image{
@@ -445,3 +447,32 @@ sub{
    
 
   }
+  // table without header
+  .tbl-no-header{
+    .tax-rate-table{
+        @include mobile{
+            min-width:unset !important ;
+            
+        }
+    }
+    table{
+        @include mobile{
+            width: 600px;
+        }
+        display: block;
+        overflow-x: auto;
+        tbody{
+            tr{
+                &:first-child{
+                    background: transparent !important;
+                    td{
+                        p{
+                            color: #221F20 !important;
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+}
