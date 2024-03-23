@@ -1,7 +1,7 @@
 import { callGetPolicyStatusApi, callGetPtsDataApi } from "./api";
 
 export function renderMyApplication(applicationObj) {
-    let policyDetails = applicationObj?.policyDetails;
+    let policyDetails = applicationObj;
 
     $('.trackapplicationstatus').removeClass('dsp-none');
 
@@ -43,10 +43,16 @@ export function renderMyApplication(applicationObj) {
             //     "StatusCode": "0000"
             // };
 
-            let policyStatus = policyStatusRes?.ESB_PolicyStatus_Resp?.Status;
+            let policyStatus = responses?.ESB_PolicyStatus_Resp?.Status;
+            let ptsData = responses?.PTS_DataResponse[0];
 
-            $('.policy-app-status').html("");
-            $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsDataRes));
+
+            // $('.policy-app-status').html("");
+            if (isMobile()) {
+                $('.policyappli-status-mob').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index));
+            } else {
+                $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index));
+            }
 
         }).catch(function (error) {
             console.error(error);

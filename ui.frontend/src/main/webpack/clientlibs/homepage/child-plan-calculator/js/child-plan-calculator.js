@@ -124,7 +124,7 @@ chidPlanSections.forEach((section) => {
                     popups[currentPopupIndex].classList.add("closestblock");
                     if (e.currentTarget != null) {
                         if (e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
-                            if (e.currentTarget.getAttribute("data-sucess-redirect") == null) {
+                            if (e.currentTarget.getAttribute("data-sucess-redirect") == null || e.currentTarget.getAttribute("data-sucess-redirect")=="null") {
                                 e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                             }
                         }
@@ -133,7 +133,7 @@ chidPlanSections.forEach((section) => {
                         }
                     } else {
                         if (e.target.hasAttribute(("data-sucess-redirect"))) {
-                            if (e.target.getAttribute("data-sucess-redirect") == null) {
+                            if (e.target.getAttribute("data-sucess-redirect") == null || e.target.getAttribute("data-sucess-redirect")=="null") {
                                 e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                             }
                         }
