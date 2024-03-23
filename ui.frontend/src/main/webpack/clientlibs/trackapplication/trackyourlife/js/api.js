@@ -70,7 +70,6 @@ export function callGetEmailMobileApi(access_token, identifier) {
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
-                debugger
                 var response = dataAes.decrypt(resp.responseJson.data);
                 response = JSON.parse(response);
                 resolve(response);
