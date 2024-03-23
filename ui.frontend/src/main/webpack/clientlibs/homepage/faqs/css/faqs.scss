@@ -259,7 +259,12 @@
                             }
 
                             table {
-                                width: 100%;
+                                @include mobile{
+                                    width: 100%;
+                                    display: block;
+                                    overflow-x:auto ;
+                                }
+                                
 
                                 tbody {
 
