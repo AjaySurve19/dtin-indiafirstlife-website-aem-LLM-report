@@ -69,3 +69,7 @@
 <!-- Organization Schema Start--><sly data-sly-test="${pageProperties.orgschema}"><script type="application/ld+json">${pageProperties.orgschema @context="scriptComment"} </script></sly><sly data-sly-test="${!pageProperties.orgschema}"><script type="application/ld+json">${inheritedPageProperties.orgschema @context="scriptComment"} </script></sly> <!-- Organization Schema End-->
 <!-- Website Schema Start--><sly data-sly-test="${pageProperties.webschema}"><script type="application/ld+json">${pageProperties.webschema @context="scriptComment"} </script></sly><sly data-sly-test="${!pageProperties.webschema}"><script type="application/ld+json">${inheritedPageProperties.webschema @context="scriptComment"} </script></sly> <!-- Website Schema End-->
 <!-- Category Schema Start--><sly data-sly-test="${pageProperties.categoryschema}"><script type="application/ld+json">${pageProperties.categoryschema @context="scriptComment"} </script></sly><!-- Category Schema End-->
+<sly data-sly-test="${!wcmmode.edit}"><sly data-sly-include="ldscript.html"></sly>
+<sly data-sly-use.data="${'com.ifli.website.core.models.IFLConfigModel'}">
+var ocdObj = {<sly data-sly-list.apimap="${data.getConfigMap}"> ${apimap}:"${data.getConfigMap[apimap]}",</sly>} </script></sly>
+   
