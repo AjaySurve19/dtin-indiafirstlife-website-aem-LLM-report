@@ -81,10 +81,16 @@
                 align-items: center;
 
                 .share-link__wrapper {
-                    .share-link__button {}
+                    .share-link__button {
+                        cursor: pointer;
+                    }
 
                     .share-link__popup {
                         z-index: 10;
+                        cursor: pointer;
+                        .share-link__popup-links{
+                            cursor: pointer;
+                        }
                     }
                 }
 
@@ -94,6 +100,8 @@
 
                     @include mobile {
                         gap: 0px;
+                        display: flex;
+                        flex-wrap: wrap;
                     }
 
                     .listofli {
@@ -105,6 +113,7 @@
 
                         @include mobile {
                             line-height: 20px;
+                            width: max-content;
                         }
                     }
 

@@ -1,0 +1,91 @@
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/blog-details/text-with-bg-color/css/text-with-bg-color.scss ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.bg-peach {
+  background-color: #FFEEEA;
+}
+@media (max-width: 767px) {
+  .bg-peach {
+    background-color: unset;
+  }
+}
+
+.mx-w846 {
+  max-width: 846px;
+  width: 100%;
+  margin: 0 auto;
+  float: unset !important;
+}
+@media (max-width: 1024px) {
+  .mx-w846 {
+    padding: 0 24px;
+  }
+}
+@media (max-width: 767px) {
+  .mx-w846 {
+    padding: 0 16px;
+  }
+}
+.mx-w846 .cmp-text {
+  border-radius: 40px;
+  margin: 40px auto;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .mx-w846 .cmp-text {
+    border-radius: 16px;
+    background: #EDF4FD;
+    padding: 56px 16px;
+  }
+}
+.mx-w846 .cmp-text h3 {
+  color: #19417A;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 25.92px;
+}
+.mx-w846 .cmp-text p {
+  color: #19417A;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 18.56px;
+  letter-spacing: -0.2px;
+}
+.mx-w846 .cmp-text ol {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: end;
+      -ms-flex-align: end;
+          align-items: flex-end;
+  gap: 24px;
+  margin-left: 16px;
+}
+.mx-w846 .cmp-text ol li {
+  color: #000;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 18.56px;
+  letter-spacing: -0.3px;
+  list-style: unset;
+}
+.mx-w846 .cmp-text ol li b {
+  font-weight: 700;
+}

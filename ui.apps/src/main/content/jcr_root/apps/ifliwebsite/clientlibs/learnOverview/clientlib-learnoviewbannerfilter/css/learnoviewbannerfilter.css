@@ -1,0 +1,140 @@
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/learnOverview/learnOverViewFilter/css/learnoviewfilter.scss ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.learn-over-view-filter-cont.box-container {
+  padding: 0;
+  position: sticky;
+  top: 111px;
+  z-index: 14;
+}
+
+.learn-over-view-filter-cont.box-container.pd-16-32 {
+  padding: 16px 0;
+}
+@media (max-width: 767px) {
+  .learn-over-view-filter-cont.box-container.pd-16-32 {
+    padding: 8px 0px 24px 0px;
+  }
+}
+
+.learno-filter-main-container {
+  width: 100%;
+  border-radius: 32px;
+  background: #EDF4FD;
+  padding: 8px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 16px;
+  position: relative;
+}
+.learno-filter-main-container::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 1024px) {
+  .learno-filter-main-container {
+    padding: 10px 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -ms-scroll-snap-type: x mandatory;
+        scroll-snap-type: x mandatory;
+    scroll-padding: 16px;
+    height: 56px;
+    border-radius: 0;
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none !important;
+    /* Firefox */
+    scrollbar-width: initial;
+  }
+}
+@media (max-width: 767px) {
+  .learno-filter-main-container {
+    padding: 10px 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -ms-scroll-snap-type: x mandatory;
+        scroll-snap-type: x mandatory;
+    scroll-padding: 16px;
+    height: 56px;
+    border-radius: 0;
+  }
+}
+.learno-filter-main-container .learno-tabs {
+  scroll-snap-align: start;
+}
+.learno-filter-main-container .learno-tabs a {
+  border-radius: 40px;
+  padding: 8px 12px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 18.56px;
+  color: #1C2945;
+  cursor: pointer;
+}
+.learno-filter-main-container .learno-tabs a.active {
+  background: #C7E0F8;
+  font-weight: 500;
+  background: #C7E0F8;
+  position: relative;
+  left: 0;
+  padding-left: 44px;
+}
+.learno-filter-main-container .learno-tabs a.active::before {
+  content: url("/content/dam/ifliwebsite/icons/right-tab-arrow.png");
+  height: 24px;
+  width: 24px;
+  position: absolute;
+  left: 15px;
+}
+@media (max-width: 767px) {
+  .learno-filter-main-container .learno-tabs a {
+    width: auto;
+    min-width: -webkit-max-content;
+    min-width: -moz-max-content;
+    min-width: max-content;
+  }
+}
+@media (max-width: 767px) {
+  .learno-filter-main-container::-webkit-scrollbar {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .learno-filter-main-container {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+}
+
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+  /* Safari and Chrome */
+  .learno-filter-main-container {
+    display: -webkit-box;
+  }
+  /* Safari only override */
+  ::i-block-chrome,
+.learno-filter-main-container {
+    display: -webkit-box;
+  }
+}
+@media (max-width: 767px) {
+  .topbanner {
+    margin-top: 0;
+  }
+}
+.topbanner.learnbannerfilter {
+  padding: 0;
+}

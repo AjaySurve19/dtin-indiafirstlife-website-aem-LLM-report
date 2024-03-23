@@ -1,0 +1,101 @@
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/not-found/css/not-found.scss ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.not-found-container {
+  width: 100vw;
+  height: 100vh;
+  background: var(--brand-orange-orange-50, #FFEFE4);
+}
+.not-found-container .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  height: 100%;
+}
+.not-found-container .cmp-container .teaser .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 30px;
+}
+.not-found-container .cmp-container .teaser .cmp-teaser .cmp-teaser__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 16px;
+}
+@media (max-width: 767px) {
+  .not-found-container .cmp-container .teaser .cmp-teaser .cmp-teaser__content {
+    gap: 24px;
+  }
+}
+.not-found-container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+  color: var(--grays-gray-900, #3B3939);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 25px;
+  letter-spacing: -0.3px;
+}
+@media (max-width: 767px) {
+  .not-found-container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+    color: var(--grays-gray-900, #3B3939);
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: -0.2px;
+  }
+}
+.not-found-container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  width: 70%;
+  -webkit-box-ordinal-group: 0;
+      -ms-flex-order: -1;
+          order: -1;
+  color: var(--grays-black, #221F20);
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 77px;
+}
+@media (max-width: 767px) {
+  .not-found-container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+    width: 100%;
+    color: var(--grays-black, #221F20);
+    font-size: 40px;
+    line-height: 43px;
+  }
+}
+.not-found-container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container .cmp-teaser__action-link {
+  display: block;
+  margin-top: 16px;
+  padding: 14px 24px;
+  border-radius: 100px;
+  border: 0.4px solid var(--grays-gray-600, #757172);
+  color: var(--brand-dark-blue-dark-blue-1000, #1C2945);
+  font-size: 16px;
+  line-height: 18px;
+  max-width: -webkit-max-content;
+  max-width: -moz-max-content;
+  max-width: max-content;
+  font-weight: 500;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .not-found-container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container .cmp-teaser__action-link {
+    margin-top: 0px;
+    color: var(--brand-dark-blue-dark-blue-1000, #1C2945);
+    font-size: 14px;
+    line-height: 16px;
+  }
+}
+.not-found-container .cmp-container .teaser .cmp-teaser .cmp-teaser__image {
+  display: none;
+}

@@ -21,42 +21,6 @@ function handleInputCloseButtons() {
     }
 }
 
-// Function to handle popups
-// function handlePopups() {
-//     const popups = document.querySelectorAll(".child-plan-step");
-
-//         let currentPopupIndex = 0;
-//         function showPopup(index) {
-//             popups.forEach(
-//                 (popup, i) => (popup.style.display = i === index ? "block" : "none")
-//             );
-//         }
-
-//         function nextPopup() {
-//             if (currentPopupIndex < popups.length - 1) {
-//                 currentPopupIndex++;
-//                 showPopup(currentPopupIndex);
-//             }
-//         }
-
-//         function previousPopup() {
-//             if (currentPopupIndex > 0) {
-//                 currentPopupIndex--;
-//                 showPopup(currentPopupIndex);
-//             }
-//         }
-
-//         document.getElementById("continueBtn").addEventListener("click", (e) => {
-//             e.preventDefault();
-//             nextPopup();
-//         });
-
-//         document.getElementById("previousBtn").addEventListener("click", (e) => {
-//             e.preventDefault();
-//             previousPopup();
-//         });
-
-// }
 
 const chidPlanSections = document.querySelectorAll(".chid-plan-section");
 let cookieObj = {};
@@ -70,74 +34,174 @@ chidPlanSections.forEach((section) => {
 
     function showPopup(index) {
         popups.forEach(
-            (popup, i) => (popup.style.display = i === index ? "block" : "none")
+            (popup, i) => {
+                popup.style.display = i === index ? "block" : "none";
+            }
+
         );
+        if (index == 0) {
+            $("#previousBtn").addClass('dsp-none');
+        } else {
+            $("#previousBtn").removeClass('dsp-none');
+        }
     }
 
-    function nextPopup() {
+    function nextPopup(e) {
         $('#previousBtn').removeClass('dsp-none');
         if (currentPopupIndex < popups.length - 1) {
             var input = popups[currentPopupIndex].querySelectorAll('input');
+            if (popups[currentPopupIndex].nextElementSibling.hasAttribute("data-id")) {
 
-            if (input.length > 0) {
+                var loopingresult = popups[currentPopupIndex];
+                while (loopingresult !== null) {
+                    if (loopingresult.classList.contains("popup7")) {
+                        if (loopingresult.style.display == "block") {
+                            callTokenization().then(function (access_token) {
 
-                input.forEach(function (inputEle) {
-                    if (inputEle && inputEle.type == 'text') {
-                        var inputName = inputEle.name;
-                        var inputValue = inputEle.value;
+                                callGetLeadCreationApi(access_token).then(function (res) {
+                                    console.log(res);
 
-                        // Check if the input has a value
-                        if (inputValue.trim() !== "") {
-                            // Store the input value in the object with its key name
-                            cookieObj[inputName] = inputValue;
+                                    var elememt = "";
+                                    if (e.currentTarget != null) {
+                                        elememt = e.currentTarget;
+                                    } else {
+                                        elememt = e.target;
+                                    }
+                                    if (elememt.hasAttribute("data-sucess-redirect")) {
+                                        location.href = elememt.getAttribute("data-sucess-redirect");
+                                    } else {
+                                        elememt.parentElement.previousElementSibling.querySelectorAll(".tab-content .chosenBtn.active").forEach(function (inputEle) {
+                                            let redirectionLink = inputEle.getAttribute("data-redirect");
+                                            if (redirectionLink != "" && redirectionLink !== undefined) {
+                                                location.href = redirectionLink;
+                                            }
+                                        })
+                                    }
+                                }).catch(function (error) {
+                                    console.log(error);
+                                })
+
+                            }).catch(function (error) {
+                                console.error(error);
+                            })
                         }
-                    } else if (inputEle && inputEle.type == 'radio') {
-                        var inputName = inputEle.name;
-                        var inputValue = inputEle.parentElement.textContent.trim();
 
-                        // Check if the input has a value
-                        if (inputValue.trim() !== "") {
-                            // Store the input value in the object with its key name
-                            cookieObj[inputName] = inputValue;
+                    }
+                    loopingresult = loopingresult.nextElementSibling;
+                }
+                var relatedquestion = popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-relatedquestion");
+                if (relatedquestion == "lastpopup") {
+                    popups[currentPopupIndex].style.display = "none";
+                    popups[currentPopupIndex].classList.add("terminaldecison");
+                    popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "block";
+                    popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.add("lastquestiondecision");
+                } else {
+
+                    var nextadataid = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
+
+                    if (nextadataid.style.display == "block") {
+                        nextadataid.style.display = "none";
+                        var nextSibling = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
+
+                        while (nextSibling !== null) {
+                            if (!nextSibling.hasAttribute("data-id")) {
+                                nextSibling.style.display = "block";
+                                currentPopupIndex++
+                                break;
+                            }
+
+                            // Move to the next sibling
+                            nextSibling = nextSibling.nextElementSibling;
+                        }
+
+                    } else {
+                        nextadataid.style.display = "block";
+                    }
+
+                    popups[currentPopupIndex].style.display = "none";
+                    nextadataid.classList.add("closestrelated");
+                    popups[currentPopupIndex].classList.add("closestblock");
+                    if (e.currentTarget != null) {
+                        if (e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
+                            if (e.currentTarget.getAttribute("data-sucess-redirect") != null) {
+                                e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                            }
+                        }
+                        if (!e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
+                            e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                        }
+                    } else {
+                        if (e.target.hasAttribute(("data-sucess-redirect"))) {
+                            if (e.target.getAttribute("data-sucess-redirect") != null) {
+                                e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                            }
+                        }
+                        if (!e.target.hasAttribute(("data-sucess-redirect"))) {
+                            e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                         }
                     }
-                })
-
+                }
             } else {
-                if ($('.tab.custom-tab:visible').hasClass('active')) {
-                    var inputName = 'gender';
-                    var inputValue = $('.tab.custom-tab.active:visible').find('.gender-text').text().trim();
+                if (input.length > 0) {
 
-                    // Check if the input has a value
-                    if (inputValue.trim() !== "") {
-                        // Store the input value in the object with its key name
-                        cookieObj[inputName] = inputValue;
+                    input.forEach(function (inputEle) {
+                        if (inputEle && inputEle.type == 'text') {
+                            var inputName = inputEle.name;
+                            var inputValue = inputEle.value;
+
+                            // Check if the input has a value
+                            if (inputValue.trim() !== "") {
+                                // Store the input value in the object with its key name
+                                cookieObj[inputName] = inputValue;
+                            }
+                        } else if (inputEle && inputEle.type == 'radio') {
+                            var inputName = inputEle.name;
+                            var inputValue = inputEle.parentElement.textContent.trim();
+
+                            // Check if the input has a value
+                            if (inputValue.trim() !== "") {
+                                // Store the input value in the object with its key name
+                                cookieObj[inputName] = inputValue;
+                            }
+                        }
+                    })
+
+                } else {
+                    if ($('.tab.custom-tab:visible').hasClass('active')) {
+                        var inputName = 'gender';
+                        var inputValue = $('.tab.custom-tab.active:visible').find('.gender-text').text().trim();
+
+                        // Check if the input has a value
+                        if (inputValue.trim() !== "") {
+                            // Store the input value in the object with its key name
+                            cookieObj[inputName] = inputValue;
+                        }
+                    }
+                    else if ($('.tab-content .chosenBtn:visible').hasClass('active')) {
+                        var inputName = 'invest in a market linked plan?';
+                        var inputValue = $('.tab-content .chosenBtn.active:visible').text().trim();
+
+                        // Check if the input has a value
+                        if (inputValue.trim() !== "") {
+                            // Store the input value in the object with its key name
+                            cookieObj[inputName] = inputValue;
+                        }
+                    } else if ($('.tab-content .gender-tab:visible').hasClass('active')) {
+                        var inputName = 'gender';
+                        var inputValue = $('.tab-content .gender-tab.active:visible').text().trim();
+
+                        // Check if the input has a value
+                        if (inputValue.trim() !== "") {
+                            // Store the input value in the object with its key name
+                            cookieObj[inputName] = inputValue;
+                        }
                     }
                 }
-                else if ($('.tab-content .chosenBtn:visible').hasClass('active')) {
-                    var inputName = 'invest in a market linked plan?';
-                    var inputValue = $('.tab-content .chosenBtn.active:visible').text().trim();
 
-                    // Check if the input has a value
-                    if (inputValue.trim() !== "") {
-                        // Store the input value in the object with its key name
-                        cookieObj[inputName] = inputValue;
-                    }
-                } else if ($('.tab-content .gender-tab:visible').hasClass('active')) {
-                    var inputName = 'gender';
-                    var inputValue = $('.tab-content .gender-tab.active:visible').text().trim();
 
-                    // Check if the input has a value
-                    if (inputValue.trim() !== "") {
-                        // Store the input value in the object with its key name
-                        cookieObj[inputName] = inputValue;
-                    }
-                }
+                currentPopupIndex++;
+                showPopup(currentPopupIndex);
             }
-
-
-            currentPopupIndex++;
-            showPopup(currentPopupIndex);
         }
         else {
 
@@ -191,9 +255,22 @@ chidPlanSections.forEach((section) => {
                 callGetLeadCreationApi(access_token).then(function (res) {
                     console.log(res);
 
-                    let redirectionLink = $('.tab-container .tab-content .chosenBtn.active:visible').data('redirect');
-                    location.href = redirectionLink;
-
+                    var elememt = "";
+                    if (e.currentTarget != null) {
+                        elememt = e.currentTarget;
+                    } else {
+                        elememt = e.target;
+                    }
+                    if (elememt.hasAttribute("data-sucess-redirect")) {
+                        location.href = elememt.getAttribute("data-sucess-redirect");
+                    } else {
+                        elememt.parentElement.previousElementSibling.querySelectorAll(".tab-content .chosenBtn.active").forEach(function (inputEle) {
+                            let redirectionLink = inputEle.getAttribute("data-redirect");
+                            if (redirectionLink != "" && redirectionLink !== undefined) {
+                                location.href = redirectionLink;
+                            }
+                        })
+                    }
                 }).catch(function (error) {
                     console.log(error);
                 })
@@ -207,8 +284,108 @@ chidPlanSections.forEach((section) => {
 
     function previousPopup() {
         if (currentPopupIndex > 0) {
-            currentPopupIndex--;
-            showPopup(currentPopupIndex);
+            if (popups[currentPopupIndex].classList.contains("closestblock")) {
+                if (popups[currentPopupIndex].parentElement.querySelector(".closestrelated").hasAttribute("data-id")) {
+
+                    if (popups[currentPopupIndex].parentElement.querySelector(".closestrelated").style.display == "block") {
+
+                        popups[currentPopupIndex].parentElement.querySelector(".closestrelated").style.display = "none";
+                        popups[currentPopupIndex].style.display = "block";
+                        popups[currentPopupIndex].classList.remove("closestblock");
+
+                    } else {
+                        popups[currentPopupIndex].parentElement.querySelector(".closestrelated").style.display = "block";
+                        // popups[currentPopupIndex].style.display = "none";
+
+                        let nextSibling = popups[currentPopupIndex].parentElement.querySelector(".closestrelated");
+                        while (nextSibling !== null) {
+                            if (!nextSibling.hasAttribute("data-id")) {
+                                nextSibling.style.display = "none";
+                                break;
+                            }
+
+                            // Move to the next sibling
+                            nextSibling = nextSibling.nextElementSibling;
+                        }
+                        if (popups[currentPopupIndex].querySelector("input[type='radio']:checked").hasAttribute("data-relatedquestion")) {
+                            if (popups[currentPopupIndex].classList.contains("closestblock")) {
+                                popups[currentPopupIndex].classList.remove("closestblock");
+                            }
+                        }
+                        currentPopupIndex--;
+
+                    }
+                }
+            }
+            else {
+                if (popups[currentPopupIndex].nextElementSibling.classList.contains("closestblock")) {
+                    if (popups[currentPopupIndex].querySelector("input[type='radio']:checked").hasAttribute("data-relatedquestion")) {
+                        popups[currentPopupIndex].style.display = "none";
+                        popups[currentPopupIndex].previousElementSibling.style.display = "block";
+                    } else {
+                        popups[currentPopupIndex].classList.remove("closestblock");
+                        popups[currentPopupIndex].style.display = "block";
+                        if (popups[currentPopupIndex].parentElement.querySelector(".closestrelated").style.display == "block") {
+                            popups[currentPopupIndex].parentElement.querySelector(".closestrelated").style.display = "none";
+                        }
+                    }
+
+                    currentPopupIndex--;
+                } else if (popups[currentPopupIndex].nextElementSibling.querySelector("input[type='radio']:checked")) {
+                    if (popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.contains("lastquestiondecision")) {
+                        popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.remove("lastquestiondecision");
+                        popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "block";
+                        popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
+                        currentPopupIndex--;
+                    }else{
+                    if (popups[currentPopupIndex].nextElementSibling.querySelector("input[type='radio']:checked").hasAttribute("data-relatedquestion")) {
+                        if (popups[currentPopupIndex].nextElementSibling.classList.contains("closestblock")) {
+
+
+                            popups[currentPopupIndex].nextElementSibling.style.display = "none";
+                            popups[currentPopupIndex].style.display = "block";
+                        } else {
+                            popups[currentPopupIndex].style.display = "none";
+                            popups[currentPopupIndex].previousElementSibling.style.display = "block";
+                            if (popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display == "block") { 
+                                popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "none";
+                            }
+
+                        }
+                        currentPopupIndex--;
+                    } else {
+                        if (popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.contains("lastquestiondecision")) {
+                            popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.remove("lastquestiondecision");
+                            popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "block";
+                            popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
+                            currentPopupIndex--;
+                        } else {
+                            currentPopupIndex--;
+                            showPopup(currentPopupIndex);
+                        }
+                        
+                    }
+                }
+                }
+                else {
+                    if (popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.contains("lastquestiondecision")) {
+                        popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.remove("lastquestiondecision");
+                        popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "block";
+                        popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
+                        currentPopupIndex--;
+                    } else {
+                        currentPopupIndex--;
+                        showPopup(currentPopupIndex);
+                    }
+                }
+
+            }
+            if (popups[currentPopupIndex].parentElement.querySelector("#previousBtn").classList.contains("dsp-none")) {
+                popups[currentPopupIndex].parentElement.querySelector("#previousBtn").classList.add("dsp-block")
+            }
+        }
+        if (currentPopupIndex == 0) {
+            popups[currentPopupIndex].parentElement.querySelector("#previousBtn").classList.add("dsp-none")
         }
     }
 
@@ -217,16 +394,35 @@ chidPlanSections.forEach((section) => {
 
     if (continueBtn && previousBtn) {
         continueBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
             e.preventDefault();
             var form = $('.child-plan-form:visible');
             var formvaldation = isFormValid(form);
             if (formvaldation) {
-                nextPopup();
+
+                if ($('.child-plan-form:visible').closest(".chid-plan-section")[0].querySelector('#previousBtn').classList.contains("dsp-none")) {
+                    $('.child-plan-form:visible').closest(".chid-plan-section")[0].querySelector('#previousBtn').classList.remove("dsp-none")
+                    $('.child-plan-form:visible').closest(".chid-plan-section")[0].querySelector('#previousBtn').classList.add("dsp-block")
+                }
+
+
+                nextPopup(e);
+                $('span.name').text(cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName);
+                document.querySelectorAll(".namelabel").forEach((popup) => {
+                    var childsname = popup.innerHTML;
+                    childsname = childsname.replace("&lt;&lt;child&gt;&gt;", (cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName));
+                    popup.innerHTML = childsname;
+                })
+                document.querySelectorAll(".child-plan-heading").forEach((popup) => {
+                    var childsname = popup.innerHTML;
+                    childsname = childsname.replace("&lt;&lt;child&gt;&gt;", (cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName));
+                    popup.innerHTML = childsname;
+                })
             }
         });
 
         previousBtn.addEventListener("click", (e) => {
-            e.preventDefault();
+            e.stopPropagation();
             previousPopup();
         });
     }
@@ -259,8 +455,9 @@ function handleGenderTabClicks() {
 // Function to handle yes-no tab section
 function handleYesNoTabSection() {
     // Function to handle tab click event
-    function handleChosenBtnClick(chosenBtnId) {
-        const chosenBtns = document.querySelectorAll(".chosenBtn");
+    function handleChosenBtnClick(chosenBtnId, event) {
+
+        const chosenBtns = event.currentTarget.parentElement.querySelectorAll(".chosenBtn");
         if (chosenBtns.length > 0) {
             chosenBtns.forEach((btn) => {
                 if (btn.id === chosenBtnId) {
@@ -276,7 +473,7 @@ function handleYesNoTabSection() {
     const chosenBtns = document.querySelectorAll(".chosenBtn");
 
     chosenBtns.forEach((btn) => {
-        btn.addEventListener("click", () => handleChosenBtnClick(btn.id));
+        btn.addEventListener("click", (e) => handleChosenBtnClick(btn.id, e));
     });
 }
 
@@ -288,6 +485,11 @@ document.addEventListener("DOMContentLoaded", () => {
     handleGenderTabClicks();
     handleYesNoTabSection();
     dobCalenderInitialization();
+    document.querySelectorAll('.amountformat').forEach((amountin) => {
+        amountin.addEventListener('input', function (event) {
+            formatAndValidateAmountInput(this);
+        })
+     });
 });
 
 /* DOB calender Initialization */
@@ -394,10 +596,13 @@ document.addEventListener("DOMContentLoaded", function () {
             });
             // Display the corresponding popup based on index
             if (popups[index]) {
+                popups[index].querySelectorAll('.child-plan-step')[0].style.display = 'block';
+                popups[index].querySelector('form').reset();
+               
                 popups[index].style.display = "block";
-            }
-            if (index == 0) {
-                $('#previousBtn').addClass('dsp-none');
+                popups[index].querySelector('#previousBtn').classList.add('dsp-none');
+                
+
             }
         });
     });
@@ -409,9 +614,22 @@ document.addEventListener("DOMContentLoaded", function () {
                 // Hide the corresponding popup when close button is clicked
                 const popup = button.closest(".child-plan-calculator");
                 if (popup) {
+                    popup.querySelectorAll('.child-plan-step').forEach(function (step) {
+                        step.style.display = 'none';
+                    });
                     popup.style.display = "none";
                 }
             });
         });
     }
 });
+
+function formatAndValidateAmountInput(input) {
+    let value = input.value.replace(/[^\d]/g, ''); 
+    value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ','); 
+    if (value.startsWith('0')) {
+        value = value.slice(1);
+    }
+    input.value = value;
+ }
+

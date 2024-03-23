@@ -1,0 +1,360 @@
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/customer-service/quick-pay/css/quick-pay.scss ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.quick-pay-section {
+  padding-bottom: 48px;
+}
+@media (max-width: 767px) {
+  .quick-pay-section {
+    padding-bottom: 36px;
+  }
+}
+.quick-pay-section .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+.quick-pay-section .cmp-container .quick-pay {
+  max-width: 519px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .quick-pay-section .cmp-container .quick-pay {
+    max-width: unset;
+    width: 100%;
+  }
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper {
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .quick-pay-section .cmp-container .quick-pay .quick_pay_wapper {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 32px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container {
+    width: 100%;
+  }
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .headings_warpper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .headings_warpper h2 {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 25.92px;
+}
+@media (max-width: 767px) {
+  .quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .headings_warpper h2 {
+    font-size: 1.25rem;
+    line-height: 21.6px;
+  }
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .headings_warpper p {
+  color: #000;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+}
+@media (max-width: 767px) {
+  .quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .headings_warpper p {
+    font-size: 0.875rem;
+    line-height: 20.72px;
+  }
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 32px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs_wrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+@media (max-width: 767px) {
+  .quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs_wrap {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs_wrap .input_wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  position: relative;
+}
+@media (max-width: 767px) {
+  .quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs_wrap .input_wrapper {
+    width: 100%;
+  }
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs_wrap .input_wrapper .input_label {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+  z-index: 1;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs_wrap .input_wrapper .input_label p .defaultSpan {
+  color: red;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs_wrap .input_wrapper .input_wrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  position: relative;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs_wrap .input_wrapper .input_wrap .right-icon-place {
+  display: none;
+  position: absolute;
+  right: 3%;
+  cursor: pointer;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs_wrap .input_wrapper .input_wrap .error-txt {
+  position: absolute;
+  top: 45px;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs_wrap .input_wrapper .input_wrap .calender-icon {
+  position: absolute;
+  right: 3.5%;
+  z-index: 0;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs_wrap .input_wrapper .input_wrap .code_wrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 8px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  width: 100%;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs_wrap .input_wrapper .input_wrap .code_wrap span {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  /* &::after {
+      content: url('/content/dam/ifliwebsite/header/drop-down.svg');
+  } */
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs_wrap .input_wrapper .input_wrap input {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  padding: 10px 12px;
+  width: 100%;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid #DEDCDD;
+  padding-right: 34px;
+  padding-left: 12px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs_wrap .input_wrapper .input_wrap .datecal {
+  background: transparent;
+  z-index: 1;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs_wrap .input_wrapper .calender-wrap::after {
+  position: relative;
+  content: url("/content/dam/ifliwebsite/icons/quickpcal.svg");
+  display: block;
+  height: 24px;
+  width: 24px;
+  right: 3%;
+  margin-left: 8px;
+  position: absolute;
+  cursor: pointer;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs .captcha_wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 16px 12px 16px 0px;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs .captcha_wrapper .captcha_img {
+  margin: 0 auto;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs .submit_button {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 48px;
+  padding: 0px 24px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 100px;
+  background: #19417A;
+  border: none;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .left_side_inputs .submit_button span {
+  color: #FFFFFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 18.56px;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .click_section {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .click_section p {
+  color: #000;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 32px;
+}
+.quick-pay-section .cmp-container .quick-pay .quick_pay_wapper .left_side_container .left_side_wrapper .click_section a {
+  color: #00427E;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 32px;
+  -webkit-text-decoration-line: underline;
+          text-decoration-line: underline;
+}
+@media (max-width: 767px) {
+  .quick-pay-section .cmp-container .right_side_container {
+    display: none;
+  }
+}
+.quick-pay-section .cmp-container .right_side_container .cmp-image .cmp-image__image {
+  max-width: 737px;
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .pd-16 {
+    padding: 24px 16px;
+  }
+}

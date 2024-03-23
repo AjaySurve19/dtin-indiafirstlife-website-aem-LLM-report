@@ -1,0 +1,199 @@
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/product/category/category-benefit/css/category-benefit.scss ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.benefit-light-orange-container.box-container {
+  max-width: initial;
+}
+
+.benefit-light-orange-container > .cmp-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+@media (max-width: 767px) {
+  .benefit-light-orange-container > .cmp-container {
+    padding: 0;
+  }
+}
+
+.benefit-light-orange-container {
+  background-color: #FFEFE4;
+  /* height: 500px; */
+}
+@media (max-width: 767px) {
+  .benefit-light-orange-container {
+    padding: 24px 16px;
+  }
+}
+.benefit-light-orange-container .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 25px;
+}
+@media (max-width: 1024px) {
+  .benefit-light-orange-container .cmp-teaser {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+@media (max-width: 767px) {
+  .benefit-light-orange-container .cmp-teaser {
+    display: block;
+  }
+}
+.benefit-light-orange-container .cmp-teaser .cmp-teaser__content {
+  width: 100%;
+  max-width: 519px;
+  height: auto;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  margin-right: 25px;
+}
+@media (max-width: 1024px) {
+  .benefit-light-orange-container .cmp-teaser .cmp-teaser__content {
+    max-width: unset;
+  }
+}
+@media (max-width: 767px) {
+  .benefit-light-orange-container .cmp-teaser .cmp-teaser__content {
+    width: 100%;
+    display: block;
+    margin-right: 0;
+    margin-bottom: 25px;
+  }
+}
+.benefit-light-orange-container .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 55.68px;
+  margin: 0px;
+  /* 
+  margin-bottom: 40px;
+  max-width: 80%; */
+}
+@media (max-width: 767px) {
+  .benefit-light-orange-container .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+    font-size: 1.5rem;
+    line-height: 25.92px;
+  }
+}
+.benefit-light-orange-container .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+  margin-top: 32px;
+}
+@media (max-width: 767px) {
+  .benefit-light-orange-container .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+    font-size: 0.875rem;
+    line-height: 20.72px;
+    margin-top: 16px;
+  }
+}
+.benefit-light-orange-container .cmp-teaser .cmp-teaser__picture-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 737px;
+  text-align: right;
+}
+@media (max-width: 1024px) {
+  .benefit-light-orange-container .cmp-teaser .cmp-teaser__picture-wrap {
+    max-width: unset;
+  }
+}
+.benefit-light-orange-container .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__picture {
+  /* max-width: 632px;
+  width: 737px;
+  height: 512px;
+  direction: rtl; */
+}
+@media (max-width: 767px) {
+  .benefit-light-orange-container .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__picture {
+    margin-top: 25px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: end;
+        -ms-flex-pack: end;
+            justify-content: flex-end;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+  }
+}
+.benefit-light-orange-container .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__picture img {
+  max-width: 585px;
+  width: 100%;
+  height: 512px;
+}
+@media (max-width: 767px) {
+  .benefit-light-orange-container .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__picture img {
+    width: 100%;
+    height: 100%;
+    max-width: 343px;
+    max-height: 435px;
+  }
+}
+.benefit-light-orange-container .cmp-teaser .cmp-teaser__picture-wrap .picture-rte {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 16px;
+  -webkit-box-align: end;
+      -ms-flex-align: end;
+          align-items: end;
+}
+@media (max-width: 767px) {
+  .benefit-light-orange-container .cmp-teaser .cmp-teaser__picture-wrap .picture-rte {
+    right: 16px;
+    top: 16px;
+  }
+}
+.benefit-light-orange-container .cmp-teaser .cmp-teaser__picture-wrap .picture-rte p {
+  border-radius: 88px;
+  padding: 24px 32px 24px 32px;
+  background: #FFFFFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.295rem;
+  font-weight: 400;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+  text-align: right;
+  width: -webkit-max-content;
+  width: -moz-max-content;
+  width: max-content;
+}
+@media (max-width: 767px) {
+  .benefit-light-orange-container .cmp-teaser .cmp-teaser__picture-wrap .picture-rte p {
+    padding: 16px 24px 16px 24px;
+    font-size: 14px;
+    line-height: 20.72px;
+    border-radius: 56px;
+    width: 100%;
+    max-width: 327px;
+    text-align: left;
+  }
+}

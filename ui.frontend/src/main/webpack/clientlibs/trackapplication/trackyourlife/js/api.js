@@ -3,7 +3,8 @@ import { generateApplicationRequest, generateEmailMobileRequest } from "./biz";
 /* Token unclaim Amount API Call Start */
 export function callTokenizationGetEmailMobileApi() {
     return new Promise(function (resolve, reject) {
-        let apiUrl = apiConfig.tokenizationGetCustomerDetails;
+        // let apiUrl = apiConfig.tokenizationGetCustomerDetails;
+        let apiUrl = "https://apig.indiafirstlife.com/getcustomerdetails/oauth/token/";
         var data = "grant_type=client_credentials";
 
         var xhr = new XMLHttpRequest();
@@ -17,7 +18,7 @@ export function callTokenizationGetEmailMobileApi() {
 
         xhr.open("POST", apiUrl);
         xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhr.setRequestHeader("Authorization", "Basic ZDlhNmMyMjcwNmE4NDlmM2IxZmNiZWM2YTE0MjgxMjU6TkRkbU56SXdPVGd0Wm1Rd1pDMDBabVZqTFRreE1XWXRNRFV5WkRrM1ptSTNNMlEw");
+        xhr.setRequestHeader("Authorization", "Basic YzcwMWJmODExYWEyNDY5YjgzMTdlM2I0MDJkOWQ4MGQ6TldRMU5qUTNaamd0TTJJMU9TMDBOems0TFRnek9ETXRaamt3WWpGallXRmxabVE0");
 
         xhr.send(data);
     }).catch(function (error) {
@@ -64,7 +65,7 @@ export function callGetEmailMobileApi(access_token, identifier) {
             }
         }
 
-        let apiUrl = apiConfig.emailMobile;
+        let apiUrl = 'https://apig.indiafirstlife.com/getcustomerdetails/';
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {

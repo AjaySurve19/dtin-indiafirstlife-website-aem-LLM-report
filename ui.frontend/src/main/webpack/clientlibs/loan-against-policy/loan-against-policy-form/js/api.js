@@ -70,8 +70,8 @@ export function callLoanAgainstPolicyApi(access_token) {
                     });
                     document.getElementById("policyStat").textContent = resp.responseJson.getPolicySummaryResponse[0].policyStatus;
                     // document.getElementById("policyIssueDate").textContent = resp.responseJson.getPolicySummaryResponse[0].policyStatus;
-                    document.getElementById("policyTerm").textContent = resp.responseJson.getPolicySummaryResponse[0].policyTerm;
-                    document.getElementById("policyPaymentTerm").textContent = resp.responseJson.getPolicySummaryResponse[0].premiumTerm;
+                    document.getElementById("policyTerm").textContent = resp.responseJson.getPolicySummaryResponse[0].policyTerm+"Yrs";
+                    document.getElementById("policyPaymentTerm").textContent = resp.responseJson.getPolicySummaryResponse[0].premiumTerm+"Yrs";
                     document.getElementById("eligibleLoanAmt").textContent = resp.responseJson.getPolicySummaryResponse[0].premiumDueAmount;
                     document.getElementById("requiredLoanAmt").textContent = resp.responseJson.getPolicySummaryResponse[0].premiumDueAmount;
 
@@ -245,5 +245,86 @@ function callCreateCaseApi(access_token) {
         }
     }).catch(function (err) {
         console.error(err);
+    });
+}
+
+export function callValidateOtpApi(){
+    return new Promise(function (resolve, reject) {
+        var requestData = toGenerateValidateOtpRequest();
+        callOtpTokenApi().then(function (otp_access_token) {
+            var requestJson = {
+                "requestJson": requestData,
+                "headerJson": {
+                    "Authorization": "Bearer " + otp_access_token
+                }
+            };
+
+            let apiUrl = apiConfig.validateOtpApi;
+            let apiError = document.querySelector('.otp-validation .api-error');
+
+            callPostAPI(apiUrl, requestJson)
+                .then(function (resp) {
+                    if (resp.statusCode == 200 && resp.responseJson.ESBOTP.ResponseStatus == 'OTP Validated Successfully') {
+                        resolve(resp); /* Resolve the promise here */
+                    } else {
+                        apiError.textContent = resp.responseJson.ESBOTP.ResponseStatus;
+                        apiError.style.display = 'block';
+                        reject(resp.responseJson.ESBOTP.ResponseStatus); /* Reject the promise here */
+                    }
+                })
+                .catch(function (err) {
+                    console.error(err);
+                    reject(err); /*  Reject the promise in case of an error */
+                });
+        }) .catch(function(error) {
+            console.error('Error:', error.message);
+          });
+    }); 
+}
+export function toGenerateValidateOtpRequest() {
+    let otpValue = '';
+    var MobileNo = document.querySelector('.loan-policy-data-form [data-key=MobileNo]').value;
+    document.querySelectorAll('.otp-input-wrapper input').forEach(function (eachDigitInput) {
+        otpValue += eachDigitInput.value;
+    });
+
+    var validateOtpRequest = {
+        "ESBOTP":{
+            "validateOTP":{
+                "MobileNo":MobileNo ? MobileNo : "",
+                "Email":"",
+                "OTPGenStatus":"val",
+                "IP":"ESB",
+                "OTP":otpValue ? otpValue : "",
+                "TypeOfEvent":"mobile_verif"
+            }
+        }
+    }
+
+    return validateOtpRequest;
+}
+
+function callOtpTokenApi() {
+    return new Promise(function (resolve, reject) {
+        let apiUrl = apiConfig.otpTokenApi;
+        var data = "grant_type=client_credentials";
+
+        var xhr = new XMLHttpRequest();
+
+        xhr.addEventListener("readystatechange", function () { 
+            if (this.readyState === 4) {
+                if (this.status >= 200 && this.status < 300) {
+                    resolve(JSON.parse(this.responseText).access_token);
+                } else {
+                    reject(new Error('Failed to call OTP Token API')); // Reject the promise with an error
+                }
+            }
+        });
+
+        xhr.open("POST", apiUrl);
+        xhr.setRequestHeader("Authorization", "Basic MGM2ZGZlN2UwNjBiNDcxNWFkYzQxZjYyNGJiOWNjODE6WmpabU5UTTJaVFF0TXpNMU55MDBZelEzTFRnelpqUXRPR1l5TnprelltTmhZbVJt");
+        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+
+        xhr.send(data);
     });
 }

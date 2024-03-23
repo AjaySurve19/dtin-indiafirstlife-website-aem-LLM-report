@@ -1,0 +1,81 @@
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/blog-details/share-link-button/css/share-link.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.share-link__wrapper {
+  position: relative;
+}
+.share-link__button {
+  cursor: pointer;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  background: #fff;
+  border: 0.4px solid #b3b0b1;
+  border-radius: 75pt;
+  color: #1c2945;
+  font-size: 9pt;
+  font-weight: 500;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  line-height: 14px;
+  min-height: 2pc;
+  padding: 0 9pt;
+}
+.share-link__button::before {
+  content: url("/content/dam/ifliwebsite/icons/share-btn.svg");
+  margin-right: 4px;
+  width: 16px;
+  height: 16px;
+}
+.share-link__popup {
+  position: absolute;
+  top: 0px;
+  left: 100px;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  padding: 8px 0px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  border-radius: 8px;
+  background: #FFFFFF;
+  -webkit-box-shadow: 0px 0px 12px 0px rgba(0, 0, 0, 0.15);
+          box-shadow: 0px 0px 12px 0px rgba(0, 0, 0, 0.15);
+}
+.share-link__popup.d-none-popup {
+  display: none;
+}
+.share-link__popup-links {
+  padding: 12px 16px 12px 48px;
+  width: 100%;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  position: relative;
+  color: #221F20;
+  font-variant-numeric: lining-nums tabular-nums;
+  -webkit-font-feature-settings: "clig" off, "liga" off;
+          font-feature-settings: "clig" off, "liga" off;
+  /* Links/Link 3 */
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 13.92px;
+}
+.share-link__popup-links img {
+  position: absolute;
+  left: 16px;
+  bottom: 8px;
+}
+.share-link__popup-links.copylink {
+  border-bottom: 0.4px solid #C8C6C7;
+}

@@ -182,6 +182,19 @@
 <!--Static HTML -->
 
 <header class="header_desktop header_container">
+  <div class="search_paths">
+    <input type="text" value="${properties.resultPagePath}" id="resultPagePath" hidden />
+    <sly data-sly-list="${resource.children}">
+      <sly data-sly-test="${item.name == 'searchPaths'}">
+        <sly data-sly-list.itemList="${item.children}">
+          <input type="text" value="${itemList.resultCount}" class="resultCount" hidden />
+          <input type="text" value="${itemList.pageRootPaths}" class="pageRootPaths" hidden />
+          <input type="text" value="${itemList.pdfRootPaths}" class="pdfRootPaths" hidden />
+          <input type="text" value="${itemList.cfRootPaths}" class="cfRootPaths" hidden />
+        </sly>
+      </sly>
+    </sly>
+  </div>
   <div class="top_header_wrapper box-container">
     <div class="header-logo">
       <a href="${properties.logolink}" class="logo-href">
@@ -189,27 +202,34 @@
       </a>
     </div>
     <div class="menu_sec">
-      <img data-sly-test="${!properties.disableSearch}" src="/content/dam/ifliwebsite/header/search.svg" class="search-image header-search-open-evt" width="24" height="24" alt="search">
+      <img data-sly-test="${!properties.disableSearch}" src="/content/dam/ifliwebsite/header/search.svg"
+        class="search-image header-search-open-evt" width="24" height="24" alt="search">
       <div data-sly-test="${!properties.disableNoti}" class="menu_sec-notificication_wrapper">
-        <img src="/content/dam/ifliwebsite/header/alert.svg" class="alert-image notif_img_evt" width="24" height="24" alt="bell">
+        <img src="/content/dam/ifliwebsite/header/alert.svg" class="alert-image notif_img_evt" width="24" height="24"
+          alt="bell">
         <div class="notificication_wrapper notificication_wrapper-evt dsp-none">
-         <div class="notificication_wrapper-inner"> 
-          <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
-            <sly data-sly-test="${headerLevelZeroNoti.name=='headerNotification'}">
-              <a data-sly-repeat.notification="${headerLevelZeroNoti.children}" href="${notification.notiLink}" target="${notification.notiTarget ? '_blank' : ''}" class="notificication_wrapper-notification_div${notification.activeNoti? ' active': ''}">
-                <div class="notification_div-img">
-                  <img class="img-notif-grey" src="/content/dam/ifliwebsite/header/notif-icon-grey.svg" alt="icon">
-                  <img class="img-notif-blue dsp-none" src="/content/dam/ifliwebsite/header/notif-icon-blue.svg" alt="icon">
-                </div>
-                <div class="notification_div-notif_content">
-                  <p class="notif_content-heading">${notification.notiTitle}</p>
-                  <p class="notif_content-time"><span>${notification.notiDate}</span><span>${notification.notiTime}</span></p>
-                  <p class="notif_content-description">${notification.notiDesc}</p>
-                </div>
-              </a>
+          <div class="notificication_wrapper-inner">
+            <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
+              <sly data-sly-test="${headerLevelZeroNoti.name=='headerNotification'}">
+                <a data-sly-repeat.notification="${headerLevelZeroNoti.children}" href="${notification.notiLink}"
+                  target="${notification.notiTarget ? '_blank' : ''}"
+                  class="notificication_wrapper-notification_div${notification.activeNoti? ' active': ''}">
+                  <div class="notification_div-img">
+                    <img class="img-notif-grey" src="/content/dam/ifliwebsite/header/notif-icon-grey.svg" alt="icon">
+                    <img class="img-notif-blue dsp-none" src="/content/dam/ifliwebsite/header/notif-icon-blue.svg"
+                      alt="icon">
+                  </div>
+                  <div class="notification_div-notif_content">
+                    <p class="notif_content-heading">${notification.notiTitle}</p>
+                    <p class="notif_content-time">
+                      <span>${notification.notiDate}</span><span>${notification.notiTime}</span>
+                    </p>
+                    <p class="notif_content-description">${notification.notiDesc}</p>
+                  </div>
+                </a>
+              </sly>
             </sly>
-          </sly>
-          <!-- <a href="#" class="notificication_wrapper-notification_div">
+            <!-- <a href="#" class="notificication_wrapper-notification_div">
             <div class="notification_div-img">
               <img class="img-notif-grey" src="/content/dam/ifliwebsite/header/notif-icon-grey.svg" alt="icon">
               <img class="img-notif-blue dsp-none" src="/content/dam/ifliwebsite/header/notif-icon-blue.svg" alt="icon">
@@ -264,18 +284,19 @@
               <p class="notif_content-description">Seamlessly update your mobile number for uninterrupted communication!</p>
             </div>
           </a> -->
+          </div>
         </div>
-       </div>
       </div>
       <sly data-sly-list.headerLevelZeroCta="${resource.children}">
         <sly data-sly-test="${headerLevelZeroCta.name=='levelZeroCTA'}">
-            <div data-sly-repeat.lvlZeroCta="${headerLevelZeroCta.children}" class="pay-prem-btn ${lvlZeroCta.bgColor}">
-                <a href="${lvlZeroCta.lvlZeroCTALink}" target="${lvlZeroCta.headerCtaNewTab ? '_blank' : ''}" class="logo-href">
-                  ${lvlZeroCta.lvlZeroCTAText}
-                </a>
-            </div>
-          </sly>
+          <div data-sly-repeat.lvlZeroCta="${headerLevelZeroCta.children}" class="pay-prem-btn ${lvlZeroCta.bgColor}">
+            <a href="${lvlZeroCta.lvlZeroCTALink}" target="${lvlZeroCta.headerCtaNewTab ? '_blank' : ''}"
+              class="logo-href">
+              ${lvlZeroCta.lvlZeroCTAText}
+            </a>
+          </div>
         </sly>
+      </sly>
       <!-- <div class="pay-prem-btn white-btn">
         <a href="#" class="logo-href">
           Track Application
@@ -288,8 +309,10 @@
             <p class="selectedText">${properties.activeLang}</p>
             <sly data-sly-list.languageDropdown="${resource.children}">
               <sly data-sly-test="${languageDropdown.name=='lang'}">
-                <ul data-sly-list.langItem="${languageDropdown.children}" class="dropdown-content dsp-none lang_dropdown">
-                  <li data-value="${langItem.langattr}"><a href="${langItem.langLink}" target="${langItem.langTarget ? '_blank' : ''}">${langItem.langname}</a></li>
+                <ul data-sly-list.langItem="${languageDropdown.children}"
+                  class="dropdown-content dsp-none lang_dropdown">
+                  <li data-value="${langItem.langattr}"><a href="${langItem.langLink}"
+                      target="${langItem.langTarget ? '_blank' : ''}">${langItem.langname}</a></li>
                   <!-- <li data-value="hin"><a href="#"></a></li> -->
                 </ul>
               </sly>
@@ -301,12 +324,19 @@
             <p class="selectedText">${properties.loginActive}</p>
             <sly data-sly-list.loginSectionD="${resource.children}">
               <sly data-sly-test="${loginSectionD.name =='loginSection'}">
-                <ul data-sly-list.loginDropdownD="${loginSectionD.children}" class="dropdown-content dsp-none login_dropdown">
-                  <li class="${loginDropdownD.children ? 'login-customer-menu login-customer-evt' : ''}"><a href="${loginDropdownD.loginLink}" target="${loginDropdownD.langTarget ? '_blank' : ''}" ><img src="${loginDropdownD.loginIcon}" alt="img">${loginDropdownD.loginName}<img data-sly-test="${loginDropdownD.children}" class="login-cust-dropdn" src="/content/dam/ifliwebsite/header/drop-down.svg" alt="arrow"> </a></li>
+                <ul data-sly-list.loginDropdownD="${loginSectionD.children}"
+                  class="dropdown-content dsp-none login_dropdown">
+                  <li class="${loginDropdownD.children ? 'login-customer-menu login-customer-evt' : ''}"><a
+                      href="${loginDropdownD.loginLink}" target="${loginDropdownD.langTarget ? '_blank' : ''}"><img
+                        src="${loginDropdownD.loginIcon}" alt="img">${loginDropdownD.loginName}<img
+                        data-sly-test="${loginDropdownD.children}" class="login-cust-dropdn"
+                        src="/content/dam/ifliwebsite/header/drop-down.svg" alt="arrow"> </a></li>
                   <sly data-sly-list.loginAccordianD="${loginDropdownD.children}">
-                    <div data-sly-test="${loginAccordianD.name =='loginAccordin'}" class="login-customer-submenu login-customer-submenu-evt dsp-none">
+                    <div data-sly-test="${loginAccordianD.name =='loginAccordin'}"
+                      class="login-customer-submenu login-customer-submenu-evt dsp-none">
                       <ul data-sly-list.loginAccordD="${loginAccordianD.children}">
-                        <li><a href="${loginAccordD.loginLink}" target="${loginAccordD.langTarget ? '_blank' : ''}" ><img src="${loginAccordD.loginIcon}" alt="img">${loginAccordD.loginName}</a></li>
+                        <li><a href="${loginAccordD.loginLink}" target="${loginAccordD.langTarget ? '_blank' : ''}"><img
+                              src="${loginAccordD.loginIcon}" alt="img">${loginAccordD.loginName}</a></li>
                         <!-- <li><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img">Others</a></li> -->
                       </ul>
                     </div>
@@ -333,11 +363,20 @@
           <sly data-sly-test="${HamLinks.name =='hamLvl1'}">
             <ul data-sly-list.hamlvl1="${HamLinks.children}" class="deskHumbList">
               <li class="deskhum-drop-option">
-                <a href="${hamlvl1.hamLink}" class="submenu-list-inner" target="${hamlvl1.hamTarget ? '_blank' : ''}">${hamlvl1.hamText} <div class="submenu-list-evt"> <span data-sly-test="${hamlvl1.children}" class="drop-plus"><img src="/content/dam/ifliwebsite/header/plus.svg" alt="plus"> </span><span data-sly-test="${hamlvl1.children}" class="drop-minus dsp-none"><img src="/content/dam/ifliwebsite/header/minus.svg" alt="minus"> </span> </div> <img data-sly-test="${!hamlvl1.children}" src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="right-arrow-icon"> </a>
+                <a href="${hamlvl1.hamLink}" class="submenu-list-inner"
+                  target="${hamlvl1.hamTarget ? '_blank' : ''}">${hamlvl1.hamText} <div class="submenu-list-evt"> <span
+                      data-sly-test="${hamlvl1.children}" class="drop-plus"><img
+                        src="/content/dam/ifliwebsite/header/plus.svg" alt="plus"> </span><span
+                      data-sly-test="${hamlvl1.children}" class="drop-minus dsp-none"><img
+                        src="/content/dam/ifliwebsite/header/minus.svg" alt="minus"> </span> </div> <img
+                    data-sly-test="${!hamlvl1.children}" src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
+                    alt="right-arrow-icon"> </a>
                 <sly data-sly-list.hamAccordins="${hamlvl1.children}">
                   <div data-sly-test="${hamAccordins.name =='hamLvl2'}" class="deskhumb-drop-suboption-div dsp-none">
                     <ul data-sly-list.hamAccordin="${hamAccordins.children}">
-                      <li><a href="${hamAccordin.hamLink}" target="${hamAccordin.hamTarget ? '_blank' : ''}">${hamAccordin.hamText}<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="right-arrow-icon"></a></li>
+                      <li><a href="${hamAccordin.hamLink}"
+                          target="${hamAccordin.hamTarget ? '_blank' : ''}">${hamAccordin.hamText}<img
+                            src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="right-arrow-icon"></a></li>
                       <!-- <li><a href="#">Podcasts<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
                             alt="right-arrow-icon"></a></li>
                       <li><a href="#">Awards and Recognition<img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg"
@@ -429,8 +468,8 @@
                   <a href="${lvlOne.level_link}" target="${lvlOne.checkbox ? '_blank' : ''}">
                     ${lvlOne.levelname}
                   </a>
-                  <img data-sly-test="${lvlOne.children}" src="/content/dam/ifliwebsite/header/drop-down.svg" class="drop-img" width="24" height="24"
-                    alt="drop down">
+                  <img data-sly-test="${lvlOne.children}" src="/content/dam/ifliwebsite/header/drop-down.svg"
+                    class="drop-img" width="24" height="24" alt="drop down">
                 </li>
               </sly>
             </ul>
@@ -458,12 +497,22 @@
                 <div class="nav-first">
                   <sly data-sly-list.hoverNavItems="${hoverDiv.children}">
                     <sly data-sly-test="${hoverNavItems.name =='hoverNavItems'}">
-                      <div data-sly-repeat.hoverNavItem="${hoverNavItems.children}" class="nav-list${hoverNavItemList.count > 4 ? ' wrap-list' : ''}">
-                        <h3 class="${hoverNavItem.hoverNavtitleItemsTag ? 'show-new':''}"><a href="${hoverNavItem.hoverNavItemsTitleLink}" target="${hoverNavItem.titleItemsLinkTarget ? '_blank':''}">${hoverNavItem.hoverNavItemsTitle}</a></h3>
+                      <div data-sly-repeat.hoverNavItem="${hoverNavItems.children}"
+                        class="nav-list${hoverNavItemList.count > 4 ? ' wrap-list' : ''}">
+                        <h3 class="${hoverNavItem.hoverNavtitleItemsTag ? 'show-new':''}"><a
+                            href="${hoverNavItem.hoverNavItemsTitleLink}"
+                            target="${hoverNavItem.titleItemsLinkTarget ? '_blank':''}">${hoverNavItem.hoverNavItemsTitle}</a>
+                        </h3>
                         <sly data-sly-list.hoverNavContentItems="${hoverNavItem.children}">
                           <sly data-sly-test="${hoverNavContentItems.name =='hoverNavContent'}">
                             <ul data-sly-list.hoverNavContent="${hoverNavContentItems.children}">
-                              <li class="${hoverNavContent.hoverNavtitleTag ? 'show-new':''}${hoverNavContent.hoverNavViewMore ? ' view-more':''}"><a href="${hoverNavContent.hoverNavContentTitleLink}" target="${hoverNavContent.titleLinkTarget ? '_blank':''}">${hoverNavContent.hoverNavContentTitle}</a><img data-sly-test="${hoverNavContent.hoverNavViewMore}" src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="xyx"></li>
+                              <li
+                                class="${hoverNavContent.hoverNavtitleTag ? 'show-new':''}${hoverNavContent.hoverNavViewMore ? ' view-more':''}">
+                                <a href="${hoverNavContent.hoverNavContentTitleLink}"
+                                  target="${hoverNavContent.titleLinkTarget ? '_blank':''}">${hoverNavContent.hoverNavContentTitle}</a><img
+                                  data-sly-test="${hoverNavContent.hoverNavViewMore}"
+                                  src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="xyx">
+                              </li>
                               <!-- <li><a href="#">Life insurance</a></li>
                               <li><a href="#">NRI Life Insurance Plans</a></li> -->
                             </ul>
@@ -525,19 +574,22 @@
                 </div> */-->
 
               </div>
-              <div data-sly-test="${hoverDiv.hoverNavCardImage || hoverDiv.hoverNavCardTitle}" class="navbar-image-section">
+              <div data-sly-test="${hoverDiv.hoverNavCardImage || hoverDiv.hoverNavCardTitle}"
+                class="navbar-image-section">
                 <img src="${hoverDiv.hoverNavCardImage}" alt="drop-header-img">
                 <div class="navbar-image__quest-div">
                   <p>${hoverDiv.hoverNavCardTitle}</p>
                   <div class="quest-div__btns">
-                    <a href="${hoverDiv.orangeCtaLink}" target="${hoverDiv.orangeCtaTarget ? '_blank' : ''}" class="quest-div__buy">${hoverDiv.orangeCtaTitle}</a>
-                    <a href="${hoverDiv.blueCtaLink}" target="${hoverDiv.blueCtaTarget ? '_blank' : ''}" class="quest-div__select">${hoverDiv.blueCtaTitle}</a>
+                    <a href="${hoverDiv.orangeCtaLink}" target="${hoverDiv.orangeCtaTarget ? '_blank' : ''}"
+                      class="quest-div__buy">${hoverDiv.orangeCtaTitle}</a>
+                    <a href="${hoverDiv.blueCtaLink}" target="${hoverDiv.blueCtaTarget ? '_blank' : ''}"
+                      class="quest-div__select">${hoverDiv.blueCtaTitle}</a>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </sly>      
+        </sly>
       </sly>
     </sly>
   </sly>
@@ -556,7 +608,8 @@
         <sly data-sly-list.languageDropdown="${resource.children}">
           <sly data-sly-test="${languageDropdown.name=='lang'}">
             <ul data-sly-list.langItem="${languageDropdown.children}" class="dropdown-content dsp-none lang_dropdown">
-              <li data-value="${langItem.langattr}"><a href="${langItem.langLink}" target="${langItem.langTarget ? '_blank' : ''}">${langItem.langname}</a></li>
+              <li data-value="${langItem.langattr}"><a href="${langItem.langLink}"
+                  target="${langItem.langTarget ? '_blank' : ''}">${langItem.langname}</a></li>
               <!-- <li data-value="hin"><a href="#">हिं</a></li> -->
             </ul>
           </sly>
@@ -564,24 +617,31 @@
       </div>
     </div>
     <div class="search_wrapper">
-      <img data-sly-test="${!properties.disableSearch}" src="/content/dam/ifliwebsite/header/search.svg" class="search-image header-search-open-evt" width="24" height="24" alt="search">
+      <img data-sly-test="${!properties.disableSearch}" src="/content/dam/ifliwebsite/header/search.svg"
+        class="search-image header-search-open-evt" width="24" height="24" alt="search">
       <div data-sly-test="${!properties.disableNoti}" class="menu_sec-notificication_wrapper">
-        <img src="/content/dam/ifliwebsite/header/alert.svg" class="alert-image notif_img_evt" width="24" height="24" alt="bell">
+        <img src="/content/dam/ifliwebsite/header/alert.svg" class="alert-image notif_img_evt" width="24" height="24"
+          alt="bell">
         <div class="notificication_wrapper notificication_wrapper-evt dsp-none">
-         <div class="notificication_wrapper-inner">
-          <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
-            <sly data-sly-test="${headerLevelZeroNoti.name=='headerNotification'}">
-          <a data-sly-repeat.notification="${headerLevelZeroNoti.children}" href="${notification.notiLink}" target="${notification.notiTarget ? '_blank' : ''}" class="notificication_wrapper-notification_div ${notification.activeNoti? ' active': ''}">
-            <div class="notification_div-img">
-              <img class="img-notif-grey" src="/content/dam/ifliwebsite/header/notif-icon-grey.svg" alt="icon">
-              <img class="img-notif-blue dsp-none" src="/content/dam/ifliwebsite/header/notif-icon-blue.svg" alt="icon">
-            </div>
-            <div class="notification_div-notif_content">
-              <p class="notif_content-heading">${notification.notiTitle}</p>
-              <p class="notif_content-time"><span>${notification.notiDate}</span><span>${notification.notiTime}</span></p>
-              <p class="notif_content-description">${notification.notiDesc}</p>
-            </div>
-          <!-- </a>
+          <div class="notificication_wrapper-inner">
+            <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
+              <sly data-sly-test="${headerLevelZeroNoti.name=='headerNotification'}">
+                <a data-sly-repeat.notification="${headerLevelZeroNoti.children}" href="${notification.notiLink}"
+                  target="${notification.notiTarget ? '_blank' : ''}"
+                  class="notificication_wrapper-notification_div ${notification.activeNoti? ' active': ''}">
+                  <div class="notification_div-img">
+                    <img class="img-notif-grey" src="/content/dam/ifliwebsite/header/notif-icon-grey.svg" alt="icon">
+                    <img class="img-notif-blue dsp-none" src="/content/dam/ifliwebsite/header/notif-icon-blue.svg"
+                      alt="icon">
+                  </div>
+                  <div class="notification_div-notif_content">
+                    <p class="notif_content-heading">${notification.notiTitle}</p>
+                    <p class="notif_content-time">
+                      <span>${notification.notiDate}</span><span>${notification.notiTime}</span>
+                    </p>
+                    <p class="notif_content-description">${notification.notiDesc}</p>
+                  </div>
+                  <!-- </a>
           <a href="#" class="notificication_wrapper-notification_div">
             <div class="notification_div-img">
               <img class="img-notif-grey" src="/content/dam/ifliwebsite/header/notif-icon-grey.svg" alt="icon">
@@ -637,7 +697,7 @@
               <p class="notif_content-description">Seamlessly update your mobile number for uninterrupted communication!</p>
             </div>
           </a> -->
-         </div> 
+          </div>
         </div>
       </div>
 
@@ -646,12 +706,19 @@
           <p class="selectedText">${properties.loginActive}</p>
           <sly data-sly-list.loginSection="${resource.children}">
             <sly data-sly-test="${loginSection.name =='loginSection'}">
-              <ul data-sly-list.loginDropdown="${loginSection.children}" class="dropdown-content dsp-none login_dropdown">
-                <li class="${loginDropdown.children ? 'login-customer-menu login-customer-evt' : ''}"><a href="${loginDropdown.loginLink}" target="${loginDropdown.langTarget ? '_blank' : ''}"><img src="${loginDropdown.loginIcon}" alt="img">${loginDropdown.loginName}<img data-sly-test="${loginDropdown.children}" class="login-cust-dropdn" src="/content/dam/ifliwebsite/header/drop-down.svg" alt="arrow"> </a></li>
+              <ul data-sly-list.loginDropdown="${loginSection.children}"
+                class="dropdown-content dsp-none login_dropdown">
+                <li class="${loginDropdown.children ? 'login-customer-menu login-customer-evt' : ''}"><a
+                    href="${loginDropdown.loginLink}" target="${loginDropdown.langTarget ? '_blank' : ''}"><img
+                      src="${loginDropdown.loginIcon}" alt="img">${loginDropdown.loginName}<img
+                      data-sly-test="${loginDropdown.children}" class="login-cust-dropdn"
+                      src="/content/dam/ifliwebsite/header/drop-down.svg" alt="arrow"> </a></li>
                 <sly data-sly-list.loginAccordian="${loginDropdown.children}">
-                  <div data-sly-test="${loginAccordian.name =='loginAccordin'}" class="login-customer-submenu login-customer-submenu-evt dsp-none">
+                  <div data-sly-test="${loginAccordian.name =='loginAccordin'}"
+                    class="login-customer-submenu login-customer-submenu-evt dsp-none">
                     <ul data-sly-list.loginAccord="${loginAccordian.children}">
-                      <li><a href="${loginAccord.loginLink}" target="${loginAccord.langTarget ? '_blank' : ''}" ><img src="${loginAccord.loginIcon}" alt="img">${loginAccord.loginName}</a></li>
+                      <li><a href="${loginAccord.loginLink}" target="${loginAccord.langTarget ? '_blank' : ''}"><img
+                            src="${loginAccord.loginIcon}" alt="img">${loginAccord.loginName}</a></li>
                       <!-- <li><a href="#"><img src="/content/dam/ifliwebsite/header/distributor.png" alt="img">Others</a></li> -->
                     </ul>
                   </div>
@@ -680,30 +747,47 @@
         <div class="mobile_menu-main-screen">
           <div class="mobile_menu-heading_div">
             <span>Menu</span>
-            <div class="heading_div-close mobile-menu-close-evt"><img src="/content/dam/ifliwebsite/header/discard-dark.png" alt="close"> </div>
+            <div class="heading_div-close mobile-menu-close-evt"><img
+                src="/content/dam/ifliwebsite/header/discard-dark.png" alt="close"> </div>
           </div>
           <div class="mobile_menu-main">
             <sly data-sly-list.lvlOneItemMob="${resource.children}">
               <sly data-sly-test="${lvlOneItemMob.name =='levelone'}">
                 <ul data-sly-list.lvlOneMob="${lvlOneItemMob.children}" class="menu-main_redirection-plans">
                   <li>
-                    <a class="main-mobile_heading_evt" href="${lvlOneMob.level_link}" target="${lvlOneMob.checkbox ? '_blank' : ''}"><span>${lvlOneMob.levelname}</span> <img data-sly-test="${lvlOneMob.children}" class="main-mobile_heading_toggle_evt" src="/content/dam/ifliwebsite/header/plus.svg" alt="plus"><img data-sly-test="${lvlOneMob.children}" class="main-mobile_heading_toggle_evt dsp-none" src="/content/dam/ifliwebsite/header/minus.svg" alt="plus"></a>
+                    <a class="main-mobile_heading_evt" href="${lvlOneMob.level_link}"
+                      target="${lvlOneMob.checkbox ? '_blank' : ''}"><span>${lvlOneMob.levelname}</span> <img
+                        data-sly-test="${lvlOneMob.children}" class="main-mobile_heading_toggle_evt"
+                        src="/content/dam/ifliwebsite/header/plus.svg" alt="plus"><img
+                        data-sly-test="${lvlOneMob.children}" class="main-mobile_heading_toggle_evt dsp-none"
+                        src="/content/dam/ifliwebsite/header/minus.svg" alt="plus"></a>
                     <ul class="menu-main_plans dsp-none">
                       <sly data-sly-list.hoverNavItemsMob="${lvlOneMob.children}">
                         <sly data-sly-test="${hoverNavItemsMob.name =='hoverNavItems'}">
-                          <li data-sly-repeat.hoverNavItemMob="${hoverNavItemsMob.children}" class="${hoverNavItemMob.hoverNavtitleItemsTag ? 'show-new':''}">
-                            <a href="${hoverNavItemMob.hoverNavItemsTitleLink}" class="menu-main_plans-name mobile_menu_submenu-evt"  target="${hoverNavItemMob.titleItemsLinkTarget ? '_blank':''}"><span>${hoverNavItemMob.hoverNavItemsTitle}</span> <img class="mobile_menu_submenu-toggle-evt" src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="arrow"></a>
-                            <div class="menu_plans-submenu-wrapper mobile_menu_submenu-evt dsp-none" >
+                          <li data-sly-repeat.hoverNavItemMob="${hoverNavItemsMob.children}"
+                            class="${hoverNavItemMob.hoverNavtitleItemsTag ? 'show-new':''}">
+                            <a href="${hoverNavItemMob.hoverNavItemsTitleLink}"
+                              class="menu-main_plans-name mobile_menu_submenu-evt"
+                              target="${hoverNavItemMob.titleItemsLinkTarget ? '_blank':''}"><span>${hoverNavItemMob.hoverNavItemsTitle}</span>
+                              <img class="mobile_menu_submenu-toggle-evt"
+                                src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="arrow"></a>
+                            <div class="menu_plans-submenu-wrapper mobile_menu_submenu-evt dsp-none">
                               <div class="mobile_menu-heading_div">
-                                <img class="mobile-menu-back-evt" src="/content/dam/ifliwebsite/header/arrow_back.svg" alt="back">
+                                <img class="mobile-menu-back-evt" src="/content/dam/ifliwebsite/header/arrow_back.svg"
+                                  alt="back">
                                 <span>${hoverNavItemMob.hoverNavItemsTitle}</span>
-                                <div class="heading_div-close mobile-menu-close-evt"><img src="/content/dam/ifliwebsite/header/discard-dark.png" alt="close"> </div>
+                                <div class="heading_div-close mobile-menu-close-evt"><img
+                                    src="/content/dam/ifliwebsite/header/discard-dark.png" alt="close"> </div>
                               </div>
                               <sly data-sly-list.hoverNavContentItemsMob="${hoverNavItemMob.children}">
                                 <sly data-sly-test="${hoverNavContentItemsMob.name =='hoverNavContent'}">
-                                  <ul data-sly-list.hoverNavContentMob="${hoverNavContentItemsMob.children}" class="menu-main_plans">
+                                  <ul data-sly-list.hoverNavContentMob="${hoverNavContentItemsMob.children}"
+                                    class="menu-main_plans">
                                     <li class="${hoverNavContentMob.hoverNavtitleTag ? 'show-new':''}">
-                                      <a href="${hoverNavContentMob.hoverNavContentTitleLink}"  target="${hoverNavContentMob.titleLinkTarget ? '_blank':''}" class="menu-main_plans-name"><span>${hoverNavContentMob.hoverNavContentTitle}</span> </a>
+                                      <a href="${hoverNavContentMob.hoverNavContentTitleLink}"
+                                        target="${hoverNavContentMob.titleLinkTarget ? '_blank':''}"
+                                        class="menu-main_plans-name"><span>${hoverNavContentMob.hoverNavContentTitle}</span>
+                                      </a>
                                       <!-- <img src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="arrow"> -->
                                     </li>
                                     <!-- <li>
@@ -996,17 +1080,26 @@
                   <div class="mobile_menu-heading_div">
                     <img class="mobile-menu-back-evt" src="/content/dam/ifliwebsite/header/arrow_back.svg" alt="back">
                     <span>${properties.hamTitle}</span>
-                    <div class="heading_div-close mobile-menu-close-evt"><img src="/content/dam/ifliwebsite/header/discard-dark.png" alt="close"> </div>
+                    <div class="heading_div-close mobile-menu-close-evt"><img
+                        src="/content/dam/ifliwebsite/header/discard-dark.png" alt="close"> </div>
                   </div>
                   <sly data-sly-list.HamLinksMob="${resource.children}">
                     <sly data-sly-test="${HamLinksMob.name =='hamLvl1'}">
                       <ul data-sly-list.hamlvl1M="${HamLinksMob.children}" class="menu-main_plans">
                         <li>
-                          <a href="${hamlvl1M.hamLink}" target="${hamlvl1M.hamTarget ? '_blank' : ''}" class="menu-main_plans-name more-submenu_list_evt"><span>${hamlvl1M.hamText}</span> <img data-sly-test="${hamlvl1M.children}" class="more-submenu_list_toggle_evt" src="/content/dam/ifliwebsite/header/plus.svg" alt="arrow"><img data-sly-test="${hamlvl1M.children}" class="more-submenu_list_toggle_evt dsp-none" src="/content/dam/ifliwebsite/header/minus.svg" alt="plus"></a>
+                          <a href="${hamlvl1M.hamLink}" target="${hamlvl1M.hamTarget ? '_blank' : ''}"
+                            class="menu-main_plans-name more-submenu_list_evt"><span>${hamlvl1M.hamText}</span> <img
+                              data-sly-test="${hamlvl1M.children}" class="more-submenu_list_toggle_evt"
+                              src="/content/dam/ifliwebsite/header/plus.svg" alt="arrow"><img
+                              data-sly-test="${hamlvl1M.children}" class="more-submenu_list_toggle_evt dsp-none"
+                              src="/content/dam/ifliwebsite/header/minus.svg" alt="plus"></a>
                           <sly data-sly-list.hamAccordinsMob="${hamlvl1M.children}">
                             <sly data-sly-test="${hamAccordinsMob.name =='hamLvl2'}">
-                              <ul data-sly-list.hamAccordinMob="${hamAccordinsMob.children}" class="more-submenu_list dsp-none">
-                                <li><a href="${hamAccordinMob.hamLink}" target="${hamAccordinMob.hamTarget ? '_blank' : ''}">${hamAccordinMob.hamText}</a></li>
+                              <ul data-sly-list.hamAccordinMob="${hamAccordinsMob.children}"
+                                class="more-submenu_list dsp-none">
+                                <li><a href="${hamAccordinMob.hamLink}"
+                                    target="${hamAccordinMob.hamTarget ? '_blank' : ''}">${hamAccordinMob.hamText}</a>
+                                </li>
                                 <!-- <li><a href="#">Podcasts</a></li>
                                 <li><a href="#">Awards and Recognition</a></li>
                                 <li><a href="#">Press release and Coverage</a></li> -->
@@ -1059,7 +1152,8 @@
                 </div>
               </div>
             </div>
-            <a data-sly-test="${properties.rightCtaTitle || properties.rightCtaLink }" href="${properties.rightCtaLink}" target="${properties.rightCtaTarget ? '_blank' : ''}" class="ask-expert-div">
+            <a data-sly-test="${properties.rightCtaTitle || properties.rightCtaLink }" href="${properties.rightCtaLink}"
+              target="${properties.rightCtaTarget ? '_blank' : ''}" class="ask-expert-div">
               <span>${properties.rightCtaTitle}</span>
               <img src="/content/dam/ifliwebsite/header/Arrow-Button-dark.svg" alt="arrow">
             </a>
@@ -1067,9 +1161,11 @@
               <img src="${properties.hamCardImage}" alt="drop-header-img">
               <div class="navbar-image__quest-div">
                 <p>${properties.hamCardTitle}</p>
-                <div class="quest-div__btns"> 
-                  <a href="${properties.hamblueCtaLink}" target="${properties.hamblueCtaTarget ? '_blank' : ''}" class="quest-div__select">${properties.hamblueCtaTitle}</a>
-                  <a href="${properties.hamorangeCtaLink}" target="${properties.hamorangeCtaTarget ? '_blank' : ''}" class="quest-div__buy">${properties.hamorangeCtaTitle}</a>
+                <div class="quest-div__btns">
+                  <a href="${properties.hamblueCtaLink}" target="${properties.hamblueCtaTarget ? '_blank' : ''}"
+                    class="quest-div__select">${properties.hamblueCtaTitle}</a>
+                  <a href="${properties.hamorangeCtaLink}" target="${properties.hamorangeCtaTarget ? '_blank' : ''}"
+                    class="quest-div__buy">${properties.hamorangeCtaTitle}</a>
                 </div>
               </div>
             </div>
@@ -1086,12 +1182,15 @@
 <div class="search-search_wrapper dsp-none search-search_wrapper_evt">
   <div class="search_wrapper-search_input_div">
     <img class="search_input_div-icon" src="/content/dam/ifliwebsite/header/search.svg" alt="search">
-    <input type="text" placeholder="${properties.searchPlaceholder ? properties.searchPlaceholder : 'What are you looking for?'}" name="header-search" id="header-search-evt" autocomplete="false">
+    <input type="text"
+      placeholder="${properties.searchPlaceholder ? properties.searchPlaceholder : 'What are you looking for?'}"
+      name="header-search" id="header-search-evt" autocomplete="false">
     <div class="search_input_div-speak">
       <div></div> <!-- pulse animation div -->
       <img class="search_input_div-speak_evt" src="/content/dam/ifliwebsite/header/mic.svg" alt="mic">
     </div>
-    <img class="search_input_div-close search_input_div-close_evt" src="/content/dam/ifliwebsite/header/discard-dark.png" alt="close-search">
+    <img class="search_input_div-close search_input_div-close_evt"
+      src="/content/dam/ifliwebsite/header/discard-dark.png" alt="close-search">
   </div>
   <div class="search_wrapper-search_result_div">
     <div class="search_result_div-default">
@@ -1101,7 +1200,8 @@
           <sly data-sly-list.searchCTAElements="${resource.children}">
             <sly data-sly-test="${searchCTAElements.name=='searchCta'}">
               <div data-sly-list.searchCTA="${searchCTAElements.children}" class="popular_searches-search_items">
-                <a href="${searchCTA.searchCTALink}" target="${searchCTA.searchCTATarget ? '_blank' : ''}" class="popular_searches-search_item">${searchCTA.searchCTAText}</a>
+                <a href="${searchCTA.searchCTALink}" target="${searchCTA.searchCTATarget ? '_blank' : ''}"
+                  class="popular_searches-search_item">${searchCTA.searchCTAText}</a>
               </div>
             </sly>
           </sly>
@@ -1109,15 +1209,18 @@
       </div>
       <sly data-sly-list.searchTypingElements="${resource.children}">
         <sly data-sly-test="${searchTypingElements.name=='searchTyping'}">
-          <div data-sly-list.searchTyping="${searchTypingElements.children}" class="search_result_div-typing_state dsp-none">
-            <a href="${searchTyping.searchTypingLink}" target="${searchTyping.searchTypingTarget ? '_blank' : ''}" class="typing_state-search_item">${searchTyping.searchTypingText}</a>
+          <div data-sly-list.searchTyping="${searchTypingElements.children}"
+            class="search_result_div-typing_state dsp-none">
+            <a href="${searchTyping.searchTypingLink}" target="${searchTyping.searchTypingTarget ? '_blank' : ''}"
+              class="typing_state-search_item">${searchTyping.searchTypingText}</a>
           </div>
         </sly>
       </sly>
       <sly data-sly-list.searchCardElement="${resource.children}">
         <sly data-sly-test="${searchCardElement.name=='searchCard'}">
           <div data-sly-list.searchCard="${searchCardElement.children}" class="search_result_div-popular_image_div">
-            <a href="${searchCard.searchCardLink}" target="${searchCard.searchCardTarget ? '_blank' : ''}"  class="popular_image_div-popular_image">
+            <a href="${searchCard.searchCardLink}" target="${searchCard.searchCardTarget ? '_blank' : ''}"
+              class="popular_image_div-popular_image">
               <img src="${searchCard.searchCardImage}" alt="image">
               <span>${searchCard.searchCardTitle}</span>
             </a>
@@ -1126,8 +1229,10 @@
       </sly>
     </div>
     <div class="search_result_div-no_results dsp-none">
-      <p class="no_results-heading">${properties.noResultTitle ? properties.noResultTitle : 'No results for Car insurance'}</p>
-      <p class="no_results-description">${properties.noResultDesc ? properties.noResultTitle : 'Check that your search query has been entered correctly or try another search.'}</p>
+      <p class="no_results-heading">${properties.noResultTitle ? properties.noResultTitle : 'No results for Car
+        insurance' @context='html'}</p>
+      <p class="no_results-description">${properties.noResultDesc ? properties.noResultTitle : 'Check that your search
+        query has been entered correctly or try another search.'}</p>
     </div>
   </div>
 </div>

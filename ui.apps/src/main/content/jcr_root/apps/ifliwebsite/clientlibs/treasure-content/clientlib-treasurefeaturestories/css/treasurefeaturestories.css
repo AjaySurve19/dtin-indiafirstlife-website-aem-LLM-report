@@ -1,0 +1,245 @@
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/treasure-content/treasure-featured-stories/css/treasure-featured-stories.scss ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.treasure-feature-stories .cmp-container .treasure-featured-card {
+  margin: 32px 0px;
+}
+@media (max-width: 767px) {
+  .treasure-feature-stories .cmp-container .treasure-featured-card {
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .title-drop {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  margin-bottom: 40px;
+}
+@media (max-width: 767px) {
+  .treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .title-drop {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .title-drop h3 {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 35px;
+  letter-spacing: 0px;
+  text-align: left;
+}
+@media (max-width: 767px) {
+  .treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .title-drop h3 {
+    font-size: 1.5rem;
+    line-height: 26px;
+  }
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .title-drop .featured-sort-dropdown {
+  width: 15.5%;
+}
+@media (max-width: 767px) {
+  .treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .title-drop .featured-sort-dropdown {
+    width: 100%;
+  }
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .title-drop .featured-sort-dropdown p {
+  margin-bottom: 8px;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: left;
+}
+@media (max-width: 767px) {
+  .treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .title-drop .featured-sort-dropdown p {
+    margin-bottom: 16px;
+  }
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .title-drop .featured-sort-dropdown .drop-arrow {
+  padding: 10px 16px 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #DEDCDD;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 25px;
+  align-items: center;
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .title-drop .featured-sort-dropdown .drop-arrow .selectedText {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16px;
+  text-align: left;
+  margin: 0;
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .title-drop .featured-sort-dropdown .drop-arrow img {
+  width: 24px;
+  height: 24px;
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .featured-stories-cards {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 40px 24px;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+}
+@media (max-width: 767px) {
+  .treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .featured-stories-cards {
+    gap: 32px 0px;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .featured-stories-cards .featured-stories-card-show {
+  width: 23.5%;
+}
+@media (max-width: 767px) {
+  .treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .featured-stories-cards .featured-stories-card-show {
+    width: 100%;
+  }
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .featured-stories-cards .featured-stories-card-show .featured-stories-card {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 24px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+@media (max-width: 767px) {
+  .treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .featured-stories-cards .featured-stories-card-show .featured-stories-card {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+    gap: 16px;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .featured-stories-cards .featured-stories-card-show .featured-stories-card img {
+  width: 100%;
+  max-width: 301px;
+  max-height: 301px;
+  height: 100%;
+  border-radius: 24px;
+}
+@media (max-width: 767px) {
+  .treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .featured-stories-cards .featured-stories-card-show .featured-stories-card img {
+    min-width: 109px;
+    min-height: 110px;
+    max-width: 0;
+  }
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .featured-stories-cards .featured-stories-card-show .featured-stories-card .feature-description {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 8px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+@media (max-width: 767px) {
+  .treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .featured-stories-cards .featured-stories-card-show .featured-stories-card .feature-description {
+    gap: 16px;
+  }
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .featured-stories-cards .featured-stories-card-show .featured-stories-card .feature-description .heading-featured-story {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: 0px;
+  text-align: left;
+  color: #221F20;
+}
+@media (max-width: 767px) {
+  .treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .featured-stories-cards .featured-stories-card-show .featured-stories-card .feature-description .heading-featured-story {
+    line-height: 21.6px;
+    font-size: 20px;
+  }
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .featured-stories-cards .featured-stories-card-show .featured-stories-card .feature-description .featured-para {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: 0px;
+  text-align: left;
+  color: #3B3939;
+}
+@media (max-width: 767px) {
+  .treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .featured-stories-cards .featured-stories-card-show .featured-stories-card .feature-description .featured-para {
+    line-height: 20px;
+  }
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .featured-stories-cards .featured-stories-card-show .featured-stories-card .feature-description .featured-stories-readmore {
+  display: none;
+}
+@media (max-width: 767px) {
+  .treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .featured-stories-cards .featured-stories-card-show .featured-stories-card .feature-description .featured-stories-readmore {
+    display: inline-block;
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 21px;
+    text-align: left;
+    color: #19417A;
+    text-decoration: underline;
+  }
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container #paragraph-container .featured-stories-card-show {
+  display: none;
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container #paragraph-container .featured-stories-card-show.active {
+  display: block;
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .treasure-featured-viewall {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+  border: none;
+  background: #ffffff;
+}
+@media (max-width: 767px) {
+  .treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .treasure-featured-viewall {
+    margin: 24px auto 0 auto;
+  }
+}
+.treasure-feature-stories .cmp-container .treasure-featured-card .featured-stories-container .treasure-featured-viewall p {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 19px;
+  letter-spacing: 0px;
+  text-align: left;
+}

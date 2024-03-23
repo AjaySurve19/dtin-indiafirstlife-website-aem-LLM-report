@@ -1,0 +1,195 @@
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/invetment/faq-cards/css/faq-cards.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+@media (max-width: 767px) {
+  .investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component {
+    margin-bottom: 0;
+  }
+}
+.investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .cmp-tabs {
+  gap: 60px;
+}
+@media (max-width: 767px) {
+  .investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .cmp-tabs {
+    gap: 24px;
+  }
+}
+.investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .cmp-tabs .cmp-tabs__tablist {
+  -ms-flex-preferred-size: 34.6%;
+      flex-basis: 34.6%;
+}
+@media (max-width: 767px) {
+  .investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .cmp-tabs .cmp-tabs__tablist {
+    max-width: 750px;
+  }
+}
+@media (max-width: 767px) {
+  .investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .cmp-tabs__tab {
+    padding: 20px 16px;
+  }
+}
+.investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag {
+  margin-bottom: 8px;
+}
+@media (max-width: 767px) {
+  .investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag {
+    padding-top: 0;
+    padding-left: 0;
+  }
+}
+.investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 24px;
+  border-radius: 12px;
+  background: #F1F3FC;
+}
+@media (max-width: 767px) {
+  .investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    padding: 16px;
+  }
+}
+.investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser .cmp-teaser__content {
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: column-reverse;
+          flex-direction: column-reverse;
+  padding-right: 32px;
+  border-right: 1px solid #DEDCDD;
+  gap: 13px;
+  max-width: 619px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser .cmp-teaser__content {
+    border-right: 0;
+    border-bottom: 1px solid #DEDCDD;
+    padding-right: 0;
+    padding-bottom: 16px;
+  }
+}
+.investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+@media (max-width: 767px) {
+  .investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+    gap: 4px;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser .cmp-teaser__content .cmp-teaser__description p {
+  font-family: "Gotham Pro", sans-serif;
+}
+.investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser .cmp-teaser__content .cmp-teaser__description p:first-child {
+  color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  /* 18.56px */
+}
+.investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser .cmp-teaser__content .cmp-teaser__description p:last-child {
+  color: var(--Grays-Black, #221F20);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 16px;
+  /* 133.333% */
+  letter-spacing: -0.1px;
+}
+.investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+  color: #4D4B4C;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 19.6px;
+  /* 19.6px */
+  letter-spacing: -0.2px;
+}
+.investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser .cmp-teaser__picture-wrap {
+  padding-left: 32px;
+  width: 35%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 767px) {
+  .investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser .cmp-teaser__picture-wrap {
+    width: 100%;
+    padding-left: 0;
+    padding-top: 16px;
+  }
+}
+.investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__picture {
+  display: none;
+}
+.investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser .cmp-teaser__picture-wrap > div {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 12px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 767px) {
+  .investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser .cmp-teaser__picture-wrap > div {
+    -webkit-box-orient: initial;
+    -webkit-box-direction: initial;
+        -ms-flex-direction: initial;
+            flex-direction: initial;
+  }
+}
+.investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser .cmp-teaser__picture-wrap > div p {
+  color: #19417A;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 16px;
+  /* 133.333% */
+  letter-spacing: -0.1px;
+}
+.investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser .cmp-teaser__picture-wrap > div p .equity-per {
+  color: #F26E10;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 25.92px;
+  padding-bottom: 12px;
+}
+@media (max-width: 767px) {
+  .investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component .faq-cards .teaser-with-picture-tag > .cmp-teaser .cmp-teaser__picture-wrap > div p .equity-per {
+    font-size: 24px;
+    line-height: 25.92px;
+    /* 25.92px */
+  }
+}
+.investment-tab-container .cmp-tabs .cmp-tabs__tabpanel .faq-component > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 48px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}

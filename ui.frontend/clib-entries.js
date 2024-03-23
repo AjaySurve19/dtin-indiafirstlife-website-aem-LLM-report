@@ -97,6 +97,8 @@ const commonComponents = {
   loanAgainstPolicyForm: SOURCE_ROOT + '/clientlibs/loan-against-policy/loan-against-policy-form/main.ts',
   loanAgainstPolicyData: SOURCE_ROOT + '/clientlibs/loan-against-policy/loan-against-policy-data/main.ts',
   childplancalculator: SOURCE_ROOT + '/clientlibs/homepage/child-plan-calculator/main.ts',
+  quickpaycomponent: SOURCE_ROOT + '/clientlibs/quickpay-component/main.ts',
+  quickpayoption: SOURCE_ROOT + '/clientlibs/quickpay-option/main.ts',
 
 }
 

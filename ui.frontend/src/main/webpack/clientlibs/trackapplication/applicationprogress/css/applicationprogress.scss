@@ -45,9 +45,10 @@
         .header-wrapper {
             display: flex;
             border-bottom: 1px solid var(--Grays-Gray-100, #DEDCDD);
-            padding: 19px 0px;
+            padding: 19px 24px;
             justify-content: flex-end;
             gap: 91px;
+            width: 100%;
 
             @include mobile {
                 padding: 24px;
@@ -180,6 +181,11 @@
                             font-weight: map-get($font-weights, regular);
                             line-height: 19.6px;
                             letter-spacing: -0.2px;
+                            p{
+                                .defaultSpan{
+                                    color: red;
+                                }
+                            }
                         }
 
                         .tab-input {
@@ -258,6 +264,11 @@
                             font-weight: map-get($font-weights, regular);
                             line-height: 19.6px;
                             letter-spacing: -0.2px;
+                            p{
+                                .defaultSpan{
+                                    color: red;
+                                }
+                            }
 
                             @include mobile {
                                 margin-bottom: 8px;

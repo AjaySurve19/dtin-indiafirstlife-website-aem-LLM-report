@@ -1,0 +1,101 @@
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/common/pages-breadcrumb/css/pages-breadcrumb.scss ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.page-breadcrumb {
+  padding: 24px 10px;
+}
+@media (max-width: 1400px) {
+  .page-breadcrumb {
+    padding: 0;
+  }
+}
+@media (max-width: 1024px) {
+  .page-breadcrumb {
+    padding: 16px 24px;
+  }
+}
+@media (max-width: 767px) {
+  .page-breadcrumb {
+    display: none;
+  }
+}
+.page-breadcrumb .cmp-breadcrumb .cmp-breadcrumb__list {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 8px;
+}
+.page-breadcrumb .cmp-breadcrumb .cmp-breadcrumb__list .cmp-breadcrumb__item .cmp-breadcrumb__item-link span {
+  color: #19417A;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: -0.2px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 8px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 767px) {
+  .page-breadcrumb .cmp-breadcrumb .cmp-breadcrumb__list .cmp-breadcrumb__item .cmp-breadcrumb__item-link span {
+    display: none;
+  }
+}
+.page-breadcrumb .cmp-breadcrumb .cmp-breadcrumb__list .cmp-breadcrumb__item .cmp-breadcrumb__item-link span::after {
+  content: url(/content/dam/ifliwebsite/icons/breadcrumb-arrow.svg);
+  position: relative;
+  top: 2px;
+}
+@media (max-width: 767px) {
+  .page-breadcrumb .cmp-breadcrumb .cmp-breadcrumb__list .cmp-breadcrumb__item .cmp-breadcrumb__item-link span::after {
+    display: none;
+  }
+}
+.page-breadcrumb .cmp-breadcrumb .cmp-breadcrumb__list .cmp-breadcrumb__item--active span {
+  color: #19417A;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: -0.2px;
+}
+@media (max-width: 767px) {
+  .page-breadcrumb .cmp-breadcrumb .cmp-breadcrumb__list .cmp-breadcrumb__item--active span {
+    display: none;
+  }
+}
+
+.back-btn {
+  display: none;
+}
+@media (max-width: 767px) {
+  .back-btn {
+    display: block;
+    margin-top: 24px;
+  }
+}
+.back-btn .cmp-button .cmp-button__text {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 10px;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 18px;
+  align-items: center;
+}
+.back-btn .cmp-button .cmp-button__text::before {
+  content: url(/content/dam/ifliwebsite/icons/left-arrow-btn.png);
+}

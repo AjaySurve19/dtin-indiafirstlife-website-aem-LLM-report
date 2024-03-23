@@ -1,0 +1,258 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/loan-against-policy/loan-against-policy-form/css/loan-against-policy-form.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.loan-against-policy-cont .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 100%;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: end;
+  max-width: 520px;
+  width: 100%;
+}
+@media (max-width: 1024px) {
+  .loan-against-policy-cont .cmp-container .loan-policy-form-left {
+    max-width: unset;
+  }
+}
+@media (max-width: 767px) {
+  .loan-against-policy-cont .cmp-container .loan-policy-form-left {
+    max-width: 520px;
+    width: 100%;
+    padding-bottom: 24px;
+  }
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form {
+  width: 100%;
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left {
+  width: 100%;
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-title {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 30.24px;
+  /* 30.24px */
+  margin: 32px 0;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-title {
+    font-size: 1.5rem;
+    line-height: 25.92px;
+  }
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-subtitle {
+  color: var(--IFL-Dark-blue, #00427E);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+  /* 34.56px */
+  margin-bottom: 24px;
+}
+@media (max-width: 767px) {
+  .loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-subtitle {
+    font-size: 1.25rem;
+    line-height: 21.6px;
+    /* 21.6px */
+  }
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 32px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 32px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+@media (max-width: 767px) {
+  .loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs {
+    gap: 24px;
+  }
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs_wrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+@media (max-width: 767px) {
+  .loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs_wrap {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs_wrap .input_wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs_wrap .input_wrapper {
+    width: 100%;
+  }
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs_wrap .input_wrapper .input_label {
+  width: 100%;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs_wrap .input_wrapper .calender-wrapper {
+  position: relative;
+  width: 100%;
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs_wrap .input_wrapper .calender-wrapper .calender-input {
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  padding: 14px 16px;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+  z-index: 1;
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs_wrap .input_wrapper .calender-wrapper::after {
+  content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+  position: absolute;
+  right: 3%;
+  top: 10px;
+  height: 24px;
+  width: 24px;
+  z-index: 0;
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs_wrap .input_wrapper .input-field-wrapper {
+  width: 100%;
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs_wrap .input_wrapper .input-field-wrapper .input-field {
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+  background: var(--Grays-White, #FFF);
+  width: 100%;
+  background: transparent;
+  z-index: 1;
+  cursor: pointer;
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs_wrap .input_wrapper .input-field-wrapper .cross-icon {
+  display: none;
+  cursor: pointer;
+  position: absolute;
+  right: 16px;
+  top: 10px;
+  z-index: 2;
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs_wrap .input_wrapper .input-field-wrapper .error-txt {
+  position: absolute;
+  top: 48px;
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs .login-buttn {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 48px;
+  padding: 0px 24px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 100px;
+  background: #19417A;
+  border: none;
+}
+@media (max-width: 767px) {
+  .loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs .login-buttn {
+    -ms-flex-item-align: stretch;
+        align-self: stretch;
+  }
+}
+.loan-against-policy-cont .cmp-container .loan-policy-form-left .cmp-container .loan-against-policy-form .loan-policy-left .loan-against-policy-form-cont .left_side_wrapper .left_side_inputs .login-buttn span {
+  color: #FFFFFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+}
+.loan-against-policy-cont .cmp-container .loan-against-policy-image .cmp-image .cmp-image__image {
+  max-width: 736px;
+  width: 100%;
+  max-height: 572px;
+  height: 100%;
+  width: 100%;
+}
+@media (max-width: 1024px) {
+  .loan-against-policy-cont .cmp-container .loan-against-policy-image .cmp-image .cmp-image__image {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .loan-against-policy-cont .cmp-container .loan-against-policy-image .cmp-image .cmp-image__image {
+    display: none;
+  }
+}
