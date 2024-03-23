@@ -41,12 +41,38 @@
                                         </items>
                                     </errorpages>
                                     <analytics
+                                        jcr:mixinTypes="[cq:ReplicationStatus]"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                        name="./launchcheck"
+                                        text="Check To Hide (Launch Script)"
+                                        value="{Boolean}true"/>
+                                    <facebookver
+                                        jcr:primaryType="nt:unstructured"
+                                        jcr:title="Facebook domain verification"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <analytics
                                                 jcr:mixinTypes="[cq:ReplicationStatus]"
                                                 jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
-                                                name="./launchcheck"
-                                                text="Check To Hide (Launch Script)"
-                                                value="{Boolean}true"/>
+                                                sling:resourceType="granite/ui/components/foundation/form/textarea"
+                                                name="./facebookver"
+                                                text="Facebook domain verification"/>
+                                        </items>
+                                    </facebookver>
+                                    <googlever
+                                        jcr:primaryType="nt:unstructured"
+                                        jcr:title="GSC Webmaster code"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <analytics
+                                                jcr:mixinTypes="[cq:ReplicationStatus]"
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/foundation/form/textarea"
+                                                name="./gsc"
+                                                text="GSC Webmaster code"/>
+                                        </items>
+                                    </googlever>
                                 </items>
                             </column>
                         </items>
@@ -67,7 +93,7 @@
                                         jcr:title="Search Tags"
                                         sling:resourceType="granite/ui/components/coral/foundation/form/fieldset">
                                         <items jcr:primaryType="nt:unstructured">
-                                           <searchtags
+                                            <searchtags
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="cq/gui/components/coral/common/form/tagfield"
                                                 allowBulkEdit="{Boolean}true"
@@ -76,11 +102,10 @@
                                                 fieldLabel="Global Search tags"
                                                 multiple="{Boolean}true"
                                                 name="./searchtags">
-                                            <granite:data
-                                                jcr:primaryType="nt:unstructured"
-                                                cq-msm-lockable="cq:tags"/>
-                                        </searchtags>
-
+                                                <granite:data
+                                                    jcr:primaryType="nt:unstructured"
+                                                    cq-msm-lockable="cq:tags"/>
+                                            </searchtags>
                                         </items>
                                     </searchtagsfield>
                                 </items>

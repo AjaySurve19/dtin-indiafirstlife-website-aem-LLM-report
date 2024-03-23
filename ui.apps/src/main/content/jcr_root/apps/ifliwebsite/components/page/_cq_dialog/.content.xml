@@ -47,6 +47,32 @@
                                                 name="./launchcheck"
                                                 text="Check To Hide (Launch Script)"
                                                 value="{Boolean}true"/>
+                                                <facebookver
+                                                jcr:primaryType="nt:unstructured"
+                                                jcr:title="Facebook domain verification"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/fieldset">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <analytics
+                                                        jcr:mixinTypes="[cq:ReplicationStatus]"
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/foundation/form/textarea"
+                                                        name="./facebookver"
+                                                        text="Facebook domain verification"/>
+                                                </items>
+                                            </facebookver>
+                                            <googlever
+                                                jcr:primaryType="nt:unstructured"
+                                                jcr:title="GSC Webmaster code"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/fieldset">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <analytics
+                                                        jcr:mixinTypes="[cq:ReplicationStatus]"
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/foundation/form/textarea"
+                                                        name="./gsc"
+                                                        text="GSC Webmaster code"/>
+                                                </items>
+                                            </googlever>
                                 </items>
                             </column>
                         </items>
@@ -83,6 +109,7 @@
 
                                         </items>
                                     </searchtagsfield>
+                                   
                                 </items>
                             </column>
                         </items>
