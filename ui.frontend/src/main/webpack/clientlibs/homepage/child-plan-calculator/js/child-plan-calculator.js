@@ -95,6 +95,7 @@ chidPlanSections.forEach((section) => {
                     popups[currentPopupIndex].classList.add("terminaldecison");
                     popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "block";
                     popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.add("lastquestiondecision");
+                    popups[currentPopupIndex].classList.add("closestblock");
                 } else {
 
                     var nextadataid = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
@@ -123,7 +124,7 @@ chidPlanSections.forEach((section) => {
                     popups[currentPopupIndex].classList.add("closestblock");
                     if (e.currentTarget != null) {
                         if (e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
-                            if (e.currentTarget.getAttribute("data-sucess-redirect") != null) {
+                            if (e.currentTarget.getAttribute("data-sucess-redirect") == null) {
                                 e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                             }
                         }
@@ -132,7 +133,7 @@ chidPlanSections.forEach((section) => {
                         }
                     } else {
                         if (e.target.hasAttribute(("data-sucess-redirect"))) {
-                            if (e.target.getAttribute("data-sucess-redirect") != null) {
+                            if (e.target.getAttribute("data-sucess-redirect") == null) {
                                 e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                             }
                         }
@@ -347,8 +348,8 @@ chidPlanSections.forEach((section) => {
                         } else {
                             popups[currentPopupIndex].style.display = "none";
                             popups[currentPopupIndex].previousElementSibling.style.display = "block";
-                            if (popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display == "block") { 
-                                popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "none";
+                            if (popups[currentPopupIndex].parentElement.querySelector(".terminaldecison") != null){
+                                if (popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display == "block"){popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "none";}
                             }
 
                         }
@@ -360,8 +361,22 @@ chidPlanSections.forEach((section) => {
                             popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
                             currentPopupIndex--;
                         } else {
-                            currentPopupIndex--;
-                            showPopup(currentPopupIndex);
+                            if (popups[currentPopupIndex].querySelector("input[type='radio']:checked")!=null) {
+                                if (popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-relatedquestion") == "lastpopup") {
+                                    if (popups[currentPopupIndex].style.display == "block") {
+                                        popups[currentPopupIndex].style.display = "none";
+                                        popups[currentPopupIndex].previousElementSibling.style.display = "block";
+                                    }
+                               
+                                } else {
+                                    currentPopupIndex--;
+                                    showPopup(currentPopupIndex);
+                                }
+                            }else {
+                                currentPopupIndex--;
+                                showPopup(currentPopupIndex);
+                            }
+                           
                         }
                         
                     }
@@ -405,7 +420,31 @@ chidPlanSections.forEach((section) => {
                     $('.child-plan-form:visible').closest(".chid-plan-section")[0].querySelector('#previousBtn').classList.add("dsp-block")
                 }
 
+                var input = form[0].querySelectorAll('input');
 
+                input.forEach(function (inputEle) {
+                    if (inputEle && inputEle.type == 'text') {
+                        var inputName = inputEle.name;
+                        var inputValue = inputEle.value;
+
+                        // Check if the input has a value
+                        if (inputValue.trim() !== "") {
+                            // Store the input value in the object with its key name
+                            cookieObj[inputName] = inputValue;
+                        }
+                    }
+                })
+                if (form[0].querySelector(".tab-content .gender-tab.active") != null) { 
+                    var inputName = 'invest';
+                    var inputValue = form[0].querySelector(".tab-content .gender-tab.active").textContent.replaceAll("\n","").trim();
+
+                // Check if the input has a value
+                if (inputValue.trim() !== "") {
+                    // Store the input value in the object with its key name
+                    cookieObj[inputName] = inputValue;
+                }
+                }
+                
                 nextPopup(e);
                 $('span.name').text(cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName);
                 document.querySelectorAll(".namelabel").forEach((popup) => {
@@ -487,7 +526,10 @@ document.addEventListener("DOMContentLoaded", () => {
     dobCalenderInitialization();
     document.querySelectorAll('.amountformat').forEach((amountin) => {
         amountin.addEventListener('input', function (event) {
-            formatAndValidateAmountInput(this);
+            if (event.currentTarget != null) { 
+                formatAndValidateAmountInput(event.currentTarget);
+            }
+            
         })
      });
 });
@@ -602,7 +644,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 popups[index].style.display = "block";
                 popups[index].querySelector('#previousBtn').classList.add('dsp-none');
                 
-
+                document.querySelector('body').style.overflow = 'hidden';
             }
         });
     });
@@ -618,6 +660,10 @@ document.addEventListener("DOMContentLoaded", function () {
                         step.style.display = 'none';
                     });
                     popup.style.display = "none";
+                    document.querySelector('body').style.overflow = 'unset';
+                    document.querySelectorAll(".child-plan-form").forEach((forms) => {
+                        forms.reset();
+                    })
                 }
             });
         });
@@ -626,10 +672,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
 function formatAndValidateAmountInput(input) {
     let value = input.value.replace(/[^\d]/g, ''); 
-    value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ','); 
     if (value.startsWith('0')) {
         value = value.slice(1);
     }
-    input.value = value;
+    input.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
  }
 
