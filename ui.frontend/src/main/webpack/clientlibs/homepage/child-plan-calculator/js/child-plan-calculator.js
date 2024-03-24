@@ -124,7 +124,7 @@ chidPlanSections.forEach((section) => {
                     popups[currentPopupIndex].classList.add("closestblock");
                     if (e.currentTarget != null) {
                         if (e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
-                            if (e.currentTarget.getAttribute("data-sucess-redirect") == null || e.currentTarget.getAttribute("data-sucess-redirect")=="null") {
+                            if (e.currentTarget.getAttribute("data-sucess-redirect") == null || e.currentTarget.getAttribute("data-sucess-redirect") == "null") {
                                 e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                             }
                         }
@@ -133,7 +133,7 @@ chidPlanSections.forEach((section) => {
                         }
                     } else {
                         if (e.target.hasAttribute(("data-sucess-redirect"))) {
-                            if (e.target.getAttribute("data-sucess-redirect") == null || e.target.getAttribute("data-sucess-redirect")=="null") {
+                            if (e.target.getAttribute("data-sucess-redirect") == null || e.target.getAttribute("data-sucess-redirect") == "null") {
                                 e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                             }
                         }
@@ -197,8 +197,46 @@ chidPlanSections.forEach((section) => {
                             cookieObj[inputName] = inputValue;
                         }
                     }
-                }
 
+                }
+                if (popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display=="block") {
+                    let objString = JSON.stringify(cookieObj);
+
+                    localStorage.setItem('cookieObj', objString);
+
+                    document.cookie = "*.indiafirst.com=" + encodeURIComponent(objString) + "; domain=*." +
+                        location.hostname.split('.').reverse()[1] + "." +
+                        location.hostname.split('.').reverse()[0] + "; path=/"
+
+                    callTokenization().then(function (access_token) {
+
+                        callGetLeadCreationApi(access_token).then(function (res) {
+                            console.log(res);
+
+                            var elememt = "";
+                            if (e.currentTarget != null) {
+                                elememt = e.currentTarget;
+                            } else {
+                                elememt = e.target;
+                            }
+                            if (elememt.hasAttribute("data-sucess-redirect")) {
+                                location.href = elememt.getAttribute("data-sucess-redirect");
+                            } else {
+                                elememt.parentElement.previousElementSibling.querySelectorAll(".tab-content .chosenBtn.active").forEach(function (inputEle) {
+                                    let redirectionLink = inputEle.getAttribute("data-redirect");
+                                    if (redirectionLink != "" && redirectionLink !== undefined) {
+                                        location.href = redirectionLink;
+                                    }
+                                })
+                            }
+                        }).catch(function (error) {
+                            console.log(error);
+                        })
+
+                    }).catch(function (error) {
+                        console.error(error);
+                    })
+                }
 
                 currentPopupIndex++;
                 showPopup(currentPopupIndex);
@@ -338,49 +376,49 @@ chidPlanSections.forEach((section) => {
                         popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "block";
                         popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
                         currentPopupIndex--;
-                    }else{
-                    if (popups[currentPopupIndex].nextElementSibling.querySelector("input[type='radio']:checked").hasAttribute("data-relatedquestion")) {
-                        if (popups[currentPopupIndex].nextElementSibling.classList.contains("closestblock")) {
-
-
-                            popups[currentPopupIndex].nextElementSibling.style.display = "none";
-                            popups[currentPopupIndex].style.display = "block";
-                        } else {
-                            popups[currentPopupIndex].style.display = "none";
-                            popups[currentPopupIndex].previousElementSibling.style.display = "block";
-                            if (popups[currentPopupIndex].parentElement.querySelector(".terminaldecison") != null){
-                                if (popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display == "block"){popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "none";}
-                            }
-
-                        }
-                        currentPopupIndex--;
                     } else {
-                        if (popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.contains("lastquestiondecision")) {
-                            popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.remove("lastquestiondecision");
-                            popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "block";
-                            popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
+                        if (popups[currentPopupIndex].nextElementSibling.querySelector("input[type='radio']:checked").hasAttribute("data-relatedquestion")) {
+                            if (popups[currentPopupIndex].nextElementSibling.classList.contains("closestblock")) {
+
+
+                                popups[currentPopupIndex].nextElementSibling.style.display = "none";
+                                popups[currentPopupIndex].style.display = "block";
+                            } else {
+                                popups[currentPopupIndex].style.display = "none";
+                                popups[currentPopupIndex].previousElementSibling.style.display = "block";
+                                if (popups[currentPopupIndex].parentElement.querySelector(".terminaldecison") != null) {
+                                    if (popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display == "block") { popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "none"; }
+                                }
+
+                            }
                             currentPopupIndex--;
                         } else {
-                            if (popups[currentPopupIndex].querySelector("input[type='radio']:checked")!=null) {
-                                if (popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-relatedquestion") == "lastpopup") {
-                                    if (popups[currentPopupIndex].style.display == "block") {
-                                        popups[currentPopupIndex].style.display = "none";
-                                        popups[currentPopupIndex].previousElementSibling.style.display = "block";
+                            if (popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.contains("lastquestiondecision")) {
+                                popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.remove("lastquestiondecision");
+                                popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "block";
+                                popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
+                                currentPopupIndex--;
+                            } else {
+                                if (popups[currentPopupIndex].querySelector("input[type='radio']:checked") != null) {
+                                    if (popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-relatedquestion") == "lastpopup") {
+                                        if (popups[currentPopupIndex].style.display == "block") {
+                                            popups[currentPopupIndex].style.display = "none";
+                                            popups[currentPopupIndex].previousElementSibling.style.display = "block";
+                                        }
+
+                                    } else {
+                                        currentPopupIndex--;
+                                        showPopup(currentPopupIndex);
                                     }
-                               
                                 } else {
                                     currentPopupIndex--;
                                     showPopup(currentPopupIndex);
                                 }
-                            }else {
-                                currentPopupIndex--;
-                                showPopup(currentPopupIndex);
+
                             }
-                           
+
                         }
-                        
                     }
-                }
                 }
                 else {
                     if (popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.contains("lastquestiondecision")) {
@@ -434,17 +472,17 @@ chidPlanSections.forEach((section) => {
                         }
                     }
                 })
-                if (form[0].querySelector(".tab-content .gender-tab.active") != null) { 
+                if (form[0].querySelector(".tab-content .gender-tab.active") != null) {
                     var inputName = 'invest';
-                    var inputValue = form[0].querySelector(".tab-content .gender-tab.active").textContent.replaceAll("\n","").trim();
+                    var inputValue = form[0].querySelector(".tab-content .gender-tab.active").textContent.replaceAll("\n", "").trim();
 
-                // Check if the input has a value
-                if (inputValue.trim() !== "") {
-                    // Store the input value in the object with its key name
-                    cookieObj[inputName] = inputValue;
+                    // Check if the input has a value
+                    if (inputValue.trim() !== "") {
+                        // Store the input value in the object with its key name
+                        cookieObj[inputName] = inputValue;
+                    }
                 }
-                }
-                
+
                 nextPopup(e);
                 $('span.name').text(cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName);
                 document.querySelectorAll(".namelabel").forEach((popup) => {
@@ -524,14 +562,14 @@ document.addEventListener("DOMContentLoaded", () => {
     handleGenderTabClicks();
     handleYesNoTabSection();
     dobCalenderInitialization();
-    document.querySelectorAll('.amountformat').forEach((amountin) => {
-        amountin.addEventListener('input', function (event) {
-            if (event.currentTarget != null) { 
-                formatAndValidateAmountInput(event.currentTarget);
-            }
-            
-        })
-     });
+    // document.querySelectorAll('.amountformat').forEach((amountin) => {
+    //     amountin.addEventListener('input', function (event) {
+    //         if (event.currentTarget != null) { 
+    //             formatAndValidateAmountInput(event.currentTarget);
+    //         }
+
+    //     })
+    //  });
 });
 
 /* DOB calender Initialization */
@@ -640,10 +678,10 @@ document.addEventListener("DOMContentLoaded", function () {
             if (popups[index]) {
                 popups[index].querySelectorAll('.child-plan-step')[0].style.display = 'block';
                 popups[index].querySelector('form').reset();
-               
+
                 popups[index].style.display = "block";
                 popups[index].querySelector('#previousBtn').classList.add('dsp-none');
-                
+
                 document.querySelector('body').style.overflow = 'hidden';
             }
         });
@@ -670,11 +708,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 
-function formatAndValidateAmountInput(input) {
-    let value = input.value.replace(/[^\d]/g, ''); 
-    if (value.startsWith('0')) {
-        value = value.slice(1);
-    }
-    input.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
- }
+// function formatAndValidateAmountInput(input) {
+//     let value = input.value.replace(/[^\d]/g, '');
+//     if (value.startsWith('0')) {
+//         value = value.slice(1);
+//     }
+//     input.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+//  }
 
