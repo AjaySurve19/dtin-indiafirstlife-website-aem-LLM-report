@@ -11,6 +11,7 @@ export function renderSearchPageFn(resultData, assetData, cfData, count) {
     let podcasts = [];
     let others = [];
 
+    var count =parseInt(document.getElementById("searchpagecount").value);
     // Iterate through the resultData array
     resultData.forEach(function (item) {
         // Check if the searchtags value is not empty
@@ -51,19 +52,27 @@ export function renderSearchPageFn(resultData, assetData, cfData, count) {
 
     if (blogs.length === 0) {
         $blogSearches.append('<span>No results found</span>');
-        $('.viewMore').addClass('dsp-none');
+    }else if(blogs.length > count){ 
+        $blogSearches[0].parentElement.querySelector(".viewMore").classList.remove('dsp-none');
+        $blogSearches[0].parentElement.querySelector(".viewMore").classList.add('dsp-block');
     }
     if (podcasts.length === 0) {
         $podcastSearches.append('<span>No results found</span>');
-        $('.viewMore').addClass('dsp-none');
+    } else if(podcasts.length > count){ 
+        $podcastSearches[0].parentElement.querySelector(".viewMore").classList.remove('dsp-none');
+        $podcastSearches[0].parentElement.querySelector(".viewMore").classList.add('dsp-block');
     }
     if (others.length === 0) {
         $othersSearches.append('<span>No results found</span>');
-        $('.viewMore').addClass('dsp-none');
+    } else if(others.length > count) { 
+        $othersSearches[0].parentElement.querySelector(".viewMore").classList.remove('dsp-none');
+        $othersSearches[0].parentElement.querySelector(".viewMore").classList.add('dsp-block');
     }
     if (assetData.length === 0) {
         $documentSearches.append('<span>No results found</span>');
-        $('.viewMore').addClass('dsp-none');
+    } else if(assetData.length > count){ 
+        $documentSearches[0].parentElement.querySelector(".viewMore").classList.remove('dsp-none');
+        $documentSearches[0].parentElement.querySelector(".viewMore").classList.add('dsp-block');
     }
 
     // $('.result_page-heading_div-subheading .result-number').text(resultData.length + assetData.length + cfData.length);
@@ -112,20 +121,24 @@ export function renderSearchPageFn(resultData, assetData, cfData, count) {
 function renderContent(data, $container, generateHTMLFunction, visibleItemCount) {
     $container.empty(); // Clear existing content
 
+    let counterflag = true;
     // Loop through the data array
     for (let i = 0; i < data.length; i++) {
         // Generate HTML markup for each data item
         const html = generateHTMLFunction(data[i]);
-
+        
         // Append the HTML to the container
         if (i < visibleItemCount) {
             // If the index is less than the visible item count, remove 'dsp-none' class
             $container.append(html);
+            
         } else {
             // If the index is equal to or greater than the visible item count, add 'dsp-none' class
             $container.append($(html).addClass('dsp-none'));
         }
     }
+    
+    
 }
 
 // Function to update result numbers
@@ -334,7 +347,7 @@ function formatDate(inputDate) {
 
 $(document).ready(function () {
 
-    let visibleCount = $('.resultCount').val();
+    let visibleCount = parseInt(document.querySelector("#searchpagecount").value);
     $('.viewMore').on('click', function (e) {
         let ele = $(this).prev().children('.dsp-none'); // Select only hidden elements
         let batchSize = 6; // Number of elements to show per click
@@ -356,3 +369,28 @@ $(document).ready(function () {
 
 
 });
+
+function segeratteobj(data) { 
+    const groupedData = data.reduce((acc, obj) => {
+        let searchtags = obj.searchtags
+          .replace('[', '')  // Remove '['
+          .replace(']', '')  // Remove ']'
+          .split(',')
+          .map(tag => tag.trim().replace('ifliwebsite:search-tags/', '')); // Remove prefix
+        
+        // Handle empty searchtags
+        if (searchtags.length === 0 || searchtags[0] === "") {
+          searchtags = ['others'];
+        }
+        
+        searchtags.forEach(tag => {
+          if (!acc[tag]) {
+            acc[tag] = [];
+          }
+          acc[tag].push(obj);
+        });
+        return acc;
+    }, {});
+    
+    return groupedData;
+}
