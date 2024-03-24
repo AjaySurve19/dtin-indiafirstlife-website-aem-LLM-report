@@ -7,9 +7,11 @@ import { feedbackFormButton } from "../js/analytics";
 
 /* Token getcustomerdetails API Call Start */
 export function callTokenizationGetCustomerDetails(analyticsElem) {
-    let apiUrl = apiConfig.tokenizationGetCustomerDetails;
-    var data = "grant_type=client_credentials";
-
+    // let apiUrl = apiConfig.tokenizationGetCustomerDetails;
+    // var data = "grant_type=client_credentials";
+    let apiUrl = apiConfig.tokenbasedapi;
+    var data = new FormData();
+    data.append("siteidentifier", "tokenizationGetCustomerDetails");
     var xhr = new XMLHttpRequest();
 
     xhr.addEventListener("readystatechange", function () {
@@ -20,8 +22,8 @@ export function callTokenizationGetCustomerDetails(analyticsElem) {
     });
 
     xhr.open("POST", apiUrl);
-    xhr.setRequestHeader("Authorization", "Basic ZDlhNmMyMjcwNmE4NDlmM2IxZmNiZWM2YTE0MjgxMjU6TkRkbU56SXdPVGd0Wm1Rd1pDMDBabVZqTFRreE1XWXRNRFV5WkRrM1ptSTNNMlEw");
-    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    //xhr.setRequestHeader("Authorization", "Basic ZDlhNmMyMjcwNmE4NDlmM2IxZmNiZWM2YTE0MjgxMjU6TkRkbU56SXdPVGd0Wm1Rd1pDMDBabVZqTFRreE1XWXRNRFV5WkRrM1ptSTNNMlEw");
+   // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
 
     xhr.send(data);
 }
@@ -32,7 +34,7 @@ function callGetCustomerDetailsApi(access_token,analyticsElem) {
     var requestData = generateGetCustomerDetailsRequest();
 
     var requestJson = {
-        "requestJson": requestData,
+        "requestJson": { "data": dataAes.encrypt(JSON.stringify(requestData))},
         "headerJson": {
             "Authorization": "Bearer " + access_token,
             "encryptedIsFalse":"true"
@@ -49,6 +51,7 @@ function callGetCustomerDetailsApi(access_token,analyticsElem) {
         }
        
         if (resp.statusCode == 200 && resp.responseJson.success == 'true') {
+            var resp = dataAes.decrypt(resp.responseJson.data);
             if(!resp.responseJson.getPolicySummaryResponse){
                 apiError.textContent = resp.responseJson.message;
                 apiError.style.display = 'block';
@@ -84,9 +87,10 @@ function callGetCustomerDetailsApi(access_token,analyticsElem) {
 
 /* Token createcase API Call Start */
 export function callTokenizationCreateCaseApi(bookCallData) {
-    let apiUrl = apiConfig.tokenization;
-    var data = "grant_type=client_credentials";
-
+    // let apiUrl = apiConfig.tokenization;
+    // var data = "grant_type=client_credentials";
+    let apiUrl = apiConfig.tokenbasedapi;
+    data.append("siteidentifier", "api_sf_tokenization");
     var xhr = new XMLHttpRequest();
 
     xhr.addEventListener("readystatechange", function () {
@@ -97,7 +101,7 @@ export function callTokenizationCreateCaseApi(bookCallData) {
     });
 
     xhr.open("POST", apiUrl);
-    xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
+   // xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
     xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
 
     xhr.send(data);

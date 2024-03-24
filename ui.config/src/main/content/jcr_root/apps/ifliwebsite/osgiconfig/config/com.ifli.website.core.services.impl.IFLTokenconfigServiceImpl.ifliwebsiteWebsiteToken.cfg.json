@@ -1,3 +1,4 @@
+// Configuration created by Apache Sling JCR Installer
 {
   "apiEndpoint":"https://uatgcpapi.indiafirstlife.com/website_data/oauth/token",
   "siteNameIdentifier":"WebsiteToken",
