@@ -24,11 +24,11 @@ function handleInputCloseButtons() {
 
 const chidPlanSections = document.querySelectorAll(".chid-plan-section");
 let cookieObj = {};
-
+let currentPopupIndex = 0;
 chidPlanSections.forEach((section) => {
     const childPlanSteps = section.querySelectorAll(".child-plan-step");
 
-    let currentPopupIndex = 0;
+    
 
     const popups = Array.from(childPlanSteps);
 
@@ -556,20 +556,20 @@ function handleYesNoTabSection() {
 
 // Initialize functions on DOMContentLoaded
 document.addEventListener("DOMContentLoaded", () => {
-    //   initializePopup("popup","closePopupBtn");
+    
     handleInputCloseButtons();
-    // handlePopups();
     handleGenderTabClicks();
     handleYesNoTabSection();
     dobCalenderInitialization();
-    // document.querySelectorAll('.amountformat').forEach((amountin) => {
-    //     amountin.addEventListener('input', function (event) {
-    //         if (event.currentTarget != null) { 
-    //             formatAndValidateAmountInput(event.currentTarget);
-    //         }
+    document.querySelectorAll('.child-plan-input[data-key="numericValidation"]').forEach((amountin) => {
+     
+        amountin.addEventListener('input', function (event) {
+            if (event.currentTarget != null) { 
+                formatAndValidateAmountInput(event.currentTarget);
+            }
 
-    //     })
-    //  });
+        })
+     });
 });
 
 /* DOB calender Initialization */
@@ -693,13 +693,14 @@ document.addEventListener("DOMContentLoaded", function () {
             button.addEventListener("click", function () {
                 // Hide the corresponding popup when close button is clicked
                 const popup = button.closest(".child-plan-calculator");
+                currentPopupIndex = 0;
                 if (popup) {
                     popup.querySelectorAll('.child-plan-step').forEach(function (step) {
                         step.style.display = 'none';
                     });
                     popup.style.display = "none";
                     document.querySelector('body').style.overflow = 'unset';
-                    document.querySelectorAll(".child-plan-form").forEach((forms) => {
+                    popup.querySelectorAll(".child-plan-form").forEach((forms) => {
                         forms.reset();
                     })
                 }
@@ -708,11 +709,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 
-// function formatAndValidateAmountInput(input) {
-//     let value = input.value.replace(/[^\d]/g, '');
-//     if (value.startsWith('0')) {
-//         value = value.slice(1);
-//     }
-//     input.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-//  }
+function formatAndValidateAmountInput(input) {
+    let value = input.value.replace(/[^\d]/g, '');
+    if (value.startsWith('0')) {
+        value = value.slice(1);
+    }
+    input.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+ }
 
