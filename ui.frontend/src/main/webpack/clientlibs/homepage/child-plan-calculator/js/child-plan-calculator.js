@@ -95,7 +95,27 @@ chidPlanSections.forEach((section) => {
                     popups[currentPopupIndex].classList.add("terminaldecison");
                     popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "block";
                     popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.add("lastquestiondecision");
-                    popups[currentPopupIndex].classList.add("closestblock");
+                    //popups[currentPopupIndex].classList.add("closestblock");
+                    if (e.currentTarget != null) {
+                        if (e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
+                            if (e.currentTarget.getAttribute("data-sucess-redirect") == null || e.currentTarget.getAttribute("data-sucess-redirect") == "null") {
+                                e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                            }
+                        }
+                        if (!e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
+                            e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                        }
+                    } else {
+                        if (e.target.hasAttribute(("data-sucess-redirect"))) {
+                            if (e.target.getAttribute("data-sucess-redirect") == null || e.target.getAttribute("data-sucess-redirect") == "null") {
+                                e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                            }
+                        }
+                        if (!e.target.hasAttribute(("data-sucess-redirect"))) {
+                            e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                        }
+                    }
+                
                 } else {
 
                     var nextadataid = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
@@ -359,30 +379,50 @@ chidPlanSections.forEach((section) => {
             else {
                 if (popups[currentPopupIndex].nextElementSibling.classList.contains("closestblock")) {
                     if (popups[currentPopupIndex].querySelector("input[type='radio']:checked").hasAttribute("data-relatedquestion")) {
-                        popups[currentPopupIndex].style.display = "none";
-                        popups[currentPopupIndex].previousElementSibling.style.display = "block";
+
+                        if (popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-relatedquestion") == "lastpopup") {
+                            if (popups[currentPopupIndex].style.display == "block") {
+                                popups[currentPopupIndex].style.display = "none";
+                                popups[currentPopupIndex].previousElementSibling.style.display = "block";
+                                currentPopupIndex--;
+                            } else {
+                                popups[currentPopupIndex].style.display = "block";
+                                popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.remove("lastquestiondecision");
+                                popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
+                            }
+                        } else {
+                            popups[currentPopupIndex].style.display = "none";
+                            popups[currentPopupIndex].previousElementSibling.style.display = "block";
+                            currentPopupIndex--;
+                        }
                     } else {
                         popups[currentPopupIndex].classList.remove("closestblock");
                         popups[currentPopupIndex].style.display = "block";
                         if (popups[currentPopupIndex].parentElement.querySelector(".closestrelated").style.display == "block") {
                             popups[currentPopupIndex].parentElement.querySelector(".closestrelated").style.display = "none";
                         }
+                        currentPopupIndex--;
                     }
 
-                    currentPopupIndex--;
+                   
                 } else if (popups[currentPopupIndex].nextElementSibling.querySelector("input[type='radio']:checked")) {
                     if (popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.contains("lastquestiondecision")) {
                         popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.remove("lastquestiondecision");
                         popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "block";
                         popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
-                        currentPopupIndex--;
+                        // currentPopupIndex--;
                     } else {
                         if (popups[currentPopupIndex].nextElementSibling.querySelector("input[type='radio']:checked").hasAttribute("data-relatedquestion")) {
                             if (popups[currentPopupIndex].nextElementSibling.classList.contains("closestblock")) {
 
-
-                                popups[currentPopupIndex].nextElementSibling.style.display = "none";
-                                popups[currentPopupIndex].style.display = "block";
+                                if (popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.contains("lastquestiondecision")) {
+                                    popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.remove("lastquestiondecision");
+                                    popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "block";
+                                    popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
+                                } else {
+                                    popups[currentPopupIndex].nextElementSibling.style.display = "none";
+                                    popups[currentPopupIndex].style.display = "block";
+                                }
                             } else {
                                 popups[currentPopupIndex].style.display = "none";
                                 popups[currentPopupIndex].previousElementSibling.style.display = "block";
