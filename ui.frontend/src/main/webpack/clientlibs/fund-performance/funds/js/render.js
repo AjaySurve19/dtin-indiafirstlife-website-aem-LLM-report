@@ -197,7 +197,7 @@ export function individualfundDetails(carddetails,response) {
 /**Individual Fund Details Cards HTML */
 function individualfundDetailshtml(obj) { 
     var organecard = '';
-    organecard+='<div class="card-title"><p data-fundetails="fundname" data-fundname="'+obj.fundname+'" data-fundcode="'+obj.fundcode+'" data-fundType="'+obj.fundcategorization+'">'+obj.productuin+'</p></div>'
+    organecard+='<div class="card-title"><p data-fundetails="fundname" data-fundname="'+obj.fundname+'" data-fundcode="'+obj.fundcode+'" data-fundType="'+obj.fundcategorization+'">'+obj.fundname+'</p></div>'
     organecard+='<ul class="fund-detail-data">'
     organecard+='<li><p>Fund Name</p><span data-fundetails="fundname">'+obj.fundname+'</span></li>'
     organecard += '<li><p>NAV</p><span data-fundetails="fundnav">'
