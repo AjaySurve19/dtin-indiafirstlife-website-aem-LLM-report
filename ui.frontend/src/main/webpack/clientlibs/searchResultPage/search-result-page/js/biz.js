@@ -1,13 +1,19 @@
 export function generateSearchResultRequest(searchText) {
 
     var pageRootPathsArray = $('.pageRootPaths').map(function () {
-        return $(this).val().trim();
+        if ($(this).val() != '') {
+            return $(this).val().trim();
+        }
     }).get();
     var pdfRootPathsArray = $('.pdfRootPaths').map(function () {
-        return $(this).val().trim();
+        if ($(this).val() != '') {
+            return $(this).val().trim();
+        }
     }).get();
     var cfRootPathsArray = $('.cfRootPaths').map(function () {
-        return $(this).val().trim();
+        if ($(this).val() != '') {
+            return $(this).val().trim();
+        }
     }).get();
 
     let searchResultReqObj = {
