@@ -113,7 +113,7 @@ export function callGetPtsDataApi(appNo) {
         var requestJson = {
             "requestJson": '',
             "headerJson": {
-                "Authorization": "Basic QVBJX1NJTVBMSUZZOmFwaXNpbXBsaWZ5QDEyMw==",
+                "Authorization": "Basic QVBJX1BPUlRBTDphcGlwb3J0YWxAMTIz",
             }
         }
 
