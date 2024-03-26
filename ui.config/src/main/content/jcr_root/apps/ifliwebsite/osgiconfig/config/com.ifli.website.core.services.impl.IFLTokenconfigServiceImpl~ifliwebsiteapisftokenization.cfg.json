@@ -6,5 +6,5 @@
   "authorization":"Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs",
   "apiKey":"api_sf_tokenization",
   "clientID":"",
-   "grantType":"client_credentials"
+   "granttype":"client_credentials"
 }

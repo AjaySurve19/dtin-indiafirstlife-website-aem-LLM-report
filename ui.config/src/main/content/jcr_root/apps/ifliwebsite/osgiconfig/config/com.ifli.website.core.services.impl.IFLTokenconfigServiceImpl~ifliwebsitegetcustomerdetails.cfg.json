@@ -5,5 +5,6 @@
   "clientSecret":"",
   "authorization":"Basic ZDlhNmMyMjcwNmE4NDlmM2IxZmNiZWM2YTE0MjgxMjU6TkRkbU56SXdPVGd0Wm1Rd1pDMDBabVZqTFRreE1XWXRNRFV5WkRrM1ptSTNNMlEw",
   "apiKey":"tokenizationGetCustomerDetails",
-  "clientID":""
+  "clientID":"",
+  "granttype":"client_credentials"
 }

@@ -1,5 +1,6 @@
 package com.ifli.website.core.services;
 
+import java.util.List;
 import java.util.Map;
 
 public interface IFLTokenconfigService {
@@ -15,5 +16,7 @@ public interface IFLTokenconfigService {
 	String authtype();
 
 	String authorization();
+	public List<IFLTokenconfigService> getAllConfigs();
 
+	public IFLTokenconfigService get(String identifier);
 }
