@@ -99,6 +99,8 @@ document.addEventListener('DOMContentLoaded', function () {
     trackTabs.forEach(function (tab) {
         tab.addEventListener('click', function (event) {
 
+            $('.trackapplicationstatus').addClass('dsp-none');
+
             document.querySelectorAll(".wrapper .appno-input").forEach(function (inputvalue) {
                 inputvalue.value = '';
             });
