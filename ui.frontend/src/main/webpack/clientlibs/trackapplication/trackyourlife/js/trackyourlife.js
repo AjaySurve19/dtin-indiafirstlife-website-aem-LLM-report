@@ -44,19 +44,23 @@ document.addEventListener('DOMContentLoaded', function () {
                     ]
                 })
 
-
                 return function completeHide() {
                     popper.destroy();
                     done();
                 }
             },
-            onSelect({ date, formattedDate, datepicker }) {
-                var calenderInput = datepicker.$datepicker.closest('.calender-wrapper').find('input')[0];
-                var errorSpan = datepicker.$datepicker.closest('.calender-wrapper').find('span')[0];
+            onSelect({ datepicker }) {
+                var wrapper = datepicker.$datepicker.closest('.date-wrap-cal');
+                var calenderInput = wrapper ? wrapper.querySelector('input') : null;
+                var errorSpan = wrapper ? wrapper.querySelector('span') : null;
 
-                if (calenderInput.classList.contains("error-active")) {
-                    calenderInput.classList.remove("error-active");
-                    errorSpan.innerHTML = '';
+                if (calenderInput && errorSpan) {
+                    if (calenderInput.classList.contains("error-active")) {
+                        calenderInput.classList.remove("error-active");
+                        errorSpan.innerHTML = '';
+                    }
+                } else {
+                    console.error("Error: Date input wrapper or error span not found.");
                 }
             },
             autoClose: true,
