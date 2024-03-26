@@ -12,46 +12,27 @@ export function renderMyApplication(applicationObj, identifier) {
     $('.trackapplicationstatus').removeClass('dsp-none');
 
     policyDetails.forEach(function (policyDetailEle, index) {
+        let applicationNumber;
+        if (identifier == 'emailMobile') {
+            applicationNumber = policyDetailEle.applicationNumber;
+        } else {
+            applicationNumber = policyDetailEle?.ApplicationNumber;
+        }
+
         let applicationReqObj = {
             "ESB_PolicyStatus_Req": {
-                "Application_No": policyDetailEle?.ApplicationNumber
+                "Application_No": applicationNumber,
             }
         }
 
         // Assuming asynchronous API calls to get policy status and PTS data
         Promise.all([
             callGetPolicyStatusApi(applicationReqObj),
-            callGetPtsDataApi(policyDetailEle?.ApplicationNumber)
+            callGetPtsDataApi(applicationNumber)
         ]).then(function (responses) {
-
-            // let policyStatusRes = {
-            //     "ESB_PolicyStatus_Resp": {
-            //         "Status": "Inforce",
-            //         "PolicyNumber": "10924423",
-            //         "ContractStatus": "Contract Created Successfully."
-            //     }
-            // };
-            // let ptsDataRes = {
-            //     "PTS_DataResponse": [
-            //         {
-            //             "AppNo": "UB8157648",
-            //             "policyno": "10897303",
-            //             "PTS_ReceivedTime": "2024-01-02 11:41:00",
-            //             "AppStatusDetail": "Policy Issued",
-            //             "PolicyIssuedt": "2023-12-31 00:00:00",
-            //             "Dispatchdt": "2024-01-05 00:00:00",
-            //             "DispatchAWBNo": "AX271683864IN",
-            //             "DispatchCourierName": "Speed Post",
-            //             "PODdt": ""
-            //         }
-            //     ],
-            //     "Status": "success",
-            //     "StatusCode": "0000"
-            // };
-
+            console.log(responses);
             let policyStatus = responses?.ESB_PolicyStatus_Resp?.Status;
             let ptsData = responses?.PTS_DataResponse[0];
-
 
             // $('.policy-app-status').html("");
             if (isMobile()) {
@@ -63,42 +44,6 @@ export function renderMyApplication(applicationObj, identifier) {
         }).catch(function (error) {
             console.error(error);
         });
-
-        let policyStatusRes = {
-            "ESB_PolicyStatus_Resp": {
-                "Status": "Inforce",
-                "PolicyNumber": "10924423",
-                "ContractStatus": "Contract Created Successfully."
-            }
-        };
-        let ptsDataRes = {
-            "PTS_DataResponse": [
-                {
-                    "AppNo": "UB8157648",
-                    "policyno": "10897303",
-                    "PTS_ReceivedTime": "2024-01-02 11:41:00",
-                    "AppStatusDetail": "Policy Issued",
-                    "PolicyIssuedt": "2023-12-31 00:00:00",
-                    "Dispatchdt": "2024-01-05 00:00:00",
-                    "DispatchAWBNo": "AX271683864IN",
-                    "DispatchCourierName": "Speed Post",
-                    "PODdt": ""
-                }
-            ],
-            "Status": "success",
-            "StatusCode": "0000"
-        };
-
-        let policyStatus = policyStatusRes?.ESB_PolicyStatus_Resp?.Status;
-        let ptsData = ptsDataRes?.PTS_DataResponse[0];
-
-
-        // $('.policy-app-status').html("");
-        if (isMobile()) {
-            $('.policyappli-status-mob').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index));
-        } else {
-            $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index));
-        }
     });
 }
 
