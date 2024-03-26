@@ -27,7 +27,7 @@
             "applicationNo":"https://apig.indiafirstlife.com/api_getpolicydetails_idh/",
             "emailMobile": ocdObj['tyk_ndp_apiDomain']+"/getcustomerdetails/",
             "fundhistory":ocdObj['tyk_ndp_apiDomain']+"/website_data/getFundDetails",
-            "trackPtsData": "https://api.indiafirstlife.com/api_trackcfr_ptsdata/",
+            "trackPtsData": "https://apig.indiafirstlife.com/api_trackcfr_ptsdata/",
             "darapitoken":ocdObj['tyk_ndp_apiDomain']+"/api_darapi_tokengenerate/oauth/token/",
             "track_claim_status":ocdObj['tyk_ndp_apiDomain']+"/api_track_claim_status_token/",
             "omnitoken": ocdObj['tyk_ndp_apiDomain']+"/buyonlineoauth/oauth/token/",
@@ -35,6 +35,7 @@
             "leadCreation":ocdObj['tyk_ndp_apiDomain']+"/api_leadcreation_crm_sf/",
             "loanpdf":ocdObj['tyk_ndp_apiDomain']+"/website_data/downloadPDF",
             "searchResult": "/content/ifl-commons-dev/api/search.json",
+            "applicationStatus": "https://apig.indiafirstlife.com/api_policy_status/",
         }
         return {
             apiConfig: apiConfig,

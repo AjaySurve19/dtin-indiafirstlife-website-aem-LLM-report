@@ -49,7 +49,7 @@ $(document).ready(function () {
                 }
             ]
         });
-        $('.insurance-container .cmp-container').slick({
+        $('.insurance-container .cmp-contentfragmentlist').slick({
             responsive: [
                 {
                     breakpoint: 1024,

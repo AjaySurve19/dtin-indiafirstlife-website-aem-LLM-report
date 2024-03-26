@@ -69,10 +69,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     popper.destroy();
                     done();
                 }
-            }, onSelect({ date, formattedDate, datepicker }) {
-                if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
-                    document.querySelector(".calender-wrapper input").classList.remove("error-active");
-                    document.querySelector(".calender-wrapper span").innerHTML = '';
+            }, onSelect({}) {
+                if (document.querySelector(".calender-wrap input").classList.contains("error-active")) {
+                    document.querySelector(".calender-wrap input").classList.remove("error-active");
+                    document.querySelector(".calender-wrap span").innerHTML = '';
                 }
             },
             autoClose: true,
