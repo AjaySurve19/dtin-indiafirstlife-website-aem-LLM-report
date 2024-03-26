@@ -3,30 +3,12 @@
     <p class="result_page-heading_div-subheading"><span class="result-number">17</span> Results found</p>
 </div>
 
-<div class="result_page-tabs_div box-container">
-    <div class="tabs_div-tab tabs_div-tab_evt active" data-result-tab="products">
-        <img class="tab-arrow_icon" src="/content/dam/ifliwebsite/search-result/arrow.svg" alt="arr">
-        <span>Products </span><sup>5</sup>
-    </div>
-    <div class="tabs_div-tab tabs_div-tab_evt " data-result-tab="blogs">
-        <img class="tab-arrow_icon" src="/content/dam/ifliwebsite/search-result/arrow.svg" alt="arr">
-        <span>Blogs </span><sup>5</sup>
-    </div>
-    <div class="tabs_div-tab tabs_div-tab_evt" data-result-tab="podcasts">
-        <img class="tab-arrow_icon" src="/content/dam/ifliwebsite/search-result/arrow.svg" alt="arr">
-        <span>Podcasts </span><sup>8</sup>
-    </div>
-    <div class="tabs_div-tab tabs_div-tab_evt" data-result-tab="documents">
-        <img class="tab-arrow_icon" src="/content/dam/ifliwebsite/search-result/arrow.svg" alt="arr">
-        <span>Documents </span><sup>8</sup>
-    </div>
-    <div class="tabs_div-tab tabs_div-tab_evt" data-result-tab="others">
-        <img class="tab-arrow_icon" src="/content/dam/ifliwebsite/search-result/arrow.svg" alt="arr">
-        <span>Othes </span><sup>8</sup>
-    </div>
-</div>
+<div class="result_page-tabs_div box-container" id="searchtabs">
+    
+</div> 
 
-<div class="result_page-products_section box-container result_page-tab_content" data-result_tab-content="products">
+<div id="result_page-searchresults-wrapper"></div>
+<!-- <div class="result_page-products_section box-container result_page-tab_content" data-result_tab-content="products">
     <h2 class="products_section-heading">Products</h2>
     <div class="products_section-product_wrapper">
         <div class="products_section-product_card">
@@ -96,7 +78,7 @@
             </div>
         </div>
     </div>
-    <div class="podcasts_section-load_more viewMore">
+    <div class="podcasts_section-load_more viewMore  dsp-none">
         <span>Load More</span>
     </div>
 </div>
@@ -165,7 +147,7 @@
             </div>
         </div>
     </div>
-    <div class="blogs_section-view_all viewMore">
+    <div class="blogs_section-view_all viewMore  dsp-none">
         <span>View All</span>
         <img src="/content/dam/ifliwebsite/search-result/blog-viewall.svg" alt="arrow">
     </div>
@@ -224,7 +206,7 @@
             </div>
         </div>
     </div>
-    <div class="podcasts_section-load_more viewMore">
+    <div class="podcasts_section-load_more viewMore  dsp-none">
         <span>Load More</span>
     </div>
 </div>
@@ -248,7 +230,7 @@
             <a href="#" class="result_div-know_more">Know More</a>
         </div>
     </div>
-    <div class="others_section-load_more viewMore">
+    <div class="others_section-load_more viewMore  dsp-none">
         <span>Load More</span>
     </div>
 </div>
@@ -271,7 +253,8 @@
             <a href="#" class="result_div-know_more">Know More</a>
         </div>
     </div>
-    <div class="others_section-load_more viewMore">
+    <div class="others_section-load_more viewMore  dsp-none">
         <span>Load More</span>
     </div>
-</div>
+</div> -->
+<input type="hidden" name="search" value="${properties.loadcount}" id="searchpagecount">
