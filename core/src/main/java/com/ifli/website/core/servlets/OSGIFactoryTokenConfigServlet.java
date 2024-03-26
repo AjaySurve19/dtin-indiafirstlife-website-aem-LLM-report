@@ -32,19 +32,22 @@ public class OSGIFactoryTokenConfigServlet extends SlingAllMethodsServlet {
 	private Map<String, IFLTokenconfigService> configMap;
 	@Reference
 	TokenApiService tokenApiService;
-	@Reference(name = "IFL Token - API Configuration", cardinality = ReferenceCardinality.MULTIPLE, policy = ReferencePolicy.DYNAMIC)
+	private Logger log = LoggerFactory.getLogger(this.getClass());
+	@Reference(name = "IFL Token - API Configuration", cardinality = ReferenceCardinality.MULTIPLE, policy = ReferencePolicy.DYNAMIC,bind = "tokenapi")
 	protected synchronized void bindOSGIFactoryConfigDemo(final IFLTokenconfigService config) {
+
 		if (configMap == null) {
 			configMap = new HashMap<>();
 		}
+		log.debug("Config Map:"+config.siteNameIdentifier());
 		configMap.put(config.siteNameIdentifier(), config);
 	}
 	protected synchronized void unbindOSGIFactoryConfigDemo(final IFLTokenconfigService config) {
 
-		configMap.remove(config.apiKey());
+		configMap.remove(config.siteNameIdentifier());
 	}
 
-	private Logger log = LoggerFactory.getLogger(this.getClass());
+
 
 	@Override
 	protected void doPost(SlingHttpServletRequest request, SlingHttpServletResponse response) {
