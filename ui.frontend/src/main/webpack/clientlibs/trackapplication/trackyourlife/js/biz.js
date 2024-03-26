@@ -43,9 +43,9 @@ export function generateEmailMobileRequest(identifier) {
     return emailMobileReqObj;
 }
 
-export function getApplicationResp(applicationObj) {
+export function getApplicationResp(applicationObj, identifier) {
 
-    renderMyApplication(applicationObj);
+    renderMyApplication(applicationObj, identifier);
 
 }
 

@@ -1,7 +1,13 @@
 import { callGetPolicyStatusApi, callGetPtsDataApi } from "./api";
 
-export function renderMyApplication(applicationObj) {
-    let policyDetails = applicationObj;
+export function renderMyApplication(applicationObj, identifier) {
+    let policyDetails;
+
+    if (identifier == 'emailMobile') {
+        policyDetails = applicationObj;
+    } else {
+        policyDetails = applicationObj?.policyDetails;
+    }
 
     $('.trackapplicationstatus').removeClass('dsp-none');
 
