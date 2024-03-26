@@ -202,7 +202,7 @@
                                     color: #19417A;
                                     text-decoration-line: underline;
                                     cursor: pointer;
-                                    word-wrap: break-word;
+                                    word-wrap: break-word; //for wrapping the link on the next line
 
                                     @include mobile {
                                         font-size: rem(14px);
