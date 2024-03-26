@@ -32,8 +32,8 @@ export function generateEmailMobileRequest(identifier) {
         }
     } else {
         emailMobileReqObj = {
-            "dob": dobInputVal,
-            "EmailId": EmailId,
+            "dob": formatedDate,
+            "emailId": EmailId,
             "policySummary": "yes"
         }
     }
