@@ -16,7 +16,7 @@ export function renderMyApplication(applicationObj, identifier) {
         if (identifier == 'emailMobile') {
             applicationNumber = policyDetailEle.applicationNumber;
         } else {
-            applicationNumber = policyDetailEle?.ApplicationNumber;
+            applicationNumber = policyDetailEle?.applicationNumber;
         }
 
         let applicationReqObj = {
@@ -25,7 +25,35 @@ export function renderMyApplication(applicationObj, identifier) {
             }
         }
 
+        let status = '';
+
         // Assuming asynchronous API calls to get policy status and PTS data
+        // callGetPolicyStatusApi(applicationReqObj).then(function (res) {
+        //     console.log(res);
+
+        //     policyStatus = getStatus(responses?.ESB_PolicyStatus_Resp?.Status);
+
+        // }).catch(function (error) {
+        //     console.error(error);
+        // })
+
+        // callGetPtsDataApi(applicationNumber).then(function (responses) {
+        //     console.log(responses);
+
+        //     let ptsData = responses?.PTS_DataResponse[0];
+
+        //     // $('.policy-app-status').html("");
+        //     if (isMobile()) {
+        //         $('.policyappli-status-mob').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index));
+        //     } else {
+        //         $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index));
+        //     }
+
+        // }).catch(function (error) {
+        //     console.error(error);
+        // });
+
+
         Promise.all([
             callGetPolicyStatusApi(applicationReqObj),
             callGetPtsDataApi(applicationNumber)
@@ -44,18 +72,20 @@ export function renderMyApplication(applicationObj, identifier) {
         }).catch(function (error) {
             console.error(error);
         });
+
+
     });
 }
 
 function generateApplicationHTML(data, policyStatus, ptsData, index) {
-    let applicationDate = formatDate(data.ApplicationDate);
+    let applicationDate = formatDate(data.applicationDate);
 
     let html = `<div class="applino-data">
             <ul class="applidata-lists">
                 <li class="applidata-srno">${index + 1}</li>
-                <li class="applidata-no">${data.ApplicationNumber}</li>
+                <li class="applidata-no">${data.applicationNumber}</li>
                 <li class="applidata-data-time">${applicationDate.date} <span class="applidata-time">${applicationDate.time}</span></li>
-                <li class="product-selected-data">${data.ProductName}</li>
+                <li class="product-selected-data">${data.productName}</li>
                 <li class="applistatus">
                     <div class="rejectedwrapper dsp-none">
                         <img src="/content/dam/ifliwebsite/track-application/rejected-status.svg" alt="" class="rejected-img">

@@ -1,5 +1,5 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
-import { callGetApplicationApi, callTokenizationGetEmailMobileApi, callGetEmailMobileApi } from "./api";
+import { callGetApplicationApi, callTokenizationGetEmailMobileApi, callGetEmailMobileApi, callTokenizationApplicationApi } from "./api";
 import { getApplicationResp } from "./biz";
 
 
@@ -155,18 +155,24 @@ $(".log-in-btn").click(function (event) {
 
         if ($('[data-tab="ApplicationTab"]:visible').length > 0) {
 
-            callGetApplicationApi().then(function (res) {
-                console.log(res);
+            callTokenizationApplicationApi().then(function (access_token) {
 
-                let applicationResData = res?.getPolicyDetailsResponse;
+                callGetApplicationApi(access_token).then(function (res) {
+                    console.log(res);
 
-                localStorage.setItem('applicationRes', JSON.stringify(res));
+                    let applicationResData = res?.getPolicyDetailsResponse;
 
-                getApplicationResp(applicationResData, 'application');
+                    localStorage.setItem('applicationRes', JSON.stringify(res));
 
-                // console.log(applicationResData);
+                    getApplicationResp(applicationResData, 'application');
+
+                    // console.log(applicationResData);
+                }).catch(function (error) {
+                    console.error(error);
+                })
+
             }).catch(function (error) {
-                console.error(error);
+                console.log(error);
             })
 
         } else if ($('[data-tab="emailTab"]:visible').length > 0) {

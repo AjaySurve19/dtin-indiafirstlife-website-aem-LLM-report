@@ -4,12 +4,18 @@ export function generateApplicationRequest() {
 
     let applicationInputVal = $('.appNo-wrap input:visible').val();
 
+    // let applicationReqObj = {
+    //     "getPolicyDetailsReq": {
+    //         "PolicyNumber": "",
+    //         "AppNo": applicationInputVal
+    //     }
+    // }
     let applicationReqObj = {
-        "getPolicyDetailsReq": {
-            "PolicyNumber": "",
-            "AppNo": applicationInputVal
-        }
+        "applicationNumber": applicationInputVal,
+        "policyNumber": "",
+        "clientDetails": "yes"
     }
+
 
 
     return applicationReqObj;
