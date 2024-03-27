@@ -28,6 +28,8 @@ document.addEventListener('DOMContentLoaded', function () {
         var $parentElement = $(this).parents('.applidata-lists').next();
         var $allNextElements = $('.applidata-lists').next();
 
+        var $mobileElement = $(this).parents('.policy-wrapper').next()
+
         // Check if all elements are hidden
         var allHidden = $allNextElements.toArray().every(function (element) {
             return $(element).hasClass('dsp-none');
@@ -53,6 +55,9 @@ document.addEventListener('DOMContentLoaded', function () {
             $(this).css('background-color', '#FFEFE4');
             $(this).find('span').text("Hide");
         }
+
+        $mobileElement.toggleClass('dsp-none');
+
     });
 
 

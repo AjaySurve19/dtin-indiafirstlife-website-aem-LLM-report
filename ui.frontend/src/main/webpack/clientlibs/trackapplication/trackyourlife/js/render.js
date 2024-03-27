@@ -194,7 +194,7 @@ function ptsHTMLDesktop(data, identifier) {
 function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
     let applicationDate = data.applicationDate != "" && data.applicationDate !== undefined ? formatDate(data.applicationDate) : "";
 
-    let html = `<div class="policy-status-section">
+    let html = `<div class="policy-wrapper"><div class="policy-status-section">
     <div class="appno-status-wrapper">
         <div class="applicationno-wrap">
             <label class="applino-label" for="">Application Number</label>
@@ -219,7 +219,7 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
         <!-- <button class="track-now-btn">Track Now</button> -->
         <button class="track-now-btn"><span>Track Now</span></button>
     </div>
-    </div>`;
+    </div></div>`;
 
     html += ptsHTMLDesktop(ptsData, 'mobile');
 
