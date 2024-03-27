@@ -128,7 +128,19 @@
                             </items>
                         </field>
                     </footermainmultifield>
-
+                    <chatbot
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Chat Bot"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        margin="{Boolean}true">
+                    <items jcr:primaryType="nt:unstructured">
+                        <webchat
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
+                            fieldLabel="IRIS Chat Bot"
+                            name="./webchat"/>
+                    </items>
+                </chatbot>
                 </items>
             </tabs>
         </items>
