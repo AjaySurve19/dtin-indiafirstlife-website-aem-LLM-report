@@ -36,8 +36,8 @@ function callGetCustomerDetailsApi(access_token,analyticsElem) {
     var requestJson = {
         "requestJson": { "data": dataAes.encrypt(JSON.stringify(requestData))},
         "headerJson": {
-            "Authorization": "Bearer " + access_token,
-            "encryptedIsFalse":"true"
+            "Authorization": "Bearer " + access_token
+            //"encryptedIsFalse":"true"
         }
     }
 
@@ -50,34 +50,34 @@ function callGetCustomerDetailsApi(access_token,analyticsElem) {
 
         }
        
-        if (resp.statusCode == 200 && resp.responseJson.success == 'true') {
+        if (resp.statusCode == 200) {
+        
             var resp = dataAes.decrypt(resp.responseJson.data);
-            if(!resp.responseJson.getPolicySummaryResponse){
-                apiError.textContent = resp.responseJson.message;
-                apiError.style.display = 'block';
-                // var fetchbutton = document.querySelector('.fetch-details-btn');
-                // if (fetchbutton) {
-                //   fetchbutton.style.backgroundColor = '#19417A';
-                // }
-            }else{
-                customerPolicyDetailsHtmlTemplate(resp.responseJson);
-                document.querySelector(".hidden-block").style.display = "block";
-                if(apiError.style.display == 'block'){
-                    apiError.style.display = 'none';
+            resp = JSON.parse(resp);
+            if (resp.success == 'true') {
+                if (!resp.getPolicySummaryResponse) {
+                    apiError.textContent = resp.message;
+                    apiError.style.display = 'block';
+                    // var fetchbutton = document.querySelector('.fetch-details-btn');
+                    // if (fetchbutton) {
+                    //   fetchbutton.style.backgroundColor = '#19417A';
+                    // }
+                } else {
+                    customerPolicyDetailsHtmlTemplate(resp);
+                    document.querySelector(".hidden-block").style.display = "block";
+                    if (apiError.style.display == 'block') {
+                        apiError.style.display = 'none';
+                    }
+                    feedbackFormButton(analyticsElem);
                 }
-                feedbackFormButton(analyticsElem);
-            }            
+            }
         } else {
             if (resp.responseJson.error) {
-                apiError.textContent = resp.responseJson.error;
+                apiError.textContent = resp.error;
                 apiError.style.display = 'block';
             } else {
                 apiError.style.display = 'block';
             }
-            // var fetchbutton = document.querySelector('.fetch-details-btn');
-            // if (fetchbutton) {
-            //   fetchbutton.style.backgroundColor = '#19417A';
-            // }
         }
     }).catch(function (err) {
         console.error(err);
@@ -90,6 +90,7 @@ export function callTokenizationCreateCaseApi(bookCallData) {
     // let apiUrl = apiConfig.tokenization;
     // var data = "grant_type=client_credentials";
     let apiUrl = apiConfig.tokenbasedapi;
+    var data = new FormData();
     data.append("siteidentifier", "api_sf_tokenization");
     var xhr = new XMLHttpRequest();
 
@@ -102,7 +103,7 @@ export function callTokenizationCreateCaseApi(bookCallData) {
 
     xhr.open("POST", apiUrl);
    // xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
-    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+   // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
 
     xhr.send(data);
 }
