@@ -70,10 +70,16 @@ public class HrefLangModel{
 				Session session = resourceResolver.adaptTo(Session.class);
 				QueryManager queryManager = session.getWorkspace().getQueryManager();
 				String hrefLangQuery="";
+				String rootPath="";
+				if(Objects.nonNull(ivm.getInherited("rootpath",String.class))){
+					 rootPath=ivm.getInherited("rootpath",String.class);
+				}else {
+					rootPath="/content/ifliwebsite/in";
+				}
 				if (currentPage.getParent().getPath().toString().equals("/content/ifliwebsite/in")) {
 					hrefLangQuery = "SELECT * FROM [cq:PageContent] AS s WHERE ISDESCENDANTNODE(s,'/content/ifliwebsite/in') AND s.[cq:template]='/conf/ifliwebsite/settings/wcm/templates/home-page'";
 				}else {
-					hrefLangQuery = "SELECT * FROM [cq:Page] AS s WHERE ISDESCENDANTNODE(s," + "'" + ivm.getInherited("rootpath",String.class) + "'" + ") and NAME() = " + "'" + currentPageName + "'";
+					hrefLangQuery = "SELECT * FROM [cq:Page] AS s WHERE ISDESCENDANTNODE(s," + "'" +rootPath + "'" + ") and NAME() = " + "'" + currentPageName + "'";
 				}
 
 				logger.debug("Query for HrefLang : {}", hrefLangQuery);
@@ -94,14 +100,18 @@ public class HrefLangModel{
 
 						hrefLangDataMap.put("contentPath",pagepath);
 						InheritanceValueMap ivmlang=new HierarchyNodeInheritanceValueMap(page.getContentResource());
-						hrefLangDataMap.put("langCode",ivmlang.getInherited("langcode",String.class));
+						if(Objects.nonNull(ivmlang.getInherited("langcode",String.class))){
+							hrefLangDataMap.put("langCode",ivmlang.getInherited("langcode",String.class));
+						}
 						dataList.add(hrefLangDataMap);
 					}
 				}
 		} catch (InvalidQueryException ex) {
-			throw new RuntimeException(ex);
+			logger.error("InvalidQueryException"+ex);
 		} catch (RepositoryException ex) {
-			throw new RuntimeException(ex);
+			logger.error("RepositoryException"+ex);
+		}catch (Exception e){
+			logger.error("Exception"+e);
 		}
 		logger.debug("List of HrefLang Data : {}", dataList);
 		return dataList;

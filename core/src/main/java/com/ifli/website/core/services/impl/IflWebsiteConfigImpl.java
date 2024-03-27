@@ -20,12 +20,16 @@ public class IflWebsiteConfigImpl implements IflWebsiteConfigService {
 	public @interface Config {
 		@AttributeDefinition(name = "API Domain For TYK and NDP API",required = false,description = "API Domain url For TYK and NDP API",type = AttributeType.STRING)
 		String tyk_ndp_apiDomain() default "";
+
+		@AttributeDefinition(name = "Analytics Script",required = false,description = "Analytics Script",type = AttributeType.STRING)
+		String anlaytics();
 	}
 
 	@Activate
 	public void activate(Config config) {
 		this.configMap = new LinkedHashMap<>();
 		this.configMap.put("tyk_ndp_apiDomain", config.tyk_ndp_apiDomain());
+		this.configMap.put("anlaytics",config.anlaytics());
 
 	}
 

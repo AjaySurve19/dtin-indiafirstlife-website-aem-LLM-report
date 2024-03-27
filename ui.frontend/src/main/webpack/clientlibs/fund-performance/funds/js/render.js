@@ -197,7 +197,7 @@ export function individualfundDetails(carddetails,response) {
 /**Individual Fund Details Cards HTML */
 function individualfundDetailshtml(obj) { 
     var organecard = '';
-    organecard+='<div class="card-title"><p data-fundetails="fundname" data-fundname="'+obj.fundname+'" data-fundcode="'+obj.fundcode+'" data-fundType="'+obj.fundcategorization+'">'+obj.productuin+'</p></div>'
+    organecard+='<div class="card-title"><p data-fundetails="fundname" data-fundname="'+obj.fundname+'" data-fundcode="'+obj.fundcode+'" data-fundType="'+obj.fundcategorization+'">'+obj.fundname+'</p></div>'
     organecard+='<ul class="fund-detail-data">'
     organecard+='<li><p>Fund Name</p><span data-fundetails="fundname">'+obj.fundname+'</span></li>'
     organecard += '<li><p>NAV</p><span data-fundetails="fundnav">'
@@ -236,21 +236,28 @@ function otherrelatedfunds(fundsobj,productname,fundname,currentfund) {
     }
    
     document.querySelector(".ifl-fund-performance .individualcard .otherfunds .fund-cards").innerHTML = '';
-    let otherfunds=groupBy(fundsobj,'fundname')
-    
-    let otherfundsobj=[];
-    if (otherfunds[currentfund].length > 0 && otherfunds[currentfund]!=null) { 
-        otherfunds[currentfund].forEach(function (obj) {
-            if (obj.productuin != productname && obj.fundName != fundname) {
-                otherfundsobj.push(obj);
+    let otherfunds=groupBy(fundsobj,'fundcategorization')
+    otherfunds = groupBy(otherfunds[document.querySelector(".ifl-fund-performance .fund-detail-main .individualcard .orangecard p").getAttribute("data-fundType")],'fundname');
+    let otherfundsobj = [];
+    for (const key in otherfunds) {
+        if (Object.prototype.hasOwnProperty.call(otherfunds, key)) {
+            if (otherfunds[key][0].fundname!=fundname) {
+                otherfundsobj.push(otherfunds[key][0]);
             }
+        }
+      }
+    // if (otherfunds[document.querySelector(".ifl-fund-performance .fund-detail-main .individualcard .orangecard p").getAttribute("data-fundType")].length > 0 && otherfunds[document.querySelector(".ifl-fund-performance .fund-detail-main .individualcard .orangecard p").getAttribute("data-fundType")]!=null) { 
+    //     otherfunds[document.querySelector(".ifl-fund-performance .fund-detail-main .individualcard .orangecard p").getAttribute("data-fundType")].forEach(function (obj) {
+    //         if (obj.productuin != productname && obj.fundName != fundname) {
+    //             otherfundsobj.push(obj);
+    //         }
             
-        });
+    //     });
         
-    }
+    // }
     if (otherfundsobj.length > 0) {
         otherfundsobj.forEach(function (obj) { otherrelatedfundshtml(obj); })
-        document.querySelector(".ifl-fund-performance .individualcard .otherfunds .title p").innerHTML = "Other " + currentfund;
+        document.querySelector(".ifl-fund-performance .individualcard .otherfunds .title p").innerHTML = "Other " + document.querySelector(".ifl-fund-performance .fund-detail-main .individualcard .orangecard p").getAttribute("data-fundType") + " Funds";
     } else { 
         var allothers = groupBy(fundsobj,'fundcategorization');
         allothers[document.querySelector(".ifl-fund-performance .fund-detail-main .individualcard .orangecard p").getAttribute("data-fundType")].forEach(function (obj) {

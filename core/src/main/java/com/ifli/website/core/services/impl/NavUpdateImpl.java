@@ -35,6 +35,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
+import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
@@ -131,32 +132,50 @@ public class NavUpdateImpl implements NavUpdateService {
 					session.save();
 				}
 				if(nav.equals("navreturns")){
-					if(cleanedJsonObject.get("calcperiod").getAsString().equals("5 Years Ago")){
-						node.setProperty("numberOfYearsRetur","5 Years");
-					}else {
-						LocalDate startDate = LocalDate.parse(cleanedJsonObject.get("calcstartdate").getAsString());
-						LocalDate endDate = LocalDate.parse(cleanedJsonObject.get("maxnavdate").getAsString());
-						Period period = Period.between(startDate, endDate);
-						String years="";
-						String months="";
-						if (period.getYears() > 0) {
-							years=period.getYears() + " year";
-							if (period.getYears() > 1) {
-								years+=("s");
-							}
-							years+=", ";
-						}
-
-						if (period.getMonths() > 0) {
-							months=period.getMonths() + " month";
-							if (period.getMonths() > 1) {
-								months+="s";
-							}
-						}
-						node.setProperty("numberOfYearsRetur",years +" "+months);
-					}
-
-					node.setProperty("returnsPercentage", cleanedJsonObject.get("irr").getAsString());
+//					if(cleanedJsonObject.get("calcperiod").getAsString().equals("5 Years Ago")){
+//						node.setProperty("numberOfYearsRetur","5 Years");
+//					}else {
+//						LocalDate startDate = LocalDate.parse(cleanedJsonObject.get("calcstartdate").getAsString());
+//						LocalDate endDate = LocalDate.parse(cleanedJsonObject.get("maxnavdate").getAsString());
+//						Period period = Period.between(startDate, endDate);
+//						String years="";
+//						String months="";
+//						if (period.getYears() > 0) {
+//							years=period.getYears() + " year";
+//							if (period.getYears() > 1) {
+//								years+=("s");
+//							}
+//							years+=", ";
+//						}
+//
+//						if (period.getMonths() > 0) {
+//							months=period.getMonths() + " month";
+//							if (period.getMonths() > 1) {
+//								months+="s";
+//							}
+//						}
+//						node.setProperty("numberOfYearsRetur",years +" "+months);
+//					}
+//					node.setProperty("returnsPercentage", cleanedJsonObject.get("irr").getAsString());
+					node.setProperty("irrInception",cleanedJsonObject.has("irrInception") ? RoundToTwoDigits(cleanedJsonObject.get("irrInception").getAsString()):"");
+					session.save();
+					node.setProperty("irrTenYears",cleanedJsonObject.has("irrTenYears") ?  RoundToTwoDigits(cleanedJsonObject.get("irrTenYears").getAsString()):"");
+					session.save();
+					node.setProperty("irrSevenYears",cleanedJsonObject.has("irrSevenYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrSevenYears").getAsString()) : "");
+					session.save();
+					node.setProperty("irrFiveYears",cleanedJsonObject.has("irrFiveYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrFiveYears").getAsString()): "");
+					session.save();
+					node.setProperty("irrThreeYears",cleanedJsonObject.has("irrThreeYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrThreeYears").getAsString()): "");
+					session.save();
+					node.setProperty("irrTwoYears",cleanedJsonObject.has("irrTwoYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrTwoYears").getAsString()): "");
+					session.save();
+					node.setProperty("irrOneYears",cleanedJsonObject.has("irrOneYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrOneYears").getAsString()): "");
+					session.save();
+					node.setProperty("irrSixMonths",cleanedJsonObject.has("irrSixMonths") ? RoundToTwoDigits(cleanedJsonObject.get("irrSixMonths").getAsString()): "");
+					session.save();
+					node.setProperty("irrThreeMonths",cleanedJsonObject.has("irrThreeMonths") ? RoundToTwoDigits(cleanedJsonObject.get("irrThreeMonths").getAsString()): "");
+					session.save();
+					node.setProperty("irrOneMonth",cleanedJsonObject.has("irrOneMonth") ? RoundToTwoDigits(cleanedJsonObject.get("irrOneMonth").getAsString()): "");
 					session.save();
 				}
 			}
@@ -310,4 +329,14 @@ public class NavUpdateImpl implements NavUpdateService {
 		}
 	}
 
+	public  String RoundToTwoDigits(String irr){
+		double number = Double.parseDouble(irr);
+
+		// Create a DecimalFormat object with the pattern "#.##" to round to two decimal places
+		DecimalFormat df = new DecimalFormat("#.##");
+
+		// Use the format() method to format the number
+		String roundedNumber = df.format(number);
+		return roundedNumber;
+	}
 }
