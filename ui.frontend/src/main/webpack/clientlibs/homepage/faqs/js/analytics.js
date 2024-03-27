@@ -41,7 +41,9 @@ try {
                 // }
                 if(event.currentTarget.querySelector(".cmp-contentfragment__title.negative")){
                     var ctaText = event.target.textContent.trim();
-                    var ctaTitle = event.target.closest('.cmp-tabs') ? event.target.closest('.cmp-tabs').querySelector('.cmp-tabs__tablist .cmp-tabs__tab--active').textContent.trim() : '';
+                    // var ctaTitle = event.target.closest('.cmp-tabs') ? event.target.closest('.cmp-tabs').querySelector('.cmp-tabs__tablist .cmp-tabs__tab--active').textContent.trim() : '';
+                    let element = event.target;
+                    var ctaTitle = $(element).parents('.faq-component').find('.ifl-title .cmp-title__text').text().toLowerCase().trim();
                     faqClick(ctaText, ctaTitle, 'faq component', '');
                 }
             });
