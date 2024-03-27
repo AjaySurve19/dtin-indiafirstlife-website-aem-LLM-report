@@ -313,768 +313,810 @@
             }
         }
 
-        .policy-app-status {
+        .policy-wrapper {
             margin-bottom: 30px;
 
-            @include mobile {
-                display: none;
-            }
-
-            .application-menus {
-                background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                width: 100%;
-                padding: 16px;
-                text-align: left;
-
-                .appli-menus {
-                    display: flex;
-                    gap: 16px;
-
-                    .whitefont {
-                        color: var(--Grays-White, #FFF);
-                        font-family: $gotham-pro;
-                        font-size: rem(14px);
-                        font-weight: map-get($font-weights, medium);
-                        line-height: 19.6px;
-                        letter-spacing: -0.2px;
-                    }
-
-                    .policy-srno {
-                        max-width: 48px;
-                        width: 100%;
-
-
-                    }
-
-                    .applicationno {
-                        max-width: 140px;
-                        width: 100%;
-
-                    }
-
-                    .appli-datetime {
-                        max-width: 185px;
-                        width: 100%;
-
-
-                    }
-
-                    .product-selected {
-                        max-width: 524px;
-                        width: 100%;
-                    }
-
-                    .Application-status {
-                        max-width: 288px;
-                        width: 100%;
-
-
-                    }
-                }
-
-            }
-
-            .applino-data {
-                width: 100%;
-                border-bottom: 1px solid var(--Grays-Gray-200, #C8C6C7);
-                padding-bottom: 24px;
-
-                .applidata-lists {
-                    display: flex;
-                    padding: 25px 16px 0px 16px;
-                    gap: 16px;
-                    align-items: center;
-
-                    .applidata-srno {
-                        color: var(--Grays-Black, #221F20);
-                        font-family: $gotham-pro;
-                        font-size: rem(16px);
-                        font-weight: map-get($font-weights, medium);
-                        line-height: 25.6px;
-                        letter-spacing: -0.3px;
-                        max-width: 48px;
-                        width: 100%;
-
-                    }
-
-                    .applidata-no {
-                        color: var(--Grays-Black, #221F20);
-                        font-family: $gotham-pro;
-                        font-size: rem(16px);
-                        font-weight: map-get($font-weights, medium);
-                        line-height: 25.6px;
-                        letter-spacing: -0.3px;
-                        max-width: 140px;
-                        width: 100%;
-
-
-                    }
-
-                    .applidata-data-time {
-                        color: var(--Grays-Black, #221F20);
-                        font-family: $gotham-pro;
-                        font-size: rem(16px);
-                        font-weight: map-get($font-weights, medium);
-                        line-height: 25.6px;
-                        letter-spacing: -0.3px;
-                        max-width: 185px;
-                        width: 100%;
-
-                    }
-
-                    .applidata-time {
-                        color: var(--Grays-Gray-600, #757172);
-                        font-family: $gotham-pro;
-                        font-size: rem(16px);
-                        font-weight: map-get($font-weights, medium);
-                        line-height: 25.6px;
-                        letter-spacing: -0.3px;
-                    }
-
-                    .product-selected-data {
-                        color: var(--Grays-Black, #221F20);
-                        font-family: $gotham-pro;
-                        font-size: rem(16px);
-                        font-weight: map-get($font-weights, medium);
-                        line-height: 25.6px;
-                        letter-spacing: -0.3px;
-                        max-width: 524px;
-                        width: 100%;
-
-                    }
-
-                    .applistatus {
-                        max-width: 288px;
-                        width: 100%;
-                        display: flex;
-                        align-items: center;
-                        justify-content: space-between;
-
-                        .rejectedwrapper {
-                            max-width: 98px;
-                            width: 100%;
-                            border-radius: 40px;
-                            border: 1px solid var(--Semantics-Red-600, #CC4242);
-                            background: var(--Semantics-Red-100, #FFDCDC);
-                            display: flex;
-                            gap: 8px;
-                            padding: 6px 8px;
-
-                            .rejected-img {
-                                height: 16px;
-                                width: 16px;
-                            }
-
-                            .rejected-status {
-
-                                color: var(--Grays-Black, #221F20);
-                                font-family: $gotham-pro;
-                                font-size: rem(12px);
-                                font-weight: map-get($font-weights, medium);
-                                line-height: 13.92px;
-                                width: 100%;
-                                position: relative;
-
-                                display: block;
-
-                            }
-
-                            &.dsp-none {
-                                display: none !important;
-                            }
-                        }
-
-
-                        .approvedwrapper {
-                            max-width: 98px;
-                            width: 100%;
-                            border-radius: 40px;
-                            border: 1px solid var(--Semantics-Red-600, #44AC53);
-                            background: var(--Semantics-Red-100, #DDF7E1);
-                            display: flex;
-                            gap: 8px;
-                            padding: 6px 8px;
-
-                            .rejected-img {
-                                height: 16px;
-                                width: 16px;
-                            }
-
-                            .rejected-status {
-
-                                color: var(--Grays-Black, #221F20);
-                                font-family: $gotham-pro;
-                                font-size: rem(12px);
-                                font-weight: map-get($font-weights, medium);
-                                line-height: 13.92px;
-                                width: 100%;
-                                position: relative;
-                                display: block;
-
-                            }
-
-                            &.dsp-none {
-                                display: none !important;
-                            }
-                        }
-
-                        .inprocesswrapper {
-
-                            max-width: 98px;
-                            width: 100%;
-                            border-radius: 40px;
-                            border: 1px solid var(--Semantics-Red-600, #CC9442);
-                            background: var(--Semantics-Red-100, #FFF1DC);
-                            display: flex;
-                            gap: 8px;
-                            padding: 6px 8px;
-
-                            .rejected-img {
-                                height: 16px;
-                                width: 16px;
-                            }
-
-                            .rejected-status {
-
-                                color: var(--Grays-Black, #221F20);
-                                font-family: $gotham-pro;
-                                font-size: rem(12px);
-                                font-weight: map-get($font-weights, medium);
-                                line-height: 13.92px;
-                                width: 100%;
-                                position: relative;
-                                display: block;
-
-
-                            }
-
-                            &.dsp-none {
-                                display: none !important;
-                            }
-                        }
-
-                        .track-btn-wrapper {
-                            max-width: 95px;
-                            width: 100%;
-                            display: flex;
-                            margin-right: 23px;
-                            cursor: pointer;
-
-                            .track-now-btn {
-                                color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                                font-family: $gotham-pro;
-                                font-size: rem(14px);
-                                font-weight: map-get($font-weights, medium);
-                                line-height: 16.24px;
-                                height: 20px;
-                                padding: 2px;
-                                border: none;
-                                background: #fff;
-                                position: relative;
-                                width: 100%;
-
-                                &::after {
-                                    content: url("/content/dam/ifliwebsite/track-application/arrow-down.svg");
-                                    height: 20px;
-                                    width: 20px;
-                                    position: absolute;
-                                    right: -13px;
-                                    top: 1px;
-                                }
-                            }
-                        }
-
-
-
-
-                    }
-                }
-            }
-
-            .bg-FFEFE4 {
-                background-color: #FFEFE4;
-            }
-
-            .tracknow-section-desktop {
-                // padding: 24px;
-                padding: 16px;
-                margin: 0px 24px;
-                border-radius: 8px;
-                border: 1px solid var(--Brand-orange-True-Orange, #F26E10);
-                background: var(--Grays-White, #FFF);
-                margin-top: 24px;
-
-                .stepper-data {
-                    display: flex;
-                    gap: 12px;
-
-                    .left-stepper-section {
-
-                        position: relative;
-
-                        &::before {
-                            width: 1px;
-                            height: 100%;
-                            background-color: #C7E0F8;
-                            content: "";
-                            left: 19px;
-                            position: absolute;
-                            top: 0%;
-                            transform: translateY(-50%);
-                            z-index: 1;
-                            transform: rotate(180deg);
-                        }
-
-                        .status-change-wrapper {
-                            height: 40px;
-                            width: 40px;
-                            position: relative;
-                            z-index: 4;
-
-                            .stepper-icon {
-                                height: 100%;
-                                width: 100%;
-                                z-index: 2;
-                                position: relative;
-                            }
-
-                            .status-number {
-                                height: 100%;
-                                width: 100%;
-                                border-radius: 32px;
-                                border: 1px solid var(--Brand-Light-Blue-Light-Blue-100, #C7E0F8);
-                                background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                                color: var(--Grays-White, #FFF);
-                                font-family: $gotham-pro;
-                                font-size: rem(16px);
-                                font-weight: map-get($font-weights, medium);
-                                line-height: 22px;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                            }
-
-                        }
-
-
-                        .status-rank {
-                            height: 40px;
-                            width: 40px;
-                            border-radius: 32px;
-                            border: 1px solid var(--Brand-Light-Blue-Light-Blue-100, #C7E0F8);
-                            background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                            padding: 9px 8px;
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            display: none;
-
-                        }
-
-
-
-                    }
-
-                    .right-track-data {
-                        display: flex;
-                        flex-direction: column;
-                        gap: 8px;
-                        padding-bottom: 24px;
-
-                        .datetime-label {
-                            color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                            font-family: $gotham-pro;
-                            font-size: rem(16px);
-                            font-weight: map-get($font-weights, medium);
-                            line-height: 18.56px;
-
-                        }
-
-                        .date-time-value {
-                            color: var(--Grays-Gray-700, #615D5F);
-                            font-family: $gotham-pro;
-                            font-size: rem(12px);
-                            font-weight: map-get($font-weights, regular);
-                            line-height: 13.92px;
-
-                        }
-
-                        .stepper-text {
-                            color: var(--Grays-Gray-600, #757172);
-                            font-family: $gotham-pro;
-                            font-size: rem(14px);
-                            font-weight: map-get($font-weights, regular);
-                            line-height: 22.4px;
-
-                        }
-
-                        .upload-documents-section {
-                            max-width: 562px;
-                            width: 100%;
-                            padding: 8px 16px;
-                            border-radius: 8px;
-                            border: 1px solid var(--Brand-Light-Blue-Light-Blue-300, #7AB7E7);
-                            background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
-
-                            .documents-label {
-                                color: var(--Grays-Black, #221F20);
-                                font-family: $gotham-pro;
-                                font-size: rem(14px);
-                                font-weight: map-get($font-weights, medium);
-                                line-height: 22.4px;
-                                letter-spacing: -0.2px;
-
-                            }
-
-                            .document-list {
-                                padding-left: 22px;
-
-                                .document-name {
-                                    color: var(--Grays-Black, #221F20);
-                                    font-family: $gotham-pro;
-                                    font-size: rem(14px);
-                                    font-weight: map-get($font-weights, regular);
-                                    line-height: 22.4px;
-                                    letter-spacing: -0.2px;
-                                    list-style-type: disc;
-                                }
-                            }
-                        }
-
-                        .upload-btn {
-                            max-width: 99px;
-                            width: 100%;
-                            height: 32px;
-                            color: var(--Flowkit-White, #FFF);
-                            font-family: $gotham-pro;
-                            font-size: rem(14px);
-                            font-weight: map-get($font-weights, medium);
-                            line-height: 16.24px;
-                            border-radius: 100px;
-                            background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                            padding: 8px 24px;
-                            border: none;
-
-                        }
-                    }
-                }
-
-
-            }
-
-            .mobile-hidden {
+            .policy-app-status {
+    
                 @include mobile {
                     display: none;
                 }
-            }
-
-            .desktop-hidden {
-                display: none;
-
-                @include mobile {
-                    display: block;
-                }
-            }
-
-        }
-
-        .policyappli-status-mob {
-            display: none;
-
-            @include mobile {
-                display: block;
-            }
-
-            .policy-status-section {
-                padding: 24px 0px;
-                border-top: 1px solid #B3B0B1;
-                display: flex;
-                flex-direction: column;
-                gap: 16px;
-
-                &:last-child {
-                    border-bottom: 1px solid #B3B0B1;
-                }
-
-                .appno-status-wrapper {
-                    padding: 8px 0px;
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-
-                    .applicationno-wrap {
+    
+                .application-menus {
+                    background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                    width: 100%;
+                    padding: 16px;
+                    text-align: left;
+    
+                    .appli-menus {
                         display: flex;
-                        flex-direction: column;
-                        gap: 8px;
-
-                        .applino-label {
-
-                            color: var(--Grays-Black, #221F20);
+                        gap: 16px;
+    
+                        .whitefont {
+                            color: var(--Grays-White, #FFF);
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-weight: map-get($font-weights, medium);
                             line-height: 19.6px;
                             letter-spacing: -0.2px;
-
                         }
-
-                        .appli-no {
-                            color: var(--Grays-Black, #221F20);
-                            font-family: $gotham-pro;
-                            font-size: rem(16px);
-                            font-weight: map-get($font-weights, medium);
-                            line-height: 18.56px;
-                            letter-spacing: -0.2px;
+    
+                        .policy-srno {
+                            max-width: 48px;
+                            width: 100%;
+    
+    
                         }
-                    }
-
-                    .app-status {
-                        display: flex;
-                        align-items: center;
-                        gap: 8px;
-                        padding: 6px 12px 6px 8px;
-                        border-radius: 40px;
-                        border: 1px solid var(--Semantics-Yellow-600, #CC9442);
-                        background: var(--Semantics-Yellow-100, #FFF1DC);
-                        height: 28px;
-
-                        .policy-status-icon {
-                            height: 16px;
-                            width: 16px;
+    
+                        .applicationno {
+                            max-width: 140px;
+                            width: 100%;
+    
                         }
-
-                        .status-text {
-                            color: var(--Grays-Black, #221F20);
-                            font-family: $gotham-pro;
-                            font-size: rem(12px);
-                            font-weight: map-get($font-weights, medium);
-                            line-height: 13.92px;
+    
+                        .appli-datetime {
+                            max-width: 185px;
+                            width: 100%;
+    
+    
+                        }
+    
+                        .product-selected {
+                            max-width: 524px;
+                            width: 100%;
+                        }
+    
+                        .Application-status {
+                            max-width: 288px;
+                            width: 100%;
+    
+    
                         }
                     }
-
+    
                 }
-
-                .date-time-wrapper {
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-
-
-                    .app-date-time {
-                        color: var(--Grays-Black, #221F20);
-                        font-family: $gotham-pro;
-                        font-size: rem(14px);
-                        font-weight: map-get($font-weights, regular);
-                        line-height: 22.4px;
-                        max-width: 171px;
-                        width: 100%;
-                        display: flex;
-                        align-self: baseline;
-                    }
-
-                    .datetimevalue {
-                        color: var(--Grays-Black, #221F20);
-                        font-family: $gotham-pro;
-                        font-size: rem(14px);
-                        font-weight: map-get($font-weights, medium);
-                        line-height: 22.4px;
-                        max-width: 171px;
-                        width: 100%;
-                        text-align: right;
-
-                    }
-                }
-
-                // .track-now-btn {
-                //     color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                //     font-family: $gotham-pro;
-                //     font-size: rem(14px);
-                //     font-weight: map-get($font-weights, medium);
-                //     line-height: 16.24px;
-                //     text-decoration-line: underline;
-                //     height: 16px;
-                //     padding: 2px;
-                //     border: none;
-                //     background: #fff;
-                //     position: relative;
-                //     max-width: 125px;
-                //     width: 100%;
-                //     margin: auto;
-
-                //     &::after {
-                //         content: url("/content/dam/ifliwebsite/track-application/arrow-down.svg");
-                //         height: 20px;
-                //         width: 20px;
-                //         position: absolute;
-                //         right: -1px;
-                //     }
-                // }
-                .track-btn-wrapper {
-                    max-width: 95px;
+    
+                .applino-data {
                     width: 100%;
-                    display: flex;
-                    margin-right: 17px;
-                    cursor: pointer;
-                    margin: auto;
-                    outline: none;
-
-                    .track-now-btn {
-                        color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                        font-family: $gotham-pro;
-                        font-size: rem(14px);
-                        font-weight: map-get($font-weights, medium);
-                        line-height: 16.24px;
-                        height: 20px;
-                        padding: 2px;
-                        border: none;
-                        background: #fff;
-                        position: relative;
-                        width: 100%;
-                        outline: none;
-
-                        &::after {
-                            content: url("/content/dam/ifliwebsite/track-application/arrow-down.svg");
-                            height: 20px;
-                            width: 20px;
-                            position: absolute;
-                            right: -13px;
-                            top: 1px;
-                        }
-                    }
-                }
-
-            }
-
-            //mobile track now section  
-            .tracknow-section-desktop {
-                // padding: 24px;
-                padding: 16px;
-                margin: 0px;
-                border-radius: 8px;
-                border: 1px solid var(--Brand-orange-True-Orange, #F26E10);
-                background: var(--Grays-White, #FFF);
-
-                .stepper-data {
-                    display: flex;
-                    gap: 12px;
-
-                    .left-stepper-section {
-                        position: relative;
-
-
-                        .stepper-icon {
-                            @include mobile {
-                                height: 40px;
-                                width: 40px;
-                                z-index: 2;
-                                position: relative;
-                            }
-                        }
-
-                        &::before {
-                            width: 1px;
-                            height: 100%;
-                            background-color: #C7E0F8;
-                            content: "";
-                            left: 19px;
-                            position: absolute;
-                            top: 0%;
-                            transform: translateY(-50%);
-                            z-index: 1;
-                            transform: rotate(180deg);
-                        }
-
-                    }
-
-                    .right-track-data {
+                    border-bottom: 1px solid var(--Grays-Gray-200, #C8C6C7);
+                    padding-bottom: 24px;
+    
+                    .applidata-lists {
                         display: flex;
-                        flex-direction: column;
-                        gap: 8px;
-                        padding-bottom: 24px;
-
-                        .datetime-label {
-                            color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                        padding: 25px 16px 0px 16px;
+                        gap: 16px;
+                        align-items: center;
+    
+                        .applidata-srno {
+                            color: var(--Grays-Black, #221F20);
                             font-family: $gotham-pro;
                             font-size: rem(16px);
                             font-weight: map-get($font-weights, medium);
-                            line-height: 18.56px;
-
+                            line-height: 25.6px;
+                            letter-spacing: -0.3px;
+                            max-width: 48px;
+                            width: 100%;
+    
                         }
-
-                        .date-time-value {
-                            color: var(--Grays-Gray-700, #615D5F);
+    
+                        .applidata-no {
+                            color: var(--Grays-Black, #221F20);
                             font-family: $gotham-pro;
-                            font-size: rem(12px);
-                            font-weight: map-get($font-weights, regular);
-                            line-height: 13.92px;
-
-                            @include mobile {}
-
+                            font-size: rem(16px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 25.6px;
+                            letter-spacing: -0.3px;
+                            max-width: 140px;
+                            width: 100%;
+    
+    
                         }
-
-                        .stepper-text {
+    
+                        .applidata-data-time {
+                            color: var(--Grays-Black, #221F20);
+                            font-family: $gotham-pro;
+                            font-size: rem(16px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 25.6px;
+                            letter-spacing: -0.3px;
+                            max-width: 185px;
+                            width: 100%;
+    
+                        }
+    
+                        .applidata-time {
                             color: var(--Grays-Gray-600, #757172);
                             font-family: $gotham-pro;
-                            font-size: rem(14px);
-                            font-weight: map-get($font-weights, regular);
-                            line-height: 22.4px;
-
+                            font-size: rem(16px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 25.6px;
+                            letter-spacing: -0.3px;
                         }
-
-                        .upload-documents-section {
-                            max-width: 562px;
+    
+                        .product-selected-data {
+                            color: var(--Grays-Black, #221F20);
+                            font-family: $gotham-pro;
+                            font-size: rem(16px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 25.6px;
+                            letter-spacing: -0.3px;
+                            max-width: 524px;
                             width: 100%;
-                            padding: 8px 16px;
-                            border-radius: 8px;
-                            border: 1px solid var(--Brand-Light-Blue-Light-Blue-300, #7AB7E7);
-                            background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
-
-                            .documents-label {
+    
+                        }
+    
+                        .applistatus {
+                            max-width: 288px;
+                            width: 100%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+    
+                            .rejectedwrapper {
+                                max-width: 98px;
+                                width: 100%;
+                                border-radius: 40px;
+                                border: 1px solid var(--Semantics-Red-600, #CC4242);
+                                background: var(--Semantics-Red-100, #FFDCDC);
+                                display: flex;
+                                gap: 8px;
+                                padding: 6px 8px;
+    
+                                .rejected-img {
+                                    height: 16px;
+                                    width: 16px;
+                                }
+    
+                                .rejected-status {
+    
+                                    color: var(--Grays-Black, #221F20);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(12px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 13.92px;
+                                    width: 100%;
+                                    position: relative;
+    
+                                    display: block;
+    
+                                }
+    
+                                &.dsp-none {
+                                    display: none !important;
+                                }
+                            }
+    
+    
+                            .approvedwrapper {
+                                max-width: 98px;
+                                width: 100%;
+                                border-radius: 40px;
+                                border: 1px solid var(--Semantics-Red-600, #44AC53);
+                                background: var(--Semantics-Red-100, #DDF7E1);
+                                display: flex;
+                                gap: 8px;
+                                padding: 6px 8px;
+    
+                                .rejected-img {
+                                    height: 16px;
+                                    width: 16px;
+                                }
+    
+                                .rejected-status {
+    
+                                    color: var(--Grays-Black, #221F20);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(12px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 13.92px;
+                                    width: 100%;
+                                    position: relative;
+                                    display: block;
+    
+                                }
+    
+                                &.dsp-none {
+                                    display: none !important;
+                                }
+                            }
+    
+                            .inprocesswrapper {
+    
+                                max-width: 98px;
+                                width: 100%;
+                                border-radius: 40px;
+                                border: 1px solid var(--Semantics-Red-600, #CC9442);
+                                background: var(--Semantics-Red-100, #FFF1DC);
+                                display: flex;
+                                gap: 8px;
+                                padding: 6px 8px;
+    
+                                .rejected-img {
+                                    height: 16px;
+                                    width: 16px;
+                                }
+    
+                                .rejected-status {
+    
+                                    color: var(--Grays-Black, #221F20);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(12px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 13.92px;
+                                    width: 100%;
+                                    position: relative;
+                                    display: block;
+    
+    
+                                }
+    
+                                &.dsp-none {
+                                    display: none !important;
+                                }
+                            }
+    
+                            .track-btn-wrapper {
+                                max-width: 95px;
+                                width: 100%;
+                                display: flex;
+                                margin-right: 23px;
+                                cursor: pointer;
+    
+                                .track-now-btn {
+                                    color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(14px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 16.24px;
+                                    height: 20px;
+                                    padding: 2px;
+                                    border: none;
+                                    background: #fff;
+                                    position: relative;
+                                    width: 100%;
+    
+                                    &::after {
+                                        content: url("/content/dam/ifliwebsite/track-application/arrow-down.svg");
+                                        height: 20px;
+                                        width: 20px;
+                                        position: absolute;
+                                        right: -13px;
+                                        top: 1px;
+                                    }
+                                }
+                            }
+    
+    
+    
+    
+                        }
+                    }
+                }
+    
+                .bg-FFEFE4 {
+                    background-color: #FFEFE4;
+                }
+    
+                .tracknow-section-desktop {
+                    // padding: 24px;
+                    padding: 16px;
+                    margin: 0px 24px;
+                    border-radius: 8px;
+                    border: 1px solid var(--Brand-orange-True-Orange, #F26E10);
+                    background: var(--Grays-White, #FFF);
+                    margin-top: 24px;
+    
+                    .stepper-data {
+                        display: flex;
+                        gap: 12px;
+    
+                        .left-stepper-section {
+    
+                            position: relative;
+    
+                            &::before {
+                                width: 1px;
+                                height: 100%;
+                                background-color: #C7E0F8;
+                                content: "";
+                                left: 19px;
+                                position: absolute;
+                                top: 0%;
+                                transform: translateY(-50%);
+                                z-index: 1;
+                                transform: rotate(180deg);
+                            }
+    
+                            .status-change-wrapper {
+                                height: 40px;
+                                width: 40px;
+                                position: relative;
+                                z-index: 4;
+    
+                                .stepper-icon {
+                                    height: 100%;
+                                    width: 100%;
+                                    z-index: 2;
+                                    position: relative;
+                                }
+    
+                                .status-number {
+                                    height: 100%;
+                                    width: 100%;
+                                    border-radius: 32px;
+                                    border: 1px solid var(--Brand-Light-Blue-Light-Blue-100, #C7E0F8);
+                                    background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                    color: var(--Grays-White, #FFF);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(16px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 22px;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                }
+    
+                            }
+    
+    
+                            .status-rank {
+                                height: 40px;
+                                width: 40px;
+                                border-radius: 32px;
+                                border: 1px solid var(--Brand-Light-Blue-Light-Blue-100, #C7E0F8);
+                                background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                padding: 9px 8px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                display: none;
+    
+                            }
+    
+    
+    
+                        }
+    
+                        .right-track-data {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 8px;
+                            padding-bottom: 24px;
+    
+                            .datetime-label {
+                                color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 18.56px;
+    
+                            }
+    
+                            .date-time-value {
+                                color: var(--Grays-Gray-700, #615D5F);
+                                font-family: $gotham-pro;
+                                font-size: rem(12px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 13.92px;
+    
+                            }
+    
+                            .stepper-text {
+                                color: var(--Grays-Gray-600, #757172);
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 22.4px;
+    
+                            }
+    
+                            .upload-documents-section {
+                                max-width: 562px;
+                                width: 100%;
+                                padding: 8px 16px;
+                                border-radius: 8px;
+                                border: 1px solid var(--Brand-Light-Blue-Light-Blue-300, #7AB7E7);
+                                background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
+    
+                                .documents-label {
+                                    color: var(--Grays-Black, #221F20);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(14px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 22.4px;
+                                    letter-spacing: -0.2px;
+    
+                                }
+    
+                                .document-list {
+                                    padding-left: 22px;
+    
+                                    .document-name {
+                                        color: var(--Grays-Black, #221F20);
+                                        font-family: $gotham-pro;
+                                        font-size: rem(14px);
+                                        font-weight: map-get($font-weights, regular);
+                                        line-height: 22.4px;
+                                        letter-spacing: -0.2px;
+                                        list-style-type: disc;
+                                    }
+                                }
+                            }
+    
+                            .upload-btn {
+                                max-width: 99px;
+                                width: 100%;
+                                height: 32px;
+                                color: var(--Flowkit-White, #FFF);
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 16.24px;
+                                border-radius: 100px;
+                                background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                padding: 8px 24px;
+                                border: none;
+    
+                            }
+                        }
+                    }
+    
+    
+                }
+    
+                .mobile-hidden {
+                    @include mobile {
+                        display: none;
+                    }
+                }
+    
+                .desktop-hidden {
+                    display: none;
+    
+                    @include mobile {
+                        display: block;
+                    }
+                }
+    
+            }
+    
+            .loan-policy-buttons {
+                display: flex;
+                margin-top: 32px;
+                gap: 24px;
+                @include mobile {
+                  margin-top: 24px;
+                  gap: 16px;
+                }
+                .cancel-buttn {
+                  display: flex;
+                  max-width: 244px;
+                  width: 100%;
+                  height: 48px;
+                  padding: 0px 60px;
+                  justify-content: center;
+                  align-items: center;
+                  border: 0.4px solid #757172;
+                  border-radius: 100px;
+                  background: $white-1;
+                  @include mobile {
+                    height: 40px;
+                    align-self: stretch;
+                    padding: 0px 24px;
+                  }
+                  span {
+                    color: #1c2945;
+                    // color: $white-1;
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 18.56px;
+                    @include mobile {
+                      font-size: rem(14px);
+                      line-height: 16.24px;
+                    }
+                  }
+                }
+            }
+    
+            .policyappli-status-mob {
+                display: none;
+    
+                @include mobile {
+                    display: block;
+                }
+    
+                .policy-status-section {
+                    padding: 24px 0px;
+                    border-top: 1px solid #B3B0B1;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 16px;
+    
+                    &:last-child {
+                        border-bottom: 1px solid #B3B0B1;
+                    }
+    
+                    .appno-status-wrapper {
+                        padding: 8px 0px;
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+    
+                        .applicationno-wrap {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 8px;
+    
+                            .applino-label {
+    
                                 color: var(--Grays-Black, #221F20);
                                 font-family: $gotham-pro;
                                 font-size: rem(14px);
                                 font-weight: map-get($font-weights, medium);
-                                line-height: 22.4px;
+                                line-height: 19.6px;
                                 letter-spacing: -0.2px;
-
+    
                             }
-
-                            .document-list {
-                                padding-left: 22px;
-
-                                .document-name {
-                                    color: var(--Grays-Black, #221F20);
-                                    font-family: $gotham-pro;
-                                    font-size: rem(14px);
-                                    font-weight: map-get($font-weights, regular);
-                                    line-height: 22.4px;
-                                    letter-spacing: -0.2px;
-                                    list-style-type: disc;
-                                }
+    
+                            .appli-no {
+                                color: var(--Grays-Black, #221F20);
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 18.56px;
+                                letter-spacing: -0.2px;
                             }
                         }
-
-                        .upload-btn {
-                            max-width: 99px;
+    
+                        .app-status {
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                            padding: 6px 12px 6px 8px;
+                            border-radius: 40px;
+                            border: 1px solid var(--Semantics-Yellow-600, #CC9442);
+                            background: var(--Semantics-Yellow-100, #FFF1DC);
+                            height: 28px;
+    
+                            .policy-status-icon {
+                                height: 16px;
+                                width: 16px;
+                            }
+    
+                            .status-text {
+                                color: var(--Grays-Black, #221F20);
+                                font-family: $gotham-pro;
+                                font-size: rem(12px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 13.92px;
+                            }
+                        }
+    
+                    }
+    
+                    .date-time-wrapper {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+    
+    
+                        .app-date-time {
+                            color: var(--Grays-Black, #221F20);
+                            font-family: $gotham-pro;
+                            font-size: rem(14px);
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 22.4px;
+                            max-width: 171px;
                             width: 100%;
-                            height: 32px;
-                            color: var(--Flowkit-White, #FFF);
+                            display: flex;
+                            align-self: baseline;
+                        }
+    
+                        .datetimevalue {
+                            color: var(--Grays-Black, #221F20);
+                            font-family: $gotham-pro;
+                            font-size: rem(14px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 22.4px;
+                            max-width: 171px;
+                            width: 100%;
+                            text-align: right;
+    
+                        }
+                    }
+    
+                    // .track-now-btn {
+                    //     color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                    //     font-family: $gotham-pro;
+                    //     font-size: rem(14px);
+                    //     font-weight: map-get($font-weights, medium);
+                    //     line-height: 16.24px;
+                    //     text-decoration-line: underline;
+                    //     height: 16px;
+                    //     padding: 2px;
+                    //     border: none;
+                    //     background: #fff;
+                    //     position: relative;
+                    //     max-width: 125px;
+                    //     width: 100%;
+                    //     margin: auto;
+    
+                    //     &::after {
+                    //         content: url("/content/dam/ifliwebsite/track-application/arrow-down.svg");
+                    //         height: 20px;
+                    //         width: 20px;
+                    //         position: absolute;
+                    //         right: -1px;
+                    //     }
+                    // }
+                    .track-btn-wrapper {
+                        max-width: 95px;
+                        width: 100%;
+                        display: flex;
+                        margin-right: 17px;
+                        cursor: pointer;
+                        margin: auto;
+                        outline: none;
+    
+                        .track-now-btn {
+                            color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-weight: map-get($font-weights, medium);
                             line-height: 16.24px;
-                            border-radius: 100px;
-                            background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                            padding: 8px 24px;
+                            height: 20px;
+                            padding: 2px;
                             border: none;
-
+                            background: #fff;
+                            position: relative;
+                            width: 100%;
+                            outline: none;
+    
+                            &::after {
+                                content: url("/content/dam/ifliwebsite/track-application/arrow-down.svg");
+                                height: 20px;
+                                width: 20px;
+                                position: absolute;
+                                right: -13px;
+                                top: 1px;
+                            }
                         }
                     }
+    
                 }
-
-
+    
+                //mobile track now section  
+                .tracknow-section-desktop {
+                    // padding: 24px;
+                    padding: 16px;
+                    margin: 0px;
+                    border-radius: 8px;
+                    border: 1px solid var(--Brand-orange-True-Orange, #F26E10);
+                    background: var(--Grays-White, #FFF);
+    
+                    .stepper-data {
+                        display: flex;
+                        gap: 12px;
+    
+                        .left-stepper-section {
+                            position: relative;
+    
+    
+                            .stepper-icon {
+                                @include mobile {
+                                    height: 40px;
+                                    width: 40px;
+                                    z-index: 2;
+                                    position: relative;
+                                }
+                            }
+    
+                            &::before {
+                                width: 1px;
+                                height: 100%;
+                                background-color: #C7E0F8;
+                                content: "";
+                                left: 19px;
+                                position: absolute;
+                                top: 0%;
+                                transform: translateY(-50%);
+                                z-index: 1;
+                                transform: rotate(180deg);
+                            }
+    
+                        }
+    
+                        .right-track-data {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 8px;
+                            padding-bottom: 24px;
+    
+                            .datetime-label {
+                                color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 18.56px;
+    
+                            }
+    
+                            .date-time-value {
+                                color: var(--Grays-Gray-700, #615D5F);
+                                font-family: $gotham-pro;
+                                font-size: rem(12px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 13.92px;
+    
+                                @include mobile {}
+    
+                            }
+    
+                            .stepper-text {
+                                color: var(--Grays-Gray-600, #757172);
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 22.4px;
+    
+                            }
+    
+                            .upload-documents-section {
+                                max-width: 562px;
+                                width: 100%;
+                                padding: 8px 16px;
+                                border-radius: 8px;
+                                border: 1px solid var(--Brand-Light-Blue-Light-Blue-300, #7AB7E7);
+                                background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
+    
+                                .documents-label {
+                                    color: var(--Grays-Black, #221F20);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(14px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 22.4px;
+                                    letter-spacing: -0.2px;
+    
+                                }
+    
+                                .document-list {
+                                    padding-left: 22px;
+    
+                                    .document-name {
+                                        color: var(--Grays-Black, #221F20);
+                                        font-family: $gotham-pro;
+                                        font-size: rem(14px);
+                                        font-weight: map-get($font-weights, regular);
+                                        line-height: 22.4px;
+                                        letter-spacing: -0.2px;
+                                        list-style-type: disc;
+                                    }
+                                }
+                            }
+    
+                            .upload-btn {
+                                max-width: 99px;
+                                width: 100%;
+                                height: 32px;
+                                color: var(--Flowkit-White, #FFF);
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 16.24px;
+                                border-radius: 100px;
+                                background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                padding: 8px 24px;
+                                border: none;
+    
+                            }
+                        }
+                    }
+    
+    
+                }
+    
             }
-
         }
 
 

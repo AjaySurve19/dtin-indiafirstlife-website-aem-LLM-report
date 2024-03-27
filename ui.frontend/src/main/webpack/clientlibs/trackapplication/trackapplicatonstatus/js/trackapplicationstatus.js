@@ -56,5 +56,11 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
+    $('.loan-policy-buttons .cancel-buttn').on('click', function() {
+        $('.trackapplicationstatus').addClass('dsp-none');
+        $('.track-yourlife-section').removeClass('dsp-none');
+        $('.trackyourlife').find('input').val('')
+
+    })
 });
 
