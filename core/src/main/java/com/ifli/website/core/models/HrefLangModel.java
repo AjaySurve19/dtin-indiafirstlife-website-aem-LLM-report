@@ -2,6 +2,9 @@ package com.ifli.website.core.models;
 
 import com.adobe.aem.wcm.seo.SeoTags;
 import com.adobe.aem.wcm.seo.sitemap.PageTreeSitemapGenerator;
+import com.day.cq.commons.inherit.HierarchyNodeInheritanceValueMap;
+import com.day.cq.commons.inherit.InheritanceValueMap;
+import com.day.cq.commons.jcr.JcrConstants;
 import com.day.cq.wcm.api.Page;
 import com.day.cq.wcm.api.PageManager;
 import com.ifli.website.core.services.CommonConfigService;
@@ -26,7 +29,9 @@ import javax.annotation.PostConstruct;
 import javax.inject.Inject;
 import javax.jcr.Node;
 import javax.jcr.NodeIterator;
+import javax.jcr.RepositoryException;
 import javax.jcr.Session;
+import javax.jcr.query.InvalidQueryException;
 import javax.jcr.query.Query;
 import javax.jcr.query.QueryManager;
 import javax.jcr.query.QueryResult;
@@ -35,40 +40,71 @@ import java.util.*;
 @Model(adaptables = SlingHttpServletRequest.class, defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
 public class HrefLangModel{
 
+	Logger logger = LoggerFactory.getLogger(getClass());
 
-	@OSGiService
-	private PageTreeSitemapGenerator pageTreeSitemapGenerator;
 
 	@ScriptVariable
 	private Page currentPage;
-
 	@OSGiService
-	ResourceHelper resourceHelper;
+	private SlingSettingsService settingService;
+
+	@Inject
+	@Source("sling-object")
+	ResourceResolver resourceResolver;
+
 	@PostConstruct
 	public void init() {
 		getAlternateLanguageLinks();
 	}
 
-	public Map<Locale, String> getAlternateLanguageLinks() {
-		 Map<Locale, String> alternateLanguageLinks;
-			try {
-				ResourceResolver resourceResolver = resourceHelper.getResourceResolver();
-				Resource resource = resourceResolver.getResource(this.currentPage.getPath());
-				//String currentPath = this.currentPage.getPath();
+	public  List<Map<String, String>> getAlternateLanguageLinks() {
+		List<Map<String, String>> dataList = new ArrayList<>();
+		logger.debug("Inside HrefLangModel getHrefLangData() method invoked : {0}");
+		try {
+			if (Objects.nonNull(resourceResolver) && Objects.nonNull(currentPage)) {
+				String currentPageName = currentPage.getName();
+				String currentPagePath = currentPage.getPath();
+				logger.debug("Current Page Name : {}", currentPageName);
+				logger.debug("Current Page Path : {}", currentPagePath);
+				InheritanceValueMap ivm = new HierarchyNodeInheritanceValueMap(currentPage.getContentResource());
+				Session session = resourceResolver.adaptTo(Session.class);
+				QueryManager queryManager = session.getWorkspace().getQueryManager();
+				String hrefLangQuery="";
+				if (currentPage.getParent().getPath().toString().equals("/content/ifliwebsite/in")) {
+					hrefLangQuery = "SELECT * FROM [cq:PageContent] AS s WHERE ISDESCENDANTNODE(s,'/content/ifliwebsite/in') AND s.[cq:template]='/conf/ifliwebsite/settings/wcm/templates/home-page'";
+				}else {
+					hrefLangQuery = "SELECT * FROM [cq:Page] AS s WHERE ISDESCENDANTNODE(s," + "'" + ivm.getInherited("rootpath",String.class) + "'" + ") and NAME() = " + "'" + currentPageName + "'";
+				}
 
+				logger.debug("Query for HrefLang : {}", hrefLangQuery);
+				Query query = queryManager.createQuery(hrefLangQuery, Query.JCR_SQL2);
+				QueryResult queryResult = query.execute();
+				NodeIterator nodeIterator = queryResult.getNodes();
+					while (nodeIterator.hasNext()) {
+						Map<String, String> hrefLangDataMap = new LinkedHashMap<>();
 
-					SeoTags seoTags = resource.adaptTo(SeoTags.class);
-					alternateLanguageLinks = seoTags != null && seoTags.getAlternateLanguages().size() > 0
-							? Collections.unmodifiableMap(seoTags.getAlternateLanguages())
-							: Collections.emptyMap();
+						Node node = nodeIterator.nextNode();
+						String pagepath="";
+						if(node.getPath().contains(JcrConstants.JCR_CONTENT)){
+							pagepath=node.getPath().toString().replace(JcrConstants.JCR_CONTENT,"");
+						}else {
+							pagepath=node.getPath();
+						}
+						Page page = resourceResolver.getResource(pagepath).adaptTo(Page.class);
 
-			} catch (NoClassDefFoundError ex) {
-				alternateLanguageLinks = Collections.emptyMap();
-			} catch (LoginException e) {
-				throw new RuntimeException(e);
-			}
-
-		return alternateLanguageLinks;
+						hrefLangDataMap.put("contentPath",pagepath);
+						InheritanceValueMap ivmlang=new HierarchyNodeInheritanceValueMap(page.getContentResource());
+						hrefLangDataMap.put("langCode",ivmlang.getInherited("langcode",String.class));
+						dataList.add(hrefLangDataMap);
+					}
+				}
+		} catch (InvalidQueryException ex) {
+			throw new RuntimeException(ex);
+		} catch (RepositoryException ex) {
+			throw new RuntimeException(ex);
+		}
+		logger.debug("List of HrefLang Data : {}", dataList);
+		return dataList;
 	}
 
 
