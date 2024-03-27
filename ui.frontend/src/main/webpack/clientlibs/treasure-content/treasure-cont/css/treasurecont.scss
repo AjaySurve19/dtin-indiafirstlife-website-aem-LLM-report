@@ -305,6 +305,7 @@
                 background: #F1F3FC;
                 padding: 12px 16px 12px 16px;
                 border-radius: 45px;
+                cursor: pointer;
             }
 
             .blue-tab.active {
@@ -412,7 +413,7 @@
                 .anchor-card-patch {
                     position: absolute;
                     width: 142px;
-                    height: 32px;
+                    // height: 32px;
                     padding: 8px 16px 8px 16px;
                     border-radius: 45px;
                     background: #EDF4FD;
