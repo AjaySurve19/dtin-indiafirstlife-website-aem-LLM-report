@@ -35,8 +35,10 @@
 // }
 
 
-document.addEventListener('DOMContentLoaded', function() {
-  let video = document.getElementById("videoPlayer");
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  let videoPlayer = document.getElementById("videoPlayer");
   let muteButton = document.getElementById("muteButton");
   let prevButton = document.getElementById("prevButton");
   let nextButton = document.getElementById("nextButton");
@@ -46,15 +48,23 @@ document.addEventListener('DOMContentLoaded', function() {
   nextButton.addEventListener("click", playNext);
 
   function toggleMute() {
-      video.muted = !video.muted;
-      muteButton.querySelector("span.controls-text").textContent = video.muted ? "Unmute" : "Mute";
+    videoPlayer.muted = !videoPlayer.muted;
+    if (videoPlayer.muted) {
+      muteButton.querySelector("img").src = "/content/dam/ifliwebsite/insurance-ki-kitab/accidental_death_benefit/volume-unmute-outline-rounded.svg";
+      muteButton.querySelector(".controls-text").textContent = "Unmute";
+    } else {
+      muteButton.querySelector("img").src = "/content/dam/ifliwebsite/insurance-ki-kitab/accidental_death_benefit/volume-up-outline-rounded.svg";
+      muteButton.querySelector(".controls-text").textContent = "Mute";
+    }
   }
 
   function playPrevious() {
-      console.log('Playing previous video');
+    videoPlayer.src = "previous_video_url.mp4";
+    videoPlayer.play();
   }
 
   function playNext() {
-      console.log('Playing next video');
+    videoPlayer.src = "next_video_url.mp4";
+    videoPlayer.play();
   }
 });
