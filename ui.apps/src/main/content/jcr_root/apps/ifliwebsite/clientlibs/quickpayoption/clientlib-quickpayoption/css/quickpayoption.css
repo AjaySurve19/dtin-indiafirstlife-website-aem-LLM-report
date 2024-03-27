@@ -1,0 +1,305 @@
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/quickpay-option/css/quickpay-option.scss ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.quickpay-option-main-container.box-container {
+  max-width: initial;
+}
+@media (max-width: 767px) {
+  .quickpay-option-main-container.box-container {
+    padding: 0;
+  }
+}
+
+.quickpay-option-main-container {
+  width: 100%;
+  position: relative;
+  margin-top: 32px;
+}
+@media (max-width: 767px) {
+  .quickpay-option-main-container {
+    margin-top: 16px;
+  }
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab {
+  width: 100%;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs {
+  width: 100%;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .cmp-tabs__tablist {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 8px 16px 16px 0px;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  background-color: #FFF;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+@media (max-width: 1024px) {
+  .quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .cmp-tabs__tablist {
+    max-width: 93%;
+  }
+}
+@media screen and (max-width: 1366px) and (min-width: 1025px) {
+  .quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .cmp-tabs__tablist {
+    max-width: 93%;
+  }
+}
+@media (max-width: 767px) {
+  .quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .cmp-tabs__tablist {
+    -ms-flex-wrap: nowrap;
+        flex-wrap: nowrap;
+    overflow-x: scroll;
+    padding-left: 16px;
+    max-width: 100%;
+  }
+  .quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .cmp-tabs__tablist::-webkit-scrollbar {
+    width: 327px;
+    height: 8px;
+  }
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 18px 16px 17px 16px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 8px 8px 1px 1px;
+  background: var(--Grays-White, #FFF);
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 20.72px;
+  white-space: nowrap;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab--active {
+  padding: 20px 16px;
+  border-radius: 8px 8px 1px 1px;
+  background: var(--Brand-orange-Orange-50, #FFEFE4);
+  border-bottom: 3px solid var(--Brand-orange-True-Orange, #F26E10);
+  font-weight: 500;
+  line-height: 16.24px;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .cmp-tabs__tabpanel {
+  background: #EDF4FD;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr {
+  padding: 40px 0px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+@media (max-width: 1024px) {
+  .quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr {
+    max-width: 93%;
+  }
+}
+@media screen and (max-width: 1366px) and (min-width: 1025px) {
+  .quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr {
+    max-width: 93%;
+  }
+}
+@media (max-width: 767px) {
+  .quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr {
+    padding: 24px 0px;
+    padding-left: 16px;
+    max-width: 100%;
+  }
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 24px;
+  -webkit-box-align: stretch;
+      -ms-flex-align: stretch;
+          align-items: stretch;
+  margin-top: 0;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+@media (max-width: 767px) {
+  .quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container {
+    display: block;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .slick-track {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .slick-dots {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 767px) {
+  .quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .slick-dots {
+    bottom: -18px;
+  }
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .slick-dots li {
+  width: 10px;
+  height: 10px;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .slick-dots li.slick-active button:before {
+  background: #F26522;
+  height: 10px;
+  width: 10px;
+  content: "";
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .slick-dots li button {
+  height: 0px;
+  width: 0px;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .slick-dots li button:before {
+  background-color: #af9f9f;
+  border-radius: 50%;
+  content: "";
+  width: 8px;
+  height: 8px;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .quickpay-option-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  max-width: 628px;
+  padding: 32px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  -webkit-box-align: stretch;
+      -ms-flex-align: stretch;
+          align-items: stretch;
+  border-radius: 24px;
+  border: 0.4px solid var(--Grays-Gray-300, #B3B0B1);
+  background: var(--Grays-White, #FFF);
+  height: auto;
+}
+@media (max-width: 767px) {
+  .quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .quickpay-option-teaser {
+    padding: 24px 16px;
+    margin-right: 1pc;
+    min-width: 296px;
+    margin-bottom: 24px;
+  }
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .quickpay-option-teaser .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: column-reverse;
+          flex-direction: column-reverse;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .quickpay-option-teaser .cmp-teaser .cmp-teaser__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .quickpay-option-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .quickpay-option-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description p {
+  color: var(--Grays-Gray-800, #4D4B4C);
+  font-family: "Gotham Pro";
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .quickpay-option-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description p u {
+  color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  -webkit-text-decoration-line: underline;
+          text-decoration-line: underline;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .quickpay-option-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description p b {
+  color: var(--Grays-Gray-800, #4D4B4C);
+  font-weight: 500;
+  letter-spacing: -0.2px;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .quickpay-option-teaser .cmp-teaser .cmp-teaser__picture-wrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 6px 1px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 16px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .quickpay-option-teaser .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__picture img {
+  width: 37.143px;
+  height: 27.143px;
+}
+.quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .quickpay-option-teaser .cmp-teaser .cmp-teaser__picture-wrap .picture-rte {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 23.2px;
+}
+@media (max-width: 767px) {
+  .quickpay-option-main-container .cmp-container .quickpay-option-tab .cmp-tabs .quickpay-option-tab-ctnr .cmp-container .quickpay-option-teaser .cmp-teaser .cmp-teaser__picture-wrap .picture-rte {
+    line-height: 21.6px;
+  }
+}

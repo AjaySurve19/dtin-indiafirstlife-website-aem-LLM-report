@@ -189,11 +189,19 @@
           max-width: initial;
         }
 
-        img {
+        .accidl-vdo {
+          // max-width: 650px;
           width: 100%;
+          // max-height: 488px;
           border-radius: 24px;
-          max-height: 488px;
+          background: lightgray -68.446px -113.563px / 110.53% 137.936% no-repeat;
         }
+
+        // img {
+        //   width: 100%;
+        //   border-radius: 24px;
+        //   max-height: 488px;
+        // }
 
       }
 

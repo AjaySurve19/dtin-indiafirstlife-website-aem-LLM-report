@@ -27,22 +27,52 @@ export function callTokenizationGetEmailMobileApi() {
     });
 }
 
-export function callGetApplicationApi() {
+export function callTokenizationApplicationApi() {
+    return new Promise(function (resolve, reject) {
+        // let apiUrl = apiConfig.tokenizationGetCustomerDetails;
+        let apiUrl = "https://apig.indiafirstlife.com/getpolicydetail/oauth/token/";
+        var data = "grant_type=client_credentials";
+
+        var xhr = new XMLHttpRequest();
+
+        xhr.addEventListener("readystatechange", function () {
+            if (this.readyState === 4) {
+                var access_token = JSON.parse(this.responseText).access_token;
+                resolve(access_token);
+            }
+        });
+
+        xhr.open("POST", apiUrl);
+        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        xhr.setRequestHeader("Authorization", "Basic YTJmYWJmMDY3NmI2NDdjZTg0MDg3NWQ4MTJkZTU5Mjc6TkdFd1ltVTNNRFF0WWpNek15MDBZek13TFRnMU9UWXRZV0U1WXpRMFpXVTFZbVJs");
+
+        xhr.send(data);
+    }).catch(function (error) {
+        console.error('Error in callTokenizationGetCustomerDetails:', error);
+        reject(error);
+    });
+}
+
+export function callGetApplicationApi(access_token) {
     return new Promise(function (resolve, reject) {
         var requestData = generateApplicationRequest();
 
         var requestJson = {
-            "requestJson": requestData,
+            "requestJson": {
+                "data": dataAes.encrypt(JSON.stringify(requestData))
+            },
             "headerJson": {
-                "Authorization": "Basic QVBJX1BPUlRBTDphcGlwb3J0YWxAMTIz",
+                "Authorization": "Bearer " + access_token,
             }
         }
 
-        let apiUrl = apiConfig.applicationNo;
+        let apiUrl = 'https://apig.indiafirstlife.com/getpolicydetail/';
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
                 var response = resp.responseJson;
+                var response = dataAes.decrypt(resp.responseJson.data);
+                response = JSON.parse(response);
                 resolve(response);
             } else {
                 reject(resp.responseJson.errorMessage);
@@ -113,7 +143,7 @@ export function callGetPtsDataApi(appNo) {
         var requestJson = {
             "requestJson": '',
             "headerJson": {
-                "Authorization": "Basic QVBJX1NJTVBMSUZZOmFwaXNpbXBsaWZ5QDEyMw==",
+                "Authorization": "Basic QVBJX1BPUlRBTDphcGlwb3J0YWxAMTIz",
             }
         }
 

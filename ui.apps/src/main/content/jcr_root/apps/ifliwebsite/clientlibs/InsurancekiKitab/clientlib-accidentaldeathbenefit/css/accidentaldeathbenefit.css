@@ -1,0 +1,284 @@
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/InsuranceKiKitab/accidental-death-benefit/css/accidental-death-benefit.scss ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.accidental-death-benefit-container > .cmp-container {
+  width: 100%;
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container {
+  padding: 16px 0px;
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container > .cmp-container .details-page-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 16px;
+  }
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container {
+  width: 100%;
+  max-width: 606px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 32px 24px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 24px;
+  background: var(--Brand-orange-Orange-50, #FFEFE4);
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container {
+    max-width: inherit;
+    padding: 24px 16px;
+  }
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .accidental-tittle {
+  width: 100%;
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .accidental-tittle .heading .cmp-text p {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 46.4px;
+  letter-spacing: 0px;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .accidental-tittle .heading .cmp-text p {
+    font-size: 1.5rem;
+    line-height: 25px;
+  }
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #B3B0B1;
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .accidental-t .dropdown_container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 8px 12px 8px 16px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 10px;
+  border-radius: 24px;
+  border: 0.4px solid var(--Grays-Gray-300, #B3B0B1);
+  background: var(--Grays-White, #FFF);
+  height: 40px;
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .Download-link {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 12px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 16px;
+  border-radius: 100px;
+  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+  background: var(--Grays-White, #FFF);
+  height: 40px;
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .Download-link .Download-cont {
+  width: 16px;
+  height: 16px;
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .Download-link .Download-cont img {
+  width: 100%;
+  height: 100%;
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .share-link .share-link__button {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 12px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  border-radius: 100px;
+  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+  background: var(--Grays-White, #FFF);
+  height: 40px;
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .share-link .share-link__button::before {
+  margin-right: 0;
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .share-link .share-link__popup {
+  top: 45px;
+  left: 0px;
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-texts {
+  width: 100%;
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-texts .text .cmp-text p {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: -0.3px;
+  text-align: left;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container > .cmp-container .details-page-container .accidental-texts .text .cmp-text p {
+    font-size: 0.875rem;
+    line-height: 19.6px;
+    letter-spacing: -0.2px;
+  }
+}
+.accidental-death-benefit-container > .cmp-container .accidental-picture {
+  width: 100%;
+  max-width: 650px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container > .cmp-container .accidental-picture {
+    max-width: initial;
+  }
+}
+.accidental-death-benefit-container > .cmp-container .accidental-picture .accidl-img {
+  width: 100%;
+  border-radius: 24px;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container > .cmp-container .accidental-picture .accidl-img {
+    max-width: initial;
+  }
+}
+.accidental-death-benefit-container > .cmp-container .accidental-picture .accidl-img img {
+  width: 100%;
+  border-radius: 24px;
+  max-height: 488px;
+}
+.accidental-death-benefit-container > .cmp-container .accidental-picture .play-controls {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 8px;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container > .cmp-container .accidental-picture .play-controls {
+    padding: 16px;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+  }
+}
+.accidental-death-benefit-container > .cmp-container .accidental-picture .play-controls .controls-btn {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 48px;
+  padding: 0px 24px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 16px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  border-radius: 100px;
+  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+  background: var(--Grays-White, #FFF);
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container > .cmp-container .accidental-picture .play-controls .controls-btn {
+    padding: 12px;
+    height: 40px;
+    gap: 8px;
+  }
+}
+.accidental-death-benefit-container > .cmp-container .accidental-picture .play-controls .controls-btn .controls-text {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 19px;
+  letter-spacing: 0px;
+  text-align: left;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container > .cmp-container .accidental-picture .play-controls .controls-btn .controls-text {
+    font-size: 0.75rem;
+    line-height: 13.92px;
+  }
+}
+.accidental-death-benefit-container > .cmp-container .accidental-picture .play-controls .controls-btn img {
+  width: 24px;
+  height: 24px;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container > .cmp-container .accidental-picture .stick-play-cntrl {
+    position: fixed;
+    bottom: 0px;
+    left: 0;
+    z-index: 16;
+    border-radius: 24px 24px 0px 0px;
+  }
+}
+.accidental-death-benefit-container > .cmp-container .accidental-picture #audio {
+  display: none;
+}

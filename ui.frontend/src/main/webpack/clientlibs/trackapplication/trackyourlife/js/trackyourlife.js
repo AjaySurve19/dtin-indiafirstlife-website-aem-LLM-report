@@ -1,5 +1,5 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
-import { callGetApplicationApi, callTokenizationGetEmailMobileApi, callGetEmailMobileApi } from "./api";
+import { callGetApplicationApi, callTokenizationGetEmailMobileApi, callGetEmailMobileApi, callTokenizationApplicationApi } from "./api";
 import { getApplicationResp } from "./biz";
 
 
@@ -44,19 +44,23 @@ document.addEventListener('DOMContentLoaded', function () {
                     ]
                 })
 
-
                 return function completeHide() {
                     popper.destroy();
                     done();
                 }
             },
-            onSelect({ date, formattedDate, datepicker }) {
-                var calenderInput = datepicker.$datepicker.closest('.calender-wrapper').find('input')[0];
-                var errorSpan = datepicker.$datepicker.closest('.calender-wrapper').find('span')[0];
+            onSelect({ datepicker }) {
+                var wrapper = datepicker.$datepicker.closest('.date-wrap-cal');
+                var calenderInput = wrapper ? wrapper.querySelector('input') : null;
+                var errorSpan = wrapper ? wrapper.querySelector('span') : null;
 
-                if (calenderInput.classList.contains("error-active")) {
-                    calenderInput.classList.remove("error-active");
-                    errorSpan.innerHTML = '';
+                if (calenderInput && errorSpan) {
+                    if (calenderInput.classList.contains("error-active")) {
+                        calenderInput.classList.remove("error-active");
+                        errorSpan.innerHTML = '';
+                    }
+                } else {
+                    console.error("Error: Date input wrapper or error span not found.");
                 }
             },
             autoClose: true,
@@ -94,6 +98,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     trackTabs.forEach(function (tab) {
         tab.addEventListener('click', function (event) {
+
+            $('.trackapplicationstatus').addClass('dsp-none');
 
             document.querySelectorAll(".wrapper .appno-input").forEach(function (inputvalue) {
                 inputvalue.value = '';
@@ -151,18 +157,24 @@ $(".log-in-btn").click(function (event) {
 
         if ($('[data-tab="ApplicationTab"]:visible').length > 0) {
 
-            callGetApplicationApi().then(function (res) {
-                console.log(res);
+            callTokenizationApplicationApi().then(function (access_token) {
 
-                let applicationResData = res?.getPolicySummaryResponse;
+                callGetApplicationApi(access_token).then(function (res) {
+                    console.log(res);
 
-                localStorage.setItem('applicationRes', JSON.stringify(res));
+                    let applicationResData = res?.getPolicyDetailsResponse;
 
-                getApplicationResp(applicationResData);
+                    localStorage.setItem('applicationRes', JSON.stringify(res));
 
-                // console.log(applicationResData);
+                    getApplicationResp(applicationResData, 'application');
+
+                    // console.log(applicationResData);
+                }).catch(function (error) {
+                    console.error(error);
+                })
+
             }).catch(function (error) {
-                console.error(error);
+                console.log(error);
             })
 
         } else if ($('[data-tab="emailTab"]:visible').length > 0) {
@@ -174,10 +186,10 @@ $(".log-in-btn").click(function (event) {
                     console.log(res);
 
                     let applicationResData = res?.getPolicySummaryResponse;
-                    
+
                     localStorage.setItem('applicationRes', JSON.stringify(res));
-                    
-                    getApplicationResp(applicationResData);
+
+                    getApplicationResp(applicationResData, 'emailMobile');
 
                 }).catch(function (error) {
                     console.error(error);
@@ -195,10 +207,10 @@ $(".log-in-btn").click(function (event) {
                     console.log(res);
 
                     let applicationResData = res?.getPolicySummaryResponse;
-                    
+
                     localStorage.setItem('applicationRes', JSON.stringify(res));
 
-                    getApplicationResp(applicationResData);
+                    getApplicationResp(applicationResData, 'emailMobile');
 
 
                 }).catch(function (error) {

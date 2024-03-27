@@ -1,110 +1,93 @@
 import { callGetPolicyStatusApi, callGetPtsDataApi } from "./api";
 
-export function renderMyApplication(applicationObj) {
-    let policyDetails = applicationObj;
+export function renderMyApplication(applicationObj, identifier) {
+    let policyDetails;
+
+    if (identifier == 'emailMobile') {
+        policyDetails = applicationObj;
+    } else {
+        policyDetails = applicationObj?.policyDetails;
+    }
 
     $('.trackapplicationstatus').removeClass('dsp-none');
 
     policyDetails.forEach(function (policyDetailEle, index) {
+        let applicationNumber;
+        if (identifier == 'emailMobile') {
+            applicationNumber = policyDetailEle.applicationNumber;
+        } else {
+            applicationNumber = policyDetailEle?.applicationNumber;
+        }
+
         let applicationReqObj = {
             "ESB_PolicyStatus_Req": {
-                "Application_No": policyDetailEle?.ApplicationNumber
+                "Application_No": applicationNumber,
             }
         }
 
+        let status = '';
+
         // Assuming asynchronous API calls to get policy status and PTS data
+        // callGetPolicyStatusApi(applicationReqObj).then(function (res) {
+        //     console.log(res);
+
+        //     policyStatus = getStatus(responses?.ESB_PolicyStatus_Resp?.Status);
+
+        // }).catch(function (error) {
+        //     console.error(error);
+        // })
+
+        // callGetPtsDataApi(applicationNumber).then(function (responses) {
+        //     console.log(responses);
+
+        //     let ptsData = responses?.PTS_DataResponse[0];
+
+        //     // $('.policy-app-status').html("");
+        //     if (isMobile()) {
+        //         $('.policyappli-status-mob').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index));
+        //     } else {
+        //         $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index));
+        //     }
+
+        // }).catch(function (error) {
+        //     console.error(error);
+        // });
+
+
         Promise.all([
             callGetPolicyStatusApi(applicationReqObj),
-            callGetPtsDataApi(policyDetailEle?.ApplicationNumber)
+            callGetPtsDataApi(applicationNumber)
         ]).then(function (responses) {
-
-            // let policyStatusRes = {
-            //     "ESB_PolicyStatus_Resp": {
-            //         "Status": "Inforce",
-            //         "PolicyNumber": "10924423",
-            //         "ContractStatus": "Contract Created Successfully."
-            //     }
-            // };
-            // let ptsDataRes = {
-            //     "PTS_DataResponse": [
-            //         {
-            //             "AppNo": "UB8157648",
-            //             "policyno": "10897303",
-            //             "PTS_ReceivedTime": "2024-01-02 11:41:00",
-            //             "AppStatusDetail": "Policy Issued",
-            //             "PolicyIssuedt": "2023-12-31 00:00:00",
-            //             "Dispatchdt": "2024-01-05 00:00:00",
-            //             "DispatchAWBNo": "AX271683864IN",
-            //             "DispatchCourierName": "Speed Post",
-            //             "PODdt": ""
-            //         }
-            //     ],
-            //     "Status": "success",
-            //     "StatusCode": "0000"
-            // };
-
-            let policyStatus = responses?.ESB_PolicyStatus_Resp?.Status;
-            let ptsData = responses?.PTS_DataResponse[0];
-
+            console.log(responses);
+            let policyStatus = responses[0]?.ESB_PolicyStatus_Resp?.Status;
+            let ptsData = responses[1]?.PTS_DataResponse[0];
 
             // $('.policy-app-status').html("");
             if (isMobile()) {
                 $('.policyappli-status-mob').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index));
+                $('.track-yourlife-section').addClass('dsp-none');
             } else {
                 $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index));
+                $('.track-yourlife-section').addClass('dsp-none');
             }
 
         }).catch(function (error) {
             console.error(error);
         });
 
-        let policyStatusRes = {
-            "ESB_PolicyStatus_Resp": {
-                "Status": "Inforce",
-                "PolicyNumber": "10924423",
-                "ContractStatus": "Contract Created Successfully."
-            }
-        };
-        let ptsDataRes = {
-            "PTS_DataResponse": [
-                {
-                    "AppNo": "UB8157648",
-                    "policyno": "10897303",
-                    "PTS_ReceivedTime": "2024-01-02 11:41:00",
-                    "AppStatusDetail": "Policy Issued",
-                    "PolicyIssuedt": "2023-12-31 00:00:00",
-                    "Dispatchdt": "2024-01-05 00:00:00",
-                    "DispatchAWBNo": "AX271683864IN",
-                    "DispatchCourierName": "Speed Post",
-                    "PODdt": ""
-                }
-            ],
-            "Status": "success",
-            "StatusCode": "0000"
-        };
 
-        let policyStatus = policyStatusRes?.ESB_PolicyStatus_Resp?.Status;
-        let ptsData = ptsDataRes?.PTS_DataResponse[0];
-
-
-        // $('.policy-app-status').html("");
-        if (isMobile()) {
-            $('.policyappli-status-mob').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index));
-        } else {
-            $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index));
-        }
     });
 }
 
 function generateApplicationHTML(data, policyStatus, ptsData, index) {
-    let applicationDate = formatDate(data.ApplicationDate);
+    let applicationDate = data.applicationDate != "" && data.applicationDate !== undefined ? formatDate(data.applicationDate) : "";
 
     let html = `<div class="applino-data">
             <ul class="applidata-lists">
                 <li class="applidata-srno">${index + 1}</li>
-                <li class="applidata-no">${data.ApplicationNumber}</li>
-                <li class="applidata-data-time">${applicationDate.date} <span class="applidata-time">${applicationDate.time}</span></li>
-                <li class="product-selected-data">${data.ProductName}</li>
+                <li class="applidata-no">${data.applicationNumber}</li>
+                <li class="applidata-data-time">${applicationDate != "" ? applicationDate.date : ""} <span class="applidata-time">${applicationDate != "" ? applicationDate.time : ""}</span></li>
+                <li class="product-selected-data">${data.productName}</li>
                 <li class="applistatus">
                     <div class="rejectedwrapper dsp-none">
                         <img src="/content/dam/ifliwebsite/track-application/rejected-status.svg" alt="" class="rejected-img">
@@ -148,14 +131,44 @@ function isMobile() {
     }
 }
 
+// function ptsHTMLDesktop(data, identifier) {
+//     let index = 0;
+//     let html = `<div class="tracknow-section-desktop ${identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden'} dsp-none">`;
+
+//     for (let key in data) {
+//         if (data.hasOwnProperty(key) && key !== "AppNo" && key !== "policyno") {
+//             let value = data[key] !== "" ? data[key] : "N/A";
+//             let displayClass = data[key] !== "" ? "" : "dsp-none";
+
+//             html += `<div class="stepper-data ${displayClass}">
+//                 <div class="left-stepper-section">
+//                     <div class="status-change-wrapper">
+//                         <img class="stepper-icon dsp-none" src="/content/dam/ifliwebsite/track-application/succes.png" alt="">
+//                         <div class="status-number">${index + 1}</div>
+//                     </div>
+//                 </div>
+//                 <div class="right-track-data">
+//                     <p class="datetime-label">${key} Time</p>
+//                     <p class="date-time-value dsp-none"></p>
+//                     <p class="stepper-text">${value}</p>
+//                 </div>
+//             </div>`;
+//             index++; // Increment index for each valid key
+//         }
+//     }
+
+//     html += '</div>';
+//     return html;
+// }
+
 function ptsHTMLDesktop(data, identifier) {
     let index = 0;
     let html = `<div class="tracknow-section-desktop ${identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden'} dsp-none">`;
 
     for (let key in data) {
-        if (data.hasOwnProperty(key) && key !== "AppNo" && key !== "policyno") {
-            let value = data[key] !== "" ? data[key] : "N/A";
-            let displayClass = data[key] !== "" ? "" : "dsp-none";
+        if (data.hasOwnProperty(key) && key !== "AppNo" && key !== "policyno" && data[key] != null && data[key] !== undefined && data[key] !== "") {
+            let value = data[key];
+            let displayClass = "";
 
             html += `<div class="stepper-data ${displayClass}">
                 <div class="left-stepper-section">
@@ -179,13 +192,13 @@ function ptsHTMLDesktop(data, identifier) {
 }
 
 function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
-    let applicationDate = formatDate(data.ApplicationDate);
+    let applicationDate = data.applicationDate != "" && data.applicationDate !== undefined ? formatDate(data.applicationDate) : "";
 
-    let html = `<div class="policy-status-section">
+    let html = `<div class="policy-wrapper"><div class="policy-status-section">
     <div class="appno-status-wrapper">
         <div class="applicationno-wrap">
             <label class="applino-label" for="">Application Number</label>
-            <p class="appli-no">${data.ApplicationNumber}</p>
+            <p class="appli-no">${data.applicationNumber}</p>
         </div>
         <div class="app-status">
             <img class="policy-status-icon" src="/content/dam/ifliwebsite/track-application/inprocess-img.svg" alt="">
@@ -195,18 +208,18 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
 
     <div class="date-time-wrapper">
         <label for="" class="app-date-time">Application Date &amp; Time</label>
-        <p class="datetimevalue">${applicationDate.date}</p>
+        <p class="datetimevalue">${applicationDate !== "" ? applicationDate.date : ""}</p>
     </div>
 
     <div class="date-time-wrapper">
         <label for="" class="app-date-time">Product</label>
-        <p class="datetimevalue">${data.ProductName}</p>
+        <p class="datetimevalue">${data.productName}</p>
     </div>
     <div class="track-btn-wrapper">
         <!-- <button class="track-now-btn">Track Now</button> -->
         <button class="track-now-btn"><span>Track Now</span></button>
     </div>
-    </div>`;
+    </div></div>`;
 
     html += ptsHTMLDesktop(ptsData, 'mobile');
 

@@ -8,14 +8,17 @@
   -webkit-box-pack: justify;
       -ms-flex-pack: justify;
           justify-content: space-between;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  margin-bottom: 32px;
+  position: relative;
 }
 @media (max-width: 767px) {
   .compassionate-claim-main-container .cmp-teaser {
-    display: block;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
   }
 }
 @media (max-width: 1024px) {
@@ -24,133 +27,177 @@
   }
 }
 .compassionate-claim-main-container .cmp-teaser .cmp-teaser__content {
-  grid-template-rows: 0fr 0fr;
-  display: grid;
-  grid-template-areas: "header1 header1 header1 header1 header1 header1" "main main main right right right" "footer footer footer footer footer footer";
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+}
+@media (max-width: 767px) {
+  .compassionate-claim-main-container .cmp-teaser .cmp-teaser__content {
+    margin-bottom: 22px;
+  }
+}
+@media (max-width: 767px) {
+  .compassionate-claim-main-container .cmp-teaser .cmp-teaser__content {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
 }
 .compassionate-claim-main-container .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container {
-  grid-area: footer;
   margin: 0px;
-  margin-top: 40px;
+  margin-top: 32px;
 }
 @media (max-width: 767px) {
   .compassionate-claim-main-container .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container {
-    margin-top: 20px;
+    margin-top: 24px;
   }
 }
 .compassionate-claim-main-container .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container a {
   color: #000;
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 32px;
-  /* 200% */
-  letter-spacing: -0.32px;
+  font-weight: 500;
+  line-height: 18.56px;
   position: relative;
 }
 .compassionate-claim-main-container .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container a::after {
-  content: url("/content/dam/ifliwebsite/compassionate-claim-cmp/arrow-right-circle.svg");
-  width: 42px;
-  height: 42px;
+  content: url("/content/dam/ifliwebsite/icons/arrow-right-circle.svg");
+  width: 32px;
+  height: 32px;
   background-size: cover;
   display: inline-block;
   position: absolute;
   top: -10px;
   margin-left: 10px;
 }
+@media (max-width: 767px) {
+  .compassionate-claim-main-container .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container a::after {
+    position: relative;
+    top: 15px;
+  }
+}
 .compassionate-claim-main-container .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
-  grid-area: main;
-  color: #00427E;
+  color: #221F20;
   font-family: "Gotham Pro", sans-serif;
-  font-size: 5rem;
-  font-style: normal;
+  font-size: 2rem;
   font-weight: 500;
-  line-height: 94.368px;
-  /* 117.96% */
+  line-height: 34.56px;
   margin: 0px;
-  margin-right: 27px;
+  margin-bottom: 40px;
+  max-width: 80%;
 }
 @media (max-width: 767px) {
   .compassionate-claim-main-container .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
-    font-size: 3rem;
-    margin: 0px;
-    line-height: 61.928px;
+    font-size: 1.5rem;
+    margin-bottom: 32px;
+    line-height: 25.92px;
+    min-width: 309px;
+    text-align: center;
   }
 }
 .compassionate-claim-main-container .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
-  grid-area: header1;
-  color: #260900;
+  color: #19417A;
   font-family: "Gotham Pro", sans-serif;
-  font-size: 2.5rem;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 44.8px;
-  letter-spacing: -0.8px;
+  font-size: 4.5rem;
+  font-weight: 500;
+  line-height: 77.76px;
   margin: 0px;
-  max-width: 537px;
-  max-height: 90px;
-  margin-bottom: 36px;
+  margin-bottom: 7px;
 }
 @media (max-width: 767px) {
   .compassionate-claim-main-container .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
-    font-size: 1.5rem;
-    max-width: 339px;
-    margin-bottom: 28px;
-    line-height: 29.04px;
+    font-size: 3rem;
+    margin: 0px;
+    line-height: 61.928px;
+    margin-bottom: 10px;
   }
 }
 .compassionate-claim-main-container .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
+  width: 64%;
+  /* min-height: 170px; */
+}
+@media (max-width: 767px) {
+  .compassionate-claim-main-container .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+    text-align: center;
+    min-height: unset;
+    width: 100%;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+  }
 }
 .compassionate-claim-main-container .cmp-teaser .cmp-teaser__content .cmp-teaser__description p {
   grid-area: right;
   margin: 0px;
-  color: #000;
+  color: #221F20;
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
-  font-style: normal;
   font-weight: 400;
-  line-height: 120%;
-  /* 19.2px */
-  max-width: 182px;
-  margin-left: 17px;
+  line-height: 25.6px;
 }
 @media (max-width: 767px) {
   .compassionate-claim-main-container .cmp-teaser .cmp-teaser__content .cmp-teaser__description p {
-    font-size: 12px;
-    max-width: 141px;
+    color: #221F20;
+    font-size: 0.75rem;
+    line-height: 14.4px;
+    text-align: center;
   }
 }
 .compassionate-claim-main-container .cmp-teaser .cmp-teaser__image {
-  max-width: 632px;
+  max-width: 627px;
   width: 100%;
-  max-height: 447px;
-  width: 100%;
+  max-height: 459px;
+  height: 100%;
 }
 .compassionate-claim-main-container .cmp-teaser .cmp-teaser__image .cmp-image {
-  max-width: 632px;
+  max-width: 627px;
   width: 100%;
-  max-height: 447px;
-  width: 100%;
+  max-height: 465px;
+  height: 100%;
 }
 .compassionate-claim-main-container .cmp-teaser .cmp-teaser__image .cmp-image img {
-  max-width: 632px;
+  max-width: 627px;
   width: 100%;
-  max-height: 447px;
-  width: 100%;
+  max-height: 465px;
+  height: 100%;
 }
 @media (max-width: 767px) {
   .compassionate-claim-main-container .cmp-teaser .cmp-teaser__image .cmp-image img {
-    min-width: 342px;
     width: 100%;
-    margin-top: 43px;
+    margin-top: 48px;
     min-height: 275px;
     height: 100%;
+  }
+}
+@media (max-width: 1024px) {
+  .compassionate-claim-main-container .cmp-teaser .cmp-teaser__picture img {
+    height: 100%;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .compassionate-claim-main-container .cmp-teaser .cmp-teaser__picture img {
+    height: unset;
+    width: unset;
   }
 }

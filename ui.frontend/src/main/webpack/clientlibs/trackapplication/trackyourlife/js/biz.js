@@ -4,12 +4,18 @@ export function generateApplicationRequest() {
 
     let applicationInputVal = $('.appNo-wrap input:visible').val();
 
+    // let applicationReqObj = {
+    //     "getPolicyDetailsReq": {
+    //         "PolicyNumber": "",
+    //         "AppNo": applicationInputVal
+    //     }
+    // }
     let applicationReqObj = {
-        "getPolicyDetailsReq": {
-            "PolicyNumber": "",
-            "AppNo": applicationInputVal
-        }
+        "applicationNumber": applicationInputVal,
+        "policyNumber": "",
+        "clientDetails": "yes"
     }
+
 
 
     return applicationReqObj;
@@ -32,8 +38,8 @@ export function generateEmailMobileRequest(identifier) {
         }
     } else {
         emailMobileReqObj = {
-            "dob": dobInputVal,
-            "EmailId": EmailId,
+            "dob": formatedDate,
+            "emailId": EmailId,
             "policySummary": "yes"
         }
     }
@@ -43,9 +49,9 @@ export function generateEmailMobileRequest(identifier) {
     return emailMobileReqObj;
 }
 
-export function getApplicationResp(applicationObj) {
+export function getApplicationResp(applicationObj, identifier) {
 
-    renderMyApplication(applicationObj);
+    renderMyApplication(applicationObj, identifier);
 
 }
 

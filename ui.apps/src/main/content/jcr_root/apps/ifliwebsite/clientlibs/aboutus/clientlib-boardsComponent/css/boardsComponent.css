@@ -1,0 +1,448 @@
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/aboutUs/boardsComponent/css/boardsComponent.scss ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+*::after,
+*::before {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+html,
+body,
+div,
+span,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+abbr,
+address,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+samp,
+small,
+strong,
+sub,
+sup,
+var,
+b,
+i,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  background: transparent;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+body {
+  font-family: "Gotham Pro", sans-serif;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+input {
+  outline: 0;
+  border: 0;
+}
+
+body,
+html,
+button,
+input {
+  line-height: normal;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+html {
+  font-size: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .boards_memebr_list {
+    padding: 0 24px;
+  }
+}
+@media (max-width: 1024px) {
+  .boards_memebr_list {
+    padding: unset;
+  }
+}
+.boards_memebr_list .cmp-text {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+.boards_memebr_list .cmp-text ul {
+  overflow-x: scroll;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 24px 0;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 24px;
+  border-top: 1px solid #dedcdd;
+}
+@media (max-width: 1024px) {
+  .boards_memebr_list .cmp-text ul {
+    padding: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .boards_memebr_list .cmp-text ul {
+    overflow-y: unset;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    padding: 16px;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+    gap: 14px;
+  }
+}
+.boards_memebr_list .cmp-text ul::-webkit-scrollbar {
+  display: none;
+}
+.boards_memebr_list .cmp-text ul li {
+  padding: 8px 24px 8px 0px;
+  border-radius: 16px;
+  opacity: 0.9;
+}
+.boards_memebr_list .cmp-text ul li .list_text {
+  color: #1C2945;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  max-width: 248px;
+  width: -webkit-max-content;
+  width: -moz-max-content;
+  width: max-content;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: row-reverse;
+          flex-direction: row-reverse;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 16px;
+}
+@media (max-width: 767px) {
+  .boards_memebr_list .cmp-text ul li .list_text {
+    color: #1C2945;
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 16.24px;
+    max-width: none;
+    width: 100%;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+  }
+}
+.boards_memebr_list .cmp-text ul li .list_text::before {
+  content: "";
+  min-width: 24px;
+  min-height: 24px;
+  background: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png") center/cover;
+}
+@media (max-width: 767px) {
+  .boards_memebr_list .cmp-text ul li {
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+.boards_memebr_list .cmp-text ul li a {
+  text-decoration: none;
+  color: #1C2945;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  max-width: 248px;
+  width: -webkit-max-content;
+  width: -moz-max-content;
+  width: max-content;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: row-reverse;
+          flex-direction: row-reverse;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 16px;
+}
+@media (max-width: 767px) {
+  .boards_memebr_list .cmp-text ul li a {
+    color: #1C2945;
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 16.24px;
+    max-width: none;
+    width: 100%;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+  }
+}
+.boards_memebr_list .cmp-text ul li a::before {
+  content: "";
+  min-width: 24px;
+  min-height: 24px;
+  background: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png") center/cover;
+}
+
+.boards_memeber_container {
+  background: #fff;
+}
+@media (max-width: 1024px) {
+  .boards_memeber_container {
+    padding: 0 24px;
+  }
+}
+@media (max-width: 767px) {
+  .boards_memeber_container {
+    padding: 0;
+  }
+}
+.boards_memeber_container .cmp-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  background: #fff;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 80px 24px;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+}
+@media (max-width: 767px) {
+  .boards_memeber_container .cmp-container {
+    max-width: 100%;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+}
+.boards_memeber_container .cmp-container .teaser {
+  -ms-flex-preferred-size: 49%;
+      flex-basis: 49%;
+}
+@media (max-width: 1024px) {
+  .boards_memeber_container .cmp-container .teaser {
+    -ms-flex-preferred-size: 100%;
+        flex-basis: 100%;
+  }
+}
+.boards_memeber_container .cmp-container .teaser .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: row-reverse;
+          flex-direction: row-reverse;
+}
+@media (max-width: 767px) {
+  .boards_memeber_container .cmp-container .teaser .cmp-teaser {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: reverse;
+        -ms-flex-direction: column-reverse;
+            flex-direction: column-reverse;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+    gap: 16px;
+  }
+}
+.boards_memeber_container .cmp-container .teaser .cmp-teaser .cmp-teaser__picture {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 767px) {
+  .boards_memeber_container .cmp-container .teaser .cmp-teaser .cmp-teaser__picture {
+    width: 100%;
+  }
+}
+.boards_memeber_container .cmp-container .teaser .cmp-teaser .cmp-teaser__picture img {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 767px) {
+  .boards_memeber_container .cmp-container .teaser .cmp-teaser .cmp-teaser__picture img {
+    width: 100%;
+  }
+}
+.boards_memeber_container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+  color: #1C2945;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  letter-spacing: -0.2px;
+}
+@media (max-width: 767px) {
+  .boards_memeber_container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+    color: #1C2945;
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 18.56px;
+    letter-spacing: -0.2px;
+  }
+}
+.boards_memeber_container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  color: #3b3939;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+@media (max-width: 767px) {
+  .boards_memeber_container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+    color: #3b3939;
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 19.6px;
+    letter-spacing: -0.2px;
+  }
+}
+.boards_memeber_container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+  margin-top: 24px;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+}
+@media (max-width: 767px) {
+  .boards_memeber_container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+    margin-top: 16px;
+    color: #221F20;
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 22.4px;
+  }
+}
