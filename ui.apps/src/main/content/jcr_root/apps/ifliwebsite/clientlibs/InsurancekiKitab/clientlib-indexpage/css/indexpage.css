@@ -1,0 +1,321 @@
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/InsuranceKiKitab/index-page/css/index-page.scss ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.index-page-container > .cmp-container {
+  width: 100%;
+  padding: 16px 0px;
+}
+.index-page-container > .cmp-container .index-page-section {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 32px;
+}
+.index-page-container > .cmp-container .index-page-section .index-page-navs {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .index-page-container > .cmp-container .index-page-section .index-page-navs {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+    gap: 24px;
+    -ms-flex-item-align: stretch;
+        align-self: stretch;
+  }
+}
+.index-page-container > .cmp-container .index-page-section .index-page-navs .index-tittles {
+  width: 100%;
+  max-width: 774px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 4px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.index-page-container > .cmp-container .index-page-section .index-page-navs .index-tittles .cmp-title__text {
+  width: 100%;
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 25.92px;
+}
+.index-page-container > .cmp-container .index-page-section .index-page-navs .index-tittles p {
+  width: 100%;
+  color: #000;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 20.72px;
+}
+.index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs {
+  width: 100%;
+  max-width: 482px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs {
+    gap: 16px;
+    -ms-flex-item-align: stretch;
+        align-self: stretch;
+  }
+}
+.index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs .search-bar {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 100%;
+  max-width: 302px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 17px;
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-bottom: 1px solid #221F20;
+}
+@media (max-width: 767px) {
+  .index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs .search-bar {
+    max-width: 187px;
+  }
+}
+.index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs .search-bar .search-Gt {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs .search-bar .search-Gt .index-search-input {
+  width: 100%;
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+}
+.index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs .index-nv2 {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 100%;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs .index-nv2 {
+    gap: 8px;
+  }
+}
+.index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs .index-nv2 .dropdown_container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 8px 12px 8px 16px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 10px;
+  border-radius: 24px;
+  border: 0.4px solid var(--Grays-Gray-300, #B3B0B1);
+  background: var(--Grays-White, #FFF);
+}
+.index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs .index-nv2 .dropdown_container .dropdown_wrap .selectedText {
+  color: var(--Grays-Black, #221F20);
+  text-align: center;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: normal;
+}
+.index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs .index-nv2 .Download-link {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 8px 12px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 16px;
+  border-radius: 100px;
+  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+  background: var(--Grays-White, #FFF);
+}
+.index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs .index-nv2 .Download-link .Download-cont {
+  width: 24px;
+  height: 24px;
+}
+.index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs .index-nv2 .Download-link .Download-cont img {
+  width: 100%;
+  height: 100%;
+}
+.index-page-container > .cmp-container .index-page-section .negative-though-variation {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 100%;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -webkit-column-gap: 16px;
+     -moz-column-gap: 16px;
+          column-gap: 16px;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+}
+.index-page-container > .cmp-container .index-page-section .negative-though-variation .index-cards:hover {
+  border-radius: 16px;
+  background: var(--Brand-orange-Orange-50, #FFEFE4);
+}
+.index-page-container > .cmp-container .index-page-section .negative-though-variation .index-cards {
+  width: 100%;
+  max-width: 308px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 24px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 16px;
+}
+@media (max-width: 767px) {
+  .index-page-container > .cmp-container .index-page-section .negative-though-variation .index-cards {
+    min-width: 163px;
+    padding: 8px;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+    -webkit-box-pack: start;
+        -ms-flex-pack: start;
+            justify-content: flex-start;
+    -webkit-box-flex: 1;
+        -ms-flex: 1 0 0px;
+            flex: 1 0 0;
+  }
+}
+.index-page-container > .cmp-container .index-page-section .negative-though-variation .index-cards .cards-heading {
+  width: 100%;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #221F20;
+}
+.index-page-container > .cmp-container .index-page-section .negative-though-variation .index-cards .cards-heading h4 {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 46.4px;
+}
+@media (max-width: 767px) {
+  .index-page-container > .cmp-container .index-page-section .negative-though-variation .index-cards .cards-heading h4 {
+    font-size: 1.75rem;
+    line-height: 30px;
+  }
+}
+.index-page-container > .cmp-container .index-page-section .negative-though-variation .index-cards .cards-description {
+  width: 100%;
+  padding-top: 16px;
+}
+.index-page-container > .cmp-container .index-page-section .negative-though-variation .index-cards .cards-description ul li:hover {
+  color: var(--Brand-orange-True-Orange, #F26E10);
+}
+.index-page-container > .cmp-container .index-page-section .negative-though-variation .index-cards .cards-description ul li:hover a {
+  color: var(--Brand-orange-True-Orange, #F26E10);
+  font-weight: 500;
+  -webkit-text-decoration-line: underline;
+          text-decoration-line: underline;
+}
+.index-page-container > .cmp-container .index-page-section .negative-though-variation .index-cards .cards-description ul {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  padding-left: 24px;
+}
+.index-page-container > .cmp-container .index-page-section .negative-though-variation .index-cards .cards-description ul li {
+  list-style-type: disc;
+}
+.index-page-container > .cmp-container .index-page-section .negative-though-variation .index-cards .cards-description ul li a {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}

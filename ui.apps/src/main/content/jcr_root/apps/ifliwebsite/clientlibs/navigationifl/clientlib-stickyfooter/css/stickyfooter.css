@@ -1,0 +1,210 @@
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/navigationifl/sticky-footer/css/sticky-footer.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.sticky-nav-footer-container.box-container {
+  padding: 0;
+}
+
+@media (max-width: 767px) {
+  .sticky-nav-footer-container {
+    position: fixed;
+    width: 100%;
+    bottom: 0px;
+    left: 0;
+    z-index: 15;
+  }
+}
+.sticky-nav-footer-container .sticky-footer {
+  background-color: #FFF;
+  position: relative;
+  z-index: 15;
+}
+.sticky-nav-footer-container .sticky-footer-wrapper {
+  display: none;
+}
+@media (max-width: 767px) {
+  .sticky-nav-footer-container .sticky-footer-wrapper {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    width: 100%;
+    margin: 0 auto;
+    padding: 10px 16px;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+    border-radius: 12px 12px 0px 0px;
+    border: 0.4px solid var(--grays-gray-100, #DEDCDD);
+    background: var(--grays-white, #FFF);
+    -webkit-box-shadow: -2px -6px 44px 0px rgba(0, 0, 0, 0.06);
+            box-shadow: -2px -6px 44px 0px rgba(0, 0, 0, 0.06);
+  }
+}
+.sticky-nav-footer-container .sticky-footer-wrapper .sticky-footer-sev {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  min-width: 64px;
+}
+.sticky-nav-footer-container .sticky-footer-wrapper .sticky-footer-sev .sticky-footer-sev-img {
+  width: 20px;
+  height: 20px;
+}
+.sticky-nav-footer-container .sticky-footer-wrapper .sticky-footer-sev .sticky-footer-sev-tittle {
+  color: #221F20;
+  text-align: center;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+}
+.sticky-nav-footer-container .sticky-footer-wrapper .sticky-footer-sev.active p {
+  color: #F26E10;
+}
+.sticky-nav-footer-container .fade-sticky-popup.d-none {
+  display: none;
+}
+.sticky-nav-footer-container .fade-sticky-popup.d-block {
+  display: block;
+}
+.sticky-nav-footer-container .fade-sticky-popup {
+  position: fixed;
+  width: 100%;
+  bottom: 0px;
+  left: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.8);
+  height: 100%;
+  -webkit-transition: all 0.5s ease-out;
+  transition: all 0.5s ease-out;
+}
+.sticky-nav-footer-container .fade-sticky-popup .sticky-popup.fade-popup {
+  position: fixed;
+  width: 100%;
+  bottom: 65px;
+  left: 0;
+  opacity: 1;
+}
+.sticky-nav-footer-container .fade-sticky-popup .sticky-popup {
+  display: none;
+}
+@media (max-width: 767px) {
+  .sticky-nav-footer-container .fade-sticky-popup .sticky-popup {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    padding: 40px 24px;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+    margin: 0 auto;
+    gap: 16px;
+    border-radius: 24px 24px 0px 0px;
+    background: var(--grays-white, #FFF);
+  }
+}
+.sticky-nav-footer-container .fade-sticky-popup .sticky-popup .sticky-popup-heading {
+  color: var(--grays-black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 18.56px;
+  letter-spacing: -0.2px;
+}
+.sticky-nav-footer-container .fade-sticky-popup .sticky-popup .sticky-popup-talk::after {
+  position: absolute;
+  content: "";
+  right: 0;
+  width: 16px;
+  height: 16px;
+  background: url("/content/dam/ifliwebsite/icons/right-arrow-icon.svg") 50% center no-repeat;
+}
+.sticky-nav-footer-container .fade-sticky-popup .sticky-popup .sticky-popup-talk {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 12px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  position: relative;
+}
+.sticky-nav-footer-container .fade-sticky-popup .sticky-popup .sticky-popup-talk .sticky-popup-img-iris {
+  width: 32px;
+  height: 32px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.sticky-nav-footer-container .fade-sticky-popup .sticky-popup .sticky-popup-talk .sticky-popup-img {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 8px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--brand-orange-orange-50, #FFEFE4);
+}
+.sticky-nav-footer-container .fade-sticky-popup .sticky-popup .sticky-popup-talk .sticky-popup-text {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 2px;
+}
+.sticky-nav-footer-container .fade-sticky-popup .sticky-popup .sticky-popup-talk .sticky-popup-text .sticky-popup-tittle {
+  color: var(--grays-black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+}
+.sticky-nav-footer-container .fade-sticky-popup .sticky-popup .sticky-popup-talk .sticky-popup-text .sticky-popup-des {
+  color: var(--grays-black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16px;
+}

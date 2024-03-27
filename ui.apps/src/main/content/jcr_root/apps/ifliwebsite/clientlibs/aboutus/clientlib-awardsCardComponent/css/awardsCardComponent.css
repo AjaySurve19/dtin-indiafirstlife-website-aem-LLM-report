@@ -1,0 +1,587 @@
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/aboutUs/awardsCardComponent/css/awardsCardComponent.scss ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+*::after,
+*::before {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+html,
+body,
+div,
+span,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+abbr,
+address,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+samp,
+small,
+strong,
+sub,
+sup,
+var,
+b,
+i,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  background: transparent;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+body {
+  font-family: "Gotham Pro", sans-serif;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+input {
+  outline: 0;
+  border: 0;
+}
+
+body,
+html,
+button,
+input {
+  line-height: normal;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+html {
+  font-size: 1rem;
+}
+
+.awards_card-title {
+  grid-area: b;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: end;
+      -ms-flex-align: end;
+          align-items: end;
+}
+.awards_card-title h2 {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+}
+@media (max-width: 767px) {
+  .awards_card-title h2 {
+    font-size: 1.5rem;
+    line-height: 25.92px;
+  }
+}
+
+.awards_card_container {
+  grid-area: c;
+}
+.awards_card_container .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 24px;
+  margin-top: 24px;
+  -webkit-box-align: stretch;
+      -ms-flex-align: stretch;
+          align-items: stretch;
+}
+.awards_card_container .cmp-container .slick-prev {
+  z-index: 2;
+  right: 0px;
+  top: 0px;
+  left: 100%;
+  bottom: 100%;
+  margin-left: -146px;
+}
+@media (max-width: 767px) {
+  .awards_card_container .cmp-container .slick-prev {
+    display: none !important;
+  }
+}
+.awards_card_container .cmp-container .slick-prev::before {
+  content: url("/content/dam/ifliwebsite/icons/left-arrow-btn.png");
+  height: 40px;
+  width: 40px;
+  position: absolute;
+  left: 47px;
+  opacity: 1;
+  top: -54px;
+  cursor: pointer;
+}
+@media (max-width: 767px) {
+  .awards_card_container .cmp-container .slick-prev::before {
+    display: none;
+  }
+}
+.awards_card_container .cmp-container .slick-next {
+  margin: 0px;
+  top: -64px;
+}
+@media (max-width: 767px) {
+  .awards_card_container .cmp-container .slick-next {
+    display: none !important;
+  }
+}
+.awards_card_container .cmp-container .slick-next::before {
+  content: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png");
+  height: 40px;
+  width: 40px;
+  z-index: 1;
+  position: absolute;
+  opacity: 1;
+  left: -46px;
+  cursor: pointer;
+}
+@media (max-width: 767px) {
+  .awards_card_container .cmp-container .slick-next::before {
+    display: none;
+  }
+}
+.awards_card_container .cmp-container .slick-next .slick-disabled::before {
+  opacity: 0.25;
+}
+.awards_card_container .cmp-container .slick-disabled {
+  opacity: 0.25;
+  cursor: auto;
+}
+.awards_card_container .cmp-container .slick-list {
+  margin: 0 -12px;
+}
+@media (max-width: 767px) {
+  .awards_card_container .cmp-container .slick-list {
+    margin: 0 -8px;
+    margin-right: -16px;
+  }
+}
+.awards_card_container .cmp-container .slick-list .slick-track {
+  display: -webkit-box !important;
+  display: -ms-flexbox !important;
+  display: flex !important;
+  -webkit-box-orient: horizontal !important;
+  -webkit-box-direction: normal !important;
+      -ms-flex-direction: row !important;
+          flex-direction: row !important;
+  -ms-flex-wrap: nowrap !important;
+      flex-wrap: nowrap !important;
+  -webkit-box-align: stretch !important;
+      -ms-flex-align: stretch !important;
+          align-items: stretch !important;
+  padding-bottom: 2px;
+  margin: unset;
+}
+.awards_card_container .cmp-container .slick-list .slick-track .slick-slide {
+  height: auto !important;
+  margin: 0 12px;
+}
+@media (max-width: 767px) {
+  .awards_card_container .cmp-container .slick-list .slick-track .slick-slide {
+    margin: 0 8px;
+  }
+}
+.awards_card_container .cmp-container .slick-list .slick-slide {
+  margin: 0 12px;
+}
+@media (max-width: 767px) {
+  .awards_card_container .cmp-container .slick-list .slick-slide {
+    margin: 0 8px;
+  }
+}
+.awards_card_container .cmp-container .slick-dots {
+  display: none;
+}
+@media (max-width: 767px) {
+  .awards_card_container .cmp-container .slick-dots {
+    margin-top: 16px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    gap: 16px;
+  }
+}
+.awards_card_container .cmp-container .slick-dots li {
+  width: 8px;
+}
+.awards_card_container .cmp-container .slick-dots li button {
+  height: inherit;
+  width: inherit;
+}
+.awards_card_container .cmp-container .slick-dots li button::before {
+  font-size: 2rem;
+  width: 8px;
+  height: 8px;
+}
+.awards_card_container .cmp-container .slick-dots li.slick-active button::before {
+  color: #F26E10;
+  font-size: 2rem;
+  height: 10px;
+  width: 10px;
+}
+.awards_card_container .cmp-container .teaser .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: column-reverse;
+          flex-direction: column-reverse;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  border-radius: 16px;
+  background: #ffefe4;
+  height: 100%;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+}
+.awards_card_container .cmp-container .teaser .cmp-teaser .cmp-teaser__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 8px 16px 16px 16px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.awards_card_container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+}
+@media (max-width: 767px) {
+  .awards_card_container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+    color: #221F20;
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 16.24px;
+  }
+}
+.awards_card_container .cmp-container .teaser .cmp-teaser .cmp-teaser__description {
+  -webkit-box-flex: 1;
+      -ms-flex-positive: 1;
+          flex-grow: 1;
+}
+.awards_card_container .cmp-container .teaser .cmp-teaser .cmp-teaser__description p {
+  color: #262626;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+}
+@media (max-width: 767px) {
+  .awards_card_container .cmp-container .teaser .cmp-teaser .cmp-teaser__description p {
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 20.72px;
+  }
+}
+.awards_card_container .cmp-container .teaser .cmp-teaser .cmp-teaser__action-container .cmp-teaser__action-link {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 40px;
+  padding: 0px 24px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 100px;
+  border: 0.4px solid #b3b0b1;
+  max-width: -webkit-max-content;
+  max-width: -moz-max-content;
+  max-width: max-content;
+  color: #1C2945;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+}
+@media (max-width: 767px) {
+  .awards_card_container .cmp-container .teaser .cmp-teaser .cmp-teaser__action-container .cmp-teaser__action-link {
+    display: none;
+    height: 40px;
+    padding: 0px 24px;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    border-radius: 100px;
+    border: 0.4px solid #757172;
+    color: #1C2945;
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 16.24px;
+  }
+}
+.awards_card_container .cmp-container .teaser .cmp-teaser .cmp-teaser__picture {
+  max-width: 411px;
+  width: 100%;
+  height: 200px;
+}
+.awards_card_container .cmp-container .teaser .cmp-teaser .cmp-teaser__picture img {
+  max-width: 411px;
+  width: 100%;
+  height: 200px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 16px 16px 0px 0px;
+}
+
+.dropdown-component-wrapper .cmp-container {
+  margin-bottom: 88px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+@media (max-width: 767px) {
+  .dropdown-component-wrapper .cmp-container {
+    margin-bottom: 24px;
+    display: block;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: reverse;
+        -ms-flex-direction: column-reverse;
+            flex-direction: column-reverse;
+  }
+}
+.dropdown-component-wrapper .cmp-container .awards-dropdown {
+  max-width: 411px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .dropdown-component-wrapper .cmp-container .awards-dropdown {
+    max-width: unset;
+    width: 100%;
+  }
+}
+.dropdown-component-wrapper .cmp-container .awards-dropdown .dropdownComponent {
+  width: 100%;
+}
+.dropdown-component-wrapper .cmp-container .awards-dropdown .dropdownComponent .widthdrop {
+  width: 100%;
+}
+.dropdown-component-wrapper .cmp-container .dropdownComponent .years_dropdown_section {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: end;
+}
+.dropdown-component-wrapper .cmp-container .dropdownComponent .years_dropdown_section .year-dropdown {
+  max-width: 379px;
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+}
+.dropdown-component-wrapper .cmp-container .dropdownComponent .years_dropdown_section .year-dropdown:first-child {
+  display: none;
+}
+@media (max-width: 767px) {
+  .dropdown-component-wrapper .cmp-container .dropdownComponent .years_dropdown_section .year-dropdown {
+    max-width: 100%;
+  }
+}
+.dropdown-component-wrapper .cmp-container .dropdownComponent .years_dropdown_section .year-dropdown:first-child {
+  visibility: hidden;
+}
+@media (max-width: 767px) {
+  .dropdown-component-wrapper .cmp-container .dropdownComponent .years_dropdown_section .year-dropdown:first-child {
+    display: none;
+  }
+}
+.dropdown-component-wrapper .cmp-container .dropdownComponent .years_dropdown_section .year-dropdown .dropdown_container {
+  max-width: 379px;
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 10px 16px;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 8px;
+  border: 1px solid #dedcdd;
+  background: #fff;
+}
+@media (max-width: 767px) {
+  .dropdown-component-wrapper .cmp-container .dropdownComponent .years_dropdown_section .year-dropdown .dropdown_container {
+    max-width: unset;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+}
+.dropdown-component-wrapper .cmp-container .dropdownComponent .years_dropdown_section .year-dropdown .dropdown_container .dropdown_wrap p {
+  color: #221f20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.dropdown-component-wrapper .cmp-container .dropdownComponent .years_dropdown_section .year-dropdown .dropdown_container .dropdown-content {
+  top: 48px;
+  padding: 8px 0px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: #fff;
+}
+.dropdown-component-wrapper .cmp-container .dropdownComponent .years_dropdown_section .year-dropdown .dropdown_container .dropdown-content li {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 48px;
+  padding: 12px 16px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 12px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  color: #221f20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+}
+.dropdown-component-wrapper .cmp-container .dropdownComponent .years_dropdown_section .year-dropdown label {
+  color: #221f20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}

@@ -1,0 +1,97 @@
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/homepage/what-is-incometax/css/what-is-incometax.scss ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.what-is-incometax-main {
+  margin-bottom: 48px;
+}
+.what-is-incometax-main .cmp-container .what-is-incometax-sub {
+  max-width: 846px;
+  margin: auto;
+}
+.what-is-incometax-main .cmp-container .what-is-incometax-sub .cmp-container .title .cmp-title .cmp-title__text {
+  color: var(--brand-dark-blue-true-dark-blue, #19417A);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 3rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 55.68px;
+  margin-bottom: 16px;
+}
+@media (max-width: 767px) {
+  .what-is-incometax-main .cmp-container .what-is-incometax-sub .cmp-container .title .cmp-title .cmp-title__text {
+    font-size: 2rem;
+    min-width: 327px;
+    text-align: center;
+  }
+}
+.what-is-incometax-main .cmp-container .what-is-incometax-sub .cmp-container .text .cmp-text p {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 18.56px;
+  letter-spacing: -0.3px;
+  margin-bottom: 16px;
+}
+@media (max-width: 767px) {
+  .what-is-incometax-main .cmp-container .what-is-incometax-sub .cmp-container .text .cmp-text p {
+    text-align: center;
+  }
+}
+.what-is-incometax-main .cmp-container .what-is-incometax-sub .cmp-container .text .cmp-text p {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 18.56px;
+  letter-spacing: -0.3px;
+  margin-bottom: 48px;
+}
+@media (max-width: 767px) {
+  .what-is-incometax-main .cmp-container .what-is-incometax-sub .cmp-container .text .cmp-text p {
+    text-align: center;
+  }
+}
+.what-is-incometax-main .cmp-container .what-is-incometax-sub .cmp-container .text-img-wrapper .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+@media (max-width: 767px) {
+  .what-is-incometax-main .cmp-container .what-is-incometax-sub .cmp-container .text-img-wrapper .cmp-container {
+    display: block;
+  }
+}
+.what-is-incometax-main .cmp-container .what-is-incometax-sub .cmp-container .text-img-wrapper .cmp-container .text .cmp-text p {
+  color: #000;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 27.84px;
+  max-width: 411px;
+}
+@media (max-width: 767px) {
+  .what-is-incometax-main .cmp-container .what-is-incometax-sub .cmp-container .text-img-wrapper .cmp-container .text .cmp-text p {
+    font-size: 1.25rem;
+    max-width: 767px;
+    width: 100%;
+  }
+}
+.what-is-incometax-main .cmp-container .what-is-incometax-sub .cmp-container .text-img-wrapper .cmp-container .image {
+  margin: auto;
+  max-width: 411px;
+}
+@media (max-width: 767px) {
+  .what-is-incometax-main .cmp-container .what-is-incometax-sub .cmp-container .text-img-wrapper .cmp-container .image {
+    min-width: 327px;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .what-is-incometax-main .cmp-container .what-is-incometax-sub .cmp-container .img-incometax .cmp-image .cmp-image__image {
+    display: none;
+  }
+}

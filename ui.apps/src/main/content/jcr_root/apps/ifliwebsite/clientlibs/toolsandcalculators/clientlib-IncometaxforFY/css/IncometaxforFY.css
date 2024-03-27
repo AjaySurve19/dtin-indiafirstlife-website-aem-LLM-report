@@ -1,0 +1,246 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/tools-and-calculators/Income-tax-for-FY/css/Income-tax-for-FY.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.calculate-income-tax-for-fY-main-container > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 32px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+@media (max-width: 767px) {
+  .calculate-income-tax-for-fY-main-container > .cmp-container {
+    gap: 24px;
+  }
+}
+.calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text {
+  width: 100%;
+}
+.calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 16px 0px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 264px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+@media (max-width: 767px) {
+  .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text {
+    padding: 0;
+  }
+}
+.calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text p {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+}
+@media (max-width: 767px) {
+  .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text p {
+    font-size: 1.5rem;
+    line-height: 25.92px;
+  }
+}
+.calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-tables-text {
+  width: 100%;
+}
+.calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-tables-text .cmp-text {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+}
+.calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-tables-text .cmp-text table {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: self-start;
+      -ms-flex-align: self-start;
+          align-items: self-start;
+}
+.calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-tables-text .cmp-text thead {
+  width: 100%;
+}
+.calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-tables-text .cmp-text thead tr {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 24px 16px;
+  -ms-flex-pack: distribute;
+      justify-content: space-around;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 16px 16px 0px 0px;
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+}
+.calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-tables-text .cmp-text thead tr th {
+  width: 100%;
+  max-width: 410px;
+  color: #FFFFFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 24px;
+}
+@media (max-width: 767px) {
+  .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-tables-text .cmp-text thead tr th {
+    font-size: 1rem;
+    line-height: 18.56px;
+    letter-spacing: -0.2px;
+  }
+}
+.calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-tables-text .cmp-text tbody {
+  width: 100%;
+  border-radius: 0px 0px 16px 16px;
+  border-right: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  border-bottom: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  border-left: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  background: var(--Grays-White, #FFF);
+}
+.calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-tables-text .cmp-text tbody tr {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 24px 16px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-bottom: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+}
+@media (max-width: 767px) {
+  .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-tables-text .cmp-text tbody tr {
+    gap: 8px;
+  }
+}
+.calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-tables-text .cmp-text tbody tr td {
+  width: 100%;
+  max-width: 410px;
+  color: #221F20;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 24px;
+}
+@media (max-width: 767px) {
+  .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-tables-text .cmp-text tbody tr td {
+    font-size: 0.875rem;
+    line-height: 24px;
+  }
+}
+.calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-tables-text .cmp-text tbody tr td.active {
+  font-weight: 700;
+}
+.calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-tables-text .cmp-text tbody tr:last-child {
+  border-radius: 0px 0px 16px 16px;
+  border-bottom: 0;
+}
+.calculate-income-tax-for-fY-main-container .calculate-income-tax-for-fY-buttons-container {
+  width: 100%;
+}
+.calculate-income-tax-for-fY-main-container .calculate-income-tax-for-fY-buttons-container > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+@media (max-width: 767px) {
+  .calculate-income-tax-for-fY-main-container .calculate-income-tax-for-fY-buttons-container > .cmp-container {
+    width: 100%;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.calculate-income-tax-for-fY-main-container .calculate-income-tax-for-fY-buttons-container > .cmp-container .calculatefY-buttons {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+@media (max-width: 767px) {
+  .calculate-income-tax-for-fY-main-container .calculate-income-tax-for-fY-buttons-container > .cmp-container .calculatefY-buttons {
+    width: 100%;
+  }
+}
+.calculate-income-tax-for-fY-main-container .calculate-income-tax-for-fY-buttons-container > .cmp-container .calculatefY-buttons .cmp-button {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 48px;
+  padding: 0px 24px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 100px;
+  border: 0.4px solid var(--Grays-Gray-600, #757172);
+  background: transparent;
+}
+@media (max-width: 767px) {
+  .calculate-income-tax-for-fY-main-container .calculate-income-tax-for-fY-buttons-container > .cmp-container .calculatefY-buttons .cmp-button {
+    height: 40px;
+  }
+}
+.calculate-income-tax-for-fY-main-container .calculate-income-tax-for-fY-buttons-container > .cmp-container .calculatefY-buttons .cmp-button .cmp-button__text {
+  color: #1C2945;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+}
+@media (max-width: 767px) {
+  .calculate-income-tax-for-fY-main-container .calculate-income-tax-for-fY-buttons-container > .cmp-container .calculatefY-buttons .cmp-button .cmp-button__text {
+    font-size: 0.875rem;
+    line-height: 16.24px;
+  }
+}

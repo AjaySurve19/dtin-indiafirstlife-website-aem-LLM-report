@@ -1,0 +1,167 @@
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/blogdetailcomponents/customblogbanner/css/custom-blog-banner.scss ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.custom-blog-banner {
+  width: 100%;
+}
+.custom-blog-banner .sub-blog-section {
+  padding-bottom: 40px;
+  border-bottom: 1px solid #C8C6C7;
+}
+@media (max-width: 767px) {
+  .custom-blog-banner .sub-blog-section {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 24px;
+    padding-bottom: 24px;
+  }
+}
+.custom-blog-banner .sub-blog-section .banner-left-sec {
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .custom-blog-banner .sub-blog-section .banner-left-sec {
+    width: 100%;
+  }
+}
+.custom-blog-banner .sub-blog-section .banner-left-sec .banner-text {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 3.5rem;
+  font-weight: 500;
+  line-height: 64.96px;
+}
+@media (max-width: 767px) {
+  .custom-blog-banner .sub-blog-section .banner-left-sec .banner-text {
+    font-size: 1.75rem;
+    line-height: 30.24px;
+  }
+}
+.custom-blog-banner .sub-blog-section .banner-left-sec .options-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0px;
+}
+@media (max-width: 767px) {
+  .custom-blog-banner .sub-blog-section .banner-left-sec .options-container {
+    margin: 24px 0px;
+  }
+}
+.custom-blog-banner .sub-blog-section .banner-left-sec .options-container .banner-option {
+  width: auto;
+  padding: 4px 12px;
+  border-radius: 24px;
+  background: var(--Grays-Gray-50, #F4F3F4);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 8px;
+}
+.custom-blog-banner .sub-blog-section .banner-left-sec .options-container .banner-option .option-img {
+  width: 20px;
+  height: 20px;
+}
+.custom-blog-banner .sub-blog-section .banner-left-sec .options-container .banner-option .option-text {
+  color: #19417A;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.custom-blog-banner .sub-blog-section .banner-left-sec .btn-views-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 16px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.custom-blog-banner .sub-blog-section .banner-left-sec .btn-views-wrapper .share-link__wrapper .share-link__button {
+  cursor: pointer;
+}
+.custom-blog-banner .sub-blog-section .banner-left-sec .btn-views-wrapper .share-link__wrapper .share-link__popup {
+  z-index: 10;
+  cursor: pointer;
+}
+.custom-blog-banner .sub-blog-section .banner-left-sec .btn-views-wrapper .share-link__wrapper .share-link__popup .share-link__popup-links {
+  cursor: pointer;
+}
+.custom-blog-banner .sub-blog-section .banner-left-sec .btn-views-wrapper .list-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 5px;
+}
+@media (max-width: 767px) {
+  .custom-blog-banner .sub-blog-section .banner-left-sec .btn-views-wrapper .list-wrapper {
+    gap: 0px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+  }
+}
+.custom-blog-banner .sub-blog-section .banner-left-sec .btn-views-wrapper .list-wrapper .listofli {
+  color: #3B3939;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+}
+@media (max-width: 767px) {
+  .custom-blog-banner .sub-blog-section .banner-left-sec .btn-views-wrapper .list-wrapper .listofli {
+    line-height: 20px;
+    width: -webkit-max-content;
+    width: -moz-max-content;
+    width: max-content;
+  }
+}
+.custom-blog-banner .sub-blog-section .banner-right-sec {
+  max-width: 620px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .custom-blog-banner .sub-blog-section .banner-right-sec {
+    max-width: unset;
+    width: 100%;
+  }
+}
+.custom-blog-banner .sub-blog-section .banner-right-sec .banner-right-text {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+}
+@media (max-width: 767px) {
+  .custom-blog-banner .sub-blog-section .banner-right-sec .banner-right-text {
+    font-size: 0.875rem;
+    line-height: 20.72px;
+  }
+}
+
+.custom-image-with-picture {
+  margin: 40px 0px;
+}
+@media (max-width: 767px) {
+  .custom-image-with-picture {
+    margin: 24px 0px;
+  }
+}
+.custom-image-with-picture .cmp-image .cmp-image__picture img {
+  max-width: 1280px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .custom-image-with-picture .cmp-image .cmp-image__picture img {
+    margin-bottom: 24px;
+  }
+}

@@ -1,0 +1,182 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/aboutUs/whyChooseComponent/css/whyChooseComponent.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+*::after,
+*::before {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+html,
+body,
+div,
+span,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+abbr,
+address,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+samp,
+small,
+strong,
+sub,
+sup,
+var,
+b,
+i,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  background: transparent;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+body {
+  font-family: "Gotham Pro", sans-serif;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+input {
+  outline: 0;
+  border: 0;
+}
+
+body,
+html,
+button,
+input {
+  line-height: normal;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+html {
+  font-size: 1rem;
+}
+
+.why_choose_section .cmp-container .table_section .cmp-container {
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  padding: 24px 0px;
+  border-bottom: 1px solid #c8c6c7;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .why_choose_section .cmp-container .table_section .cmp-container {
+    margin: 0px;
+  }
+}
+.why_choose_section .cmp-container .table_section .cmp-container .left_container .cmp-container {
+  -webkit-box-align: unset;
+      -ms-flex-align: unset;
+          align-items: unset;
+  padding: 0;
+  border: unset;
+}
+.why_choose_section .cmp-container .table_section .cmp-container .right_container .cmp-container {
+  -webkit-box-align: unset;
+      -ms-flex-align: unset;
+          align-items: unset;
+  padding: 0;
+  border: unset;
+}
+.why_choose_section .cmp-container .table_section .cmp-container .right_container .cmp-container .para_text .cmp-text p {
+  color: #221f20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+}
+@media (max-width: 767px) {
+  .why_choose_section .cmp-container .table_section .cmp-container .right_container .cmp-container .para_text .cmp-text p {
+    color: #221f20;
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 20.72px;
+  }
+}
+.why_choose_section .cmp-container .table_section:first-child > .cmp-container {
+  padding-top: 0px;
+}
+.why_choose_section .cmp-container .table_section:last-child > .cmp-container {
+  padding-bottom: 0px;
+  border-bottom: none;
+}

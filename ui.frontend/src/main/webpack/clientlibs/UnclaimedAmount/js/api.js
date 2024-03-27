@@ -3,9 +3,10 @@ import { generateUnclaimAmountRequest } from './biz';
 /* Token unclaim Amount API Call Start */
 export function callTokenizationGetUnclaimAmountApi() {
     return new Promise(function (resolve, reject) {
-        let apiUrl = apiConfig.tokenizationGetUnclaimAmount;
-        var data = "grant_type=client_credentials&client_id=ff82fdc39d4a4a36a31683ab5f60aedf&client_secret=YWIyOWE3YjMtZGFjYS00MmM3LWIyM2MtYjA5NmVmZmZhZjhl";
-
+        let apiUrl = apiConfig.tokenbasedapi;
+        //var data = "grant_type=client_credentials&client_id=ff82fdc39d4a4a36a31683ab5f60aedf&client_secret=YWIyOWE3YjMtZGFjYS00MmM3LWIyM2MtYjA5NmVmZmZhZjhl";
+        var data = new FormData();
+        data.append("siteidentifier", "WebsiteToken");
         var xhr = new XMLHttpRequest();
 
         xhr.addEventListener("readystatechange", function () {
@@ -16,8 +17,8 @@ export function callTokenizationGetUnclaimAmountApi() {
         });
 
         xhr.open("POST", apiUrl);
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhr.setRequestHeader("Authorization", "Basic ZmY4MmZkYzM5ZDRhNGEzNmEzMTY4M2FiNWY2MGFlZGY6WVdJeU9XRTNZak10WkdGallTMDBNbU0zTFdJeU0yTXRZakE1Tm1WbVptWmhaamhs");
+        // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        // xhr.setRequestHeader("Authorization", "Basic ZmY4MmZkYzM5ZDRhNGEzNmEzMTY4M2FiNWY2MGFlZGY6WVdJeU9XRTNZak10WkdGallTMDBNbU0zTFdJeU0yTXRZakE1Tm1WbVptWmhaamhs");
         
         xhr.send(data);
     }).catch(function (error) {

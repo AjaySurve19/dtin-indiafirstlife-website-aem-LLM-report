@@ -1,0 +1,200 @@
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/blogdetailcomponents/plan-option-details/css/plan-option-details.scss ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.plan-option-main-container {
+  width: 100%;
+  background: #EDF4FD;
+  max-width: initial;
+}
+.plan-option-main-container > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+@media (max-width: 767px) {
+  .plan-option-main-container > .cmp-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 32px;
+    padding-top: 8px;
+  }
+}
+.plan-option-main-container > .cmp-container .plan-option-tab-container {
+  width: 100%;
+  max-width: 520px;
+}
+@media (max-width: 767px) {
+  .plan-option-main-container > .cmp-container .plan-option-tab-container {
+    max-width: initial;
+  }
+}
+.plan-option-main-container > .cmp-container .plan-option-tab-container > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .plan-option-main-container > .cmp-container .plan-option-tab-container > .cmp-container {
+    gap: 32px;
+  }
+}
+.plan-option-main-container > .cmp-container .plan-option-tab-container > .cmp-container .plans-details-page-taxt-heading {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+}
+@media (max-width: 767px) {
+  .plan-option-main-container > .cmp-container .plan-option-tab-container > .cmp-container .plans-details-page-taxt-heading {
+    font-size: 1.5rem;
+    line-height: 25.92px;
+  }
+}
+.plan-option-main-container > .cmp-container .plan-option-tab-container > .cmp-container .plans-details-page-tabs {
+  width: 100%;
+}
+.plan-option-main-container > .cmp-container .plan-option-tab-container > .cmp-container .plans-details-page-tabs > .cmp-tabs {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+@media (max-width: 767px) {
+  .plan-option-main-container > .cmp-container .plan-option-tab-container > .cmp-container .plans-details-page-tabs > .cmp-tabs {
+    gap: 16px;
+  }
+}
+.plan-option-main-container > .cmp-container .plan-option-tab-container > .cmp-container .plans-details-page-tabs > .cmp-tabs .cmp-tabs__tablist {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+}
+@media (max-width: 767px) {
+  .plan-option-main-container > .cmp-container .plan-option-tab-container > .cmp-container .plans-details-page-tabs > .cmp-tabs .cmp-tabs__tablist {
+    overflow-x: scroll;
+    width: 364px;
+  }
+}
+.plan-option-main-container > .cmp-container .plan-option-tab-container > .cmp-container .plans-details-page-tabs > .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 17px 24px 16px 24px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 8px 8px 1px 1px;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 18.56px;
+}
+.plan-option-main-container > .cmp-container .plan-option-tab-container > .cmp-container .plans-details-page-tabs > .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab--active {
+  border-radius: 8px 8px 1px 1px;
+  background: var(--Brand-orange-Orange-50, #FFEFE4);
+  border-bottom: 3px solid var(--Brand-orange-True-Orange, #F26E10);
+  font-weight: 500;
+}
+.plan-option-main-container > .cmp-container .plan-option-tab-container > .cmp-container .plans-details-page-tabs > .cmp-tabs .cmp-tabs__tabpanel .plan-tab1 .plans-details-page-taxt-tab1 {
+  width: 100%;
+}
+.plan-option-main-container > .cmp-container .plan-option-tab-container > .cmp-container .plans-details-page-tabs > .cmp-tabs .cmp-tabs__tabpanel .plan-tab1 .plans-details-page-taxt-tab1 .cmp-text p {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+  padding-bottom: 24px;
+}
+.plan-option-main-container > .cmp-container .plan-option-tab-container > .cmp-container .plans-details-page-tabs > .cmp-tabs .cmp-tabs__tabpanel .plan-tab1 .plans-details-page-taxt-tab1 .cmp-text ul {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.plan-option-main-container > .cmp-container .plan-option-tab-container > .cmp-container .plans-details-page-tabs > .cmp-tabs .cmp-tabs__tabpanel .plan-tab1 .plans-details-page-taxt-tab1 .cmp-text ul li {
+  position: relative;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 20.72px;
+  padding-left: 36px;
+}
+.plan-option-main-container > .cmp-container .plan-option-tab-container > .cmp-container .plans-details-page-tabs > .cmp-tabs .cmp-tabs__tabpanel .plan-tab1 .plans-details-page-taxt-tab1 .cmp-text ul li:before {
+  position: absolute;
+  content: "";
+  background: url("/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg");
+  width: 20px;
+  height: 20px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  left: 0px;
+  top: 1px;
+}
+.plan-option-main-container > .cmp-container .plan-option-image-wtag {
+  width: 100%;
+  max-width: 715px;
+  margin: 0;
+}
+@media (max-width: 767px) {
+  .plan-option-main-container > .cmp-container .plan-option-image-wtag {
+    max-width: inherit;
+  }
+}
+.plan-option-main-container > .cmp-container .plan-option-image-wtag .cmp-image .cmp-image__picture img {
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .plan-option-main-container > .cmp-container .plan-option-image-wtag .cmp-image .cmp-image__picture img {
+    margin: 0;
+  }
+}

@@ -1,0 +1,132 @@
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/bmicalculater/bmichart/css/bmichart.scss ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.bmichart-section .cmp-container .bmi-title .cmp-text h3 {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+  margin-bottom: 24px;
+}
+@media (max-width: 767px) {
+  .bmichart-section .cmp-container .bmi-title .cmp-text h3 {
+    font-size: 1.5rem;
+    line-height: 25.92px;
+  }
+}
+.bmichart-section .cmp-container .bmi-description .cmp-text p {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+  margin-bottom: 48px;
+}
+@media (max-width: 767px) {
+  .bmichart-section .cmp-container .bmi-description .cmp-text p {
+    display: none;
+  }
+}
+.bmichart-section .cmp-container .bmi-para .cmp-text p {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+}
+@media (max-width: 767px) {
+  .bmichart-section .cmp-container .bmi-para .cmp-text p {
+    font-size: 0.875rem;
+    line-height: 20.72px;
+  }
+}
+.bmichart-section .cmp-container .bmi-para .cmp-text p .spancontent {
+  font-weight: 500;
+}
+.bmichart-section .cmp-container .bmi-table {
+  max-width: 1280px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .bmichart-section .cmp-container .bmi-table {
+    max-width: unset;
+    overflow-x: scroll;
+    margin-right: -16px;
+  }
+}
+.bmichart-section .cmp-container .bmi-table .cmp-text {
+  margin-top: 32px;
+  width: 100%;
+  margin-bottom: 48px;
+}
+.bmichart-section .cmp-container .bmi-table .cmp-text table {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+}
+.bmichart-section .cmp-container .bmi-table .cmp-text table tbody tr th {
+  width: 16.7%;
+  height: 50px;
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+  background: #ffffff;
+  padding: 12px 16px;
+  text-align: left;
+}
+.bmichart-section .cmp-container .bmi-table .cmp-text table tbody tr td {
+  padding: 12px 16px;
+  width: 16.7%;
+  height: 50px;
+}
+.bmichart-section .cmp-container .bmi-table .cmp-text table tbody tr td:nth-child(2) {
+  background-color: #003E61;
+  color: white;
+}
+.bmichart-section .cmp-container .bmi-table .cmp-text table tbody tr td:nth-child(3) {
+  background-color: #44AC53;
+  color: white;
+}
+.bmichart-section .cmp-container .bmi-table .cmp-text table tbody tr td:nth-child(4) {
+  background-color: #FFB952;
+  color: white;
+}
+.bmichart-section .cmp-container .bmi-table .cmp-text table tbody tr td:nth-child(5) {
+  background-color: #F26E10;
+  color: white;
+}
+.bmichart-section .cmp-container .bmi-table .cmp-text table tbody tr td:nth-child(6) {
+  background-color: #DA3832;
+  color: white;
+}
+@media (max-width: 767px) {
+  .bmichart-section .cmp-container .bmiimage {
+    margin-right: -16px;
+    margin-bottom: 32px;
+  }
+}
+.bmichart-section .cmp-container .bmiimage .cmp-image {
+  margin-top: 48px;
+}
+@media (max-width: 767px) {
+  .bmichart-section .cmp-container .bmiimage .cmp-image {
+    margin-top: 32px;
+    overflow: auto;
+  }
+}
+.bmichart-section .cmp-container .bmiimage .cmp-image .cmp-image__image {
+  max-width: 1280px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .bmichart-section .cmp-container .bmiimage .cmp-image .cmp-image__image {
+    max-width: unset;
+    width: 1280px;
+    margin-bottom: 32px;
+  }
+}
