@@ -20,7 +20,7 @@ export function callTokenizationApiLeadCreation(bookCallData) {
 
     xhr.open("POST", apiUrl);
     //xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
-    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+   // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
 
     xhr.send(data);
 }
