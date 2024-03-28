@@ -2,7 +2,21 @@
 export function generateSurrenderFormRequest() {
 
     let surrenderFormRequest = {};
-    let productName = $('#productName').find('.selectedText').text().trim();
+
+    // Assuming your list is wrapped in a <ul> element with the class "list-container"
+    var listItems = $('#productName').find('li');
+
+    var dropdownObj = {};
+
+    listItems.each(function () {
+        var text = $(this).text().toLowerCase().trim();
+        dropdownObj[text] = $(this).attr('data-value');
+    });
+
+    // console.log(dropdownObj);
+
+
+    let productName = dropdownObj[$('#productName').find('.selectedText').text().toLowerCase().trim()];
     let dobVal = convertDateFormat($('#dobInput').find('input').val());
 
     let assignYear = assignYearsToVariables($('#fincialYear').find('.selectedText').text().trim().split('-')[0].trim(), $('#fincialYear').find('.selectedText').text().trim().split('-')[1].trim());
