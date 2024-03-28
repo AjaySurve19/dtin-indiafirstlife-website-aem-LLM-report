@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
     jcr:primaryType="nt:unstructured"
     jcr:title="Properties"
     sling:resourceType="cq/gui/components/authoring/dialog">
@@ -15,22 +16,91 @@
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Enter Title"
-                        name="./title"/>
+                        name="./title" />
                     <inputplaceholder
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Enter Input Placeholder Text"
-                        name="./inputplaceholder"/>
-                         <inputdatavalidation
+                        name="./inputplaceholder" />
+                    <inputdatavalidation
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Enter Email Validation"
-                        name="./emailvalidation"/>
+                        name="./emailvalidation" />
                     <buttontext
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Enter Button Text"
-                        name="./buttontext"/>
+                        name="./buttontext" />
+
+                    <!-- or blog quote cmp  -->
+                    <blogquoteimg
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                        fieldLabel="Add image for blog quote card"
+                        name="./blogquoteimg" />
+
+                    <blogquotetitle
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Enter Blog Quote Card Title"
+                        name="./blogquotetitle" />
+
+                        <checkblogquote
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        fieldLabel="select blog quote"
+                        value="{Boolean}true"
+                        text="Select if  needs to be active"
+                        name="./checkblogquote" />
+                        
+                        
+
+
+                    <blogquotemultifield
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Blog Quote Multifield "
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true">
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            name="./blogquotefield">
+                            <items jcr:primaryType="nt:unstructured">
+                                <column
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <quoteicon
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                            fieldLabel="Add  icon"
+                                            name="./quoteicon" />
+                                        <quotetext
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Add text for quote"
+                                            name="./quotetext" />
+
+
+                                    </items>
+                                </column>
+                            </items>
+                        </field>
+                    </blogquotemultifield>
+
+                    <getquotebtn
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                    fieldLabel="Add text for button"
+                    name="./getquotebtn" />
+
+                    <getquotebtnlink
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                    fieldLabel="Add link for btn"
+                    name="./getquotebtnlink" />
+
                 </items>
             </column>
         </items>

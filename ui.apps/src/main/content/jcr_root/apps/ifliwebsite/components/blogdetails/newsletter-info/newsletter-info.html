@@ -1,4 +1,4 @@
-<div class="newsletter-info newsletter-head">
+<!-- <div class="newsletter-info newsletter-head">
     <p class="newsinfo-title">
        ${properties.title}
     </p>
@@ -16,4 +16,46 @@
     </div>
     <span class="validatespan"></span>
 
+</div> -->
+
+
+<div class="blog-detail-quote">
+    <img src="${properties.blogquoteimg ? properties.blogquoteimg :'/content/dam/ifliwebsite/blogs-assest/blogquote.png'}" alt="" class="blogquote-img">
+    <p class="blogquote-title">${properties.blogquotetitle ? properties.blogquotetitle : 'Ensure that your family is taken care of in your absence.'} </p> 
+
+    <div class="quote-container">
+        <sly data-sly-test="${properties.checkblogquote=='false'}">
+        <sly data-sly-list.variable="${resource.listChildren}">
+            <sly data-sly-test="${variable.name == 'blogquotefield'}">
+                <sly data-sly-list.variableone="${variable.children}">
+                    <div class="quote-wrapper">
+                        <img src="${variableone.quoteicon}" alt="" class="quote-icon">
+                        <p class="quote-text">${variableone.quotetext}</p>
+                    </div>
+                    
+                </sly>
+            </sly>
+        </sly>
+        </sly>
+        <sly data-sly-test="${!properties.checkblogquote}">
+        <div class="quote-wrapper">
+            <img src="/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg" alt="" class="quote-icon">
+            <p class="quote-text">IndiaFirst Life Insurance guarantees 100% Genuine claim settlement</p>
+        </div>
+        <div class="quote-wrapper">
+            <img src="/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg" alt="" class="quote-icon">
+            <p class="quote-text">Term Insurance by IndiaFirst Life gives flexible options to choose plans according to your needs</p>
+        </div>
+        <div class="quote-wrapper">
+            <img src="/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg" alt="" class="quote-icon">
+            <p class="quote-text">You can choose from various premium paying terms also choose the payout options according to your choice</p>
+        </div>
+        <div class="quote-wrapper">
+            <img src="/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg" alt="" class="quote-icon">
+            <p class="quote-text">Cover 20 critical illnesses</p>
+        </div>
+        </sly>
+    </div>
+
+    <a href="${properties.getquotebtnlink ? properties.getquotebtnlink : ''}" class="get-quote-btn">${properties.getquotebtn ? properties.getquotebtn : 'Get Quote' } </a>
 </div>
