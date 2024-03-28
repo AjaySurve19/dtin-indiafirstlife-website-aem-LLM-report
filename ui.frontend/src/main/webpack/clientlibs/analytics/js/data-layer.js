@@ -1437,3 +1437,17 @@ export function fwccalculatorctaClick(ctaText,dob,componentName,productId){
         }
     })
 }
+
+//when user click on news letter subscription
+export function newsletterSubscription(ctaTitle,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"newsletterSubscription",
+        "data":{
+            "ctaTitle":ctaTitle,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
