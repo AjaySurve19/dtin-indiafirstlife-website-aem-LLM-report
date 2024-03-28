@@ -7,7 +7,6 @@
  * If you are looking for production-ready output files, see mode: "production" (https://webpack.js.org/configuration/mode/).
  */
 /******/ (function() { // webpackBootstrap
-/******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
 /***/ "./src/main/webpack/clientlibs/product/details/key-features/css/key-features.scss":
@@ -16,6 +15,7 @@
   \****************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 eval("__webpack_require__.r(__webpack_exports__);\n// extracted by mini-css-extract-plugin\n\n\n//# sourceURL=webpack://aem-maven-archetype/./src/main/webpack/clientlibs/product/details/key-features/css/key-features.scss?");
 
 /***/ }),
@@ -26,7 +26,18 @@ eval("__webpack_require__.r(__webpack_exports__);\n// extracted by mini-css-extr
   \**************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var D_IFL_workspace_ifl_website_ui_frontend_src_main_webpack_clientlibs_product_details_key_features_css_key_features_scss__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./src/main/webpack/clientlibs/product/details/key-features/css/key-features.scss */ \"./src/main/webpack/clientlibs/product/details/key-features/css/key-features.scss\");\n\r\n\n\n//# sourceURL=webpack://aem-maven-archetype/./src/main/webpack/clientlibs/product/details/key-features/main.ts?");
+"use strict";
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var D_IFL_Website_Workspace_ifl_website_ui_frontend_src_main_webpack_clientlibs_product_details_key_features_css_key_features_scss__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./src/main/webpack/clientlibs/product/details/key-features/css/key-features.scss */ \"./src/main/webpack/clientlibs/product/details/key-features/css/key-features.scss\");\n/* harmony import */ var D_IFL_Website_Workspace_ifl_website_ui_frontend_src_main_webpack_clientlibs_product_details_key_features_js_key_features_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./src/main/webpack/clientlibs/product/details/key-features/js/key-features.js */ \"./src/main/webpack/clientlibs/product/details/key-features/js/key-features.js\");\n/* harmony import */ var D_IFL_Website_Workspace_ifl_website_ui_frontend_src_main_webpack_clientlibs_product_details_key_features_js_key_features_js__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(D_IFL_Website_Workspace_ifl_website_ui_frontend_src_main_webpack_clientlibs_product_details_key_features_js_key_features_js__WEBPACK_IMPORTED_MODULE_1__);\n\r\n\r\n\n\n//# sourceURL=webpack://aem-maven-archetype/./src/main/webpack/clientlibs/product/details/key-features/main.ts?");
+
+/***/ }),
+
+/***/ "./src/main/webpack/clientlibs/product/details/key-features/js/key-features.js":
+/*!*************************************************************************************!*\
+  !*** ./src/main/webpack/clientlibs/product/details/key-features/js/key-features.js ***!
+  \*************************************************************************************/
+/***/ (function() {
+
+eval("function keyfeatureslight() { \r\n    $('.how-to-buybg-light .how-to-buy-main .cmp-container').slick({\r\n        slidesToShow: 4,\r\n        slidesToScroll: 1,\r\n        infinite: false,\r\n        dots: false,\r\n        arrows: true,\r\n        responsive: [\r\n            {\r\n                breakpoint: 1024,\r\n                settings: {\r\n                    slidesToShow: 3,\r\n                    slidesToScroll: 1,\r\n                }\r\n                \r\n            },\r\n            {\r\n                breakpoint: 768,\r\n                settings: {\r\n                    slidesToShow: 1.14,\r\n                    arrows: false,\r\n                    dots:true,\r\n                    slidesToScroll: 1\r\n                }\r\n            }]\r\n    });\r\n}\r\nfunction darkcolor() {\r\n    $('.how-to-buybg .how-to-buy-main .cmp-container').slick({\r\n        slidesToShow: 4,\r\n        slidesToScroll: 1,\r\n        infinite: false,\r\n        dots: false,\r\n        arrows: true,\r\n        responsive: [\r\n            {\r\n                breakpoint: 1024,\r\n                settings: {\r\n                    slidesToShow: 3,\r\n                    slidesToScroll: 1,\r\n                }\r\n                \r\n            },\r\n            {\r\n                breakpoint: 768,\r\n                settings: {\r\n                    slidesToShow: 1.14,\r\n                    arrows: false,\r\n                    dots:true,\r\n                    slidesToScroll: 1\r\n                }\r\n            }]\r\n    });\r\n}\r\nif (window.matchMedia(\"(max-width: 767px)\").matches) {\r\n    keyfeatureslight();\r\n    darkcolor();\r\n} else { \r\n    if (document.querySelectorAll(\".how-to-buybg-light .how-to-buy-main .cmp-container .cmp-teaser\").length > 4) { \r\n        keyfeatureslight();\r\n    }\r\n    if (document.querySelectorAll(\".how-to-buybg .how-to-buy-main .cmp-container .cmp-teaser\").length > 4) { \r\n        darkcolor();\r\n    }\r\n}\n\n//# sourceURL=webpack://aem-maven-archetype/./src/main/webpack/clientlibs/product/details/key-features/js/key-features.js?");
 
 /***/ })
 
@@ -57,6 +68,35 @@ eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var D_IF
 /******/ 	}
 /******/ 	
 /************************************************************************/
+/******/ 	/* webpack/runtime/compat get default export */
+/******/ 	!function() {
+/******/ 		// getDefaultExport function for compatibility with non-harmony modules
+/******/ 		__webpack_require__.n = function(module) {
+/******/ 			var getter = module && module.__esModule ?
+/******/ 				function() { return module['default']; } :
+/******/ 				function() { return module; };
+/******/ 			__webpack_require__.d(getter, { a: getter });
+/******/ 			return getter;
+/******/ 		};
+/******/ 	}();
+/******/ 	
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	!function() {
+/******/ 		// define getter functions for harmony exports
+/******/ 		__webpack_require__.d = function(exports, definition) {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 				}
+/******/ 			}
+/******/ 		};
+/******/ 	}();
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	!function() {
+/******/ 		__webpack_require__.o = function(obj, prop) { return Object.prototype.hasOwnProperty.call(obj, prop); }
+/******/ 	}();
+/******/ 	
 /******/ 	/* webpack/runtime/make namespace object */
 /******/ 	!function() {
 /******/ 		// define __esModule on exports

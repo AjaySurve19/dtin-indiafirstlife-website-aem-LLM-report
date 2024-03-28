@@ -1,0 +1,205 @@
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/customer-services/sms-services/css/sms-services.scss ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.sms-services-container > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+}
+.sms-services-container > .cmp-container .sms-service-heading {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 0 0 28px 0px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 32px;
+  background: var(--Grays-White, #FFF);
+}
+.sms-services-container > .cmp-container .sms-service-heading p {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 46.4px;
+}
+@media (max-width: 767px) {
+  .sms-services-container > .cmp-container .sms-service-heading p {
+    font-size: 1.5rem;
+    line-height: 26px;
+  }
+}
+.sms-services-container > .cmp-container .sms-service-tabs {
+  width: 100%;
+}
+.sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs {
+  width: 100%;
+}
+.sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .cmp-tabs__tablist {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 8px 0px;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  background: var(--Grays-White, #FFF);
+}
+@media (max-width: 767px) {
+  .sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .cmp-tabs__tablist {
+    overflow-x: scroll;
+    -ms-flex-wrap: nowrap;
+        flex-wrap: nowrap;
+    margin-right: -16px;
+    margin-left: -16px;
+    padding-left: 16px;
+  }
+}
+.sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .cmp-tabs__tablist::-webkit-scrollbar {
+  display: none;
+}
+.sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 17px 24px 16px 24px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 8px 8px 1px 1px;
+  background: var(--Grays-White, #FFF);
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 18.56px;
+}
+@media (max-width: 767px) {
+  .sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab {
+    padding: 20px 16px;
+    -webkit-box-flex: 0;
+        -ms-flex: none;
+            flex: none;
+  }
+}
+.sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab--active {
+  background: var(--Brand-orange-Orange-50, #FFEFE4);
+  border-bottom: 3px solid #F26E10;
+  font-weight: 700;
+}
+.sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .cmp-tabs__tabpanel .faq-component .cmp-tabs__tab {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 23.2px;
+  border-radius: unset;
+  /* 23.2px */
+}
+@media (max-width: 767px) {
+  .sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .cmp-tabs__tabpanel .faq-component .cmp-tabs__tab {
+    border-radius: 45px;
+    border: 0.5px solid #A1CBF1;
+    background: #F1F3FC;
+    padding: 12px 16px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 16.24px;
+    color: #00517F;
+  }
+}
+.sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .cmp-tabs__tabpanel .faq-component .cmp-tabs__tab--active {
+  background: unset;
+  border-bottom: unset;
+}
+@media (max-width: 767px) {
+  .sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .cmp-tabs__tabpanel .faq-component .cmp-tabs__tab--active {
+    border-radius: 45px;
+    background: #324A7C;
+    color: #EDF4FD;
+    /* 16.24px */
+    letter-spacing: -0.2px;
+  }
+}
+.sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .sms-fund-value .sms-fund-value-teaser {
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+@media (max-width: 767px) {
+  .sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .sms-fund-value .sms-fund-value-teaser {
+    margin-top: 22px;
+    margin-bottom: 24px;
+  }
+}
+.sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .sms-fund-value .sms-fund-value-teaser .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 40px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+@media (max-width: 767px) {
+  .sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .sms-fund-value .sms-fund-value-teaser .cmp-teaser {
+    gap: 25px;
+  }
+}
+.sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .sms-fund-value .sms-fund-value-teaser .cmp-teaser .cmp-teaser__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .sms-fund-value .sms-fund-value-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+}
+@media (max-width: 767px) {
+  .sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .sms-fund-value .sms-fund-value-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+    font-size: 1.5rem;
+    line-height: 26px;
+  }
+}
+.sms-services-container > .cmp-container .sms-service-tabs > .cmp-tabs .sms-fund-value .sms-fund-value-teaser .cmp-teaser .cmp-teaser__picture img {
+  width: 100%;
+}

@@ -1,0 +1,240 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/aboutUs/downloadPeriodTabs/css/downloadPeriodTabs.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+*::after,
+*::before {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+html,
+body,
+div,
+span,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+abbr,
+address,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+samp,
+small,
+strong,
+sub,
+sup,
+var,
+b,
+i,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  background: transparent;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+body {
+  font-family: "Gotham Pro", sans-serif;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+input {
+  outline: 0;
+  border: 0;
+}
+
+body,
+html,
+button,
+input {
+  line-height: normal;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+html {
+  font-size: 1rem;
+}
+
+.tabs.download_period-tabs .cmp-tabs .cmp-tabs__tablist {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 24px 0px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 24px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+  border-bottom: 2px solid #f26522;
+}
+.tabs.download_period-tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 8px 0px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  background: none;
+  color: #3B3939;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  border: none;
+}
+.tabs.download_period-tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab.cmp-tabs__tab--active {
+  color: #f26522;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  background: none;
+}
+
+.download_section_bg .boards_memeber_container .cmp-container {
+  background: #fff;
+}
+.download_section_bg .cmp-container {
+  background: #EDF4FD;
+}
+@media (max-width: 767px) {
+  .download_section_bg .cmp-container .tabs .cmp-tabs {
+    row-gap: 24px;
+  }
+}
+.download_section_bg .cmp-container .tabs .cmp-tabs .cmp-tabs__tablist {
+  background: none;
+}
+@media (max-width: 1024px) {
+  .download_section_bg .cmp-container .tabs .cmp-tabs .cmp-tabs__tablist {
+    padding: 24px 24px;
+  }
+}
+@media (max-width: 767px) {
+  .download_section_bg .cmp-container .tabs .cmp-tabs .cmp-tabs__tablist {
+    padding: 24px 16px 0px 16px;
+  }
+}
+.download_section_bg .cmp-container .tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab {
+  display: block;
+  padding: 4px 0px 2px 0px;
+  background: none;
+  border-radius: 0;
+  color: #3B3939;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 18.56px;
+}
+@media (max-width: 767px) {
+  .download_section_bg .cmp-container .tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab {
+    font-size: 0.875rem;
+    line-height: 16.24px;
+  }
+}
+.download_section_bg .cmp-container .tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab.cmp-tabs__tab--active {
+  display: block;
+  padding: 4px 0px 2px 0px;
+  border-bottom: 2px solid #19417A;
+  background: none;
+  border-radius: 0;
+  color: #19417A;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+}
+@media (max-width: 767px) {
+  .download_section_bg .cmp-container .tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab.cmp-tabs__tab--active {
+    font-size: 0.875rem;
+    line-height: 16.24px;
+  }
+}
+.download_section_bg .cmp-container .tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab.cmp-tabs__tab--active::before {
+  display: none;
+}

@@ -1,0 +1,3 @@
+#base=js
+
+sharelink.js

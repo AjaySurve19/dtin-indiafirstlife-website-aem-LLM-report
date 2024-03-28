@@ -1,0 +1,72 @@
+package com.ifli.website.core.servlets;
+
+import com.google.gson.JsonObject;
+import com.ifli.website.core.services.IFLTokenconfigService;
+
+
+import com.ifli.website.core.services.IflWebsiteConfigService;
+import com.ifli.website.core.services.TokenApiService;
+import org.apache.sling.api.SlingHttpServletRequest;
+import org.apache.sling.api.SlingHttpServletResponse;
+import org.apache.sling.api.servlets.HttpConstants;
+import org.apache.sling.api.servlets.SlingAllMethodsServlet;
+import org.apache.sling.models.annotations.injectorspecific.OSGiService;
+import org.osgi.framework.Constants;
+import org.osgi.service.component.annotations.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import javax.servlet.Servlet;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
+
+@Component(service = Servlet.class,property = {
+		Constants.SERVICE_DESCRIPTION+"= OSGI Factory Config",
+		"sling.servlet.methods=" + HttpConstants.METHOD_GET,
+		"sling.servlet.methods=" + HttpConstants.METHOD_POST,
+		"sling.servlet.resourceTypes=" + "/apps/ifli/osgiconfig",
+		"sling.servlet.extension=json"
+})
+public class OSGIFactoryTokenConfigServlet extends SlingAllMethodsServlet {
+
+	private static final long serialVersionUID = 1L;
+
+	@Reference
+	IFLTokenconfigService iflWebsiteConfigService;
+
+	@Reference
+	TokenApiService tokenApiService;
+
+	private Logger log = LoggerFactory.getLogger(this.getClass());
+
+	@Override
+	protected void doPost(SlingHttpServletRequest request, SlingHttpServletResponse response) {
+		response.setContentType("application/json");
+		String jsonData = request.getParameter("siteidentifier");
+		try {
+			IFLTokenconfigService iflTokenconfigService = findConfigBySiteIdentifier(iflWebsiteConfigService.getAllConfigs(), jsonData);
+			String apiEndpoint = iflTokenconfigService.apiEndpoint();
+			String apiKey = iflTokenconfigService.apiKey();
+			JsonObject jsonObject=tokenApiService.apitoken(iflTokenconfigService.siteNameIdentifier(),apiEndpoint,apiKey,iflTokenconfigService.clientID(),iflTokenconfigService.clientSecret(),iflTokenconfigService.authtype(),iflTokenconfigService.granttype(),iflTokenconfigService.authorization());
+			response.getWriter().println(jsonObject);
+
+		} catch (IOException e) {
+			log.error("IOException");
+		}
+
+
+	}
+	private IFLTokenconfigService findConfigBySiteIdentifier(List<IFLTokenconfigService> configs, String siteIdentifier) {
+		for (IFLTokenconfigService config : configs) {
+			if(Objects.nonNull(config.siteNameIdentifier())){
+			if (config.siteNameIdentifier().equals(siteIdentifier)) {
+				return config;
+			}}
+		}
+		return null; // Configuration not found
+	}
+}

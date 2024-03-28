@@ -1,0 +1,393 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/UnclaimedAmountPolicy/css/unclaimed-amount-policy.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.unclaimed-amount-policy-container > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 16px 0px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 8px;
+  background: var(--Grays-White, #FFF);
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-amount-policy {
+  width: 100%;
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-heading {
+  width: 100%;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #DEDCDD;
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-heading .cmp-teaser__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-heading .cmp-teaser__content .cmp-teaser__pretitle {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 25.92px;
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-heading .cmp-teaser__content .cmp-teaser__title {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+@media (max-width: 767px) {
+  .unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-heading .cmp-teaser__content .cmp-teaser__title {
+    line-height: 20.72px;
+  }
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-heading .cmp-teaser__image {
+  display: none;
+}
+.unclaimed-amount-policy-container > .cmp-container .policy-cont-custm {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 8px;
+  background: var(--Grays-White, #FFF);
+}
+.unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .unclaimed-amunt-policy {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .unclaimed-amunt-policy .policy-tittle {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .unclaimed-amunt-policy .policy-text {
+  color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 30.24px;
+}
+.unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .policy-details {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+@media (max-width: 767px) {
+  .unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .policy-details {
+    padding: 16px;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 16px;
+    border-radius: 16px;
+    background: var(--Grays-Gray-50, #F4F3F4);
+  }
+}
+.unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .policy-details .policy-details-app {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 24px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 24px;
+  background: var(--Grays-Gray-50, #F4F3F4);
+  min-height: 116px;
+}
+@media (max-width: 767px) {
+  .unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .policy-details .policy-details-app {
+    padding: 0;
+    min-height: initial;
+  }
+}
+.unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .policy-details .policy-details-app .policy-cust-name {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+@media (max-width: 767px) {
+  .unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .policy-details .policy-details-app .policy-cust-name {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+    gap: 8px;
+  }
+}
+.unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .policy-details .policy-details-app .policy-cust-name h6 {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+}
+.unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .policy-details .policy-details-app .policy-cust-name p {
+  color: #221F20;
+  text-align: right;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  letter-spacing: -0.2px;
+}
+@media (max-width: 767px) {
+  .unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .policy-details .policy-details-app .policy-cust-name p {
+    font-size: 14px;
+    line-height: 16.24px;
+  }
+}
+.unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .policy-details .policy-details-adds {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--Grays-Gray-50, #F4F3F4);
+}
+@media (max-width: 767px) {
+  .unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .policy-details .policy-details-adds {
+    padding: 0;
+  }
+}
+.unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .policy-details .policy-details-adds h5 {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+}
+.unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .policy-details .policy-details-adds p {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  letter-spacing: -0.2px;
+}
+@media (max-width: 767px) {
+  .unclaimed-amount-policy-container > .cmp-container .policy-cont-custm .policy-details .policy-details-adds p {
+    font-size: 0.875rem;
+    line-height: 20.44px;
+  }
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-desc {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 24px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 24px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 8px;
+  background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-desc .cmp-text {
+  display: grid;
+  grid-template-columns: 100%;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  align-self: stretch;
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-desc .cmp-text .headtext {
+  margin-bottom: 16px;
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-desc .cmp-text p {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 18.56px;
+  letter-spacing: -0.2px;
+}
+@media (max-width: 767px) {
+  .unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-desc .cmp-text p {
+    font-size: 0.875rem;
+    line-height: 16.24px;
+  }
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-desc .cmp-text p a {
+  color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  line-height: 18.56px;
+  -webkit-text-decoration-line: underline;
+          text-decoration-line: underline;
+}
+@media (max-width: 767px) {
+  .unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-desc .cmp-text p a {
+    font-size: 0.875rem;
+    line-height: 16.24px;
+  }
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-desc .cmp-text ol {
+  padding-left: 16px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+  margin-bottom: 16px;
+}
+@media (max-width: 767px) {
+  .unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-desc .cmp-text ol {
+    margin-bottom: 8px;
+  }
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-desc .cmp-text ol li::marker {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-desc .cmp-text ol li {
+  list-style: decimal;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-desc .cmp-text .addtxt {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+  letter-spacing: -0.2px;
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-desc .cmp-text h5 {
+  grid-column: 1;
+  grid-row: 3;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.unclaimed-amount-policy-container > .cmp-container .unclaimed-policy-teaser-desc .cmp-teaser__image {
+  display: none;
+}

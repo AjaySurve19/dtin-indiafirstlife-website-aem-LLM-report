@@ -23,6 +23,62 @@
                                 jcr:primaryType="nt:unstructured"
                                 sling:resourceType="granite/ui/components/coral/foundation/container">
                                 <items jcr:primaryType="nt:unstructured">
+                                    <rootpath
+                                        jcr:primaryType="nt:unstructured"
+                                        jcr:title="Href Lang"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <rootpath
+                                                cq:lastReplicated="{Date}2021-10-14T10:51:38.579Z"
+                                                cq:lastReplicatedBy="tekno"
+                                                cq:lastReplicationAction="Activate"
+                                                jcr:mixinTypes="[cq:ReplicationStatus]"
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/foundation/form/pathbrowser"
+                                                fieldLabel="Root Page Path"
+                                                name="./rootpath"
+                                                rootPath="/content/ifliwebsite"/>
+                                            <langcode
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                                fieldDescription="Language Code"
+                                                fieldLabel="Language Code"
+                                                name="./langcode"
+                                                ordered="{Boolean}true"
+                                                wrapperClass="foundation-toggleable">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <default
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="\0"
+                                                        value="\0"/>
+                                                    <en
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="en"
+                                                        value="en-in"/>
+                                                    <hi
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="hi"
+                                                        value="hi-in"/>
+                                                    <gu
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="gu"
+                                                        value="gu-in"/>
+                                                    <bn
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="bn"
+                                                        value="bn-in"/>
+                                                    <mr
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="mr"
+                                                        value="mr-in"/>
+                                                    <ta
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="ta"
+                                                        value="ta-in"/>
+                                                </items>
+                                            </langcode>
+                                        </items>
+                                    </rootpath>
                                     <errorpages
                                         jcr:primaryType="nt:unstructured"
                                         jcr:title="Error Pages"

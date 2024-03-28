@@ -1,0 +1,381 @@
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/trackapplication/applicationprogress/css/applicationprogress.scss ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.application-none {
+  display: none;
+}
+.application-none .application-main-section {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 17;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+}
+@media (max-width: 767px) {
+  .application-none .application-main-section {
+    top: unset;
+    bottom: 0;
+  }
+}
+.application-none .application-main-section .application-progress {
+  max-width: 845px;
+  width: 100%;
+  border-radius: 8px;
+  background: white;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 767px) {
+  .application-none .application-main-section .application-progress {
+    border-radius: 24px 24px 0px 0px;
+    position: absolute;
+    bottom: 0px;
+  }
+}
+.application-none .application-main-section .header-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  border-bottom: 1px solid var(--Grays-Gray-100, #DEDCDD);
+  padding: 19px 24px;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+  gap: 91px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .application-none .application-main-section .header-wrapper {
+    padding: 24px;
+    display: none;
+  }
+}
+.application-none .application-main-section .header-wrapper .application-header {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 25.92px;
+}
+.application-none .application-main-section .header-wrapper .cross-img {
+  height: 24px;
+  width: 24px;
+  cursor: pointer;
+}
+.application-none .application-main-section .subtitle-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+.application-none .application-main-section .subtitle-wrapper .application-subtitle {
+  color: var(--IFL-Dark-blue, #00427E);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+  padding: 24px 0px;
+  margin: auto;
+}
+@media (max-width: 767px) {
+  .application-none .application-main-section .subtitle-wrapper .application-subtitle {
+    font-size: 1.25rem;
+    line-height: 21.6px;
+    padding-bottom: 0px;
+  }
+}
+.application-none .application-main-section .application-tabs-section {
+  max-width: 669px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .application-none .application-main-section .application-tabs-section {
+    padding: 24px;
+  }
+}
+.application-none .application-main-section .application-tabs-section .tabs-section {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+@media (max-width: 767px) {
+  .application-none .application-main-section .application-tabs-section .tabs-section {
+    padding: 0px 6px;
+  }
+}
+.application-none .application-main-section .application-tabs-section .tabs-section .appli-tab {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  padding: 12px 16.5px;
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(0, 66, 126, 0.2);
+  max-width: 161px;
+  width: 100%;
+  max-height: 48px;
+  height: 100%;
+  cursor: pointer;
+}
+@media (max-width: 767px) {
+  .application-none .application-main-section .application-tabs-section .tabs-section .appli-tab {
+    font-size: 0.75rem;
+    line-height: 14px;
+    letter-spacing: -0.2px;
+    height: 40px;
+    padding: 13px 8px;
+  }
+}
+.application-none .application-main-section .application-tabs-section .tabs-section .active {
+  background: #E4F5FC;
+  color: var(--IFL-Dark-blue, #00427E);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 24px;
+}
+@media (max-width: 767px) {
+  .application-none .application-main-section .application-tabs-section .tabs-section .active {
+    font-size: 0.75rem;
+    line-height: 14px;
+    letter-spacing: -0.2px;
+  }
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .input-label-wrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+  position: relative;
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .input-label-wrap .tab-label {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .input-label-wrap .tab-label p .defaultSpan {
+  color: red;
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .input-label-wrap .tab-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+  background: var(--Grays-White, #FFF);
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+  height: 44px;
+  background: transparent;
+  z-index: 0;
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .input-label-wrap .tab-input::-webkit-input-placeholder {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  color: var(--Grays-Gray-500, #898587);
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .input-label-wrap .tab-input::-moz-placeholder {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  color: var(--Grays-Gray-500, #898587);
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .input-label-wrap .tab-input:-ms-input-placeholder {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  color: var(--Grays-Gray-500, #898587);
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .input-label-wrap .tab-input::-ms-input-placeholder {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  color: var(--Grays-Gray-500, #898587);
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .input-label-wrap .tab-input::placeholder {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  color: var(--Grays-Gray-500, #898587);
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .input-label-wrap .error-txt {
+  position: absolute;
+  top: 75px;
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .input-label-wrap .right-icon-place {
+  height: 24px;
+  width: 24px;
+  position: absolute;
+  top: 38px;
+  right: 9px;
+  z-index: 1;
+  cursor: pointer;
+  display: none;
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .applical-wraper {
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 8px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  margin-bottom: 24px;
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .applical-wraper::after {
+  content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+  display: block;
+  height: 24px;
+  width: 24px;
+  right: 2%;
+  margin-left: 8px;
+  position: absolute;
+  cursor: pointer;
+  top: 37px;
+}
+@media (max-width: 767px) {
+  .application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .applical-wraper {
+    gap: 0px;
+  }
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .applical-wraper .tab-callabel {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .applical-wraper .tab-callabel p .defaultSpan {
+  color: red;
+}
+@media (max-width: 767px) {
+  .application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .applical-wraper .tab-callabel {
+    margin-bottom: 8px;
+  }
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .applical-wraper .tab-calinput {
+  background: transparent;
+  z-index: 0;
+  border-radius: 8px;
+  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+  background: var(--Grays-White, #FFF);
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  height: 44px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .applical-wraper .error-txt {
+  position: absolute;
+  top: 83px;
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper.dsp-none {
+  display: none !important;
+}
+.application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .login-btn {
+  max-width: 232px;
+  width: 100%;
+  border-radius: 100px;
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  color: var(--Grays-White, #FFF);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  height: 48px;
+  padding: 16px 24px;
+  margin: 0px auto;
+  border: none;
+  outline: none;
+  margin-bottom: 40px;
+  cursor: pointer;
+}
+@media (max-width: 767px) {
+  .application-none .application-main-section .application-tabs-section .tab-form-section .form-wrapper .login-btn {
+    margin-bottom: 0px;
+    height: 40px;
+  }
+}

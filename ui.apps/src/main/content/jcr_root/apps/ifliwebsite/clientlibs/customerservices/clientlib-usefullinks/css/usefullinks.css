@@ -1,0 +1,354 @@
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/customer-services/useful-links/css/useful-links.scss ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.useful-links-container > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 32px;
+}
+.useful-links-container > .cmp-container .useful-links-main-heading {
+  width: 100%;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+}
+@media (max-width: 767px) {
+  .useful-links-container > .cmp-container .useful-links-main-heading {
+    font-size: 1.25rem;
+    line-height: 21.6px;
+  }
+}
+.useful-links-container > .cmp-container .useful-links-cont-claimsec {
+  width: 100%;
+}
+.useful-links-container > .cmp-container .useful-links-cont-claimsec > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+@media (max-width: 767px) {
+  .useful-links-container > .cmp-container .useful-links-cont-claimsec > .cmp-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.useful-links-container > .cmp-container .useful-links-cont-claimsec > .cmp-container .before-none-cls .cmp-teaser::before {
+  background: none !important;
+  content: none !important;
+}
+.useful-links-container > .cmp-container .useful-links-cont-claimsec > .cmp-container .useful-links-teasercl {
+  width: 100%;
+  max-width: 416px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 20px 16px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 16px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  border-radius: 24px;
+  border: 0.4px solid var(--grays-gray-300, #B3B0B1);
+  background: var(--grays-white, #FFF);
+  max-height: 80px;
+}
+@media (max-width: 767px) {
+  .useful-links-container > .cmp-container .useful-links-cont-claimsec > .cmp-container .useful-links-teasercl {
+    width: 100%;
+    -ms-flex-item-align: stretch;
+        align-self: stretch;
+    max-width: initial;
+  }
+}
+.useful-links-container > .cmp-container .useful-links-cont-claimsec > .cmp-container .useful-links-teasercl > .cmp-teaser {
+  width: 100%;
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: row-reverse;
+          flex-direction: row-reverse;
+  gap: 16px;
+}
+.useful-links-container > .cmp-container .useful-links-cont-claimsec > .cmp-container .useful-links-teasercl > .cmp-teaser .cmp-teaser__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+}
+.useful-links-container > .cmp-container .useful-links-cont-claimsec > .cmp-container .useful-links-teasercl > .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+  color: var(--brand-dark-blue-dark-blue-1000, #1C2945);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+}
+.useful-links-container > .cmp-container .useful-links-cont-claimsec > .cmp-container .useful-links-teasercl > .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  color: var(--ifl-dark-blue, #00427E);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 24px;
+}
+.useful-links-container > .cmp-container .useful-links-cont-claimsec > .cmp-container .useful-links-teasercl > .cmp-teaser .cmp-teaser__image .cmp-image {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
+}
+.useful-links-container > .cmp-container .useful-links-cont-claimsec > .cmp-container .useful-links-teasercl > .cmp-teaser .cmp-teaser__image .cmp-image img {
+  width: 40px;
+  height: 40px;
+}
+.useful-links-container > .cmp-container .useful-links-cont-claimsec > .cmp-container .useful-links-teasercl > .cmp-teaser::before {
+  background: url("/content/dam/ifliwebsite/icons/arrow-right-circle-icons.svg") 50% no-repeat;
+  background-position: 50%;
+  background-size: contain;
+  content: "";
+  height: 32px;
+  right: 0;
+  top: 7px;
+  position: absolute;
+  width: 32px;
+}
+
+.banner-customer-serv .viewall-btn-teas {
+  display: none;
+}
+@media (max-width: 767px) {
+  .banner-customer-serv .viewall-btn-teas {
+    display: block !important;
+    margin-top: 24px;
+    margin-bottom: 32px;
+  }
+}
+.banner-customer-serv .viewall-btn-teas .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 10px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.banner-customer-serv .viewall-btn-teas .cmp-teaser__content .cmp-teaser__title {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+}
+.banner-customer-serv .viewall-btn-teas .cmp-teaser__image .cmp-image .cmp-image__image {
+  width: 32px;
+  height: 32px;
+}
+.banner-customer-serv .rotate-img .cmp-teaser__image img {
+  -webkit-transform: rotate(180deg) !important;
+          transform: rotate(180deg) !important;
+}
+
+.got-a-quote-container {
+  width: 100%;
+}
+.got-a-quote-container .cmp-container {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 15px 12px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+}
+@media screen and (max-width: 768px) {
+  .got-a-quote-container .cmp-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 16px;
+  }
+}
+.got-a-quote-container .cmp-container .got-a-quote-comp-teaser {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 20px 16px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 7px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 16px;
+  background: var(--brand-orange-orange-50, #FFEFE4);
+  max-width: 32.7%;
+  max-height: 64px;
+  cursor: pointer;
+}
+@media (max-width: 1400px) {
+  .got-a-quote-container .cmp-container .got-a-quote-comp-teaser {
+    max-width: 32.5%;
+    min-width: 408px;
+  }
+}
+@media (max-width: 1024px) {
+  .got-a-quote-container .cmp-container .got-a-quote-comp-teaser {
+    max-width: 32.4%;
+  }
+}
+@media screen and (max-width: 768px) {
+  .got-a-quote-container .cmp-container .got-a-quote-comp-teaser {
+    padding: 12px 16px;
+    max-width: inherit;
+    min-width: inherit;
+    min-height: 64px;
+  }
+}
+.got-a-quote-container .cmp-container .got-a-quote-comp-teaser .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: row-reverse;
+          flex-direction: row-reverse;
+  gap: 10px;
+}
+.got-a-quote-container .cmp-container .got-a-quote-comp-teaser .cmp-teaser .cmp-teaser__link {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: row-reverse;
+          flex-direction: row-reverse;
+  gap: 10px;
+}
+.got-a-quote-container .cmp-container .got-a-quote-comp-teaser .cmp-teaser .cmp-teaser__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  gap: 16px;
+}
+.got-a-quote-container .cmp-container .got-a-quote-comp-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+}
+.got-a-quote-container .cmp-container .got-a-quote-comp-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description p {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+.got-a-quote-container .cmp-container .got-a-quote-comp-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description p img {
+  width: 24px;
+  height: 24px;
+}
+.got-a-quote-container .cmp-container .got-a-quote-comp-teaser .cmp-teaser .cmp-teaser__image .cmp-image {
+  width: 40px;
+  height: 40px;
+}
+.got-a-quote-container .cmp-container .got-a-quote-comp-teaser .cmp-teaser .cmp-teaser__image .cmp-image .cmp-image__image {
+  margin-top: 7px;
+}
+.got-a-quote-container .cmp-container .teaser-img-none .cmp-teaser .cmp-teaser__image {
+  display: none;
+}
+
+.banner-customer-serv .banner-left-texts {
+  margin-bottom: 24px;
+}
+@media (max-width: 767px) {
+  .banner-customer-serv .banner-left-texts {
+    margin-top: 24px;
+  }
+}
+.banner-customer-serv .banner-left-texts p {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 26px;
+}

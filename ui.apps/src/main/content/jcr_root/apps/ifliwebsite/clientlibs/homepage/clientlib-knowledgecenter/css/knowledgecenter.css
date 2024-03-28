@@ -1,0 +1,602 @@
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/homepage/knowledgecenter/css/knowledgecenter.scss ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+*::after,
+*::before {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+html,
+body,
+div,
+span,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+abbr,
+address,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+samp,
+small,
+strong,
+sub,
+sup,
+var,
+b,
+i,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  background: transparent;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+body {
+  font-family: "Gotham Pro", sans-serif;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+input {
+  outline: 0;
+  border: 0;
+}
+
+body,
+html,
+button,
+input {
+  line-height: normal;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+html {
+  font-size: 1rem;
+}
+
+.knowledgecenter-main .knowledgecenter-heading {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  margin-bottom: 34px;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+}
+@media (max-width: 1400px) {
+  .knowledgecenter-main .knowledgecenter-heading {
+    margin-bottom: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .knowledgecenter-heading {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+}
+.knowledgecenter-main .kldc-lhs {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .kldc-lhs {
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+  }
+}
+.knowledgecenter-main .kldc-lhs p {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34px;
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .kldc-lhs p {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 24px;
+  }
+}
+.knowledgecenter-main .kldc-rhs {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 40px;
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .kldc-rhs {
+    width: 100%;
+    -webkit-box-pack: start;
+        -ms-flex-pack: start;
+            justify-content: start;
+    gap: unset;
+  }
+}
+.knowledgecenter-main .kldc-rhs .kldc-type {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 16px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .kldc-rhs .kldc-type {
+    overflow-x: scroll;
+  }
+}
+.knowledgecenter-main .kldc-rhs .kldc-type span {
+  border-radius: 45px;
+  color: #00427E;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  background-color: #F1F3FC;
+  border: 0.5px solid #A1CBF1;
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .kldc-rhs .kldc-type span {
+    letter-spacing: -0.2px;
+  }
+}
+.knowledgecenter-main .kldc-rhs .kldc-type .active {
+  background-color: #324A7C;
+  color: #ffffff !important;
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .kldc-rhs .kldc-type::-webkit-scrollbar {
+    display: none;
+    /* Safari and Chrome */
+  }
+}
+.knowledgecenter-main .kldc-rhs .view-all {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #000;
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .kldc-rhs .view-all {
+    display: none;
+  }
+}
+.knowledgecenter-main .kldc-rhs .view-all img {
+  max-width: 32px;
+  max-height: 32px;
+}
+.knowledgecenter-main .kldc-rhs p {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -0.32px;
+}
+.knowledgecenter-main .kldc-body {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-column-gap: 24px;
+     -moz-column-gap: 24px;
+          column-gap: 24px;
+  display: none;
+}
+@media (max-width: 1024px) {
+  .knowledgecenter-main .kldc-body .slick-list {
+    margin: 0 -8px;
+    margin-right: -24px;
+  }
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .kldc-body .slick-list {
+    margin-right: -16px;
+  }
+}
+@media (max-width: 1024px) {
+  .knowledgecenter-main .kldc-body .slick-list .slick-slide {
+    margin: 0 8px;
+  }
+}
+.knowledgecenter-main .active {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+.knowledgecenter-main .kldc-card {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  max-width: 410px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .kldc-card {
+    min-width: unset;
+    margin: unset;
+    margin-left: 16px;
+  }
+}
+.knowledgecenter-main .kldc-card .kldc-card-head {
+  margin-bottom: 23px;
+}
+.knowledgecenter-main .kldc-card .kldc-card-head[data-video-link] {
+  position: relative;
+}
+.knowledgecenter-main .kldc-card .kldc-card-head[data-video-link]::after {
+  content: url("/content/dam/ifliwebsite/icons/play-button.svg");
+  cursor: pointer;
+  display: block;
+  left: 40%;
+  position: absolute;
+  top: 36%;
+  -webkit-transform: scale(0.7);
+          transform: scale(0.7);
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .kldc-card .kldc-card-head[data-video-link]::after {
+    left: 32%;
+    top: 22%;
+    -webkit-transform: scale(0.5);
+            transform: scale(0.5);
+  }
+}
+@media (max-width: 1400px) {
+  .knowledgecenter-main .kldc-card .kldc-card-head {
+    margin-bottom: 16px;
+  }
+}
+.knowledgecenter-main .kldc-card .kldc-card-head img {
+  height: 269px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: top;
+     object-position: top;
+  border-radius: 8px;
+  width: 100%;
+}
+@media (max-width: 1400px) {
+  .knowledgecenter-main .kldc-card .kldc-card-head img {
+    height: 240px;
+  }
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .kldc-card .kldc-card-head img {
+    max-height: 125px;
+    width: 100%;
+    -o-object-fit: cover;
+       object-fit: cover;
+  }
+}
+.knowledgecenter-main .kldc-card .kldc-card-body {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 8px;
+}
+.knowledgecenter-main .kldc-card .kldc-card-body .kldc-card-title {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18px;
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .kldc-card .kldc-card-body .kldc-card-title {
+    font-size: 0.875rem;
+    line-height: 16px;
+  }
+}
+.knowledgecenter-main .kldc-card .kldc-card-body .views {
+  color: #757172;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .kldc-card .kldc-card-body .views {
+    display: none;
+  }
+}
+.knowledgecenter-main .kldc-card .kldc-card-body .kldc-card-desc {
+  color: #3B3939;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 20px;
+  margin-bottom: 16px;
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .kldc-card .kldc-card-body .kldc-card-desc {
+    margin-bottom: 8px;
+  }
+}
+.knowledgecenter-main .kldc-card .kldc-card-body .kldc-rdm-btn {
+  text-decoration: none;
+  color: #1C2945;
+  padding: 14px 24px;
+  border-radius: 100px;
+  border: 2px solid #19417A;
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+  border: 0.4px solid var(--grays-gray-600, #757172);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 18.56px;
+}
+@media (max-width: 1400px) {
+  .knowledgecenter-main .kldc-card .kldc-card-body .kldc-rdm-btn {
+    padding: 10px 24px;
+  }
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .kldc-card .kldc-card-body .kldc-rdm-btn {
+    margin-bottom: 1;
+    font-size: 0.875rem;
+    min-width: 125px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    height: 40px;
+    padding: 0px 18px;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    line-height: 16.24px;
+    border: 0.4px solid var(--grays-gray-600, #757172);
+  }
+}
+.knowledgecenter-main .kldc-card .kldc-tagging {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-column-gap: 16px;
+     -moz-column-gap: 16px;
+          column-gap: 16px;
+  row-gap: 8px;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+}
+.knowledgecenter-main .kldc-card .kldc-tagging .chip-text {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: -webkit-max-content;
+  width: -moz-max-content;
+  width: max-content;
+  padding: 8px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 45px;
+  background: #EDF4FD;
+  color: #19417A;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: -0.1px;
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .kldc-card .kldc-tagging .chip-text {
+    font-size: 12px;
+    line-height: 19.2px;
+  }
+}
+.knowledgecenter-main .adp-view {
+  display: none;
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .adp-view {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main .adp-view .adp-view-body {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+}
+.knowledgecenter-main .adp-view .adp-view-body p {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.32px;
+  text-decoration: none;
+  color: #221F20;
+  margin-right: 10px;
+}
+.knowledgecenter-main .adp-view .adp-view-body img {
+  width: 32px;
+  height: 32px;
+}
+
+@media (max-width: 767px) {
+  .knowledgecenter-main.related-kitab .knowledgecenter-heading {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main.related-kitab .kldc-body-mob {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main.related-kitab .kldc-body-mob .kldc-card {
+    margin: 0;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .knowledgecenter-main.related-kitab .kldc-body-mob .kldc-card a {
+    width: 100%;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: reverse;
+        -ms-flex-direction: row-reverse;
+            flex-direction: row-reverse;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    gap: 8px;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+  }
+}
+@media (max-width: 767px) and (max-width: 767px) {
+  .knowledgecenter-main.related-kitab .kldc-body-mob .kldc-card a .kldc-card-head {
+    margin: 0;
+  }
+}
+@media (max-width: 767px) and (max-width: 767px) {
+  .knowledgecenter-main.related-kitab .kldc-body-mob .kldc-card a .kldc-card-head img {
+    height: 100%;
+    border-radius: 12px;
+  }
+}
+@media (max-width: 767px) and (max-width: 767px) {
+  .knowledgecenter-main.related-kitab .kldc-body-mob .kldc-card a .kldc-card-body {
+    max-width: 100%;
+    min-width: 211px;
+    height: 100%;
+  }
+}
