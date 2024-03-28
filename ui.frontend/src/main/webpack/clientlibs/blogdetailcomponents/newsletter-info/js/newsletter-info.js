@@ -1,11 +1,12 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
+import { newsletterSubClick } from "../js/analytics";
 var subscribebtn=document.querySelector('.subscribe-btn')
 $(".subscribe-btn").click(function (event) {
     var form = $(this).parent();
 
     var formvaldation = isFormValid(form);
     if (formvaldation) {
-      
+        newsletterSubClick(event);
      var getspan=  document.querySelector('.newsletter-head  .validatespan');
      getspan.innerHTML="Subscribed"
        
