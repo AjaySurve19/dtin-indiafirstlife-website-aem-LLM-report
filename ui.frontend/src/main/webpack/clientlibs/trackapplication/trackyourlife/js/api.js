@@ -4,6 +4,12 @@ import { generateApplicationRequest, generateEmailMobileRequest } from "./biz";
 export function callTokenizationGetEmailMobileApi() {
     return new Promise(function (resolve, reject) {
         // let apiUrl = apiConfig.tokenizationGetCustomerDetails;
+
+        if (document.querySelector('.iflloader-section') != "") {
+            document.querySelector('.iflloader-section').style.display = "block";
+
+        }
+
         let apiUrl = "https://apig.indiafirstlife.com/getcustomerdetails/oauth/token/";
         var data = "grant_type=client_credentials";
 
@@ -30,10 +36,16 @@ export function callTokenizationGetEmailMobileApi() {
 export function callTokenizationApplicationApi() {
     return new Promise(function (resolve, reject) {
         // let apiUrl = apiConfig.tokenizationGetCustomerDetails;
+        
         let apiUrl = "https://apig.indiafirstlife.com/getpolicydetail/oauth/token/";
         var data = "grant_type=client_credentials";
 
         var xhr = new XMLHttpRequest();
+
+        if (document.querySelector('.iflloader-section') != "") {
+            document.querySelector('.iflloader-section').style.display = "block";
+
+        }
 
         xhr.addEventListener("readystatechange", function () {
             if (this.readyState === 4) {
@@ -56,6 +68,11 @@ export function callTokenizationApplicationApi() {
 export function callGetApplicationApi(access_token) {
     return new Promise(function (resolve, reject) {
         var requestData = generateApplicationRequest();
+
+        if (document.querySelector('.iflloader-section') != "") {
+            document.querySelector('.iflloader-section').style.display = "block";
+
+        }
 
         var requestJson = {
             "requestJson": {
@@ -87,6 +104,11 @@ export function callGetEmailMobileApi(access_token, identifier) {
     return new Promise(function (resolve, reject) {
         var requestData = generateEmailMobileRequest(identifier);
 
+        if (document.querySelector('.iflloader-section') != "") {
+            document.querySelector('.iflloader-section').style.display = "block";
+
+        }
+
         var requestJson = {
             "requestJson": {
                 "data": dataAes.encrypt(JSON.stringify(requestData))
@@ -114,6 +136,11 @@ export function callGetEmailMobileApi(access_token, identifier) {
 
 export function callGetPolicyStatusApi(requestData) {
     return new Promise(function (resolve, reject) {
+
+        if (document.querySelector('.iflloader-section') != "") {
+            document.querySelector('.iflloader-section').style.display = "block";
+
+        }
 
         var requestJson = {
             "requestJson": requestData,
@@ -145,6 +172,11 @@ export function callGetPtsDataApi(appNo) {
             "headerJson": {
                 "Authorization": "Basic QVBJX1BPUlRBTDphcGlwb3J0YWxAMTIz",
             }
+        }
+
+        if (document.querySelector('.iflloader-section') != "") {
+            document.querySelector('.iflloader-section').style.display = "block";
+
         }
 
         let apiUrl = apiConfig.trackPtsData + '?AppNo=' + appNo;

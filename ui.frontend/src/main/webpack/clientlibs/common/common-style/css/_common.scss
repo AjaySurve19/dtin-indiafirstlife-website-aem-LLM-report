@@ -8,7 +8,7 @@
     width: 100%;
     float: unset !important;
 
-    @media screen and  (max-width:1366px) and (min-width:1025px) {
+    @media screen and (max-width:1366px) and (min-width:1025px) {
         max-width: 93%;
     }
 
@@ -159,7 +159,7 @@ b {
             font-family: $gotham-pro;
             font-size: rem(16px);
             font-style: normal;
-            font-weight: map-get($font-weights, medium); 
+            font-weight: map-get($font-weights, medium);
             line-height: 32px;
             letter-spacing: -0.2px;
 
@@ -231,16 +231,19 @@ b {
         padding-top: 32px;
     }
 }
-.pd-16{
+
+.pd-16 {
     padding-top: 16px;
     padding-bottom: 16px;
 }
-.pd-24{
-padding-top: 24px;
-padding-bottom: 24px;
+
+.pd-24 {
+    padding-top: 24px;
+    padding-bottom: 24px;
 }
-.mob-mgtp-12{
-    @include mobile{
+
+.mob-mgtp-12 {
+    @include mobile {
         margin-top: 12px;
     }
 }
@@ -276,11 +279,11 @@ a:not([href]) {
 }
 
 
-.cmp-teaser__picture-wrap{
+.cmp-teaser__picture-wrap {
     width: 100%;
 }
 
-button{
+button {
     cursor: pointer;
 }
 
@@ -299,7 +302,7 @@ button{
         line-height: 19.6px;
         /* 19.6px */
         letter-spacing: -0.2px;
-       
+
     }
 }
 
@@ -374,11 +377,14 @@ button{
 }
 
 // for bullet points
-.bullet_points ul, .bullet_points ul li{
+.bullet_points ul,
+.bullet_points ul li {
     list-style: disc;
     margin-left: 10px;
 }
-.numeric_points ol, .numeric_points ol li{
+
+.numeric_points ol,
+.numeric_points ol li {
     list-style: decimal;
     margin-left: 10px;
 
@@ -387,86 +393,373 @@ button{
 sup {
     vertical-align: super;
 }
-sub{
+
+sub {
     vertical-align: sub;
 }
 
 
-.slick-dots li button:before{
+.slick-dots li button:before {
     content: "";
 }
 
-.lightblue-bgcolor{
-    .cmp-container{
+.lightblue-bgcolor {
+    .cmp-container {
         background: $kodama-white !important;
     }
 }
 
-.mask1 {
+// banner croped mask image
+.croped-banner-mask1 {
+
     // image with picture tag
-    .custom-image-with-picture image{
-        .cmp-image__picture{
-            img{
-                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png');
-                mask-image: url("/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png");
+    &.custom-image-with-picture image {
+        .cmp-image__picture {
+            img {
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/home-pagebanner-mask.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/home-pagebanner-mask.png");
                 -webkit-mask-repeat: no-repeat;
-                mask-repeat: no-repeat;  
+                mask-repeat: no-repeat;
+                mask-size: 100%;
+
+
+                @include mobile {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/hompage-cropedmob-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/hompage-cropedmob-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100%;
+                }
             }
         }
-    
+
     }
 
     // teaser with picture tag
-    .teaser-with-picture-tag {
-        .cmp-teaser__picture-wrap{
-            .cmp-teaser__picture{
-                img{
-                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png');
-                    mask-image: url("/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png");
+    &.teaser-with-picture-tag {
+        .cmp-teaser__picture-wrap {
+            .cmp-teaser__picture {
+                img {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/home-pagebanner-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/home-pagebanner-mask.png");
                     -webkit-mask-repeat: no-repeat;
-                    mask-repeat: no-repeat;  
+                    mask-repeat: no-repeat;
+                    mask-size: 100%;
+                    @include mobile {
+                        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/hompage-cropedmob-mask.png');
+                        mask-image: url("/content/dam/ifliwebsite/mask-img/hompage-cropedmob-mask.png");
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                        mask-size: 100%;
+                    }
                 }
             }
         }
     }
 
-    
+
 
     // image tag
-    .image{
-        .cmp-image{
-            img{
-                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png');
-                mask-image: url("/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png");
+    &.image {
+        .cmp-image {
+            img {
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/home-pagebanner-mask.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/home-pagebanner-mask.png");
                 -webkit-mask-repeat: no-repeat;
-                mask-repeat: no-repeat;  
+                mask-repeat: no-repeat;
+                mask-size: 100%;
+                @include mobile {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/hompage-cropedmob-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/hompage-cropedmob-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100%;
+                }   
             }
         }
 
     }
-   
 
-  }
-  // table without header
-  .tbl-no-header{
-    .tax-rate-table{
-        @include mobile{
-            min-width:unset !important ;
-            
+
+}
+
+.full-banner-mask1 {
+
+    // image with picture tag
+    &.custom-image-with-picture image {
+        .cmp-image__picture {
+            img {
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+                mask-size: 100% 100%;
+
+
+                @include mobile {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/fullbanner-mobmask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/fullbanner-mobmask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+                }
+            }
+        }
+
+    }
+
+    // teaser with picture tag
+    &.teaser-with-picture-tag {
+        .cmp-teaser__picture-wrap {
+            .cmp-teaser__picture {
+                img {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+                    @include mobile {
+                        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/fullbanner-mobmask.png');
+                        mask-image: url("/content/dam/ifliwebsite/mask-img/fullbanner-mobmask.png");
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                        mask-size: 100% 100%;
+    
+                    }
+                }
+            }
         }
     }
-    table{
-        @include mobile{
+
+
+
+    // image tag
+    &.image {
+        .cmp-image {
+            img {
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+                @include mobile {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/fullbanner-mobmask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/fullbanner-mobmask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+
+                }
+            }
+        }
+
+    }
+
+
+}
+
+//  
+.director-mask1 {
+
+    // image with picture tag
+    &.custom-image-with-picture image {
+        .cmp-image__picture {
+            img {
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/directors-mask.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/directors-mask.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+            }
+        }
+
+    }
+
+    // teaser with picture tag
+    &.teaser-with-picture-tag {
+        .cmp-teaser__picture-wrap {
+            .cmp-teaser__picture {
+                img {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/directors-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/directors-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                }
+            }
+        }
+    }
+
+
+
+    // image tag
+    &.image {
+        .cmp-image {
+            img {
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/directors-mask.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/directors-mask.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+            }
+        }
+
+    }
+
+
+}
+
+.director-detail-mask1 {
+
+    // image with picture tag
+    &.custom-image-with-picture image {
+        .cmp-image__picture {
+            img {
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/director-detail-mask.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/director-detail-mask.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+
+                @include mobile {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/directors-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/directors-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                }
+            }
+        }
+
+    }
+
+    // teaser with picture tag
+    &.teaser-with-picture-tag {
+        .cmp-teaser__picture-wrap {
+            .cmp-teaser__picture {
+                img {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/director-detail-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/director-detail-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+
+                    @include mobile {
+                        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/directors-mask.png');
+                        mask-image: url("/content/dam/ifliwebsite/mask-img/directors-mask.png");
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                    }
+                }
+            }
+        }
+    }
+
+
+
+    // image tag
+    &.image {
+        .cmp-image {
+            img {
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/director-detail-mask.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/director-detail-mask.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+
+                @include mobile {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/directors-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/directors-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                }
+            }
+        }
+
+    }
+
+
+}
+
+.product-suggest-mask1 {
+
+    // content fragment-list
+    .cmp-contentfragment {
+        .cmp-contentfragment__elements {
+            .cmp-contentfragment__element-value {
+                img {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/product-sugest-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/product-sugest-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                }
+            }
+
+        }
+    }
+
+    // image with picture tag
+    &.custom-image-with-picture image {
+        .cmp-image__picture {
+            img {
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/product-sugest-mask.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/product-sugest-mask.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+            }
+        }
+
+    }
+
+    // teaser with picture tag
+    &.teaser-with-picture-tag {
+        .cmp-teaser__picture-wrap {
+            .cmp-teaser__picture {
+                img {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/product-sugest-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/product-sugest-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                }
+            }
+        }
+    }
+
+
+
+    // image tag
+    &.image {
+        .cmp-image {
+            img {
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/product-sugest-mask.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/product-sugest-mask.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+            }
+        }
+
+    }
+
+
+}
+
+// table without header
+.tbl-no-header {
+    .tax-rate-table {
+        @include mobile {
+            min-width: unset !important;
+
+        }
+    }
+
+    table {
+        @include mobile {
             width: 600px;
         }
+
         display: block;
         overflow-x: auto;
-        tbody{
-            tr{
-                &:first-child{
+
+        tbody {
+            tr {
+                &:first-child {
                     background: transparent !important;
-                    td{
-                        p{
+
+                    td {
+                        p {
                             color: #221F20 !important;
                         }
                     }
