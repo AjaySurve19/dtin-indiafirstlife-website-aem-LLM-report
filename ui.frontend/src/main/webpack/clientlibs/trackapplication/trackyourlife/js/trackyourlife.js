@@ -162,19 +162,55 @@ $(".log-in-btn").click(function (event) {
                 callGetApplicationApi(access_token).then(function (res) {
                     console.log(res);
 
-                    let applicationResData = res?.getPolicyDetailsResponse;
+                    $('.res-message').remove();
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
 
-                    localStorage.setItem('applicationRes', JSON.stringify(res));
+                    }
 
-                    getApplicationResp(applicationResData, 'application');
+                    if (res.success.toLowerCase() == 'true' && res.statusCode == 200) {
+
+                        if (res.message.includes('Found-Yes')) {
+                            let applicationResData = res?.getPolicyDetailsResponse;
+
+                            localStorage.setItem('applicationRes', JSON.stringify(res));
+
+                            getApplicationResp(applicationResData, 'application');
+                        } else {
+
+                            // Define a flag to track whether the error message has been appended
+                            let errorMessageAppended = false;
+
+                            // Check if the error message has been appended before
+                            if (!errorMessageAppended) {
+                                // Append the error message
+                                $('.tracktab-section').before(`<span class='error-txt res-message'>${res.message}</span>`);
+
+                                // Update the flag to indicate that the error message has been appended
+                                errorMessageAppended = true;
+                            }
+
+                        }
+
+                    }
 
                     // console.log(applicationResData);
                 }).catch(function (error) {
                     console.error(error);
+
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+
+                    }
                 })
 
             }).catch(function (error) {
                 console.log(error);
+
+                if (document.querySelector('.iflloader-section') != "") {
+                    document.querySelector('.iflloader-section').style.display = "none";
+
+                }
             })
 
         } else if ($('[data-tab="emailTab"]:visible').length > 0) {
@@ -185,17 +221,52 @@ $(".log-in-btn").click(function (event) {
                 callGetEmailMobileApi(access_token, 'email').then(function (res) {
                     console.log(res);
 
-                    let applicationResData = res?.getPolicySummaryResponse;
+                    $('.res-message').remove();
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
 
-                    localStorage.setItem('applicationRes', JSON.stringify(res));
+                    }
 
-                    getApplicationResp(applicationResData, 'emailMobile');
+                    if (res.success.toLowerCase() == 'true' && res.statusCode == 200) {
+                        if (res.message.includes('Found-Yes')) {
+                            let applicationResData = res?.getPolicySummaryResponse;
+
+                            localStorage.setItem('applicationRes', JSON.stringify(res));
+
+                            getApplicationResp(applicationResData, 'emailMobile');
+                        } else {
+
+                            // Define a flag to track whether the error message has been appended
+                            let errorMessageAppended = false;
+
+                            // Check if the error message has been appended before
+                            if (!errorMessageAppended) {
+                                // Append the error message
+                                $('.tracktab-section').before(`<span class='error-txt res-message'>${res.message}</span>`);
+
+                                // Update the flag to indicate that the error message has been appended
+                                errorMessageAppended = true;
+                            }
+
+                        }
+
+                    }
 
                 }).catch(function (error) {
                     console.error(error);
+
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+
+                    }
                 })
             }).catch(function (error) {
                 console.error(error);
+
+                if (document.querySelector('.iflloader-section') != "") {
+                    document.querySelector('.iflloader-section').style.display = "none";
+
+                }
             })
 
         } else if ($('[data-tab="mobileTab"]:visible').length > 0) {
@@ -206,18 +277,55 @@ $(".log-in-btn").click(function (event) {
                 callGetEmailMobileApi(access_token, 'mobile').then(function (res) {
                     console.log(res);
 
-                    let applicationResData = res?.getPolicySummaryResponse;
+                    $('.res-message').remove();
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
 
-                    localStorage.setItem('applicationRes', JSON.stringify(res));
+                    }
 
-                    getApplicationResp(applicationResData, 'emailMobile');
+                    if (res.success.toLowerCase() == 'true' && res.statusCode == 200) {
+
+                        if (res.message.includes('Found-Yes')) {
+                            let applicationResData = res?.getPolicySummaryResponse;
+
+                            localStorage.setItem('applicationRes', JSON.stringify(res));
+
+                            getApplicationResp(applicationResData, 'emailMobile');
+                        } else {
+
+                            // Define a flag to track whether the error message has been appended
+                            let errorMessageAppended = false;
+
+                            // Check if the error message has been appended before
+                            if (!errorMessageAppended) {
+                                // Append the error message
+                                $('.tracktab-section').before(`<span class='error-txt res-message'>${res.message}</span>`);
+
+                                // Update the flag to indicate that the error message has been appended
+                                errorMessageAppended = true;
+                            }
+
+                        }
+
+                    }
 
 
                 }).catch(function (error) {
                     console.error(error);
+
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+
+                    }
+
                 })
             }).catch(function (error) {
                 console.error(error);
+
+                if (document.querySelector('.iflloader-section') != "") {
+                    document.querySelector('.iflloader-section').style.display = "none";
+
+                }
             })
 
         }
