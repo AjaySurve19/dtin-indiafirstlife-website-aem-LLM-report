@@ -60,14 +60,14 @@
                                             <benefitgif
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                fieldLabel="Accidental Death Benefit Gif"
+                                                fieldLabel="Accidental Death Benefit video link"
                                                 name="./benefitgif"/>
-                                            <audiofiles
+                                            <!-- <audiofiles
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                 fieldDescription="audio files"
                                                 fieldLabel="aduio path"
-                                                name="./audiofiles"/>
+                                                name="./audiofiles"/> -->
                                             <basepage
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
