@@ -1,0 +1,349 @@
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/customer-service/popup/css/popup.scss ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.askexpert-open {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 16;
+}
+.askexpert-open .ask-popup .popup-content {
+  position: absolute;
+  max-width: 486px;
+  width: 100%;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 5px;
+  -webkit-box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+          box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+  padding: 32px 24px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 16px;
+  border-radius: 16px;
+}
+@media (max-width: 767px) {
+  .askexpert-open .ask-popup .popup-content {
+    max-width: unset;
+    width: 100%;
+    border-bottom-right-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    -webkit-transform: unset;
+            transform: unset;
+    top: unset;
+    bottom: 0%;
+    left: 0%;
+    border-radius: 24px;
+    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0px;
+  }
+}
+@media (max-width: 767px) {
+  .askexpert-open .ask-popup .popup-content .mobtab-img-wrapper {
+    display: block;
+  }
+}
+.askexpert-open .ask-popup .popup-content .mobtab-img-wrapper .popup-mob-img {
+  height: 4px;
+  width: 24px;
+  display: none;
+}
+@media (max-width: 767px) {
+  .askexpert-open .ask-popup .popup-content .mobtab-img-wrapper .popup-mob-img {
+    display: block;
+    margin: auto;
+    margin-bottom: 38px;
+    margin-top: 22px;
+  }
+}
+.askexpert-open .ask-popup .popup-content .askTitle-cross {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  margin-bottom: 16px;
+}
+.askexpert-open .ask-popup .popup-content .askTitle-cross .askpop-title {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 16px;
+}
+.askexpert-open .ask-popup .popup-content .askTitle-cross .askpop-title img {
+  width: 40px;
+  height: 40px;
+}
+@media (max-width: 767px) {
+  .askexpert-open .ask-popup .popup-content .askTitle-cross .askpop-title img {
+    width: 40px;
+    height: 40px;
+  }
+}
+.askexpert-open .ask-popup .popup-content .askTitle-cross .askpop-title h3 {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.48px;
+}
+@media (max-width: 767px) {
+  .askexpert-open .ask-popup .popup-content .askTitle-cross .popup-wrapper {
+    display: none;
+  }
+}
+.askexpert-open .ask-popup .popup-content .askTitle-cross .popup-wrapper .close-popup-icon {
+  height: 32px;
+  width: 32px;
+  cursor: pointer;
+}
+.askexpert-open .ask-popup .popup-content p {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+  margin-bottom: 32px;
+}
+@media (max-width: 767px) {
+  .askexpert-open .ask-popup .popup-content p {
+    margin-bottom: 0px;
+    margin-bottom: 24px;
+  }
+}
+.askexpert-open .ask-popup .popup-content form {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+.askexpert-open .ask-popup .popup-content form input {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 14px 12px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+  background: var(--Grays-White, #FFF);
+  height: 44px;
+}
+.askexpert-open .ask-popup .popup-content form input::-webkit-input-placeholder {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.askexpert-open .ask-popup .popup-content form input::-moz-placeholder {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.askexpert-open .ask-popup .popup-content form input:-ms-input-placeholder {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.askexpert-open .ask-popup .popup-content form input::-ms-input-placeholder {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.askexpert-open .ask-popup .popup-content form input::placeholder {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.askexpert-open .ask-popup .popup-content form .booknow-btn {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 48px;
+  padding: 0px 24px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 100px;
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #F26522);
+  color: var(--Flowkit-White, #FFF);
+  font-weight: 500;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  line-height: 18.56px;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  margin-top: 16px;
+}
+@media (max-width: 767px) {
+  .askexpert-open .ask-popup .popup-content form .booknow-btn {
+    height: 40px;
+    font-size: 0.875rem;
+    line-height: 16.24px;
+  }
+}
+.askexpert-open .ask-popup .popup-content form .pick-date {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+@media (max-width: 767px) {
+  .askexpert-open .ask-popup .popup-content form .pick-date {
+    margin-bottom: 24px;
+  }
+}
+.askexpert-open .ask-popup .popup-content form .pick-date .pickdate-title {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.askexpert-open .ask-popup .popup-content form .pick-date .datecal-wrapper {
+  position: relative;
+  width: 100%;
+}
+.askexpert-open .ask-popup .popup-content form .pick-date .datecal-wrapper::after {
+  content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+  position: absolute;
+  right: 2%;
+  width: 24px;
+  height: 24px;
+  top: 9px;
+  z-index: -1;
+}
+.askexpert-open .ask-popup .popup-content form .pick-date .datecal-wrapper input.datecal {
+  width: 100%;
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  cursor: pointer;
+  height: 44px;
+  background: transparent;
+}
+.askexpert-open .ask-popup .popup-content form .pick-date .datecal-wrapper input.datecal::-webkit-input-placeholder {
+  font-size: 15px;
+}
+.askexpert-open .ask-popup .popup-content form .pick-date .datecal-wrapper input.datecal::-moz-placeholder {
+  font-size: 15px;
+}
+.askexpert-open .ask-popup .popup-content form .pick-date .datecal-wrapper input.datecal:-ms-input-placeholder {
+  font-size: 15px;
+}
+.askexpert-open .ask-popup .popup-content form .pick-date .datecal-wrapper input.datecal::-ms-input-placeholder {
+  font-size: 15px;
+}
+.askexpert-open .ask-popup .popup-content form .pick-date .datecal-wrapper input.datecal::placeholder {
+  font-size: 15px;
+}
+.askexpert-open .ask-popup .popup-content form .book-slot {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 16px;
+}
+.askexpert-open .ask-popup .popup-content form .book-slot input {
+  max-width: 211px;
+  width: 100%;
+  padding: 16px 8px;
+  height: 44px;
+  font-size: 0.875rem;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  text-align: center;
+  cursor: pointer;
+}
+@media (max-width: 767px) {
+  .askexpert-open .ask-popup .popup-content form .book-slot input {
+    max-width: 155px;
+    width: 100%;
+  }
+}
+.askexpert-open .ask-popup .popup-content form .book-slot .select {
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+}
+.askexpert-open .ask-popup .popup-content form .book-slot .select::-webkit-input-placeholder {
+  color: var(--Flowkit-White, #FFF);
+}
+.askexpert-open .ask-popup .popup-content form .book-slot .select::-moz-placeholder {
+  color: var(--Flowkit-White, #FFF);
+}
+.askexpert-open .ask-popup .popup-content form .book-slot .select:-ms-input-placeholder {
+  color: var(--Flowkit-White, #FFF);
+}
+.askexpert-open .ask-popup .popup-content form .book-slot .select::-ms-input-placeholder {
+  color: var(--Flowkit-White, #FFF);
+}
+.askexpert-open .ask-popup .popup-content form .book-slot .select::placeholder {
+  color: var(--Flowkit-White, #FFF);
+}

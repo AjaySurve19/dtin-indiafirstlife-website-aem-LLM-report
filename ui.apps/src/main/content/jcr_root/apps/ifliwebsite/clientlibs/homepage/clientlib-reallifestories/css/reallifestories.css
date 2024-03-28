@@ -1,0 +1,294 @@
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/homepage/real-life-stories/css/reallifestories.scss ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.realstories-bg {
+  width: 100%;
+  position: relative;
+}
+.realstories-bg .realstories-slick {
+  width: 100%;
+}
+.realstories-bg .realstories-slick .slick-prev {
+  z-index: 2;
+  right: 0px;
+  top: 0px;
+  left: 100%;
+  bottom: 100%;
+  margin-left: -146px;
+}
+@media (max-width: 767px) {
+  .realstories-bg .realstories-slick .slick-prev {
+    display: none;
+  }
+}
+.realstories-bg .realstories-slick .slick-prev::before {
+  content: url("/content/dam/ifliwebsite/icons/left-arrow-btn.png");
+  height: 40px;
+  width: 40px;
+  position: absolute;
+  left: 43px;
+  opacity: 1;
+  margin-top: 40px;
+}
+@media (max-width: 767px) {
+  .realstories-bg .realstories-slick .slick-prev::before {
+    display: none;
+  }
+}
+.realstories-bg .realstories-slick .slick-next {
+  margin: 0px;
+  margin-right: 44px;
+  top: 0px;
+}
+.realstories-bg .realstories-slick .slick-next::before {
+  content: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png");
+  height: 20px;
+  width: 20px;
+  z-index: 1;
+  position: absolute;
+  opacity: 1;
+  margin-top: 40px;
+  left: -3px;
+}
+@media (max-width: 767px) {
+  .realstories-bg .realstories-slick .slick-next::before {
+    display: none;
+  }
+}
+.realstories-bg .realstories-slick .slick-disabled {
+  opacity: 0.25;
+  cursor: auto;
+}
+@media (max-width: 767px) {
+  .realstories-bg .realstories-slick .slick-dots {
+    bottom: 0px;
+  }
+}
+.realstories-bg .realstories-slick .slick-dots li button {
+  background: #FFEFE4;
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  opacity: 0.25px;
+}
+.realstories-bg .realstories-slick .slick-dots .slick-active button {
+  background: #F26E10;
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+}
+.realstories-bg .realstories-slick .slick-dots .slick-active button::before {
+  content: "";
+}
+.realstories-bg .realstories-slick .realbg-img {
+  position: absolute;
+}
+.realstories-bg .realstories-slick .realstories-main-container {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 92px;
+}
+@media (max-width: 1024px) {
+  .realstories-bg .realstories-slick .realstories-main-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 40px;
+  }
+}
+@media (max-width: 767px) {
+  .realstories-bg .realstories-slick .realstories-main-container {
+    display: block;
+  }
+}
+.realstories-bg .realstories-slick .realstories-main-container .cutomer-img-wrapper {
+  border: none;
+  position: relative;
+}
+@media (max-width: 767px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-img-wrapper {
+    height: 305px;
+  }
+}
+.realstories-bg .realstories-slick .realstories-main-container .cutomer-img-wrapper .orange-bg-abslte {
+  width: 504px;
+  height: 516px;
+  position: relative;
+  z-index: -1;
+}
+@media (max-width: 1024px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-img-wrapper .orange-bg-abslte {
+    width: 540px;
+  }
+}
+@media (max-width: 767px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-img-wrapper .orange-bg-abslte {
+    width: 285px;
+    height: 305px;
+  }
+}
+.realstories-bg .realstories-slick .realstories-main-container .cutomer-img-wrapper .cutomer-img {
+  top: 66px;
+  left: 122px;
+  width: 384px;
+  height: 384px;
+  display: block;
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+}
+@media (max-width: 1024px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-img-wrapper .cutomer-img {
+    left: 220px;
+  }
+}
+@media (max-width: 767px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-img-wrapper .cutomer-img {
+    width: 260px;
+    height: 260px;
+    left: 60px;
+    top: 25px;
+  }
+}
+.realstories-bg .realstories-slick .realstories-main-container .cutomer-img-wrapper .video-play-btn {
+  height: 55px;
+  width: 55px;
+  position: absolute;
+  top: 228px;
+  left: 288px;
+}
+@media (max-width: 1024px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-img-wrapper .video-play-btn {
+    left: 385px;
+  }
+}
+@media (max-width: 767px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-img-wrapper .video-play-btn {
+    top: 134px;
+    left: 172px;
+    height: 32px;
+    width: 32px;
+  }
+}
+@media (max-width: 1024px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-details {
+    text-align: center;
+  }
+}
+.realstories-bg .realstories-slick .realstories-main-container .cutomer-details .reallife-title {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: -0.3px;
+  margin-bottom: 24px;
+  margin-top: 120px;
+}
+@media (max-width: 1024px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .reallife-title {
+    margin-top: 0px;
+  }
+}
+@media (max-width: 767px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .reallife-title {
+    color: #221F20;
+    text-align: center;
+    font-size: 0.75rem;
+    margin-bottom: 16px;
+    line-height: 16px;
+    margin-top: 24px;
+    text-decoration: none;
+  }
+}
+.realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+  max-width: 687px;
+  margin-bottom: 8px;
+}
+@media (max-width: 1024px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle {
+    max-width: none;
+  }
+}
+@media (max-width: 767px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+    line-height: 25.92px;
+  }
+}
+.realstories-bg .realstories-slick .realstories-main-container .cutomer-details .reallife-description {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: -0.3px;
+  margin-bottom: 24px;
+}
+@media (max-width: 767px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .reallife-description {
+    text-align: center;
+    font-size: 0.875rem;
+    line-height: 20.72px;
+    margin-bottom: 24px;
+  }
+}
+.realstories-bg .realstories-slick .realstories-main-container .cutomer-details .customer-name {
+  color: #F26E10;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 26.88px;
+  margin-bottom: 6px;
+}
+@media (max-width: 767px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .customer-name {
+    font-size: 1rem;
+    line-height: 18.56px;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+}
+.realstories-bg .realstories-slick .realstories-main-container .cutomer-details .customer-profession {
+  color: #9E9A9B;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 15.68px;
+}
+@media (max-width: 767px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .customer-profession {
+    font-size: 0.875rem;
+    line-height: 16.24px;
+    text-align: center;
+  }
+}
+.realstories-bg .realstories-slick .realstories-main-container .cutomer-details .reverse-colon-wrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+}
+.realstories-bg .realstories-slick .realstories-main-container .cutomer-details .reverse-colon-wrap .reverse-colon-img {
+  margin-top: -10px;
+  margin-right: 2px;
+}
+@media (max-width: 767px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .reverse-colon-wrap .reverse-colon-img {
+    width: 49px;
+    height: 31px;
+    margin-top: 24px;
+  }
+}

@@ -1,0 +1,127 @@
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/InsuranceKiKitab/Insurance-ki-Kitab-comp/css/insurance-ki-kitab.scss ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.insurance-ki-kitab-container {
+  padding-bottom: 16px;
+  padding-top: 32px;
+}
+@media (max-width: 767px) {
+  .insurance-ki-kitab-container {
+    padding-top: 16px;
+  }
+}
+.insurance-ki-kitab-container > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+@media (max-width: 767px) {
+  .insurance-ki-kitab-container > .cmp-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: reverse;
+        -ms-flex-direction: column-reverse;
+            flex-direction: column-reverse;
+    gap: 16px;
+  }
+}
+.insurance-ki-kitab-container > .cmp-container .insurance-ki-kitab-image {
+  width: 100%;
+  max-width: 712px;
+}
+.insurance-ki-kitab-container > .cmp-container .insurance-ki-kitab-image .cmp-image .cmp-image__picture img {
+  width: 100%;
+}
+.insurance-ki-kitab-container > .cmp-container .insurance-ki-kitab-teaser-wpt {
+  width: 100%;
+  max-width: 411px;
+}
+@media (max-width: 767px) {
+  .insurance-ki-kitab-container > .cmp-container .insurance-ki-kitab-teaser-wpt {
+    max-width: initial;
+  }
+}
+.insurance-ki-kitab-container > .cmp-container .insurance-ki-kitab-teaser-wpt .cmp-teaser {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: column-reverse;
+          flex-direction: column-reverse;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+}
+.insurance-ki-kitab-container > .cmp-container .insurance-ki-kitab-teaser-wpt .cmp-teaser .cmp-teaser__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.insurance-ki-kitab-container > .cmp-container .insurance-ki-kitab-teaser-wpt .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  color: var(--IFL-Dark-blue, #00427E);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+}
+@media (max-width: 767px) {
+  .insurance-ki-kitab-container > .cmp-container .insurance-ki-kitab-teaser-wpt .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+    font-size: 0.875rem;
+    line-height: 19.6px;
+    letter-spacing: -0.2px;
+  }
+}
+.insurance-ki-kitab-container > .cmp-container .insurance-ki-kitab-teaser-wpt .cmp-teaser .cmp-teaser__content .cmp-teaser__description p a {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 48px;
+  padding: 0px 24px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 100px;
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  color: var(--Flowkit-White, #FFF);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+}
+@media (max-width: 767px) {
+  .insurance-ki-kitab-container > .cmp-container .insurance-ki-kitab-teaser-wpt .cmp-teaser .cmp-teaser__content .cmp-teaser__description p a {
+    height: 40px;
+    font-size: 0.875rem;
+    line-height: 16.24px;
+  }
+}
+.insurance-ki-kitab-container > .cmp-container .insurance-ki-kitab-teaser-wpt .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__picture img {
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .insurance-ki-kitab-container > .cmp-container .insurance-ki-kitab-teaser-wpt .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__picture img {
+    width: initial;
+  }
+}

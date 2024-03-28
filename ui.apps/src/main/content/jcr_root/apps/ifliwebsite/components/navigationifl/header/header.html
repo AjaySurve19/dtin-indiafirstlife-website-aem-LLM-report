@@ -1196,15 +1196,19 @@
     <div class="search_result_div-default">
       <div class="search_result_div-popular_searches_div">
         <div class="popular_searches_div-popular_searches">
-          <h3>${properties.searchCtaHeading}</h3>
-          <sly data-sly-list.searchCTAElements="${resource.children}">
-            <sly data-sly-test="${searchCTAElements.name=='searchCta'}">
-              <div data-sly-list.searchCTA="${searchCTAElements.children}" class="popular_searches-search_items">
-                <a href="${searchCTA.searchCTALink}" target="${searchCTA.searchCTATarget ? '_blank' : ''}"
-                  class="popular_searches-search_item">${searchCTA.searchCTAText}</a>
-              </div>
+          <div class="popular searchopenstate">
+            <h3>${properties.searchCtaHeading}</h3>
+            <sly data-sly-list.searchCTAElements="${resource.children}">
+              <sly data-sly-test="${searchCTAElements.name=='searchCta'}">
+                <div data-sly-list.searchCTA="${searchCTAElements.children}" class="popular_searches-search_items">
+                  <a href="${searchCTA.searchCTALink}" target="${searchCTA.searchCTATarget ? '_blank' : ''}"
+                    class="popular_searches-search_item">${searchCTA.searchCTAText}</a>
+                </div>
+              </sly>
             </sly>
-          </sly>
+          </div>
+          <div class="popular searchresultstate dsp-none">
+          </div>
         </div>
       </div>
       <sly data-sly-list.searchTypingElements="${resource.children}">
@@ -1229,8 +1233,7 @@
       </sly>
     </div>
     <div class="search_result_div-no_results dsp-none">
-      <p class="no_results-heading">${properties.noResultTitle ? properties.noResultTitle : 'No results for Car
-        insurance' @context='html'}</p>
+      <p class="no_results-heading">${properties.noResultTitle ? properties.noResultTitle : 'No results for' @context='html'}<span class="searchword"></span></p>
       <p class="no_results-description">${properties.noResultDesc ? properties.noResultTitle : 'Check that your search
         query has been entered correctly or try another search.'}</p>
     </div>

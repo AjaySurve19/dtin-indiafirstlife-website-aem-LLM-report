@@ -20,6 +20,10 @@
         display: flex;
         gap: 24px;
 
+        @include laptop {
+            justify-content: space-between;
+        }
+
 
         // change to tab view
         // @include mobile {
@@ -37,7 +41,7 @@
     }
 
     button#read-more-less {
-        display: none;  
+        display: none;
     }
 
     &__left {
@@ -56,12 +60,13 @@
         }
 
         &-text {
-            margin-bottom: 8px;
-            margin-top: 32px;
+            margin-bottom: 40px;
+            // margin-top: 32px;
 
             @include laptop {
                 margin-bottom: 32px;
-                margin-top: 24px;
+                // margin-top: 24px;  /*suggested by client */
+                margin-top: 0;
             }
 
             .cmp-text {
@@ -85,11 +90,18 @@
             h2 {
                 color: $Aubergine;
                 font-family: $gotham-pro;
-                font-size: rem(40px);
+                // font-size: rem(40px);
                 font-style: normal;
                 font-weight: map-get($font-weights, medium);
-                line-height: 46.4px;
+                // line-height: 46.4px;
+                font-size: rem(34px);
+                /*sugested by client*/
+                line-height: 40px;
+                /* sugested by client*/
 
+                // @include laptop{
+
+                // }
                 @include tab {
                     font-size: rem(24px);
                     line-height: 32px;
@@ -100,6 +112,10 @@
                     line-height: 30.24px;
                     flex-direction: column;
                 }
+            }
+
+            blockquote {
+                margin-top: 20px;
             }
 
             p {
@@ -393,7 +409,8 @@
             .title {
                 margin-top: 32px;
                 margin-bottom: 48px;
-                @include laptop{
+
+                @include laptop {
                     margin-top: 5px;
                     margin-bottom: 18px;
                 }
@@ -420,7 +437,7 @@
             .text {
                 margin-bottom: 40px;
 
-                @include laptop{
+                @include laptop {
                     margin-bottom: 18px;
                 }
 
@@ -480,6 +497,10 @@
 
     &__right {
         width: 57%;
+
+        @include laptop {
+            width: 51%;
+        }
 
         // add the tab view
         @include tab {
@@ -551,6 +572,7 @@
             li {
                 width: 8px;
                 height: 8px;
+                margin:0    ;
 
                 button {
                     height: inherit;
@@ -558,8 +580,11 @@
 
                     &::before {
                         font-size: rem(32px);
-                        color: #FFEFE4;
+                        background: #FFEFE4;
                         opacity: 1;
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 50%;
                         // color: #F4F3F4; //COMENTED BECAUSE DOTS WERE NOT VISIBLE
                     }
                 }
@@ -567,7 +592,9 @@
                 &.slick-active {
                     button {
                         &::before {
-                            color: $pumpkin;
+                            width: 10px;
+                            height: 10px;
+                            background: $pumpkin;
                         }
                     }
                 }
@@ -645,7 +672,7 @@
                     align-items: center;
                     height: 100%;
                     display: flex;
-                    justify-content: center;
+                    justify-content: flex-end;
                     flex-direction: column-reverse;
                     position: relative;
 
@@ -691,175 +718,188 @@
                         align-items: center;
                         padding: 40px 160px;
                         padding-right: 108px;
+                     
+                    
 
-                        @include laptop {
-                            padding: 14px 100px;
-                        }
+                    @include laptop {
+                        padding: 14px 100px;
+                        // min-height: 200px;
+                        padding-top: 8px;
+                        min-height: 200px;
+                        grid-template-rows: min-content;
+                        grid-template-columns: 85%;
 
-                        @include mobile {
-                            background: #F3F6FD; //
-                            padding: 32px 32px 48px;
-                            border-radius: 0px 0px 24px 48px;
-                            background: $kodama-white;
-                            grid-template-columns: 100%;
-                        }
                     }
 
-                    &__pretitle {
-                        grid-area: 4;
-                        color: $Edward;
-                        font-family: $gotham-pro;
+                    @include mobile {
+                        background: #F3F6FD; //
+                        padding: 32px 32px 48px;
+                        border-radius: 0px 0px 24px 48px;
+                        background: $kodama-white;
+                        grid-template-columns: 100%;
+                    }
+                }
+
+                &__pretitle {
+                    grid-area: 4;
+                    color: $Edward;
+                    font-family: $gotham-pro;
+                    font-size: rem(12px);
+                    font-style: normal;
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 13.92px;
+                    margin-top: 8px;
+
+                    @include mobile {
                         font-size: rem(12px);
                         font-style: normal;
+                        font-weight: map-get($font-weights, regular);
+
+                    }
+                }
+
+                &__title {
+                    grid-area: 2;
+                    color: $Aubergine;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-style: normal;
+                    font-weight: map-get($font-weights, medium); //figma : 400
+                    line-height: 16.24px;
+                    letter-spacing: -0.2px;
+
+                    @include mobile {
+                        font-style: normal;
                         font-weight: map-get($font-weights, medium);
-                        line-height: 13.92px;
-                        margin-top: 8px;
+                    }
+                }
 
-                        @include mobile {
-                            font-size: rem(12px);
-                            font-style: normal;
-                            font-weight: map-get($font-weights, regular);
+                &__description {
+                    grid-area: 1;
+                    margin-bottom: 8px;
 
-                        }
+                    @include mobile {
+                        margin-bottom: 12px;
                     }
 
-                    &__title {
-                        grid-area: 2;
-                        color: $Aubergine;
+                    p {
+                        margin: 0px;
+                        color: $Aubergine; //
                         font-family: $gotham-pro;
-                        font-size: rem(14px);
+                        font-size: rem(32px);
                         font-style: normal;
                         font-weight: map-get($font-weights, medium); //figma : 400
-                        line-height: 16.24px;
-                        letter-spacing: -0.2px;
-
-                        @include mobile {
-                            font-style: normal;
-                            font-weight: map-get($font-weights, medium);
-                        }
-                    }
-
-                    &__description {
-                        grid-area: 1;
-                        margin-bottom: 8px;
-
-                        @include mobile {
-                            margin-bottom: 12px;
-                        }
-
-                        p {
-                            margin: 0px;
-                            color: $Aubergine; //
-                            font-family: $gotham-pro;
-                            font-size: rem(32px);
-                            font-style: normal;
-                            font-weight: map-get($font-weights, medium); //figma : 400
-                            line-height: 34.56px;
-
-                            @include laptop {
-                                font-size: rem(28px);
-                                line-height: 30.56px;
-                            }
-
-                            @include mobile {
-                                color: $Aubergine;
-                                font-size: rem(20px);
-                                line-height: 23.2px;
-                            }
-                        }
-                    }
-
-                    &__action-container {
-                        display: flex;
-                        gap: 16px;
-                        padding: 16px 0 24px 0;
-                        border-bottom: 1px solid #D3D3D3; //
+                        line-height: 34.56px;
 
                         @include laptop {
-                            padding: 8px 0 8px 0;
+                            font-size: rem(28px);
+                            line-height: 30.56px;
                         }
 
                         @include mobile {
-                            gap: 10px;
-                            padding: 16px 0px;
+                            color: $Aubergine;
+                            font-size: rem(20px);
+                            line-height: 23.2px;
                         }
                     }
+                }
 
-                    &__action-link {
-                        display: flex;
-                        min-width: 109px;
-                        height: 40px;
-                        padding: 12px 24px;
-                        justify-content: center;
-                        align-items: center;
-                        border-radius: 24px;
-                        border: 1px solid $primary-black;
-                        font-family: $gotham-pro;
-                        font-size: rem(14px);
-                        font-style: normal;
-                        font-weight: map-get($font-weights, regular);
-                        line-height: 16px;
-                        color: $primary-black;
+                &__action-container {
+                    display: flex;
+                    gap: 16px;
+                    padding: 16px 0 24px 0;
+                    border-bottom: 1px solid #D3D3D3; //
 
-                        @include mobile {
-                            padding: 12px 16px;
-                            min-width: 135px;
-                        }
-
-                        &:first-child {
-                            color: $primary-white;
-                            background: $dark-blue;
-                            border: none;
-                        }
+                    @include laptop {
+                        padding: 8px 0 8px 0;
                     }
 
-                    &__picture {
+                    @include mobile {
+                        gap: 10px;
+                        padding: 16px 0px;
+                    }
+                }
+
+                &__action-link {
+                    display: flex;
+                    min-width: 109px;
+                    height: 40px;
+                    padding: 12px 24px;
+                    justify-content: center;
+                    align-items: center;
+                    border-radius: 24px;
+                    border: 1px solid $primary-black;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-style: normal;
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 16px;
+                    color: $primary-black;
+
+                    @include mobile {
+                        padding: 12px 16px;
+                        min-width: 135px;
+                    }
+
+                    &:first-child {
+                        color: $primary-white;
+                        background: $dark-blue;
+                        border: none;
+                    }
+                }
+
+                &__picture {
+                    width: 100%;
+                    cursor: pointer;
+                    display: flex;
+                    justify-content: flex-end;
+                    img {
                         width: 100%;
-                        cursor: pointer;
+                        max-height: 292px;
+                        height: 100%;
 
-                        img {
+                        @include laptop {
+                            max-height: 270px;
+                            // max-height: unset;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .hompage-shaped-img {
+        .cmp-teaser {
+            .cmp-teaser__picture-wrap {
+                .cmp-teaser__picture {
+                    display: flex;
+                    justify-content: flex-end;
+
+                    img {
+                        width: 94%;
+
+                        @include mobile {
                             width: 100%;
-                            max-height: 292px;
-                            height: 100%;
-
-                            @include laptop {
-                                max-height: 270px;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        .hompage-shaped-img{
-            .cmp-teaser {
-                .cmp-teaser__picture-wrap{
-                    .cmp-teaser__picture{
-                        display: flex;
-                        justify-content: flex-end;
-                        img{
-                            width: 93%;
-                            @include mobile{
-                                width: 100%;
-                            }
                         }
                     }
                 }
             }
         }
     }
+}
 
-    &.customer-services-banner__main-container {
-        @include mobile {
-            // border-bottom: 1px solid #DEDCDD;
-            padding: 24px 16px;
-            margin-bottom: 16px;
-        }
-
-        .cmp-container {
-            gap: 24px;
-            align-items: flex-start;
-        }
+&.customer-services-banner__main-container {
+    @include mobile {
+        // border-bottom: 1px solid #DEDCDD;
+        padding: 24px 16px;
+        margin-bottom: 16px;
     }
+
+    .cmp-container {
+        gap: 24px;
+        align-items: flex-start;
+    }
+}
 }
 
 .banner .banner__right .video-card .cmp-teaser .cmp-teaser__picture-wrap {

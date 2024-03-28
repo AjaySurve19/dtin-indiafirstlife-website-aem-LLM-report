@@ -1,0 +1,445 @@
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/aboutUs/aboutUsTabs/css/aboutUsTabs.scss ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+*::after,
+*::before {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+html,
+body,
+div,
+span,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+abbr,
+address,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+samp,
+small,
+strong,
+sub,
+sup,
+var,
+b,
+i,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  background: transparent;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+body {
+  font-family: "Gotham Pro", sans-serif;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+input {
+  outline: 0;
+  border: 0;
+}
+
+body,
+html,
+button,
+input {
+  line-height: normal;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+html {
+  font-size: 1rem;
+}
+
+.tabs.about_tabs_wrapper .cmp-tabs {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  position: relative;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tablist {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  max-width: 1280px;
+  width: 100%;
+  height: -webkit-max-content;
+  height: -moz-max-content;
+  height: max-content;
+  padding: 8px;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 16px;
+  border-radius: 48px;
+  background: #edf4fd;
+  z-index: 1;
+  position: sticky;
+  top: 111px;
+}
+@media (max-width: 767px) {
+  .tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tablist {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    padding: 10px 16px 10px 11px;
+    -webkit-box-pack: unset;
+        -ms-flex-pack: unset;
+            justify-content: unset;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    gap: 24px;
+    -ms-flex-item-align: stretch;
+        align-self: stretch;
+    border-radius: 0px;
+    background: #edf4fd;
+    -ms-flex-wrap: nowrap;
+        flex-wrap: nowrap;
+    overflow: scroll;
+    max-width: 100%;
+  }
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 8px 12px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  color: #1C2945;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 18.56px;
+}
+@media (max-width: 767px) {
+  .tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab {
+    padding: 6px 12px;
+    color: #1C2945;
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 18.56px;
+    height: -webkit-max-content;
+    height: -moz-max-content;
+    height: max-content;
+    width: -webkit-min-content;
+    width: -moz-min-content;
+    width: min-content;
+    min-width: -webkit-max-content;
+    min-width: -moz-max-content;
+    min-width: max-content;
+  }
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab.cmp-tabs__tab--active {
+  border: none;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 8px 15px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 2.5px;
+  border-radius: 40px;
+  background: #c7e0f8;
+  color: #1C2945;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  width: -webkit-min-content;
+  width: -moz-min-content;
+  width: min-content;
+  min-width: -webkit-max-content;
+  min-width: -moz-max-content;
+  min-width: max-content;
+}
+@media (max-width: 767px) {
+  .tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab.cmp-tabs__tab--active {
+    color: #1C2945;
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 18.56px;
+  }
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab.cmp-tabs__tab--active::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background-image: url("/content/dam/ifliwebsite/icons/right-tab-arrow.png");
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel {
+  width: 100%;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper.text_img_right_image .cmp-container {
+  display: grid;
+  grid-template-areas: "heading heading" "leftDetails imageSection" "leftDetails imageSection";
+  -webkit-column-gap: 23px;
+     -moz-column-gap: 23px;
+          column-gap: 23px;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper.text_img_right_image .cmp-container .title .cmp-title {
+  text-align: center;
+  max-width: 949px;
+  margin: 0;
+  width: 100%;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper.text_img_right_image .cmp-container .title .cmp-title .cmp-title__text {
+  color: #000;
+  text-align: left;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 3.5rem;
+  font-weight: 500;
+  line-height: 64.96px;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper.text_img_right_image .cmp-container .text:nth-child(2) {
+  grid-area: leftDetails;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper.text_img_right_image .cmp-container .image {
+  grid-area: imageSection;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper.text_img_right_image .cmp-container .image .cmp-image {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper.text_img_right_image .cmp-container .image .cmp-image img {
+  width: 750px;
+  height: 550px;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper .cmp-container {
+  display: grid;
+  grid-template-areas: "heading heading" "leftDetails rightDetails" "imageSection imageSection";
+  -webkit-column-gap: 24px;
+     -moz-column-gap: 24px;
+          column-gap: 24px;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper .cmp-container .title {
+  grid-area: heading;
+  margin-bottom: 55px;
+  margin-top: 65px;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper .cmp-container .title .cmp-title {
+  text-align: center;
+  max-width: 845px;
+  margin: 0 auto;
+  width: 100%;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper .cmp-container .title .cmp-title .cmp-title__text {
+  color: #000;
+  text-align: center;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 3.5rem;
+  font-weight: 500;
+  line-height: 64.96px;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper .cmp-container .text:nth-child(2) {
+  grid-area: leftDetails;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper .cmp-container .text:nth-child(3) {
+  grid-area: rightDetails;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper .cmp-container .text .cmp-text p {
+  color: #000;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 18.56px;
+  letter-spacing: -0.3px;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper .cmp-container .image {
+  grid-area: imageSection;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper .cmp-container .image .cmp-image {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+}
+.tabs.about_tabs_wrapper .cmp-tabs .cmp-tabs__tabpanel .text_img_wrapper .cmp-container .image .cmp-image img {
+  width: 916.496px;
+  height: 668px;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.tabs.about-us-orange-tabs .cmp-tabs {
+  width: 100%;
+}
+.tabs.about-us-orange-tabs .cmp-tabs .cmp-tabs__tablist {
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  background: var(--Grays-White, #fff);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 8px 0 8px 0;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  list-style: none;
+  position: unset;
+  top: unset;
+  z-index: unset;
+}
+@media (max-width: 767px) {
+  .tabs.about-us-orange-tabs .cmp-tabs .cmp-tabs__tablist {
+    padding: 24px 0 8px;
+    border-bottom: 1px solid #DEDCDD;
+    margin-bottom: 40px;
+  }
+}
+.tabs.about-us-orange-tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab {
+  background: var(--Grays-White, #fff);
+  border-radius: 8px 8px 1px 1px;
+  color: #221f20;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  line-height: 18px;
+  padding: 17px 24px 16px 24px;
+}
+@media (max-width: 767px) {
+  .tabs.about-us-orange-tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab {
+    font-size: 0.875rem;
+    padding: 16px 20px;
+  }
+}
+.tabs.about-us-orange-tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab.cmp-tabs__tab--active {
+  background: #FFEFE4;
+  font-weight: 500;
+  position: relative;
+  left: 0;
+  border-radius: 8px 8px 1px 1px;
+  border-bottom: 3px solid orange;
+  padding: 17px 24px 16px 24px;
+}
+.tabs.about-us-orange-tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab.cmp-tabs__tab--active::before {
+  content: "";
+  width: unset;
+  height: unset;
+  background-image: url("/content/dam/ifliwebsite/icons/right-tab-arrow.png");
+}
+@media (max-width: 767px) {
+  .tabs.about-us-orange-tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab.cmp-tabs__tab--active {
+    padding: 20px 16px;
+  }
+}
+
+.non-stickey-tab .cmp-tabs__tablist {
+  position: sticky;
+  z-index: 1;
+}

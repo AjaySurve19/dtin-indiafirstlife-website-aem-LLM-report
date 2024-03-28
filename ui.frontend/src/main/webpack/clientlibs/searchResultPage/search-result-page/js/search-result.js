@@ -1,33 +1,24 @@
 import { callGetSearchResultApi } from "./api";
-import { renderSearchPageFn } from "./render";
+import { renderSearchPageFn,renderTabsSearch} from "./render";
 
 $(document).ready(function () {
+    tabclicks();
+    const currentUrl = window.location.href;
+    const searchParams = new URLSearchParams(new URL(currentUrl).search);
+    const resultValue = searchParams.get('result');
+    console.log(resultValue);
+    if (resultValue != "" && resultValue != undefined) {
+        $('.search-result-text').text(resultValue);
+        searchResultFn(resultValue);
+    }
+});
+export function tabclicks() {
     $('.tabs_div-tab_evt').on('click', function () {
         var thisTabDataAttrVal = $(this).attr("data-result-tab");
         $("[data-result_tab-content='" + thisTabDataAttrVal + "']").removeClass('dsp-none').siblings(".result_page-tab_content").addClass('dsp-none');
         $(this).addClass('active').siblings('.tabs_div-tab_evt').removeClass('active');
     })
-
-    // Search Result Logic
-    // Get the current URL
-    const currentUrl = window.location.href;
-
-    // Create a URLSearchParams object with the query parameters
-    const searchParams = new URLSearchParams(new URL(currentUrl).search);
-
-    // Get the value of a specific query parameter
-    const resultValue = searchParams.get('result');
-
-    console.log(resultValue);
-
-    if (resultValue != "" && resultValue != undefined) {
-        $('.search-result-text').text(resultValue);
-        searchResultFn(resultValue);
-    }
-
-    // Search Result Logic
-});
-
+}
 
 function searchResultFn(inputValue) {
     // Check if input value is at least 3 characters long and if result count exists
@@ -43,7 +34,13 @@ function searchResultFn(inputValue) {
                 }).get();
 
                 console.log(res);
-                renderSearchPageFn(resultData, assetData, cfResult, count);
+                if (resultData.length > 0 || assetData.length > 0 || cfResult.length > 0) {
+                    renderTabsSearch(resultData, assetData, cfResult);
+                    //renderSearchPageFn(resultData, assetData, cfResult, count);
+                }
+                if (resultData.length == 0 && assetData.length == 0 && cfResult.length== 0) { 
+                    document.querySelector("result_page-heading_div").innerHTML = "No Results Found for " + inputValue;
+                }
             })
             .catch(function (error) {
                 console.error(error);

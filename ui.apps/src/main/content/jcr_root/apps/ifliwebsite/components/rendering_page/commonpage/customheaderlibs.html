@@ -1,19 +1,15 @@
 <meta name="robots" content="noindex, nofollow"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/content/dam/ifliwebsite/icons/favicon.png" />
-<link rel="shortcut icon" href="/content/dam/ifliwebsite/icons/favicon.png"
-    type="image/x-icon" />
-
-<!--Meta Tags Start here -->
-<sly data-sly-list.metaTags="${resource.children}">
-    <sly data-sly-test="${metaTags.name=='metaTags'}">
-        <sly data-sly-list="${metaTags.children}">
-            <meta name="${item.metaName}" content="${item.metaContent}" />
-        </sly>
-    </sly>
+<link rel="shortcut icon" href="/content/dam/ifliwebsite/icons/favicon.png" type="image/x-icon" />
+<sly data-sly-test="${pageProperties.facebookver}"><meta name="facebook-domain-verification" content="${pageProperties.facebookver}" /></sly><sly data-sly-test="${!pageProperties.facebookver}"><meta name="facebook-domain-verification" content="${inheritedPageProperties.facebookver}" /></sly>
+<sly data-sly-test="${pageProperties.gsc}"><meta name="google-site-verification" content="${pageProperties.gsc}" /></sly><sly data-sly-test="${!pageProperties.gsc}"><meta name="google-site-verification" content="${inheritedPageProperties.gsc}" /></sly>
+<sly data-sly-test="${!wcmmode.edit}">
+<sly data-sly-use.obj="${'com.ifli.website.core.models.HrefLangModel'}"><sly data-sly-test="${obj.getAlternateLanguageLinks}"><sly data-sly-list.item="${obj.getAlternateLanguageLinks}"><link rel="alternate" href="${item.contentPath}" hreflang="${item.langCode}"/></sly></sly><link rel="alternate" href="${currentPage.path}" hreflang="x-default"/></sly>
 </sly>
+<!--Meta Tags Start here -->
+<sly data-sly-list.metaTags="${resource.children}"><sly data-sly-test="${metaTags.name=='metaTags'}"><sly data-sly-list="${metaTags.children}"><meta name="${item.metaName}" content="${item.metaContent}" /></sly></sly></sly>
 <!--Meta Tags Ends here -->
 <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Black.woff2" rel="preload"
     type="font/woff2">
@@ -69,30 +65,22 @@
 </style>
 
 <!-- Analytics Page Data Call Start -->
-<sly data-sly-use.data="${'com.ifli.website.core.models.AnalyticsModel'}">
-    <input type="hidden" id="name" value="${data.name}">
-    <input type="hidden" id="siteSection" value="${data.siteSection}">
-    <input type="hidden" id="pageType" value="${data.pagetype}">
-    <input type="hidden" id="siteSubSection" value="${data.siteSubSection}">
-    <input type="hidden" id="pageURL" value="${data.pageURL}">
-    <input type="hidden" id="pathName" value="${data.pathName}">
-  </sly>
+<sly data-sly-use.data="${'com.ifli.website.core.models.AnalyticsModel'}"><input type="hidden" id="name" value="${data.name}"><input type="hidden" id="siteSection" value="${data.siteSection}"><input type="hidden" id="pageType" value="${data.pagetype}"><input type="hidden" id="siteSubSection" value="${data.siteSubSection}"><input type="hidden" id="pageURL" value="${data.pageURL}"><input type="hidden" id="pathName" value="${data.pathName}"></sly>
   <!-- Analytics Page Data Call End -->
+<!-- Google Tag Manager --><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TLMJHJ');</script><!-- End Google Tag Manager -->
+<!-- Organization Schema Start--><sly data-sly-test="${pageProperties.orgschema}"><script type="application/ld+json">${pageProperties.orgschema @context="scriptComment"} </script></sly><sly data-sly-test="${!pageProperties.orgschema}"><script type="application/ld+json">${inheritedPageProperties.orgschema @context="scriptComment"} </script></sly> <!-- Organization Schema End-->
+<!-- Website Schema Start--><sly data-sly-test="${pageProperties.webschema}"><script type="application/ld+json">${pageProperties.webschema @context="scriptComment"} </script></sly><sly data-sly-test="${!pageProperties.webschema}"><script type="application/ld+json">${inheritedPageProperties.webschema @context="scriptComment"} </script></sly> <!-- Website Schema End-->
+<!-- Category Schema Start--><sly data-sly-test="${pageProperties.categoryschema}"><script type="application/ld+json">${pageProperties.categoryschema @context="scriptComment"} </script></sly><!-- Category Schema End-->
 
-  <sly data-sly-test="${pageProperties.orgschema}">
-    <script type="application/ld+json">${pageProperties.orgschema @context="scriptComment"} </script>
- </sly>
- <sly data-sly-test="${!pageProperties.orgschema}">
-    <script type="application/ld+json">${inheritedPageProperties.orgschema @context="scriptComment"} </script>
- </sly> 
-
-  <sly data-sly-test="${pageProperties.webschema}">
-    <script type="application/ld+json">${pageProperties.webschema @context="scriptComment"} </script>
- </sly>
- <sly data-sly-test="${!pageProperties.webschema}">
-    <script type="application/ld+json">${inheritedPageProperties.webschema @context="scriptComment"} </script>
- </sly> 
- <sly data-sly-test="${pageProperties.categoryschema}">
-    <script type="application/ld+json">${pageProperties.categoryschema @context="scriptComment"} </script>
- </sly>
-<sly data-sly-resource="${'contexthub' @ resourceType='granite/contexthub/components/contexthub'}" />
+<sly data-sly-include="ocd.html"></sly>
+<script>
+    window.adobeDataLayer = window.adobeDataLayer || [];
+  </script>
+  
+<sly data-sly-use.data="${'com.ifli.website.core.models.IFLConfigModel'}">
+    <sly data-sly-list.apimap="${data.getConfigMap}">
+        <sly data-sly-test="${apimap=='anlaytics'}">
+            <script src="${data.getConfigMap[apimap] @context = 'uri'}" async></script>
+        </sly>  
+    </sly>
+</sly>

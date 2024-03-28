@@ -1,191 +1,100 @@
-export function renderSearchPageFn(resultData, assetData, cfData, count) {
-    const $blogSearches = $('.blogs_section-blogs_wrapper');
-    const $podcastSearches = $('.podcasts_section-podcasts_wrapper');
-    const $productSearches = $('.products_section-product_wrapper');
-    const $documentSearches = $('.others_section-result_div_wrapper.documents');
-    const $othersSearches = $('.others_section-result_div_wrapper.others');
-
-
-    // Define arrays to store different types of data
-    let blogs = [];
-    let podcasts = [];
-    let others = [];
-
-    // Iterate through the resultData array
-    resultData.forEach(function (item) {
-        // Check if the searchtags value is not empty
-        if (item.searchtags !== "") {
-            // Check the searchtags value to determine where to push the item
-            if (item.searchtags.includes('blog')) {
-                blogs.push(item);
-            } else if (item.searchtags.includes('podcast')) {
-                podcasts.push(item);
-            } else {
-                // If searchtags is neither "blogs" nor "podcasts", push it to others
-                others.push(item);
-            }
-        } else {
-            // If searchtags is empty, push the item to others
-            others.push(item);
-        }
-    });
-
-    // Render blogs
-    renderContent(blogs, $blogSearches, generateResultHTML, count);
-
-    // Render podcasts
-    renderContent(podcasts, $podcastSearches, generatePodcastHTML, count);
-
-    // Render products
-    renderContent(cfData, $productSearches, generateProductsHTML, count);
-
-    // Render documents
-    renderContent(assetData, $documentSearches, generateDocumentHTML, count);
-
-    // Render others
-    renderContent(others, $othersSearches, generateOthersHTML, count);
-
-    // Update result numbers
-    updateResultNumbers(resultData, assetData, cfData, blogs, podcasts, others);
-
-
-    // if (blogs.length === 0) {
-    //     $blogSearches.append('<span>No results found</span>');
-    // }
-    // if (podcasts.length === 0) {
-    //     $podcastSearches.append('<span>No results found</span>');
-    //     $('.podcasts_section-load_more').addClass('dsp-none');
-    // }
-    // if (others.length === 0) {
-    //     $othersSearches.append('<span>No results found</span>');
-    // }
-    // if (assetData.length === 0) {
-    //     $documentSearches.append('<span>No results found</span>');
-    // }
-
-    // $('.result_page-heading_div-subheading .result-number').text(resultData.length + assetData.length + cfData.length);
-    // $('[data-result-tab=blogs] sup').text(blogs.length);
-    // $('[data-result-tab=products] sup').text(cfData.length);
-    // $('[data-result-tab=podcasts] sup').text(podcasts.length);
-    // $('[data-result-tab=documents] sup').text(assetData.length);
-    // $('[data-result-tab=others] sup').text(others.length);
-
-    // blogs.forEach(function (blog) {
-    //     $blogSearches.append(generateResultHTML(blog));
-    // })
-    // cfData.forEach(function (product) {
-    //     $productSearches.append(generateProductsHTML(product));
-    // })
-    // podcasts.forEach(function (podcast) {
-    //     $podcastSearches.append(generatePodcastHTML(podcast));
-    // })
-    // assetData.forEach(function (asset) {
-    //     $documentSearches.append(generateDocumentHTML(asset));
-    // })
-    // others.forEach(function (other) {
-    //     $othersSearches.append(generateOthersHTML(other));
-    // })
-
-    // for (let i = 0; i < resultData.length; i++) {
-
-    //     if (blogs.length > 0) {
-    //         $blogSearches.append(generateResultHTML(blogs[i]));
-    //     }
-    //     if (cfData.length > 0) {
-    //         $productSearches.append(generateProductsHTML(cfData[i]));
-    //     }
-    //     if (podcasts.length > 0) {
-    //         $podcastSearches.append(generatePodcastHTML(podcasts[i]));
-    //     }
-    //     if (assetData.length > 0) {
-    //         $documentSearches.append(generateDocumentHTML(assetData[i]));
-    //     }
-    //     if (others.length > 0) {
-    //         $othersSearches.append(generateOthersHTML(others[i]));
-    //     }
-    // }
-}
-
+import { tabclicks } from "./search-result";
+var cardscount = parseInt(document.getElementById("searchpagecount").value);
 function renderContent(data, $container, generateHTMLFunction, visibleItemCount) {
-    $container.empty(); // Clear existing content
-
+    $container.innerHTML = "";
     // Loop through the data array
     for (let i = 0; i < data.length; i++) {
         // Generate HTML markup for each data item
-        const html = generateHTMLFunction(data[i]);
-
-        // Append the HTML to the container
-        if (i < visibleItemCount) {
-            // If the index is less than the visible item count, remove 'dsp-none' class
-            $container.append(html);
+        let html = generateHTMLFunction(data[i]);
+        // Create a new DOMParser instance
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        let divElement;
+        if ($container.classList.contains("blogs_section-blogs_wrapper")) {
+            divElement = doc.querySelector('a');
+            // Add class to the <div> element based on the index
+            if (doc && i >= visibleItemCount) {
+                divElement.classList.add('dsp-none');
+            }
+            // Append the modified HTML to the container
+            $container.appendChild(divElement);
         } else {
-            // If the index is equal to or greater than the visible item count, add 'dsp-none' class
-            $container.append($(html).addClass('dsp-none'));
+            divElement = doc.querySelector('div');
+            // Add class to the <div> element based on the index
+            if (doc && i >= visibleItemCount) {
+                divElement.classList.add('dsp-none');
+                 // Append the modified HTML to the container
+                $container.appendChild(divElement);
+            } else { 
+                $container.appendChild(divElement);
+            }
+           
         }
     }
 }
 
-// Function to update result numbers
-function updateResultNumbers(resultData, assetData, cfData, blogs, podcasts, others) {
-    $('.result_page-heading_div-subheading .result-number').text(resultData.length + assetData.length + cfData.length);
-    $('[data-result-tab=blogs] sup').text(blogs.length);
-    $('[data-result-tab=products] sup').text(cfData.length);
-    $('[data-result-tab=podcasts] sup').text(podcasts.length);
-    $('[data-result-tab=documents] sup').text(assetData.length);
-    $('[data-result-tab=others] sup').text(others.length);
-}
-
-
 function generateResultHTML(data) {
     // Generate HTML for each data item
 
-    let blogTitle = data.blogtitle != '' ? data.blogtitle : data.title;
-    let featureImage = data.featuredImage;
+    let blogTitle = data.blogtitle != '' ? data.blogtitle : data.podcasttitle;
+    if (blogTitle == "") {
+        blogTitle = data.title
+    }
+    let featureImage = data.hasOwnProperty("featuredImage") && data.featuredImage != '' ? data.featuredImage : '';
+    if (featureImage == '' || featureImage == undefined) {
+        featureImage = data.hasOwnProperty("podcastimage") && data.podcastimage != '' ? data.podcastimage : '';
+    }
     let redirection = data.url;
-    let blogDate = data.blog_date != '' ? formatDate(data.blog_date) : '';
-    let authorName = data.authorName;
+    let blogDate = data.hasOwnProperty("blog_date") && data.blog_date != '' ? '• ' + formatDate(data.blog_date) : '';
+    if (blogDate == '' || blogDate == undefined) {
+        blogDate = data.hasOwnProperty("podcastdate") && data.podcastdate != '' ? '• ' + formatDate(data.podcastdate) : '';
+    }
+    if (blogDate == undefined) {
+        blogDate = "";
+    }
+    let authorName = data.hasOwnProperty("authorName") && data.authorName != '' ? data.authorName : '';
+    if (authorName == '' || authorName == undefined) {
+        authorName = data.hasOwnProperty("poddesc") && data.poddesc != '' ?  data.poddesc : '';
+    }
+    if (authorName == undefined) {
+        authorName = '';
+    }
+    let viewcount = data.hasOwnProperty("viewcount") && data.viewcount != '' ?  '• '+data.viewcount+' Views' : '';
 
-    var blogHTML = '<div class="blogs_section-blog_wrapper">' +
-        '            <img src="' + featureImage + '" alt="banner">' +
-        '            <div class="blog_wrapper-blog_details">' +
-        '                <div class="blog_details-blog_detail_tab dsp-none"><span>Investment</span></div>' +
-        '                <h3>' + blogTitle + '</h3>' +
+
+    var blogHTML = '<a href="' + redirection + '" class="blogs_section-blog_wrapper">'
+    if (featureImage != '') {
+        blogHTML += '            <img src="' + featureImage + '" alt="banner">'
+    }
+    let tagshtml='';
+    if (data.hasOwnProperty("cat_type") && data.cat_type != '') {
+        let tags = data.cat_type.replace("[", "").replace("]", "").split(",");
+      
+        for (var i = 0; i < tags.length; i++) {
+            tagshtml = '<div class="blog_details-blog_detail_tab">';
+            tagshtml += ' <span>' + tags[i].replace("ifliwebsite:blog-type/", "").replaceAll("-", "") + '</span>';
+            tagshtml += '</div>';
+        }
+       
+    } else if (data.hasOwnProperty("podcastepisode") && data.podcastepisode != '') { 
+        tagshtml = '<div class="blog_details-blog_detail_tab">'+
+            '<span>' + data.podcastepisode + '</span>'+
+             '</div>';
+    }
+    
+    blogHTML += '<div class="blog_wrapper-blog_details">'
+    if (tagshtml != '') {
+        blogHTML +='<div class="blog_details-blog_detail_tab">' + tagshtml + '</div>'
+    }
+    blogHTML += '<h3>' + blogTitle + '</h3>' +
         '                <div class="blog_details-blog_date_div">' +
-        '                    <span>' + authorName + '</span>' +
+        '                    <span> ' + authorName + '</span>' +
         '                    <span>' + blogDate + '</span>' +
-        '                    <span class="dsp-none"></span>' +
-        '                </div>' +
-        '                <a href="' + redirection + '" class="blog_details-read_more">' +
-        '                    <span>Read more</span>' +
-        '                </a>' +
-        '            </div>' +
-        '        </div>';
-
-    return blogHTML;
-
-}
-
-function generatePodcastHTML(data) {
-    // Generate HTML for each data item
-
-    let podcastTitle = data.podcasttitle != '' ? data.podcasttitle : data.title;
-    let featureImage = data.featuredImage;
-    let redirection = data.url;
-    let podcastdate = data.podcastdate != '' ? formatDate(data.podcastdate) : '';
-    let authorName = data.authorName;
-
-    var blogHTML = '<a href="' + redirection + '"><div class="podcasts_section-podcast_wrapper">' +
-        '            <img src="' + featureImage + '" alt="banner">' +
-        '            <div class="podcast_wrapper-podcast_details">' +
-        '                <div class="podcast_details-podcast_detail_tab"><span></span></div>' +
-        '                <h3>' + podcastTitle + '</h3>' +
-        '                <div class="podcast_details-podcast_date_div">' +
-        '                    <span>' + authorName + '</span>' +
-        '                    <span>' + podcastdate + ' </span>' +
+        '                    <span>' + viewcount + '</span>' +
         '                    <span class="dsp-none"></span>' +
         '                </div>' +
         '            </div>' +
-        '        </div></a>';
+        '        </a>';
 
     return blogHTML;
 
@@ -222,7 +131,7 @@ function generateProductsHTML(data) {
         '<span>Term Insurance</span>' +
         '</div>' +
         '<h3>' + productName + '</h3>' +
-        '<p class="plan_div-plan_description dsp-none"></p>' +
+        '<p class="plan_div-plan_description">'+data.productDescription.replaceAll("<p>","").replaceAll("</p>","")+'</p>' +
         '</div>' +
         '<div class="product_wrapper-plan_features">' +
         '</div>' +
@@ -260,11 +169,12 @@ function generateDocumentHTML(data) {
     let documentURL = data.url + '.coredownload.inline.pdf';
 
     var documentHTML = '<div class="others_section-result_div">' +
+        '<a href="' + documentURL + '"  target="_blank"">' +
         '        <h3>' + documentTitle + '</h3>' +
         '        <p class="dsp-none">Get Term Life Insurance Plan from IndiaFirst at affordable premiums with 40 years coverage to secure family\'s' +
         '            financial needs. Know more about IndiaFirst Life Plan now!</p>' +
-        '        <a href="' + documentURL + '" class="result_div-know_more" target="_blank">Know More</a>' +
-        '    </div>';
+        '        <div class="result_div-know_more">Know More</div>' +
+        '    </a></div>';
     return documentHTML;
 
 }
@@ -300,12 +210,15 @@ function generateOthersHTML(data) {
     }
 
     let desc = data.blog_desc != '' ? data.blog_desc : data.poddesc;
-
+    if (desc == '' || desc == undefined) {
+        desc = '';
+    }
     var documentHTML = '<div class="others_section-result_div">' +
+        '<a  href="' + documentURL + '" target="_blank">' +
         '        <h3>' + documentTitle + '</h3>' +
         '        <p>' + desc + '</p>' +
-        '        <a href="' + documentURL + '" class="result_div-know_more" target="_blank">Know More</a>' +
-        '    </div>';
+        '        <div class="result_div-know_more" >Know More</div>' +
+        '    </a></div>';
     return documentHTML;
 
 }
@@ -329,9 +242,8 @@ function formatDate(inputDate) {
     return formattedDate;
 }
 
-$(document).ready(function () {
-
-    let visibleCount = $('.resultCount').val();
+function viewMore() {
+    let visibleCount = parseInt(document.querySelector("#searchpagecount").value);
     $('.viewMore').on('click', function (e) {
         let ele = $(this).prev().children('.dsp-none'); // Select only hidden elements
         let batchSize = 6; // Number of elements to show per click
@@ -350,6 +262,118 @@ $(document).ready(function () {
             $(this).hide();
         }
     });
+}
+function segeratteobj(data) {
+    const groupedData = data.reduce((acc, obj) => {
+        let searchtags = obj.searchtags
+            .replace('[', '')  // Remove '['
+            .replace(']', '')  // Remove ']'
+            .split(',')
+            .map(tag => tag.trim().replace('ifliwebsite:search-tags/', '')); // Remove prefix
+
+        // Handle empty searchtags
+        if (searchtags.length === 0 || searchtags[0] === "") {
+            searchtags = ['others'];
+        }
+
+        searchtags.forEach(tag => {
+            if (!acc[tag]) {
+                acc[tag] = [];
+            }
+            acc[tag].push(obj);
+        });
+        return acc;
+    }, {});
+
+    return groupedData;
+}
 
 
-});
+export function renderTabsSearch(resultData, assetData, cfResult) {
+    $('.result_page-heading_div-subheading .result-number').text(resultData.length + assetData.length + cfResult.length);
+    if (cfResult.length > 0) {
+        rendertabHtml("products", cfResult.length, cfResult);
+    }
+    if (assetData.length > 0) {
+        rendertabHtml("documents", assetData.length, assetData);
+    }
+    let resultDataseg = segeratteobj(resultData);
+    let tabname = Object.keys(resultDataseg);
+    for (let i = 0; i < tabname.length; i++) {
+        rendertabHtml(tabname[i], resultDataseg[tabname[i]].length, resultDataseg[tabname[i]]);
+    }
+
+    document.querySelectorAll(".tabs_div-tab")[0].classList.add("active");
+    document.querySelector("#result_page-searchresults-wrapper").firstElementChild.classList.remove("dsp-none");
+    tabclicks();
+    viewMore();
+}
+
+function rendertabHtml(tabname, count, data) {
+    let documentHTML = "";
+    documentHTML = ' <div class="tabs_div-tab tabs_div-tab_evt" data-result-tab="' + tabname + '">'
+    documentHTML += '<img class="tab-arrow_icon" src="/content/dam/ifliwebsite/search-result/arrow.svg" alt="arr">'
+    documentHTML += '<span>' + capitalizeWords(tabname) + ' </span><sup>' + count + '</sup>'
+    documentHTML += '</div>'
+    document.querySelector("#searchtabs").innerHTML += documentHTML;
+
+    let sectiongeneration = '';
+
+    if (tabname == "products") {
+        sectiongeneration += '<div class="result_page-products_section box-container result_page-tab_content dsp-none" data-result_tab-content="' + tabname + '">'
+        sectiongeneration += '<h2 class="products_section-heading">' + capitalizeWords(tabname) + '</h2>'
+        sectiongeneration += '<div class="products_section-product_wrapper"></div>';
+        sectiongeneration += '<div class="others_section-load_more viewMore  dsp-none"><span>Load More</span></div>';
+        sectiongeneration += '<div>';
+    } else if (tabname == "learn-insurance") {
+        sectiongeneration += '<div class="result_page-blogs_section box-container result_page-tab_content dsp-none" data-result_tab-content="' + tabname + '">';
+        sectiongeneration += '<h2 class="blogs_section-heading">' + capitalizeWords(tabname) + '</h2>';
+        sectiongeneration += '<div class="blogs_section-blogs_wrapper"></div>';
+        sectiongeneration += '<div class="others_section-load_more viewMore  dsp-none"><span>Load More</span></div>';
+        sectiongeneration += '<div>';
+    } else {
+        sectiongeneration += '<div class="result_page-others_section box-container result_page-tab_content dsp-none" data-result_tab-content="' + tabname + '">';
+        sectiongeneration += '<h2 class="others_section-heading">' + capitalizeWords(tabname) + '</h2>'
+        sectiongeneration += '<div class="others_section-result_div_wrapper others"></div>';
+        sectiongeneration += '<div class="others_section-load_more viewMore  dsp-none"><span>Load More</span></div>';
+        sectiongeneration += '<div>';
+
+    }
+
+    document.querySelector("#result_page-searchresults-wrapper").innerHTML += sectiongeneration;
+
+
+    if (tabname == "products") {
+        renderContent(data, document.querySelector("#result_page-searchresults-wrapper .products_section-product_wrapper"), generateProductsHTML, cardscount);
+        if (data.length > cardscount) {
+            document.querySelector("#result_page-searchresults-wrapper .result_page-tab_content[data-result_tab-content=" + tabname + "] .viewMore").classList.remove('dsp-none');
+            document.querySelector("#result_page-searchresults-wrapper .result_page-tab_content[data-result_tab-content=" + tabname + "] .viewMore").classList.add('dsp-block');
+        }
+    } else if (tabname == "learn-insurance") {
+        renderContent(data, document.querySelector("#result_page-searchresults-wrapper .blogs_section-blogs_wrapper"), generateResultHTML, cardscount);
+        if (data.length > cardscount) {
+            document.querySelector("#result_page-searchresults-wrapper .blogs_section-blogs_wrapper").parentElement.querySelector(".viewMore").classList.remove('dsp-none');
+            document.querySelector("#result_page-searchresults-wrapper .blogs_section-blogs_wrapper").parentElement.querySelector(".viewMore").classList.add('dsp-block');
+        }
+    } else if (tabname == "documents") {
+        renderContent(data, document.querySelector("#result_page-searchresults-wrapper .result_page-tab_content[data-result_tab-content=" + tabname + "] .others"), generateDocumentHTML, cardscount);
+        if (data.length > cardscount) {
+            document.querySelector("#result_page-searchresults-wrapper .result_page-tab_content[data-result_tab-content=" + tabname + "] .viewMore").classList.remove('dsp-none');
+            document.querySelector("#result_page-searchresults-wrapper .result_page-tab_content[data-result_tab-content=" + tabname + "] .viewMore").classList.add('dsp-block');
+        }
+    } else {
+        renderContent(data, document.querySelector("#result_page-searchresults-wrapper .result_page-tab_content[data-result_tab-content=" + tabname + "] .others"), generateOthersHTML, cardscount);
+        if (data.length > cardscount) {
+            document.querySelector("#result_page-searchresults-wrapper .result_page-tab_content[data-result_tab-content=" + tabname + "] .viewMore").classList.remove('dsp-none');
+            document.querySelector("#result_page-searchresults-wrapper .result_page-tab_content[data-result_tab-content=" + tabname + "] .viewMore").classList.add('dsp-block');
+        }
+    }
+
+
+}
+
+function capitalizeWords(str) {
+    return str.split('-')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+}

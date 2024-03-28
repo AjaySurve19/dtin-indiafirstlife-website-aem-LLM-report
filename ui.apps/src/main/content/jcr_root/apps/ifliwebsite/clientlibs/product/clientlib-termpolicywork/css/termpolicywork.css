@@ -1,0 +1,193 @@
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/product/category/term-policy-work/css/term-policy-work-style.scss ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.term-policy-work-container {
+  width: 100%;
+}
+.term-policy-work-container .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  background-color: #F1F3FC;
+  border-radius: 25px;
+}
+@media (max-width: 767px) {
+  .term-policy-work-container .cmp-teaser {
+    display: block;
+  }
+}
+.term-policy-work-container .cmp-teaser .cmp-teaser__content {
+  width: 596px;
+  padding: 32px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 40px;
+}
+@media (max-width: 1024px) {
+  .term-policy-work-container .cmp-teaser .cmp-teaser__content {
+    width: 100%;
+    padding: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .term-policy-work-container .cmp-teaser .cmp-teaser__content {
+    width: 100%;
+    padding: 24px 16px;
+    gap: 32px;
+  }
+}
+.term-policy-work-container .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+  color: #3B3939;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22px;
+}
+.term-policy-work-container .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+}
+@media (max-width: 767px) {
+  .term-policy-work-container .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+    font-size: 1.5rem;
+    line-height: 25.92px;
+  }
+}
+.term-policy-work-container .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+}
+.term-policy-work-container .cmp-teaser .cmp-teaser__content .cmp-teaser__description p {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: -0.3px;
+}
+.term-policy-work-container .cmp-teaser .cmp-teaser__content .cmp-teaser__description ul {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-column-gap: 26%;
+     -moz-column-gap: 26%;
+          column-gap: 26%;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  gap: 16px;
+}
+@media (max-width: 1024px) {
+  .term-policy-work-container .cmp-teaser .cmp-teaser__content .cmp-teaser__description ul {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.term-policy-work-container .cmp-teaser .cmp-teaser__content .cmp-teaser__description ul li::before {
+  background: url("/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg") 50% no-repeat;
+  background-position: 50%;
+  background-size: contain;
+  content: "";
+  height: 20px;
+  left: 0;
+  position: absolute;
+  width: 20px;
+}
+.term-policy-work-container .cmp-teaser .cmp-teaser__content .cmp-teaser__description ul li {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 20.72px;
+  padding-left: 32px;
+  position: relative;
+}
+@media (max-width: 767px) {
+  .term-policy-work-container .cmp-teaser .cmp-teaser__content .cmp-teaser__description ul li {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+}
+.term-policy-work-container .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 303px;
+  height: 48px;
+  padding: 0px 24px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 100px;
+  background: #19417A;
+}
+.term-policy-work-container .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container .cmp-teaser__action-link {
+  color: #ffffff;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 19px;
+}
+.term-policy-work-container .cmp-teaser .cmp-teaser__image {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: end;
+      -ms-flex-align: end;
+          align-items: flex-end;
+  gap: 24px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+@media (max-width: 1024px) {
+  .term-policy-work-container .cmp-teaser .cmp-teaser__image {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .term-policy-work-container .cmp-teaser .cmp-teaser__image {
+    display: none;
+  }
+}
+.term-policy-work-container .cmp-teaser .cmp-teaser__image img {
+  max-width: 603.305px;
+  height: 458px;
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+}
+@media (max-width: 1024px) {
+  .term-policy-work-container .cmp-teaser .cmp-teaser__image img {
+    width: 100%;
+    height: 100%;
+  }
+}

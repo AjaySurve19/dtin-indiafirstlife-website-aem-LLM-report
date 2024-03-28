@@ -69,10 +69,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     popper.destroy();
                     done();
                 }
-            }, onSelect({ date, formattedDate, datepicker }) {
-                if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
-                    document.querySelector(".calender-wrapper input").classList.remove("error-active");
-                    document.querySelector(".calender-wrapper span").innerHTML = '';
+            }, onSelect({}) {
+                if (document.querySelector(".calender-wrap input").classList.contains("error-active")) {
+                    document.querySelector(".calender-wrap input").classList.remove("error-active");
+                    document.querySelector(".calender-wrap span").innerHTML = '';
                 }
             },
             autoClose: true,
@@ -140,3 +140,13 @@ function submitButtonClickEvent() {
         });
 }
 
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileNumberInput = document.querySelector('.mobileip');
+    
+    mobileNumberInput.addEventListener('input', function() {
+      // Remove non-numeric characters from the input value
+      let inputValue = mobileNumberInput.value.replace(/\D/g, '');
+      // Update the input value with only numeric characters
+      mobileNumberInput.value = inputValue;
+    });
+  });

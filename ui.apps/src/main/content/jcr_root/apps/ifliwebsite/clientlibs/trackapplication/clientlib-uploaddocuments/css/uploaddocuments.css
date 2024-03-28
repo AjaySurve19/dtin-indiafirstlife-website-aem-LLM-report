@@ -1,0 +1,325 @@
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/trackapplication/uploaddocuments/css/uploaddocumets.scss ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.upload-section {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 17;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+}
+.upload-section.center-upload {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+@media (max-width: 767px) {
+  .upload-section.center-upload {
+    overflow-y: scroll;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+  }
+}
+.upload-section .upload-documemts-section {
+  padding: 32px 40px;
+  max-width: 999px;
+  width: 100%;
+  border-radius: 8px;
+  background: white;
+  opacity: unset;
+}
+@media (max-width: 767px) {
+  .upload-section .upload-documemts-section {
+    padding: 24px 16px !important;
+    max-width: 91.5%;
+    width: 100%;
+    margin: 73px 0;
+  }
+}
+.upload-section .upload-documemts-section .document-header {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 25.92px;
+  margin-bottom: 32px;
+}
+@media (max-width: 767px) {
+  .upload-section .upload-documemts-section .document-header {
+    margin-bottom: 24px;
+    font-size: 1.125rem;
+    line-height: 24px;
+    text-align: center;
+  }
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section {
+  border-top: 1px solid #F4F3F4;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding-top: 24px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  gap: 8px;
+}
+@media (max-width: 767px) {
+  .upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 24px;
+  }
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .adhar-label-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .adhar-label-wrapper .adhar-label-text {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .upload-ip-wrapper::after {
+  content: url("/content/dam/ifliwebsite/track-application/uipload-icon.svg");
+  height: 24px;
+  width: 24px;
+  position: absolute;
+  margin-left: -41px;
+  top: 38px;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .upload-ip-wrapper .upload-input {
+  padding: 14px 16px;
+  max-width: 419px;
+  width: 100%;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+  background: var(--Grays-White, #FFF);
+}
+@media (max-width: 767px) {
+  .upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .upload-ip-wrapper .upload-input {
+    height: 44px;
+    max-width: unset;
+    width: 100%;
+  }
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .upload-ip-wrapper .upload-input::-webkit-input-placeholder {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .upload-ip-wrapper .upload-input::-moz-placeholder {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .upload-ip-wrapper .upload-input:-ms-input-placeholder {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .upload-ip-wrapper .upload-input::-ms-input-placeholder {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .upload-ip-wrapper .upload-input::placeholder {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .input_wrapper {
+  max-width: 419px;
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 8px;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+@media (max-width: 767px) {
+  .upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .input_wrapper {
+    max-width: unset;
+    width: 100%;
+  }
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .input_wrapper .label-wrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .input_wrapper .label-wrap .input_label {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .input_wrapper .label-wrap .imp-icon {
+  height: 20px;
+  width: 20px;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .input_wrapper .input-field {
+  border-radius: 8px;
+  border: 0.4px solid #DEDCDD;
+  background: #FFFFFF;
+  padding: 14px 16px;
+  width: 100%;
+  max-height: 44px;
+  height: auto;
+  display: none;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 16px;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .input_wrapper .input-field.success-file {
+  border: 1px solid var(--semantics-green-600, #44AC53);
+  background: var(--semantics-green-100, #DDF7E1);
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .input_wrapper .input-field.error-file {
+  border: 1px solid var(--brand-red-tue-red, #DA3832);
+  background: var(--semantics-red-100, #FFDCDC);
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .input_wrapper .input-field.active-state {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .input_wrapper .input-field span {
+  width: 100%;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  overflow: scroll;
+  scrollbar-width: none;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .input_wrapper .input-field span::-webkit-scrollbar {
+  display: none;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .input_wrapper .input-field img {
+  height: 24px;
+  width: 24px;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .input_wrapper .input-field__wrapper {
+  position: relative;
+  cursor: pointer;
+}
+.upload-section .upload-documemts-section .documents-section .adharupload-section .adhar-front .input_wrapper .hidden-input {
+  margin: 0;
+  padding: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  border: none;
+  position: absolute;
+}
+.upload-section .upload-documemts-section .documents-section .desclaimer-txt {
+  color: rgba(0, 0, 0, 0.8);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 16.8px;
+  margin-bottom: 24px;
+}
+.upload-section .upload-documemts-section .documents-section .submit-btn-wrap {
+  padding-top: 32px;
+  margin-top: 24px;
+  border-top: 1px solid #D6DCF6;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+}
+.upload-section .upload-documemts-section .documents-section .submit-btn-wrap .sub-btn {
+  border-radius: 100px;
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  height: 48px;
+  padding: 14.5px 24px;
+  max-width: 106px;
+  width: 100%;
+  border: none;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  color: #ffffff;
+}
+@media (max-width: 767px) {
+  .upload-section .upload-documemts-section .documents-section .submit-btn-wrap .sub-btn {
+    max-width: unset;
+    width: 100%;
+  }
+}

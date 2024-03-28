@@ -1,0 +1,108 @@
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/blog-details/tax-type-box/css/tax-type-box.scss ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.tax-type-box {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+@media (max-width: 767px) {
+  .tax-type-box {
+    margin-top: 25px;
+    margin-bottom: 25px;
+  }
+}
+.tax-type-box .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .tax-type-box .cmp-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 16px;
+  }
+}
+.tax-type-box__text h3 {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-weight: 500;
+}
+.tax-type-box__text p {
+  color: var(--grays-black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+}
+@media (max-width: 767px) {
+  .tax-type-box__text p {
+    font-size: 0.875rem;
+    line-height: 20.72px;
+  }
+}
+.tax-type-box__text.left-content {
+  width: 33.1%;
+  max-width: 33.1%;
+}
+@media (max-width: 767px) {
+  .tax-type-box__text.left-content {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+.tax-type-box__text.left-content h3 {
+  font-size: 2rem;
+  line-height: 34.56px;
+}
+@media (max-width: 767px) {
+  .tax-type-box__text.left-content h3 {
+    font-size: 1.5rem;
+    line-height: 25.92px;
+  }
+}
+.tax-type-box__text.left-content p {
+  margin-top: 24px;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+  width: 80%;
+}
+.tax-type-box__text.right-content {
+  width: 67.8%;
+  max-width: 67.8%;
+}
+@media (max-width: 767px) {
+  .tax-type-box__text.right-content {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+.tax-type-box__text.right-content h3 {
+  font-size: 1.25rem;
+  line-height: 23.2px;
+  padding: 16px 0px;
+}
+@media (max-width: 767px) {
+  .tax-type-box__text.right-content h3 {
+    padding: 8px 0px;
+    font-size: 0.875rem;
+  }
+}
+.tax-type-box__text.right-content p {
+  line-height: 24px;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #DEDCDD;
+}
+.tax-type-box__text.right-content p:last-child {
+  margin-bottom: 16px;
+  border-bottom: none;
+}
