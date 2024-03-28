@@ -24,7 +24,7 @@ function renderContent(data, $container, generateHTMLFunction, visibleItemCount)
             if (doc && i >= visibleItemCount) {
                 divElement.classList.add('dsp-none');
                  // Append the modified HTML to the container
-                $container.appendChild(doc.documentElement);
+                $container.appendChild(divElement);
             } else { 
                 $container.appendChild(divElement);
             }
@@ -131,7 +131,7 @@ function generateProductsHTML(data) {
         '<span>Term Insurance</span>' +
         '</div>' +
         '<h3>' + productName + '</h3>' +
-        '<p class="plan_div-plan_description dsp-none"></p>' +
+        '<p class="plan_div-plan_description">'+data.productDescription.replaceAll("<p>","").replaceAll("</p>","")+'</p>' +
         '</div>' +
         '<div class="product_wrapper-plan_features">' +
         '</div>' +
@@ -346,14 +346,14 @@ function rendertabHtml(tabname, count, data) {
     if (tabname == "products") {
         renderContent(data, document.querySelector("#result_page-searchresults-wrapper .products_section-product_wrapper"), generateProductsHTML, cardscount);
         if (data.length > cardscount) {
-            document.querySelector("#result_page-searchresults-wrapper .products_section-product_wrapper .viewMore").classList.remove('dsp-none');
-            input.querySelector(".viewMore").classList.add('dsp-block');
+            document.querySelector("#result_page-searchresults-wrapper .result_page-tab_content[data-result_tab-content=" + tabname + "] .viewMore").classList.remove('dsp-none');
+            document.querySelector("#result_page-searchresults-wrapper .result_page-tab_content[data-result_tab-content=" + tabname + "] .viewMore").classList.add('dsp-block');
         }
     } else if (tabname == "learn-insurance") {
         renderContent(data, document.querySelector("#result_page-searchresults-wrapper .blogs_section-blogs_wrapper"), generateResultHTML, cardscount);
         if (data.length > cardscount) {
-            document.querySelector("#result_page-searchresults-wrapper .blogs_section-blogs_wrapper .viewMore").classList.remove('dsp-none');
-            document.querySelector("#result_page-searchresults-wrapper .blogs_section-blogs_wrapper .viewMore").classList.add('dsp-block');
+            document.querySelector("#result_page-searchresults-wrapper .blogs_section-blogs_wrapper").parentElement.querySelector(".viewMore").classList.remove('dsp-none');
+            document.querySelector("#result_page-searchresults-wrapper .blogs_section-blogs_wrapper").parentElement.querySelector(".viewMore").classList.add('dsp-block');
         }
     } else if (tabname == "documents") {
         renderContent(data, document.querySelector("#result_page-searchresults-wrapper .result_page-tab_content[data-result_tab-content=" + tabname + "] .others"), generateDocumentHTML, cardscount);
