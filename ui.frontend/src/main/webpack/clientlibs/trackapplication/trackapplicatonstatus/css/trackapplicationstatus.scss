@@ -274,10 +274,11 @@
     .policy-wrapper {
       margin-bottom: 30px;
 
+      @include mobile {
+        display: none;
+      }
+
       .policy-app-status {
-        @include mobile {
-          display: none;
-        }
 
         .application-menus {
           background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
@@ -406,7 +407,7 @@
                 gap: 8px;
                 padding: 6px 8px;
 
-                .rejected-img {
+                img {
                   height: 16px;
                   width: 16px;
                 }
@@ -438,7 +439,7 @@
                 gap: 8px;
                 padding: 6px 8px;
 
-                .rejected-img {
+                img {
                   height: 16px;
                   width: 16px;
                 }
@@ -469,7 +470,7 @@
                 gap: 8px;
                 padding: 6px 8px;
 
-                .rejected-img {
+                img {
                   height: 16px;
                   width: 16px;
                 }
@@ -981,6 +982,11 @@
           }
         }
       }
+
+      .loan-policy-buttons {
+        display: flex;
+        margin-bottom: 24px;
+      }
     }
 
     .loan-policy-buttons {
@@ -990,6 +996,7 @@
       @include mobile {
         margin-top: 24px;
         gap: 16px;
+        display: none;
       }
       .cancel-buttn {
         display: flex;
