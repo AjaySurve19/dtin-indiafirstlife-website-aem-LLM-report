@@ -39,7 +39,9 @@ function searchResultFn(inputValue) {
                     //renderSearchPageFn(resultData, assetData, cfResult, count);
                 }
                 if (resultData.length == 0 && assetData.length == 0 && cfResult.length== 0) { 
-                    document.querySelector("result_page-heading_div").innerHTML = "No Results Found for " + inputValue;
+                    document.querySelector(".result_page-heading_div h2").innerHTML = "No Results Found for " + inputValue;
+                    document.querySelector(".result_page-heading_div-subheading").innerHTML = "";
+                    document.querySelector("#searchtabs").style.display = "none";
                 }
             })
             .catch(function (error) {
