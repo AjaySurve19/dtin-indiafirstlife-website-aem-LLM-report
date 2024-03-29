@@ -420,7 +420,7 @@ sub {
                 mask-image: url("/content/dam/ifliwebsite/mask-img/home-pagebanner-mask.png");
                 -webkit-mask-repeat: no-repeat;
                 mask-repeat: no-repeat;
-                mask-size: 100%;
+                mask-size: 100% 100%;
 
 
                 @include mobile {
@@ -428,7 +428,7 @@ sub {
                     mask-image: url("/content/dam/ifliwebsite/mask-img/hompage-cropedmob-mask.png");
                     -webkit-mask-repeat: no-repeat;
                     mask-repeat: no-repeat;
-                    mask-size: 100%;
+                    mask-size: 100% 100%;
                 }
             }
         }
@@ -444,13 +444,13 @@ sub {
                     mask-image: url("/content/dam/ifliwebsite/mask-img/home-pagebanner-mask.png");
                     -webkit-mask-repeat: no-repeat;
                     mask-repeat: no-repeat;
-                    mask-size: 100%;
+                    mask-size: 100% 100%;
                     @include mobile {
                         -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/hompage-cropedmob-mask.png');
                         mask-image: url("/content/dam/ifliwebsite/mask-img/hompage-cropedmob-mask.png");
                         -webkit-mask-repeat: no-repeat;
                         mask-repeat: no-repeat;
-                        mask-size: 100%;
+                        mask-size: 100% 100%;
                     }
                 }
             }
@@ -467,13 +467,13 @@ sub {
                 mask-image: url("/content/dam/ifliwebsite/mask-img/home-pagebanner-mask.png");
                 -webkit-mask-repeat: no-repeat;
                 mask-repeat: no-repeat;
-                mask-size: 100%;
+                mask-size: 100% 100%;
                 @include mobile {
                     -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/hompage-cropedmob-mask.png');
                     mask-image: url("/content/dam/ifliwebsite/mask-img/hompage-cropedmob-mask.png");
                     -webkit-mask-repeat: no-repeat;
                     mask-repeat: no-repeat;
-                    mask-size: 100%;
+                    mask-size: 100% 100%;
                 }   
             }
         }
