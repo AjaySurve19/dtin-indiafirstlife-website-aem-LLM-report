@@ -43,6 +43,12 @@ try{
             var productId='';
             socialmediaiconClick(iconName,ctaTitle,componentName,productId);
         }
+        else if(e.currentTarget.closest(".custom-blog-banner")){
+            var ctaTitle = e.currentTarget.closest(".custom-blog-banner").querySelector(".banner-text").innerText.trim();
+            var componentName = "blog banner";
+            var productId='';
+            socialmediaiconClick(iconName,ctaTitle,componentName,productId);
+        }
         });
     });
 } catch(error){

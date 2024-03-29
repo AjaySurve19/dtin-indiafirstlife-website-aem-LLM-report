@@ -1,0 +1,205 @@
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/fund-performance/policy-download/css/policy-acc-download.scss ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.policy-account-download {
+  font-family: "Gotham Pro", sans-serif;
+}
+.policy-account-download .fund-factsheet .fp-Input {
+  margin-bottom: 24px;
+}
+.policy-account-download .input_wrapper {
+  max-width: 411px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .policy-account-download .input_wrapper {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+.policy-account-download .input_wrapper .input_label {
+  color: #221F20;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+  display: block;
+  margin-bottom: 8px;
+}
+.policy-account-download .input_wrapper .funds-drp .dropdown_container {
+  -webkit-box-pack: left;
+      -ms-flex-pack: left;
+          justify-content: left;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+.policy-account-download .input_wrapper .funds-drp .dropdown_container::after {
+  position: absolute;
+  right: 0;
+  height: 24px;
+  width: 24px;
+  margin-right: 16px;
+}
+@media (max-width: 767px) {
+  .policy-account-download .input_wrapper .funds-drp .dropdown_container::after {
+    right: 10px;
+    margin-right: unset;
+  }
+}
+.policy-account-download .input_wrapper .funds-drp .dropdown_container .dropdown_wrap p {
+  text-align: left;
+}
+@media (max-width: 767px) {
+  .policy-account-download .input_wrapper .funds-drp .dropdown_container .dropdown_wrap p {
+    padding-right: 12px;
+  }
+}
+.policy-account-download .input_wrapper .funds-drp .dropdown_container li {
+  padding: 14px 16px;
+  height: 44px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  font-size: 1rem;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+  font-weight: 400;
+}
+.policy-account-download .input_wrapper .funds-drp .dropdown_container li:hover {
+  background: #FFEFE4;
+}
+.policy-account-download .fund-detail .fund-detail-cards {
+  padding: 24px;
+  border-radius: 8px;
+  background: #FFEFE4;
+}
+.policy-account-download .fund-detail .fund-detail-cards .card-title {
+  padding-bottom: 16px;
+}
+.policy-account-download .fund-detail .fund-detail-cards .card-title p {
+  color: #221F20;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 25.92px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #C8C6C7;
+  /* 25.92px */
+}
+@media (max-width: 767px) {
+  .policy-account-download .fund-detail .fund-detail-cards .card-title p {
+    font-size: 1.25rem;
+    line-height: 21.6px;
+    /* 21.6px */
+  }
+}
+.policy-account-download .fund-detail .fund-detail-cards .fund-detail-data {
+  padding-top: 16px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  row-gap: 32px;
+}
+@media (max-width: 767px) {
+  .policy-account-download .fund-detail .fund-detail-cards .fund-detail-data {
+    row-gap: 28px;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.policy-account-download .fund-detail .fund-detail-cards .fund-detail-data li {
+  width: 25%;
+}
+@media (max-width: 767px) {
+  .policy-account-download .fund-detail .fund-detail-cards .fund-detail-data li {
+    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+  }
+}
+.policy-account-download .fund-detail .fund-detail-cards .fund-detail-data li p {
+  color: #221F20;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  /* 19.6px */
+  letter-spacing: -0.2px;
+}
+@media (max-width: 767px) {
+  .policy-account-download .fund-detail .fund-detail-cards .fund-detail-data li p {
+    text-align: left;
+  }
+}
+.policy-account-download .fund-detail .fund-detail-cards .fund-detail-data li span {
+  color: #221F20;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 18.56px;
+  letter-spacing: -0.2px;
+  word-break: break-all;
+}
+@media (max-width: 767px) {
+  .policy-account-download .fund-detail .fund-detail-cards .fund-detail-data li span {
+    text-align: right;
+    width: 57%;
+  }
+}
+.policy-account-download .download-cards-main {
+  margin-top: 24px;
+}
+.policy-account-download .download-cards-main .download-cards .cards {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .policy-account-download .download-cards-main .download-cards .cards {
+    gap: 16px;
+  }
+}
+.policy-account-download .download-cards-main .download-cards .cards p a {
+  color: #19417A;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  letter-spacing: -0.2px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 16px 24px;
+  min-height: 108px;
+  max-width: 302px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 8px;
+  gap: 16px;
+  background: #F1F3FC;
+}
+@media (max-width: 767px) {
+  .policy-account-download .download-cards-main .download-cards .cards p a {
+    max-width: 100%;
+  }
+}
+.policy-account-download .download-cards-main .download-cards .cards p a::after {
+  content: url("/content/dam/ifliwebsite/icons/investor-relation-icons.svg");
+  width: 36px;
+  height: 36px;
+  position: relative;
+}

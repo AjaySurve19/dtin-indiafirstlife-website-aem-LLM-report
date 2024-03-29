@@ -194,7 +194,8 @@
           width: 100%;
           // max-height: 488px;
           border-radius: 24px;
-          background: lightgray -68.446px -113.563px / 110.53% 137.936% no-repeat;
+          // background: lightgray -68.446px -113.563px / 110.53% 137.936% no-repeat;
+          cursor: pointer;
         }
 
         // img {
@@ -277,6 +278,95 @@
   }
 }
 
-// .sticky-nav-footer-container {
-//   display: none;
-// }
+.accidental-death-benefit-container.box-container.accidental-blue-bg {
+  max-width: initial;
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+
+  .cmp-container {
+    max-width: 1280px;
+    margin: 0 auto;
+
+    .accidental-details-container {
+      background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+      padding: 32px 0px;
+
+      @include mobile {
+        padding: 16px 0px;
+      }
+
+      .accidental-tittle {
+        .heading {
+          .cmp-text p {
+            color: var(--Grays-White, #FFF);
+          }
+        }
+      }
+
+      .accidental-texts {
+        .text {
+          .cmp-text p {
+            color: var(--Grays-White, #FFF);
+          }
+        }
+      }
+
+      .play-controls {
+        background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+      }
+    }
+
+    .details-links {
+      border-bottom: 1px solid #849AD6;
+      ;
+    }
+
+    .accidental-picture {
+      .play-controls {
+        border-radius: 24px;
+        background: rgba(237, 244, 253, 0.20);
+      }
+    }
+  }
+}
+
+.breadcrumb.page-breadcrumb.box-container.accidental-blue-dbbg {
+  max-width: initial;
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+
+  .cmp-breadcrumb {
+    max-width: 1280px;
+    margin: 0 auto;
+
+    .cmp-breadcrumb__item-link span {
+      color: var(--Grays-White, #FFF);
+
+      &::after {
+        content: url(/content/dam/ifliwebsite/icons/white-arrow-bd.svg);
+      }
+    }
+
+    .cmp-breadcrumb__item--active span {
+      color: var(--Grays-Gray-400, #9E9A9B);
+    }
+  }
+}
+
+.related-blog-blue-bg.box-container {
+  max-width: initial;
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+
+  .cmp-container {
+    max-width: 1280px;
+    margin: 0 auto;
+
+    .knowledgecenter-main {
+      .kldc-lhs p {
+        color: var(--Grays-White, #FFF);
+      }
+
+      .kldc-card-title {
+        color: var(--Grays-White, #FFF);
+      }
+    }
+  }
+}

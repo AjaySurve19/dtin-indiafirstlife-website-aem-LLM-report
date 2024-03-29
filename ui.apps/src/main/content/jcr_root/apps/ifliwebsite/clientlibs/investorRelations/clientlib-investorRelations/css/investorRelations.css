@@ -1,0 +1,335 @@
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/investorRelations/css/investorRelations.scss ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.investor-relation-container > .cmp-container {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.investor-relation-container > .cmp-container .investor-relation-row.investor-relation-column .invester-relation {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .investor-relation-container > .cmp-container .investor-relation-row.investor-relation-column .invester-relation {
+    gap: 16px;
+  }
+}
+.investor-relation-container > .cmp-container .investor-relation-row.investor-relation-column .invester-relation .financial-year {
+  width: 100%;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+  max-width: initial;
+}
+.investor-relation-container > .cmp-container .investor-relation-row.investor-relation-column .invester-relation .Annual-Report {
+  width: 100%;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+  max-width: initial;
+}
+.investor-relation-container > .cmp-container .investor-relation-row.investor-relation-column .invester-relation .Annual-Report .blue-pdfs {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .investor-relation-container > .cmp-container .investor-relation-row.investor-relation-column .invester-relation .Annual-Report .blue-pdfs {
+    width: 100%;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.investor-relation-container > .cmp-container .investor-relation-row.investor-relation-column .invester-relation .Annual-Report .Orange-static-card {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .investor-relation-container > .cmp-container .investor-relation-row.investor-relation-column .invester-relation .Annual-Report .Orange-static-card {
+    width: 100%;
+  }
+}
+.investor-relation-container > .cmp-container .investor-relation-row.investor-relation-column .invester-relation .bg-color-Orange {
+  background: var(--Brand-orange-Orange-50, #FFEFE4) !important;
+}
+.investor-relation-container > .cmp-container .Investor-Relation {
+  width: 100%;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .investor-relation-container > .cmp-container .investor-relation-row .invester-relation {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 24px;
+  }
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  max-width: 628px;
+  -webkit-box-align: end;
+      -ms-flex-align: end;
+          align-items: flex-end;
+  gap: 24px;
+}
+@media (max-width: 1400px) {
+  .investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year {
+    max-width: 571px;
+  }
+}
+@media (max-width: 767px) {
+  .investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year {
+    width: 100%;
+    max-width: initial;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 16px;
+  }
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 100%;
+  max-width: 302px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+}
+@media (max-width: 1400px) {
+  .investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr {
+    max-width: initial;
+    width: 48%;
+  }
+}
+@media (max-width: 767px) {
+  .investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr {
+    width: 100%;
+  }
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .add-label {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont::after {
+  content: url(/content/dam/ifliwebsite/icons/arrow-down.svg);
+  width: 24px;
+  height: 24px;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 10px 12px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  cursor: pointer;
+  position: relative;
+  border-radius: 8px;
+  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+  background: var(--Grays-White, #FFF);
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont .active {
+  font-weight: 500;
+  background: #ffefe4;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont .dropdown_wep {
+  display: inline-block;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont .dropdown_wep .selectedTex {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont .dropdown_wep .dropdown-contnt {
+  position: absolute;
+  background-color: #f9f9f9;
+  -webkit-box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+  top: 42px;
+  left: 0;
+  width: 100%;
+  max-height: 297px;
+  overflow-y: scroll;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont .dropdown_wep .dropdown-contnt li {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding: 14px 1pc;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont .dropdown_wep .dropdown-contnt li a {
+  color: #221F20;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont .dropdown_wep .dropdown-contnt li:hover {
+  font-weight: 500;
+  background: #ffefe4;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .rotate_img::after {
+  content: url("/content/dam/ifliwebsite/icons/arrow-down.svg");
+  height: 21px;
+  -webkit-transform: rotate(180deg);
+          transform: rotate(180deg);
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .Annual-Report {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  max-width: 628px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-line-pack: center;
+      align-content: center;
+  gap: 24px;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+}
+@media (max-width: 767px) {
+  .investor-relation-container > .cmp-container .investor-relation-row .invester-relation .Annual-Report {
+    width: 100%;
+    max-width: initial;
+  }
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .Annual-Report .Report-card {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 100%;
+  max-width: 300px;
+  min-height: 108px;
+  padding: 16px 24px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 16px;
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--Brand-Dark-Blue-Dark-Blue-50, #F1F3FC);
+}
+@media (max-width: 1400px) {
+  .investor-relation-container > .cmp-container .investor-relation-row .invester-relation .Annual-Report .Report-card {
+    max-width: 295px;
+  }
+}
+@media (max-width: 767px) {
+  .investor-relation-container > .cmp-container .investor-relation-row .invester-relation .Annual-Report .Report-card {
+    max-width: initial;
+    min-height: 68px;
+    padding: 16px;
+  }
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .Annual-Report .Report-card .Report-par {
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .investor-relation-container > .cmp-container .investor-relation-row .invester-relation .Annual-Report .Report-card .Report-par {
+    min-width: initial;
+  }
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .Annual-Report .Report-card .Report-par p {
+  color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  letter-spacing: -0.2px;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .Annual-Report .Report-card .Rpt-img {
+  height: 36px;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .Annual-Report .Report-card .Rpt-img img {
+  width: 36px;
+  height: 36px;
+}
+.investor-relation-container > .cmp-container a {
+  cursor: pointer;
+  text-decoration: none;
+}

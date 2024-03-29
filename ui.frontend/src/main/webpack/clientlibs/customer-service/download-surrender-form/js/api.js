@@ -7,11 +7,12 @@ var customerPolicyData;
 /* Token getcustomerdetails API Call Start */
 export function callTokenizationGetCustomerDetails() {
     return new Promise(function (resolve, reject) {
-        let apiUrl = apiConfig.tokenizationGetCustomerDetails;
-        var data = "grant_type=client_credentials";
-
+        let apiUrl = apiConfig.tokenbasedapi;
+        //var data = "grant_type=client_credentials";
+        var data = new FormData();
+        data.append("siteidentifier", "tokenizationGetCustomerDetails");
         var xhr = new XMLHttpRequest();
-
+    
         xhr.addEventListener("readystatechange", function () {
             if (this.readyState === 4) {
                 if (this.status >= 200 && this.status < 300) {
@@ -24,8 +25,8 @@ export function callTokenizationGetCustomerDetails() {
         });
 
         xhr.open("POST", apiUrl);
-        xhr.setRequestHeader("Authorization", "Basic ZDlhNmMyMjcwNmE4NDlmM2IxZmNiZWM2YTE0MjgxMjU6TkRkbU56SXdPVGd0Wm1Rd1pDMDBabVZqTFRreE1XWXRNRFV5WkRrM1ptSTNNMlEw");
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        // xhr.setRequestHeader("Authorization", "Basic ZDlhNmMyMjcwNmE4NDlmM2IxZmNiZWM2YTE0MjgxMjU6TkRkbU56SXdPVGd0Wm1Rd1pDMDBabVZqTFRreE1XWXRNRFV5WkRrM1ptSTNNMlEw");
+        // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
 
         xhr.send(data);
     })
@@ -44,10 +45,10 @@ function callGetCustomerDetailsApi(access_token) {
         var requestData = generateGetCustomerDetailsRequest();
 
         var requestJson = {
-            "requestJson": requestData,
+            "requestJson": {"data":dataAes.encrypt(JSON.stringify(requestData)) },
             "headerJson": {
-                "Authorization": "Bearer " + access_token,
-                "encryptedIsFalse": "true"
+                "Authorization": "Bearer " + access_token
+                //"encryptedIsFalse": "true"
             }
         }
 
@@ -60,21 +61,24 @@ function callGetCustomerDetailsApi(access_token) {
                     document.querySelector('.iflloader-section').style.display = "none";
                 }
 
-                if (resp.statusCode == 200 && resp.responseJson.success == 'true') {
-                    if (!resp.responseJson.getPolicySummaryResponse) {
-                        apiError.textContent = resp.responseJson.message;
-                        apiError.style.display = 'block';
-                    } else {
-                        // Call OTP token API here
-                        apiError.style.display = 'none';
-                        customerPolicyData = resp.responseJson;
-                        localStorage.setItem('customerPolicyData', JSON.stringify(customerPolicyData));
-                        return callOtpTokenApi();
-                    }
-                    resolve(resp); // Resolve the promise here
+                if (resp.statusCode == 200) {
+                    var resp =JSON.parse(dataAes.decrypt(resp.responseJson.data));
+                    if (resp.success == 'true') {
+                        if (!resp.getPolicySummaryResponse) {
+                            apiError.textContent = resp.message;
+                            apiError.style.display = 'block';
+                        } else {
+                            // Call OTP token API here
+                            apiError.style.display = 'none';
+                            customerPolicyData = resp;
+                            localStorage.setItem('customerPolicyData', JSON.stringify(customerPolicyData));
+                            return callOtpTokenApi();
+                        }
+                        resolve(resp);
+                    }// Resolve the promise here
                 } else {
                     if (resp.responseJson.error) {
-                        apiError.textContent = resp.responseJson.error;
+                        apiError.textContent = resp.error;
                         apiError.style.display = 'block';
                     } else {
                         apiError.style.display = 'block';
@@ -91,9 +95,10 @@ function callGetCustomerDetailsApi(access_token) {
 
 export function callOtpTokenApi() {
     return new Promise(function (resolve, reject) {
-        let apiUrl = apiConfig.otpTokenApi;
-        var data = "grant_type=client_credentials";
-
+        let apiUrl = apiConfig.tokenbasedapi;
+       // var data = "grant_type=client_credentials";
+       var data = new FormData();
+       data.append("siteidentifier", "api_darapi_tokengenerate");
         var xhr = new XMLHttpRequest();
 
         xhr.addEventListener("readystatechange", function () {
@@ -116,8 +121,8 @@ export function callOtpTokenApi() {
         });
 
         xhr.open("POST", apiUrl);
-        xhr.setRequestHeader("Authorization", "Basic MGM2ZGZlN2UwNjBiNDcxNWFkYzQxZjYyNGJiOWNjODE6WmpabU5UTTJaVFF0TXpNMU55MDBZelEzTFRnelpqUXRPR1l5TnprelltTmhZbVJt");
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        // xhr.setRequestHeader("Authorization", "Basic MGM2ZGZlN2UwNjBiNDcxNWFkYzQxZjYyNGJiOWNjODE6WmpabU5UTTJaVFF0TXpNMU55MDBZelEzTFRnelpqUXRPR1l5TnprelltTmhZbVJt");
+        // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
 
         xhr.send(data);
     });
@@ -188,9 +193,10 @@ export function callValidateOtpApi(){
 
 /* Call Lead Creation API */
 export function callTokenizationApiLeadCreation() {
-    let apiUrl = apiConfig.tokenization;
-    var data = "grant_type=client_credentials";
-
+    let apiUrl = apiConfig.tokenbasedapi;
+    //var data = "grant_type=client_credentials";
+    var data = new FormData();
+    data.append("siteidentifier", "api_sf_tokenization");
     var xhr = new XMLHttpRequest();
 
     xhr.addEventListener("readystatechange", function () {
@@ -201,8 +207,8 @@ export function callTokenizationApiLeadCreation() {
     });
 
     xhr.open("POST", apiUrl);
-    xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
-    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    // xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
+    // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
 
     xhr.send(data);
 }

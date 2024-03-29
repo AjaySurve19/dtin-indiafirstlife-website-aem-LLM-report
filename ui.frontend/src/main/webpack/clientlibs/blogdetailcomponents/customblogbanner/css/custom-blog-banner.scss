@@ -43,7 +43,9 @@
             .options-container {
                 display: flex;
                 gap: 8px;
-                margin: 32px 0px;
+                // margin: 32px 0px;
+                margin: 24px 0;
+
 
                 @include mobile {
                     margin: 24px 0px;
@@ -177,6 +179,17 @@
                     // height: 217px;
                 }
             }
+        }
+    }
+}
+
+.blogpage {
+    .pdtb-40-mb-24{
+        padding-top: 0;
+        padding-bottom: 0;
+        @include mobile{
+            padding-top: 24px;
+            padding-bottom: 24px;
         }
     }
 }

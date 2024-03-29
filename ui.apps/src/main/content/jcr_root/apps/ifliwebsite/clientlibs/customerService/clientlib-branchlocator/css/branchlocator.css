@@ -1,0 +1,533 @@
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/customer-service/branch-locator/css/branch-locator.scss ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.branch-locator .bldropdown-title {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 767px) {
+  .branch-locator .bldropdown-title {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 24px;
+  }
+}
+.branch-locator .bldropdown-title .bl-title {
+  width: 50%;
+}
+@media (max-width: 767px) {
+  .branch-locator .bldropdown-title .bl-title {
+    width: 100%;
+    padding-top: 0px;
+    padding-bottom: 4px;
+  }
+}
+.branch-locator .bldropdown-title .bl-title h3 {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 34.56px;
+}
+@media (max-width: 767px) {
+  .branch-locator .bldropdown-title .bl-title h3 {
+    font-size: 1.25rem;
+    line-height: 21.6px;
+  }
+}
+.branch-locator .bldropdown-title .bl-dropdown {
+  width: 50%;
+}
+@media (max-width: 767px) {
+  .branch-locator .bldropdown-title .bl-dropdown {
+    width: 100%;
+  }
+}
+.branch-locator .bldropdown-title .bl-dropdown .select-location {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+  margin-bottom: 8px;
+}
+@media (max-width: 767px) {
+  .branch-locator .bldropdown-title .bl-dropdown .select-location {
+    margin-bottom: 16px;
+  }
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 8px;
+  /* select-drop-down-css-start */
+  /* Drop down Start*/
+  /* Basic styling for the dropdown */
+  /* Drop down End*/
+}
+@media (max-width: 767px) {
+  .branch-locator .bldropdown-title .bl-dropdown .input-dropdown {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown .custom-select ul li {
+  list-style: none;
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown .dropdown_container {
+  cursor: pointer;
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 10px 16px;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 8px;
+  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+  background: var(--Grays-White, #FFF);
+  width: 100%;
+  max-width: 232px;
+}
+@media (max-width: 767px) {
+  .branch-locator .bldropdown-title .bl-dropdown .input-dropdown .dropdown_container {
+    max-width: unset;
+  }
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown .dropdown_container::after {
+  content: url("/content/dam/ifliwebsite/icons/arrows-downs.png");
+  height: 21px;
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown .dropdown_wrap {
+  display: inline-block;
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown .dropdown_wrap p {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown .dropdown-content {
+  width: 100%;
+  position: absolute;
+  background: #fff;
+  top: 44px;
+  -webkit-box-shadow: 0 8px 1pc rgba(0, 0, 0, 0.2);
+          box-shadow: 0 8px 1pc rgba(0, 0, 0, 0.2);
+  left: 0;
+  z-index: 1;
+  max-height: 299px;
+  overflow-y: auto;
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown .dropdown_container .active {
+  font-weight: 500;
+  background: #ffefe4;
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown .dropdown-content li {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding: 14px 1pc;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown .dropdown-content li a {
+  color: #221F20;
+  height: 100%;
+  width: 100%;
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown .dropdown-content li:hover {
+  font-weight: 500;
+  background: #ffefe4;
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown .rotate_img::after {
+  content: url("/content/dam/ifliwebsite/icons/arrows-downs.png");
+  height: 21px;
+  -webkit-transform: rotate(180deg);
+          transform: rotate(180deg);
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown .dsp-none {
+  display: none;
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown .select-option .active {
+  background: #ffefe4;
+  font-weight: 500;
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown .select-option:hover {
+  background: #ffefe4;
+  font-weight: 500;
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown a:not([href]) {
+  cursor: pointer;
+}
+.branch-locator .bldropdown-title .bl-dropdown .input-dropdown .locateme {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 167px;
+  padding: 0px 24px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 100px;
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  color: var(--Flowkit-White, #FFF);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 18.56px;
+}
+@media (max-width: 767px) {
+  .branch-locator .bldropdown-title .bl-dropdown .input-dropdown .locateme {
+    width: 100%;
+    padding: 13px 24px;
+  }
+}
+.branch-locator .branchlocatorcard-map {
+  margin-top: 46px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .branch-locator .branchlocatorcard-map {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: unset;
+    margin-top: 24px;
+  }
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card::-webkit-scrollbar-thumb {
+  background: #EDF4FD;
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card::-webkit-scrollbar {
+  background: white;
+  width: 9px;
+}
+.branch-locator .branchlocatorcard-map .slick-next {
+  right: 0px;
+}
+.branch-locator .branchlocatorcard-map .slick-list.draggable {
+  margin-right: -16px;
+}
+.branch-locator .branchlocatorcard-map .slick-dots li {
+  height: 8px;
+  width: 8px;
+}
+.branch-locator .branchlocatorcard-map .slick-dots li button {
+  height: 10px;
+  width: 10px;
+}
+.branch-locator .branchlocatorcard-map .slick-dots li button:before {
+  background: #F26E10;
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+}
+.branch-locator .branchlocatorcard-map .slick-dots-container {
+  width: 77px;
+  overflow: hidden;
+  display: block;
+  padding: 0;
+  margin: 8px auto;
+  height: 22px;
+}
+.branch-locator .branchlocatorcard-map .slick-dots-container > ul {
+  padding: 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-transition: all 0.25s;
+  transition: all 0.25s;
+  position: relative;
+  margin: 0;
+  list-style: none;
+  -webkit-transform: translateX(0);
+          transform: translateX(0);
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  bottom: unset;
+  height: 100%;
+}
+.branch-locator .branchlocatorcard-map .slick-dots-container > ul li {
+  width: 8px;
+  height: 8px;
+  margin: 5px;
+  background-color: #efd5d5;
+  border: none;
+  border-radius: 50%;
+}
+.branch-locator .branchlocatorcard-map .slick-dots-container > ul li button {
+  font-size: 0;
+  line-height: 0;
+  display: block;
+  width: 10px;
+  height: 10px;
+  padding: 0.3125rem;
+  cursor: pointer;
+  color: transparent;
+  border: 0;
+  outline: 0;
+  background: 0 0;
+}
+.branch-locator .branchlocatorcard-map .slick-dots-container > ul li.slick-active {
+  -webkit-transform-origin: center;
+          transform-origin: center;
+  background: #F26E10;
+  width: 10px;
+  height: 10px;
+}
+.branch-locator .branchlocatorcard-map .slick-dots li button:before {
+  display: none;
+}
+.branch-locator .branchlocatorcard-map .slick-dotted.slick-slider {
+  margin-bottom: 0px;
+}
+.branch-locator .branchlocatorcard-map .slick-track {
+  display: -webkit-box !important;
+  display: -ms-flexbox !important;
+  display: flex !important;
+  -webkit-box-orient: horizontal !important;
+  -webkit-box-direction: normal !important;
+      -ms-flex-direction: row !important;
+          flex-direction: row !important;
+  -ms-flex-wrap: nowrap !important;
+      flex-wrap: nowrap !important;
+  -webkit-box-align: stretch !important;
+      -ms-flex-align: stretch !important;
+          align-items: stretch !important;
+  padding-bottom: 2px;
+  margin: unset;
+}
+.branch-locator .branchlocatorcard-map .slick-track .slick-slide {
+  height: auto !important;
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card {
+  width: 35%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 16px;
+  height: 698px;
+}
+@media (max-width: 767px) {
+  .branch-locator .branchlocatorcard-map .branchlocator-card {
+    height: unset;
+    width: 100%;
+    gap: unset;
+  }
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card .card {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 16px 24px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+  background: #FFF;
+  margin-right: 6px;
+}
+@media (max-width: 767px) {
+  .branch-locator .branchlocatorcard-map .branchlocator-card .card {
+    padding: 24px 16px;
+    width: 100%;
+    margin-right: 16px;
+  }
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .card-title {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 21.6px;
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .para {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .time-loction {
+  width: 100%;
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .time-loction .time-days {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.625rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 11.6px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .time-loction .time-days .time-dist {
+  font-weight: 500;
+  margin-right: 4px;
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .time-loction .time-days div:nth-child(1) {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 4px;
+}
+@media (max-width: 767px) {
+  .branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .time-loction .time-days div:nth-child(1) {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .time-loction .time-days div:nth-child(1) p:nth-child(1) {
+  width: 22%;
+}
+@media (max-width: 767px) {
+  .branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .time-loction .time-days div:nth-child(1) p:nth-child(1) {
+    width: unset;
+  }
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .time-loction .time-days div:nth-child(2) {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .phone-btn {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  width: 100%;
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .phone-btn .img-phone {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .phone-btn .img-phone span:nth-child(1) img {
+  width: 28px;
+  height: 28px;
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .phone-btn .img-phone span:nth-child(2) p {
+  color: var(--IFL-Dark-blue, #00427E);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16.24px;
+  -webkit-text-decoration-line: underline;
+          text-decoration-line: underline;
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .phone-btn .btn button {
+  border: unset;
+  cursor: pointer;
+  background: transparent;
+}
+.branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .phone-btn .btn button img {
+  height: 32px;
+  width: 32px;
+}
+.branch-locator .branchlocatorcard-map .branchlocator-map {
+  width: 61%;
+  position: relative;
+}
+@media (max-width: 767px) {
+  .branch-locator .branchlocatorcard-map .branchlocator-map {
+    width: 100%;
+    margin-top: 13px;
+    height: 375px;
+  }
+}
+.branch-locator .branchlocatorcard-map .branchlocator-map #map-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  -webkit-transition: width 0.4s ease-in-out;
+  transition: width 0.4s ease-in-out;
+  border-radius: 24px;
+}
+
+.air-datepicker-global-container.z-index-max {
+  z-index: 16;
+}

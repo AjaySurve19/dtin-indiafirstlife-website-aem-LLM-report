@@ -1,0 +1,586 @@
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/common/common-style/css/_color.scss ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/common/common-style/css/_common.scss ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.box-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  float: unset !important;
+}
+@media screen and (max-width: 1366px) and (min-width: 1025px) {
+  .box-container {
+    max-width: 93%;
+  }
+}
+@media (max-width: 1024px) {
+  .box-container {
+    padding: 0 24px;
+  }
+}
+@media (max-width: 767px) {
+  .box-container {
+    padding: 0 16px;
+  }
+}
+
+.dsp-none {
+  display: none;
+}
+
+b {
+  font-weight: bold !important;
+}
+
+.dsp-block {
+  display: block;
+}
+
+.dsp-flex {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.body-no-scroll {
+  overflow: hidden;
+}
+
+.ifl-title .cmp-title__text {
+  color: #260900;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+  letter-spacing: -0.8px;
+}
+@media (max-width: 767px) {
+  .ifl-title .cmp-title__text {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 40px;
+    letter-spacing: -0.48px;
+  }
+}
+
+.aem-Grid.aem-Grid--default--12 > .aem-GridColumn.aem-GridColumn--default--12 {
+  float: unset !important;
+}
+
+.d-none__dt {
+  display: none;
+}
+@media (max-width: 767px) {
+  .d-none__dt {
+    display: block;
+  }
+}
+
+.d-none__mb {
+  display: block;
+}
+@media (max-width: 767px) {
+  .d-none__mb {
+    display: none;
+  }
+}
+
+.title-with-buttons.teaser {
+  margin-bottom: 24px;
+}
+.title-with-buttons.teaser .cmp-teaser__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+.title-with-buttons.teaser .cmp-teaser__content .cmp-teaser__pretitle {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+}
+@media (max-width: 767px) {
+  .title-with-buttons.teaser .cmp-teaser__content .cmp-teaser__pretitle {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 25.92px;
+  }
+}
+.title-with-buttons.teaser .cmp-teaser__content .cmp-teaser__description p {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 10px;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  cursor: pointer;
+}
+@media (max-width: 767px) {
+  .title-with-buttons.teaser .cmp-teaser__content .cmp-teaser__description p {
+    display: none;
+  }
+}
+.title-with-buttons.teaser .cmp-teaser__content .cmp-teaser__description p img {
+  width: 32px;
+  height: 32px;
+}
+
+.mobile-button {
+  display: none;
+}
+@media (max-width: 767px) {
+  .mobile-button {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    margin-top: 31px;
+  }
+}
+.mobile-button .cmp-button {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+@media (max-width: 767px) {
+  .mobile-button .cmp-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+}
+.mobile-button .cmp-button .cmp-button__text {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  color: #000;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.2px;
+}
+.mobile-button .cmp-button .cmp-button__text::after {
+  content: "";
+  background: url("/content/dam/ifliwebsite/icons/arrow-button-right-mobile.png");
+  display: block;
+  width: 32px;
+  height: 32px;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin-left: 10px;
+}
+
+.banner-top-margin {
+  margin-top: 20px;
+}
+@media (max-width: 1024px) {
+  .banner-top-margin {
+    margin-top: 10px;
+  }
+}
+
+.banner-bottom-margin {
+  margin-bottom: 16px;
+}
+@media (max-width: 1024px) {
+  .banner-bottom-margin {
+    margin-bottom: 0px;
+  }
+}
+
+.pdtb-32-mb-16 {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+@media (max-width: 767px) {
+  .pdtb-32-mb-16 {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}
+
+.pdtb-40-mb-24 {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+@media (max-width: 767px) {
+  .pdtb-40-mb-24 {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+}
+
+.pdtb-56-mb-32 {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+@media (max-width: 767px) {
+  .pdtb-56-mb-32 {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+}
+
+.pdtp-56-mb32 {
+  padding-top: 56px;
+}
+@media (max-width: 767px) {
+  .pdtp-56-mb32 {
+    padding-top: 32px;
+  }
+}
+
+.pd-16 {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.pd-24 {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+@media (max-width: 767px) {
+  .mob-mgtp-12 {
+    margin-top: 12px;
+  }
+}
+
+.error-txt {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14px;
+  color: #ed1c24;
+  letter-spacing: -0.2px;
+}
+
+.error-active {
+  border: 0.4px solid var(--Brand-red-Tue-Red, #DA3832) !important;
+}
+
+.error2-txt {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  color: var(--Brand-red-Tue-Red, #DA3832);
+  letter-spacing: -0.2px;
+}
+
+a[href=""] {
+  cursor: default;
+}
+
+a:not([href]) {
+  cursor: auto;
+}
+
+.cmp-teaser__picture-wrap {
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+}
+
+.discription {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 25.6px;
+  /* 25.6px */
+  letter-spacing: -0.3px;
+}
+@media (max-width: 767px) {
+  .discription {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 19.6px;
+    /* 19.6px */
+    letter-spacing: -0.2px;
+  }
+}
+
+.desc-left-right {
+  padding-bottom: 40px;
+}
+@media (max-width: 767px) {
+  .desc-left-right {
+    padding-bottom: 24px;
+  }
+}
+.desc-left-right .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 80px;
+}
+@media (max-width: 767px) {
+  .desc-left-right .cmp-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 24px;
+  }
+}
+.desc-left-right .cmp-container .desc-left {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 24px;
+  width: 47%;
+  /* 133.333% */
+}
+@media (max-width: 767px) {
+  .desc-left-right .cmp-container .desc-left {
+    font-size: 1rem;
+    line-height: 22px;
+    width: 100%;
+    /* 137.5% */
+  }
+}
+.desc-left-right .cmp-container .desc-right {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 20.72px;
+}
+.desc-left-right .cmp-container .desc-right ul {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 16px;
+}
+.desc-left-right .cmp-container .desc-right ul li {
+  position: relative;
+  padding-left: 36px;
+}
+.desc-left-right .cmp-container .desc-right ul li:before {
+  background: url("/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg");
+  background-position: 50%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  content: "";
+  height: 20px;
+  left: 0;
+  position: absolute;
+  width: 20px;
+}
+
+.bullet_points ul, .bullet_points ul li {
+  list-style: disc;
+  margin-left: 10px;
+}
+
+.numeric_points ol, .numeric_points ol li {
+  list-style: decimal;
+  margin-left: 10px;
+}
+
+sup {
+  vertical-align: super;
+}
+
+sub {
+  vertical-align: sub;
+}
+
+.slick-dots li button:before {
+  content: "";
+}
+
+.lightblue-bgcolor .cmp-container {
+  background: #EDF4FD !important;
+}
+
+.mask1 .custom-image-with-picture image .cmp-image__picture img {
+  -webkit-mask-image: url("/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png");
+  mask-image: url("/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.mask1 .teaser-with-picture-tag .cmp-teaser__picture-wrap .cmp-teaser__picture img {
+  -webkit-mask-image: url("/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png");
+  mask-image: url("/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.mask1 .image .cmp-image img {
+  -webkit-mask-image: url("/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png");
+  mask-image: url("/content/dam/ifliwebsite/mask-img/Login-banner-mask1.png");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/common/common-style/css/_fonts.scss ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/common/common-style/css/_reset.scss ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+*::after,
+*::before {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+html,
+body,
+div,
+span,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+abbr,
+address,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+samp,
+small,
+strong,
+sub,
+sup,
+var,
+b,
+i,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  background: transparent;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+body {
+  font-family: "Gotham Pro", sans-serif;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+input {
+  outline: 0;
+  border: 0;
+}
+
+body,
+html,
+button,
+input {
+  line-height: normal;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+html {
+  font-size: 1rem;
+}
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/common/common-style/css/_responsive.scss ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+

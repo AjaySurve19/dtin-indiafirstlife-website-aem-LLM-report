@@ -304,7 +304,7 @@
       </div> -->
 
       <div class="dropdown_section">
-        <div class="dropdown_container dropdown_section-language">
+        <div class="dropdown_container dropdown_section-language" data-sly-test="${properties.activeLang}">
           <div class="dropdown_wrap">
             <p class="selectedText">${properties.activeLang}</p>
             <sly data-sly-list.languageDropdown="${resource.children}">

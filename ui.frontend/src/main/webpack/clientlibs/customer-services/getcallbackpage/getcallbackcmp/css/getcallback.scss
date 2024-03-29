@@ -2,6 +2,10 @@
 @import '../../../../common/common-style/css/fonts';
 @import '../../../../common/common-style/css/responsive';
 
+.air-datepicker-global-container {
+    min-height: 350px;
+}
+
 .get-callback-main {
     .cmp-container {
         .tabs {
@@ -242,12 +246,12 @@
                             border-radius: 8px;
                             cursor: pointer;
 
-                            &::placeholder{
+                            &::placeholder {
                                 color: var(--Grays-Gray-500, #898587);
-                            font-weight: map-get($font-weights, regular);
-                            font-weight: map-get($font-weights, medium);
+                                font-weight: map-get($font-weights, regular);
+                                font-weight: map-get($font-weights, medium);
 
-                              
+
 
 
                             }
@@ -255,12 +259,13 @@
 
 
                         }
-                        .error-txt{
+
+                        .error-txt {
                             position: absolute;
                             margin-top: 63px;
                         }
 
-                      
+
 
 
 
@@ -296,7 +301,8 @@
                 }
 
             }
-            .error-txt{
+
+            .error-txt {
                 position: absolute;
             }
 
@@ -340,7 +346,7 @@
                     @include mobile {
                         margin: 0px;
                         margin-bottom: 16px;
-                    
+
 
 
                     }
@@ -437,7 +443,7 @@
                                         left: -1px;
                                         width: 10px;
                                         height: 10px;
-                                     
+
                                         border-radius: 12px;
 
                                         @include mobile {
@@ -737,8 +743,8 @@
                             height: 40px;
                         }
                     }
-                   
-                   
+
+
 
                     .book-time-btn {
 
@@ -766,11 +772,11 @@
                         }
 
                     }
-                   
+
                 }
 
                 .feedback-section {
-                    margin: 24px 0px; 
+                    margin: 24px 0px;
 
                     @include mobile {
 
@@ -865,16 +871,18 @@
 
             }
 
-            .getcustomerdetails-error , .createcaseapi-error{
+            .getcustomerdetails-error,
+            .createcaseapi-error {
                 display: none;
             }
         }
     }
 }
 
-.air-datepicker-global-container{
+.air-datepicker-global-container {
     z-index: 6;
 }
-.iflloader-section{
+
+.iflloader-section {
     display: none;
 }

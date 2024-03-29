@@ -130,7 +130,6 @@ html {
 }
 
 .learnOverview__cards_section {
-  padding-top: 180px;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -138,14 +137,24 @@ html {
   -webkit-box-direction: normal;
       -ms-flex-direction: column;
           flex-direction: column;
-  row-gap: 32px;
-  padding-bottom: 40px;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+  background: #fff;
+}
+@media (max-width: 1024px) {
+  .learnOverview__cards_section {
+    padding: 0 24px;
+  }
 }
 @media (max-width: 767px) {
   .learnOverview__cards_section {
-    padding-top: 40px;
-    padding-bottom: 16px;
     border-bottom: 1px solid #dedcdd;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    padding: 0 16px;
   }
 }
 .learnOverview__cards_section .heading_wrapper {
@@ -162,6 +171,10 @@ html {
       -ms-flex-pack: justify;
           justify-content: space-between;
 }
+.learnOverview__cards_section .heading_wrapper .learnOverview__cards_title {
+  max-width: 78%;
+  width: 100%;
+}
 .learnOverview__cards_section .heading_wrapper .learnOverview__cards_title h2 {
   color: #260900;
   font-family: "Gotham Pro", sans-serif;
@@ -169,6 +182,15 @@ html {
   font-style: normal;
   font-weight: 500;
   line-height: 34.56px;
+}
+@media (max-width: 767px) {
+  .learnOverview__cards_section .heading_wrapper .learnOverview__cards_title h2 {
+    color: #221f20;
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 25.92px;
+  }
 }
 .learnOverview__cards_section .heading_wrapper .viewAll-btn {
   display: -webkit-box;
@@ -185,11 +207,11 @@ html {
   }
 }
 .learnOverview__cards_section .heading_wrapper .viewAll-btn .viewAll-btn_text {
-  color: #000;
+  color: #221f20;
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 32px;
   letter-spacing: -0.32px;
 }
@@ -204,9 +226,39 @@ html {
   display: -ms-flexbox;
   display: flex;
   gap: 23px;
+  width: 100%;
+}
+.learnOverview__cards_section .cards_wrapper.dsp-none {
+  display: none !important;
+}
+@media (max-width: 1024px) {
+  .learnOverview__cards_section .cards_wrapper {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+@media (max-width: 767px) {
+  .learnOverview__cards_section .cards_wrapper {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    width: 100%;
+    padding: 0;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+    gap: 23px;
+    background: #fff;
+  }
 }
 .learnOverview__cards_section .cards_wrapper .card {
-  max-width: 32.11%;
+  max-width: calc(33.33333% - 1pc);
   width: 100%;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -218,7 +270,16 @@ html {
   -webkit-box-align: start;
       -ms-flex-align: start;
           align-items: flex-start;
-  gap: 32px;
+  gap: 24px;
+}
+@media (max-width: 1024px) {
+  .learnOverview__cards_section .cards_wrapper .card {
+    max-width: none;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+  }
 }
 @media (max-width: 767px) {
   .learnOverview__cards_section .cards_wrapper .card {
@@ -227,23 +288,31 @@ html {
         -ms-flex-direction: row-reverse;
             flex-direction: row-reverse;
     max-width: 100%;
-    gap: 10px;
+    gap: 8px;
   }
 }
-.learnOverview__cards_section .cards_wrapper .card .card-img {
-  width: 411px;
-  height: 316px;
+.learnOverview__cards_section .cards_wrapper .card .card_img-section {
+  width: 100%;
+}
+.learnOverview__cards_section .cards_wrapper .card .card_img-section .card-img {
+  width: 100%;
+  height: 269px;
   border-radius: 4px;
 }
+@media (max-width: 1024px) {
+  .learnOverview__cards_section .cards_wrapper .card .card_img-section .card-img {
+    height: auto;
+  }
+}
 @media (max-width: 767px) {
-  .learnOverview__cards_section .cards_wrapper .card .card-img {
-    width: 100px;
-    height: 90px;
+  .learnOverview__cards_section .cards_wrapper .card .card_img-section .card-img {
+    width: 124px;
+    height: 88px;
   }
 }
 .learnOverview__cards_section .cards_wrapper .card video {
-  width: 411px;
-  height: 316px;
+  width: 100%;
+  height: 269px;
   border-radius: 4px;
   display: none;
 }
@@ -261,7 +330,10 @@ html {
   -webkit-box-direction: normal;
       -ms-flex-direction: column;
           flex-direction: column;
-  row-gap: 16px;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
 }
 @media (max-width: 767px) {
   .learnOverview__cards_section .cards_wrapper .card .card_content-section {
@@ -272,16 +344,20 @@ html {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
+  width: -webkit-max-content;
+  width: -moz-max-content;
+  width: max-content;
+  padding: 8px;
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
   gap: 8px;
-  -ms-flex-item-align: stretch;
-      align-self: stretch;
+  border-radius: 45px;
+  background: #edf4fd;
 }
 .learnOverview__cards_section .cards_wrapper .card .card_content-section .card-tag .icon {
   width: 12px;
-  display: block;
+  display: none;
   border-radius: 50%;
   height: 12px;
 }
@@ -292,9 +368,9 @@ html {
   background: #4dabe9;
 }
 .learnOverview__cards_section .cards_wrapper .card .card_content-section .card-tag .tag-text {
+  color: #19417A;
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.75rem;
-  font-style: normal;
   font-weight: 700;
   line-height: 16px;
   letter-spacing: -0.1px;
@@ -306,17 +382,15 @@ html {
   color: #4dabe9;
 }
 .learnOverview__cards_section .cards_wrapper .card .card_content-section .card_title {
-  color: #00427e;
+  color: #221f20;
   font-family: "Gotham Pro", sans-serif;
-  font-size: 1.75rem;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 32px;
-  letter-spacing: -0.56px;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
 }
 @media (max-width: 767px) {
   .learnOverview__cards_section .cards_wrapper .card .card_content-section .card_title {
-    color: #19417a;
+    color: #221f20;
     font-size: 0.875rem;
     line-height: 16.24px;
     letter-spacing: -0.2px;
@@ -331,13 +405,13 @@ html {
 @media (max-width: 767px) {
   .learnOverview__cards_section .cards_wrapper .card .card_content-section .card-details {
     gap: 0;
+    margin-top: 8px;
   }
 }
 .learnOverview__cards_section .cards_wrapper .card .card_content-section .card-details span {
-  color: #898587;
+  color: #757172;
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.75rem;
-  font-style: normal;
   font-weight: 400;
   line-height: 16px;
   letter-spacing: -0.1px;
@@ -349,8 +423,10 @@ html {
 }
 @media (max-width: 767px) {
   .learnOverview__cards_section .cards_wrapper .card .card_content-section .card-details span {
-    color: #898587;
+    color: #757172;
+    font-family: "Gotham Pro", sans-serif;
     font-size: 0.75rem;
+    font-weight: 400;
     line-height: 16px;
     letter-spacing: -0.1px;
   }
@@ -361,13 +437,15 @@ html {
   }
 }
 .learnOverview__cards_section .cards_wrapper .card .card_content-section .card-description p {
-  color: #4d4d4d;
+  color: #262626;
   font-family: "Gotham Pro", sans-serif;
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-style: normal;
   font-weight: 400;
-  line-height: 18.56px;
-  letter-spacing: -0.3px;
+  line-height: 22.4px;
+}
+.learnOverview__cards_section .cards_wrapper .card .card_content-section .card-button {
+  margin-top: 16px;
 }
 @media (max-width: 767px) {
   .learnOverview__cards_section .cards_wrapper .card .card_content-section .card-button {
@@ -375,28 +453,27 @@ html {
   }
 }
 .learnOverview__cards_section .cards_wrapper .card .card_content-section .card-button .card_button-btn {
+  background: none;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  padding: 12px 24px;
+  height: 48px;
+  padding: 0px 24px;
   -webkit-box-pack: center;
       -ms-flex-pack: center;
           justify-content: center;
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
-  gap: 8px;
   border-radius: 100px;
-  border: 2px solid #19417a;
-  background: none;
+  border: 1px solid #757172;
 }
 .learnOverview__cards_section .cards_wrapper .card .card_content-section .card-button .card_button-btn .card_button-text {
-  color: #19417a;
+  color: #1c2945;
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
-  font-style: normal;
   font-weight: 400;
-  line-height: 24px;
+  line-height: 18.56px;
 }
 .learnOverview__cards_section .mobile-viewAll-section {
   display: none;
@@ -424,11 +501,11 @@ html {
   gap: 10px;
 }
 .learnOverview__cards_section .mobile-viewAll-section .viewAll-btn .viewAll-btn_text {
-  color: #000;
+  color: #221f20;
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 32px;
   letter-spacing: -0.32px;
 }

@@ -1,0 +1,517 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/homepage/insurance-kitab/css/insurancekitab-style.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+*::after,
+*::before {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+html,
+body,
+div,
+span,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+abbr,
+address,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+samp,
+small,
+strong,
+sub,
+sup,
+var,
+b,
+i,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  background: transparent;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+body {
+  font-family: "Gotham Pro", sans-serif;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+input {
+  outline: 0;
+  border: 0;
+}
+
+body,
+html,
+button,
+input {
+  line-height: normal;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+html {
+  font-size: 1rem;
+}
+
+.insurance-kitab .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 24px;
+}
+@media (max-width: 1024px) {
+  .insurance-kitab .cmp-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 16px;
+  }
+}
+.insurance-kitab .cmp-container .cream-card {
+  background: #FFEFE4;
+  width: 49%;
+  height: 100%;
+  border-radius: 24px;
+}
+@media (max-width: 1024px) {
+  .insurance-kitab .cmp-container .cream-card {
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .cream-card {
+    width: 100%;
+  }
+}
+.insurance-kitab .cmp-container .cream-card .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .cream-card .cmp-teaser {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content {
+  width: 53%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 32px 0px 32px 40px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content {
+    width: 100%;
+    padding: 48px 24px 0px 24px;
+    gap: 16px;
+  }
+}
+.insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+  -webkit-box-ordinal-group: 3;
+      -ms-flex-order: 2;
+          order: 2;
+  color: #00427E;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22px;
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+    line-height: 20px;
+  }
+}
+.insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+  -webkit-box-ordinal-group: 2;
+      -ms-flex-order: 1;
+          order: 1;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+  }
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+    -webkit-box-align: none;
+        -ms-flex-align: none;
+            align-items: none;
+  }
+}
+.insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description h2 {
+  color: #00427E;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+  margin-bottom: 8px;
+}
+@media (max-width: 1024px) {
+  .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description h2 {
+    font-size: 2rem;
+    line-height: 34px;
+  }
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description h2 {
+    margin-right: 8px;
+  }
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description p {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+}
+.insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description p img {
+  height: 61px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description p img {
+    height: 33px;
+  }
+}
+.insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container {
+  -webkit-box-ordinal-group: 4;
+      -ms-flex-order: 3;
+          order: 3;
+}
+.insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container a {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 48px;
+  padding: 0px 24px;
+  background: #19417A;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  color: #FFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  border-radius: 24px;
+  max-width: 178px;
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container a {
+    line-height: 16px;
+    font-size: 0.875rem;
+    height: 40px;
+    max-width: 100%;
+  }
+}
+.insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__picture {
+  width: 50%;
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__picture {
+    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    padding: 24px 24px 0px 24px;
+  }
+}
+.insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__picture img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-top-right-radius: 24px;
+  border-bottom-right-radius: 24px;
+  height: 340px;
+  min-height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+@media (max-width: 1024px) {
+  .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__picture img {
+    -o-object-fit: scale-down;
+       object-fit: scale-down;
+  }
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__picture img {
+    border-bottom-left-radius: 24px;
+    border-top-left-radius: 0;
+    width: 295px;
+    /* height: 100%; */
+    height: 216px;
+    -o-object-fit: cover;
+       object-fit: cover;
+  }
+}
+.insurance-kitab .cmp-container .blue-card {
+  background: -webkit-gradient(linear, left top, right top, color-stop(52.42%, #01AEF0), color-stop(108.03%, rgba(0, 0, 0, 0)));
+  background: linear-gradient(90deg, #01AEF0 52.42%, rgba(0, 0, 0, 0) 108.03%);
+  width: 49%;
+  height: 100%;
+  border-radius: 24px;
+}
+@media (max-width: 1024px) {
+  .insurance-kitab .cmp-container .blue-card {
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .blue-card {
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(42.46%, #01AEF0), color-stop(113.68%, rgba(0, 0, 0, 0)));
+    background: linear-gradient(180deg, #01AEF0 42.46%, rgba(0, 0, 0, 0) 113.68%);
+    width: 100%;
+  }
+}
+.insurance-kitab .cmp-container .blue-card .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .blue-card .cmp-teaser {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content {
+  width: 50%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  padding: 2pc 0 2pc 40px;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content {
+    width: 100%;
+    padding: 48px 24px 0px 24px;
+    gap: 15px;
+  }
+}
+.insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 4px;
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+    gap: 14px;
+  }
+}
+.insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description h2 {
+  color: #FFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 46.4px;
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description h2 {
+    font-size: 2rem;
+    line-height: 34px;
+  }
+}
+.insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description p {
+  color: #fff;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description p {
+    line-height: 20px;
+  }
+}
+.insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container a {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 48px;
+  padding: 0px 24px;
+  background: #19417A;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  color: #FFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  border-radius: 24px;
+  max-width: 178px;
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container a {
+    line-height: 16px;
+    font-size: 14px;
+    height: 40px;
+    max-width: 100%;
+  }
+}
+.insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__picture {
+  width: 50%;
+  z-index: -1;
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__picture {
+    width: 100%;
+  }
+}
+.insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__picture img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 24px;
+  border-bottom-right-radius: 24px;
+  border-top-right-radius: 24px;
+  object-fit: cover;
+  height: 340px;
+  min-height: 100%;
+  position: relative;
+  z-index: -1;
+}
+@media (max-width: 767px) {
+  .insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__picture img {
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 24px;
+    height: 245px;
+  }
+}

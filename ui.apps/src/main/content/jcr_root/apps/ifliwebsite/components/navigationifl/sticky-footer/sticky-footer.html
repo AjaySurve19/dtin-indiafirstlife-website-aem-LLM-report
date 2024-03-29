@@ -2,64 +2,47 @@
 
 <div class="sticky-footer">
     <div class="sticky-footer-wrapper">
-        <a href="#" class="sticky-footer-sev">
-            <img class="sticky-footer-sev-img" src="/content/dam/ifliwebsite/icons/pay-now-icon.svg" alt="pay-now-icon">
-            <p class="sticky-footer-sev-tittle">Pay Now</p>
-        </a>
-        <a href="#" class="sticky-footer-sev">
-            <img class="sticky-footer-sev-img" src="/content/dam/ifliwebsite/icons/File-cliam-icon.svg"
-                alt="File-cliam-icon">
-            <p class="sticky-footer-sev-tittle">File Claim</p>
-        </a>
-        <a href="#" class="sticky-footer-sev">
-            <img class="sticky-footer-sev-img" src="/content/dam/ifliwebsite/icons/plans-icon.svg"
-                alt="icons/plans-icon">
-            <p class="sticky-footer-sev-tittle">Plans</p>
-        </a>
-        <a href="#" class="sticky-footer-sev">
-            <img class="sticky-footer-sev-img" src="/content/dam/ifliwebsite/icons/track-icon.svg" alt="track-icon">
-            <p class="sticky-footer-sev-tittle">Track</p>
-        </a>
-        <a href="#" class="sticky-footer-sev active" id="chat">
-            <img class="sticky-footer-sev-img" src="/content/dam/ifliwebsite/icons/chat-now-icon.svg"
-                alt="chat-now-icon">
-            <p class="sticky-footer-sev-tittle">Chat Now</p>
-        </a>
+        <sly data-sly-list.variable="${resource.listChildren}">
+            <sly data-sly-test="${variable.name == 'footermenu'}">
+                <sly data-sly-list.variableone="${variable.children}">
+
+                    <a href="${variableone.menuredirectionlink}" class="sticky-footer-sev" id="${variableone.menuid}">
+                        <img class="sticky-footer-sev-img" src="${variableone.menuImage}" alt="pay-now-icon">
+                        <p class="sticky-footer-sev-tittle">${variableone.menutext}</p>
+                    </a>
+
+                </sly>
+            </sly>
+
+        </sly>
+
     </div>
 </div>
 <!-- sticky-footer-fadepopup-html-start -->
 <div class="fade-sticky-popup d-none" id="chat-popup">
     <div class="sticky-popup fade-popup">
-        <a href="#" class="sticky-popup-heading">
-            <h3>Talk to IRIS</h3>
+
+        <a href="${properties.popupheadertextlink}" class="sticky-popup-heading">
+            <h3>${properties.popupheader}</h3>
         </a>
-        <a href="#" class="sticky-popup-talk">
-            <div class="sticky-popup-img-iris">
-                <img src="/content/dam/ifliwebsite/icons/img-iris-icon.svg" alt="iris-icon">
-            </div>
-            <div class="sticky-popup-text">
-                <p class="sticky-popup-tittle">Talk to IRIS</p>
-                <p class="sticky-popup-des">Quick answers on the go</p>
-            </div>
-        </a>
-        <a href="#" class="sticky-popup-talk">
-            <div class="sticky-popup-img">
-                <img src="/content/dam/ifliwebsite/icons/img-call-icon.svg" alt="call-icons">
-            </div>
-            <div class="sticky-popup-text">
-                <p class="sticky-popup-tittle">Whatsapp Helpline</p>
-                <p class="sticky-popup-des">1800 9999 0909</p>
-            </div>
-        </a>
-        <a href="#" class="sticky-popup-talk">
-            <div class="sticky-popup-img">
-                <img src="/content/dam/ifliwebsite/icons/img-msg-icon.svg" alt="whats-app">
-            </div>
-            <div class="sticky-popup-text">
-                <p class="sticky-popup-tittle">Connect us on WhatsApp</p>
-                <p class="sticky-popup-des">8828840199</p>
-            </div>
-        </a>
+        <sly data-sly-list.variable="${resource.listChildren}">
+            <sly data-sly-test="${variable.name == 'stickypopup'}">
+                <sly data-sly-list.variabletwo="${variable.children}">
+
+                    <a href="#" class="sticky-popup-talk">
+                        <div class="sticky-popup-img-iris">
+                            <img src="${variabletwo.popupimg}" alt="iris-icon">
+                        </div>
+                        <div class="sticky-popup-text">
+                            <p class="sticky-popup-tittle">${variabletwo.popuptitle}</p>
+                            <p class="sticky-popup-des">${variabletwo.popupsubtitle}</p>
+                        </div>
+                    </a>
+                
+                </sly>
+            </sly>
+        </sly>
+
     </div>
 </div>
 <!-- sticky-footer-fadepopup-html-end -->

@@ -1,0 +1,148 @@
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/tools-and-calculators/bmi-calculator-working/css/bmi-calculator-working.scss ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.bmi-calc-working-main .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+@media (max-width: 767px) {
+  .bmi-calc-working-main .cmp-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.bmi-calc-working-main .cmp-container .text .cmp-text p {
+  display: none;
+}
+@media (max-width: 767px) {
+  .bmi-calc-working-main .cmp-container .text .cmp-text p {
+    display: block;
+    color: #221F20;
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 34.56px;
+    /* 34.56px */
+    margin-bottom: 25px;
+  }
+}
+@media (max-width: 767px) {
+  .bmi-calc-working-main .cmp-container .content-cont .cmp-container .teaser .cmp-teaser {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: reverse;
+        -ms-flex-direction: column-reverse;
+            flex-direction: column-reverse;
+  }
+}
+.bmi-calc-working-main .cmp-container .content-cont .cmp-container .teaser .cmp-teaser .cmp-teaser__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 32px;
+}
+.bmi-calc-working-main .cmp-container .content-cont .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+  /* 34.56px */
+}
+@media (max-width: 767px) {
+  .bmi-calc-working-main .cmp-container .content-cont .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+    display: none;
+  }
+}
+.bmi-calc-working-main .cmp-container .content-cont .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 25.6px;
+  /* 25.6px */
+  letter-spacing: -0.3px;
+}
+.bmi-calc-working-main .cmp-container .content-cont .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description p {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 24px;
+  /* 133.333% */
+}
+.bmi-calc-working-main .cmp-container .content-cont .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description p img {
+  width: 100%;
+}
+.bmi-calc-working-main .cmp-container .content-cont .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description ul {
+  list-style: disc;
+  padding-left: 22px;
+}
+.bmi-calc-working-main .cmp-container .content-cont .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description ul li {
+  list-style: disc;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 22.4px;
+  /* 22.4px */
+}
+.bmi-calc-working-main .cmp-container .content-cont .cmp-container .teaser .cmp-teaser .cmp-teaser__image .cmp-image img {
+  display: none;
+}
+@media (max-width: 767px) {
+  .bmi-calc-working-main .cmp-container .content-cont .cmp-container .teaser .cmp-teaser .cmp-teaser__image .cmp-image img {
+    display: block;
+    margin-bottom: 25px;
+  }
+}
+.bmi-calc-working-main .cmp-container .content-cont .cmp-container .calc-formula .cmp-teaser .cmp-teaser__content .cmp-teaser__description P:first-child {
+  padding: 22px 30px;
+  color: #221F20;
+  font-size: 21.996px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 29.328px;
+  letter-spacing: -0.44px;
+  background-color: #FFFFFF;
+  border-radius: 80.651px;
+  background: var(--Grays-White, #FFF);
+  display: inline-block;
+  -webkit-box-shadow: 0px 7.332px 14.664px 0px rgba(242, 226, 208, 0.9);
+          box-shadow: 0px 7.332px 14.664px 0px rgba(242, 226, 208, 0.9);
+  margin-bottom: 32px;
+}
+@media (max-width: 767px) {
+  .bmi-calc-working-main .cmp-container .content-cont .cmp-container .calc-formula .cmp-teaser .cmp-teaser__content .cmp-teaser__description P:first-child {
+    padding: 22px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 18.56px;
+    /* 18.56px */
+    letter-spacing: -0.2px;
+  }
+}
+.bmi-calc-working-main .cmp-container .content-cont .cmp-container .calc-formula .cmp-teaser .cmp-teaser__content .cmp-teaser__description P:first-child sup {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 10px;
+  vertical-align: super;
+  padding-left: 9.6px;
+}
+.bmi-calc-working-main .cmp-container .custom-image-with-picture .cmp-image .cmp-image__image {
+  width: auto;
+}
+@media (max-width: 767px) {
+  .bmi-calc-working-main .cmp-container .custom-image-with-picture .cmp-image .cmp-image__image {
+    display: none;
+  }
+}

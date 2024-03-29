@@ -1,0 +1,214 @@
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/blogdetailcomponents/smart-invest-plan/css/smart-invest-plan.scss ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+@media (max-width: 767px) {
+  .smart-invest-plan-container.box-container {
+    padding-right: 0;
+  }
+}
+
+.smart-invest-plan-container > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 40px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+@media (max-width: 767px) {
+  .smart-invest-plan-container > .cmp-container {
+    gap: 32px;
+  }
+}
+.smart-invest-plan-container > .cmp-container .smart-invest-plan-teaser .cmp-teaser .cmp-teaser__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+@media (max-width: 767px) {
+  .smart-invest-plan-container > .cmp-container .smart-invest-plan-teaser .cmp-teaser .cmp-teaser__content {
+    gap: 16px;
+  }
+}
+.smart-invest-plan-container > .cmp-container .smart-invest-plan-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+  color: var(--Grays-Gray-800, #4D4B4C);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+}
+@media (max-width: 767px) {
+  .smart-invest-plan-container > .cmp-container .smart-invest-plan-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+    color: #9E9A9B;
+    line-height: 28px;
+    font-weight: 500;
+    letter-spacing: -0.32px;
+  }
+}
+.smart-invest-plan-container > .cmp-container .smart-invest-plan-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+}
+@media (max-width: 767px) {
+  .smart-invest-plan-container > .cmp-container .smart-invest-plan-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+    font-size: 1.5rem;
+    line-height: 25.92px;
+  }
+}
+.smart-invest-plan-container > .cmp-container .smart-invest-plan-teaser .cmp-teaser .cmp-teaser__image {
+  display: none;
+}
+.smart-invest-plan-container > .cmp-container .smart-invest-plan-table {
+  width: 100%;
+}
+.smart-invest-plan-container > .cmp-container .smart-invest-plan-table .cmp-text {
+  max-width: 1280px;
+  padding-bottom: 8px;
+}
+@media (max-width: 1024px) {
+  .smart-invest-plan-container > .cmp-container .smart-invest-plan-table .cmp-text {
+    overflow-x: scroll;
+    padding-bottom: 32px;
+  }
+}
+@media (max-width: 767px) {
+  .smart-invest-plan-container > .cmp-container .smart-invest-plan-table .cmp-text {
+    padding-right: 16px;
+  }
+}
+.smart-invest-plan-container > .cmp-container .smart-invest-plan-table .cmp-text table {
+  width: 100%;
+}
+.smart-invest-plan-container > .cmp-container .smart-invest-plan-table .cmp-text table thead tr {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 4px;
+  border-radius: 16px 16px 0px 0px;
+  background: #19417A;
+}
+.smart-invest-plan-container > .cmp-container .smart-invest-plan-table .cmp-text table thead tr th {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  padding: 24px 16px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  color: #ffffff;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 24px;
+}
+.smart-invest-plan-container > .cmp-container .smart-invest-plan-table .cmp-text table thead tr th b {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 24px;
+}
+.smart-invest-plan-container > .cmp-container .smart-invest-plan-table .cmp-text table tbody {
+  width: 100%;
+}
+.smart-invest-plan-container > .cmp-container .smart-invest-plan-table .cmp-text table tbody tr {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 4px;
+  border-bottom: 1px solid #1C2945;
+  border-right: 2px solid #19417A;
+  border-left: 2px solid #19417A;
+}
+.smart-invest-plan-container > .cmp-container .smart-invest-plan-table .cmp-text table tbody tr td {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 100%;
+  max-width: 210px;
+  padding: 24px 16px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  color: #221F20;
+  text-align: center;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 24px;
+}
+@media (max-width: 1024px) {
+  .smart-invest-plan-container > .cmp-container .smart-invest-plan-table .cmp-text table tbody tr td {
+    max-width: initial;
+    min-width: 210px;
+  }
+}
+.smart-invest-plan-container > .cmp-container .smart-invest-plan-table .cmp-text table tbody tr td:first-child {
+  line-height: 48px;
+}
+.smart-invest-plan-container > .cmp-container .smart-invest-plan-table .cmp-text table tbody tr td:last-child {
+  opacity: 0.63;
+}
+.smart-invest-plan-container > .cmp-container .smart-invest-plan-table .cmp-text table tbody tr:last-child {
+  border-radius: 0px 0px 16px 16px;
+  border-bottom: 2px solid #19417A;
+}
+.smart-invest-plan-container > .cmp-container ::-webkit-scrollbar {
+  width: 327px;
+  height: 8px;
+}
+.smart-invest-plan-container > .cmp-container ::-webkit-scrollbar-track {
+  width: 94px;
+  height: 8px;
+  border-radius: 8px;
+  background: var(--Grays-Gray-50, #F4F3F4);
+}
+.smart-invest-plan-container > .cmp-container ::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: #C8C6C7;
+}
+.smart-invest-plan-container > .cmp-container ::-webkit-scrollbar-thumb:hover {
+  background: #c3c3c3;
+}

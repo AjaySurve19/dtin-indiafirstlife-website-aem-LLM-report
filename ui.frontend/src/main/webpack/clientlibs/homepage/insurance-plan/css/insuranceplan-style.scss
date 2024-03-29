@@ -186,6 +186,10 @@
                 }
     
                 .cmp-contentfragment__element-value {
+                    @include mobile{
+                        width: 100%;
+                    }
+                   
                     p {
                         br {
                             display: none;

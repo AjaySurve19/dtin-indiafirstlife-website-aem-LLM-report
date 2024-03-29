@@ -1,0 +1,1300 @@
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/fund-performance/funds/css/fundstyle.scss ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.ifl-fund-performance {
+  font-family: "Gotham Pro", sans-serif;
+}
+.ifl-fund-performance .fp-Input {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fp-Input {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.ifl-fund-performance .fp-Input .input_wrapper {
+  max-width: 411px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fp-Input .input_wrapper {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+.ifl-fund-performance .fp-Input .input_wrapper .input_label {
+  color: #221F20;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+  display: block;
+  margin-bottom: 8px;
+}
+.ifl-fund-performance .fp-Input .input_wrapper .funds-drp .dropdown_container {
+  -webkit-box-pack: left;
+      -ms-flex-pack: left;
+          justify-content: left;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 8px;
+  z-index: unset;
+}
+.ifl-fund-performance .fp-Input .input_wrapper .funds-drp .dropdown_container::after {
+  position: absolute;
+  right: 0;
+  height: 24px;
+  width: 24px;
+  margin-right: 16px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fp-Input .input_wrapper .funds-drp .dropdown_container::after {
+    right: 10px;
+    margin-right: unset;
+  }
+}
+.ifl-fund-performance .fp-Input .input_wrapper .funds-drp .dropdown_container .dropdown_wrap p {
+  text-align: left;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fp-Input .input_wrapper .funds-drp .dropdown_container .dropdown_wrap p {
+    padding-right: 12px;
+  }
+}
+.ifl-fund-performance .fp-Input .input_wrapper .funds-drp .dropdown_container .dropdown-content {
+  z-index: 1;
+  max-height: 250px;
+  overflow-y: scroll;
+}
+.ifl-fund-performance .fp-Input .input_wrapper .funds-drp .dropdown_container .dropdown-content::-webkit-scrollbar {
+  width: 2px;
+  /* width of the entire scrollbar */
+}
+.ifl-fund-performance .fp-Input .input_wrapper .funds-drp .dropdown_container .dropdown-content::-webkit-scrollbar-thumb {
+  background-color: #19417A;
+}
+.ifl-fund-performance .fp-Input .input_wrapper .funds-drp .dropdown_container .dropdown-content li {
+  padding: 14px 16px;
+  height: 44px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  font-size: 1rem;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+  font-weight: 400;
+}
+.ifl-fund-performance .fp-Input .input_wrapper .funds-drp .dropdown_container .dropdown-content li:hover {
+  background: #FFEFE4;
+}
+.ifl-fund-performance .pd-tp24-btm16 {
+  padding: 24px 0 16px 0;
+}
+.ifl-fund-performance .tp-spacing {
+  padding: 24px 0;
+}
+.ifl-fund-performance .funds .title p {
+  color: #221F20;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+  margin-bottom: 24px;
+  /* 34.56px */
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .funds .title p {
+    font-size: 1.5rem;
+    line-height: 25.92px;
+    /* 25.92px */
+    margin-bottom: 24px;
+  }
+}
+.ifl-fund-performance .funds .fund-cards {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  -webkit-column-gap: 24px;
+     -moz-column-gap: 24px;
+          column-gap: 24px;
+  row-gap: 28px;
+  margin-right: -16px;
+}
+.ifl-fund-performance .funds .fund-cards .cards {
+  background: #FFFFFF;
+  width: 32%;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .funds .fund-cards .cards {
+    margin-right: 16px;
+    width: 100%;
+  }
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap {
+  border-radius: 24px;
+  border: 1px solid #DEDCDD;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .card-title {
+  padding: 24px;
+  border-radius: 24px 24px 0px 0px;
+  background: #19417A;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .funds .fund-cards .cards .cards-wrap .card-title {
+    padding: 24px 16px;
+    word-break: break-all;
+  }
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .card-title p {
+  color: #FFFFFF;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 23.2px;
+  margin-bottom: 16px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .funds .fund-cards .cards .cards-wrap .card-title p {
+    line-height: 21.6px;
+  }
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .card-title span {
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .risklevel {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding: 16px 24px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .funds .fund-cards .cards .cards-wrap .risklevel {
+    padding: 16px;
+  }
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .risklevel .risk-factor {
+  color: #221F20;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 5px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .funds .fund-cards .cards .cards-wrap .risklevel .risk-factor {
+    font-size: 0.75rem;
+    line-height: 24px;
+  }
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .risklevel .very-high::before {
+  content: url("/content/dam/ifliwebsite/icons/very-high.svg");
+  width: 43px;
+  height: 27px;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .risklevel .high-risk::before {
+  content: url("/content/dam/ifliwebsite/icons/high-risk.svg");
+  width: 43px;
+  height: 27px;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .risklevel .v-low::before {
+  content: url("/content/dam/ifliwebsite/icons/very-low.svg");
+  width: 43px;
+  height: 27px;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .risklevel .medium-risk::before {
+  content: url("/content/dam/ifliwebsite/icons/medium-risk.svg");
+  width: 43px;
+  height: 27px;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .risklevel .perform-level {
+  color: #221F20;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 13.92px;
+  padding: 8px 16px;
+  border-radius: 16px;
+  border: 1px solid #FFB952;
+  background: #FFF1DC;
+  /* 13.92px */
+  letter-spacing: -0.2px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .funds .fund-cards .cards .cards-wrap .risklevel .perform-level {
+    font-size: 0.625rem;
+    line-height: 11.6px;
+    padding: 8px;
+  }
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data {
+  border-top: 1px solid #DEDCDD;
+  border-bottom: 1px solid #DEDCDD;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .limit-data {
+  padding: 16px 24px;
+  display: none;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .limit-data {
+    padding: 16px;
+  }
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .limit-data ul {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 16px;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .limit-data ul li {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .limit-data ul li p {
+  color: #615D5F;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+  /* 22.4px */
+  text-align: left;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .limit-data ul li span {
+  color: #221F20;
+  text-align: right;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  /* 16.24px */
+  letter-spacing: -0.2px;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .limit-data ul li div {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  width: 100%;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .limit-data ul li div p,
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .limit-data ul li div span {
+  color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16.24px;
+  /* 16.24px */
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .detailed-data {
+  display: none;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .detailed-data .main-title {
+  padding: 16px 24px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .detailed-data .main-title {
+    padding: 16px;
+  }
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .detailed-data .main-title h2 {
+  color: #221F20;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 24px;
+  /* 133.333% */
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .detailed-data table tbody tr {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-bottom: 1px solid #DEDCDD;
+  padding: 16px 0;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .detailed-data table tbody tr:first-child {
+  background: #F4F3F4;
+  border-bottom: none;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .detailed-data table tbody tr:last-child {
+  border-bottom: none;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .detailed-data table tbody tr th {
+  color: #221F20;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+  width: 34%;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .detailed-data table tbody tr th span {
+  font-size: 0.625rem;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+  display: block;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .detailed-data table tbody tr td {
+  color: #221F20;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+  width: 34%;
+  text-align: center;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .detailed-data table tbody tr td p {
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 16px;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .detailed-data table tbody tr .red span {
+  color: #DA3832;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .detailed-data table tbody tr .green span {
+  color: #44AC53;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .active {
+  display: block;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .view-morebtn {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding: 16px 24px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .funds .fund-cards .cards .cards-wrap .view-morebtn {
+    padding: 16px;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 24px;
+  }
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .view-morebtn .view-btn {
+  background: transparent;
+  outline: none;
+  border: none;
+  color: #221F20;
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  /* 18.56px */
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  position: relative;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .funds .fund-cards .cards .cards-wrap .view-morebtn .view-btn {
+    width: 100%;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+  }
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .view-morebtn .view-btn::after {
+  content: url("/content/dam/ifliwebsite/icons/arrow-right-circle.png");
+  margin-left: 10px;
+  display: block;
+  width: 32px;
+  height: 32px;
+  position: relative;
+  top: -3px;
+}
+.ifl-fund-performance .funds .fund-cards .cards .cards-wrap .view-morebtn .return-btn {
+  color: #221F20;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  padding: 12px 24px;
+  border-radius: 100px;
+  border: 0.4px solid #757172;
+  background-color: transparent;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .funds .fund-cards .cards .cards-wrap .view-morebtn .return-btn {
+    width: 100%;
+  }
+}
+.ifl-fund-performance .funds .slick-dots-container {
+  width: 5.5rem;
+  overflow: hidden;
+  display: block;
+  padding: 0;
+  margin: 0.625rem auto;
+  height: 0.875rem;
+  position: relative;
+}
+.ifl-fund-performance .funds .slick-dots-container > ul {
+  padding: 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-transition: all 0.25s;
+  transition: all 0.25s;
+  position: relative;
+  margin: 0;
+  list-style: none;
+  -webkit-transform: translateX(0);
+          transform: translateX(0);
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  bottom: unset;
+  height: 100%;
+}
+.ifl-fund-performance .funds .slick-dots-container > ul li {
+  width: 10px;
+  height: 10px;
+  margin: 0 0.25rem;
+  background-color: #FFEFE4;
+  border: none;
+  border-radius: 50%;
+}
+.ifl-fund-performance .funds .slick-dots-container > ul li.slick-active {
+  -webkit-transform: scale(1);
+          transform: scale(1);
+  -webkit-transform-origin: center;
+          transform-origin: center;
+  background: #F26E10;
+  width: 10px;
+  height: 10px;
+}
+.ifl-fund-performance .funds .slick-dots-container > ul li.slick-active button {
+  width: 10px;
+  height: 10px;
+}
+.ifl-fund-performance .funds .slick-dots-container > ul li button {
+  font-size: 0;
+  line-height: 0;
+  display: block;
+  width: 9px;
+  height: 9px;
+  padding: 0.3125rem;
+  cursor: pointer;
+  color: transparent;
+  border: 0;
+  outline: 0;
+  background: 0 0;
+}
+.ifl-fund-performance .funds .slick-dots-container > ul li.p-small-1,
+.ifl-fund-performance .funds .slick-dots-container > ul li.n-small-1 {
+  -webkit-transform: scale(1);
+          transform: scale(1);
+}
+.ifl-fund-performance .funds .slick-dots li button:before {
+  display: none;
+}
+.ifl-fund-performance .funds .fundslick {
+  margin: 0 -12px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .funds .fundslick {
+    margin: 0 -16px 0 0px;
+  }
+}
+.ifl-fund-performance .funds .fundslick .slick-arrow {
+  left: unset;
+  position: absolute;
+  top: -50px;
+  z-index: 1;
+}
+.ifl-fund-performance .funds .fundslick .slick-prev {
+  right: 84px;
+  opacity: 1;
+  height: 40px;
+  width: 40px;
+}
+.ifl-fund-performance .funds .fundslick .slick-prev:hover {
+  opacity: 1;
+}
+.ifl-fund-performance .funds .fundslick .slick-prev::before {
+  content: url("/content/dam/ifliwebsite/icons/left-arrow-btn.png");
+  display: block;
+  height: 40px;
+  width: 40px;
+  opacity: 1;
+}
+.ifl-fund-performance .funds .fundslick .slick-disabled {
+  opacity: 0.25;
+}
+.ifl-fund-performance .funds .fundslick .slick-disabled:hover {
+  opacity: 0.25;
+}
+.ifl-fund-performance .funds .fundslick .cards {
+  margin: 0 12px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .funds .fundslick .cards {
+    margin-right: 16px;
+    margin-left: 0;
+  }
+}
+.ifl-fund-performance .funds .fundslick .slick-next {
+  right: 20px;
+  height: 40px;
+  width: 40px;
+}
+.ifl-fund-performance .funds .fundslick .slick-next::before {
+  content: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png");
+  display: block;
+  opacity: 1;
+  height: 40px;
+  width: 40px;
+}
+.ifl-fund-performance .fund-detail-main .individualcard {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 32px;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .fund-detail .fund-detail-cards {
+  padding: 24px;
+  border-radius: 8px;
+  background: #FFEFE4;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .fund-detail .fund-detail-cards .card-title {
+    padding-bottom: 16px;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .fund-detail .fund-detail-cards .card-title p {
+  color: #221F20;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 25.92px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #C8C6C7;
+  /* 25.92px */
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .fund-detail .fund-detail-cards .card-title p {
+    font-size: 1.25rem;
+    line-height: 21.6px;
+    /* 21.6px */
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .fund-detail .fund-detail-cards .fund-detail-data {
+  padding-top: 16px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  row-gap: 32px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .fund-detail .fund-detail-cards .fund-detail-data {
+    row-gap: 28px;
+    padding-top: 14px;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .fund-detail .fund-detail-cards .fund-detail-data li {
+  width: 25%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 8px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .fund-detail .fund-detail-cards .fund-detail-data li {
+    width: 100%;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .fund-detail .fund-detail-cards .fund-detail-data li p {
+  color: #221F20;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  /* 19.6px */
+  letter-spacing: -0.2px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .fund-detail .fund-detail-cards .fund-detail-data li p {
+    text-align: left;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .fund-detail .fund-detail-cards .fund-detail-data li span {
+  color: #221F20;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 18.56px;
+  letter-spacing: -0.2px;
+  word-break: break-all;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .fund-detail .fund-detail-cards .fund-detail-data li span {
+    text-align: right;
+    width: 57%;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .poduct .main-title {
+  color: var(--Grays-Black, #221F20);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 30.24px;
+  margin-bottom: 24px;
+  /* 30.24px */
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .poduct .main-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 24.6px;
+    /* 21.6px */
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main {
+    margin-right: -16px;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main .prod-card {
+  border-radius: 8px;
+  width: 32%;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main .prod-card {
+    margin-right: 16px;
+    width: 100%;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main .prod-card .prod-img {
+  max-height: 171px;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main .prod-card .prod-img img {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px 8px 0 0;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main .prod-card .prod-img .popular-nudge {
+  display: none;
+  position: absolute;
+  top: 0;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main .prod-card .popular .popular-nudge {
+  display: block;
+  width: 100%;
+  border-radius: 8px 8px 0px 0px;
+  background: #F26522;
+  padding: 8px 0;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main .prod-card .popular .popular-nudge p {
+  text-align: center;
+  color: #FFFFFF;
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 20px;
+  /* 200% */
+  letter-spacing: -0.2px;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main .prod-card .prod-content {
+  padding: 16px;
+  padding-bottom: 24px;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main .prod-card .prod-content .prod-title {
+  color: #1C2945;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 23.2px;
+  /* 23.2px */
+  margin-bottom: 8px;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main .prod-card .prod-content .prod-desc {
+  color: #000000;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 16px;
+  /* 17.04px */
+  letter-spacing: -0.3px;
+  margin-bottom: 16px;
+  display: block;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main .prod-card .prod-content .prod-desc {
+    line-height: 17.04px;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main .prod-card .prod-content .prod-points {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 8px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  margin-bottom: 16px;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main .prod-card .prod-content .prod-points li {
+  color: #000000;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 15.72px;
+  /* 15.72px */
+  letter-spacing: -0.2px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main .prod-card .prod-content .prod-points li::before {
+  content: url("/content/dam/ifliwebsite/icons/tick-icon.svg");
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main .prod-card .prod-content .investbtn-wrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .poduct .prod-card-main .prod-card .prod-content .investbtn-wrap .invest-btn {
+  background-color: transparent;
+  outline: none;
+  border-radius: 49px;
+  border: 1px solid #19417A;
+  padding: 8px 24px;
+  max-width: 169px;
+  width: 100%;
+  color: #19417A;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 24px;
+  text-align: center;
+  /* 171.429% */
+}
+.ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet .main-title {
+  color: #221F20;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 30.24px;
+  /* 30.24px */
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet .main-title {
+    font-size: 1.25rem;
+    line-height: 21.6px;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet .factsheet-card-wrap {
+  border-radius: 8px;
+  background: #FFEFE4;
+  padding: 24px;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet .factsheet-card-wrap ul {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  -webkit-column-gap: 16px;
+     -moz-column-gap: 16px;
+          column-gap: 16px;
+  row-gap: 32px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet .factsheet-card-wrap ul {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    row-gap: unset;
+    -webkit-column-gap: unset;
+       -moz-column-gap: unset;
+            column-gap: unset;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet .factsheet-card-wrap ul li {
+  width: 24%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 8px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet .factsheet-card-wrap ul li {
+    width: 100%;
+    gap: unset;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+    padding: 14px 0;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet .factsheet-card-wrap ul li p {
+  color: #221F20;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  /* 19.6px */
+  letter-spacing: -0.2px;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet .factsheet-card-wrap ul li span {
+  color: #221F20;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 18.56px;
+  /* 18.56px */
+  letter-spacing: -0.2px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet .factsheet-card-wrap ul li span {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    text-align: right;
+    -webkit-box-align: end;
+        -ms-flex-align: end;
+            align-items: end;
+    word-break: break-all;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet .factsheet-card-wrap ul li a {
+  color: #19417A;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  /* 18.56px */
+  letter-spacing: -0.2px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 12px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet .factsheet-card-wrap ul li a {
+    gap: 8px;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .fund-factsheet .factsheet-card-wrap ul li a::after {
+  content: url("/content/dam/ifliwebsite/icons/download.svg");
+  position: relative;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .main-title {
+  margin-bottom: 12px;
+  color: #221F20;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 30.24px;
+  /* 30.24px */
+  margin-bottom: 12px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .chart-table .main-title {
+    font-size: 1.25rem;
+    line-height: 21.6px;
+    /* 21.6px */
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: end;
+      -ms-flex-align: end;
+          align-items: end;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .filters {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 4px;
+  border-radius: 12px;
+  background: #F1F3FC;
+  margin-right: 16px;
+  height: 44px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .filters {
+    overflow-x: scroll;
+    width: 100%;
+    height: auto;
+    margin-bottom: 16px;
+    margin-right: unset;
+  }
+  .ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .filters::-webkit-scrollbar {
+    display: none;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .filters li {
+  padding: 9px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16.24px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .filters li p {
+    width: -webkit-max-content;
+    width: -moz-max-content;
+    width: max-content;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .filters li.active {
+  border-radius: 8px;
+  background: #19417A;
+  -webkit-box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.1), 0px 1px 2px 0px rgba(0, 0, 0, 0.04);
+          box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.1), 0px 1px 2px 0px rgba(0, 0, 0, 0.04);
+  color: #FFFFFF;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .tabs {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 4px;
+  border-radius: 8px;
+  border-radius: 12px;
+  background: #F1F3FC;
+  gap: 8px;
+  margin-right: 32px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .tabs {
+    margin-right: unset;
+    margin-bottom: 32px;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .tabs li {
+  cursor: pointer;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .tabs li .white {
+  display: none;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .tabs li .gray {
+  display: block;
+  padding: 10px;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .tabs li.active .white {
+  display: block;
+  padding: 10px;
+  border-radius: 8px;
+  background: #19417A;
+  -webkit-box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.1), 0px 1px 2px 0px rgba(0, 0, 0, 0.04);
+          box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.1), 0px 1px 2px 0px rgba(0, 0, 0, 0.04);
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .tabs li.active .gray {
+  display: none;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .date-wrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 16px;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .date-wrap {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    width: 100%;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .date-wrap label {
+  color: #221F20;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+  margin-bottom: 8px;
+  display: block;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .date-wrap .calender-wrapper {
+  border-radius: 8px;
+  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+  background: var(--Grays-White, #FFF);
+  width: 232px;
+  height: 44px;
+  position: relative;
+  background: transparent;
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .date-wrap .calender-wrapper {
+    width: 100%;
+    height: auto;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .date-wrap .calender-wrapper::after {
+  content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+  right: 13px;
+  position: absolute;
+  top: 7px;
+  z-index: -1;
+  cursor: pointer;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .filters-main .date-wrap .calender-wrapper .calender-input {
+  padding: 13px 16px;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  width: 100%;
+  background: transparent;
+  cursor: pointer;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .tabs-data .frm-to-date {
+  color: #221F20;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16.24px;
+  /* 16.24px */
+  letter-spacing: -0.2px;
+  padding-top: 48px;
+}
+@media screen and (max-width: 769px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .chart-table .tabs-data .chart-data {
+    width: 343px;
+    overflow-x: scroll;
+  }
+}
+@media screen and (max-width: 769px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .chart-table .tabs-data .chart-data #chart {
+    min-width: 800px !important;
+    margin: 0 auto;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .tabs-data .tab-content {
+  display: none;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .tabs-data .tab-content.active {
+  display: block;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .tabs-data .tab-content.active .table {
+  padding: 24px 0;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .tabs-data .tab-content.active .table table {
+  width: 100%;
+  border: 1px solid #19417A;
+  border-radius: 16px;
+  overflow: hidden;
+  border-collapse: separate;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .tabs-data .tab-content.active .table table tbody {
+  border: 1px solid #19417A;
+  border-collapse: separate;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .tabs-data .tab-content.active .table table tbody tr {
+  border: 1px solid #19417A;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .tabs-data .tab-content.active .table table tbody tr th {
+  padding: 24px 0;
+  background: #19417A;
+  color: #FFF;
+  font-size: 1.125rem;
+  line-height: 24px;
+  font-weight: 500;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .tabs-data .tab-content.active .table table tbody tr td {
+  width: 50%;
+  text-align: center;
+  border-top: 1px solid #19417A;
+  font-size: 1rem;
+  line-height: 24px;
+  color: #221F20;
+  font-weight: 400;
+  padding: 8px 0;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .tabs-data .chart-disclaimer {
+  color: #221F20;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  /* 200% */
+}
+@media (max-width: 767px) {
+  .ifl-fund-performance .fund-detail-main .individualcard .chart-table .tabs-data .chart-disclaimer {
+    font-size: 0.625rem;
+    line-height: 16px;
+  }
+}
+.ifl-fund-performance .fund-detail-main .individualcard .chart-table .tabs-data .chart-disclaimer span {
+  font-weight: 700;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .otherfunds .fundslick .slick-dots-container {
+  width: 5.5rem;
+  overflow: hidden;
+  display: block;
+  padding: 0;
+  margin: 0.625rem auto;
+  height: 0.875rem;
+  position: relative;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .otherfunds .fundslick .slick-dots-container > ul {
+  padding: 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-transition: all 0.25s;
+  transition: all 0.25s;
+  position: relative;
+  margin: 0;
+  list-style: none;
+  -webkit-transform: translateX(0);
+          transform: translateX(0);
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  bottom: unset;
+  height: 100%;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .otherfunds .fundslick .slick-dots-container > ul li {
+  width: 10px;
+  height: 10px;
+  margin: 0 0.25rem;
+  background-color: #FFEFE4;
+  border: none;
+  border-radius: 50%;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .otherfunds .fundslick .slick-dots-container > ul li.slick-active {
+  -webkit-transform: scale(1);
+          transform: scale(1);
+  -webkit-transform-origin: center;
+          transform-origin: center;
+  background: #F26E10;
+  width: 10px;
+  height: 10px;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .otherfunds .fundslick .slick-dots-container > ul li.slick-active button {
+  width: 10px;
+  height: 10px;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .otherfunds .fundslick .slick-dots-container > ul li button {
+  font-size: 0;
+  line-height: 0;
+  display: block;
+  width: 9px;
+  height: 9px;
+  padding: 0.3125rem;
+  cursor: pointer;
+  color: transparent;
+  border: 0;
+  outline: 0;
+  background: 0 0;
+}
+.ifl-fund-performance .fund-detail-main .individualcard .otherfunds .fundslick .slick-dots-container > ul li.p-small-1,
+.ifl-fund-performance .fund-detail-main .individualcard .otherfunds .fundslick .slick-dots-container > ul li.n-small-1 {
+  -webkit-transform: scale(1);
+          transform: scale(1);
+}
+.ifl-fund-performance .fund-detail-main .individualcard .otherfunds .fundslick .slick-dots li button:before {
+  display: none;
+}

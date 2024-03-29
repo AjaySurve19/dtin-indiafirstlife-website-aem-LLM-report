@@ -1,0 +1,150 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/homepage/frequently-searched/css/frequently-style.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.frequently-searched-main .teaser {
+  margin-bottom: 32px;
+}
+@media (max-width: 767px) {
+  .frequently-searched-main .teaser {
+    margin-bottom: 24px;
+  }
+}
+.frequently-searched-main .teaser .cmp-teaser__image {
+  display: none;
+}
+.frequently-searched-main .teaser .cmp-teaser__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+.frequently-searched-main .teaser .cmp-teaser__content .cmp-teaser__pretitle {
+  color: #19417A;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34px;
+}
+@media (max-width: 767px) {
+  .frequently-searched-main .teaser .cmp-teaser__content .cmp-teaser__pretitle {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 25px;
+  }
+}
+.frequently-searched-main .fs-main .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 24px 16px;
+}
+@media (max-width: 767px) {
+  .frequently-searched-main .fs-main .cmp-container {
+    gap: 12px 16px;
+  }
+}
+.frequently-searched-main .fs-main .cmp-container .fs-links {
+  padding: 8px 0;
+}
+.frequently-searched-main .fs-main .cmp-container .fs-links a {
+  padding: 8px 16px;
+  border-radius: 45px;
+  background: #F1F3FC;
+  color: #00517F;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16px;
+  border: 0.5px solid #A1CBF1;
+}
+.frequently-searched-main .fs-view-all-button {
+  margin-top: 32px;
+}
+@media (max-width: 767px) {
+  .frequently-searched-main .fs-view-all-button {
+    display: -webkit-box !important;
+    display: -ms-flexbox !important;
+    display: flex !important;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    margin: 0px;
+    margin-top: 24px;
+  }
+}
+.frequently-searched-main .fs-view-all-button .cmp-button {
+  display: -webkit-box !important;
+  display: -ms-flexbox !important;
+  display: flex !important;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+@media (max-width: 767px) {
+  .frequently-searched-main .fs-view-all-button .cmp-button {
+    width: -webkit-max-content;
+    width: -moz-max-content;
+    width: max-content;
+  }
+}
+.frequently-searched-main .fs-view-all-button .cmp-button .cmp-button-less {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  color: #000;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.2px;
+  gap: 10px;
+}
+.frequently-searched-main .fs-view-all-button .cmp-button .cmp-button-less::after {
+  content: "";
+  background: url("/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg");
+  display: block;
+  width: 32px;
+  height: 32px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  -webkit-transform: rotate(180deg);
+          transform: rotate(180deg);
+}
+.frequently-searched-main .fs-view-all-button .cmp-button .cmp-button__text {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  color: #000;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.2px;
+  gap: 10px;
+}
+.frequently-searched-main .fs-view-all-button .cmp-button .cmp-button__text::after {
+  content: "";
+  background: url("/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg");
+  display: block;
+  width: 32px;
+  height: 32px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
