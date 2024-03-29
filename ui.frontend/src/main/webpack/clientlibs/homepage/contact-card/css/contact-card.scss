@@ -66,6 +66,7 @@
                     font-size: rem(18px);
                     font-weight: map-get($font-weights, medium);
                     line-height: 24px;
+                    word-break: break-all;
         
                     @include mobile{
                         font-size: rem(18px);
@@ -121,7 +122,7 @@
 
             img{
                 height: 100%;
-                width: 100%;
+                width: 40px;
                 object-fit: contain;
             }
         }
