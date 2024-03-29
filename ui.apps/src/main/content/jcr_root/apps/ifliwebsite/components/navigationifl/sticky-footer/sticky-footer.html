@@ -29,16 +29,21 @@
             <sly data-sly-test="${variable.name == 'stickypopup'}">
                 <sly data-sly-list.variabletwo="${variable.children}">
 
-                    <a href="#" class="sticky-popup-talk">
+                    <div class="sticky-popup-talk">
                         <div class="sticky-popup-img-iris">
                             <img src="${variabletwo.popupimg}" alt="iris-icon">
                         </div>
                         <div class="sticky-popup-text">
                             <p class="sticky-popup-tittle">${variabletwo.popuptitle}</p>
-                            <p class="sticky-popup-des">${variabletwo.popupsubtitle}</p>
+
+                            <a href="${variabletwo.subtitlelink}" class="sticky-popup-des">${variabletwo.popupsubtitle}
+                            </a>
+
+
+
                         </div>
-                    </a>
-                
+                    </div>
+
                 </sly>
             </sly>
         </sly>
