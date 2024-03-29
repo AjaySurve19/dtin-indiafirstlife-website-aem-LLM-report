@@ -123,6 +123,13 @@ b {
                         display: none;
                     }
 
+                    a {
+                        color: #221f20;
+                        align-items: center;
+                        display: flex;
+                        gap: 10px;
+                    }
+
                     img {
                         width: 32px;
                         height: 32px;
@@ -445,6 +452,7 @@ sub {
                     -webkit-mask-repeat: no-repeat;
                     mask-repeat: no-repeat;
                     mask-size: 100% 100%;
+
                     @include mobile {
                         -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/hompage-cropedmob-mask.png');
                         mask-image: url("/content/dam/ifliwebsite/mask-img/hompage-cropedmob-mask.png");
@@ -468,13 +476,14 @@ sub {
                 -webkit-mask-repeat: no-repeat;
                 mask-repeat: no-repeat;
                 mask-size: 100% 100%;
+
                 @include mobile {
                     -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/hompage-cropedmob-mask.png');
                     mask-image: url("/content/dam/ifliwebsite/mask-img/hompage-cropedmob-mask.png");
                     -webkit-mask-repeat: no-repeat;
                     mask-repeat: no-repeat;
                     mask-size: 100% 100%;
-                }   
+                }
             }
         }
 
@@ -518,13 +527,14 @@ sub {
                     -webkit-mask-repeat: no-repeat;
                     mask-repeat: no-repeat;
                     mask-size: 100% 100%;
+
                     @include mobile {
                         -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/fullbanner-mobmask.png');
                         mask-image: url("/content/dam/ifliwebsite/mask-img/fullbanner-mobmask.png");
                         -webkit-mask-repeat: no-repeat;
                         mask-repeat: no-repeat;
                         mask-size: 100% 100%;
-    
+
                     }
                 }
             }
@@ -538,10 +548,11 @@ sub {
         .cmp-image {
             img {
                 -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png');
-                    mask-image: url("/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png");
-                    -webkit-mask-repeat: no-repeat;
-                    mask-repeat: no-repeat;
-                    mask-size: 100% 100%;
+                mask-image: url("/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+                mask-size: 100% 100%;
+
                 @include mobile {
                     -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/fullbanner-mobmask.png');
                     mask-image: url("/content/dam/ifliwebsite/mask-img/fullbanner-mobmask.png");
