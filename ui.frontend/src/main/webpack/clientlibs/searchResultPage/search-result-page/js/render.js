@@ -84,7 +84,7 @@ function generateResultHTML(data) {
     
     blogHTML += '<div class="blog_wrapper-blog_details">'
     if (tagshtml != '') {
-        blogHTML +='<div class="blog_details-blog_detail_tab">' + tagshtml + '</div>'
+        blogHTML +='' + tagshtml + ''
     }
     blogHTML += '<h3>' + blogTitle + '</h3>' +
         '                <div class="blog_details-blog_date_div">' +
