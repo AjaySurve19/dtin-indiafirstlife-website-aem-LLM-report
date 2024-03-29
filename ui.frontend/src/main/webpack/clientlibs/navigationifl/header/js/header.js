@@ -273,6 +273,7 @@ $('.notif_img_evt').on('click', function () {
 
 $('.header-search-open-evt').on('click', function () {
   $('.search-search_wrapper_evt').removeClass('dsp-none');
+  $('#header-search-evt').focus();
 })
 
 $('.search_input_div-close_evt').on('click', function () {
