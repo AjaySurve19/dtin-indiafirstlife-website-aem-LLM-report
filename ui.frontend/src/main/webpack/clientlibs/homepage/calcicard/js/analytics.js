@@ -9,7 +9,7 @@ try{
             element.addEventListener('click', function (event) {
                 var ctaText = event.target.textContent.trim();
                 var ctaTitle = event.target.closest(".calci-card").querySelector(".cmp-teaser__title").textContent.trim().replace(/\n/g, ' ');
-                var componentName = document.querySelector(".calci-card-section .ifl-title .cmp-title__text").textContent.trim().replace(/\n/g, ' ');
+                var componentName = event.target.closest('.calci-card-section').querySelector('.ifl-title .cmp-title__text').textContent.trim().replace(/\n/g, ' ');
                 
                 ctaInteraction(ctaText,ctaTitle,componentName,'');
             });
