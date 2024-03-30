@@ -29,7 +29,7 @@
                                     <items jcr:primaryType="nt:unstructured">
                                         <menuredirectionlink
                                             jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                             fieldLabel="Enter footer Menu Redirection Link"
                                             name="./menuredirectionlink" />
                                         <menuImage
@@ -93,6 +93,12 @@
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel="Enter popup subtitle"
                                             name="./popupsubtitle" />
+
+                                        <subtitlelink
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                            fieldLabel="Enter popup subtitle Link"
+                                            name="./subtitlelink" />
 
 
                                     </items>
