@@ -104,13 +104,15 @@ function generateCardHTML(data) {
 }
 
 function includesSearchValue(data, searchInputVal) {
-    return Object.values(data).some(value => {
-        if (typeof value === "string" && value.toLowerCase().includes(searchInputVal.toLowerCase())) {
-            return true;
-        }
-        if (Array.isArray(value) && value.some(item => typeof item === "string" && item.toLowerCase().includes(searchInputVal.toLowerCase()))) {
-            return true;
-        }
-        return false;
-    });
+    data.forEach(function(dataEle) {
+        return Object.values(dataEle).some(value => {
+            if (typeof value === "string" && value.toLowerCase().includes(searchInputVal.toLowerCase())) {
+                return true;
+            }
+            if (Array.isArray(value) && value.some(item => typeof item === "string" && item.toLowerCase().includes(searchInputVal.toLowerCase()))) {
+                return true;
+            }
+            return false;
+        });
+    })
 }
