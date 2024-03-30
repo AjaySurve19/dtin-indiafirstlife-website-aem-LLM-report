@@ -16,7 +16,8 @@
         </div>
         <div class="text-num-wrapper">
             <p class="buy-online-txt">Chat with us on WhatsApp</p>
-            <a class="buy-number-txt" href="tel:${caconfig['com.ifli.website.core.caconfigs.ContactUsConfig'].whatsAppno}">${caconfig['com.ifli.website.core.caconfigs.ContactUsConfig'].whatsAppno}</a>
+           
+            <a class="buy-number-txt" href="https://api.whatsapp.com/send?phone=${caconfig['com.ifli.website.core.caconfigs.ContactUsConfig'].whatsAppno}"  method="get" target="_blank">${caconfig['com.ifli.website.core.caconfigs.ContactUsConfig'].whatsAppno}</a>
         </div>
     </div>
     <div class="verticle-line"></div>
