@@ -629,6 +629,14 @@
                                                             </columns>
                                                         </items>
                                                     </lang>
+                                                    <hideicons
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                    name="./hideicons"
+                                                    text="Select if you want only logo and search"
+                                                    uncheckedValue="false"
+                                                    value="true"/>
+
                                                 </items>
                                             </lvlzero-sections>
                                         </items>
