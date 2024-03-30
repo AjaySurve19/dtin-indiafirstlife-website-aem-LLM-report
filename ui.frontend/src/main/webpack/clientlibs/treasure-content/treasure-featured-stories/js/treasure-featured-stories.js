@@ -20,19 +20,17 @@ export function handleToggle() {
     if (toggleBtn.textContent.trim() === 'View All') {
         currentParagraphsToShow += mobileParagraphsToShow;
         if (currentParagraphsToShow >= paragraphs.length) {
-            toggleBtn.innerHTML = '<button class="treasure-featured-viewall" id="toggle-btn"><p>View Less<p><img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" style="transform: rotate(180deg);" alt="view-all"></button>';
+            toggleBtn.innerHTML = '<button class="treasure-featured-viewall" id="toggle-btn"><p>View Less</p><img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" style="transform: rotate(180deg);" alt="view-all"></button>';
         }
             
     toggleParagraphs();
     } else {
         currentParagraphsToShow = window.innerWidth >= 768 ? 8 : mobileParagraphsToShow;
-        toggleBtn.innerHTML = '<button class="treasure-featured-viewall" id="toggle-btn"><p>View All<p><img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" alt="view-all"></button>';
+        toggleBtn.innerHTML = '<button class="treasure-featured-viewall" id="toggle-btn"><p>View All</p><img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" alt="view-all"></button>';
         toggleParagraphs();
         $('html, body').animate({
             'scrollTop': ($(".treasure-featured-viewall").offset().top - 500)
         }, 700);
-            
- 
     }
 }
 
@@ -43,16 +41,17 @@ window.addEventListener('resize', function () {
     currentParagraphsToShow = window.innerWidth >= 768 ? 8 : mobileParagraphsToShow;
     toggleParagraphs();
     if (currentParagraphsToShow >= paragraphs.length) {
-        toggleBtn.innerHTML = '<button class="treasure-featured-viewall" id="toggle-btn"><p>View Less<p><img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" style="transform: rotate(180deg);" alt="view-all"></button>';
+        toggleBtn.innerHTML = '<button class="treasure-featured-viewall" id="toggle-btn"><p>View Less</p><img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" style="transform: rotate(180deg);" alt="view-all"></button>';
     } else {
-        toggleBtn.innerHTML = '<button class="treasure-featured-viewall" id="toggle-btn"><p>View All<p><img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" alt="view-all"></button>';
+        toggleBtn.innerHTML = '<button class="treasure-featured-viewall" id="toggle-btn"><p>View All</p><img src="/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg" alt="view-all"></button>';
     }
 });
 
 toggleParagraphs();
 document.addEventListener('DOMContentLoaded', function () { 
-    featuredreadpara()
-})
+    featuredreadpara();
+});
+// read more and read less functionality for featured stories card 
 export function featuredreadpara() { 
     if (window.matchMedia("(max-width: 767px)").matches) { 
         var maxLength = 10; // Maximum number of words to display initially
@@ -61,8 +60,8 @@ export function featuredreadpara() {
     
         $(".feature-description").each(function () {
             var $content = $(this).find(".featured-para").first();
-            var content = $content.text().replaceAll("\n").replace(" Read more","").replace(" Read less","").split(' ');
-            
+            var content = $content.text().replaceAll("\n", "").replace("Read more", "").replace("Read less", "").split(' ');
+
             // If content exceeds maxLength, truncate and add Read More link
             if (content.length > maxLength) {
                 var truncatedText = content.slice(0, maxLength).join(' ');
@@ -79,9 +78,8 @@ export function featuredreadpara() {
         // Iterate over each feature-description
     
         $(".featured-stories-readmore").click(function (e) {
-            tooglereadpara(e)
+            tooglereadpara(e);
         });
-
     }
 }
 function tooglereadpara(e) { 
@@ -91,8 +89,8 @@ function tooglereadpara(e) {
     e.preventDefault(); // Prevent the default link behavior
     e.stopPropagation(); // Prevent event propagation
     var $content = $(e.currentTarget).parent(".featured-para").first();
-    var content =$content.text().replaceAll("\n"," ").replace(" Read more","").replace(" Read less","");
-    var fullText =$(e.currentTarget).parent(".featured-para")[0].getAttribute("data-fulltext").replaceAll("\n"," ").trim();
+    var content =$content.text().replaceAll("\n"," ").replace("Read more","").replace(" Read less","");
+    var fullText = $content.data('fullText').replaceAll("\n", " ").trim();
 
     if (content.trim() === fullText.trim()) {
         // If showing full text, truncate
@@ -101,7 +99,7 @@ function tooglereadpara(e) {
         $content.append('<div class="featured-stories-readmore"> </div>');
         $content.find(".featured-stories-readmore").text(showText);
         $content.find(".featured-stories-readmore").click(function (e) {
-            tooglereadpara(e)
+            tooglereadpara(e);
         });
 
     } else {
@@ -110,7 +108,7 @@ function tooglereadpara(e) {
         $content.append('<div class="featured-stories-readmore"> </div>');
         $content.find(".featured-stories-readmore").text(hideText);
         $content.find(".featured-stories-readmore").click(function (e) {
-            tooglereadpara(e)
+            tooglereadpara(e);
         });
 
     }
