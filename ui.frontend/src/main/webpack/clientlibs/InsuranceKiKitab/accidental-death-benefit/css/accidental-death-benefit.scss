@@ -324,6 +324,11 @@
       .play-controls {
         border-radius: 24px;
         background: rgba(237, 244, 253, 0.20);
+
+        @include mobile {
+          border-radius: 24px 24px 0px 0px;
+          background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
+        }
       }
     }
   }
@@ -341,7 +346,7 @@
       color: var(--Grays-White, #FFF);
 
       &::after {
-        content: url(/content/dam/ifliwebsite/icons/white-arrow-bd.svg);
+        content: url('/content/dam/ifliwebsite/icons/white-arrow-bd.svg');
       }
     }
 
@@ -355,18 +360,78 @@
   max-width: initial;
   background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
 
+  @include mobile {
+    margin-bottom: 71px;
+
+  }
+
   .cmp-container {
     max-width: 1280px;
     margin: 0 auto;
 
+    .knowledgecenter-heading {
+      gap: 0;
+    }
+
     .knowledgecenter-main {
+      .kldc-body {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
       .kldc-lhs p {
         color: var(--Grays-White, #FFF);
       }
 
+      .kldc-card {
+        max-width: initial;
+        width: initial;
+        display: flex;
+        padding: 8px 16px;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        border-radius: 45px;
+        background: var(--Brand-Dark-Blue-Dark-Blue-50, #F1F3FC);
+
+        @include mobile {
+          margin-left: 0;
+        }
+      }
+
+      .adp-view {
+        display: flex;
+        align-items: flex-start;
+        margin-top: 24px;
+
+        .adv-click {
+          .adp-view-body {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 4px;
+
+            p {
+              color: var(--Grays-White, #FFF);
+              font-family: $gotham-pro;
+              font-size: rem(16px);
+              font-weight: map-get($font-weights, regular);
+              line-height: 18.56px;
+            }
+
+            img {
+              width: 24px;
+              height: 24px;
+            }
+          }
+        }
+      }
+
       .kldc-card-title {
-        color: var(--Grays-White, #FFF);
+        color: var(--Brand-Light-Blue-Light-Blue-800, #00517F);
       }
     }
   }
+
 }
