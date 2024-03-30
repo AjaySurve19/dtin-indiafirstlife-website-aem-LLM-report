@@ -43,7 +43,7 @@ $(document).ready(function () {
     const resultValue = searchParams.get('result');
 
     $('.learnoview-bannerbtn').on('click', function () {
-        let inputValue = $(this).prev().find('.learn-bannersearch-input').val();
+        let inputValue = $(this).prev().find('.learn-bannersearch-input').val().toLowerCase().trim();
 
         callGetSearchApiCallBlogs().then(function (res) {
             // console.log(res)
