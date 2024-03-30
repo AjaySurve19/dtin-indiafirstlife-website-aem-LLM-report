@@ -529,6 +529,10 @@
             top: 70%;
             bottom: 144px;
             z-index: 1;
+            @include laptop{
+                left: 50px;
+                top: 65%;
+            }
 
             @include tab {
                 top: 65%;
@@ -548,7 +552,9 @@
             top: 70%;
             z-index: 1;
             bottom: 144px;
-
+            @include laptop{
+                top: 65%;
+            }
             @include tab {
                 top: 65%;
                 right: 45px;
@@ -722,12 +728,14 @@
                     
 
                     @include laptop {
-                        padding: 14px 100px;
+                        // padding: 14px 100px;
+                        padding: 8px 41px 32px 95px;
+
                         // min-height: 200px;
                         padding-top: 8px;
                         min-height: 200px;
                         grid-template-rows: min-content;
-                        grid-template-columns: 85%;
+                        // grid-template-columns: 85%;
 
                     }
 
@@ -767,8 +775,12 @@
                     font-weight: map-get($font-weights, medium); //figma : 400
                     line-height: 16.24px;
                     letter-spacing: -0.2px;
+                    @include laptop{
+                        width: 85%;
+                    }
 
                     @include mobile {
+                        width: 100%;
                         font-style: normal;
                         font-weight: map-get($font-weights, medium);
                     }
