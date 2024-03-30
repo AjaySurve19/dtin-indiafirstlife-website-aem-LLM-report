@@ -145,6 +145,7 @@ const cliArray = [
   {name: "policydownlaod", module: "fundperformance" },
   {name: 'customblogbanner' ,module:'blogdetailscomponents'},
   {name: 'newsletterinfo' ,module:'blogdetailscomponents'},
+  {name: 'blogquote' ,module:'blogdetailscomponents'},
   {name: 'downloadSurrenderForm',module:'customerService'},
   { name: "iflloader", module: "common" },
   {name: 'footerCustom',module:'navigationifl'},
@@ -170,15 +171,17 @@ const cliArray = [
   {name: 'treasurescibanner' ,module:'treasure-content'},
   {name: 'loanAgainstPolicyForm' , module:'loan-against-policy'},
   {name: 'loanAgainstPolicyData' , module:'loan-against-policy'},
-
-  
+  {name: 'otppopup', module:'common'},
   {name: 'visualizeYourPlan', module:'blogdetailscomponents'},
-
   {name: 'sitemap', module:'sitemap'},
   {name: 'trackyourlife', module:'trackapplication'},
   {name: 'trackapplicationstatus', module:'trackapplication'},
+  {name: 'childplancalculator', module:'homepage'},
   { name: 'learnosearchcmp', module: 'learnOverview' },
-
+  {name: 'uploaddocuments', module:'trackapplication'},
+  {name: 'applicationprogress', module:'trackapplication'},
+  {name: 'quickpaycomponent', module:'quickpaycomponent'},
+  {name: 'quickpayoption', module:'quickpayoption'},
 
 
 ]

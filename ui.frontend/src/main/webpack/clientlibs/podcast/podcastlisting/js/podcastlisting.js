@@ -91,3 +91,15 @@ function clearLocalStoragePodcastData() {
         localStorage.removeItem('podcastData');
     }
 }
+
+document.addEventListener('DOMContentLoaded', function() {
+    const inputElement = document.querySelector('.learn-bannersearch-input');
+    const cardsWrapper = document.querySelector('.podcastlisting__cards_section .cards_wrapper');
+  
+    inputElement.addEventListener('input', function() {
+      const immediateChild = cardsWrapper.firstElementChild;
+      if (immediateChild) {
+        immediateChild.style.display = 'none';
+      }
+    });
+  });

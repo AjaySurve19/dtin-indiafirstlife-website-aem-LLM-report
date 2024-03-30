@@ -47,6 +47,8 @@
             }
 
             .cmp-teaser__description {
+                display: none;
+
                 @include mobile {
                     display: none;
                 }
@@ -87,8 +89,8 @@
     .faq-without-tabs-conatiner {
         .contentfragmentlist {
             @include mobile {
-                padding-right: 16px;
-                padding-left: 16px;
+                // padding-right: 16px;
+                // padding-left: 16px;
             }
 
             .cmp-contentfragment {
@@ -257,29 +259,39 @@
                             }
 
                             table {
-                                tbody {
+                                @include mobile{
                                     width: 100%;
+                                    display: block;
+                                    overflow-x:auto ;
+                                }
+                                
+
+                                tbody {
 
                                     tr:first-child {
-                                        display: flex;
-                                        padding: 24px 16px;
-                                        justify-content: center;
-                                        align-items: center;
-                                        gap: 8px;
-                                        align-self: stretch;
-                                        border-radius: 16px 16px 0px 0px;
+                                        // display: flex;
+                                        // padding: 24px 16px;
+                                        // justify-content: center;
+                                        // align-items: center;
+                                        // gap: 8px;
+                                        // align-self: stretch;
+                                        // border-radius: 16px 16px 0px 0px;
                                         background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
 
                                         th {
-                                            display: flex;
-                                            justify-content: center;
-                                            align-items: center;
-                                            flex: 1 0 0;
+                                            // display: flex;
+                                            // justify-content: center;
+                                            // align-items: center;
+                                            // flex: 1 0 0;
                                             color: var(--Grays-White, #FFF);
                                             font-family: $gotham-pro;
                                             font-size: rem(18px);
                                             font-weight: map-get($font-weights, medium);
                                             line-height: 24px;
+                                            // border-radius: 16px 16px 0px 0px;
+                                            background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                            // border-right: 1px solid;
+                                            padding: 24px 16px;
 
                                             @include mobile {
                                                 font-size: rem(16px);
@@ -288,29 +300,42 @@
                                     }
 
                                     tr {
-                                        display: flex;
-                                        padding: 24px 16px;
-                                        justify-content: center;
-                                        align-items: center;
-                                        gap: 8px;
-                                        align-self: stretch;
-                                        border-bottom: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                                        border-right: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                                        border-left: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                        // display: flex;
+                                        // padding: 24px 16px;
+                                        // justify-content: center;
+                                        // align-items: center;
+                                        // gap: 8px;
+                                        // align-self: stretch;
+                                        // border-bottom: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                        // border-right: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                        // border-left: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
                                         background: var(--Grays-White, #FFF);
+                                        
+                                        th {
+                                            border: 1px solid;
+                                            &:first-child {
+                                                border-top-left-radius: 25px;
+                                            }
+                                            &:last-child {
+                                                border-top-right-radius: 25px;
+                                            }
+                                        }
 
                                         td {
-                                            display: flex;
-                                            flex-direction: column;
-                                            justify-content: center;
-                                            flex: 1 0 0;
-                                            align-self: stretch;
+                                            // display: flex;
+                                            // flex-direction: column;
+                                            // justify-content: center;
+                                            // flex: 1 0 0;
+                                            // align-self: stretch;
+                                            padding: 24px 16px;
                                             color: var(--Grays-Black, #221F20);
                                             text-align: center;
                                             font-family: $gotham-pro;
                                             font-size: rem(16px);
                                             font-weight: map-get($font-weights, regular);
                                             line-height: 24px;
+                                            border: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                            vertical-align: middle;
 
                                             @include mobile {
                                                 font-size: rem(14px);
@@ -318,15 +343,15 @@
                                         }
                                     }
 
-                                    tr:last-child {
-                                        border-radius: 0px 0px 16px 16px;
+                                    // tr:last-child {
+                                    //     // border-radius: 0px 0px 16px 16px;
 
-                                        // td:nth-last-child(-n + 2) {
-                                        //     font-size: rem(16px);
-                                        //     font-weight: map-get($font-weights, bold);
-                                        //     line-height: 24px;
-                                        // }
-                                    }
+                                    //     // td:nth-last-child(-n + 2) {
+                                    //     //     font-size: rem(16px);
+                                    //     //     font-weight: map-get($font-weights, bold);
+                                    //     //     line-height: 24px;
+                                    //     // }
+                                    // }
 
                                 }
                             }
@@ -373,7 +398,7 @@
                 flex-direction: row;
                 flex-basis: 100%;
                 max-width: 100%;
-                padding-left: 16px;
+                // padding-left: 16px;
 
             }
 
@@ -546,6 +571,7 @@
                         font-weight: map-get($font-weights, medium); //given: regular(400)
                         line-height: 32px;
                         cursor: pointer;
+                        padding-right: 24px;
 
                         @include mobile {
                             color: $honorable-blue;
@@ -667,6 +693,7 @@
             display: flex;
             justify-content: center;
             margin-top: 31px;
+            display: none;
         }
 
         .cmp-button {
@@ -712,4 +739,4 @@
     @include mobile {
         margin-top: 0;
     }
-} 
+}

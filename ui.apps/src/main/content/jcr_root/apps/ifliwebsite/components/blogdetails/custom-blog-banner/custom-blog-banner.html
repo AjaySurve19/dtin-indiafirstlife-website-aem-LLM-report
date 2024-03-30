@@ -24,8 +24,8 @@
                     </div>
 
                     <div class="btn-views-wrapper">
-                        <sly
-                            data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}" />
+                        <div class="share-link"
+                            data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}"></div>
                         <ul class="list-wrapper">
                             <li class="listofli">${details['authorName']}</li>
                             <li class="listofli"> • ${details['blog_date']}</li>
@@ -43,7 +43,6 @@
                 </div> -->
             </div>
         </div>
-
         <script type="application/ld+json">
             { 
                 "@context": "https://schema.org", 
@@ -57,7 +56,7 @@
                 "author": { 
                 "@type": "Person", 
                 "name": "${details['authorName'] @context='scriptComment'}", 
-                "url": "https://www.example.com/team/author name/"
+                "url": "/content/ifliwebsite/in/en/about-us/board-of-directors"
                 }, 
                 "publisher": { 
                 "@type": "Organization", 

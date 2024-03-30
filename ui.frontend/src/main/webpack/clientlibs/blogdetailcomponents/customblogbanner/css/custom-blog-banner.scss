@@ -43,7 +43,9 @@
             .options-container {
                 display: flex;
                 gap: 8px;
-                margin: 32px 0px;
+                // margin: 32px 0px;
+                margin: 24px 0;
+
 
                 @include mobile {
                     margin: 24px 0px;
@@ -81,10 +83,16 @@
                 align-items: center;
 
                 .share-link__wrapper {
-                    .share-link__button {}
+                    .share-link__button {
+                        cursor: pointer;
+                    }
 
                     .share-link__popup {
                         z-index: 10;
+                        cursor: pointer;
+                        .share-link__popup-links{
+                            cursor: pointer;
+                        }
                     }
                 }
 
@@ -94,6 +102,8 @@
 
                     @include mobile {
                         gap: 0px;
+                        display: flex;
+                        flex-wrap: wrap;
                     }
 
                     .listofli {
@@ -105,6 +115,7 @@
 
                         @include mobile {
                             line-height: 20px;
+                            width: max-content;
                         }
                     }
 
@@ -168,6 +179,17 @@
                     // height: 217px;
                 }
             }
+        }
+    }
+}
+
+.blogpage {
+    .pdtb-40-mb-24{
+        padding-top: 0;
+        padding-bottom: 0;
+        @include mobile{
+            padding-top: 24px;
+            padding-bottom: 24px;
         }
     }
 }

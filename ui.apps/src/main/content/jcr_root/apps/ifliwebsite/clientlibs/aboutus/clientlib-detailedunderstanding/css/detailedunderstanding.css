@@ -1,0 +1,161 @@
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/about-us/detailed-understanding/css/detailed-content.scss ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.detailed-understanding {
+  margin-top: 48px;
+  padding-bottom: 112px;
+  position: relative;
+}
+.detailed-understanding .cmp-container.slick-slider {
+  position: unset;
+}
+.detailed-understanding .cmp-container.slick-slider .slick-arrow {
+  color: black;
+  position: absolute;
+  font-size: 0.8125rem;
+  top: unset;
+  bottom: 40px;
+}
+.detailed-understanding .cmp-container.slick-slider .slick-arrow.slick-disabled {
+  cursor: auto;
+}
+.detailed-understanding .cmp-container.slick-slider .slick-arrow.slick-prev {
+  left: 45%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: end;
+      -ms-flex-align: end;
+          align-items: flex-end;
+  color: #19417A;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 13.92px; /*116%*/
+}
+@media (max-width: 1024px) {
+  .detailed-understanding .cmp-container.slick-slider .slick-arrow.slick-prev {
+    left: 40%;
+  }
+}
+@media (max-width: 767px) {
+  .detailed-understanding .cmp-container.slick-slider .slick-arrow.slick-prev {
+    left: 35%;
+  }
+}
+.detailed-understanding .cmp-container.slick-slider .slick-arrow.slick-prev::before {
+  content: url("/content/dam/ifliwebsite/icons/prev-arrow.svg");
+  position: absolute;
+  top: 0px;
+  left: -32px;
+}
+.detailed-understanding .cmp-container.slick-slider .slick-arrow.slick-next {
+  right: 45%;
+  color: #19417A;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 13.92px; /*116%*/
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: end;
+      -ms-flex-align: end;
+          align-items: flex-end;
+}
+@media (max-width: 1024px) {
+  .detailed-understanding .cmp-container.slick-slider .slick-arrow.slick-next {
+    right: 40%;
+  }
+}
+@media (max-width: 767px) {
+  .detailed-understanding .cmp-container.slick-slider .slick-arrow.slick-next {
+    right: 35%;
+  }
+}
+.detailed-understanding .cmp-container.slick-slider .slick-arrow.slick-next::before {
+  content: url("/content/dam/ifliwebsite/icons/next-arrow.svg");
+  position: absolute;
+  top: 0px;
+  left: 40px;
+}
+.detailed-understanding .cmp-container.slick-slider .slick-arrow::before {
+  font-size: 21px;
+  color: black;
+}
+.detailed-understanding .cmp-container.slick-slider .slick-list {
+  -webkit-transform: none;
+          transform: none;
+  margin: 0 -10px;
+}
+.detailed-understanding .cmp-container.slick-slider .slick-slide {
+  margin: 0 10px;
+}
+.detailed-understanding .cmp-container .text .cmp-text {
+  width: 964px;
+  margin: 0 auto;
+  padding: 48px 59px;
+  border-radius: 40px;
+  background: #19417A;
+}
+@media (max-width: 1024px) {
+  .detailed-understanding .cmp-container .text .cmp-text {
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .detailed-understanding .cmp-container .text .cmp-text {
+    width: 100%;
+    padding: 48px 24px;
+    border-radius: 16px;
+  }
+}
+.detailed-understanding .cmp-container .text .let-us-undertstand {
+  color: var(--brand-dark-blue-dark-blue-50, #F1F3FC);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 25.92px; /* 108% */
+  margin-bottom: 24px;
+}
+.detailed-understanding .cmp-container .text .income-tax-definition {
+  color: #FFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 20px; /* 142.857% */
+  margin-bottom: 24px;
+}
+.detailed-understanding .cmp-container .text .card-heading {
+  color: #FFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 16.24px; /* 116% */
+  letter-spacing: -0.2px;
+}
+.detailed-understanding .cmp-container .text .card-sub-heading {
+  color: #FFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 16.24px; /* 116% */
+  letter-spacing: -0.2px;
+  margin-bottom: 24px;
+}
+.detailed-understanding .cmp-container .text .card-list-of-points .point-heading {
+  color: #C7E0F8;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 28px; /* 140% */
+  margin-bottom: 8px;
+}
+.detailed-understanding .cmp-container .text .card-list-of-points .point-heading .point-description {
+  color: #FFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 20px; /* 142.857% */
+  margin-bottom: 24px;
+}

@@ -19,7 +19,9 @@ try {
     var askExpertClick = document.querySelector(".sub_header_container .ask-expert-section");
     var subNavigation = document.querySelectorAll(".sub_header_container .sub_header_wrapper .navigation ul li");
     var languageOptions = document.querySelectorAll(".top_header_wrapper .menu_sec .lang_dropdown");
-    var loginOptions = document.querySelectorAll(".top_header_wrapper .menu_sec .login_dropdown");
+    var loginOptions = document.querySelectorAll("header .menu_sec .login_dropdown a");
+    var headerNavLinks = document.querySelectorAll("header .hover-show-content .navbar-link-section a");
+    var headerNavLinksMob = document.querySelectorAll("header .mobile_menu-main-screen .menu-main_redirection-plans .menu-main_plans a");
 
     if (logoImage) {
         logoImage.addEventListener('click', function () {
@@ -112,8 +114,36 @@ try {
     if (loginOptions.length > 0) {
         loginOptions.forEach(function (element) {
             element.addEventListener('click', function (event) {
-                var selectedDropdown = event.target.closest('li').getAttribute('data-value');
+                var selectedDropdown = event.currentTarget.innerText.trim();
                 loginlogoutSelect(selectedDropdown,"header","");
+            });
+        });
+    }
+
+    if (headerNavLinks.length > 0) {
+        headerNavLinks.forEach(function (element) {
+            element.addEventListener('click', function (event) {
+                var leveltwoMenu = event.currentTarget.innerText.trim();
+                var leveloneMenu = '';
+                if(event.currentTarget.closest(".hover-show-content")){
+                    leveloneMenu = document.querySelector(`#${event.currentTarget.closest(".hover-show-content").getAttribute("id").split("-")[0]}`)
+                }
+                var productId = '';
+                menuInteraction(leveloneMenu,leveltwoMenu, 'header' ,productId);
+            });
+        });
+    }
+
+    if (headerNavLinksMob.length > 0) {
+        headerNavLinksMob.forEach(function (element) {
+            element.addEventListener('click', function (event) {
+                var leveltwoMenu = event.currentTarget.innerText.trim();
+                var leveloneMenu = '';
+                if(event.currentTarget.closest(".menu-main_redirection-plans")){
+                    leveloneMenu = event.currentTarget.closest(".menu-main_redirection-plans").querySelector(".main-mobile_heading_evt").innerText.trim();
+                }
+                var productId = '';
+                menuInteraction(leveloneMenu,leveltwoMenu, 'header' ,productId);
             });
         });
     }

@@ -1,0 +1,128 @@
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/learnOverview/learnOverViewFilterOrange/css/learnoviewfilterorange.scss ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.learno-filter-main-container-orange .learn-over-view-filter-cont.box-container {
+  padding: 0;
+  position: sticky;
+  top: 111px;
+  z-index: 2;
+}
+.learno-filter-main-container-orange .learno-filter-main-container {
+  width: 100%;
+  border-radius: 32px;
+  background: none;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 16px;
+  position: relative;
+}
+.learno-filter-main-container-orange .learno-filter-main-container::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 1024px) {
+  .learno-filter-main-container-orange .learno-filter-main-container {
+    padding: 0 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -ms-scroll-snap-type: x mandatory;
+        scroll-snap-type: x mandatory;
+    scroll-padding: 16px;
+    height: 56px;
+    margin-top: 26px;
+    border-radius: 0;
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none !important; /* Firefox */
+    scrollbar-width: initial;
+  }
+}
+@media (max-width: 767px) {
+  .learno-filter-main-container-orange .learno-filter-main-container {
+    padding: 0 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -ms-scroll-snap-type: x mandatory;
+        scroll-snap-type: x mandatory;
+    scroll-padding: 16px;
+    height: 56px;
+    margin-top: 26px;
+    border-radius: 0;
+  }
+}
+.learno-filter-main-container-orange .learno-filter-main-container .learno-tabs {
+  scroll-snap-align: start;
+}
+.learno-filter-main-container-orange .learno-filter-main-container .learno-tabs a {
+  border-radius: 40px;
+  padding: 16px 24px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 18.56px;
+  color: #1C2945;
+}
+.learno-filter-main-container-orange .learno-filter-main-container .learno-tabs a.active {
+  background: #FFEFE4;
+  font-weight: 500;
+  position: relative;
+  left: 0;
+  border-radius: 8px 8px 1px 1px;
+  border-bottom: 3px solid orange;
+}
+.learno-filter-main-container-orange .learno-filter-main-container .learno-tabs a::before {
+  content: "";
+}
+@media (max-width: 767px) {
+  .learno-filter-main-container-orange .learno-filter-main-container .learno-tabs a {
+    width: auto;
+    min-width: -webkit-max-content;
+    min-width: -moz-max-content;
+    min-width: max-content;
+  }
+}
+@media (max-width: 767px) {
+  .learno-filter-main-container-orange .learno-filter-main-container::-webkit-scrollbar {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .learno-filter-main-container-orange .learno-filter-main-container {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+}
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+  .learno-filter-main-container-orange {
+    /* Safari and Chrome */
+    /* Safari only override */
+  }
+  .learno-filter-main-container-orange .learno-filter-main-container {
+    display: -webkit-box;
+  }
+  .learno-filter-main-container-orange ::i-block-chrome,
+.learno-filter-main-container-orange .learno-filter-main-container {
+    display: -webkit-box;
+  }
+}
+.learno-filter-main-container-orange .topbanner {
+  margin-top: 48px;
+}
+@media (max-width: 767px) {
+  .learno-filter-main-container-orange .topbanner {
+    margin-top: 0;
+  }
+}
+.learno-filter-main-container-orange .topbanner.learnbannerfilter {
+  padding: 0;
+}

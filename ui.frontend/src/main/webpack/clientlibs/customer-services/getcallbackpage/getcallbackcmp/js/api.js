@@ -3,38 +3,41 @@ import { generateCreateCaseRequest , updateCreateCaseRequest } from "../js/biz";
 import { openThankYouPopup } from "../js/getcallback";
 import { customerPolicyDetailsHtmlTemplate } from "../js/render";
 import { closeBookTimePopup } from "../../../../customer-service/popup/js/popup";
+import { feedbackFormButton } from "../js/analytics";
 
 /* Token getcustomerdetails API Call Start */
-export function callTokenizationGetCustomerDetails() {
-    let apiUrl = apiConfig.tokenizationGetCustomerDetails;
-    var data = "grant_type=client_credentials";
-
+export function callTokenizationGetCustomerDetails(analyticsElem) {
+    // let apiUrl = apiConfig.tokenizationGetCustomerDetails;
+    // var data = "grant_type=client_credentials";
+    let apiUrl = apiConfig.tokenbasedapi;
+    var data = new FormData();
+    data.append("siteidentifier", "tokenizationGetCustomerDetails");
     var xhr = new XMLHttpRequest();
 
     xhr.addEventListener("readystatechange", function () {
         if (this.readyState === 4) {
             var access_token = JSON.parse(this.responseText).access_token;
-            callGetCustomerDetailsApi(access_token);
+            callGetCustomerDetailsApi(access_token,analyticsElem);
         }
     });
 
     xhr.open("POST", apiUrl);
-    xhr.setRequestHeader("Authorization", "Basic ZDlhNmMyMjcwNmE4NDlmM2IxZmNiZWM2YTE0MjgxMjU6TkRkbU56SXdPVGd0Wm1Rd1pDMDBabVZqTFRreE1XWXRNRFV5WkRrM1ptSTNNMlEw");
-    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    //xhr.setRequestHeader("Authorization", "Basic ZDlhNmMyMjcwNmE4NDlmM2IxZmNiZWM2YTE0MjgxMjU6TkRkbU56SXdPVGd0Wm1Rd1pDMDBabVZqTFRreE1XWXRNRFV5WkRrM1ptSTNNMlEw");
+   // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
 
     xhr.send(data);
 }
 
 /* get customer Details API Call */
-function callGetCustomerDetailsApi(access_token) {
+function callGetCustomerDetailsApi(access_token,analyticsElem) {
 
     var requestData = generateGetCustomerDetailsRequest();
 
     var requestJson = {
-        "requestJson": requestData,
+        "requestJson": { "data": dataAes.encrypt(JSON.stringify(requestData))},
         "headerJson": {
-            "Authorization": "Bearer " + access_token,
-            "encryptedIsFalse":"true"
+            "Authorization": "Bearer " + access_token
+            //"encryptedIsFalse":"true"
         }
     }
 
@@ -47,32 +50,34 @@ function callGetCustomerDetailsApi(access_token) {
 
         }
        
-        if (resp.statusCode == 200 && resp.responseJson.success == 'true') {
-            if(!resp.responseJson.getPolicySummaryResponse){
-                apiError.textContent = resp.responseJson.message;
-                apiError.style.display = 'block';
-                // var fetchbutton = document.querySelector('.fetch-details-btn');
-                // if (fetchbutton) {
-                //   fetchbutton.style.backgroundColor = '#19417A';
-                // }
-            }else{
-                customerPolicyDetailsHtmlTemplate(resp.responseJson);
-                document.querySelector(".hidden-block").style.display = "block";
-                if(apiError.style.display == 'block'){
-                    apiError.style.display = 'none';
+        if (resp.statusCode == 200) {
+        
+            var resp = dataAes.decrypt(resp.responseJson.data);
+            resp = JSON.parse(resp);
+            if (resp.success == 'true') {
+                if (!resp.getPolicySummaryResponse) {
+                    apiError.textContent = resp.message;
+                    apiError.style.display = 'block';
+                    // var fetchbutton = document.querySelector('.fetch-details-btn');
+                    // if (fetchbutton) {
+                    //   fetchbutton.style.backgroundColor = '#19417A';
+                    // }
+                } else {
+                    customerPolicyDetailsHtmlTemplate(resp);
+                    document.querySelector(".hidden-block").style.display = "block";
+                    if (apiError.style.display == 'block') {
+                        apiError.style.display = 'none';
+                    }
+                    feedbackFormButton(analyticsElem);
                 }
-            }            
+            }
         } else {
             if (resp.responseJson.error) {
-                apiError.textContent = resp.responseJson.error;
+                apiError.textContent = resp.error;
                 apiError.style.display = 'block';
             } else {
                 apiError.style.display = 'block';
             }
-            // var fetchbutton = document.querySelector('.fetch-details-btn');
-            // if (fetchbutton) {
-            //   fetchbutton.style.backgroundColor = '#19417A';
-            // }
         }
     }).catch(function (err) {
         console.error(err);
@@ -82,9 +87,11 @@ function callGetCustomerDetailsApi(access_token) {
 
 /* Token createcase API Call Start */
 export function callTokenizationCreateCaseApi(bookCallData) {
-    let apiUrl = apiConfig.tokenization;
-    var data = "grant_type=client_credentials";
-
+    // let apiUrl = apiConfig.tokenization;
+    // var data = "grant_type=client_credentials";
+    let apiUrl = apiConfig.tokenbasedapi;
+    var data = new FormData();
+    data.append("siteidentifier", "api_sf_tokenization");
     var xhr = new XMLHttpRequest();
 
     xhr.addEventListener("readystatechange", function () {
@@ -95,8 +102,8 @@ export function callTokenizationCreateCaseApi(bookCallData) {
     });
 
     xhr.open("POST", apiUrl);
-    xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
-    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+   // xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
+   // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
 
     xhr.send(data);
 }

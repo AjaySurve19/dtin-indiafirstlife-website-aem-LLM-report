@@ -28,7 +28,20 @@
     }
 
 
-    .contentfragmentlist.insurance-container {
+    .insurance-container {
+        .cmp-container{
+            .contentfragmentlist{
+                .cmp-contentfragment:last-child {
+                    .cmp-contentfragment__elements {
+                        border: none;
+                    }
+                }
+            }
+        }
+
+       
+        // .cmp-container{
+        // }
         .cmp-contentfragmentlist {
             .slick-list.draggable {
                 margin-right: -16px;
@@ -97,6 +110,7 @@
             padding: 16px 0px;
             border-bottom: 1px solid rgba(0, 0, 0, 0.10);
             align-items: center;
+            grid-template-columns: auto auto 29% auto;
     
             @include tab {
                 // grid-template-areas:
@@ -172,6 +186,10 @@
                 }
     
                 .cmp-contentfragment__element-value {
+                    @include mobile{
+                        width: 100%;
+                    }
+                   
                     p {
                         br {
                             display: none;

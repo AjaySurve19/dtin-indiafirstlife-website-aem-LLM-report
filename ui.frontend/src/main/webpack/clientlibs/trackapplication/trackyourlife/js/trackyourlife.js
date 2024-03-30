@@ -1,4 +1,6 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
+import { callGetApplicationApi, callTokenizationGetEmailMobileApi, callGetEmailMobileApi, callTokenizationApplicationApi } from "./api";
+import { getApplicationResp } from "./biz";
 
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -42,19 +44,23 @@ document.addEventListener('DOMContentLoaded', function () {
                     ]
                 })
 
-
                 return function completeHide() {
                     popper.destroy();
                     done();
                 }
             },
-            onSelect({ date, formattedDate, datepicker }) {
-                var calenderInput = datepicker.$datepicker.closest('.calender-wrapper').find('input')[0];
-                var errorSpan = datepicker.$datepicker.closest('.calender-wrapper').find('span')[0];
+            onSelect({ datepicker }) {
+                var wrapper = datepicker.$datepicker.closest('.date-wrap-cal');
+                var calenderInput = wrapper ? wrapper.querySelector('input') : null;
+                var errorSpan = wrapper ? wrapper.querySelector('span') : null;
 
-                if (calenderInput.classList.contains("error-active")) {
-                    calenderInput.classList.remove("error-active");
-                    errorSpan.innerHTML = '';
+                if (calenderInput && errorSpan) {
+                    if (calenderInput.classList.contains("error-active")) {
+                        calenderInput.classList.remove("error-active");
+                        errorSpan.innerHTML = '';
+                    }
+                } else {
+                    console.error("Error: Date input wrapper or error span not found.");
                 }
             },
             autoClose: true,
@@ -80,40 +86,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
+
+
+
+
 //tab-functionality
-// document.addEventListener('DOMContentLoaded', function () {
-//     var trackTabs = document.querySelectorAll('.tracktab');
 
-//     $('.tracktab-form .wrapper').eq(1).removeClass('dsp-none');
-
-//     trackTabs.forEach(function (tab) {
-//         tab.addEventListener('click', function (event) {
-//             // Remove background color and font color from all tabs
-//             $('.wrapper').addClass('dsp-none');
-//             $(`#${$(this).data('tab')}`).removeClass('dsp-none');
-
-//             $(".appno-input").removeClass('error-active');
-//             $(".appno-input").html('');
-//             $(".appNo-wrap span").html("");
-//             // $(".right-icon-place").css("display", "none");
-
-//             trackTabs.forEach(function (tab) {
-//                 tab.style.backgroundColor = '#ffffff'; // Reset background color
-//                 tab.style.color = '#221F20'; // Reset font color
-//             });
-
-//             // Set background color and font color for the clicked tab
-//             event.target.style.backgroundColor = '#E4F5FC';
-//             event.target.style.color = '#19417A';
-//         });
-//     });
-// });
 
 document.addEventListener('DOMContentLoaded', function () {
     var trackTabs = document.querySelectorAll('.tracktab');
 
     trackTabs.forEach(function (tab) {
         tab.addEventListener('click', function (event) {
+
+            $('.trackapplicationstatus').addClass('dsp-none');
 
             document.querySelectorAll(".wrapper .appno-input").forEach(function (inputvalue) {
                 inputvalue.value = '';
@@ -168,6 +154,182 @@ $(".log-in-btn").click(function (event) {
     var formvaldation = isFormValid(form);
     if (formvaldation) {
         console.log("logged IN")
+
+        if ($('[data-tab="ApplicationTab"]:visible').length > 0) {
+
+            callTokenizationApplicationApi().then(function (access_token) {
+
+                callGetApplicationApi(access_token).then(function (res) {
+                    console.log(res);
+
+                    $('.res-message').remove();
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+
+                    }
+
+                    if (res.success.toLowerCase() == 'true' && res.statusCode == 200) {
+
+                        if (res.message.includes('Found-Yes')) {
+                            let applicationResData = res?.getPolicyDetailsResponse;
+
+                            localStorage.setItem('applicationRes', JSON.stringify(res));
+
+                            getApplicationResp(applicationResData, 'application');
+                        } else {
+
+                            // Define a flag to track whether the error message has been appended
+                            let errorMessageAppended = false;
+
+                            // Check if the error message has been appended before
+                            if (!errorMessageAppended) {
+                                // Append the error message
+                                $('.tracktab-section').before(`<span class='error-txt res-message'>${res.message}</span>`);
+
+                                // Update the flag to indicate that the error message has been appended
+                                errorMessageAppended = true;
+                            }
+
+                        }
+
+                    }
+
+                    // console.log(applicationResData);
+                }).catch(function (error) {
+                    console.error(error);
+
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+
+                    }
+                })
+
+            }).catch(function (error) {
+                console.log(error);
+
+                if (document.querySelector('.iflloader-section') != "") {
+                    document.querySelector('.iflloader-section').style.display = "none";
+
+                }
+            })
+
+        } else if ($('[data-tab="emailTab"]:visible').length > 0) {
+
+            callTokenizationGetEmailMobileApi().then(function (access_token) {
+                console.log(access_token);
+
+                callGetEmailMobileApi(access_token, 'email').then(function (res) {
+                    console.log(res);
+
+                    $('.res-message').remove();
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+
+                    }
+
+                    if (res.success.toLowerCase() == 'true' && res.statusCode == 200) {
+                        if (res.message.includes('Found-Yes')) {
+                            let applicationResData = res?.getPolicySummaryResponse;
+
+                            localStorage.setItem('applicationRes', JSON.stringify(res));
+
+                            getApplicationResp(applicationResData, 'emailMobile');
+                        } else {
+
+                            // Define a flag to track whether the error message has been appended
+                            let errorMessageAppended = false;
+
+                            // Check if the error message has been appended before
+                            if (!errorMessageAppended) {
+                                // Append the error message
+                                $('.tracktab-section').before(`<span class='error-txt res-message'>${res.message}</span>`);
+
+                                // Update the flag to indicate that the error message has been appended
+                                errorMessageAppended = true;
+                            }
+
+                        }
+
+                    }
+
+                }).catch(function (error) {
+                    console.error(error);
+
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+
+                    }
+                })
+            }).catch(function (error) {
+                console.error(error);
+
+                if (document.querySelector('.iflloader-section') != "") {
+                    document.querySelector('.iflloader-section').style.display = "none";
+
+                }
+            })
+
+        } else if ($('[data-tab="mobileTab"]:visible').length > 0) {
+
+            callTokenizationGetEmailMobileApi().then(function (access_token) {
+                console.log(access_token);
+
+                callGetEmailMobileApi(access_token, 'mobile').then(function (res) {
+                    console.log(res);
+
+                    $('.res-message').remove();
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+
+                    }
+
+                    if (res.success.toLowerCase() == 'true' && res.statusCode == 200) {
+
+                        if (res.message.includes('Found-Yes')) {
+                            let applicationResData = res?.getPolicySummaryResponse;
+
+                            localStorage.setItem('applicationRes', JSON.stringify(res));
+
+                            getApplicationResp(applicationResData, 'emailMobile');
+                        } else {
+
+                            // Define a flag to track whether the error message has been appended
+                            let errorMessageAppended = false;
+
+                            // Check if the error message has been appended before
+                            if (!errorMessageAppended) {
+                                // Append the error message
+                                $('.tracktab-section').before(`<span class='error-txt res-message'>${res.message}</span>`);
+
+                                // Update the flag to indicate that the error message has been appended
+                                errorMessageAppended = true;
+                            }
+
+                        }
+
+                    }
+
+
+                }).catch(function (error) {
+                    console.error(error);
+
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+
+                    }
+
+                })
+            }).catch(function (error) {
+                console.error(error);
+
+                if (document.querySelector('.iflloader-section') != "") {
+                    document.querySelector('.iflloader-section').style.display = "none";
+
+                }
+            })
+
+        }
+
     }
 
 })
@@ -178,11 +340,11 @@ $(".log-in-btn").click(function (event) {
 
 /* Input cross icon funtionality */
 function crossIconFunctionalityEvents() {
-    var crossIcons = $('.appNo-wrap .right-icon-place, .search-btns-wrapper .policy-input-wrapper .right-icon-place');
-    var inputFields = $('.tracktab-form .appNo-wrap input, .search-btns-wrapper .policy-input-wrapper input');
+    var crossIcons = $('.appNo-wrap .right-icon-place, .jswraper .policy-input-wrapper .right-icon-place');
+    var inputFields = $('.tracktab-form .appNo-wrap input, .jswraper .policy-input-wrapper input');
 
     crossIcons.on('click', function (event) {
-        var inputWrapper = $(event.target).closest('.appNo-wrap, .policy-input-wrapper', );
+        var inputWrapper = $(event.target).closest('.appNo-wrap, .policy-input-wrapper',);
         inputWrapper.find('input').val('');
         inputWrapper.find('input').removeClass('error-active');
         inputWrapper.find('.error-txt').text('');
@@ -203,6 +365,10 @@ function crossIconFunctionalityEvents() {
 
 
 }
+
+
+
+
 
 
 

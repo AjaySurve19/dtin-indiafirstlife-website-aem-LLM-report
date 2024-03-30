@@ -108,7 +108,8 @@
                         position: relative;
 
                         @include mobile {
-                            display: flex;
+                            display: -webkit-box;
+                            // display: flex;
                             align-items: center;
                         }
                     }

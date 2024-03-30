@@ -84,7 +84,7 @@
                 display: flex;
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 88px;
+                // gap: 88px;
 
                 @include mobile {
                     gap: 0;
@@ -116,17 +116,17 @@
                 .row {
                     display: flex;
                     width: 100%;
-                    align-items: flex-start;
-                    gap: 120px;
+                    // align-items: flex-start;
+                    // gap: 32px;
                     flex-wrap: wrap;
 
-                    @include laptop {
-                        gap: 100px;
-                    }
+                    // @include laptop {
+                    //     gap: 100px;
+                    // }
 
-                    @include tab {
-                        gap: 50px;
-                    }
+                    // @include tab {
+                    //     gap: 50px;
+                    // }
 
                     @include mobile {
                         gap: 0px;
@@ -135,18 +135,23 @@
 
                     .col-sm-3 {
                         display: flex;
-                        max-width: 230px;
-                        width: 100%;
+                        // max-width: 230px;
+                        width: 20%;
                         flex-direction: column;
                         align-items: flex-start;
                         gap: 4px;
                         flex-shrink: 0;
+                        padding: 20px;
+                        box-sizing: border-box;
+                        border-bottom: 0.4px solid #A1CBF1;
 
                         @include mobile {
                             max-width: initial;
                             padding: 32px 0;
                             gap: 0;
                             // border-bottom: solid 1px var(--Brand-Light-Blue-Light-Blue-200, #A1CBF1);
+                            border-bottom: unset;
+                            width: 100%;
 
                             .fhd::after {
                                 content: "";
@@ -154,14 +159,40 @@
                                 width: 24px;
                                 height: 24px;
                                 position: absolute;
-                                background: url('/content/dam/ifliwebsite/icons/white-plus-icons.svg') no-repeat;
+                                // background: url('/content/dam/ifliwebsite/icons/white-plus-icons.svg') no-repeat;
                                 background-size: cover;
                                 right: 0px;
                                 top: -4px;
                             }
 
-                            .fhd.active::after {
-                                background: url('/content/dam/ifliwebsite/icons/negative-white-icons.svg');
+                            // .fhd.active::after {fhd
+                            //     background: url('/content/dam/ifliwebsite/icons/negative-white-icons.svg');
+                            // }
+                        }
+
+
+                        .acrdn.active .plusaccordion {
+                            display: none;
+                        }
+
+                        .acrdn.active .minusaccordion {
+                            
+                            display: block;
+                        }
+
+                        .acrdn {
+                            @include mobile {
+                                position: absolute;
+                                right: 15px;
+                            }
+                            .plusaccordion {
+                                display: none;
+                                @include mobile {
+                                    display: block;
+                                }
+                            }
+                            .minusaccordion {
+                                display: none;
                             }
                         }
 
@@ -185,8 +216,12 @@
                                 // line-height: 18.56px;
                                 padding: 0;
                                 cursor: pointer;
+                                position: relative;
+                                top: 2px;
                             }
-                            a{  color: var(--Grays-White, #FFF);
+
+                            a {
+                                color: var(--Grays-White, #FFF);
                                 font-family: $gotham-pro;
                                 font-size: rem(16px);
                                 font-weight: map-get($font-weights, medium);
@@ -254,7 +289,8 @@
                 .row {
                     .col-sm-3 {
                         @include mobile {
-                            border-bottom: solid 1px var(--Brand-Light-Blue-Light-Blue-200, #A1CBF1);
+                            border-bottom: 0.4px solid #A1CBF1;
+
                         }
                     }
                 }
@@ -267,5 +303,15 @@
             }
 
         }
+       
+        .footer-cust-main > .footer-lv2 > .row > .col-sm-3:nth-child(n+6) {
+            border-bottom: none;
+            @include mobile {
+                border-bottom: 0.4px solid #A1CBF1;
+            }
+        }
+        
+        
+      
     }
 }

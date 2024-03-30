@@ -2,18 +2,40 @@
 export function generateSurrenderFormRequest() {
 
     let surrenderFormRequest = {};
-    let productName = $('#productName').find('.selectedText').text().trim();
+
+    // Assuming your list is wrapped in a <ul> element with the class "list-container"
+    var listItems = $('#productName').find('li');
+
+    var dropdownObj = {};
+
+    listItems.each(function () {
+        var text = $(this).text().toLowerCase().trim();
+        dropdownObj[text] = $(this).attr('data-value');
+    });
+
+    // console.log(dropdownObj);
+
+
+    let productName = dropdownObj[$('#productName').find('.selectedText').text().toLowerCase().trim()];
     let dobVal = convertDateFormat($('#dobInput').find('input').val());
-    const financialYearDates = getFinancialYearDatesBetween($('#fincialYear').find('.selectedText').text().trim().split('-')[0].trim(), $('#fincialYear').find('.selectedText').text().trim().split('-')[1].trim());
+
+    let assignYear = assignYearsToVariables($('#fincialYear').find('.selectedText').text().trim().split('-')[0].trim(), $('#fincialYear').find('.selectedText').text().trim().split('-')[1].trim());
+
+    const financialYearDates = getFinancialYearDatesBetween(assignYear.startYear, assignYear.endYear);
+
+    let previousYear = findPreviousYear(assignYear.startYear, assignYear.endYear);
+
+    let startDate = formatDate(financialYearDates[previousYear].start.toDateString());
+    let endDate = formatDate(financialYearDates[previousYear].end.toDateString());
 
     surrenderFormRequest = {
         "DocID": "22",
         "ParameterList": {
             "Product": productName,
-            "Start_Date": formatDate(financialYearDates[$('#fincialYear').find('.selectedText').text().trim().split('-')[0].trim()].start.toDateString()),
+            "Start_Date": startDate,
             "dob": dobVal,
-            "End_Date": formatDate(financialYearDates[$('#fincialYear').find('.selectedText').text().trim().split('-')[0].trim()].end.toDateString()),
-            "COI_Num": !$('.colNumberLabel').hasClass('dsp-none') ? $('.register-input').val() : "",
+            "End_Date": endDate,
+            "COI_Num": !$('.colNumberLabel').hasClass('dsp-none') ? $('.coi-input').val() : "",
             "Reg_Account_Number": !$('.registerLabel').hasClass('dsp-none') ? $('.register-input').val() : ""
         }
     };
@@ -67,7 +89,7 @@ function formatDate(inputDate) {
     // Extract year, month, and day from the parsed date
     const year = date.getFullYear();
     // Months are zero-based, so we add 1 to get the correct month
-    const month = ('0' + (date.getMonth() + 1)).slice(-2); 
+    const month = ('0' + (date.getMonth() + 1)).slice(-2);
     const day = ('0' + date.getDate()).slice(-2);
 
     // Construct the formatted date string
@@ -75,3 +97,51 @@ function formatDate(inputDate) {
 
     return formattedDate;
 }
+
+function findPreviousYear(year1, year2) {
+    // Convert the inputs to numbers
+    year1 = parseInt(year1);
+    year2 = parseInt(year2);
+
+    // Check if the inputs are valid numbers
+    if (isNaN(year1) || isNaN(year2)) {
+        return "Invalid input. Please provide valid years.";
+    }
+
+    // Find the smaller of the two years
+    var smallerYear = Math.min(year1, year2);
+
+    // Calculate the previous year
+    var previousYear = smallerYear;
+
+    // Return the previous year
+    return previousYear;
+}
+
+function assignYearsToVariables(year1, year2) {
+    // Convert the inputs to numbers
+    year1 = parseInt(year1);
+    year2 = parseInt(year2);
+
+    // Check if the inputs are valid numbers
+    if (isNaN(year1) || isNaN(year2)) {
+        return "Invalid input. Please provide valid years.";
+    }
+
+    // Initialize variables to hold startYear and endYear
+    let startYear, endYear;
+
+    // Compare the years and assign them accordingly
+    if (year1 < year2) {
+        startYear = year1;
+        endYear = year2;
+    } else if (year2 < year1) {
+        startYear = year2;
+        endYear = year1;
+    } else {
+        return "Both years are equal.";
+    }
+
+    return { startYear, endYear };
+}
+

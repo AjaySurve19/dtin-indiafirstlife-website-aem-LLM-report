@@ -16,6 +16,7 @@
         gap: 8px;
         align-self: stretch;
 
+
         @include mobile {
             gap: 32px;
             padding-top: 16px;
@@ -42,11 +43,6 @@
             width: 100%;
             padding: 32px 24px;
 
-            @include tab {
-                // max-width: 1233px;
-                // overflow-x: scroll;
-            }
-
             @include mobile {
                 padding: 0;
                 padding-bottom: 32px;
@@ -59,6 +55,14 @@
                     justify-content: flex-start;
                     align-items: flex-start;
                     gap: 24px;
+                    overflow-x: scroll;
+                    flex-wrap: nowrap;
+                    padding-right: 5px;
+
+                    &::-webkit-scrollbar {
+                        display: none;
+                    }
+
 
                     .cmp-tabs__tab {
                         color: var(--Grays-Black, #221F20);
@@ -68,6 +72,8 @@
                         line-height: 24px;
                         padding: 0;
                         padding-bottom: 8px;
+                        min-width: max-content;
+                        width: auto;
 
                     }
 
@@ -81,9 +87,14 @@
                 }
 
                 .visualize-your-plan-tab-container {
+
+                    @include laptop {
+                        overflow-x: scroll;
+                    }
+
                     @include mobile {
                         max-width: 1233px;
-                        overflow-x: scroll;
+                        // overflow-x: scroll;
                         padding-bottom: 32px;
                     }
 
@@ -113,7 +124,7 @@
                                 gap: 96px;
 
                                 @include mobile {
-                                    gap: 38px;
+                                    gap: 10px;
                                 }
 
                                 .plan-tabs-images {
@@ -127,7 +138,7 @@
                                         align-items: center;
                                         flex-shrink: 0;
 
-                                        @include tab {
+                                        @include mobile {
                                             max-width: initial;
                                             width: 290px;
                                         }
@@ -146,12 +157,10 @@
                         }
 
                         .visualize-your-plan-images {
-                            // padding: 24px 0px;
                             padding-bottom: 24px;
 
                             @include mobile {
                                 padding: 16px 0px;
-                                // padding-bottom: 16px;
                             }
 
                             .cmp-image {
@@ -350,15 +359,5 @@
         }
 
         // scrollbar-css-end
-    }
-}
-
-.overflow-scroll {
-    overflow-x: scroll;
-
-    @include mobile {
-        &::-webkit-scrollbar {
-            display: none;
-        }
     }
 }

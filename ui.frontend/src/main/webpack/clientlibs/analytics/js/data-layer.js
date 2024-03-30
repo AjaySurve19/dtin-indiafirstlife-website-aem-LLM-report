@@ -410,10 +410,11 @@ export function additionalinsureddetailsContinue(applicationId,relationshipwithI
 }
 
 //this function will fire when user click on continue button after filling employment details
-export function employmentdetailsContinue(applicationId,occupation,industryType,orgType,educationQualifucation,annualIncome,politicalyExposed,productId){
+export function employmentdetailsContinue(insurerRelation,applicationId,occupation,industryType,orgType,educationQualifucation,annualIncome,politicalyExposed,productId){
     window.adobeDataLayer.push({
         "event":"employmentdetailsContinue",
         "data":{
+            "insurerRelation":insurerRelation,
             "applicationId":applicationId,
             "occupation":occupation,
             "industryType":industryType,
@@ -485,10 +486,11 @@ export function reviewdetailsContinue(applicationId,productId){
 }
 
 //this function will fire when user click on continue button on upload document page
-export function uploaddocumentContinue(applicationId,productId){
+export function uploaddocumentContinue(insurerRelation,applicationId,productId){
     window.adobeDataLayer.push({
         "event":"uploaddocumentContinue",
         "data":{
+            "insurerRelation":insurerRelation,
             "applicationId":applicationId
         },
         "product":{
@@ -565,6 +567,35 @@ export function bookaCall(date,timeSlot,applicationId,productId){
             "date":date,
             "timeSlot":timeSlot,
             "applicationId":applicationId
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on feedback submit button
+export function feedbackSubmit(noofStars,applicationId,productId){
+    window.adobeDataLayer.push({
+        "event":"feedbackSubmit",
+        "data":{
+            "noofStars":noofStars,
+            "applicationId":applicationId
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user clicked on any cta on help popup
+export function helppopupctaClick(ctaText,ctaTitle,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"helppopupctaClick",
+        "data":{
+            "ctaText":ctaText,
+            "ctaTitle":ctaTitle,
+            "componentName":componentName
         },
         "product":{
             "productId":productId
@@ -884,6 +915,535 @@ export function downloadDocument(documentTitle,selectedMonth,selectedYear,compon
             "documentTitle":documentTitle,
             "selectedMonth":selectedMonth,
             "selectedYear":selectedYear,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//---------------------------------------------------Guaranteed Pension Plan-------------------------------------------------
+//This function will fire when user click on continue button on basic detail page
+export function gpenbasicdetailContinue(leadId,applicationId,dob,mobileNo,emailId,gender,sharingpersonalDetail,productId){
+    window.adobeDataLayer.push({
+        "event":"gpenbasicdetailContinue",
+        "data":{
+            "leadId":leadId,
+            "applicationId":applicationId,
+            "dob":dob,
+            "mobileNo":mobileNo,
+            "emailId":emailId,
+            "gender":gender,
+            "sharingpersonalDetail":sharingpersonalDetail 
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//This function will fire when user click on submit button on add basic detail popup
+export function gpenbasicdetailSubmit(leadId,applicationId,dob,mobileNo,emailId,gender,productId){
+    window.adobeDataLayer.push({
+        "event":"gpenbasicdetailSubmit",
+        "data":{
+            "leadId":leadId,
+            "applicationId":applicationId,
+            "dob":dob,
+            "mobileNo":mobileNo,
+            "emailId":emailId,
+            "gender":gender  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+// This function will fire when user click on apply button on previous quotes
+export function gpenpreviousquoteApply(applicationId,planName,quoteId,productId){
+    window.adobeDataLayer.push({
+        "event":"gpenpreviousquoteApply",
+        "data":{
+            "applicationId":applicationId,
+            "planName":planName,
+            "quoteId":quoteId 
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on add to add second joint life
+export function gpenaddsecondjointLife(applicationId,relationshipwithInsured,mobileNo,emailId,dob,gender,productId){
+    window.adobeDataLayer.push({
+        "event":"gpenaddsecondjointLife",
+        "data":{
+            "applicationId":applicationId,
+            "relationshipwithInsured":relationshipwithInsured,
+            "mobileNo":mobileNo,
+            "emailId":emailId,
+            "dob":dob,
+            "gender":gender
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on next button on plan details page
+export function gpenplandetailNext(investAmount,applicationId,premiumAmount,frequency,paymentTerm,annuityFrequency,category,planName,quoteId,annuity,productId){
+    window.adobeDataLayer.push({
+        "event":"gpenplandetailNext",
+        "data":{
+            "applicationId":applicationId,
+            "investAmount":investAmount,
+            "frequency":frequency,
+            "paymentTerm":paymentTerm,
+            "annuityFrequency":annuityFrequency,
+            "category":category,
+            "planName":planName,
+            "quoteId":quoteId,
+            "premiumAmount":premiumAmount,
+            "annuity":annuity
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//This function will fire when user click on next button on additional detail page
+export function gpenadditionaldetailNext(applicationId,pinCode,occupation,annualIncome,iflStaff,employer,employerCode,premiumAmount,annuity,annuityFrequency,productId){
+    window.adobeDataLayer.push({
+        "event":"gpenadditionaldetailNext",
+        "data":{
+            "applicationId":applicationId,
+            "pinCode":pinCode,
+            "occupation":occupation,
+            "annualIncome":annualIncome,
+            "iflStaff":iflStaff,
+            "employer":employer,
+            "employerCode":employerCode,
+            "premiumAmount":premiumAmount,
+            "annuity":annuity,
+            "annuityFrequency":annuityFrequency
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//This function will fire when user click on pay now 
+export function gpenpreviewpaynowClick(applicationId,planName,noofinsuredMembers,premiumAmount,frequency,amountPaid,amountReceived,annuity,annuityFrequency,productId){
+    window.adobeDataLayer.push({
+        "event":"gpenpreviewpaynowClick",
+        "data":{
+            "applicationId":applicationId,
+            "planName":planName,
+            "noofinsuredMembers":noofinsuredMembers,
+            "premiumAmount":premiumAmount,
+            "frequency":frequency,
+            "amountPaid":amountPaid,
+            "amountReceived":amountReceived,
+            "annuity":annuity,
+            "annuityFrequency":annuityFrequency
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user click on continue button to continue with previous quote
+export function continuewithpreviousQuote(ctaText,ctaTitle,componentName,applicationId,productId){
+    window.adobeDataLayer.push({
+        "event":"continuewithpreviousQuote",
+        "data":{
+            "ctaText":ctaText,
+            "ctaTitle":ctaTitle,
+            "applicationId":applicationId,
+            "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//-------------------------------------------Guranteed Protection Plan------------------------
+//This function will fire when user click on continue button on basic detail page
+export function gppbasicdetailContinue(leadId,applicationId,dob,mobileNo,emailId,gender,smokeConsumption,sharingpersonalDetail,productId){
+    window.adobeDataLayer.push({
+        "event":"gppbasicdetailContinue",
+        "data":{
+            "leadId":leadId,
+            "applicationId":applicationId,
+            "dob":dob,
+            "mobileNo":mobileNo,
+            "emailId":emailId,
+            "gender":gender,
+            "smokeConsumption":smokeConsumption,
+            "sharingpersonalDetail":sharingpersonalDetail 
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//This function will fire when user click on submit button on add basic detail popup
+export function gppbasicdetailSubmit(leadId,applicationId,dob,mobileNo,emailId,gender,smokeConsumption,productId){
+    window.adobeDataLayer.push({
+        "event":"gppbasicdetailSubmit",
+        "data":{
+            "leadId":leadId,
+            "applicationId":applicationId,
+            "dob":dob,
+            "mobileNo":mobileNo,
+            "emailId":emailId,
+            "gender":gender,
+            "smokeConsumption":smokeConsumption  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//This function will fire when user click on add button on any addon
+export function selectAddon(applicationId,addonName,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"selectAddon",
+        "data":{
+            "applicationId":applicationId,
+            "addonName":addonName,
+            "componentName":componentName
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//This function will fire when user click on next button on 
+export function gpppreviousquoteApply(applicationId,planName,quoteId,productId){
+    window.adobeDataLayer.push({
+        "event":"gpppreviousquoteApply",
+        "data":{
+            "applicationId":applicationId,
+            "planName":planName,
+            "quoteId":quoteId 
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on next button on plan details page
+export function gppplandetailNext(coverageAmount,applicationId,policyTerm,paymentTerm,frequency,planName,addonName,quoteId,premiumAmount,productId){
+    window.adobeDataLayer.push({
+        "event":"gppplandetailNext",
+        "data":{
+            "applicationId":applicationId,
+            "coverageAmount":coverageAmount,
+            "policyTerm":policyTerm,
+            "frequency":frequency,
+            "paymentTerm":paymentTerm,
+            "planName":planName,
+            "addonName":addonName,
+            "quoteId":quoteId,
+            "premiumAmount":premiumAmount
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//This function will fire when user click on next button on additional detail page
+export function gppadditionaldetailNext(applicationId,pinCode,occupation,annualIncome,iflStaff,employer,employerCode,premiumAmount,frequency,productId){
+    window.adobeDataLayer.push({
+        "event":"gppadditionaldetailNext",
+        "data":{
+            "applicationId":applicationId,
+            "pinCode":pinCode,
+            "occupation":occupation,
+            "annualIncome":annualIncome,
+            "iflStaff":iflStaff,
+            "employer":employer,
+            "employerCode":employerCode,
+            "premiumAmount":premiumAmount,
+            "frequency":frequency
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//This function will fire when user click on pay now 
+export function gpppreviewpaynowClick(applicationId,planName,noofinsuredMembers,premiumAmount,frequency,payoutOption,productId){
+    window.adobeDataLayer.push({
+        "event":"gpppreviewpaynowClick",
+        "data":{
+            "applicationId":applicationId,
+            "planName":planName,
+            "noofinsuredMembers":noofinsuredMembers,
+            "premiumAmount":premiumAmount,
+            "frequency":frequency,
+            "payoutOption":payoutOption
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//------------------------------------------calculator pages---------------------------------------------
+//This function will fire when user slided any slider on calculator component
+export function calculatorSlider(calculatorName,tabTitle,sliderTitle,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"calculatorSlider",
+        "data":{
+            "calculatorName":calculatorName,
+            "tabTitle":tabTitle,
+            "componentName":componentName,
+            "sliderTitle":sliderTitle
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//This function will fire when user click on download report
+export function downloadReport(ctaText,calculatorName,gender,annualIncome,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"downloadReport",
+        "data":{
+            "ctaText":ctaText,
+            "calculatorName":calculatorName,
+            "gender":gender,
+            "annualIncome":annualIncome,
+            "componentName":componentName
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//This function will fire when user click on continue after entering policy no and dob on paid up calculator page
+export function policyperformanceContinue(policyNo,dob,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"policyperformanceContinue",
+        "data":{
+            "policyNo":policyNo,
+            "dob":dob,
+            "componentName":componentName
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on any cta on fund allocation calculator page
+export function facInteraction(ctaText,ctaTitle,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"facInteraction",
+        "data":{
+            "ctaText":ctaText,
+            "ctaTitle":ctaTitle,
+            "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on invest now cta on fund allocation calculator
+export function facinvestNow(ctaText,ctaTitle,fundName,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"facinvestNow",
+        "data":{
+            "ctaText":ctaText,
+            "ctaTitle":ctaTitle,
+            "fundName":fundName,
+            "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on download cta on esg
+export function esgDownload(documentTitle,documentType,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"esgDownload",
+        "data":{
+            "documentTitle":documentTitle,
+            "documentType":documentType,
+            "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on fetch details cta on feedback form
+export function feedbackfetchDetails(fetchType,dob,policyNo,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"feedbackfetchDetails",
+        "data":{
+            "fetchType":fetchType,
+            "dob":dob,
+            "policyNo":policyNo,
+            "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on fetch details cta on get a callback form
+export function getacallbackctaClick(ctaText,fetchType,dob,policyNo,userType,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"getacallbackctaClick",
+        "data":{
+            "ctaText":ctaText,
+            "fetchType":fetchType,
+            "dob":dob,
+            "policyNo":policyNo,
+            "userType":userType,
+            "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on calculate now cta on Cost of Delay Calculator
+export function cdccalculateNow(savingAmount,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"cdccalculateNow",
+        "data":{
+            "savingAmount":savingAmount,
+            "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on calculate button on ULIP calculator
+export function ulipcalculatectaClick(investAmount,frequency,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"ulipcalculatectaClick",
+        "data":{
+            "investAmount":investAmount,
+            "frequency":frequency,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on apply now on any plan on ulip calculator page
+export function planaaplyNow(planName,ctaTitle,riskType,calculatorName,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"planapplyNow",
+        "data":{
+            "planName":planName,
+            "ctaTitle":ctaTitle,
+            "riskType":riskType,
+            "calculatorName":calculatorName,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on calculate button on HRA calculator
+export function hracalculateClick(componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"hracalculateClick",
+        "data":{
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on calculate button on ULIP calculator
+export function poccalculatectaClick(investAmount,frequency,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"poccalculatectaClick",
+        "data":{
+            "investAmount":investAmount,
+            "frequency":frequency,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on calculate/ calculate now button on child calculator
+export function childcalculatorctaClick(ctaText,dob,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"childcalcCalculate",
+        "data":{
+            "ctaText":ctaText,
+            "dob":dob,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user click on calculate/ calculate now button on future wealth creation calculator
+export function fwccalculatorctaClick(ctaText,dob,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"fwccalculatorctaClick",
+        "data":{
+            "ctaText":ctaText,
+            "dob":dob,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user click on news letter subscription
+export function newsletterSubscription(ctaTitle,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"newsletterSubscription",
+        "data":{
+            "ctaTitle":ctaTitle,
             "componentName":componentName  
         },
         "product":{

@@ -1,0 +1,74 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/tools-and-calculators/calc-banner/css/calc-banner.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.calc-banner .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  gap: 56px;
+}
+.calc-banner .cmp-teaser__content {
+  width: 41%;
+}
+@media (max-width: 767px) {
+  .calc-banner .cmp-teaser__content {
+    width: 100%;
+  }
+}
+.calc-banner .cmp-teaser__image {
+  width: 59%;
+}
+@media (max-width: 767px) {
+  .calc-banner .cmp-teaser__image {
+    display: none;
+  }
+}
+.calc-banner .cmp-teaser__pretitle {
+  color: #3B3939;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+  margin-bottom: 16px;
+}
+@media (max-width: 767px) {
+  .calc-banner .cmp-teaser__pretitle {
+    line-height: 20px;
+  }
+}
+.calc-banner .cmp-teaser__title {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 55.68px;
+  margin-bottom: 32px;
+}
+@media (max-width: 767px) {
+  .calc-banner .cmp-teaser__title {
+    font-size: 1.75rem;
+    line-height: 30.24px;
+    margin-bottom: 24px;
+  }
+}
+.calc-banner .cmp-teaser__description p {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+  margin-bottom: 24px;
+}
+@media (max-width: 767px) {
+  .calc-banner .cmp-teaser__description p {
+    font-size: 0.875rem;
+    line-height: 20.72px;
+  }
+}
+.calc-banner .cmp-teaser__description p:last-child {
+  margin-bottom: 0px;
+}

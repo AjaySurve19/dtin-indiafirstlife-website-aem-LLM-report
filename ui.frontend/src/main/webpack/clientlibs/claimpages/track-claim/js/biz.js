@@ -131,7 +131,15 @@ function tracktype(type) {
             }
         }
     })
+    trackitems.forEach(function (element) {
+        if (("pmjjby"==currenttype.toLowerCase() || "group"==currenttype.toLowerCase()) && element.getAttribute("data-track-type") == "group-pmjjby") { 
+            if (element.style.display=='none' ||element.style.display=='' ) {
+                element.style.display='block';
+            }
+        }
+    })
 }
+
 
 $(document).ready(function () { 
     if (document.querySelector('.claim-banner-form__main-container .life-assured p') != null) {

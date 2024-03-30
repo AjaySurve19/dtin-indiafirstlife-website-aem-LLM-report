@@ -17,9 +17,10 @@
                                                 <div class="col-sm-3">
                                                     <!-- <p class="fhd">Terms Insurance</p> -->
                                                     <p class="fhd"> <a data-sly-test="${variabletwo.urlsubheading}"
-                                                        data-sly-attribute.href="${variabletwo.urlsubheading}${variabletwo.externallink1?'':'.html'}"
+                                                            data-sly-attribute.href="${variabletwo.urlsubheading}${variabletwo.externallink1?'':'.html'}"
                                                             data-sly-attribute.target="${variabletwo.externallink1?'_blank':''}">${variabletwo.subheading}</a>
-                                                            <sly data-sly-test="${!variabletwo.urlsubheading}">${variabletwo.subheading} </sly>
+                                                        <sly data-sly-test="${!variabletwo.urlsubheading}">
+                                                            ${variabletwo.subheading} </sly>
                                                     </p>
 
                                                     <div class="row-content">
@@ -69,9 +70,14 @@
                                             <!-- <p class="fhd acrdn">${variabletwo.subheading}</p> -->
 
                                             <p class="fhd"> <a data-sly-test="${variabletwo.urlsubheading}"
-                                                data-sly-attribute.href="${variabletwo.urlsubheading}${variabletwo.externallink1?'':'.html'}"
+                                                    data-sly-attribute.href="${variabletwo.urlsubheading}${variabletwo.externallink1?'':'.html'}"
                                                     data-sly-attribute.target="${variabletwo.externallink1?'_blank':''}">${variabletwo.subheading}</a>
-                                                    <sly data-sly-test="${!variabletwo.urlsubheading}">${variabletwo.subheading} </sly>
+                                                <sly data-sly-test="${!variabletwo.urlsubheading}">
+                                                    ${variabletwo.subheading} </sly>
+                                            <div class="acrdn">
+                                                <img src="/content/dam/ifliwebsite/icons/white-plus-icons.svg" alt="plus" class="plusaccordion">
+                                                <img src="/content/dam/ifliwebsite/icons/negative-white-icons.svg" alt="min" class="minusaccordion">
+                                            </div>
                                             </p>
 
                                             <div class="row-content panel">
@@ -105,3 +111,7 @@
         </sly>
     </sly>
 </footer>
+<script type='text/javascript'>
+    ${properties.webchat @context="scriptComment" }
+    document.addEventListener('scroll', chatscriptload());
+</script>

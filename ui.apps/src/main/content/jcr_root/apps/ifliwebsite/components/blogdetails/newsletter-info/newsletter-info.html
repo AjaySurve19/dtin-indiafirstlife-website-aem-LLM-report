@@ -1,4 +1,4 @@
-<div class="newsletter-info newsletter-head">
+<!-- <div class="newsletter-info newsletter-head">
     <p class="newsinfo-title">
        ${properties.title}
     </p>
@@ -16,4 +16,50 @@
     </div>
     <span class="validatespan"></span>
 
+</div> -->
+
+
+<div class="blog-detail-quote">
+    <img src="${properties.blogquoteimg ? properties.blogquoteimg :'/content/dam/ifliwebsite/blogs-assest/blogquote.png'}" alt="" class="blogquote-img">
+    <p class="blogquote-title">${properties.blogquotetitle ? properties.blogquotetitle : 'IndiaFirst Life Guaranteed Protection Plus Plan'} </p> 
+
+    <div class="quote-container">
+        <sly data-sly-test="${properties.checkblogquote=='false'}">
+        <sly data-sly-list.variable="${resource.listChildren}">
+            <sly data-sly-test="${variable.name == 'blogquotefield'}">
+                <sly data-sly-list.variableone="${variable.children}">
+                    <div class="quote-wrapper">
+                        <img src="${variableone.quoteicon}" alt="" class="quote-icon">
+                        <p class="quote-text">${variableone.quotetext}</p>
+                    </div>
+                    
+                </sly>
+            </sly>
+        </sly>
+        </sly>
+        <sly data-sly-test="${!properties.checkblogquote}">
+        <div class="quote-wrapper">
+            <img src="/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg" alt="" class="quote-icon">
+            <p class="quote-text">Secure your family’s future.</p>
+        </div>
+        <div class="quote-wrapper">
+            <img src="/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg" alt="" class="quote-icon">
+            <p class="quote-text">Option to Get Your Money Back (ROP)</p>
+        </div>
+        <div class="quote-wrapper">
+            <img src="/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg" alt="" class="quote-icon">
+            <p class="quote-text">Insure your spouse under the same policy.</p>
+        </div>
+        <div class="quote-wrapper">
+            <img src="/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg" alt="" class="quote-icon">
+            <p class="quote-text">Flexible Premium Paying Terms</p>
+        </div>
+        <div class="quote-wrapper">
+            <img src="/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg" alt="" class="quote-icon">
+            <p class="quote-text">Pay for 5 years get coverage for 99 years.</p>
+        </div>
+        </sly>
+    </div>
+
+    <a href="${properties.getquotebtnlink ? properties.getquotebtnlink : 'https://buyonlineuat.indiafirstlife.com/term-plans/guaranteed-protection-plus-plan'}" class="get-quote-btn">${properties.getquotebtn ? properties.getquotebtn : 'Get Quote' } </a>
 </div>

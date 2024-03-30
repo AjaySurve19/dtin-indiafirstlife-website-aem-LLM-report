@@ -4,6 +4,7 @@
 
 
 .loan-policy-data-cont{
+  display: none;
   .cmp-container{
     .loan-against-policy-data{
       .loan-policy-data{
@@ -58,7 +59,7 @@
               letter-spacing: -0.2px;
             }
             .input-field-wrapper{
-              padding: 14px 16px;
+              padding: 10px 16px;
               border-radius: 8px;
               border: 1px solid  #DEDCDD;
               background:  #FFF;
@@ -71,7 +72,7 @@
                   position: relative;
                   z-index: 1;   
               }
-              span{
+              p{
                 font-weight: map-get($font-weights, medium);
               }
             }
@@ -93,11 +94,11 @@
             .loan-policy-card{
               border-left: 1px solid  #DEDCDD;
               padding-left: 16px;
-              max-width: 400px;
+              max-width: 416px;
               width: 100%;
               @include mobile{
-                max-width: 163.5px;
-                width: 100%;
+                max-width: unset;
+                width: 47%;
               }
 
               label{
@@ -118,6 +119,9 @@
                 margin-bottom: 8px;
               } 
             }
+            .hideinUI{
+              display: none;
+            }
           }
 
           .feedback-check {
@@ -125,6 +129,7 @@
             display: flex;
             gap: 12px;
             align-items: center;
+            display: none;
   
             @include mobile {
                 margin-top: 16px;

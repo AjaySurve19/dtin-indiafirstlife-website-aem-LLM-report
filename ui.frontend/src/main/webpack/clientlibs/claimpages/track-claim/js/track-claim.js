@@ -41,3 +41,9 @@ export function fileupload() {
         }
     });
 }
+
+export function docsubmit() { 
+    $(".track-claim-card .uploadsubmit").click(function (element) {
+        uploadomnidocstoken(element);
+     })
+}

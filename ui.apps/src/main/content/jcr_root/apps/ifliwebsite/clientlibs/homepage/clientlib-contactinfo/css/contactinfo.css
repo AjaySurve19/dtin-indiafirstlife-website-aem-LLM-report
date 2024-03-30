@@ -1,0 +1,179 @@
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/homepage/contact-info/css/contact-info.scss ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.contact-info-main {
+  margin-bottom: -56px;
+  padding: 31px 62px;
+  border-radius: 24px;
+  background-color: #00427E;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  position: relative;
+  z-index: 1;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  height: 106px;
+}
+@media (max-width: 1024px) {
+  .contact-info-main {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .contact-info-main {
+    display: none;
+  }
+}
+.contact-info-main .buy-online-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 16px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.contact-info-main .buy-online-container .icon-container {
+  padding: 8px;
+  background-color: #F0F4F7;
+  border-radius: 50%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+.contact-info-main .buy-online-container .icon-container .icon-img {
+  height: 24px;
+  width: 24px;
+}
+.contact-info-main .buy-online-container .text-num-wrapper .buy-online-txt {
+  color: #F0F4F7;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+  margin-bottom: 4px;
+}
+.contact-info-main .buy-online-container .text-num-wrapper .buy-number-txt {
+  color: #ffffff;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 23.2px;
+}
+.contact-info-main .verticle-line {
+  height: 40px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.22);
+  margin-left: 57px;
+  margin-right: 57px;
+}
+.contact-info-main .talk-to-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 16px;
+  max-width: 309px;
+  width: 100%;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.contact-info-main .talk-to-container .icon-container {
+  background-color: #F0F4F7;
+  border-radius: 50%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  padding: 8px;
+}
+.contact-info-main .talk-to-container .icon-container .icon-img {
+  height: 24px;
+  width: 24px;
+}
+.contact-info-main .talk-to-container .text-num-wrapper .buy-online-txt {
+  color: #F0F4F7;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+  margin-bottom: 4px;
+}
+.contact-info-main .talk-to-container .text-num-wrapper .buy-number-txt {
+  color: #ffffff;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 23.2px;
+}
+.contact-info-main .verticle-line {
+  height: 40px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.22);
+  margin-left: 57px;
+  margin-right: 57px;
+}
+.contact-info-main .connect-us-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 16px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.contact-info-main .connect-us-container .icon-container {
+  background-color: #F0F4F7;
+  border-radius: 50%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  padding: 8px;
+}
+.contact-info-main .connect-us-container .icon-container .icon-img {
+  height: 24px;
+  width: 24px;
+}
+.contact-info-main .connect-us-container .text-num-wrapper .buy-online-txt {
+  color: #F0F4F7;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+  margin-bottom: 4px;
+}
+.contact-info-main .connect-us-container .text-num-wrapper .buy-number-txt {
+  color: #ffffff;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 23.2px;
+}
