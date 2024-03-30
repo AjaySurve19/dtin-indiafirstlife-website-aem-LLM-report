@@ -12,7 +12,7 @@
         width: 100%;
         bottom: 0px;
         left: 0;
-        z-index:15;
+        z-index: 15;
     }
 
     .sticky-footer {
@@ -173,11 +173,14 @@
                     }
 
                     .sticky-popup-des {
+
                         color: var(--grays-black, #221F20);
                         font-family: $gotham-pro;
                         font-size: rem(14px);
-                        font-weight: map-get($font-weights, medium);
+                        font-weight: map-get($font-weights, bold);
                         line-height: 16px;
+
+
                     }
                 }
             }
