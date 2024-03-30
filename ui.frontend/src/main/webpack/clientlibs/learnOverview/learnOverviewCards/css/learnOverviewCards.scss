@@ -11,6 +11,10 @@
   gap: 24px;
   background: #fff;
 
+  &:not(:first-child) {
+    padding-top: 40px;
+  }
+
   @include tab() {
     padding: 0 24px;
   }

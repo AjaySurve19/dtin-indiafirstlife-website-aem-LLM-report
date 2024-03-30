@@ -64,8 +64,8 @@ function generateCardHTML(data, searchInputVal) {
                     <span class="card_title">${data.blogtitle}</span>
                     <div class="card-details">
                         <span>By ${data.authorName}</span>
-                        <span>${data.blog_date}</span>
-                        <span>${data.viewcount} Views</span>
+                        <span>• ${data.blog_date}</span>
+                        <span>• ${data.viewcount} Views</span>
                     </div>
                     <div class="card-description">
                         <p>${data.blog_desc}</p>
