@@ -422,10 +422,12 @@
                     row-gap: 32px;
 
                     .nav-list {
-                        width: 19.5%;
+                        // width: 19.5%;
+                        width: 171px;
 
                         @include laptop {
-                            width: 18.5%;
+                            // width: 18.5%;
+                            width: 158px;
                         }
 
                         h3 {
