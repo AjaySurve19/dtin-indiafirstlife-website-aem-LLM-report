@@ -117,20 +117,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Search Result logic
   $('#header-search-evt').on('keyup', function (event) {
-    if (event.key === 'Enter') {
-      var inputValue = $(this).val().trim();
-      var resultPagePath = $('#resultPagePath').val().trim();
-      if (inputValue == "") {
-        clearSearchResult();
-      }
-      if (inputValue) {
-        window.location.href = `${resultPagePath}.html?result=${inputValue}`; // Redirect to the result page
+    var inputValue = $(this).val().trim();
+    if (inputValue != '') {
+      $('.search_result_div-typing_state').removeClass('dsp-none');
+      if (event.key === 'Enter') {
+        var resultPagePath = $('#resultPagePath').val().trim();
+        if (inputValue.length >= 3) {
+          window.location.href = `${resultPagePath}.html?result=${inputValue}`; // Redirect to the result page
+        }
+      } else {
+        searchResultFn(inputValue);
       }
     } else {
-      var inputValue = $(this).val().trim();
-      searchResultFn(inputValue);
+      clearSearchResult();
+      // $('.search_result_div-typing_state').addClass('dsp-none');
+      // $('.search_result_div-popular_searches_div').removeClass('dsp-none');
     }
   });
+
   // Search Result logic
 
   const hoverItems = document.querySelectorAll('.hover-trigger');
@@ -281,6 +285,7 @@ $('.header-search-open-evt').on('click', function () {
 })
 
 $('.search_input_div-close_evt').on('click', function () {
+  $('.search-search_wrapper_evt').addClass('dsp-none');
   clearSearchResult();
 })
 
@@ -294,15 +299,15 @@ $('.more-submenu_list_toggle_evt').on('click', function (e) {
   $(this).parent('.more-submenu_list_evt').toggleClass('active').next('.more-submenu_list').toggleClass('dsp-none');
 })
 
-$('#header-search-evt').on('keyup', function () {
-  if ($(this).val() != '') {
-    $('.search_result_div-typing_state').removeClass('dsp-none');
-    // $('.search_result_div-popular_searches_div').addClass('dsp-none');
-  } else {
-    $('.search_result_div-typing_state').addClass('dsp-none');
-    $('.search_result_div-popular_searches_div').removeClass('dsp-none');
-  }
-})
+// $('#header-search-evt').on('keyup', function () {
+//   if ($(this).val() != '') {
+//     $('.search_result_div-typing_state').removeClass('dsp-none');
+//     // $('.search_result_div-popular_searches_div').addClass('dsp-none');
+//   } else {
+//     $('.search_result_div-typing_state').addClass('dsp-none');
+//     $('.search_result_div-popular_searches_div').removeClass('dsp-none');
+//   }
+// })
 
 function startDictation() {
   if (window.hasOwnProperty('webkitSpeechRecognition')) {
@@ -436,11 +441,16 @@ function searchResultFn(inputValue) {
           }
         } else {
           // Case when no search results are found
-          $('.search_result_div-no_results').removeClass('dsp-none').addClass('dsp-block');
+          // Case when no search results are found
+          const inputValue = $('#header-search-evt').val();
+          if (inputValue.length >= 3) {
+            $('.search_result_div-no_results').removeClass('dsp-none').addClass('dsp-block');
+            $('.search_result_div-no_results .no_results-heading .searchword').text(' ' + inputValue);
+          }
           $('.search_result_div-default').addClass("dsp-none");
           $('.popular_searches_div-popular_searches .searchopenstate').addClass("dsp-none");
           $('.popular_searches_div-popular_searches .searchresultstate').removeClass("dsp-block").addClass("dsp-none");
-          $('.search_result_div-no_results .no_results-heading .searchword').html(" " + inputValue);
+
         }
       })
       .catch(function (error) {
@@ -451,8 +461,10 @@ function searchResultFn(inputValue) {
 
 function clearSearchResult() {
   // Hide search wrapper and reset search input
-  $('.search-search_wrapper_evt').addClass('dsp-none');
+  // $('.search-search_wrapper_evt').addClass('dsp-none');
   $('#header-search-evt').val('');
+  // Clear search results state for popular searches
+  $('.popular_searches_div-popular_searches .searchresultstate').html("");
 
   // Show popular searches if hidden
   $('.popular_searches_div-popular_searches .searchopenstate').removeClass("dsp-none").addClass("dsp-block");
@@ -467,8 +479,10 @@ function clearSearchResult() {
   $('.popular_searches_div-popular_searches .searchresultstate').removeClass("dsp-block").addClass("dsp-none");
 
   // Hide no results message if shown
-  $('.search_result_div-no_results').removeClass('dsp-block').addClass('dsp-none');
-
-  // Clear search results state for popular searches
-  $('.popular_searches_div-popular_searches .searchresultstate').html("");
+  if ($('#header-search-evt').val().trim() === '') {
+    $('.search_result_div-no_results').addClass('dsp-none').removeClass('dsp-block');
+  } else {
+    $('.search_result_div-no_results').removeClass('dsp-block').addClass('dsp-none');
+  }
 }
+
