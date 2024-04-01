@@ -378,59 +378,59 @@
   }
 }
 
-.knowledgecenter-main.related-kitab {
-  .knowledgecenter-heading {
-    @include mobile {
-      margin-bottom: 0;
-    }
-  }
+// .knowledgecenter-main.related-kitab {
+//   .knowledgecenter-heading {
+//     @include mobile {
+//       margin-bottom: 0;
+//     }
+//   }
 
-  .kldc-body-mob {
-    @include mobile {
-      flex-direction: column;
-      gap: 24px;
-    }
+//   .kldc-body-mob {
+//     @include mobile {
+//       flex-direction: column;
+//       gap: 24px;
+//     }
 
-    .kldc-card {
-      @include mobile {
-        margin: 0;
-        align-items: flex-start;
-        width: 100%;
-        max-width: 100%;
-      }
+//     .kldc-card {
+//       @include mobile {
+//         margin: 0;
+//         align-items: flex-start;
+//         width: 100%;
+//         max-width: 100%;
+//       }
 
-      a {
-        @include mobile {
-          width: 100%;
-          flex-direction: row-reverse;
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          justify-content: space-between;
+//       a {
+//         @include mobile {
+//           width: 100%;
+//           flex-direction: row-reverse;
+//           display: flex;
+//           align-items: center;
+//           gap: 8px;
+//           justify-content: space-between;
 
-          .kldc-card-head {
-            @include mobile {
-              margin: 0;
-            }
+//           .kldc-card-head {
+//             @include mobile {
+//               margin: 0;
+//             }
 
-            img {
-              @include mobile {
-                height: 100%;
-                // max-height: initial;
-                border-radius: 12px;
-              }
-            }
-          }
+//             img {
+//               @include mobile {
+//                 height: 100%;
+//                 // max-height: initial;
+//                 border-radius: 12px;
+//               }
+//             }
+//           }
 
-          .kldc-card-body {
-            @include mobile {
-              max-width: 100%;
-              min-width: 211px;
-              height: 100%;
-            }
-          }
-        }
-      }
-    }
-  }
-}
+//           .kldc-card-body {
+//             @include mobile {
+//               max-width: 100%;
+//               min-width: 211px;
+//               height: 100%;
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+// }

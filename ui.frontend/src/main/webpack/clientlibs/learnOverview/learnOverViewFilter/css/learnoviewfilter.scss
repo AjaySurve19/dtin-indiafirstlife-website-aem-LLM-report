@@ -27,6 +27,7 @@
   display: flex;
   gap: 16px;
   position: relative;
+  overflow: scroll;
   &::-webkit-scrollbar{
     display: none;
   }

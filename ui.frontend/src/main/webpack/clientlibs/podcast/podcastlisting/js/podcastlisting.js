@@ -5,6 +5,25 @@ document.addEventListener('DOMContentLoaded', function () {
     clearLocalStoragePodcastData();
     loadMoreButtonClickEvent();
     searchButtonClickEvent();
+
+    // Get the current URL
+    const currentUrlPage = window.location.href;
+
+    // Create a URLSearchParams object with the query parameters
+    const searchParamsPage = new URLSearchParams(new URL(currentUrlPage).search);
+
+    // Get the value of a specific query parameter
+    const resultValue = searchParamsPage.get('result');
+
+    var podcastCardData = JSON.parse(localStorage.getItem('podcastData'));
+
+    if (resultValue !== "" && resultValue !== undefined && resultValue !== null) {
+        if (podcastCardData != undefined && podcastCardData != "" && podcastCardData != null) {
+            podcastCardsHtmlTemplate(podcastCardData, resultValue);
+        } else {
+            callPodcastSearchAPI(resultValue);
+        }
+    }
 });
 
 /* Load More Button Click Event */
@@ -44,9 +63,9 @@ function searchButtonClickEvent() {
         searchButton.addEventListener('click', function () {
             var podcastCardData = JSON.parse(localStorage.getItem('podcastData'));
             if (podcastCardData != undefined && podcastCardData != "" && podcastCardData != null) {
-                podcastCardsHtmlTemplate(podcastCardData);
+                podcastCardsHtmlTemplate(podcastCardData,'');
             } else {
-                callPodcastSearchAPI();
+                callPodcastSearchAPI('');
             }
             if (window.matchMedia("(max-width: 767px)").matches) {
                 if (document.querySelector('#podcastcards') != null) {

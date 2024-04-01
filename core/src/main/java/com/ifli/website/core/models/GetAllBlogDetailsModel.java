@@ -79,7 +79,7 @@ public class GetAllBlogDetailsModel {
 			LOGGER.info(" Inside Get all Blogs Deatils blogpages{}");
 			List<String> tagList=new ArrayList<>();
 			LOGGER.info(" Inside Get all Blogs Deatils Taglist{}");
-			/*if(Objects.nonNull(tags)){
+			if(Objects.nonNull(tags)){
 				LOGGER.info(" tags {}");
 				boolean isEmpty = true;
 				for (String tag : tags) {
@@ -92,7 +92,7 @@ public class GetAllBlogDetailsModel {
 					LOGGER.info("Tag List"+this.tags);
 					tagList=new ArrayList<>(Arrays.asList(this.tags));
 				}
-			}*/
+			}
 			LOGGER.info(" Inside Get all Page Tags{}");
 			List<String> pageList=new ArrayList<>();
 			if (pagetags != null && !pagetags.isEmpty()) {

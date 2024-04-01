@@ -304,7 +304,7 @@
       </div> -->
 
       <div class="dropdown_section">
-        <div class="dropdown_container dropdown_section-language">
+        <div class="dropdown_container dropdown_section-language" data-sly-test="${properties.activeLang}">
           <div class="dropdown_wrap">
             <p class="selectedText">${properties.activeLang}</p>
             <sly data-sly-list.languageDropdown="${resource.children}">
@@ -319,7 +319,7 @@
             </sly>
           </div>
         </div>
-        <div class="dropdown_container login-dropdwn-evt">
+        <div data-sly-test="${properties.loginActive}" class="dropdown_container login-dropdwn-evt">
           <div class="dropdown_wrap">
             <p class="selectedText">${properties.loginActive}</p>
             <sly data-sly-list.loginSectionD="${resource.children}">
@@ -350,7 +350,7 @@
         </div>
       </div>
 
-      <div class="menu_wrap">
+      <div class="menu_wrap" data-sly-test="${!properties.hideicons}">
         <img src="/content/dam/ifliwebsite/header/menu.svg" class="menu-image" width="24" height="24" alt="menu">
       </div>
     </div>
@@ -457,8 +457,8 @@
 
   </div>
   <!-- header ul li  -->
-  <div class="sub_header_container">
-    <div class="sub_header_wrapper box-container">
+  <div class="${!properties.hideicons ? 'sub_header_container' : 'borderbtm' }  " >
+    <div class="sub_header_wrapper box-container  ">
       <div class="navigation">
         <sly data-sly-list.lvlOneItems="${resource.children}">
           <sly data-sly-test="${lvlOneItems.name =='levelone'}">
@@ -601,8 +601,12 @@
 <header class="header_mobile header_container">
 
   <div class="menu_sec box-container">
-
-    <div class="dropdown_container lang_wrap">
+    <div class="header-logo"  data-sly-test="${properties.hideicons}">
+      <a href="${properties.logolink}" class="logo-href">
+        <img src="${properties.logoMobile}" class="logo-image" width="264" height="32" alt="IFL Logo">
+      </a>
+    </div>
+    <div class="dropdown_container lang_wrap" data-sly-test="${properties.activeLang}">
       <div class="dropdown_wrap">
         <p class="selectedText">${properties.activeLang}</p>
         <sly data-sly-list.languageDropdown="${resource.children}">
@@ -701,7 +705,7 @@
         </div>
       </div>
 
-      <div class="dropdown_container login-dropdwn-evt">
+      <div class="dropdown_container login-dropdwn-evt" data-sly-test="${!properties.hideicons}">
         <div class="dropdown_wrap">
           <p class="selectedText">${properties.loginActive}</p>
           <sly data-sly-list.loginSection="${resource.children}">
@@ -733,14 +737,14 @@
     </div>
 
   </div>
-  <div class="header_logo_container">
-    <div class="header_logo_wrapper box-container">
-      <div class="header-logo">
+  <div class=" ${!properties.hideicons ? 'header_logo_container' : 'heightzero' }">
+    <div class="header_logo_wrapper box-container" data-sly-test="${!properties.hideicons}">
+      <div class="header-logo" data-sly-test="${!properties.hideicons}">
         <a href="${properties.logolink}" class="logo-href">
           <img src="${properties.logoMobile}" class="logo-image" width="264" height="32" alt="IFL Logo">
         </a>
       </div>
-      <div class="menu_wrap toggle-mob-menu-evt">
+      <div class="menu_wrap toggle-mob-menu-evt" data-sly-test="${!properties.hideicons}">
         <img src="/content/dam/ifliwebsite/header/menu.svg" class="menu-image" width="24" height="24" alt="menu">
       </div>
       <div class="mobile_menu_container dsp-none">
