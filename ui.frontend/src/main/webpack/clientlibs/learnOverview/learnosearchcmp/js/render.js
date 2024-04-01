@@ -37,21 +37,37 @@ function createClonedWrapper(sectionId) {
     return clonedWrapper;
 }
 
-
 function processCardObjects(cardObj, searchInputVal) {
     let hasResults = false;
-    cardObj.forEach(function (cardEle) {
-        const html = generateCardHTML(cardEle, searchInputVal);
-        if (html !== "") {
-            $('.apiData').append(html);
-            hasResults = true;
+    let tagValue = '';
+
+    // Iterate through each tag element
+    $('.tagTag').each(function () {
+        if ($(this).prev().hasClass('active')) {
+            tagValue = $(this).val();
         }
     });
 
+    // Check if the cardObj has the tagValue corresponding to the active tab
+    if (cardObj.hasOwnProperty(tagValue)) {
+        cardObj = cardObj[tagValue];
+
+        // Iterate through each card element in the filtered cardObj
+        cardObj.forEach(function (cardEle) {
+            const html = generateCardHTML(cardEle, searchInputVal);
+            if (html !== "") {
+                $('.apiData').append(html);
+                hasResults = true;
+            }
+        });
+    }
+
+    // If no results found, append "No Result Found" message
     if (!hasResults) {
         $('.apiData').append('<div id="noResultsMessage">No Result Found</div>');
     }
 }
+
 
 function generateCardHTML(data, searchInputVal) {
     const isSearchValueIncluded = includesSearchValue(data, searchInputVal);
