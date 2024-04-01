@@ -83,6 +83,7 @@ export var validationobj = {
     coialphanumberic: coialphanumberic,
     onlynumeric: onlynumeric,
     /* otpValidation: otpValidation */
+    dobValidation: dobValidation,
 };
 
 // name validation
@@ -831,3 +832,58 @@ function bankaccountNumberValidation(event) {
         fvc.classList.remove("valid");
     }
 }
+
+function dobValidation(event) {
+    //GET ALL ELEMENTS
+    // debugger;
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    currentValue = currentValue.trim(); // Trim leading and trailing spaces
+    event.currentTarget.value = currentValue;
+
+    // Regular expression pattern for date of birth in the format "dd/mm/yyyy"
+    var pattern = /^(0?[1-9]|[12][0-9]|3[01])\/(0?[1-9]|1[0-2])\/((19|20)\d{2})$/;
+
+    if (currentValue != "" && currentValue != undefined) {
+        if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please Enter Valid Date of Birth (dd/mm/yyyy)");
+            fvc.classList.remove("valid");
+            event.currentTarget.classList.add("error-active");
+        } else {
+            // Parse the input date string into a Date object for further validation
+            var parts = currentValue.split('/');
+            var day = parseInt(parts[0], 10);
+            var month = parseInt(parts[1], 10);
+            var year = parseInt(parts[2], 10);
+            var dobDate = new Date(year, month - 1, day);
+
+            // Check if the parsed date is a valid date and not in the future
+            if (isNaN(dobDate.getTime()) || dobDate > new Date()) {
+                // Invalid date or future date
+                $(currentElement).find(".error-txt").addClass("d-block");
+                $(currentElement).find(".error-txt").removeClass("d-none");
+                $(currentElement).find(".error-txt").text("Please Enter Valid Date of Birth");
+                fvc.classList.remove("valid");
+                event.currentTarget.classList.add("error-active");
+            } else {
+                // Valid date
+                $(currentElement).find(".error-txt").removeClass("d-block");
+                $(currentElement).find(".error-txt").text("");
+                fvc.classList.add("valid");
+                event.currentTarget.classList.remove("error-active");
+            }
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").removeClass("d-none");
+        $(currentElement).find(".error-txt").text("Please Enter Date of Birth");
+        fvc.classList.remove("valid");
+        event.currentTarget.classList.add("error-active");
+    }
+}
+
