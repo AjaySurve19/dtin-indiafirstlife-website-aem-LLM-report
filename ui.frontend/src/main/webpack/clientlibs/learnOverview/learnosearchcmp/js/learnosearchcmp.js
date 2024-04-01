@@ -26,7 +26,7 @@ if (imgElement != null) {
 
             document.querySelector('.learn-bannersearch-input').value = "";
             $('.apiData').remove();
-            $('.modelData').removeClass('dsp-none');
+            $('.cloned').removeClass('dsp-none');
         }
     });
 }
@@ -42,53 +42,59 @@ $(document).ready(function () {
     // Get the value of a specific query parameter
     const resultValue = searchParams.get('result');
 
+    if (resultValue !== "" && resultValue !== undefined && resultValue !== null) {
+        $('.learnOverview__cards_section').each(function () {
+            let currentElement = $(this);
+            let identifier = currentElement.data('identifier');
+            callGetSearchApiCallBlogs(currentElement).then(function (res) {
+                // console.log(res)
+                let dataDetails = res?.details;
+
+                getAllCardDetails(dataDetails, resultValue, identifier);
+            }).catch(function (error) {
+                console.error(error);
+            });
+        })
+    }
+
     $('.learnoview-bannerbtn').on('click', function () {
         let inputValue = $(this).prev().find('.learn-bannersearch-input').val().toLowerCase().trim();
 
-        callGetSearchApiCallBlogs().then(function (res) {
-            // console.log(res)
-            let dataDetails = res?.details;
+        $('.learnOverview__cards_section').each(function () {
+            let currentElement = $(this);
+            let identifier = currentElement.data('identifier');
+            callGetSearchApiCallBlogs(currentElement).then(function (res) {
+                // console.log(res)
+                let dataDetails = res?.details;
 
-            $('.learno-tabs a').each(function () {
-                const href = $(this).attr('href');
-                if (href) {
-                    try {
-                        const updatedHref = new URL(href, window.location.origin);
-                        updatedHref.searchParams.set('result', inputValue);
+                $('.learno-tabs a').each(function () {
+                    const href = $(this).attr('href');
+                    if (href) {
+                        try {
+                            const updatedHref = new URL(href, window.location.origin);
+                            updatedHref.searchParams.set('result', inputValue);
 
-                        // Set the updated href to the <a> element without converting to string
-                        $(this).attr('href', updatedHref.href);
-                    } catch (error) {
-                        console.error('Error processing URL:', error);
+                            // Set the updated href to the <a> element without converting to string
+                            $(this).attr('href', updatedHref.href);
+                        } catch (error) {
+                            console.error('Error processing URL:', error);
+                        }
                     }
-                }
-            });
+                });
 
-            getAllCardDetails(dataDetails, inputValue);
-        })
-            .catch(function (error) {
+                getAllCardDetails(dataDetails, inputValue, identifier);
+            }).catch(function (error) {
                 console.error(error);
             });
+        })
+
     })
-
-
-    if (resultValue !== "" && resultValue !== undefined && resultValue !== null) {
-        callGetSearchApiCallBlogs().then(function (res) {
-            // console.log(res)
-            let dataDetails = res?.details;
-
-            getAllCardDetails(dataDetails, resultValue);
-        })
-            .catch(function (error) {
-                console.error(error);
-            });
-    }
 
 
     $('.learn-bannersearch-input').on('input', function () {
         if ($(this).val().length == "") {
             $('.apiData').remove();
-            $('.modelData').removeClass('dsp-none');
+            $('.cloned').removeClass('dsp-none');
         } else {
             // var searchTerm = $(this).val(); // Get the search term from input field
             // // Check if the search term has a minimum of two characters
@@ -102,33 +108,3 @@ $(document).ready(function () {
     })
 
 })
-
-// Function to handle search and show/hide elements
-function searchAndFilter(searchTerm) {
-    // Convert search term to lowercase for case-insensitive comparison
-    searchTerm = searchTerm.toLowerCase();
-
-    // Variable to track if any content was shown
-    var contentShown = false;
-
-    // Loop through each innerTab_table-content
-    $('.apiData .card').each(function () {
-        var content = $(this).text().toLowerCase(); // Use $(this) to reference the current element
-        // Check if search term exists in the content of the current element
-        if (content.includes(searchTerm)) {
-            $(this).show(); // Show the current content if the search term is found
-            contentShown = true; // Set the flag to true
-        } else {
-            $(this).hide(); // Hide the current content if the search term is not found
-        }
-    });
-
-    // Check if any content was shown
-    if (!contentShown) {
-        // If no content was shown, display "No results found" message
-        $('#noResultsMessage').show();
-    } else {
-        // If content was shown, hide "No results found" message
-        $('#noResultsMessage').hide();
-    }
-}
