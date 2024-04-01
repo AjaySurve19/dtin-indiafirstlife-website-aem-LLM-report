@@ -364,7 +364,7 @@
             <ul data-sly-list.hamlvl1="${HamLinks.children}" class="deskHumbList">
               <li class="deskhum-drop-option">
                 <a href="${hamlvl1.hamLink}" class="submenu-list-inner"
-                  target="${hamlvl1.hamTarget ? '_blank' : ''}">${hamlvl1.hamText} <div class="submenu-list-evt"> <span
+                  target="${hamlvl1.hamTarget ? '_blank' : ''}">${hamlvl1.hamText} <div data-sly-test="${hamlvl1.children}" class="submenu-list-evt"> <span
                       data-sly-test="${hamlvl1.children}" class="drop-plus"><img
                         src="/content/dam/ifliwebsite/header/plus.svg" alt="plus"> </span><span
                       data-sly-test="${hamlvl1.children}" class="drop-minus dsp-none"><img
