@@ -88,10 +88,11 @@
         .menu_sec {
             display: flex;
             align-items: center;
-            gap: 24px;
+            // gap: 24px;
 
 
             .orange-btn {
+                margin-right: 16px;
                 a {
                     background: #F26E10;
                     color: #FFF;
@@ -99,6 +100,7 @@
             }
 
             .white-btn {
+                margin-right: 24px;
                 a {
                     border: 0.4px solid #B3B0B1;
                     color: $Aubergine;
@@ -126,6 +128,7 @@
                 display: flex;
                 align-items: center;
                 gap: 16px;
+                margin-right: 24px;
 
                 .dropdown_section-language {
                     min-width: 82px;
@@ -138,6 +141,7 @@
 
             .search-image {
                 cursor: pointer;
+                margin-right: 24px;
             }
 
         }
@@ -711,6 +715,7 @@
 // Notification
 .menu_sec-notificication_wrapper {
     position: relative;
+    margin-right: 24px;
 
     >img {
         display: block;
