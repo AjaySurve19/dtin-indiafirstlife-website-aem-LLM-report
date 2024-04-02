@@ -423,6 +423,8 @@ sub {
     &.custom-image-with-picture image {
         .cmp-image__picture {
             img {
+                object-fit: cover;
+                object-position: top;
                 -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/home-pagebanner-mask.png');
                 mask-image: url("/content/dam/ifliwebsite/mask-img/home-pagebanner-mask.png");
                 -webkit-mask-repeat: no-repeat;
@@ -447,6 +449,8 @@ sub {
         .cmp-teaser__picture-wrap {
             .cmp-teaser__picture {
                 img {
+                    object-fit: cover;
+                object-position: top;
                     -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/home-pagebanner-mask.png');
                     mask-image: url("/content/dam/ifliwebsite/mask-img/home-pagebanner-mask.png");
                     -webkit-mask-repeat: no-repeat;
@@ -471,6 +475,8 @@ sub {
     &.image {
         .cmp-image {
             img {
+                object-fit: cover;
+                object-position: top;
                 -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/home-pagebanner-mask.png');
                 mask-image: url("/content/dam/ifliwebsite/mask-img/home-pagebanner-mask.png");
                 -webkit-mask-repeat: no-repeat;
@@ -498,6 +504,8 @@ sub {
     &.custom-image-with-picture image {
         .cmp-image__picture {
             img {
+                object-fit: cover;
+                object-position: top;
                 -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png');
                 mask-image: url("/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png");
                 -webkit-mask-repeat: no-repeat;
@@ -522,6 +530,8 @@ sub {
         .cmp-teaser__picture-wrap {
             .cmp-teaser__picture {
                 img {
+                    object-fit: cover;
+                object-position: top;
                     -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png');
                     mask-image: url("/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png");
                     -webkit-mask-repeat: no-repeat;
@@ -547,6 +557,8 @@ sub {
     &.image {
         .cmp-image {
             img {
+                object-fit: cover;
+                object-position: top;
                 -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png');
                 mask-image: url("/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png");
                 -webkit-mask-repeat: no-repeat;
@@ -781,5 +793,11 @@ sub {
             }
         }
 
+    }
+}
+
+.no-img-cover{
+    img{
+        object-fit: unset !important;
     }
 }

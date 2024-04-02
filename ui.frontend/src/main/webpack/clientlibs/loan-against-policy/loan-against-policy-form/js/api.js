@@ -240,11 +240,16 @@ function callCreateCaseApi(access_token) {
             }
         } else {
             if (resp.responseJson.error) {
-                
-                document.querySelector(".surrender-otp-popup .verify-otp-error").textContent = resp.responseJson.error;
-                document.querySelector(".surrender-otp-popup .verify-otp-error").style.display = 'block';
+                openThankyouPopup();
+                document.querySelector("#popupreg .regist-text h5").innerHTML ="";
+                document.querySelectorAll("#popupreg .regist-text p").forEach(function (inputtext) { 
+                    inputtext.innerHTML = "";
+                })
+                document.querySelectorAll("#popupreg .regist-text p").innerHTML= resp.responseJson.error
+               // document.querySelector(".surrender-otp-popup .verify-otp-error").textContent = resp.responseJson.error;
+                //document.querySelector(".surrender-otp-popup .verify-otp-error").style.display = 'block';
             } else {
-                document.querySelector(".surrender-otp-popup .verify-otp-error").style.display = 'block';
+                //document.querySelector(".surrender-otp-popup .verify-otp-error").style.display = 'block';
             }
         }
     }).catch(function (err) {
