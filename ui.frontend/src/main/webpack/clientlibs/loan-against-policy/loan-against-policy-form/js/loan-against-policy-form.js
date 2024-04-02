@@ -269,7 +269,8 @@ export function toWords(number) {
   return convertNumberToWords(number);
 }
 
-export function openThankyouPopup(){
+export function openThankyouPopup() {
+  var otpPopup=document.getElementById('popup');
   /* Close Otp popup */
   clearOtpPopup();
   otpPopup.style.display = 'none';
@@ -277,4 +278,20 @@ export function openThankyouPopup(){
   /* open thank you popup */
   var thankYouPopup = document.getElementById("popupreg");
   thankYouPopup.style.display = "flex";
+}
+function clearOtpPopup(){
+  var otpPopupInputs = document.querySelectorAll('.otp-validation input');
+  var apiError = document.querySelector('.otp-validation .api-error');
+  if (otpPopupInputs.length > 0) {
+      otpPopupInputs.forEach(function (eachInput) {
+          eachInput.value = '';
+          if(eachInput.classList.contains('error-active')){
+            eachInput.classList.remove('error-active');
+          }          
+      });
+  }
+
+  if(apiError){
+      apiError.innerText = '';
+  }
 }
