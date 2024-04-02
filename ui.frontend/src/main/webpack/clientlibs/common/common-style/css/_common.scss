@@ -672,8 +672,6 @@ sub {
         }
     }
 
-
-
     // image tag
     &.image {
         .cmp-image {
@@ -762,6 +760,211 @@ sub {
 
 }
 
+.abtus-cmp-mask1{
+    // image with picture tag
+    &.custom-image-with-picture image {
+        .cmp-image__picture {
+            img {
+                object-fit: cover;
+                    object-position: top;
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask1.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask1.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+                mask-size: 100% 100%;
+                @include mobile {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask1.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask1.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                }
+            }
+        }
+
+    }
+
+    // teaser with picture tag
+    &.teaser-with-picture-tag {
+        .cmp-teaser__picture-wrap {
+            .cmp-teaser__picture {
+                img {
+                    object-fit: cover;
+                    object-position: top;
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask1.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask1.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+                    @include mobile {
+                        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask1.png');
+                        mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask1.png");
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                    }
+                }
+            }
+        }
+    }
+
+    // image tag
+    &.image {
+        .cmp-image {
+            img {
+                object-fit: cover;
+                object-position: top;
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask1.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask1.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+                mask-size: 100% 100%;
+                @include mobile {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask1.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask1.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                }
+            }
+        }
+
+    }
+}
+.abtus-cmp-mask2{
+    // image with picture tag
+    &.custom-image-with-picture image {
+        .cmp-image__picture {
+            img {
+                object-fit: cover;
+                    object-position: top;
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask2.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask2.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+                mask-size: 100% 100%;
+                @include mobile {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask2.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask2.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                }
+            }
+        }
+
+    }
+
+    // teaser with picture tag
+    &.teaser-with-picture-tag {
+        .cmp-teaser__picture-wrap {
+            .cmp-teaser__picture {
+                img {
+                    object-fit: cover;
+                    object-position: top;
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask2.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask2.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+                    @include mobile {
+                        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask2.png');
+                        mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask2.png");
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                    }
+                }
+            }
+        }
+    }
+
+    // image tag
+    &.image {
+        .cmp-image {
+            img {
+                object-fit: cover;
+                object-position: top;
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask2.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask2.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+                mask-size: 100% 100%;
+                @include mobile {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask2.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask2.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                }
+            }
+        }
+
+    }
+}
+
+.abtus-cmp-mask3{
+    // image with picture tag
+    &.custom-image-with-picture image {
+        .cmp-image__picture {
+            img {
+                object-fit: cover;
+                    object-position: top;
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask3.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask3.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+                mask-size: 100% 100%;
+                @include mobile {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask3.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask3.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                }
+            }
+        }
+
+    }
+
+    // teaser with picture tag
+    &.teaser-with-picture-tag {
+        .cmp-teaser__picture-wrap {
+            .cmp-teaser__picture {
+                img {
+                    object-fit: cover;
+                    object-position: top;
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask3.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask3.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+                    @include mobile {
+                        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask3.png');
+                        mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask3.png");
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                    }
+                }
+            }
+        }
+    }
+
+    // image tag
+    &.image {
+        .cmp-image {
+            img {
+                object-fit: cover;
+                object-position: top;
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask3.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask3.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+                mask-size: 100% 100%;
+                @include mobile {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask3.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask3.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                }
+            }
+        }
+
+    }
+}
 // table without header
 .tbl-no-header {
     .tax-rate-table {
