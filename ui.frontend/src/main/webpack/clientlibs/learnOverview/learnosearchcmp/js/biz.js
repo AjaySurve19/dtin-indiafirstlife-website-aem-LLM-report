@@ -28,6 +28,7 @@ export function searchReqObj(currentElement) {
 
 export function getAllCardDetails(cardObj, inputValue, identifier) {
     // Extract all blog tags from the array of blog posts
+    $(`[data-identifier=${identifier}] .cards_wrapper`).removeClass('cloned');
 
     if (identifier === 'Blogs') {
         const allBlogTags = cardObj.reduce((tags, post) => {

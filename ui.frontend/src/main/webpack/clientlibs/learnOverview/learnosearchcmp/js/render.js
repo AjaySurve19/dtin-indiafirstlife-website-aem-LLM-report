@@ -1,17 +1,21 @@
 export function renderBlogsData(cardObj, searchInputVal, identifier) {
     // Remove existing .apiData elements
-    $('#noResultsMessage').remove();
 
     const sectionWrapper = $(`[data-identifier=${identifier}] .cards_wrapper`);
 
     // Check if the .cards_wrapper with data-id exists before proceeding
-    if (sectionWrapper.length > 0 && !sectionWrapper.hasClass('cloned')) {
-        const clonedWrapper = createClonedWrapper(sectionWrapper).addClass('apiData');
-        sectionWrapper.addClass('dsp-none').after(clonedWrapper);
-        $(clonedWrapper).html('').removeClass('dsp-none');
+    if (sectionWrapper.length > 0) {
+        if (!sectionWrapper.hasClass('cloned')) {
+            const clonedWrapper = createClonedWrapper(sectionWrapper).addClass('apiData');
+            if (!sectionWrapper.hasClass('apiData')) {
+                sectionWrapper.addClass('dsp-none').after(clonedWrapper);
+                $(clonedWrapper).html('').removeClass('dsp-none');
 
-        // Add a class to indicate that cloning has been performed for this section
-        sectionWrapper.addClass('cloned');
+                // Add a class to indicate that cloning has been performed for this section
+                sectionWrapper.addClass('cloned');
+            }
+            $(`[data-identifier=${identifier}] .cards_wrapper.apiData`).html('');
+        }
 
         // Get the active tag value
         let tagValue = '';
@@ -50,10 +54,11 @@ function processCardObjects(cardObj, searchInputVal, identifier, sectionWrapper,
         }
     });
 
-    // If no results found, append "No Result Found" message to the correct section wrapper
-    if (!hasResults) {
+    // If no results found and the message does not already exist, append "No Result Found" message to the correct section wrapper
+    if (!hasResults && $(sectionWrapper).find('#noResultsMessage').length === 0) {
         $(sectionWrapper).append('<div id="noResultsMessage">No Result Found</div>');
     }
+
 }
 
 function generateCardHTML(data, searchInputVal) {
@@ -63,7 +68,7 @@ function generateCardHTML(data, searchInputVal) {
     let title = data.blogtitle ? data.blogtitle : data.podcasttitle ? data.podcasttitle : '';
     let authorName = data.authorName ? data.authorName : data.poddesc ? data.poddesc : '';
     let blogDate = data.blog_date ? data.blog_date : data.podcastdate ? data.podcastdate : '';
-    let viewcount = data.viewcount ? data.viewcount : '';
+    let viewcount = data.hasOwnProperty("viewcount") && data.viewcount != '' ? '• ' + data.viewcount + ' Views' : '';
     let blogDesc = data.blog_desc ? data.blog_desc : '';
     let podcastaudio = data.podcastaudio ? data.podcastaudio : '';
 
@@ -81,7 +86,7 @@ function generateCardHTML(data, searchInputVal) {
                     <div class="card-details">
                         <span>By ${authorName}</span>
                         <span>• ${blogDate}</span>
-                        <span>• ${viewcount} Views</span>
+                        <span> ${viewcount} Views</span>
                     </div>
                     <div class="card-description">
                         <p>${blogDesc}</p>
