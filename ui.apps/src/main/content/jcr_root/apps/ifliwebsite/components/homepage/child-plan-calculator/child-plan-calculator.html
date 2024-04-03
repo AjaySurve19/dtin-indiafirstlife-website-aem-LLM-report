@@ -51,8 +51,7 @@
                                                     <div class="child-plan-form-wrapper"
                                                         data-sly-test="${category.checkboxNm}">
                                                         <label class="custom-radio">${category.checkboxNm}
-                                                            <input class="radio-btn" type="radio" name="becomeFuture"
-                                                                checked>
+                                                            <input class="radio-btn" type="radio" name="becomeFuture" checked="${category.checkForChecked}">
                                                             <span class="checkmark"></span>
                                                         </label>
                                                     </div>
@@ -77,13 +76,13 @@
                         <div class="tab-container step1-gender">
                             <p class="tab-tittle">${properties.gendertext}</p>
                             <div class="tab-content option1 ">
-                                <div class="tab gender-tab" id="maleCustomTab">
+                                <div class="tab gender-tab active" id="maleCustomTab">
                                     <img class="img-gray" src="/content/dam/ifliwebsite/icons/male-grey.svg" alt="male">
                                     <img class="img-white" src="/content/dam/ifliwebsite/icons/male-white.svg"
                                         alt="male">
                                     <p class="gender-text">Male</p>
                                 </div>
-                                <div class="tab gender-tab active" id="femaleCustomTab">
+                                <div class="tab gender-tab" id="femaleCustomTab">
                                     <img class="img-gray" src="/content/dam/ifliwebsite/icons/female-gery.svg"
                                         alt="female">
                                     <img class="img-white" src="/content/dam/ifliwebsite/icons/female-white.svg"
@@ -117,7 +116,7 @@
                                     readonly="" name="childBDay">
                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                     alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
-                                <!-- <span class="error-txt"></span> -->
+                                <span class="error-txt"></span>
                             </div>
                         </div>
                         <div class="child-plan-form-wrapper" data-sly-test="${properties.yunamelbl}">
@@ -127,8 +126,8 @@
                                     placeholder="${properties.yrplace}" data-validation="notEmpty" data-key="dob"
                                     readonly="" name="yourBDay">
                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
-                                    alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
-                                <!-- <span class="error-txt"></span> -->
+                                    alt="right-icon-placeholder" class="right-icon-place custom-close-btn">
+                                <span class="error-txt"></span>
                             </div>
                         </div>
                     </div>
@@ -165,7 +164,7 @@
                                                         data-sly-test="${category.checkbxNM}">
                                                         <label class="custom-radio">${category.checkbxNM}
                                                             <input class="radio-btn" type="radio" name="annuallyEarn" data-relatedquestion="${category.relatedquestion}"
-                                                                checked data-sectionredirection="${category.optionredirect}">
+                                                            checked="${category.checkedMe}" data-sectionredirection="${category.optionredirect}">
                                                             <span class="checkmark"></span>
                                                         </label>
                                                     </div>
@@ -208,7 +207,7 @@
                                                                     data-sly-test="${category.incomequesin}">
                                                                     <label class="custom-radio">${category.incomequesin}
                                                                         <input class="radio-btn" type="radio"
-                                                                            name="annuallyEarn" data-sectionredirection="${category.subquestionredirect}" checked>
+                                                                            name="annuallyEarn" data-sectionredirection="${category.subquestionredirect}" checked="${category.checkedMe}">
                                                                         <span class="checkmark"></span>
                                                                     </label>
                                                                 </div>
@@ -300,7 +299,7 @@
                                             <div class="tab-container" data-sly-test="${popup7.gndrnmtext}">
                                                 <p class="tab-tittle">${popup7.gndrnmtext}</p>
                                                 <div class="tab-content option2">
-                                                    <div class="tab custom-tab" id="maleCustomTab">
+                                                    <div class="tab custom-tab active" id="maleCustomTab">
                                                         <img class="img-gray"
                                                             src="/content/dam/ifliwebsite/icons/male-grey.svg"
                                                             alt="male">
@@ -309,7 +308,7 @@
                                                             alt="male">
                                                         <p class="gender-text">Male</p>
                                                     </div>
-                                                    <div class="tab custom-tab active" id="femaleCustomTab">
+                                                    <div class="tab custom-tab" id="femaleCustomTab">
                                                         <img class="img-gray"
                                                             src="/content/dam/ifliwebsite/icons/female-gery.svg"
                                                             alt="female">

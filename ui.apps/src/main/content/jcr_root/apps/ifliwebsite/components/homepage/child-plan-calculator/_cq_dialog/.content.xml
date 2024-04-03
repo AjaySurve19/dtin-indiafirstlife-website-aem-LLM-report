@@ -243,6 +243,13 @@
                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                         fieldLabel="Become in a future name checkbox"
                                                                                         name="./checkboxNm"/>
+                                                                                    <checkForChecked
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                        name="./checkForChecked"
+                                                                                        text="Select for Radio Check"
+                                                                                        uncheckedValue="false"
+                                                                                        value="true"/>
                                                                                 </items>
                                                                             </columns>
                                                                         </items>
@@ -532,6 +539,13 @@
                                                                                         fieldLabel="Enter Redirection for Option"
                                                                                         name="./optionredirect"
                                                                                         rootPath="/content/ifliwebsite/"/>
+                                                                                    <checkForCheckedM
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                        name="./checkedMe"
+                                                                                        text="Select for Radio Check"
+                                                                                        uncheckedValue="false"
+                                                                                        value="true"/>
                                                                                 </items>
                                                                             </columns>
                                                                         </items>

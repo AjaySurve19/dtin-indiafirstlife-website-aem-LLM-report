@@ -610,6 +610,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         })
      });
+
 });
 
 /* DOB calender Initialization */
@@ -742,6 +743,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector('body').style.overflow = 'unset';
                     popup.querySelectorAll(".child-plan-form").forEach((forms) => {
                         forms.reset();
+                        $(forms).find('input').next('.cross-icon').css('display','none');
+                        dobCalenderInitialization();
                     })
                 }
             });
@@ -756,4 +759,5 @@ function formatAndValidateAmountInput(input) {
     }
     input.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
  }
+
 
