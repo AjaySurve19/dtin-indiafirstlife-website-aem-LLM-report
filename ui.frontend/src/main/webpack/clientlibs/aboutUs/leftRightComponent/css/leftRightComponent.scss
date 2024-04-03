@@ -85,6 +85,19 @@
       .cmp-container {
         display: unset;
         padding: 0;
+        .custom-image-with-picture {
+
+          img {
+            width: 628px;
+            height: 272px;
+
+            @include mobile {
+              width: 100%;
+              height: 100%;
+            }
+          }
+
+        }
 
         .big_title {
           .cmp-text {
@@ -364,6 +377,7 @@
 
       .left_container {
         flex-basis: 40%;
+        
 
         .heading_text {
           max-width: 411px;
