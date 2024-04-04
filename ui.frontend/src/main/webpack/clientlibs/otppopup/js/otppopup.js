@@ -47,14 +47,14 @@ function closeOtpPopup() {
   }*/
   document.querySelector(".thnku-popup .close-pop").addEventListener('click', function (event) {
     //clearOtpPopup();
-    if (otpPopup.style.display = "block") { 
-      otpPopup.style.display = 'none';
-    }
-    if (document.querySelector(".otppopup .thnku-popup").style.display == "block") {
+    // if (otpPopup.style.display == "block") { 
+    //   otpPopup.style.display = 'none';
+    // }
+    if (document.querySelector(".otppopup .thnku-popup").style.display == "flex") {
       document.querySelector(".otppopup .thnku-popup").style.display = 'none';
     }
     document.body.style.overflow = 'auto';
-    clearDownloadSurrenderForm();
+    //clearDownloadSurrenderForm();
   })
 
   document.addEventListener('click', function (event) {

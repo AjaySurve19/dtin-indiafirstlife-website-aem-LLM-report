@@ -120,7 +120,7 @@ function nameValidation(event) {
         }
     } else {
         $(currentElement).find(".error-txt").addClass("d-block");
-        $(currentElement).find(".error-txt").text("Please enter valid name");
+        $(currentElement).find(".error-txt").text("Please enter name");
         fvc.querySelector("input").classList.add("error-active");
         fvc.classList.remove("valid");
     }
@@ -665,7 +665,7 @@ function onlynumeric(event) {
         }
     } else {
         // Display error message if input is empty and mark input as invalid
-        $(currentElement).find(".error-txt").addClass("d-block").text("Please enter a valid amount");
+        $(currentElement).find(".error-txt").addClass("d-block").text("Please enter a amount");
         fvc.querySelector("input").classList.add("error-active");
         fvc.classList.remove("valid");
     }
@@ -696,7 +696,7 @@ function emailaddressValidation(event) {
         }
     } else {
         $(currentElement).find(".error-txt").addClass("d-block");
-        $(currentElement).find(".error-txt").text("Please enter valid e-mail id");
+        $(currentElement).find(".error-txt").text("Please enter e-mail id");
         event.currentTarget.classList.add("error-active");
         fvc.classList.remove("valid");
     }
