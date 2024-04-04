@@ -665,7 +665,7 @@ function onlynumeric(event) {
         }
     } else {
         // Display error message if input is empty and mark input as invalid
-        $(currentElement).find(".error-txt").addClass("d-block").text("Please enter a valid amount");
+        $(currentElement).find(".error-txt").addClass("d-block").text("Please enter a amount");
         fvc.querySelector("input").classList.add("error-active");
         fvc.classList.remove("valid");
     }

@@ -249,7 +249,7 @@
                                                                                         name="./checkForChecked"
                                                                                         text="Select for Radio Check"
                                                                                         uncheckedValue="false"
-                                                                                        value="true"/>
+                                                                                        value="{Boolean}true"/>
                                                                                 </items>
                                                                             </columns>
                                                                         </items>
@@ -545,7 +545,7 @@
                                                                                         name="./checkedMe"
                                                                                         text="Select for Radio Check"
                                                                                         uncheckedValue="false"
-                                                                                        value="true"/>
+                                                                                        value="{Boolean}true"/>
                                                                                 </items>
                                                                             </columns>
                                                                         </items>

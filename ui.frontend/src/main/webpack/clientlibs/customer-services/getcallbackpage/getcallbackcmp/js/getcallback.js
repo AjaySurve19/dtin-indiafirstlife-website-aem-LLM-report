@@ -418,7 +418,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // Event listener for date selection
-  datePicker.on('selectDate', function (date, data) {
+  datePicker.on('selectDate', function (date) {
     var formattedDate = formatDate(date); // Custom function to format date as "dd/mm/yyyy"
     inputField.value = formattedDate;
     datePicker.hide();
