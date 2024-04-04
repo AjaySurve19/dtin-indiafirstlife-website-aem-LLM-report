@@ -115,7 +115,7 @@ chidPlanSections.forEach((section) => {
                             e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                         }
                     }
-
+                
                 } else {
 
                     var nextadataid = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
@@ -219,7 +219,7 @@ chidPlanSections.forEach((section) => {
                     }
 
                 }
-                if (popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display == "block") {
+                if (popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display=="block") {
                     let objString = JSON.stringify(cookieObj);
 
                     localStorage.setItem('cookieObj', objString);
@@ -596,15 +596,15 @@ function handleYesNoTabSection() {
 
 // Initialize functions on DOMContentLoaded
 document.addEventListener("DOMContentLoaded", () => {
-
+    
     handleInputCloseButtons();
     handleGenderTabClicks();
     handleYesNoTabSection();
     dobCalenderInitialization();
     document.querySelectorAll('.child-plan-input[data-key="numericValidation"]').forEach((amountin) => {
-
+     
         amountin.addEventListener('input', function (event) {
-            if (event.currentTarget != null) {
+            if (event.currentTarget != null) { 
                 formatAndValidateAmountInput(event.currentTarget);
             }
 
@@ -752,91 +752,8 @@ function dobCalenderInitialization() {
               datePicker.hide();
             });
         });
-
-        // Event listener for date selection
-        datePicker.on('selectDate', function (date, data) {
-            var formattedDate = formatDate(date);
-            inputField.value = formattedDate;
-            // hideError(); // Hide error message when a valid date is selected
-            datePicker.hide();
-        });
-    });
-
-    inputFields.forEach(function (inputField) {
-        inputField.addEventListener('keydown', function (event) {
-            // Allow only digits and certain special keys (e.g., arrow keys, backspace, delete)
-            if (!/^\d$/.test(event.key) && !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Backspace', 'Delete', 'Tab'].includes(event.key)) {
-                event.preventDefault();
-            } else if ((inputField.value.length === 2 || inputField.value.length === 5) && !['Backspace', 'Delete'].includes(event.key)) {
-                event.preventDefault(); // Prevent typing more than 2 digits for day and month
-            } else if (inputField.value.length >= 10 && !['Backspace', 'Delete'].includes(event.key)) {
-                event.preventDefault(); // Prevent typing more than 4 digits for year
-            }
-        });
-    });
-});
-
-function airDatePickerFn(element) {
-    var airDatepicker = new AirDatepicker(element, {
-        container: '#scroll-container',
-        position({ $datepicker, $target, $pointer, done }) {
-            let popper = Popper.createPopper($target, $datepicker, {
-                placement: 'bottom',
-                modifiers: [
-                    {
-                        name: 'flip',
-                        options: {
-                            padding: {
-                                top: 64
-                            }
-                        }
-                    },
-                    {
-                        name: 'offset',
-                        options: {
-                            offset: [0, 20]
-                        }
-                    },
-                    {
-                        name: 'arrow',
-                        options: {
-                            element: $pointer
-                        }
-                    }
-                ]
-            })
-            return function completeHide() {
-                popper.destroy();
-                done();
-            }
-        },
-        autoClose: true,
-        maxDate: new Date(),
-        locale: {
-            days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-            daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-            daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
-            months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-            monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-            dateFormat: 'dd/MM/yyyy',
-        },
-    });
-    airDatepicker.init();
-    return airDatepicker;
+    }
 }
-
-function formatDate(date) {
-    var day = date.getDate();
-    var month = date.getMonth() + 1;
-    var year = date.getFullYear();
-
-    // Ensure two digits for day and month
-    day = day < 10 ? '0' + day : day;
-    month = month < 10 ? '0' + month : month;
-
-    return day + '/' + month + '/' + year;
-}
-
 /* DOB calender Initialization */
 
 // by the clicking of the teaser populate the card according to the id
@@ -895,7 +812,7 @@ function formatAndValidateAmountInput(input) {
         value = value.slice(1);
     }
     input.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-}
+ }
 
 
  function airDatePickerFn(element) {
