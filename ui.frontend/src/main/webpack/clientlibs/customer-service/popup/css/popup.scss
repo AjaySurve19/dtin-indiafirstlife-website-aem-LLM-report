@@ -233,7 +233,9 @@
                             background: transparent;
 
                             &::placeholder {
-                                font-size: 15px;
+                                color: var(--Grays-Gray-500, #898587);
+                                font-weight: map-get($font-weights, regular);
+                                font-weight: map-get($font-weights, medium);
                             }
 
                         }
@@ -266,6 +268,10 @@
                             width: 100%;
 
                             
+                        }
+
+                        &.expired-time {
+                            opacity: 0.5;
                         }
                     }
 
