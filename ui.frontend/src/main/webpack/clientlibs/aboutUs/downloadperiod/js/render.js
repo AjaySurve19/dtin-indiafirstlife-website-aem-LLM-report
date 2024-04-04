@@ -117,23 +117,27 @@ export function rendercards(event, dropitem) {
 export function rendercardsHTML(card) {
     let cardsinnerHTML = '';
     let publishDate = card.date ? toChangeDateFormate(card.date) : "";
+    let investorImage = card.investorImage || card.default || '';
+    let investorName = card.name || '';
+    let cardUrl = card.url || '';
+    let cardHeading = card.heading || '';
 
-    cardsinnerHTML = '<a href="' + card.url + '" class="pdfCard_redirect">' +
+    cardsinnerHTML = '<a href="' + (cardUrl || '#') + '" class="pdfCard_redirect">' +
         '       <div class="pdfCards">' +
-        '           <div class="pdfCard_title">' +
-        '               <span>' + card.heading + '</span>' +
+        '           <div class="pdfCard_title ' + (cardHeading ? '' : 'dsp-none') + '">' +
+        '               <span>' + cardHeading + '</span>' +
         '           </div>' +
-        '           <div class="pdfCard_date">' +
-        '               <img class="avatar" src="' + card.investorImage + '" alt="img">' +
+        '           <div class="pdfCard_date ' + (publishDate ? '' : 'dsp-none') + '">' +
+        '               <img class="avatar ' + (investorImage ? '' : 'dsp-none') + '" src="' + investorImage + '" alt="img">' +
         '               <div class="pdfCard_date-info">' +
-        '                   <span class="date">' + publishDate + '</span>' +
-        '                   <span class="uname">' + card.name + '</span>' +
+        '                   <span class="date ' + (publishDate ? '' : 'dsp-none') + '">' + publishDate + '</span>' +
+        '                   <span class="uname ' + (investorName ? '' : 'dsp-none') + '">' + investorName + '</span>' +
         '               </div>' +
         '           </div>' +
         '       </div>' +
         '    </a>';
 
-    document.querySelector(".download_period-wrapper .lowerLayer_flex").innerHTML += cardsinnerHTML
+    document.querySelector(".download_period-wrapper .lowerLayer_flex").innerHTML += cardsinnerHTML;
 }
 
 /**Get Unquiue values for Dropdown */
@@ -248,4 +252,5 @@ function customSort(itemA, itemB) {
 
     return compareValues(valuesA, valuesB);
 }
+
 
