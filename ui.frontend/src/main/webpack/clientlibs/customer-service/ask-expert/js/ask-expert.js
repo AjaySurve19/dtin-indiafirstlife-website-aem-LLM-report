@@ -61,16 +61,16 @@ document.addEventListener('DOMContentLoaded', function () {
   $('.book-slot input').each(function () {
     console.log($(this).attr('placeholder'));
 
-    let bookTime = $(this).attr('placeholder')
+    let bookTime = $(this).attr('placeholder');
 
-    if (isEventWithinTimeRange(bookTime)) {
+    if (addClassToTimeSlots(bookTime)) {
+      console.log(`${bookTime} has expired.`);
       $(this).addClass('expired-time');
       $(this).prop('disabled', true);
-      console.log("Event is not currently ongoing or within the specified time range.");
     } else {
+      console.log(`${bookTime} is within the current hour.`);
       $(this).removeClass('expired-time');
       $(this).prop('disabled', false);
-      console.log("Event is not currently ongoing or within the specified time range.");
     }
   })
 
@@ -377,22 +377,28 @@ function formatDate(date) {
   return day + '/' + month + '/' + year;
 }
 
-// Function to check if current time is within the event time range
-function isEventWithinTimeRange(eventTimeRange) {
-  // Split the event time range into start and end times
-  const [startTimeStr, endTimeStr] = eventTimeRange.split(' - ');
 
-  // Parse the start time
-  const startTime = parseTime(startTimeStr);
-
-  // Get the current time
-  const currentTime = new Date();
-
-  // Check if current time is before the start time of the event
-  return currentTime > startTime;
+function addClassToTimeSlots(timeSlots) {
+  const currentTime = new Date(); // Get the current time
+  const currentHour = currentTime.getHours(); // Get the current hour
+  
+  const [startTimeStr, endTimeStr] = timeSlots.split(' - '); // Split the time slot into start and end times
+  const startTime = parseTime(startTimeStr); // Parse the start time
+  const endTime = parseTime(endTimeStr); // Parse the end time
+  
+  // Calculate the duration of the time slot
+  const duration = endTime - startTime;
+  
+  // Calculate the remaining time within the time slot
+  const remainingTime = endTime - currentTime;
+  
+  // Check if the time slot is expired
+  const isExpired = currentHour > endTime || (currentHour === endTime && remainingTime <= duration / 2);
+  
+  return isExpired;
 }
 
-// Function to parse time strings in "h:mm A" format
+// Function to parse time strings in "h:mm AM/PM" format and return the hour
 function parseTime(timeStr) {
   const [time, period] = timeStr.split(' ');
   const [hours, minutes] = time.split(':');
@@ -402,8 +408,7 @@ function parseTime(timeStr) {
   } else if (period === 'AM' && hours24 === 12) {
     hours24 = 0; // 12 AM is 0 hours in 24-hour format
   }
-  return new Date().setHours(hours24, minutes, 0, 0); // Set the time on the current date
+  return hours24; // Return the hour
 }
-
 
 

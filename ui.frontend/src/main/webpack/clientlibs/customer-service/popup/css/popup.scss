@@ -235,7 +235,7 @@
                             &::placeholder {
                                 color: var(--Grays-Gray-500, #898587);
                                 font-weight: map-get($font-weights, regular);
-                                font-weight: map-get($font-weights, medium);
+                                // font-weight: map-get($font-weights, medium);
                             }
 
                         }
