@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
       $(this).prop('disabled', true);
       console.log("Event is not currently ongoing or within the specified time range.");
     } else {
-      $(this).addClass('expired-time');
+      $(this).removeClass('expired-time');
       $(this).prop('disabled', false);
       console.log("Event is not currently ongoing or within the specified time range.");
     }
@@ -382,21 +382,14 @@ function isEventWithinTimeRange(eventTimeRange) {
   // Split the event time range into start and end times
   const [startTimeStr, endTimeStr] = eventTimeRange.split(' - ');
 
-  // Parse the start and end times
+  // Parse the start time
   const startTime = parseTime(startTimeStr);
-  let endTime = parseTime(endTimeStr);
-
-  // Check if end time is on the next day
-  if (startTime > endTime) {
-    // Increment the end time by one day
-    endTime.setDate(endTime.getDate() + 1);
-  }
 
   // Get the current time
   const currentTime = new Date();
 
-  // Check if current time is within the event time range
-  return currentTime >= startTime && currentTime <= endTime;
+  // Check if current time is before the start time of the event
+  return currentTime > startTime;
 }
 
 // Function to parse time strings in "h:mm A" format
@@ -411,5 +404,6 @@ function parseTime(timeStr) {
   }
   return new Date().setHours(hours24, minutes, 0, 0); // Set the time on the current date
 }
+
 
 
