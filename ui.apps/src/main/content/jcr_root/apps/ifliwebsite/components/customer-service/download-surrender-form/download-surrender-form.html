@@ -34,8 +34,8 @@
             <div class="main-form-wrapper">
                 <label for="" class="policy-dob policylabel">${properties.dateofbirthLabel @ context='html'}</label>
                 <div class="calender-wrapper input_wrapper">
-                    <input class="calender-input policynm" id="cal-inp" type="text" placeholder="DD/MM/YYYY"
-                        data-validation="notEmpty" data-key="${properties.dateofbirthDatakey}">
+                    <input class="calender-input policynm" id="cal-inp-download" type="text" placeholder="DD/MM/YYYY"
+                        data-validation="dobValidation" data-key="${properties.dateofbirthDatakey}">
                     <span class="error-txt"></span>
                 </div>
             </div>

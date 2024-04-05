@@ -275,7 +275,7 @@ function clearDownloadSurrenderForm(){
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-  var inputFields = document.querySelectorAll('.cal-inp');
+  var inputFields = document.querySelectorAll('#cal-inp-download');
 
   inputFields.forEach(function (inputField) {
       var datePicker = airDatePickerFn(inputField);

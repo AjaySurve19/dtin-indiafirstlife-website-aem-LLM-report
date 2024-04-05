@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function () {
   genderSelectionEvent();
   bookTimePopupEvent();
   branchLocatorBookCallClick();
-  
+
 
   var inputField = document.getElementById('caldate');
   var datePicker = airDatePickerFn(inputField);
@@ -49,6 +49,23 @@ document.addEventListener('DOMContentLoaded', function () {
     } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 10) {
       inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
     }
+
+    $('.book-slot input').each(function () {
+      console.log($(this).attr('placeholder'));
+
+      let bookTime = $(this).attr('placeholder');
+
+      if (addClassToTimeSlots(bookTime, inputValue)) {
+        console.log(`${bookTime} has expired.`);
+        $(this).addClass('expired-time');
+        $(this).prop('disabled', true);
+      } else {
+        console.log(`${bookTime} is within the current hour.`);
+        $(this).removeClass('expired-time');
+        $(this).prop('disabled', false);
+      }
+    })
+
   });
 
   // Event listener for date selection
@@ -63,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let bookTime = $(this).attr('placeholder');
 
-    if (addClassToTimeSlots(bookTime)) {
+    if (addClassToTimeSlots(bookTime, '')) {
       console.log(`${bookTime} has expired.`);
       $(this).addClass('expired-time');
       $(this).prop('disabled', true);
@@ -73,7 +90,6 @@ document.addEventListener('DOMContentLoaded', function () {
       $(this).prop('disabled', false);
     }
   })
-
 
 });
 
@@ -378,23 +394,23 @@ function formatDate(date) {
 }
 
 
-function addClassToTimeSlots(timeSlots) {
-  const currentTime = new Date(); // Get the current time
+function addClassToTimeSlots(timeSlots, timeDate) {
+  const currentTime = timeDate ? new Date(timeDate) : new Date(); // Get the current time
   const currentHour = currentTime.getHours(); // Get the current hour
-  
+
   const [startTimeStr, endTimeStr] = timeSlots.split(' - '); // Split the time slot into start and end times
   const startTime = parseTime(startTimeStr); // Parse the start time
   const endTime = parseTime(endTimeStr); // Parse the end time
-  
+
   // Calculate the duration of the time slot
   const duration = endTime - startTime;
-  
+
   // Calculate the remaining time within the time slot
   const remainingTime = endTime - currentTime;
-  
+
   // Check if the time slot is expired
   const isExpired = currentHour > endTime || (currentHour === endTime && remainingTime <= duration / 2);
-  
+
   return isExpired;
 }
 
