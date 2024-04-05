@@ -155,7 +155,7 @@ function renderfundcardshtml(response,drop,key) {
     // innerHTML +='</div>'
     innerHTML +='</div>'
     innerHTML += '<div class="view-morebtn"> <button class="view-btn">View More</button>'
-    innerHTML += '    < button class="return-btn" > Check Returns</a > </div > '
+    // innerHTML += '    < button class="return-btn" > Check Returns</a > </div > '
     innerHTML +='</div>'
     innerHTML += '</div>'
     
@@ -347,7 +347,8 @@ function otherrelatedfundshtml(response) {
     otherinnerHTML +='</div>'
     otherinnerHTML +='</div>'
     otherinnerHTML += '<div class="view-morebtn"> <button class="view-btn">View More</button>'
-    // otherinnerHTML += '<button class="return-btn" > Check Returns</a > </div > '
+    // otherinnerHTML += '<button class="return-btn" > Check Returns</button> '
+    otherinnerHTML += '</div > '
     otherinnerHTML +='</div>'
     otherinnerHTML += '</div>'
     
