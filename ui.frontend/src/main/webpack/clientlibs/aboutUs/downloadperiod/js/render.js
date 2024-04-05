@@ -149,9 +149,6 @@ function sortRenderdropdown(currentFolderNamesArray, drop) {
     // Sort in descending order
     const sortedArray = uniqueArray.sort((a, b) => customSort(a, b));
 
-    console.log("Sorted Array: " + sortedArray);
-
-
     sortedArray.sort((a, b) => {
         const monthOrder = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
         return monthOrder.indexOf(a.charAt(0).toUpperCase() + a.slice(1)) - monthOrder.indexOf(b.charAt(0).toUpperCase() + b.slice(1));
@@ -174,43 +171,6 @@ function sortRenderdropdown(currentFolderNamesArray, drop) {
     }
 
 }
-
-/*Custom Sort For Descending  */
-// function customSort(itemA, itemB) {
-//     function extractValues(item) {
-//         const regexYearRange = /(\d{4})-(\d{4})/;
-//         const regexYear = /(\d{4})/;
-//         const regexMonthDay = /([a-zA-Z]+)-(\d{1,2})/;
-
-//         const matchYearRange = item.match(regexYearRange);
-//         const matchYear = item.match(regexYear);
-//         const matchMonthDay = item.match(regexMonthDay);
-
-//         if (matchYearRange) {
-//             return [parseInt(matchYearRange[1]), parseInt(matchYearRange[2]), 'year-range'];
-//         } else if (matchYear) {
-//             return [parseInt(matchYear[1]), parseInt(matchYear[1]), 'year'];
-//         } else if (matchMonthDay) {
-//             return [0, parseInt(matchMonthDay[2]), 'month-day'];
-//         } else {
-//             return [];
-//         }
-//     }
-
-//     function compareValues(valueA, valueB) {
-//         if (valueA[2] !== valueB[2]) {
-//             return valueA[2] === 'year' ? -1 : 1;
-//         }
-
-//         // If both are of the same type, compare their values
-//         return valueB[0] - valueA[0] || valueB[1] - valueA[1];
-//     }
-
-//     const valuesA = extractValues(itemA);
-//     const valuesB = extractValues(itemB);
-
-//     return compareValues(valuesA, valuesB);
-// }
 
 /* Custom Sort For Descending */
 function customSort(itemA, itemB) {
