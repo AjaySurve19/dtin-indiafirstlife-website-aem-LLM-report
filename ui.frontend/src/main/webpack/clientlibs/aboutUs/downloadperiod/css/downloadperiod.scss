@@ -324,6 +324,10 @@
 
     .pdfCard_redirect {
       max-width: 32.08%;
+      width: 100%;
+      display: flex;
+      height: auto;
+      align-self: stretch;
       
       @include tab{
         max-width: 30%;

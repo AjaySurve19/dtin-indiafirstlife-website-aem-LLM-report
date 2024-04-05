@@ -149,7 +149,7 @@ function sortRenderdropdown(currentFolderNamesArray, drop) {
     // Sort in descending order
     const sortedArray = uniqueArray.sort((a, b) => customSort(a, b));
 
-    console.log("Sorted Array: " + sortedArray);
+    // console.log("Sorted Array: " + sortedArray);
 
 
     sortedArray.sort((a, b) => {
@@ -162,6 +162,8 @@ function sortRenderdropdown(currentFolderNamesArray, drop) {
         const camelCase = item.replace(/-([a-z])/g, (match, group) => group.toUpperCase());
         return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
     });
+
+    // drop.querySelector(".dropdown_wrap .dropdown-content").innerHTML = '';
 
     // Render HTML For Dropdown on basis of data-dropdown-key attribute
     camelCaseArray.forEach((currentValue, index) => {
