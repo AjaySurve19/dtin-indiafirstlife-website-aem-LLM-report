@@ -1,6 +1,6 @@
 import { branchapi } from "./api"
 import { filterCard } from "./render";
-import { branchLocatorAnalyticsDropdown,branchLocatorAnalytics } from "./analytics"; 
+import { branchLocatorAnalyticsDropdown, branchLocatorAnalytics } from "./analytics";
 /**Overflow to the cards Section */
 export function toggleOverflow() {
   //---1 for scroll on desktop
@@ -40,6 +40,19 @@ export function toggleOverflow() {
 /**API Call to fetch branch data from api */
 document.addEventListener("DOMContentLoaded", function () {
   branchapi();
+
+  let selectedValues = {}; // Initialize an empty object to store values
+  $(document).on('click', '.bl-dropdown .dropdown_container ul li', function () {
+
+    if ($(this).parent().attr('id') === 'states') {
+      selectedValues.state = $(this).data('value');
+    }
+    if ($(this).parent().attr('id') === 'Cities') {
+      selectedValues.city = $(this).data('value');
+    }
+    appendStateAndCity(selectedValues);
+  });
+
 })
 
 /**City Dropdown click */
@@ -65,16 +78,18 @@ export function dropdownclick(event, citiesByState) {
       const li = document.createElement("li");
       li.value = city;
       li.textContent = city;
+      li.setAttribute("data-value", city);
       citiesDropdown.appendChild(li);
     });
-      branchLocatorAnalyticsDropdown(event.currentTarget);
-    }
-    citiesDropdown.addEventListener("click", function(ele){
-      selectedCity();
-      branchLocatorAnalyticsDropdown(ele.currentTarget);
-      branchLocatorAnalytics(ele);
+    branchLocatorAnalyticsDropdown(event.currentTarget);
+  }
+  citiesDropdown.addEventListener("click", function (ele) {
+    selectedCity();
+    branchLocatorAnalyticsDropdown(ele.currentTarget);
+    branchLocatorAnalytics(ele);
   });
-  filterCard(selectedState, '');}
+  filterCard(selectedState, '');
+}
 
 // }
 
@@ -154,5 +169,65 @@ export function initSlick() {
     if ($('.slider').hasClass('slick-initialized')) {
       $('.slider').slick('unslick');
     }
+  }
+}
+
+function appendStateAndCity(selectedValues) {
+  let stateVal = (selectedValues.state !== "" && selectedValues.state !== undefined) ? selectedValues.state.toLowerCase() : "";
+  let cityVal = (selectedValues.city !== "" && selectedValues.city !== undefined) ? selectedValues.city.toLowerCase() : "";
+
+  stateVal = stateVal.replace(' ', '-');
+  cityVal = cityVal.replace(' ', '-');
+
+  // Get the current URL
+  const url = new URL(location.href);
+
+  // Check if the pathname ends with .html
+  if (url.pathname.endsWith(".html")) {
+    // Remove the .html extension
+    const newPathname = url.pathname.replace('.html', ''); // Removes the .html extension
+
+    // Remove existing state and city from the pathname
+    const pathParts = newPathname.split('/');
+    const filteredParts = pathParts.filter(part => part !== stateVal && part !== cityVal);
+
+    // Construct the new URL by appending state and city
+    let newUrl = filteredParts.join('/') + "/" + stateVal;
+
+    // Add the city only if stateVal is not empty
+    if (cityVal !== "") {
+      newUrl += "/" + cityVal;
+    }
+
+    newUrl += ".html"; // Add back .html
+
+    // Update the URL
+    url.pathname = newUrl;
+
+    // Update the browser history
+    history.pushState({}, "", url.href);
+  } else {
+    // Remove the .html extension
+    const newPathname = url.pathname.replace('.html', ''); // Removes the .html extension
+
+    // Remove existing state and city from the pathname
+    const pathParts = newPathname.split('/');
+    const filteredParts = pathParts.filter(part => part !== stateVal && part !== cityVal);
+
+    // Construct the new URL by appending state and city
+    let newUrl = filteredParts.join('/') + "/" + stateVal;
+
+    // Add the city only if stateVal is not empty
+    if (cityVal !== "") {
+      newUrl += "/" + cityVal;
+    }
+
+    newUrl += ".html"; // Add back .html
+
+    // Update the URL
+    url.pathname = newUrl;
+
+    // Update the browser history
+    history.pushState({}, "", url.href);
   }
 }

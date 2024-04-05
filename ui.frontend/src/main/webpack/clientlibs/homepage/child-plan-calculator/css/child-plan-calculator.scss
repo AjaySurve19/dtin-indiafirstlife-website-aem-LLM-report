@@ -6,6 +6,11 @@
 .child-plan-calculator {
     display: none;
 
+    .air-datepicker-global-container {
+        min-height: 350px;
+    }
+    
+
     .child-plan-calculator-container {
         background: rgba(34, 31, 32, .839);
         height: 100%;

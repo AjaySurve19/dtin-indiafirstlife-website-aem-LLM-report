@@ -161,15 +161,15 @@ function closeBookTimePopupEvent() {
     }
 
     /* Book Time Popup outside Click close popup Start */
-    if (bookTimeSlotPopup) {
-        bookTimeSlotPopup.addEventListener('click', function (event) {
-            if (event.target === bookTimeSlotPopup) {
-                bookTimeSlotPopup.style.display = 'none';
-                document.body.style.overflow = 'auto'; // Enable scrolling
+    // if (bookTimeSlotPopup) {
+    //     bookTimeSlotPopup.addEventListener('click', function (event) {
+    //         if (event.target === bookTimeSlotPopup) {
+    //             bookTimeSlotPopup.style.display = 'none';
+    //             document.body.style.overflow = 'auto'; // Enable scrolling
 
-            }
-        });
-    }
+    //         }
+    //     });
+    // }
 }
 
 /* Close Book Time Popup */
