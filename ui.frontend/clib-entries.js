@@ -96,6 +96,9 @@ const commonComponents = {
   treasurescibanner: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-scibanner/main.ts',
   loanAgainstPolicyForm: SOURCE_ROOT + '/clientlibs/loan-against-policy/loan-against-policy-form/main.ts',
   loanAgainstPolicyData: SOURCE_ROOT + '/clientlibs/loan-against-policy/loan-against-policy-data/main.ts',
+  childplancalculator: SOURCE_ROOT + '/clientlibs/homepage/child-plan-calculator/main.ts',
+  quickpaycomponent: SOURCE_ROOT + '/clientlibs/quickpay-component/main.ts',
+  quickpayoption: SOURCE_ROOT + '/clientlibs/quickpay-option/main.ts',
 
 }
 
@@ -135,13 +138,20 @@ const customerServiceComponent = {
 }
 const blogdetailscomponent = {
   customblogbanner: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/customblogbanner/main.ts' ,
-  newsletterinfo: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/newsletter-info/main.ts'
+  newsletterinfo: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/newsletter-info/main.ts',
+  blogquote: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/blogdetailsquote/main.ts',
+
+
                                    
 }
 const trackapplication = {
   trackyourlife: SOURCE_ROOT + '/clientlibs/trackapplication/trackyourlife/main.ts',
   trackapplicationstatus: SOURCE_ROOT + '/clientlibs/trackapplication/trackapplicatonstatus/main.ts',
   uploaddocuments: SOURCE_ROOT + '/clientlibs/trackapplication/uploaddocuments/main.ts',
+  applicationprogress: SOURCE_ROOT + '/clientlibs/trackapplication/applicationprogress/main.ts',
+
+ 
+
 
  
                                    

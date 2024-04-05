@@ -1,0 +1,270 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/loan-against-policy/loan-against-policy-data/css/loan-against-policy-data.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.loan-policy-data-cont {
+  display: none;
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loant-policy-data-title {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px; /* 30.24px */
+  margin-bottom: 10px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loant-policy-data-title {
+    font-size: 1.5rem;
+    line-height: 25.92px;
+  }
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-subtitle {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 24px; /* 34.56px */
+  margin-bottom: 32px;
+}
+@media (max-width: 767px) {
+  .loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-subtitle {
+    font-size: 1rem;
+    line-height: 22px; /* 21.6px */
+  }
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .input_wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  max-width: 436px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .input_wrapper {
+    width: 100%;
+  }
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .input_wrapper .input_label {
+  width: 100%;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .input_wrapper .input-field-wrapper {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #DEDCDD;
+  background: #FFF;
+  width: 100%;
+  position: relative;
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .input_wrapper .input-field-wrapper .input-field {
+  display: contents;
+  width: 100%;
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .input_wrapper .input-field-wrapper p {
+  font-weight: 500;
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .input_wrapper .input-gray-background {
+  background-color: #F4F3F4;
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-form-data {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 24px 16px;
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+@media (max-width: 767px) {
+  .loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-form-data {
+    gap: 16px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+  }
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-form-data .loan-policy-card {
+  border-left: 1px solid #DEDCDD;
+  padding-left: 16px;
+  max-width: 416px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-form-data .loan-policy-card {
+    max-width: unset;
+    width: 47%;
+  }
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-form-data .loan-policy-card label {
+  color: #615D5F;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px; /* 22.4px */
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-form-data .loan-policy-card p {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px; /* 18.56px */
+  letter-spacing: -0.2px;
+  margin-top: 12px;
+  margin-bottom: 8px;
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-form-data .hideinUI {
+  display: none;
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .feedback-check {
+  margin: 16px 0 32px 0px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 12px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  display: none;
+}
+@media (max-width: 767px) {
+  .loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .feedback-check {
+    margin-top: 16px;
+    margin-bottom: 16px;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+  }
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .feedback-check .feeback-checkbox {
+  border-radius: 4px;
+  background: var(--Brand-Light-Blue-Light-Blue-500, #258EC9);
+  height: 24px;
+  width: 24px;
+  cursor: pointer;
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .feedback-check .feedback-text {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 13.92px;
+  letter-spacing: -0.3px;
+  width: 95%;
+}
+@media (max-width: 767px) {
+  .loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .feedback-check .feedback-text {
+    width: 85%;
+  }
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-buttons {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  margin-top: 32px;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-buttons {
+    margin-top: 24px;
+    gap: 16px;
+  }
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-buttons .cancel-buttn {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  max-width: 244px;
+  width: 100%;
+  height: 48px;
+  padding: 0px 60px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border: 0.4px solid #757172;
+  border-radius: 100px;
+  background: #FFFFFF;
+}
+@media (max-width: 767px) {
+  .loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-buttons .cancel-buttn {
+    height: 40px;
+    -ms-flex-item-align: stretch;
+        align-self: stretch;
+    padding: 0px 24px;
+  }
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-buttons .cancel-buttn span {
+  color: #1C2945;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+}
+@media (max-width: 767px) {
+  .loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-buttons .cancel-buttn span {
+    font-size: 0.875rem;
+    line-height: 16.24px;
+  }
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-buttons .get-otp-buttn {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 48px;
+  padding: 0px 60px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 100px;
+  background: #19417A;
+  max-width: 244px;
+  width: 100%;
+  border: none;
+}
+@media (max-width: 767px) {
+  .loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-buttons .get-otp-buttn {
+    -ms-flex-item-align: stretch;
+        align-self: stretch;
+    height: 40px;
+    padding: 0px 24px;
+  }
+}
+.loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-buttons .get-otp-buttn span {
+  color: #FFFFFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+}
+@media (max-width: 767px) {
+  .loan-policy-data-cont .cmp-container .loan-against-policy-data .loan-policy-data .loan-policy-data-form .loan-policy-buttons .get-otp-buttn span {
+    font-size: 0.875rem;
+    line-height: 16.24px;
+  }
+}

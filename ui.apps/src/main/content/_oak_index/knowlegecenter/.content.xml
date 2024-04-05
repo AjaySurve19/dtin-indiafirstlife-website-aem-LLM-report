@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
+    compatVersion="{Long}2" async="async"
+    queryPaths="{String}[[/content/ifliwebsite/in/en]"
+    includedPaths="{String}[[/content/ifliwebsite/in/en]"
+    jcr:primaryType="oak:QueryIndexDefinition"
+    evaluatePathRestrictions="{Boolean}true"
+    reindex="{Boolean}true"
+    reindexCount="{Long}1"
+    type="lucene">
+    <indexRules jcr:primaryType="nt:unstructured">
+      <cq:PageContent jcr:primaryType="nt:unstructured">
+        <properties jcr:primaryType="nt:unstructured">
+          <template name="cq:template" propertyIndex="{Boolean}true" jcr:primaryType="nt:unstructured"/>
+          <podcastdate name="podcastdate" ordered="{Boolean}true" jcr:primaryType="nt:unstructured"/>
+        </properties>
+      </cq:PageContent>
+    </indexRules>
+    <tika jcr:primaryType="nt:unstructured">
+        <config.xml jcr:primaryType="nt:file">
+            <jcr:content jcr:primaryType="nt:unstructured" />
+        </config.xml>
+    </tika>
+</jcr:root>
+ 

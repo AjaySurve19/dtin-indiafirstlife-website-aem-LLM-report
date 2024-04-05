@@ -1,74 +1,95 @@
-export function renderBlogsData(cardObj, searchInputVal) {
+export function renderBlogsData(cardObj, searchInputVal, identifier) {
     // Remove existing .apiData elements
 
-    $('.learnOverview__cards_section').each(function () {
-        const sectionId = $(this).attr('id');
-        const sectionWrapper = $(`#${sectionId} .cards_wrapper`);
-        sectionWrapper.removeClass('cloned');
+    const sectionWrapper = $(`[data-identifier=${identifier}] .cards_wrapper`);
 
-        // Check if the .cards_wrapper with data-id exists before proceeding
-        if (sectionWrapper.length > 0) {
-            // Check if the cloning has already been performed for this section
-            if (!sectionWrapper.hasClass('cloned')) {
-                const clonedWrapper = createClonedWrapper(sectionId).addClass('apiData');
-                sectionWrapper.addClass('modelData').addClass('dsp-none').after(clonedWrapper);
-                $('.apiData').html('').removeClass('dsp-none');
+    // Check if the .cards_wrapper with data-id exists before proceeding
+    if (sectionWrapper.length > 0) {
+        if (!sectionWrapper.hasClass('cloned')) {
+            const clonedWrapper = createClonedWrapper(sectionWrapper).addClass('apiData');
+            if (!sectionWrapper.hasClass('apiData')) {
+                sectionWrapper.addClass('dsp-none').after(clonedWrapper);
+                $(clonedWrapper).html('').removeClass('dsp-none');
 
                 // Add a class to indicate that cloning has been performed for this section
                 sectionWrapper.addClass('cloned');
-
-                // Process card objects only once per sectionWrapper
-                processCardObjects(cardObj, searchInputVal);
             }
-        } else {
-            console.log(`No .cards_wrapper element with data-id found in section ${sectionId}`);
+            $(`[data-identifier=${identifier}] .cards_wrapper.apiData`).html('');
         }
-    });
 
-    // if (!hasResults) {
-    //     $('.apiData').append('<div id="noResultsMessage">No Result Found</div>');
-    // }
+        // Get the active tag value
+        let tagValue = '';
+        $('.tagTag').each(function () {
+            if ($(this).prev().hasClass('active')) {
+                tagValue = $(this).val();
+                return false; // Exit the loop once the active tag is found
+            }
+        });
+
+        // Process card objects only once per sectionWrapper
+        processCardObjects(cardObj, searchInputVal, identifier, $(`[data-identifier=${identifier}] .apiData`), tagValue);
+    } else {
+        console.log(`No .cards_wrapper element with data-id found in section`);
+    }
 }
 
-function createClonedWrapper(sectionId) {
-    const clonedWrapper = $(`#${sectionId} .cards_wrapper`).clone();
+function createClonedWrapper(sectionWrapper) {
+    const clonedWrapper = $(sectionWrapper).clone();
     return clonedWrapper;
 }
 
-
-function processCardObjects(cardObj, searchInputVal) {
+function processCardObjects(cardObj, searchInputVal, identifier, sectionWrapper, tagValue) {
     let hasResults = false;
-    cardObj.forEach(function (cardEle) {
+    console.log(cardObj);
+
+    // Get the filtered card objects based on the identifier
+    const filteredCardObj = (identifier === 'Blogs' && cardObj.hasOwnProperty(tagValue)) ? cardObj[tagValue] : cardObj;
+
+    // Iterate through each card element in the filtered cardObj
+    filteredCardObj.forEach(function (cardEle) {
         const html = generateCardHTML(cardEle, searchInputVal);
         if (html !== "") {
-            $('.apiData').append(html);
+            $(sectionWrapper).append(html); // Append to the section wrapper
             hasResults = true;
         }
     });
 
-    if (!hasResults) {
-        $('.apiData').append('<div id="noResultsMessage">No Result Found</div>');
+    // If no results found and the message does not already exist, append "No Result Found" message to the correct section wrapper
+    if (!hasResults && $(sectionWrapper).find('#noResultsMessage').length === 0) {
+        $(sectionWrapper).append('<div id="noResultsMessage">No Result Found</div>');
     }
+
 }
 
 function generateCardHTML(data, searchInputVal) {
     const isSearchValueIncluded = includesSearchValue(data, searchInputVal);
+    let featuredImage = data.featuredImage ? data.featuredImage : '';
+    let pageUrl = data.pageurl ? data.pageurl : '';
+    let title = data.blogtitle ? data.blogtitle : data.podcasttitle ? data.podcasttitle : '';
+    let authorName = data.authorName ? data.authorName : data.poddesc ? data.poddesc : '';
+    let blogDate = data.blog_date ? data.blog_date : data.podcastdate ? data.podcastdate : '';
+    let viewcount = data.hasOwnProperty("viewcount") && data.viewcount != '' ? '• ' + data.viewcount + ' Views' : '';
+    let blogDesc = data.blog_desc ? data.blog_desc : '';
+    let podcastaudio = data.podcastaudio ? data.podcastaudio : '';
 
-    if (isSearchValueIncluded) {
+    if (isSearchValueIncluded && (featuredImage || pageUrl || title || authorName || blogDate || viewcount || blogDesc || podcastaudio)) {
         return `
-            <a class="card" href="${data.pageurl}.html">
+            <a class="card" href="${pageUrl}.html">
                 <div class="card_img-section card_video-section">
-                    <img src="${data.featuredImage}" alt="card-image" class="card-img">
+                    <img src="${featuredImage}" alt="card-image" class="card-img">
+                    <video width="411" controls class="card-video ${data.podcastaudio ? data.podcastaudio : 'dsp-none'}">
+                        <source src="${podcastaudio}" type="video/mp4">
+                    </video>
                 </div>
                 <div class="card_content-section">
-                    <span class="card_title">${data.blogtitle}</span>
+                    <span class="card_title">${title}</span>
                     <div class="card-details">
-                        <span>By ${data.authorName}</span>
-                        <span>${data.blog_date}</span>
-                        <span>${data.viewcount} Views</span>
+                        <span>By ${authorName}</span>
+                        <span>• ${blogDate}</span>
+                        <span> ${viewcount} Views</span>
                     </div>
                     <div class="card-description">
-                        <p>${data.blog_desc}</p>
+                        <p>${blogDesc}</p>
                     </div>
                 </div>
             </a>`;

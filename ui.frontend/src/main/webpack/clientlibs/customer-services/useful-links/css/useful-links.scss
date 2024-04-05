@@ -136,6 +136,7 @@
 
         @include mobile {
             display: block !important;
+            margin-top: 24px;
             margin-bottom: 32px;
         }
 
@@ -282,6 +283,7 @@
             // min-width: 416px;
             max-width: 32.7%;
             max-height: 64px;
+            cursor: pointer;
 
             @include laptop {
                 // max-width: 31.7%;
@@ -351,6 +353,9 @@
                     .cmp-image {
                         width: 40px;
                         height: 40px;
+                        .cmp-image__image{
+                            margin-top: 7px;
+                        }
                     }
                 }
             }

@@ -152,13 +152,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 acc.forEach(function (innerItem) {
                     if (innerItem !== item && innerItem.classList.contains("active")) {
                         innerItem.classList.remove("active");
-                        var panel = innerItem.nextElementSibling;
+                        var panel = innerItem.nextElementSibling.nextElementSibling;
                         panel.style.display = "none";
                     }
                 });
 
                 item.classList.toggle("active");
-                var panel = item.nextElementSibling;
+                var panel = item.nextElementSibling.nextElementSibling;
                 panel.style.display = panel.style.display === "block" ? "none" : "block";
             });
         });
@@ -189,3 +189,41 @@ document.addEventListener("DOMContentLoaded", function () {
         return window.innerWidth <= 768; // Adjust the breakpoint as needed
     }
 });
+
+
+// Function to check viewport width and execute script accordingly
+function checkViewportWidth() {
+    if (window.matchMedia("(max-width: 768px)").matches) {
+        var footercolumn = document.querySelectorAll(".footer-custom-container .cmp-container .footer-custom .footer-cust-main .footer-lv2 .row .col-sm-3");
+
+        if (footercolumn.length > 0) {
+            var lastColumn = footercolumn[footercolumn.length - 1];
+            var fhdElement = lastColumn.querySelector('.fhd');
+
+            if (fhdElement && fhdElement.textContent.trim() !== '') {
+                lastColumn.style.display = 'block';
+                lastColumn.style.display = 'flex';
+            } else {
+                lastColumn.style.display = 'none';
+                var previousSibling = lastColumn.previousElementSibling;
+                if (previousSibling) {
+                    previousSibling.style.borderBottom = 'none';
+                }
+            }
+        }
+    }
+}
+
+// Call the function initially
+checkViewportWidth();
+
+// Add event listener for resizing
+window.addEventListener('resize', checkViewportWidth);
+
+
+
+
+
+
+
+

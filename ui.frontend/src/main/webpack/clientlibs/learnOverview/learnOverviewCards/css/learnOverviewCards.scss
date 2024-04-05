@@ -11,6 +11,10 @@
   gap: 24px;
   background: #fff;
 
+  &:not(:first-child) {
+    padding-top: 40px;
+  }
+
   @include tab() {
     padding: 0 24px;
   }
@@ -115,10 +119,15 @@
         flex-direction: row-reverse;
         max-width: 100%;
         gap: 8px;
+        justify-content: space-between;
       }
 
       .card_img-section {
         width: 100%;
+        @include mobile{
+          max-width: 124px;
+    width: 100%;
+        }
         
         .card-img {
           width: 100%;
@@ -130,7 +139,6 @@
           }
   
           @include mobile() {
-            width: 124px;
             height: 88px;
           }
         }
@@ -157,6 +165,8 @@
 
         @include mobile() {
           row-gap: 8px;
+          max-width: 211px;
+          width: 100%;
         }
 
         .card-tag {

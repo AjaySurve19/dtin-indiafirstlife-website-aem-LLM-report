@@ -14,7 +14,7 @@
             <div class="otp-validation">
                 <p>${properties.enterotp}</p>
                 <div class="otp-input-wrapper input_wrapper" data-validation="otpValidation">
-                    <input type="text" class="otp-inputs" maxlength="1" id="otpfirstfield">
+                    <input type="text" id="otpfirstfield" class="otp-inputs" maxlength="1">
                     <input type="text" class="otp-inputs" maxlength="1">
                     <input type="text" class="otp-inputs" maxlength="1">
                     <input type="text" class="otp-inputs" maxlength="1">
@@ -30,6 +30,7 @@
                 <!-- <button class="verify-btn" id="verify-otp-btn">Verify OPT</button> -->
 
             </div>
+            <span class="error-txt error-pop api-error verify-otp-error margin-class"></span>
             <p class="face-issues">${properties.faceingissue}<a href="${properties.clicklink}">${properties.clickhere}</a></p>
         </div>
     </div>

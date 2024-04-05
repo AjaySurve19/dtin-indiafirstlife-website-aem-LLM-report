@@ -1,10 +1,10 @@
 
-import { slickcardsinit, viewAllBtn, checkreturns ,productslick,otherfundsSlick} from "./fundscript";
-import { fundsapiquery,fundfactsheetsapi} from "./api"
+import { slickcardsinit, viewAllBtn, checkreturns,otherfundsSlick} from "./fundscript";
+import { fundsapiquery, fundfactsheetsapi,productsapi,charttokenization} from "./api"
 
 var fundetails = null;
 /**Group by function of object on bais of particular key */
-function groupBy(array, key) {
+export function groupBy(array, key) {
     return array.reduce((result, obj) => {
         (result[obj[key]] = result[obj[key]] || []).push(obj);
         return result;
@@ -82,7 +82,7 @@ export function renderdropdown(event, dropitem,response) {
             viewAllBtn();
             checkreturns();
             slickcardsinit();
-            productslick()
+            //productslick()
             document.querySelector(".ifl-fund-performance .funddetails-cards .title p").innerHTML = currentdrop;
         }
     }
@@ -107,21 +107,40 @@ function renderfundcardshtml(response,drop,key) {
     innerHTML +='<p data-sly-test="'+response.fundname+'">'+response.fundname+'</p>'
     innerHTML +='<span data-sly-test="'+response.sfinnumber+'">(SFIN:'+response.sfinnumber+')</span>'
     innerHTML +='</div>'
-    innerHTML +='<div class="risklevel">'
-    innerHTML += '<p class="high-risk risk-factor" data-sly-test="' + response.riskcategory + '">' + response.riskcategory + '</p>'
-    if (response.highPerforming != null) { 
-        innerHTML +='<span class="perform-level" data-sly-test="'+response.highPerforming+'">'+response.highPerforming+'</span>'
+    innerHTML += '<div class="risklevel">'
+    if (response.riskcategory == "High Risk") {
+        innerHTML += '<p class="high-risk risk-factor">' + response.riskcategory + '</p>'
+    } else if (response.riskcategory == "Medium Risk") { 
+        innerHTML += '<p class="medium-risk risk-factor">' + response.riskcategory + '</p>'
+    } else if (response.riskcategory == "Low Risk") { 
+        innerHTML += '<p class="v-low risk-factor">' + response.riskcategory + '</p>'
+    } else if (response.riskcategory == "Very High Risk") { 
+        innerHTML += '<p class="very-high risk-factor">' + response.riskcategory + '</p>'
+    }else { 
+        innerHTML += '<p class="high-risk risk-factor">' + response.riskcategory + '</p>'
+    }
+    
+    if (response.highperforming != null) { 
+        innerHTML +='<span class="perform-level" data-sly-test="'+response.highperforming+'">'+response.highperforming+'</span>'
     }
     innerHTML +='</div>'
     innerHTML +='<div class="fund-data">'
     innerHTML +='<div class="limit-data active">'
     innerHTML +='<ul>'
     innerHTML +='<li data-sly-test="'+response.inceptiondate+'"><p>Inception Date</p><span>'+response.inceptiondate+'</span></li>'
-    innerHTML +='<li><p>As of Date</p><span>'+response.asOfDate+'</span></li>'
-    innerHTML +='<li data-sly-test="'+response.fundnav+'"><p>NAV</p><span>'+response.fundnav+'</span></li>'
+    innerHTML += '<li><p>As of Date</p><span>'
+    innerHTML +=response.asOfDate==null?"NA":response.asOfDate
+    innerHTML +='</span></li>'
+    innerHTML += '<li data-sly-test="' + response.fundnav + '"><p>NAV</p><span>'
+    innerHTML += response.fundnav==null?"NA":response.fundnav
+    innerHTML +='</span></li>'
     innerHTML +='<li data-sly-test="'+response.fundsize+'"><p>Fund Size</p><span>'+response.fundsize+'</span></li>'
     innerHTML +='<li data-sly-test="'+response.fundmanager+'"><p>Fund Manager</p><span>'+response.fundmanager+'</span></li>'
-    innerHTML +='<li><div><p>'+response.numberOfYearsRetur+'</p><span>'+response.returnsPercentage+'</span></div></li>'
+    innerHTML += '<li><div><p>'
+    innerHTML += response.numberOfYearsRetur==null ?"NA":response.numberOfYearsRetur
+    innerHTML +=     '</p><span>'
+    innerHTML += response.returnsPercentage==null ?"NA":response.returnsPercentage
+    innerHTML +=  '</span></div></li>'
     innerHTML +='</ul>'
     innerHTML +='</div>'
     innerHTML +='<div class="detailed-data"><div class="main-title"><h2>Returns</h2></div>'
@@ -166,8 +185,10 @@ export function individualfundDetails(carddetails,response) {
                 individualfundDetailshtml(obj)
             }
         });
-        fundfactsheetsapi((selectcardobj.fundname).replaceAll(" ","-"));
-        otherrelatedfunds(selecteddropdown,selectcardobj.productname, selectcardobj.fundname,selectedfund);
+        fundfactsheetsapi((selectcardobj.fundname).replaceAll(" ", "-"));
+        productsapi(selectcardobj.fundname);
+        otherrelatedfunds(selecteddropdown, selectcardobj.productname, selectcardobj.fundname, selectedfund);
+        charttokenization(document.querySelector(".chart-table .filters li.active").getAttribute("data-tabkey"));
     } else { 
         fundsapiquery(carddetails);
     }
@@ -176,11 +197,15 @@ export function individualfundDetails(carddetails,response) {
 /**Individual Fund Details Cards HTML */
 function individualfundDetailshtml(obj) { 
     var organecard = '';
-    organecard+='<div class="card-title"><p data-fundetails="fundname" data-fundType="'+obj.fundcategorization+'">'+obj.productuin+'</p></div>'
+    organecard+='<div class="card-title"><p data-fundetails="fundname" data-fundname="'+obj.fundname+'" data-fundcode="'+obj.fundcode+'" data-fundType="'+obj.fundcategorization+'">'+obj.fundname+'</p></div>'
     organecard+='<ul class="fund-detail-data">'
     organecard+='<li><p>Fund Name</p><span data-fundetails="fundname">'+obj.fundname+'</span></li>'
-    organecard+='<li><p>NAV</p><span data-fundetails="fundnav">'+obj.fundnav+'</span></li>'
-    organecard+='<li><p>As of Date</p><span data-fundetails="fundname">'+obj.asOfDate+'</span></li>'
+    organecard += '<li><p>NAV</p><span data-fundetails="fundnav">'
+    organecard +=obj.fundnav==null ?"NA":obj.fundnav
+    organecard +='</span></li>'
+    organecard += '<li><p>As of Date</p><span data-fundetails="fundname">'
+    organecard +=obj.asOfDate==null ?"NA":obj.asOfDate
+    organecard +='</span></li>'
     organecard+='<li><p>SFIN number</p><span data-fundetails="sfinnumber">'+obj.sfinnumber+'</span></li>'
     organecard+='<li><p>Risk Category</p><span data-fundetails="riskcategory">'+obj.riskcategory+'</span></li>'
     organecard+='<li><p>Fund Manager</p><span data-fundetails="fundmanager">'+obj.fundmanager+'</span></li>'
@@ -211,21 +236,28 @@ function otherrelatedfunds(fundsobj,productname,fundname,currentfund) {
     }
    
     document.querySelector(".ifl-fund-performance .individualcard .otherfunds .fund-cards").innerHTML = '';
-    let otherfunds=groupBy(fundsobj,'fundname')
-    
-    let otherfundsobj=[];
-    if (otherfunds[currentfund].length > 0 && otherfunds[currentfund]!=null) { 
-        otherfunds[currentfund].forEach(function (obj) {
-            if (obj.productuin != productname && obj.fundName != fundname) {
-                otherfundsobj.push(obj);
+    let otherfunds=groupBy(fundsobj,'fundcategorization')
+    otherfunds = groupBy(otherfunds[document.querySelector(".ifl-fund-performance .fund-detail-main .individualcard .orangecard p").getAttribute("data-fundType")],'fundname');
+    let otherfundsobj = [];
+    for (const key in otherfunds) {
+        if (Object.prototype.hasOwnProperty.call(otherfunds, key)) {
+            if (otherfunds[key][0].fundname!=fundname) {
+                otherfundsobj.push(otherfunds[key][0]);
             }
+        }
+      }
+    // if (otherfunds[document.querySelector(".ifl-fund-performance .fund-detail-main .individualcard .orangecard p").getAttribute("data-fundType")].length > 0 && otherfunds[document.querySelector(".ifl-fund-performance .fund-detail-main .individualcard .orangecard p").getAttribute("data-fundType")]!=null) { 
+    //     otherfunds[document.querySelector(".ifl-fund-performance .fund-detail-main .individualcard .orangecard p").getAttribute("data-fundType")].forEach(function (obj) {
+    //         if (obj.productuin != productname && obj.fundName != fundname) {
+    //             otherfundsobj.push(obj);
+    //         }
             
-        });
+    //     });
         
-    }
+    // }
     if (otherfundsobj.length > 0) {
         otherfundsobj.forEach(function (obj) { otherrelatedfundshtml(obj); })
-        document.querySelector(".ifl-fund-performance .individualcard .otherfunds .title p").innerHTML = "Other " + currentfund;
+        document.querySelector(".ifl-fund-performance .individualcard .otherfunds .title p").innerHTML = "Other " + document.querySelector(".ifl-fund-performance .fund-detail-main .individualcard .orangecard p").getAttribute("data-fundType") + " Funds";
     } else { 
         var allothers = groupBy(fundsobj,'fundcategorization');
         allothers[document.querySelector(".ifl-fund-performance .fund-detail-main .individualcard .orangecard p").getAttribute("data-fundType")].forEach(function (obj) {
@@ -238,14 +270,27 @@ function otherrelatedfunds(fundsobj,productname,fundname,currentfund) {
         }
         
     }
-    if (otherfundsobj.length > 3) { 
+    if (otherfundsobj.length >= 3) { 
         slickcardsinit();
     }
    
     viewAllBtn();
     checkreturns();
-    productslick();
-    otherfundsSlick();
+    //productslick();
+    if (window.matchMedia("(max-width: 767px)").matches) { 
+        if (document.querySelectorAll(".ifl-fund-performance .individualcard .otherfunds .fund-cards .cards").length == 1 ) {
+            document.querySelector(".ifl-fund-performance .individualcard .otherfunds .fund-cards").classList.remove("fundslick")
+        }else{
+            otherfundsSlick();
+        }
+       
+    } else {
+        if (document.querySelectorAll(".ifl-fund-performance .individualcard .otherfunds .fund-cards .cards").length <= 3) {
+            document.querySelector(".ifl-fund-performance .individualcard .otherfunds .fund-cards").classList.remove("fundslick")
+        }else{
+            otherfundsSlick();
+        }
+    }   
 }
 
 function otherrelatedfundshtml(response) { 
@@ -257,20 +302,36 @@ function otherrelatedfundshtml(response) {
     otherinnerHTML +='<span data-sly-test="'+response.sfinnumber+'">(SFIN:'+response.sfinnumber+')</span>'
     otherinnerHTML +='</div>'
     otherinnerHTML +='<div class="risklevel">'
-    otherinnerHTML += '<p class="high-risk risk-factor" data-sly-test="' + response.riskcategory + '">' + response.riskcategory + '</p>'
-    if (response.highPerforming != null) {
-        otherinnerHTML +='<span class="perform-level" data-sly-test="'+response.highPerforming+'">'+response.highPerforming+'</span>'
+    if (response.riskcategory == "High Risk") {
+        otherinnerHTML += '<p class="high-risk risk-factor">' + response.riskcategory + '</p>'
+    } else if (response.riskcategory == "Medium Risk") { 
+        otherinnerHTML += '<p class="medium-risk risk-factor">' + response.riskcategory + '</p>'
+    } else if (response.riskcategory == "Low Risk") { 
+        otherinnerHTML += '<p class="v-low risk-factor">' + response.riskcategory + '</p>'
+    } else if (response.riskcategory == "Very High Risk") { 
+        otherinnerHTML += '<p class="very-high risk-factor">' + response.riskcategory + '</p>'
+    }else { 
+        otherinnerHTML += '<p class="high-risk risk-factor">' + response.riskcategory + '</p>'
+    }
+    if (response.highperforming != null) {
+        otherinnerHTML +='<span class="perform-level" data-sly-test="'+response.highperforming+'">'+response.highperforming+'</span>'
     }
     otherinnerHTML +='</div>'
     otherinnerHTML +='<div class="fund-data">'
     otherinnerHTML +='<div class="limit-data active">'
     otherinnerHTML +='<ul>'
     otherinnerHTML +='<li data-sly-test="'+response.inceptiondate+'"><p>Inception Date</p><span>'+response.inceptiondate+'</span></li>'
-    otherinnerHTML +='<li><p>As of Date</p><span>'+response.asOfDate+'</span></li>'
-    otherinnerHTML +='<li data-sly-test="'+response.fundnav+'"><p>NAV</p><span>'+response.fundnav+'</span></li>'
+    otherinnerHTML += '<li><p>As of Date</p><span>'
+    otherinnerHTML +=  response.asOfDate==null ?"NA":response.asOfDate 
+    otherinnerHTML += '</span></li>'
+    otherinnerHTML += '<li data-sly-test="' + response.fundnav + '"><p>NAV</p><span>'
+    otherinnerHTML += response.fundnav==null ?"NA":response.fundnav 
+    otherinnerHTML +='</span></li>'
     otherinnerHTML +='<li data-sly-test="'+response.fundsize+'"><p>Fund Size</p><span>'+response.fundsize+'</span></li>'
     otherinnerHTML +='<li data-sly-test="'+response.fundmanager+'"><p>Fund Manager</p><span>'+response.fundmanager+'</span></li>'
-    otherinnerHTML +='<li><div><p>'+response.numberOfYearsRetur+' Returns</p><span>'+response.returnsPercentage+'</span></div></li>'
+    otherinnerHTML += '<li><div><p>' + response.numberOfYearsRetur + ' Returns</p><span>'
+    otherinnerHTML += response.returnsPercentage==null ?"NA":response.returnsPercentage 
+    otherinnerHTML +='</span></div></li>'
     otherinnerHTML +='</ul>'
     otherinnerHTML +='</div>'
     otherinnerHTML +='<div class="detailed-data"><div class="main-title"><h2>Returns</h2></div>'

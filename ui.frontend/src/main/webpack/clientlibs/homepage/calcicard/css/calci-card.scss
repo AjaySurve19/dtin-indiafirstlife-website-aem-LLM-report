@@ -127,7 +127,8 @@
                 }
 
                 .slick-track {
-                    display: flex;
+                    // display: flex;
+                    display: inline-flex;
                     // padding: 32px 0 0 0;
 
                     @include mobile {
@@ -396,4 +397,5 @@
             }
         }
     }
+    
 }

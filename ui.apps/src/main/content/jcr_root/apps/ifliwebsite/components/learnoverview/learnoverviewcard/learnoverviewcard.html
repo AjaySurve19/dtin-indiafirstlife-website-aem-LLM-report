@@ -1,7 +1,7 @@
 <sly data-sly-list.item="${resource.children}">
     <sly data-sly-test="${item.name=='learnOverviewCardMultifield'}">
         <sly data-sly-list.itemList="${item.children}">
-            <div class="learnOverview__cards_section box-container"  id="${itemList.wrapperID}">
+            <div class="learnOverview__cards_section box-container"  id="${itemList.wrapperID}" data-basepagepath="${itemList.basepagepathCard}" data-identifier="${itemList.identifierCard}" data-count="${itemList.countCard}">
                 <div class="heading_wrapper">
                     <div class="learnOverview__cards_title">
                         <h2>${itemList.titleCard}</h2>
@@ -59,8 +59,7 @@
                 <div class="mobile-viewAll-section">
                     <a data-sly-attribute.href="${itemList.viewallLinkCard ? itemList.viewallLinkCard : ''}">
                         <div class="viewAll-btn">
-                            <span class="viewAll-btn_text">${itemList.viewallTxt ? itemList.viewallTxt : 'View
-                                All'}</span>
+                            <span class="viewAll-btn_text">${itemList.viewallTxt}</span>
                             <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="arrow-right-circle">
                         </div>
                     </a>

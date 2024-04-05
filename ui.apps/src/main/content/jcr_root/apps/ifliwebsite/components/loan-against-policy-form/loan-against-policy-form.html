@@ -13,7 +13,7 @@
                         <div class="input_wrapper">
                             <label class="input_label" for="input-policy-numb">${properties.policynumb}</label>
                             <div class="input-field-wrapper"> 
-                                <input id="input-policy-numb" type="text" class=" input-field policynm" data-validation="policyNumber" placeholder="${properties.placeholdpolicyno}"  >
+                                <input id="input-policy-numb" type="text" class=" input-field policynm" maxlength="8" data-validation="policyNumber" placeholder="${properties.placeholdpolicyno}"  >
                                 <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place cross-icon">
                                 <span class="error-txt d-block"></span>
                             </div>
@@ -30,6 +30,8 @@
                         </div>
                     </div>
                     <button class="login-buttn"><Span>${properties.loginbtn}</Span></button>
+
+                    <span class="error-txt getpolicydetails-error "></span>
                 </div>
             </div>
         </div>

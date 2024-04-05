@@ -4,12 +4,12 @@ import { toUpdateOtpPopup } from './render'
 
 var otp_access_token;
 
-
+/**OTP Token api */
 export function callOtpTokenApi() {
     return new Promise(function (resolve, reject) {
-        let apiUrl = apiConfig.otpTokenApi;
-        var data = "grant_type=client_credentials";
-
+        let apiUrl = apiConfig.tokenbasedapi;
+        let data = new FormData();
+        data.append("siteidentifier", "api_darapi_tokengenerate");
         var xhr = new XMLHttpRequest();
 
         xhr.addEventListener("readystatechange", function () { 
@@ -32,8 +32,8 @@ export function callOtpTokenApi() {
         });
 
         xhr.open("POST", apiUrl);
-        xhr.setRequestHeader("Authorization", "Basic MGM2ZGZlN2UwNjBiNDcxNWFkYzQxZjYyNGJiOWNjODE6WmpabU5UTTJaVFF0TXpNMU55MDBZelEzTFRnelpqUXRPR1l5TnprelltTmhZbVJt");
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        //xhr.setRequestHeader("Authorization", "Basic MGM2ZGZlN2UwNjBiNDcxNWFkYzQxZjYyNGJiOWNjODE6WmpabU5UTTJaVFF0TXpNMU55MDBZelEzTFRnelpqUXRPR1l5TnprelltTmhZbVJt");
+        //xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
 
         xhr.send(data);
     });
@@ -70,7 +70,7 @@ function callGenerateOtpApi(otp_access_token) {
             });
     });
 }
-
+/**Token  Genrate to validate otp*/
 export function callValidateOtpApi(){
     return new Promise(function (resolve, reject) {
         var requestData = toGenerateValidateOtpRequest();

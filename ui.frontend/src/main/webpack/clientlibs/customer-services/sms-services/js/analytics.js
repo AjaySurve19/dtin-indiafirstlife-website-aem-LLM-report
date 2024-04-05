@@ -9,8 +9,14 @@ try{
                 var tabTitle = e.currentTarget.innerText.trim();
                 var ctaTitle = e.currentTarget.closest(".sms-services-container").querySelector(".sms-services-container .cmp-text").innerText.trim();
                 var componentName = "sms services tabs";
+                if(e.currentTarget.closest(".investment-tab-container")){
+                    componentName = "investment tabs";
+                    ctaTitle="";
+                }
                 var productId='';
-                tabInteraction(tabTitle,ctaTitle,componentName,productId);
+                if(!e.currentTarget.closest(".tab-analytics-fix")){
+                    tabInteraction(tabTitle,ctaTitle,componentName,productId);
+                }
         });
     });
 } catch(error){

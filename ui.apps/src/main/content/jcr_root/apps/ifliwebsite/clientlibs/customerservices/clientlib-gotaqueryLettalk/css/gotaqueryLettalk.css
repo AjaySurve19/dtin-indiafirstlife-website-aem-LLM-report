@@ -1,0 +1,226 @@
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/customer-services/got-a-query-Let-talk/css/got-a-query-Let-talk.scss ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.got-a-query-container > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 32px;
+}
+.got-a-query-container > .cmp-container .got-a-query-text {
+  width: 100%;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+}
+@media (max-width: 767px) {
+  .got-a-query-container > .cmp-container .got-a-query-text {
+    font-size: 1.25rem;
+    line-height: 21.6px;
+  }
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container {
+  width: 100%;
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 23px;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+}
+@media (max-width: 1024px) {
+  .got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section {
+    gap: 16px;
+  }
+}
+@media (max-width: 767px) {
+  .got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+    gap: 24px;
+    -ms-flex-wrap: initial;
+        flex-wrap: initial;
+  }
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 32.11%;
+  max-width: 411px;
+  max-height: 24pc;
+  padding: 24px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+  border-radius: 16px;
+  border: 1px solid #B3B0B1;
+  background: #ffffff;
+  overflow: hidden;
+  word-wrap: break-word;
+}
+@media (max-width: 1400px) {
+  .got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards {
+    width: 31.11%;
+    max-width: 411px;
+  }
+}
+@media (max-width: 1024px) {
+  .got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards {
+    width: 31.8%;
+  }
+}
+@media (max-width: 767px) {
+  .got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards {
+    width: 100%;
+    max-width: inherit;
+    max-height: initial;
+    padding: 16px;
+  }
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items .gotaquery-img {
+  width: 100%;
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items .gotaquery-img img {
+  width: 40px;
+  height: 40px;
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items .gotaquery-tittle {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items .gotaquery-tittle .gotaquery-heading {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.48px;
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items .gotaquery-tittle .gotaquery-pra {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items-sec {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 8px;
+  padding: 8px 0px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  border-radius: 16px;
+  background: var(--flowkit-white, #FFF);
+}
+@media (max-width: 767px) {
+  .got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items-sec {
+    padding: 0;
+    gap: 4px;
+  }
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items-sec .gotaquery-text {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+}
+@media (max-width: 767px) {
+  .got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items-sec .gotaquery-text {
+    font-weight: 500;
+  }
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items-sec .gotaquery-text p {
+  display: inline;
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items-sec .gotaquery-text p span {
+  color: #19417A;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 116%;
+  -webkit-text-decoration-line: underline;
+          text-decoration-line: underline;
+}
+@media (max-width: 767px) {
+  .got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items-sec .gotaquery-text p span {
+    display: none;
+  }
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items-sec .gotaquery-name {
+  color: #00427E;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  letter-spacing: -0.2px;
+}
+@media (max-width: 1024px) {
+  .got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items-sec .gotaquery-name {
+    width: 100%;
+  }
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items-sec .underline {
+  -webkit-text-decoration-line: underline;
+          text-decoration-line: underline;
+}

@@ -1,0 +1,326 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/aboutUs/careersCards/css/careersCards.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+*::after,
+*::before {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+html,
+body,
+div,
+span,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+abbr,
+address,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+samp,
+small,
+strong,
+sub,
+sup,
+var,
+b,
+i,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  background: transparent;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+body {
+  font-family: "Gotham Pro", sans-serif;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+input {
+  outline: 0;
+  border: 0;
+}
+
+body,
+html,
+button,
+input {
+  line-height: normal;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+html {
+  font-size: 1rem;
+}
+
+.company-values-container .comp-head-text .cmp-text p {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 46.4px; /* 116% */
+}
+@media (max-width: 767px) {
+  .company-values-container .comp-head-text .cmp-text p {
+    font-size: 1.5rem;
+    line-height: 25.92px;
+  }
+}
+.company-values-container .career-cards-container {
+  margin-top: 32px;
+  margin-bottom: 64px;
+}
+@media (max-width: 767px) {
+  .company-values-container .career-cards-container {
+    margin-top: 16px;
+    margin-bottom: 32px;
+  }
+}
+.company-values-container .career-cards-container .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  row-gap: 32px;
+}
+@media (max-width: 767px) {
+  .company-values-container .career-cards-container .cmp-container {
+    row-gap: 16px;
+  }
+}
+.company-values-container .career-cards-container .cmp-container .teaser {
+  max-width: 624px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .company-values-container .career-cards-container .cmp-container .teaser {
+    max-width: unset;
+    width: 100%;
+  }
+}
+.company-values-container .career-cards-container .cmp-container .teaser .cmp-teaser {
+  border-radius: 12px;
+  background: #F1F3FC;
+  padding: 24px;
+}
+.company-values-container .career-cards-container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  color: #19417A;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 25.92px;
+  margin-bottom: 12px;
+}
+.company-values-container .career-cards-container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+  color: #4D4B4C;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.company-values-container .career-cards-container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description ul, .company-values-container .career-cards-container .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description li {
+  list-style-type: disc !important;
+  margin-left: 12px;
+}
+.company-values-container .career-cards-with-image-cont .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 61px;
+}
+@media (max-width: 1024px) {
+  .company-values-container .career-cards-with-image-cont .cmp-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 16px;
+  }
+}
+@media (max-width: 767px) {
+  .company-values-container .career-cards-with-image-cont .cmp-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 16px;
+  }
+}
+.company-values-container .career-cards-with-image-cont .cmp-container .career-image-cont .cmp-image__image {
+  width: unset;
+}
+@media (max-width: 767px) {
+  .company-values-container .career-cards-with-image-cont .cmp-container .career-image-cont .cmp-image__image {
+    width: 100%;
+    height: -webkit-fit-content;
+    height: -moz-fit-content;
+    height: fit-content;
+  }
+}
+.company-values-container .career-cards-with-image-cont .cmp-container .career-cards-cont {
+  margin-top: 32px;
+  margin-bottom: 64px;
+}
+@media (max-width: 767px) {
+  .company-values-container .career-cards-with-image-cont .cmp-container .career-cards-cont {
+    margin-top: 16px;
+    margin-bottom: 32px;
+  }
+}
+.company-values-container .career-cards-with-image-cont .cmp-container .career-cards-cont .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  row-gap: 32px;
+}
+@media (max-width: 767px) {
+  .company-values-container .career-cards-with-image-cont .cmp-container .career-cards-cont .cmp-container {
+    row-gap: 16px;
+  }
+}
+.company-values-container .career-cards-with-image-cont .cmp-container .career-cards-cont .cmp-container .teaser {
+  max-width: 624px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .company-values-container .career-cards-with-image-cont .cmp-container .career-cards-cont .cmp-container .teaser {
+    max-width: unset;
+    width: 100%;
+  }
+}
+.company-values-container .career-cards-with-image-cont .cmp-container .career-cards-cont .cmp-container .teaser .cmp-teaser {
+  border-radius: 12px;
+  background: #F1F3FC;
+  padding: 24px;
+}
+.company-values-container .career-cards-with-image-cont .cmp-container .career-cards-cont .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  color: #19417A;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 25.92px;
+  margin-bottom: 12px;
+}
+.company-values-container .career-cards-with-image-cont .cmp-container .career-cards-cont .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+  color: #4D4B4C;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.company-values-container .career-cards-with-image-cont .cmp-container .career-cards-cont .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description ul, .company-values-container .career-cards-with-image-cont .cmp-container .career-cards-cont .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description li {
+  list-style-type: disc !important;
+  margin-left: 12px;
+}
+.company-values-container .conclusion-para {
+  border-radius: 16px;
+  background: #F1F3FC;
+  padding: 32px 24px;
+}
+@media (max-width: 767px) {
+  .company-values-container .conclusion-para {
+    padding: 16px;
+  }
+}
+.company-values-container .conclusion-para .cmp-text p {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px; /* 18.56px */
+  letter-spacing: -0.2px;
+}
+@media (max-width: 767px) {
+  .company-values-container .conclusion-para .cmp-text p {
+    font-size: 0.875rem;
+    line-height: 16.24px;
+    letter-spacing: -0.2px;
+  }
+}

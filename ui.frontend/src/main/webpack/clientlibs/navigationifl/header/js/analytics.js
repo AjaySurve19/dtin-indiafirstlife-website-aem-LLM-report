@@ -19,7 +19,11 @@ try {
     var askExpertClick = document.querySelector(".sub_header_container .ask-expert-section");
     var subNavigation = document.querySelectorAll(".sub_header_container .sub_header_wrapper .navigation ul li");
     var languageOptions = document.querySelectorAll(".top_header_wrapper .menu_sec .lang_dropdown");
-    var loginOptions = document.querySelectorAll(".top_header_wrapper .menu_sec .login_dropdown");
+    var loginOptions = document.querySelectorAll("header .menu_sec .login_dropdown a");
+    var headerNavLinks = document.querySelectorAll("header .hover-show-content .navbar-link-section a");
+    var headerNavLinksMob = document.querySelectorAll("header .mobile_menu-main-screen .menu-main_redirection-plans .menu-main_plans a");
+    var hamLinks = document.querySelectorAll(".desktopHumburger .deskHumbMenu .deskHumbList a");
+    var hamLinksMob = document.querySelectorAll(".menu-main_more-wrapper .more-wrapper_list-div.mobile_menu_submenu-evt .menu-main_plans a");
 
     if (logoImage) {
         logoImage.addEventListener('click', function () {
@@ -112,8 +116,74 @@ try {
     if (loginOptions.length > 0) {
         loginOptions.forEach(function (element) {
             element.addEventListener('click', function (event) {
-                var selectedDropdown = event.target.closest('li').getAttribute('data-value');
-                loginlogoutSelect(selectedDropdown,"header","");
+                var ctaText = event.currentTarget.innerText.trim();
+                var productId = '';
+                // loginlogoutSelect(selectedDropdown,"header","");
+                headerctaClick(ctaText, "Header", productId);
+            });
+        });
+    }
+
+    if (headerNavLinks.length > 0) {
+        headerNavLinks.forEach(function (element) {
+            element.addEventListener('click', function (event) {
+                var leveltwoMenu = event.currentTarget.innerText.trim();
+                var leveloneMenu = '';
+                if(event.currentTarget.closest(".hover-show-content")){
+                    leveloneMenu = document.querySelector(`#${event.currentTarget.closest(".hover-show-content").getAttribute("id").split("-")[0]}`)
+                }
+                var productId = '';
+                menuInteraction(leveloneMenu,leveltwoMenu, 'header' ,productId);
+            });
+        });
+    }
+
+    if (headerNavLinksMob.length > 0) {
+        headerNavLinksMob.forEach(function (element) {
+            element.addEventListener('click', function (event) {
+                var leveltwoMenu = event.currentTarget.innerText.trim();
+                var leveloneMenu = '';
+                if(event.currentTarget.closest(".menu-main_redirection-plans")){
+                    leveloneMenu = event.currentTarget.closest(".menu-main_redirection-plans").querySelector(".main-mobile_heading_evt").innerText.trim();
+                }
+                var productId = '';
+                menuInteraction(leveloneMenu,leveltwoMenu, 'header' ,productId);
+            });
+        });
+    }
+
+    if (hamLinks.length > 0) {
+        hamLinks.forEach(function (element) {
+            element.addEventListener('click', function (event) {
+                var leveltwoMenu = '';
+                var leveloneMenu = '';
+                if(event.currentTarget.closest(".deskhumb-drop-suboption-div")){
+                    leveltwoMenu = event.currentTarget.innerText.trim();
+                    leveloneMenu = event.currentTarget.closest(".deskhum-drop-option").querySelector(".submenu-list-inner").innerText.trim();
+                }
+                else{
+                    leveloneMenu = event.currentTarget.innerText.trim();
+                }
+                var productId = '';
+                menuInteraction(leveloneMenu,leveltwoMenu, 'hamburger' ,productId);
+            });
+        });
+    }
+
+    if (hamLinksMob.length > 0) {
+        hamLinksMob.forEach(function (element) {
+            element.addEventListener('click', function (event) {
+                var leveltwoMenu = '';
+                var leveloneMenu = '';
+                if(event.currentTarget.closest(".more-submenu_list")){
+                    leveltwoMenu = event.currentTarget.innerText.trim();
+                    leveloneMenu = event.currentTarget.closest(".more-submenu_list").previousElementSibling.innerText.trim();
+                }
+                else{
+                    leveloneMenu = event.currentTarget.innerText.trim();
+                }
+                var productId = '';
+                menuInteraction(leveloneMenu,leveltwoMenu, 'hamburger' ,productId);
             });
         });
     }

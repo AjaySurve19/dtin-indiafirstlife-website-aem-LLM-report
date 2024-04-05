@@ -1,0 +1,192 @@
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/customer-services/getcallbackpage/popupthankyou/css/popupthankyou.scss ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.popup-thankyou {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 16;
+}
+.popup-thankyou .popup-thankyou-section {
+  top: 25%;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: fixed;
+  z-index: 6;
+}
+@media (max-width: 767px) {
+  .popup-thankyou .popup-thankyou-section {
+    width: 100%;
+    height: 168px;
+    top: 70%;
+  }
+}
+.popup-thankyou .popup-thankyou-section .stroke-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  margin-top: 24px;
+}
+.popup-thankyou .popup-thankyou-section .stroke-wrapper .mob-stroke {
+  width: 24px;
+  height: 0px;
+  stroke-width: 4px;
+  stroke: #B3B0B1;
+}
+.popup-thankyou .popup-thankyou-section .popup-wrapper {
+  width: 500px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--Flowkit-White, #FFF);
+  border: 1px solid black;
+  z-index: 2;
+  margin: 0 auto;
+}
+@media (max-width: 767px) {
+  .popup-thankyou .popup-thankyou-section .popup-wrapper {
+    width: 100%;
+    border-radius: 24px 24px 0px 0px;
+    padding: 0px 0px 32px 0px;
+  }
+}
+@media (max-width: 767px) {
+  .popup-thankyou .popup-thankyou-section .popup-wrapper .mob-img-wrapper .mob-img {
+    display: block;
+    height: 4px;
+    width: 24px;
+    margin-top: 22px;
+    margin: auto;
+  }
+}
+.popup-thankyou .popup-thankyou-section .popup-wrapper .mob-img-wrapper .cross-img-popup {
+  margin-top: -16px;
+  height: 24px;
+}
+@media (max-width: 767px) {
+  .popup-thankyou .popup-thankyou-section .popup-wrapper .mob-img-wrapper .cross-img-popup {
+    margin-top: 22px;
+    height: 4px;
+    margin-bottom: 31px;
+  }
+}
+.popup-thankyou .popup-thankyou-section .popup-wrapper .titile_img_wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 16px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+@media (max-width: 767px) {
+  .popup-thankyou .popup-thankyou-section .popup-wrapper .titile_img_wrapper {
+    gap: 0px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+.popup-thankyou .popup-thankyou-section .popup-wrapper .titile_img_wrapper .sub-imgtitle-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 16px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.popup-thankyou .popup-thankyou-section .popup-wrapper .titile_img_wrapper .sub-imgtitle-wrapper .title-img {
+  height: 40px;
+  width: 40px;
+}
+.popup-thankyou .popup-thankyou-section .popup-wrapper .titile_img_wrapper .sub-imgtitle-wrapper .popup-title {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 24px;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .popup-thankyou .popup-thankyou-section .popup-wrapper .titile_img_wrapper .sub-imgtitle-wrapper .popup-title {
+    font-size: 1.125rem;
+    line-height: 24px;
+    text-align: unset;
+    width: 80%;
+  }
+}
+.popup-thankyou .popup-thankyou-section .popup-wrapper .titile_img_wrapper .cross-img-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: end;
+  cursor: pointer;
+  height: 32px;
+  width: 32px;
+}
+@media (max-width: 767px) {
+  .popup-thankyou .popup-thankyou-section .popup-wrapper .titile_img_wrapper .cross-img-wrapper {
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+  }
+}
+.popup-thankyou .popup-thankyou-section .popup-wrapper .titile_img_wrapper .cross-img-wrapper .cross-img-popup {
+  height: 32px;
+  width: 32px;
+}
+@media (max-width: 767px) {
+  .popup-thankyou .popup-thankyou-section .popup-wrapper .titile_img_wrapper .cross-img-wrapper .cross-img-popup {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .popup-thankyou .popup-thankyou-section .popup-wrapper .titile_img_wrapper .cross-img-wrapper .cross-img-none {
+    display: none;
+  }
+}
+.popup-thankyou .popup-thankyou-section .popup-wrapper .titile_img_wrapper .cross-img-wrapper .mob-line {
+  display: none;
+}
+@media (max-width: 767px) {
+  .popup-thankyou .popup-thankyou-section .popup-wrapper .titile_img_wrapper .cross-img-wrapper .mob-line {
+    display: block;
+    margin-top: 22px;
+  }
+}
+.popup-thankyou .popup-thankyou-section .popup-wrapper .popup-description {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 18.56px;
+  margin-top: 16px;
+}
+@media (max-width: 767px) {
+  .popup-thankyou .popup-thankyou-section .popup-wrapper .popup-description {
+    font-size: 0.875rem;
+    line-height: 19.6px;
+    padding: 0px 24px;
+  }
+}
+.popup-thankyou .black-backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+}

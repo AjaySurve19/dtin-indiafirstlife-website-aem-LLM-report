@@ -6,12 +6,9 @@
             </div>
             <div class="kldc-rhs">
                 <div class="kldc-type">
-
                     <sly data-sly-list.blog="${model.getKCOptions.KCOptionsList}">
-                        <span class="${blogList.index == 0 ? 'active' : ''} d-tabs"
-                            data-tab="tab${blogList.count}">${blog.blogtext}</span>
+                        <span class="${blogList.index == 0 ? 'active' : ''} d-tabs" data-tab="tab${blogList.count}">${blog.blogtext}</span>
                     </sly>
-
                 </div>
                 <a class="adv-click" data-sly-attribute.href="${properties.viewallLink}">
                     <div class="view-all" data-sly-test="${properties.viewall}">
@@ -30,10 +27,10 @@
                             <sly data-sly-list.innerData="${array}">
                                 <div class="kldc-card">
                                     <a href="${innerData.url @ extension='html'}">
-                                        <div class="kldc-card-head">
+                                        <!-- <div class="kldc-card-head">
                                             <img src="${innerData.featuredimage}"
                                                 alt="blog-one">
-                                        </div>
+                                        </div> -->
                                         <div class="kldc-card-body">
                                             <div class="kldc-card-title">${innerData.title @ context='html'}</div>
                                         </div>
@@ -51,7 +48,7 @@
     <a class="adv-click" data-sly-attribute.href="${properties.viewallLink}">
         <div class="adp-view-body" data-sly-test="${properties.viewall}">
             <p>${properties.viewall}</p>
-            <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="left-arrow">
+            <img src="/content/dam/ifliwebsite/icons/white-arrow-related.svg" alt="left-arrow">
         </div>
     </a>
 </div>

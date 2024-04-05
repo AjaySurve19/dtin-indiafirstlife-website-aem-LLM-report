@@ -1,0 +1,118 @@
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/about-us/awardsnrecognision/css/awardnrecognisions.scss ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.award-recognision-main .cmp-container .text .cmp-text h2 {
+  color: #000;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 3.5rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 64.96px;
+  margin-bottom: 57px;
+}
+@media (max-width: 767px) {
+  .award-recognision-main .cmp-container .text .cmp-text h2 {
+    font-size: 1.625rem;
+    line-height: 30.24px;
+    text-align: left;
+    margin-bottom: 24px;
+  }
+}
+.award-recognision-main .cmp-container .text .cmp-text p {
+  color: #000;
+  font-family: #000;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 18.56px;
+  letter-spacing: -0.3px;
+}
+@media (max-width: 767px) {
+  .award-recognision-main .cmp-container .text .cmp-text p {
+    text-align: left;
+  }
+}
+.award-recognision-main .cmp-container .award-card-container {
+  width: 100%;
+  margin-top: 80px;
+}
+@media (max-width: 767px) {
+  .award-recognision-main .cmp-container .award-card-container {
+    margin-top: 40px;
+  }
+}
+.award-recognision-main .cmp-container .award-card-container .cmp-container .text .cmp-text p {
+  color: #000;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 34.56px;
+  margin-bottom: 40px;
+}
+.award-recognision-main .cmp-container .award-card-container .cmp-container .award-teaser-container .slick-slider .slick-list .slick-track .teaser-card-award {
+  margin: 0 12px;
+}
+.award-recognision-main .cmp-container .award-card-container .cmp-container .award-teaser-container .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 24px;
+  margin: 0 -12px;
+}
+@media (max-width: 767px) {
+  .award-recognision-main .cmp-container .award-card-container .cmp-container .award-teaser-container .cmp-container {
+    margin-right: -16px;
+  }
+}
+.award-recognision-main .cmp-container .award-card-container .cmp-container .award-teaser-container .cmp-container .teaser-card-award {
+  width: 302px;
+  width: 100%;
+}
+.award-recognision-main .cmp-container .award-card-container .cmp-container .award-teaser-container .cmp-container .teaser-card-award .cmp-teaser {
+  background-color: #EDF4FD;
+  width: 100%;
+  position: relative;
+  height: 400px;
+}
+@media (max-width: 767px) {
+  .award-recognision-main .cmp-container .award-card-container .cmp-container .award-teaser-container .cmp-container .teaser-card-award .cmp-teaser {
+    height: 437px;
+  }
+}
+.award-recognision-main .cmp-container .award-card-container .cmp-container .award-teaser-container .cmp-container .teaser-card-award .cmp-teaser .cmp-teaser__content {
+  position: absolute;
+  top: 238px;
+  margin: 16px;
+}
+.award-recognision-main .cmp-container .award-card-container .cmp-container .award-teaser-container .cmp-container .teaser-card-award .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+  margin-bottom: 8px;
+  color: #000;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+}
+.award-recognision-main .cmp-container .award-card-container .cmp-container .award-teaser-container .cmp-container .teaser-card-award .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  margin-bottom: 16px;
+  color: #000;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20.88px;
+}
+.award-recognision-main .cmp-container .award-card-container .cmp-container .award-teaser-container .cmp-container .teaser-card-award .cmp-teaser .cmp-teaser__content .cmp-teaser__description p {
+  color: var(--brand-dark-blue-dark-blue-700, #425D97);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.award-recognision-main .cmp-container .award-card-container .cmp-container .award-teaser-container .cmp-container .teaser-card-award .cmp-teaser .cmp-teaser__image .cmp-image .cmp-image__image {
+  -o-object-fit: cover;
+     object-fit: cover;
+}

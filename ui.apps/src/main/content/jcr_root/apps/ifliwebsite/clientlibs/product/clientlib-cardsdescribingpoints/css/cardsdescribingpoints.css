@@ -1,16 +1,6 @@
 /*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/product/category/cards-describing-points/css/cards-describing-points.scss ***!
   \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-.cards-describing-points {
-  margin-top: 48px;
-  margin-bottom: 48px;
-}
-@media (max-width: 767px) {
-  .cards-describing-points {
-    margin-top: 32px;
-    margin-bottom: 32px;
-  }
-}
 .cards-describing-points .cards-main-title {
   margin-bottom: 24px;
   color: #221F20;
@@ -27,6 +17,8 @@
 @media (max-width: 767px) {
   .cards-describing-points .cards-main-title {
     font-size: 1.5rem;
+    line-height: 25.92px;
+    min-width: 343px;
   }
 }
 .cards-describing-points .card-data-container .cmp-container {
@@ -37,15 +29,23 @@
       flex-wrap: wrap;
   gap: 24px;
 }
-.cards-describing-points .card-data-container .cmp-container .slick-slide {
-  width: initial;
+@media (max-width: 767px) and (max-width: 767px) {
+  .cards-describing-points .card-data-container .cmp-container {
+    margin: 0px auto;
+  }
 }
 .cards-describing-points .card-data-container .cmp-container .card-data {
-  width: 32%;
+  width: calc((100% - 48px) / 3);
+}
+@media (max-width: 1024px) {
+  .cards-describing-points .card-data-container .cmp-container .card-data {
+    width: 48%;
+  }
 }
 @media (max-width: 767px) {
   .cards-describing-points .card-data-container .cmp-container .card-data {
-    width: 100%;
+    width: unset;
+    margin-right: 8px;
   }
 }
 .cards-describing-points .card-data-container .cmp-container .card-data .cmp-teaser {
@@ -64,6 +64,7 @@
   border: 1px solid #DEDCDD;
   background: #ffffff;
   min-height: 206px;
+  height: 100%;
   gap: 24px;
 }
 @media (max-width: 1024px) {
@@ -74,7 +75,8 @@
 @media (max-width: 767px) {
   .cards-describing-points .card-data-container .cmp-container .card-data .cmp-teaser {
     padding: 24px 16px;
-    min-height: 239px;
+    min-height: 232px;
+    min-width: 226px;
     margin-right: 8px;
   }
 }
@@ -133,34 +135,74 @@
     height: 32px;
   }
 }
-@media (max-width: 767px) {
-  .cards-describing-points .card-data-container .cmp-container .slick-dots {
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
-    -webkit-box-pack: center;
-        -ms-flex-pack: center;
-            justify-content: center;
-    gap: 16px;
-  }
+.cards-describing-points .card-data-container .cmp-container .slick-dots-container {
+  width: 5.5rem;
+  overflow: hidden;
+  display: block;
+  padding: 0;
+  margin: 0 auto;
+  height: 0.875rem;
+  position: relative;
 }
-.cards-describing-points .card-data-container .cmp-container .slick-dots li {
+.cards-describing-points .card-data-container .cmp-container .slick-dots-container > ul {
+  padding: 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-transition: all 0.25s;
+  transition: all 0.25s;
+  position: relative;
+  margin: 0;
+  list-style: none;
+  -webkit-transform: translateX(0);
+          transform: translateX(0);
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  bottom: unset;
+  height: 100%;
+}
+.cards-describing-points .card-data-container .cmp-container .slick-dots-container > ul li {
+  width: 9px;
+  height: 9px;
+  margin: 0 0.25rem;
+  background-color: #FFEFE4;
+  border: none;
+  border-radius: 50%;
+}
+.cards-describing-points .card-data-container .cmp-container .slick-dots-container > ul li button {
+  font-size: 0;
+  line-height: 0;
+  display: block;
   width: 8px;
   height: 8px;
+  padding: 0.3125rem;
+  cursor: pointer;
+  color: transparent;
+  border: 0;
+  outline: 0;
+  background: 0 0;
 }
-.cards-describing-points .card-data-container .cmp-container .slick-dots li button {
-  height: inherit;
-  width: inherit;
-}
-.cards-describing-points .card-data-container .cmp-container .slick-dots li button::before {
-  font-size: 2.5rem;
-}
-.cards-describing-points .card-data-container .cmp-container .slick-dots li.slick-active {
+.cards-describing-points .card-data-container .cmp-container .slick-dots-container > ul li.slick-active button {
   width: 10px;
   height: 10px;
 }
-.cards-describing-points .card-data-container .cmp-container .slick-dots li.slick-active button::before {
-  color: #F26E10;
+.cards-describing-points .card-data-container .cmp-container .slick-dots-container > ul li.p-small-1,
+.cards-describing-points .card-data-container .cmp-container .slick-dots-container > ul li.n-small-1 {
+  -webkit-transform: scale(0.8);
+          transform: scale(0.8);
+}
+.cards-describing-points .card-data-container .cmp-container .slick-dots-container > ul li.slick-active {
+  -webkit-transform: scale(1);
+          transform: scale(1);
+  -webkit-transform-origin: center;
+          transform-origin: center;
+  background: #F26E10;
+  width: 10px;
+  height: 10px;
+}
+.cards-describing-points .card-data-container .cmp-container .slick-dots li button:before {
+  display: none;
 }
 .cards-describing-points .card-data-container .cmp-container .slick-disabled {
   cursor: auto;

@@ -1,0 +1,36 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/invetment/discription/css/discription.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.discription {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 25.6px;
+  /* 25.6px */
+  letter-spacing: -0.3px;
+}
+@media (max-width: 767px) {
+  .discription {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 19.6px;
+    /* 19.6px */
+    letter-spacing: -0.2px;
+    padding-top: 24px;
+  }
+}
+.discription .cmp-button {
+  display: none;
+}
+@media (max-width: 767px) {
+  .discription .cmp-button {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 19.6px;
+    -webkit-text-decoration-line: underline;
+            text-decoration-line: underline;
+    color: #19417A;
+  }
+}

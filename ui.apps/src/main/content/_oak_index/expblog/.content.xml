@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+    xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    compatVersion="{Long}2" async="async"
+    queryPaths="{String}[/content/ifliwebsite/in/counts]"
+    includedPaths="{String}[/content/ifliwebsite/in/counts]"
+    jcr:primaryType="oak:QueryIndexDefinition"
+    evaluatePathRestrictions="{Boolean}true"
+    reindex="{Boolean}true"
+    reindexCount="{Long}1"
+    type="lucene">
+    <indexRules jcr:primaryType="nt:unstructured">
+        <nt:unstructured jcr:primaryType="nt:unstructured">
+          <properties jcr:primaryType="nt:unstructured">
+            <fragmentVariationPath name="fragmentVariationPath" propertyIndex="{Boolean}true" jcr:primaryType="nt:unstructured"/>
+          </properties>
+        </nt:unstructured>
+      </indexRules>
+    <tika jcr:primaryType="nt:unstructured">
+        <config.xml jcr:primaryType="nt:file">
+            <jcr:content jcr:primaryType="nt:unstructured" />
+        </config.xml>
+    </tika>
+</jcr:root>
+ 

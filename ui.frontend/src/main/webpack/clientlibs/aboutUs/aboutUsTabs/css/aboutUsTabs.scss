@@ -26,9 +26,10 @@
         gap: 16px;
         border-radius: 48px;
         background: #edf4fd;
+        z-index: 1;
         position: sticky;
         top: 111px;
-        z-index: 14;
+        // z-index: 14;
 
         @include mobile() {
           display: flex;

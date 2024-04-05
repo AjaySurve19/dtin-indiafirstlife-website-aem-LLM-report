@@ -122,7 +122,7 @@
       "url": "${currentPage.path @context='scriptComment'}", 
       "name": "${pageProperties.podcasttitle @context='scriptComment'}", 
       "datePublished": "${'dd MMM yyy' @ format=pageProperties.podcastdate,context='scriptComment'}", 
-      "description": "${pageProperties.descdata @context='scriptComment'}", 
+      "description": "${pageProperties.jcr:description @context='scriptComment'}", 
       "associatedMedia": { 
          "@type": "MediaObject", 
          "contentUrl": "${pageProperties.podcastaudio  @context='scriptComment'}" }, 

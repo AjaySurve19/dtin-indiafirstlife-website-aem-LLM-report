@@ -27,6 +27,7 @@
   display: flex;
   gap: 16px;
   position: relative;
+  overflow: scroll;
   &::-webkit-scrollbar{
     display: none;
   }
@@ -73,6 +74,7 @@
       font-weight: map-get($font-weights, regular);
       line-height: 18.56px;
       color: $yankees-blue;
+      cursor: pointer;
 
       &.active {
         background: $Pattens-blue;

@@ -1,0 +1,876 @@
+import { isFormValid } from "../../../navigationifl/header/js/validation";
+import { callTokenization, callGetLeadCreationApi } from "./api";
+
+// Function to handle input-close buttons
+function handleInputCloseButtons() {
+    const inputs = document.querySelectorAll(".child-plan-input");
+    if (inputs.length > 0) {
+        inputs.forEach((input) => {
+            const closeBtn = input.nextElementSibling;
+            input.addEventListener(
+                "input",
+                () =>
+                (closeBtn.style.display =
+                    input.value.trim() !== "" ? "block" : "none")
+            );
+            closeBtn.addEventListener("click", () => {
+                input.value = "";
+                closeBtn.style.display = "none";
+            });
+        });
+    }
+}
+
+
+const chidPlanSections = document.querySelectorAll(".chid-plan-section");
+let cookieObj = {};
+let currentPopupIndex = 0;
+chidPlanSections.forEach((section) => {
+    const childPlanSteps = section.querySelectorAll(".child-plan-step");
+
+    
+
+    const popups = Array.from(childPlanSteps);
+
+    function showPopup(index) {
+        popups.forEach(
+            (popup, i) => {
+                popup.style.display = i === index ? "block" : "none";
+            }
+
+        );
+        if (index == 0) {
+            $("#previousBtn").addClass('dsp-none');
+        } else {
+            $("#previousBtn").removeClass('dsp-none');
+        }
+    }
+
+    function nextPopup(e) {
+        $('#previousBtn').removeClass('dsp-none');
+        if (currentPopupIndex < popups.length - 1) {
+            var input = popups[currentPopupIndex].querySelectorAll('input');
+            if (popups[currentPopupIndex].nextElementSibling.hasAttribute("data-id")) {
+
+                var loopingresult = popups[currentPopupIndex];
+                while (loopingresult !== null) {
+                    if (loopingresult.classList.contains("popup7")) {
+                        if (loopingresult.style.display == "block") {
+                            callTokenization().then(function (access_token) {
+
+                                callGetLeadCreationApi(access_token).then(function (res) {
+                                    console.log(res);
+
+                                    var elememt = "";
+                                    if (e.currentTarget != null) {
+                                        elememt = e.currentTarget;
+                                    } else {
+                                        elememt = e.target;
+                                    }
+                                    if (elememt.hasAttribute("data-sucess-redirect")) {
+                                        location.href = elememt.getAttribute("data-sucess-redirect");
+                                    } else {
+                                        elememt.parentElement.previousElementSibling.querySelectorAll(".tab-content .chosenBtn.active").forEach(function (inputEle) {
+                                            let redirectionLink = inputEle.getAttribute("data-redirect");
+                                            if (redirectionLink != "" && redirectionLink !== undefined) {
+                                                location.href = redirectionLink;
+                                            }
+                                        })
+                                    }
+                                }).catch(function (error) {
+                                    console.log(error);
+                                })
+
+                            }).catch(function (error) {
+                                console.error(error);
+                            })
+                        }
+
+                    }
+                    loopingresult = loopingresult.nextElementSibling;
+                }
+                var relatedquestion = popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-relatedquestion");
+                if (relatedquestion == "lastpopup") {
+                    popups[currentPopupIndex].style.display = "none";
+                    popups[currentPopupIndex].classList.add("terminaldecison");
+                    popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "block";
+                    popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.add("lastquestiondecision");
+                    //popups[currentPopupIndex].classList.add("closestblock");
+                    if (e.currentTarget != null) {
+                        if (e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
+                            if (e.currentTarget.getAttribute("data-sucess-redirect") == null || e.currentTarget.getAttribute("data-sucess-redirect") == "null") {
+                                e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                            }
+                        }
+                        if (!e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
+                            e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                        }
+                    } else {
+                        if (e.target.hasAttribute(("data-sucess-redirect"))) {
+                            if (e.target.getAttribute("data-sucess-redirect") == null || e.target.getAttribute("data-sucess-redirect") == "null") {
+                                e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                            }
+                        }
+                        if (!e.target.hasAttribute(("data-sucess-redirect"))) {
+                            e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                        }
+                    }
+                
+                } else {
+
+                    var nextadataid = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
+
+                    if (nextadataid.style.display == "block") {
+                        nextadataid.style.display = "none";
+                        var nextSibling = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
+
+                        while (nextSibling !== null) {
+                            if (!nextSibling.hasAttribute("data-id")) {
+                                nextSibling.style.display = "block";
+                                currentPopupIndex++
+                                break;
+                            }
+
+                            // Move to the next sibling
+                            nextSibling = nextSibling.nextElementSibling;
+                        }
+
+                    } else {
+                        nextadataid.style.display = "block";
+                    }
+
+                    popups[currentPopupIndex].style.display = "none";
+                    nextadataid.classList.add("closestrelated");
+                    popups[currentPopupIndex].classList.add("closestblock");
+                    if (e.currentTarget != null) {
+                        if (e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
+                            if (e.currentTarget.getAttribute("data-sucess-redirect") == null || e.currentTarget.getAttribute("data-sucess-redirect") == "null") {
+                                e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                            }
+                        }
+                        if (!e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
+                            e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                        }
+                    } else {
+                        if (e.target.hasAttribute(("data-sucess-redirect"))) {
+                            if (e.target.getAttribute("data-sucess-redirect") == null || e.target.getAttribute("data-sucess-redirect") == "null") {
+                                e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                            }
+                        }
+                        if (!e.target.hasAttribute(("data-sucess-redirect"))) {
+                            e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                        }
+                    }
+                }
+            } else {
+                if (input.length > 0) {
+
+                    input.forEach(function (inputEle) {
+                        if (inputEle && inputEle.type == 'text') {
+                            var inputName = inputEle.name;
+                            var inputValue = inputEle.value;
+
+                            // Check if the input has a value
+                            if (inputValue.trim() !== "") {
+                                // Store the input value in the object with its key name
+                                cookieObj[inputName] = inputValue;
+                            }
+                        } else if (inputEle && inputEle.type == 'radio') {
+                            var inputName = inputEle.name;
+                            var inputValue = inputEle.parentElement.textContent.trim();
+
+                            // Check if the input has a value
+                            if (inputValue.trim() !== "") {
+                                // Store the input value in the object with its key name
+                                cookieObj[inputName] = inputValue;
+                            }
+                        }
+                    })
+
+                } else {
+                    if ($('.tab.custom-tab:visible').hasClass('active')) {
+                        var inputName = 'gender';
+                        var inputValue = $('.tab.custom-tab.active:visible').find('.gender-text').text().trim();
+
+                        // Check if the input has a value
+                        if (inputValue.trim() !== "") {
+                            // Store the input value in the object with its key name
+                            cookieObj[inputName] = inputValue;
+                        }
+                    }
+                    else if ($('.tab-content .chosenBtn:visible').hasClass('active')) {
+                        var inputName = 'invest in a market linked plan?';
+                        var inputValue = $('.tab-content .chosenBtn.active:visible').text().trim();
+
+                        // Check if the input has a value
+                        if (inputValue.trim() !== "") {
+                            // Store the input value in the object with its key name
+                            cookieObj[inputName] = inputValue;
+                        }
+                    } else if ($('.tab-content .gender-tab:visible').hasClass('active')) {
+                        var inputName = 'gender';
+                        var inputValue = $('.tab-content .gender-tab.active:visible').text().trim();
+
+                        // Check if the input has a value
+                        if (inputValue.trim() !== "") {
+                            // Store the input value in the object with its key name
+                            cookieObj[inputName] = inputValue;
+                        }
+                    }
+
+                }
+                if (popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display=="block") {
+                    let objString = JSON.stringify(cookieObj);
+
+                    localStorage.setItem('cookieObj', objString);
+
+                    document.cookie = "*.indiafirst.com=" + encodeURIComponent(objString) + "; domain=*." +
+                        location.hostname.split('.').reverse()[1] + "." +
+                        location.hostname.split('.').reverse()[0] + "; path=/"
+
+                    callTokenization().then(function (access_token) {
+
+                        callGetLeadCreationApi(access_token).then(function (res) {
+                            console.log(res);
+
+                            var elememt = "";
+                            if (e.currentTarget != null) {
+                                elememt = e.currentTarget;
+                            } else {
+                                elememt = e.target;
+                            }
+                            if (elememt.hasAttribute("data-sucess-redirect")) {
+                                location.href = elememt.getAttribute("data-sucess-redirect");
+                            } else {
+                                elememt.parentElement.previousElementSibling.querySelectorAll(".tab-content .chosenBtn.active").forEach(function (inputEle) {
+                                    let redirectionLink = inputEle.getAttribute("data-redirect");
+                                    if (redirectionLink != "" && redirectionLink !== undefined) {
+                                        location.href = redirectionLink;
+                                    }
+                                })
+                            }
+                        }).catch(function (error) {
+                            console.log(error);
+                        })
+
+                    }).catch(function (error) {
+                        console.error(error);
+                    })
+                }
+
+                currentPopupIndex++;
+                showPopup(currentPopupIndex);
+            }
+        }
+        else {
+
+            var input = popups[currentPopupIndex].querySelectorAll('input');
+
+            input.forEach(function (inputEle) {
+                if (inputEle && inputEle.type == 'text') {
+                    var inputName = inputEle.name;
+                    var inputValue = inputEle.value;
+
+                    // Check if the input has a value
+                    if (inputValue.trim() !== "") {
+                        // Store the input value in the object with its key name
+                        cookieObj[inputName] = inputValue;
+                    }
+                }
+            })
+
+            if ($('.tab-content .chosenBtn:visible').hasClass('active')) {
+                var inputName = 'invest';
+                var inputValue = $('.tab-content .chosenBtn.active:visible').text().trim();
+
+                // Check if the input has a value
+                if (inputValue.trim() !== "") {
+                    // Store the input value in the object with its key name
+                    cookieObj[inputName] = inputValue;
+                }
+            }
+
+            if ($('.tab-content .gender-tab:visible').hasClass('active')) {
+                var inputName = 'thereGender';
+                var inputValue = $('.tab-content .gender-tab.active:visible').text().trim();
+
+                // Check if the input has a value
+                if (inputValue.trim() !== "") {
+                    // Store the input value in the object with its key name
+                    cookieObj[inputName] = inputValue;
+                }
+            }
+
+            let objString = JSON.stringify(cookieObj);
+
+            localStorage.setItem('cookieObj', objString);
+
+            document.cookie = "*.indiafirst.com=" + encodeURIComponent(objString) + "; domain=*." +
+                location.hostname.split('.').reverse()[1] + "." +
+                location.hostname.split('.').reverse()[0] + "; path=/"
+
+            callTokenization().then(function (access_token) {
+
+                callGetLeadCreationApi(access_token).then(function (res) {
+                    console.log(res);
+
+                    var elememt = "";
+                    if (e.currentTarget != null) {
+                        elememt = e.currentTarget;
+                    } else {
+                        elememt = e.target;
+                    }
+                    if (elememt.hasAttribute("data-sucess-redirect")) {
+                        location.href = elememt.getAttribute("data-sucess-redirect");
+                    } else {
+                        elememt.parentElement.previousElementSibling.querySelectorAll(".tab-content .chosenBtn.active").forEach(function (inputEle) {
+                            let redirectionLink = inputEle.getAttribute("data-redirect");
+                            if (redirectionLink != "" && redirectionLink !== undefined) {
+                                location.href = redirectionLink;
+                            }
+                        })
+                    }
+                }).catch(function (error) {
+                    console.log(error);
+                })
+
+            }).catch(function (error) {
+                console.error(error);
+            })
+
+        }
+    }
+
+    function previousPopup() {
+        if (currentPopupIndex > 0) {
+            if (popups[currentPopupIndex].classList.contains("closestblock")) {
+                if (popups[currentPopupIndex].parentElement.querySelector(".closestrelated").hasAttribute("data-id")) {
+
+                    if (popups[currentPopupIndex].parentElement.querySelector(".closestrelated").style.display == "block") {
+
+                        popups[currentPopupIndex].parentElement.querySelector(".closestrelated").style.display = "none";
+                        popups[currentPopupIndex].style.display = "block";
+                        popups[currentPopupIndex].classList.remove("closestblock");
+
+                    } else {
+                        popups[currentPopupIndex].parentElement.querySelector(".closestrelated").style.display = "block";
+                        // popups[currentPopupIndex].style.display = "none";
+
+                        let nextSibling = popups[currentPopupIndex].parentElement.querySelector(".closestrelated");
+                        while (nextSibling !== null) {
+                            if (!nextSibling.hasAttribute("data-id")) {
+                                nextSibling.style.display = "none";
+                                break;
+                            }
+
+                            // Move to the next sibling
+                            nextSibling = nextSibling.nextElementSibling;
+                        }
+                        if (popups[currentPopupIndex].querySelector("input[type='radio']:checked").hasAttribute("data-relatedquestion")) {
+                            if (popups[currentPopupIndex].classList.contains("closestblock")) {
+                                popups[currentPopupIndex].classList.remove("closestblock");
+                            }
+                        }
+                        currentPopupIndex--;
+
+                    }
+                }
+            }
+            else {
+                if (popups[currentPopupIndex].nextElementSibling.classList.contains("closestblock")) {
+                    if (popups[currentPopupIndex].querySelector("input[type='radio']:checked").hasAttribute("data-relatedquestion")) {
+
+                        if (popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-relatedquestion") == "lastpopup") {
+                            if (popups[currentPopupIndex].style.display == "block") {
+                                popups[currentPopupIndex].style.display = "none";
+                                popups[currentPopupIndex].previousElementSibling.style.display = "block";
+                                currentPopupIndex--;
+                            } else {
+                                popups[currentPopupIndex].style.display = "block";
+                                popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.remove("lastquestiondecision");
+                                popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
+                            }
+                        } else {
+                            popups[currentPopupIndex].style.display = "none";
+                            popups[currentPopupIndex].previousElementSibling.style.display = "block";
+                            currentPopupIndex--;
+                        }
+                    } else {
+                        popups[currentPopupIndex].classList.remove("closestblock");
+                        popups[currentPopupIndex].style.display = "block";
+                        if (popups[currentPopupIndex].parentElement.querySelector(".closestrelated").style.display == "block") {
+                            popups[currentPopupIndex].parentElement.querySelector(".closestrelated").style.display = "none";
+                        }
+                        currentPopupIndex--;
+                    }
+
+                   
+                } else if (popups[currentPopupIndex].nextElementSibling.querySelector("input[type='radio']:checked")) {
+                    if (popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.contains("lastquestiondecision")) {
+                        popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.remove("lastquestiondecision");
+                        popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "block";
+                        popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
+                        // currentPopupIndex--;
+                    } else {
+                        if (popups[currentPopupIndex].nextElementSibling.querySelector("input[type='radio']:checked").hasAttribute("data-relatedquestion")) {
+                            if (popups[currentPopupIndex].nextElementSibling.classList.contains("closestblock")) {
+
+                                if (popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.contains("lastquestiondecision")) {
+                                    popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.remove("lastquestiondecision");
+                                    popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "block";
+                                    popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
+                                } else {
+                                    popups[currentPopupIndex].nextElementSibling.style.display = "none";
+                                    popups[currentPopupIndex].style.display = "block";
+                                }
+                            } else {
+                                popups[currentPopupIndex].style.display = "none";
+                                popups[currentPopupIndex].previousElementSibling.style.display = "block";
+                                if (popups[currentPopupIndex].parentElement.querySelector(".terminaldecison") != null) {
+                                    if (popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display == "block") { popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "none"; }
+                                }
+
+                            }
+                            currentPopupIndex--;
+                        } else {
+                            if (popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.contains("lastquestiondecision")) {
+                                popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.remove("lastquestiondecision");
+                                popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "block";
+                                popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
+                                currentPopupIndex--;
+                            } else {
+                                if (popups[currentPopupIndex].querySelector("input[type='radio']:checked") != null) {
+                                    if (popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-relatedquestion") == "lastpopup") {
+                                        if (popups[currentPopupIndex].style.display == "block") {
+                                            popups[currentPopupIndex].style.display = "none";
+                                            popups[currentPopupIndex].previousElementSibling.style.display = "block";
+                                        }
+
+                                    } else {
+                                        currentPopupIndex--;
+                                        showPopup(currentPopupIndex);
+                                    }
+                                } else {
+                                    currentPopupIndex--;
+                                    showPopup(currentPopupIndex);
+                                }
+
+                            }
+
+                        }
+                    }
+                }
+                else {
+                    if (popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.contains("lastquestiondecision")) {
+                        popups[currentPopupIndex].parentElement.querySelector(".popup7").classList.remove("lastquestiondecision");
+                        popups[currentPopupIndex].parentElement.querySelector(".terminaldecison").style.display = "block";
+                        popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display = "none";
+                        currentPopupIndex--;
+                    } else {
+                        currentPopupIndex--;
+                        showPopup(currentPopupIndex);
+                    }
+                }
+
+            }
+            if (popups[currentPopupIndex].parentElement.querySelector("#previousBtn").classList.contains("dsp-none")) {
+                popups[currentPopupIndex].parentElement.querySelector("#previousBtn").classList.add("dsp-block")
+            }
+        }
+        if (currentPopupIndex == 0) {
+            popups[currentPopupIndex].parentElement.querySelector("#previousBtn").classList.add("dsp-none")
+        }
+    }
+
+    const continueBtn = section.querySelector("#continueBtn");
+    const previousBtn = section.querySelector("#previousBtn");
+
+    if (continueBtn && previousBtn) {
+        continueBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            var form = $('.child-plan-form:visible');
+            var formvaldation = isFormValid(form);
+            if (formvaldation) {
+
+                if ($('.child-plan-form:visible').closest(".chid-plan-section")[0].querySelector('#previousBtn').classList.contains("dsp-none")) {
+                    $('.child-plan-form:visible').closest(".chid-plan-section")[0].querySelector('#previousBtn').classList.remove("dsp-none")
+                    $('.child-plan-form:visible').closest(".chid-plan-section")[0].querySelector('#previousBtn').classList.add("dsp-block")
+                }
+
+                var input = form[0].querySelectorAll('input');
+
+                input.forEach(function (inputEle) {
+                    if (inputEle && inputEle.type == 'text') {
+                        var inputName = inputEle.name;
+                        var inputValue = inputEle.value;
+
+                        // Check if the input has a value
+                        if (inputValue.trim() !== "") {
+                            // Store the input value in the object with its key name
+                            cookieObj[inputName] = inputValue;
+                        }
+                    }
+                })
+                if (form[0].querySelector(".tab-content .gender-tab.active") != null) {
+                    var inputName = 'invest';
+                    var inputValue = form[0].querySelector(".tab-content .gender-tab.active").textContent.replaceAll("\n", "").trim();
+
+                    // Check if the input has a value
+                    if (inputValue.trim() !== "") {
+                        // Store the input value in the object with its key name
+                        cookieObj[inputName] = inputValue;
+                    }
+                }
+
+                nextPopup(e);
+                $('span.name').text(cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName);
+                document.querySelectorAll(".namelabel").forEach((popup) => {
+                    var childsname = popup.innerHTML;
+                    childsname = childsname.replace("&lt;&lt;child&gt;&gt;", (cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName));
+                    popup.innerHTML = childsname;
+                })
+                document.querySelectorAll(".child-plan-heading").forEach((popup) => {
+                    var childsname = popup.innerHTML;
+                    childsname = childsname.replace("&lt;&lt;child&gt;&gt;", (cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName));
+                    popup.innerHTML = childsname;
+                })
+            }
+        });
+
+        previousBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            previousPopup();
+        });
+    }
+});
+
+// Function to handle gender section tab clicks
+function handleGenderTabClicks() {
+    function handleTabClicks(selector) {
+        const tabs = document.querySelectorAll(selector);
+        if (tabs.length > 0) {
+            tabs.forEach((tab) => {
+                tab.addEventListener("click", () => {
+                    tabs.forEach((t) => {
+                        t.classList.remove("active");
+                        t.querySelector(".img-white").style.display = "none";
+                        t.querySelector(".img-gray").style.display = "inline";
+                    });
+                    tab.classList.add("active");
+                    tab.querySelector(".img-white").style.display = "inline";
+                    tab.querySelector(".img-gray").style.display = "none";
+                });
+            });
+        }
+    }
+
+    handleTabClicks(".option1 .tab");
+    handleTabClicks(".option2 .tab");
+}
+
+// Function to handle yes-no tab section
+function handleYesNoTabSection() {
+    // Function to handle tab click event
+    function handleChosenBtnClick(chosenBtnId, event) {
+
+        const chosenBtns = event.currentTarget.parentElement.querySelectorAll(".chosenBtn");
+        if (chosenBtns.length > 0) {
+            chosenBtns.forEach((btn) => {
+                if (btn.id === chosenBtnId) {
+                    btn.classList.add("active");
+                } else {
+                    btn.classList.remove("active");
+                }
+            });
+        }
+    }
+
+    // Add event listeners to chosen buttons
+    const chosenBtns = document.querySelectorAll(".chosenBtn");
+
+    chosenBtns.forEach((btn) => {
+        btn.addEventListener("click", (e) => handleChosenBtnClick(btn.id, e));
+    });
+}
+
+// Initialize functions on DOMContentLoaded
+document.addEventListener("DOMContentLoaded", () => {
+    
+    handleInputCloseButtons();
+    handleGenderTabClicks();
+    handleYesNoTabSection();
+    dobCalenderInitialization();
+    document.querySelectorAll('.child-plan-input[data-key="numericValidation"]').forEach((amountin) => {
+     
+        amountin.addEventListener('input', function (event) {
+            if (event.currentTarget != null) { 
+                formatAndValidateAmountInput(event.currentTarget);
+            }
+
+        })
+     });
+
+    $('.child-plan-form-wrrp').each(function(){
+        $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
+    })
+
+});
+
+/* DOB calender Initialization */
+function dobCalenderInitialization() {
+    const currentDate = new Date();
+    const calInputs = document.querySelectorAll(".cal-inp");
+    if (calInputs.length > 0) {
+        calInputs.forEach(function (calInput) {
+            // const airDatepicker = new AirDatepicker(calInput, {
+            //     position: ({ $datepicker, $target, $pointer, done }) => {
+            //         let popper = Popper.createPopper($target, $datepicker, {
+            //             placement: "bottom",
+            //             modifiers: [
+            //                 {
+            //                     name: "flip",
+            //                     options: { padding: { top: 10 }, "z-index": 200 },
+            //                 },
+            //                 { name: "offset", options: { offset: [0, 10] } },
+            //                 { name: "arrow", options: { element: $pointer } },
+            //             ],
+            //         });
+            //         return () => {
+            //             popper.destroy();
+            //             done();
+            //         };
+            //     },
+            //     onSelect: ({ date, formattedDate, datepicker }) => {
+            //         const calendarInput = calInput
+            //             .closest(".calender-wrapper")
+            //             .querySelector("input");
+            //         if (calendarInput.classList.contains("error-active")) {
+            //             calendarInput.classList.remove("error-active");
+            //             calInput
+            //                 .closest(".calender-wrapper")
+            //                 .querySelector("span").innerHTML = "";
+            //         }
+            //     },
+            //     autoClose: true,
+            //     locale: {
+            //         days: [
+            //             "Sunday",
+            //             "Monday",
+            //             "Tuesday",
+            //             "Wednesday",
+            //             "Thursday",
+            //             "Friday",
+            //             "Saturday",
+            //         ],
+            //         daysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+            //         daysMin: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+            //         months: [
+            //             "January",
+            //             "February",
+            //             "March",
+            //             "April",
+            //             "May",
+            //             "June",
+            //             "July",
+            //             "August",
+            //             "September",
+            //             "October",
+            //             "November",
+            //             "December",
+            //         ],
+            //         monthsShort: [
+            //             "Jan",
+            //             "Feb",
+            //             "Mar",
+            //             "Apr",
+            //             "May",
+            //             "Jun",
+            //             "Jul",
+            //             "Aug",
+            //             "Sep",
+            //             "Oct",
+            //             "Nov",
+            //             "Dec",
+            //         ],
+            //         dateFormat: "dd/MM/yyyy",
+            //         timeFormat: "hh:mm aa",
+            //         firstDay: 0,
+            //     },
+            //     maxDate: currentDate,
+            // });
+
+            // airDatepicker.init();
+
+            // var inputField = document.getElementById('cal-inp-new');
+            var datePicker = airDatePickerFn(calInput);
+          
+            // Event listener for input changes
+            calInput.addEventListener('input', function (event) {
+              var inputValue = calInput.value;
+          
+              // Check if the input matches the format "dd/mm/yyyy" with slashes
+              if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
+                var dateParts = inputValue.split('/');
+                var selectedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
+          
+                // Check if the entered date is valid
+                if (!isNaN(selectedDate.getTime())) {
+                  // Destroy existing datepicker instance
+                  datePicker.destroy();
+          
+                  // Reinitialize datepicker with selected date
+                  datePicker = airDatePickerFn(calInput);
+                  datePicker.selectDate(selectedDate);
+                  datePicker.show();
+                }
+              } else if (/^\d{1,2}$/.test(inputValue)) { // Check if input is one or two digits
+                if (parseInt(inputValue) > 31) return; // Prevent entering invalid day
+                if (inputValue.length === 2 && event.inputType !== 'deleteContentBackward') calInput.value += '/'; // Automatically add slash after day input
+              } else if (/^\d{2}\/\d{1,2}$/.test(inputValue)) { // Check if input is in format dd/m or dd/mm
+                var parts = inputValue.split('/');
+                if (parseInt(parts[1]) > 12) return; // Prevent entering invalid month
+                if (inputValue.length === 5 && event.inputType !== 'deleteContentBackward') calInput.value += '/'; // Automatically add slash after month input
+              } else if (/^\d{2}\/\d{2}\/\d{1,4}$/.test(inputValue)) { // Check if input is in format dd/mm/yyyy
+                if (inputValue.length === 10 && event.inputType !== 'deleteContentBackward') calInput.value += '/'; // Automatically add slash after year input
+              }
+          
+              // Remove slash if user deletes it with backspace
+              if (event.inputType === 'deleteContentBackward' && inputValue.length === 2) {
+                calInput.value = inputValue.slice(0, -1); // Remove last character (slash)
+              } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 5) {
+                calInput.value = inputValue.slice(0, -1); // Remove last character (slash)
+              } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 10) {
+                calInput.value = inputValue.slice(0, -1); // Remove last character (slash)
+              }
+            });
+          
+            // Event listener for date selection
+            datePicker.on('selectDate', function (date) {
+              var formattedDate = formatDate(date); // Custom function to format date as "dd/mm/yyyy"
+              calInput.value = formattedDate;
+              datePicker.hide();
+            });
+        });
+    }
+}
+/* DOB calender Initialization */
+
+// by the clicking of the teaser populate the card according to the id
+document.addEventListener("DOMContentLoaded", function () {
+    const teasers = document.querySelectorAll(
+        ".banner-cards .cmp-container .teaser.banner-cards__item"
+    );
+    const popups = document.querySelectorAll(".child-plan-calculator");
+
+    teasers.forEach((teaser, index) => {
+        teaser.addEventListener("click", function () {
+            // Hide all popups
+            popups.forEach((popup) => {
+                popup.style.display = "none";
+            });
+            // Display the corresponding popup based on index
+            if (popups[index]) {
+                popups[index].querySelectorAll('.child-plan-step')[0].style.display = 'block';
+                popups[index].querySelector('form').reset();
+
+                popups[index].style.display = "block";
+                popups[index].querySelector('#previousBtn').classList.add('dsp-none');
+
+                document.querySelector('body').style.overflow = 'hidden';
+            }
+        });
+    });
+
+    const closeButtons = document.querySelectorAll("#closePopupBtn");
+    if (closeButtons.length > 0) {
+        closeButtons.forEach((button) => {
+            button.addEventListener("click", function () {
+                // Hide the corresponding popup when close button is clicked
+                const popup = button.closest(".child-plan-calculator");
+                currentPopupIndex = 0;
+                if (popup) {
+                    popup.querySelectorAll('.child-plan-step').forEach(function (step) {
+                        step.style.display = 'none';
+                    });
+                    popup.style.display = "none";
+                    document.querySelector('body').style.overflow = 'unset';
+                    popup.querySelectorAll(".child-plan-form").forEach((forms) => {
+                        forms.reset();
+                        $(forms).find('input').next('.cross-icon').css('display','none');
+                        dobCalenderInitialization();
+                    })
+                }
+            });
+        });
+    }
+});
+
+function formatAndValidateAmountInput(input) {
+    let value = input.value.replace(/[^\d]/g, '');
+    if (value.startsWith('0')) {
+        value = value.slice(1);
+    }
+    input.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+ }
+
+
+ function airDatePickerFn(element) {
+    var airDatepicker = new AirDatepicker(element, {
+      container: '#scroll-container',
+      position({ $datepicker, $target, $pointer, done }) {
+        let popper = Popper.createPopper($target, $datepicker, {
+          placement: 'bottom',
+          modifiers: [
+            {
+              name: 'flip',
+              options: {
+                padding: {
+                  top: 64
+                }
+              }
+            },
+            {
+              name: 'offset',
+              options: {
+                offset: [0, 20]
+              }
+            },
+            {
+              name: 'arrow',
+              options: {
+                element: $pointer
+              }
+            }
+          ]
+        })
+        return function completeHide() {
+          popper.destroy();
+          done();
+        }
+      },
+      autoClose: true,
+      locale: {
+        days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+        months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        dateFormat: 'dd/MM/yyyy',
+      },
+    });
+    airDatepicker.init();
+    return airDatepicker;
+  }
+  
+  function formatDate(date) {
+    var day = date.getDate();
+    var month = date.getMonth() + 1;
+    var year = date.getFullYear();
+  
+    // Ensure two digits for day and month
+    day = day < 10 ? '0' + day : day;
+    month = month < 10 ? '0' + month : month;
+  
+    return day + '/' + month + '/' + year;
+  }

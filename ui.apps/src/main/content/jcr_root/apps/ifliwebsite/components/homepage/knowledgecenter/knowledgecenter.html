@@ -1,8 +1,8 @@
 <sly data-sly-use.model="${'com.ifli.website.core.models.KnowledgeCenterModel'}">
-    <div class="knowledgecenter-main">
+    <div class="knowledgecenter-main" itemscope  itemtype="https://schema.org/ItemList">
         <div class="knowledgecenter-heading">
             <div class="kldc-lhs">
-                <p class="kldc-title">${model.text}</p>
+                <p class="kldc-title" itemprop="name">${model.text}</p>
             </div>
             <div class="kldc-rhs">
                 <div class="kldc-type">
@@ -12,7 +12,7 @@
                     </sly>
 
                 </div>
-                <a class="adv-click" data-sly-attribute.href="${properties.viewallLink ? properties.viewallLink : ''}">
+                <a class="adv-click" data-sly-attribute.href="${properties.viewallLink ? properties.viewallLink : '' @ extension='html'}">
                     <div class="view-all">
                         <p>${properties.viewall ? properties.viewall : 'View All'}</p>
                         <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="left-arrow">
@@ -20,6 +20,7 @@
                 </a>
             </div>
         </div>
+        <link itemprop="itemListOrder" href="https://schema.org/ItemListOrderDescending" />
         <div class="klc-body-main">
            <!--/* On basis of dailog properties and not individual page */-->
             <sly
@@ -33,27 +34,35 @@
                                     <sly data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier=(card.identifier ? card.identifier : ((card.blogtext=='Blogs' ? 'Blogs' : (card.blogtext=='Podcasts' ? 'podcast' : 'Blogs')))),
                                 tags=card.cat_type,count=(card.count ? card.count : '3'),
                                 basepagepath=(card.basepagepath ? card.basepagepath : ((card.blogtext=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center/blog' : (card.blogtext=='Podcasts' ? '/content/ifliwebsite/in/en/podcast' : '/content/ifliwebsite/in/en/knowledge-center/blog')))),
-                                specificpath=card.checkbox,pagepath='',pagetags=''}">
+                                specificpath=card.checkbox,pagepath='',pagetags=model.cqTags,blogpage='false',blogpagepath=''}">
                                         <sly data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
                                             <div class="kldc-card">
-                                                <a href="${dataListitem.pageurl @ extension='html'}">
-                                                    <div class="kldc-card-head">
-                                                        <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
-                                                            alt="blog-one">
-                                                    </div>
+                                                <a href="${dataListitem.pageurl @ extension='html'}" >
+                                                    <sly data-sly-test="${card.identifier!='videos'}">
+                                                        <div class="kldc-card-head">
+                                                            <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
+                                                                alt="blog-one">
+                                                        </div>
+                                                    </sly>
+                                                    <sly data-sly-test="${card.identifier=='videos'}">
+                                                        <div class="kldc-card-head" data-video-link="https://www.youtube.com/embed/${dataListitem.youtubeId}">
+                                                            <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
+                                                                alt="blog-one">
+                                                        </div>
+                                                    </sly>
                                                     <div class="kldc-card-body">
                                                         <div class="kldc-tagging">
                                                             <sly data-sly-list.tags="${dataListitem.blogtags}">
                                                                 <p class="chip-text">${tags}</p>
                                                             </sly>
                                                         </div>
-                                                        <p class="kldc-card-title"> ${dataListitem.podcasttitle ||
+                                                        <p class="kldc-card-title" itemprop="itemListElement"> ${dataListitem.podcasttitle ||
                                                             dataListitem.blogtitle}</p>
                                                         <p class="views">${dataListitem.poddesc ||
                                                             dataListitem.authorName}
-                                                            • ${dataListitem.podcastdate || dataListitem.blog_date} •
-                                                            ${dataListitem.viewcount} Views</p>
-                                                        <p class="kldc-card-desc">${dataListitem.blog_desc}</p>
+                                                            • ${dataListitem.podcastdate || dataListitem.blog_date} 
+                                                            <sly data-sly-test="${dataListitem.viewcount}"> • ${dataListitem.viewcount} Views</sly></p>
+                                                        <p class="kldc-card-desc" data-sly-test="${card.identifier!='videos'}">${dataListitem.blog_desc}</p>
                                                         <!-- <a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read more</a> -->
                                                     </div>
                                                 </a>
@@ -68,15 +77,23 @@
                                                 <sly data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier=(card.identifier ? card.identifier : ((card.blogtext=='Blogs' ? 'Blogs' : (card.blogtext=='Podcasts' ? 'podcast' : '')))),
                                 tags=card.cat_type,count=(card.count ? card.count : '3'),
                                 basepagepath=(card.basepagepath ? card.basepagepath : ((card.blogtext=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center/blog' : (card.blogtext=='Podcasts' ? '/content/ifliwebsite/in/en/podcast' : '')))),
-                                specificpath=card.checkbox,pagepath=specificpath.pagepath,pagetags='',blogpage=''}">
+                                specificpath=card.checkbox,pagepath=specificpath.pagepath,pagetags=model.cqTags,blogpage='false',blogpagepath=''}">
                                                     <sly
                                                         data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
                                                         <div class="kldc-card">
-                                                            <a href="${dataListitem.pageurl @ extension='html'}">
-                                                                <div class="kldc-card-head">
-                                                                    <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
-                                                                        alt="blog-one">
-                                                                </div>
+                                                            <a href="${dataListitem.pageurl @ extension='html'}" >
+                                                                <sly data-sly-test="${card.identifier!='videos'}">
+                                                                    <div class="kldc-card-head">
+                                                                        <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
+                                                                            alt="blog-one">
+                                                                    </div>
+                                                                </sly>
+                                                                <sly data-sly-test="${card.identifier=='videos'}">
+                                                                    <div class="kldc-card-head" data-video-link="https://www.youtube.com/embed/${dataListitem.youtubeId}">
+                                                                        <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
+                                                                            alt="blog-one">
+                                                                    </div>
+                                                                </sly>
                                                                 <div class="kldc-card-body">
                                                                     <div class="kldc-tagging">
                                                                         <sly
@@ -84,16 +101,16 @@
                                                                             <p class="chip-text">${tags}</p>
                                                                         </sly>
                                                                     </div>
-                                                                    <p class="kldc-card-title">
+                                                                    <p class="kldc-card-title" itemprop="itemListElement">
                                                                         ${dataListitem.podcasttitle
                                                                         ||
                                                                         dataListitem.blogtitle}</p>
                                                                     <p class="views">${dataListitem.poddesc ||
                                                                         dataListitem.authorName}
                                                                         • ${dataListitem.podcastdate ||
-                                                                        dataListitem.blog_date} •
-                                                                        ${dataListitem.viewcount} Views</p>
-                                                                    <p class="kldc-card-desc">${dataListitem.blog_desc}
+                                                                        dataListitem.blog_date} 
+                                                                        <sly data-sly-test="${dataListitem.viewcount}"> • ${dataListitem.viewcount} Views</sly></p>
+                                                                    <p class="kldc-card-desc" data-sly-test="${card.identifier!='videos'}">${dataListitem.blog_desc}
                                                                     </p>
                                                                     <!-- <a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read
                                                                 more</a> -->
@@ -115,34 +132,33 @@
             <sly
                 data-sly-test="${pageProperties['cq:template'] =='/conf/ifliwebsite/settings/wcm/templates/blog---detail---learn'}">
                 <div class="klc-body-main">
-                    <div class="kldc-body active" id="tab${cardList.count}">
+                    <div class="kldc-body kldc-body-slick active" id="tab${cardList.count}">
                         <sly
-                            data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier=Blogs,
+                            data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier='Blogs',
                                                     tags=card.cat_type,count=(card.count ? card.count : '3'),
                                                     basepagepath='/content/ifliwebsite/in/en/knowledge-center/blog',
                                                     specificpath='',pagepath='',pagetags=model.cqTags,blogpage='true',blogpagepath=currentPage.path}">
                             <sly data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
-                                <br />
                                 <div class="kldc-card">
                                     <a href="${dataListitem.pageurl @ extension='html'}">
-                                        <div class="kldc-card-head">
-                                            <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
-                                                alt="blog-one">
-                                        </div>
+                                            <div class="kldc-card-head">
+                                                <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
+                                                    alt="blog-one">
+                                            </div>
                                         <div class="kldc-card-body">
                                             <div class="kldc-tagging">
                                                 <sly data-sly-list.tags="${dataListitem.blogtags}">
                                                     <p class="chip-text">${tags}</p>
                                                 </sly>
                                             </div>
-                                            <p class="kldc-card-title"> ${dataListitem.podcasttitle
+                                            <p class="kldc-card-title" itemprop="itemListElement"> ${dataListitem.podcasttitle
                                                 ||
                                                 dataListitem.blogtitle}</p>
                                             <p class="views">${dataListitem.poddesc ||
                                                 dataListitem.authorName}
                                                 • ${dataListitem.podcastdate ||
-                                                dataListitem.blog_date} •
-                                                ${dataListitem.viewcount} Views</p>
+                                                dataListitem.blog_date} 
+                                                <sly data-sly-test="${dataListitem.viewcount}"> • ${dataListitem.viewcount} Views</sly></p>
                                             <p class="kldc-card-desc">${dataListitem.blog_desc}</p>
                                             <!-- <a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read
                                         more</a> -->
@@ -155,14 +171,14 @@
                 </div>
             </sly>
         </div>
+        <div class="adp-view">
+            <a class="adv-click" data-sly-attribute.href="${properties.viewallLink @ extension='html'}">
+                <div class="adp-view-body" data-sly-test="${properties.viewall}">
+                    <p>${properties.viewall}</p>
+                    <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="left-arrow">
+                </div>
+            </a>
+        </div>
     </div>
 </sly>
 
-<div class="adp-view">
-    <a class="adv-click" data-sly-attribute.href="${properties.viewallLink}">
-        <div class="adp-view-body" data-sly-test="${properties.viewall}">
-            <p>${properties.viewall}</p>
-            <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="left-arrow">
-        </div>
-    </a>
-</div>

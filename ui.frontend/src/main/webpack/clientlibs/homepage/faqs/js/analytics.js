@@ -11,6 +11,9 @@ try {
     if (viewAllCta) {
         viewAllCta.addEventListener('click', function (event) {
             var ctaText = event.target.textContent.trim();
+            if(!ctaText){
+                ctaText = event.target.previousElementSibling.textContent.trim();
+            }
             var ctaTitle = event.target.closest('.teaser').querySelector('.cmp-teaser__title').textContent.trim();
             ctaInteraction(ctaText, ctaTitle, 'faq component', ' ')
         });
@@ -23,7 +26,11 @@ try {
                 var ctaTitle = '';
                 if(document.querySelector(".faq-component .cmp-teaser__title"))
                     ctaTitle = document.querySelector(".faq-component .cmp-teaser__title").textContent.trim();
-                widgetInteraction(ctaText, ctaTitle, 'faq component', ' ');
+                if (event.currentTarget.closest(".tab-analytics-fix")) {
+                    widgetInteraction(ctaText, ctaTitle, 'fund portfolio', ' ');
+                } else {
+                    widgetInteraction(ctaText, ctaTitle, 'faq component', ' ');
+                }
             });
         });
     }
@@ -37,7 +44,13 @@ try {
                 // }
                 if(event.currentTarget.querySelector(".cmp-contentfragment__title.negative")){
                     var ctaText = event.target.textContent.trim();
-                    var ctaTitle = event.target.closest('.cmp-tabs') ? event.target.closest('.cmp-tabs').querySelector('.cmp-tabs__tablist .cmp-tabs__tab--active').textContent.trim() : '';
+                    var ctaTitle = '';
+                    if (event.target.closest('.cmp-tabs')) {
+                        ctaTitle = event.target.closest('.cmp-tabs').querySelector('.cmp-tabs__tablist .cmp-tabs__tab--active').textContent.trim();
+                    } else {
+                        ctaTitle = event.target.closest('.faq-component').querySelector('.ifl-title .cmp-title__text').textContent.trim();
+                    }
+                    // var ctaTitle = event.target.closest('.cmp-tabs') ? event.target.closest('.cmp-tabs').querySelector('.cmp-tabs__tablist .cmp-tabs__tab--active').textContent.trim() : '';
                     faqClick(ctaText, ctaTitle, 'faq component', '');
                 }
             });

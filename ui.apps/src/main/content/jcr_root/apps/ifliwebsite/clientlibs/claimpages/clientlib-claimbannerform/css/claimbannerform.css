@@ -1,0 +1,467 @@
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/claimpages/claim-banner-form/css/claim-banner-form.scss ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.register-claim-container .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+}
+@media (max-width: 1024px) {
+  .register-claim-container .cmp-container {
+    display: block;
+  }
+}
+@media (max-width: 767px) {
+  .register-claim-container .cmp-container {
+    display: block;
+  }
+}
+
+.claim-banner-form__title-container .claim-banner-form__title {
+  margin-bottom: 40px;
+}
+@media (max-width: 1400px) {
+  .claim-banner-form__title-container .claim-banner-form__title {
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 767px) {
+  .claim-banner-form__title-container .claim-banner-form__title {
+    margin-bottom: 24px;
+  }
+}
+.claim-banner-form__title-container .claim-banner-form__title .cmp-title__text {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+}
+.claim-banner-form__title-container .claim-banner-form__desc {
+  margin-bottom: 24px;
+}
+@media (max-width: 1400px) {
+  .claim-banner-form__title-container .claim-banner-form__desc {
+    margin-bottom: 10px;
+  }
+}
+.claim-banner-form__title-container .claim-banner-form__desc h5 {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 24px;
+}
+.claim-banner-form__main-container {
+  border-top: 0.4px solid #B3B0B1;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 24px;
+}
+@media (max-width: 1400px) {
+  .claim-banner-form__main-container {
+    gap: 10px;
+  }
+}
+.claim-banner-form__content-wrap {
+  width: 100%;
+}
+.claim-banner-form__content-wrap.d-flex {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .claim-banner-form__content-wrap.d-flex {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.claim-banner-form__content-wrap.d-flex .input_wrapper .dropdown_container {
+  gap: 0px;
+}
+.claim-banner-form__content-wrap .input_wrapper {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 8px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+@media (max-width: 1400px) {
+  .claim-banner-form__content-wrap .input_wrapper {
+    gap: 0px;
+  }
+}
+.claim-banner-form__content-wrap .input_wrapper .input_label {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.claim-banner-form__content-wrap .input_wrapper .dropdown_container {
+  border-radius: 8px;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding: 10px 12px;
+  position: relative;
+}
+@media (max-width: 1400px) {
+  .claim-banner-form__content-wrap .input_wrapper .dropdown_container {
+    padding: 7px 12px;
+  }
+}
+.claim-banner-form__content-wrap .input_wrapper .dropdown_container::after {
+  height: 24px;
+}
+.claim-banner-form__content-wrap .input_wrapper .dropdown_container.rotate_img:after {
+  height: 24px;
+}
+.claim-banner-form__content-wrap .input_wrapper .dropdown_container.calender_img:after {
+  content: url("/content/dam/ifliwebsite/icons/calnder-icon.svg");
+  height: 24px;
+}
+.claim-banner-form__content-wrap .input_wrapper .dropdown_container.calender_img.rotate_img:after {
+  -webkit-transform: none;
+          transform: none;
+}
+.claim-banner-form__content-wrap .input_wrapper .dropdown_container .dropdown-content {
+  padding: 8px 0px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  top: 49px;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  background: #FFFFFF;
+}
+.claim-banner-form__content-wrap .input_wrapper .dropdown_container .dropdown-content li {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding: 14px 16px;
+}
+.claim-banner-form__content-wrap .input_wrapper .dropdown_container .dropdown-content li a {
+  display: block;
+  width: 100%;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+}
+.claim-banner-form__content-wrap .input_wrapper .dropdown_container .dropdown-content li.active {
+  background: #FFEFE4;
+}
+.claim-banner-form__content-wrap .input_wrapper .dropdown_container .dropdown-content li.active a {
+  line-height: 18.56px;
+  letter-spacing: -0.2px;
+  font-weight: 700;
+}
+.claim-banner-form__content-wrap .input_wrapper .calendar-box {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  text-align: center;
+  border: 0.4px solid #B3B0B1;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  position: relative;
+  /*  #calendarContainer {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    // transform: translate3d(118px, 47px, 0px) !important;
+    // top: 47px;
+    // right: 4%;
+    border-radius: 10px;
+    @include mobile{
+        // transform: translate3d(118px, -56px, 0px) !important;
+        // right: 0%;
+    }
+    .monthYearSelector{
+        display: flex;
+        justify-content: space-evenly;
+        background-color: #F26522;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+        padding: 8px;
+        select{
+            &:focus {
+                outline: none;
+              }
+        } 
+        .monthYearCommon{
+            border: none;
+            color:black;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 5px;
+        }
+
+    }
+
+    #calendar {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        // gap: 17px;
+        padding: 10px 0;
+        cursor: pointer;
+        .day {
+            text-align: center;
+            padding: 5px;
+            border-radius: 5px;
+            transition: background-color 0.3s;    
+            &.current-day {
+                background-color: #F26522;
+                color: #FFFFFF;
+            }
+            &.selected-day {
+                background-color: #5cb85c; 
+                color: #fff;
+            }
+        }
+    }
+    #daysOfWeek {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        // gap: 5px;
+        padding-top: 10px;
+        // font-weight: bold;
+    }
+  } */
+}
+.claim-banner-form__content-wrap .input_wrapper .calendar-box .input-field-with-img {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 100%;
+  position: relative;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  cursor: pointer;
+}
+.claim-banner-form__content-wrap .input_wrapper .calendar-box .input-field-with-img:after {
+  content: url("/content/dam/ifliwebsite/icons/calnder-icon.svg");
+  height: 24px;
+  position: absolute;
+  right: 15px;
+  top: 10px;
+}
+@media (max-width: 767px) {
+  .claim-banner-form__content-wrap .input_wrapper .calendar-box .input-field-with-img:after {
+    top: 6px;
+  }
+}
+.claim-banner-form__content-wrap .input_wrapper .calendar-box .input-field-with-img #dobInput {
+  background: transparent;
+  z-index: 1;
+  width: 100%;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+}
+@media (max-width: 1400px) {
+  .claim-banner-form__content-wrap .input_wrapper .calendar-box .input-field-with-img #dobInput {
+    padding: 10px;
+  }
+}
+.claim-banner-form__content-wrap .input_wrapper .input-field {
+  border-radius: 8px;
+  border: 0.4px solid #B3B0B1;
+  background: #FFFFFF;
+  padding: 14px 12px;
+}
+@media (max-width: 1400px) {
+  .claim-banner-form__content-wrap .input_wrapper .input-field {
+    padding: 10px 12px;
+  }
+}
+.claim-banner-form__content-wrap .input_wrapper .input-field::-webkit-input-placeholder {
+  color: var(--grays-gray-500, #898587);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.claim-banner-form__content-wrap .input_wrapper .input-field::-moz-placeholder {
+  color: var(--grays-gray-500, #898587);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.claim-banner-form__content-wrap .input_wrapper .input-field:-ms-input-placeholder {
+  color: var(--grays-gray-500, #898587);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.claim-banner-form__content-wrap .input_wrapper .input-field::-ms-input-placeholder {
+  color: var(--grays-gray-500, #898587);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.claim-banner-form__content-wrap .input_wrapper .input-field::placeholder {
+  color: var(--grays-gray-500, #898587);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+.claim-banner-form__button-wrap {
+  width: 100%;
+}
+.claim-banner-form__button-wrap .claim-banner-form__button {
+  border-radius: 100px;
+  background: #F26522;
+  max-width: 194px;
+  width: 100%;
+  padding: 14px 24px;
+  color: #FFFFFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 18.56px;
+  border: none;
+}
+@media (max-width: 1400px) {
+  .claim-banner-form__button-wrap .claim-banner-form__button {
+    padding: 8px 24px;
+  }
+}
+@media (max-width: 767px) {
+  .claim-banner-form__button-wrap .claim-banner-form__button {
+    max-width: none;
+  }
+}
+.claim-banner-form .disclaimer {
+  margin-top: 16px;
+  padding: 24px;
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+  border-radius: 12px;
+  border: 1px solid #FFD0AF;
+  background: #FFEFE4;
+}
+@media (max-width: 1400px) {
+  .claim-banner-form .disclaimer {
+    padding: 10px 24px;
+    margin-top: 0px;
+  }
+}
+@media (max-width: 767px) {
+  .claim-banner-form .disclaimer {
+    gap: 16px;
+    padding: 24px 16px;
+    margin-top: 32px;
+    margin-bottom: 32px;
+  }
+}
+.claim-banner-form .disclaimer-content {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 8px;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+}
+.claim-banner-form .disclaimer-content__heading {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 22px;
+}
+.claim-banner-form .disclaimer-content__link {
+  color: #19417A;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  -webkit-text-decoration-line: underline;
+          text-decoration-line: underline;
+}
+.claim-banner-form .disclaimer .discard-img-wrapper .doc-image {
+  cursor: pointer;
+}
+.claim-banner-form .disclaimer-mob {
+  display: none;
+}
+@media (max-width: 767px) {
+  .claim-banner-form .disclaimer-mob {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+  }
+}
+@media (max-width: 767px) {
+  .claim-banner-form .disclaimer-dsk {
+    display: none;
+  }
+}

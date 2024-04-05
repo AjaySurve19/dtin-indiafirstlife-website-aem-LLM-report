@@ -1,13 +1,16 @@
 import { generateLeadCreationRequest , updateGenerateLeadCreationRequest } from "../js/biz"
 import { openThankYouPopup } from "../js/getcallbacktab";
 import { closeBookTimePopup } from "../../../../customer-service/popup/js/popup";
+import { getCallBackButtons } from "../js/analytics";
+import { bookaCallButton } from "../js/analytics";
 
 /* Tocken API Call Start */
 
 export function callTokenizationApiIFLI(bookCallData) {
-    let apiUrl = apiConfig.tokenization;
-    var data = "grant_type=client_credentials";
-
+    let apiUrl = apiConfig.tokenbasedapi;
+   // var data = "grant_type=client_credentials";
+   var data = new FormData();
+    data.append("siteidentifier", "api_sf_tokenization");
     var xhr = new XMLHttpRequest();
 
     xhr.addEventListener("readystatechange", function () {
@@ -18,8 +21,8 @@ export function callTokenizationApiIFLI(bookCallData) {
     });
 
     xhr.open("POST", apiUrl);
-    xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
-    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    // xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
+    // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
 
     xhr.send(data);
 }
@@ -53,7 +56,12 @@ function getLeadCreationApi(access_token , bookCallData) {
             openThankYouPopup();
             /* Close Book time Popup */
             if(bookCallData){
+                bookaCallButton(bookCallData.target);
                 closeBookTimePopup();
+            }
+            else{
+                var analyticsElem = document.querySelector('.getcallback-tab-section .submit-feedback-btn');
+                getCallBackButtons(analyticsElem);
             }
             /* clear inputs Book a time Popup */
             /* clearBookTimePopupValues();  */
