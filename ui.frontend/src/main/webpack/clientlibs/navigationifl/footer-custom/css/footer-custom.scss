@@ -321,5 +321,9 @@
     .avaamo__icon{
         width: 65px;
         margin-right: 15px;
+        @include mobile{
+            margin-right: 12px;
+            height: 70px;
+        }
     }
 }
