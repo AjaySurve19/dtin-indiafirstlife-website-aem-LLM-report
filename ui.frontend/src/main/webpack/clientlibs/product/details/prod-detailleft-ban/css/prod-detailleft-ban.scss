@@ -170,7 +170,7 @@
                                             // width: 193px;
                                             width: 252px;
                                             height: 48px;
-
+                                            color: var(--grays-white, #fff);
                                             padding: 0px 24px;
                                             justify-content: center;
                                             align-items: center;
@@ -188,10 +188,9 @@
                                                 line-height: 16px;
                                                 width: 168px;
                                                 height: 40px;
+                                                width: 100%;
                                             }
-                                            .single-btn {
-                                                color: var(--grays-white, #FFF);
-                                            }
+                                            
                                         }
 
                                     }
