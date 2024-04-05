@@ -122,7 +122,7 @@ export function rendercardsHTML(card) {
     let cardUrl = card.url || '';
     let cardHeading = card.heading || '';
 
-    cardsinnerHTML = '<a href="' + (cardUrl || '#') + '" class="pdfCard_redirect">' +
+    cardsinnerHTML = '<a href="' + (cardUrl || '#') + '" class="pdfCard_redirect '+(cardHeading ? '' : 'dsp-none')+'">' +
         '       <div class="pdfCards">' +
         '           <div class="pdfCard_title ' + (cardHeading ? '' : 'dsp-none') + '">' +
         '               <span>' + cardHeading + '</span>' +
@@ -162,8 +162,6 @@ function sortRenderdropdown(currentFolderNamesArray, drop) {
         const camelCase = item.replace(/-([a-z])/g, (match, group) => group.toUpperCase());
         return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
     });
-
-    // drop.querySelector(".dropdown_wrap .dropdown-content").innerHTML = '';
 
     // Render HTML For Dropdown on basis of data-dropdown-key attribute
     camelCaseArray.forEach((currentValue, index) => {
