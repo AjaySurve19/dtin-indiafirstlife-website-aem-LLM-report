@@ -3,8 +3,8 @@
   "navReturnsGrant.type":"client_credentials",
   "navAuthUrl":"https://uatgcpapi.indiafirstlife.com/getfundnavdetails/oauth/token/",
   "navReturnsauthUrl":"https://uatgcpapi.indiafirstlife.com/getfundirrdetail/oauth/token/",
-  "navReturnsauthHeader":"Basic NjYyOWExYmFjMTUyNDlkMWFjMjA5MmNhMjRlMGQyZjE6WldFNU5EUTNNMk10T0Rnd01DMDBZVFE0TFdGaVpUTXRZemt3TlRRd05tWTRNREF5",
+  "navReturnsauthHeader":"Basic MTgxZTUyYjg2MmMxNDM4ZTlkZWZkNGM4ZDhjMTQyMWY6WkRWbU9HVmxPRGN0WWpGa1l5MDBNVFF6TFRoaVltWXRORGxrTldVNE16Vm1PREE0",
   "navReturnsApiUrl":"https://uatgcpapi.indiafirstlife.com/getfundirrdetail/",
-  "navauthHeader":"Basic NjlkMTIzNzY1NmM0NDhlODg0ZjkzOThjZmYwMTAzYmY6TldSak5qQTBNV1F0Tm1VMllTMDBaRFV3TFdJMVlUSXROall6TURReVlXUXhaREZp",
+  "navauthHeader":"Basic ZDI4ZDg5ZDkyZWZhNGM5NmI2NTA2MDkzZTFjYjQ3MTY6Tm1Wa01XUmtOMlF0TnpoaVppMDBNamc1TFdKak9EY3ROekU0TVRrek5qRTVOalps",
   "navGrant.type":"client_credentials"
 }
