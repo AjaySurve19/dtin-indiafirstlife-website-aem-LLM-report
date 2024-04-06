@@ -1,0 +1,317 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+
+
+.askexpert-formbg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    /* Semi-transparent background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    @include mobile {
+        align-items: end;
+    }
+
+    .askexpert-form {
+        border-radius: 16px;
+        background: var(--Grays-White, #FFF);
+        max-width: 486px;
+        width: 100%;
+        padding: 32px 24px;
+
+        @include mobile {
+            padding: 14px 24px 24px 24px;
+            max-width: unset;
+            width: 100%;
+        }
+
+        .mob-close-wrapper {
+
+            @include mobile {
+                padding-bottom: 38px;
+
+                display: flex;
+                justify-content: center;
+
+            }
+
+            .mob-close {
+                display: none;
+                cursor: pointer;
+
+                @include mobile {
+                    display: block;
+                    width: 24px;
+                    height: 4px;
+                }
+            }
+
+
+
+        }
+
+        .desktop-close-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+
+            .mesg-para-wrapper {
+                display: flex;
+                align-items: center;
+
+
+                .mesg-img {
+                    height: 40px;
+                    width: 40px;
+                    cursor: pointer;
+
+                }
+
+                .ask-form-header {
+                    color: var(--Grays-Black, #221F20);
+                    font-family: $gotham-pro;
+                    font-size: rem(24px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 25.92px;
+                    margin-left: 16px;
+
+
+
+                }
+
+            }
+
+
+
+            .desk-close-btn {
+                height: 32px;
+                width: 32px;
+                cursor: pointer;
+
+                @include mobile {
+                    display: none;
+                }
+
+            }
+        }
+
+        .form-mesg {
+            color: var(--Grays-Black, #221F20);
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-weight: map-get($font-weights, regular);
+            line-height: 19.6px;
+            letter-spacing: -0.2px;
+            margin-bottom: 16px;
+        }
+
+        .askexpert-formsection {
+            .name-wrapper {
+                margin-bottom: 19px;
+                display: flex;
+                flex-direction: column;
+                position: relative;
+
+                @include mobile {
+                    margin-bottom: 16px;
+                }
+
+                .name-label {
+                    color: var(--Grays-Black, #221F20);
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 19.6px;
+                    letter-spacing: -0.2px;
+                    width: 100%;
+                    margin-bottom: 8px;
+
+                }
+
+                .name-input {
+                    color: var(--Grays-Gray-500, #221F20);
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 16.24px;
+                    letter-spacing: -0.2px;
+                    width: 100%;
+                    border-radius: 8px;
+                    border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                    background: var(--Grays-White, #FFF);
+                    padding: 10px 12px;
+                    height: 44px;
+
+                    &::placeholder {
+                        color: var(--Grays-Gray-500, #898587);
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 16.24px;
+                        letter-spacing: -0.2px;
+                    }
+                }
+
+                .right-icon-place {
+                    display: none;
+                    height: 24px;
+                    width: 24px;
+                    height: 24px;
+                    position: absolute;
+                    right: 2.5%;
+                    top: 38px;
+                    cursor: pointer;
+                }
+            }
+        }
+
+        .gender-opt {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 24px;
+
+            @include mobile {
+                width: 100%;
+            }
+
+
+
+            label {
+                color: var(--Grays-Black, #221F20);
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-style: normal;
+                font-weight: 400;
+                line-height: 19.6px;
+                letter-spacing: -0.2px;
+            }
+
+
+
+            .gender {
+                display: flex;
+                padding: 4px;
+                justify-content: space-between;
+                align-items: center;
+                border-radius: 8px;
+                border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                background: var(--Grays-White, #FFF);
+
+                .selected {
+                    border-radius: 5px;
+                    background: var(--IFL-Dark-blue, #00427E);
+
+                    p {
+                        color: #FFF;
+                    }
+
+                }
+
+                .selected img.grey-img {
+                    display: none;
+                }
+
+                .selected img.white-img {
+                    display: block;
+                }
+
+                img.white-img {
+                    display: none;
+                }
+
+
+                div {
+                    display: flex;
+                    padding: 4px;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 4px;
+                    flex: 1 0 0;
+                    cursor: pointer;
+                    height: 36px;
+
+                    p {
+                        color: var(--Grays-Black, #221F20);
+                        text-align: center;
+                        font-family: $gotham-pro;
+                        font-size: rem(12px);
+                        font-style: normal;
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 23px;
+                        letter-spacing: -0.2px;
+                    }
+
+
+                    img {
+                        width: 24px;
+                        height: 24px;
+                    }
+                }
+
+            }
+        }
+
+        .bookcall-timeslot-wrapper {
+            display: flex;
+            gap: 24px;
+
+            .bookslot-btn {
+                max-width: 207px;
+                width: 100%;
+                padding: 0px 24px;
+                color: var(--Brand-Dark-Blue-Dark-Blue-1000, #1C2945);
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 18.56px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: white;
+                border-radius: 100px;
+                border: 0.4px solid var(--Grays-Gray-600, #757172);
+                height: 48px;
+                outline: none;
+                cursor: pointer;
+
+            }
+
+            .timeslot-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 100px;
+                background: var(--IFL-Orange, #F26522);
+                height: 48px;
+                max-width: 207px;
+                width: 100%;
+                padding: 0px 24px;
+                color: var(--Flowkit-White, #FFF);
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 18.56px;
+                border: none;
+                outline: none;
+                cursor: pointer;
+            }
+        }
+
+    }
+
+}
+
+.dsp-popup {
+    display: none;
+}

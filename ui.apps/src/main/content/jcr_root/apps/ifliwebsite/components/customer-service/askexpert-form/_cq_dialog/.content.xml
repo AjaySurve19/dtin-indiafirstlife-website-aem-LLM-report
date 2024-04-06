@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Ask Expert"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <column
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                    
+                    <popupcrossiconmobile
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                    fieldDescription="Add popup cross icon for mobile "
+                    fieldLabel="Add popup cross icon for mobile"
+                    name="./popupcrossiconmobile" />
+
+                    <popupmesgimg
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                        fieldDescription="add popup mesg image"
+                        fieldLabel="add popup mesg image"
+                        name="./popupmesgimg" />
+                    <popupheader
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add popup header"
+                        fieldLabel="Add popup header"
+                        name="./popupheader" />
+                    <popupcrossicon
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                        fieldDescription="Add popup cross icon"
+                        fieldLabel="Add popup cross icon"
+                        name="./popupcrossicon" />
+
+
+                    <popupdescription
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add popup description"
+                        fieldLabel="Add popup description"
+                        name="./popupdescription" />
+
+
+                    <namelabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add name label"
+                        fieldLabel="Add name label"
+                        name="./namelabel" />
+
+                    <nameplaceholder
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add name placeholder"
+                        fieldLabel="Add name placeholder"
+                        name="./nameplaceholder" />
+
+                        <mobilelabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add mobile label"
+                        fieldLabel="Add mobile label"
+                        name="./mobilelabel" />
+
+                        <mobileplaceholder
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add mobile placeholder"
+                        fieldLabel="Add mobile placeholder"
+                        name="./mobileplaceholder" />
+
+                          
+                        <genderlabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add gender label"
+                        fieldLabel="Add gender label"
+                        name="./genderlabel" />
+
+                        <gender-multifield
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true"
+                        fieldLabel="Gender Tab">
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            name="./gendermulti">
+                            <items jcr:primaryType="nt:unstructured">
+                                <columns
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <greycolor
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                            fieldLabel="Enter image for greycolor"
+                                            name="./greycolor"/>
+
+                                            <whitecolor
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                            fieldLabel="Enter image for whitecolor"
+                                            name="./whitecolor"/>
+
+                                            <gendertext
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Enter gender text"
+                                            name="./gendertext"/>
+
+                                        
+                                    </items>
+                                </columns>
+                            </items>
+                        </field>
+                    </gender-multifield>
+
+                        <booknowbtn
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add book now button text"
+                        fieldLabel="Add book now button text"
+                        name="./booknowbtn" />
+
+                        <timeslotbtn
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add time slot button text"
+                        fieldLabel="Add time slot button text"
+                        name="./timeslotbtn" />
+
+                        
+
+
+                </items>
+            </column>
+        </items>
+    </content>
+</jcr:root>

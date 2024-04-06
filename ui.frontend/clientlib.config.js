@@ -130,6 +130,7 @@ const cliArray = [
   { name: "smsservices", module: "customer-services" },
   { name: "popupthankyou", module: "customer-services" },
   { name: "askexpert", module: "customerService" },
+  { name: "askexpertform", module: "customerService" },
   { name: "popup", module: "customerService" },
   { name: "branchlocator", module: "customerService" },
   { name: "investorRelations", module: "investorRelations" },
