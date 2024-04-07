@@ -40,7 +40,7 @@ export function rendercards(event, dropitem) {
         let nextelement = event.target.closest(".input_wrapper").nextElementSibling.getAttribute("data-dropdown-key");
         let currentFolder = [];
         cards.map(function (item) {
-            if (item[selectedtarget] == event.target.closest(".dropdown-content").parentElement.querySelector("p").innerHTML) {
+            if (item[selectedtarget].toLowerCase().trim() == event.target.closest(".dropdown-content").parentElement.querySelector("p").innerHTML.toLowerCase().trim()) {
                 currentFolder.push(item[nextelement]);
             }
         });
@@ -59,7 +59,7 @@ export function rendercards(event, dropitem) {
             } else {
                 currentdrop = event.target.querySelector("a").innerHTML;
             }
-            if (currentdrop.toLowerCase().trim() == cards[i][event.target.closest(".input_wrapper").getAttribute("data-dropdown-key").trim()]) {
+            if (currentdrop.toLowerCase().trim() == cards[i][event.target.closest(".input_wrapper").getAttribute("data-dropdown-key").toLowerCase().trim()]) {
                 rendercardsHTML(cards[i]);
             }
         }
@@ -149,16 +149,45 @@ function sortRenderdropdown(currentFolderNamesArray, drop) {
     /**Sort in descending order*/
     const sortedArray = uniqueArray.sort((a, b) => customSort(a, b));
 
-    sortedArray.sort((a, b) => {
-        const monthOrder = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-        return monthOrder.indexOf(a.charAt(0).toUpperCase() + a.slice(1)) - monthOrder.indexOf(b.charAt(0).toUpperCase() + b.slice(1));
-    });
-
+    // sortedArray.sort((a, b) => {
+    //     const monthOrder = {
+    //         "jan": 0,
+    //         "feb": 1,
+    //         "mar": 2,
+    //         "apr": 3,
+    //         "may": 4,
+    //         "jun": 5,
+    //         "jul": 6,
+    //         "aug": 7,
+    //         "sep": 8,
+    //         "oct": 9,
+    //         "nov": 10,
+    //         "dec": 11
+    //     };
+        
+    //     return monthOrder.indexOf(a.slice(0, 3).toLowerCase()) - monthOrder.indexOf(b.slice(0, 3).toLowerCase());
+    // });
+    const monthOrder = {
+        "jan": 0,
+        "feb": 1,
+        "mar": 2,
+        "apr": 3,
+        "may": 4,
+        "jun": 5,
+        "jul": 6,
+        "aug": 7,
+        "sep": 8,
+        "oct": 9,
+        "nov": 10,
+        "dec": 11
+    };
+    
+    sortedArray.sort((a, b) => monthOrder[a] - monthOrder[b]);
     const camelCaseArray = sortedArray.map(item => {
         const camelCase = item.replace(/-([a-z])/g, (match, group) => group.toUpperCase());
         return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
     });
-
+    drop.querySelector(".dropdown_wrap .dropdown-content").innerHTML = '';
     camelCaseArray.forEach((currentValue, index) => {
         let dropitems = '<li class=""><a>' + currentValue + '</a></li>';
         drop.querySelector(".dropdown_wrap .dropdown-content").innerHTML += dropitems;
@@ -187,7 +216,7 @@ function customSort(itemA, itemB) {
             return [parseInt(matchYear[1]), parseInt(matchYear[1]), 'year'];
         } else if (matchMonthDay) {
             const month = matchMonthDay[1].toLowerCase();
-            const monthIndex = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'].indexOf(month);
+            const monthIndex = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(month);
             return [monthIndex, parseInt(matchMonthDay[2]), 'month-day'];
         } else {
             return [];
