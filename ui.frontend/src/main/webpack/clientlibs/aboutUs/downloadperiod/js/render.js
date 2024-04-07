@@ -143,10 +143,10 @@ export function rendercardsHTML(card) {
 /**Get Unquiue values for Dropdown */
 function sortRenderdropdown(currentFolderNamesArray, drop) {
 
-    // Unique Values
+    /**Unique Values*/
     const uniqueArray = Array.from(new Set(currentFolderNamesArray));
 
-    // Sort in descending order
+    /**Sort in descending order*/
     const sortedArray = uniqueArray.sort((a, b) => customSort(a, b));
 
     sortedArray.sort((a, b) => {
@@ -154,13 +154,11 @@ function sortRenderdropdown(currentFolderNamesArray, drop) {
         return monthOrder.indexOf(a.charAt(0).toUpperCase() + a.slice(1)) - monthOrder.indexOf(b.charAt(0).toUpperCase() + b.slice(1));
     });
 
-    // Camel Case
     const camelCaseArray = sortedArray.map(item => {
         const camelCase = item.replace(/-([a-z])/g, (match, group) => group.toUpperCase());
         return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
     });
 
-    // Render HTML For Dropdown on basis of data-dropdown-key attribute
     camelCaseArray.forEach((currentValue, index) => {
         let dropitems = '<li class=""><a>' + currentValue + '</a></li>';
         drop.querySelector(".dropdown_wrap .dropdown-content").innerHTML += dropitems;
