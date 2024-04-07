@@ -771,6 +771,14 @@
               line-height: 13.92px;
             }
           }
+          .approved-mob{
+            border: 1px solid var(--Semantics-Red-600, #44ac53);
+            background: var(--Semantics-Red-100, #ddf7e1);
+          }
+          .rejected-mob{
+            border: 1px solid var(--Semantics-Red-600, #cc4242);
+            background: var(--Semantics-Red-100, #ffdcdc);
+          }
         }
 
         .date-time-wrapper {

@@ -313,7 +313,7 @@ $(".log-in-btn").click(function (event) {
                     localStorage.setItem('applicationRes', JSON.stringify(res));
 
                     getApplicationResp(applicationResData, 'application');
-
+                    localStorage.removeItem('applicationRes')
                     // console.log(applicationResData);
                 }).catch(function (error) {
                     console.error(error);
@@ -332,11 +332,11 @@ $(".log-in-btn").click(function (event) {
                     console.log(res);
 
                     let applicationResData = res?.getPolicySummaryResponse;
-
+                    localStorage.ha
                     localStorage.setItem('applicationRes', JSON.stringify(res));
 
                     getApplicationResp(applicationResData, 'emailMobile');
-
+                    localStorage.removeItem('applicationRes');
                 }).catch(function (error) {
                     console.error(error);
                 })
