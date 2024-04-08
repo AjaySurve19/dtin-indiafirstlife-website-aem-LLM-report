@@ -1451,3 +1451,54 @@ export function newsletterSubscription(ctaTitle,componentName,productId){
         }
     })
 }
+
+//when user click on continue button on different stages of plan journey
+export function planstepContinue(planName,stageName,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"planstepContinue",
+        "data":{
+            "planName":planName,
+            "stageName":stageName,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user click on previous button on different stages of plan journey
+export function plansteppreviousClick(planName,stageName,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"plansteppreviousClick",
+        "data":{
+            "planName":planName,
+            "stageName":stageName,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user click on continue button on plan journey lead form
+export function planstepleadCreated(planName,stageName,leadId,mobileNo,emailId,gender,optformarketlinkedPlan,suggestedProduct,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"planstepleadCreated",
+        "data":{
+            "planName":planName,
+            "stageName":stageName,
+            "leadId":leadId,
+            "mobileNo":mobileNo,
+            "emailId":emailId,
+            "gender":gender,
+            "optformarketlinkedPlan":optformarketlinkedPlan,
+            "suggestedProduct":suggestedProduct,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}

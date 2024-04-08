@@ -3,18 +3,18 @@ import { ctaInteraction } from '../../../analytics/js/data-layer';
 import { bannerInteraction } from '../../../analytics/js/data-layer';
 
 try{
-var bannerCard = document.querySelectorAll(".banner .banner__left .banner-cards .banner-cards__item");
+// var bannerCard = document.querySelectorAll(".banner .banner__left .banner-cards .banner-cards__item");
 var bannerButtons = document.querySelectorAll(".banner__right .video-card .cmp-teaser .cmp-teaser__action-container a");
 
-if (bannerCard.length > 0) {
-    bannerCard.forEach(function (element) {
-        element.addEventListener('click', function (event) {
-            var ctaTitle = document.querySelector('.banner .banner__left .banner__left-text').textContent.trim().replace(/\n/g, ' ');
-            var ctaText = event.target.textContent.trim();
-            ctaInteraction(ctaText,ctaTitle,'home page banner left','');
-        });
-    });
-}
+// if (bannerCard.length > 0) {
+//     bannerCard.forEach(function (element) {
+//         element.addEventListener('click', function (event) {
+//             var ctaTitle = document.querySelector('.banner .banner__left .banner__left-text').textContent.trim().replace(/\n/g, ' ');
+//             var ctaText = event.target.textContent.trim();
+//             ctaInteraction(ctaText,ctaTitle,'home page banner left','');
+//         });
+//     });
+// }
 
 if (bannerButtons.length > 0) {
     if(!document.querySelector(".banner__right.productPageAnalytics")){
