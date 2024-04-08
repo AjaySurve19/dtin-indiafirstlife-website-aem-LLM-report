@@ -34,7 +34,7 @@ export function getAllCardDetails(cardObj, inputValue, identifier) {
         const allBlogTags = cardObj.reduce((tags, post) => {
             post.blogtags.forEach(tag => {
                 if (!tags.includes(tag)) {
-                    tags.push(tag.toLowerCase().replace(' ', '-'));
+                    tags.push(tag.toLowerCase());
                 }
             });
             return tags;
