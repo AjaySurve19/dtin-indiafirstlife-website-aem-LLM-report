@@ -1,5 +1,6 @@
 import { callGetSearchResultApi } from "./api";
 import { renderSearchResult } from "./render";
+import { getProductName } from "../../../customer-service/askexpert-form/js/biz";
 
 /* var header = document.querySelector('.header_container');
 
@@ -486,3 +487,53 @@ function clearSearchResult() {
   }
 }
 
+
+document.addEventListener('DOMContentLoaded', function () {
+  const askExpertSection = document.querySelector('#ask-expertheader');
+  const askExpertFormbg = document.querySelector('.askexpert-formbg');
+
+  if (askExpertSection && askExpertFormbg) {
+    askExpertSection.addEventListener('click', function () {
+      let productName = $('.prod-detail-leftupper .cmp-teaser__description h1').text();
+      getProductName(productName ? productName : '');
+      askExpertFormbg.style.display = 'flex';
+
+      
+      document.querySelector("#nameinput").value = "";
+      document.querySelector("#mobileinput").value = "";
+      var errorTextElements = document.querySelectorAll(".askexpert-formsection .name-wrapper .error-txt");
+
+      // Loop through each selected element
+      errorTextElements.forEach(function (errorTxtElement) {
+        // Clear the value of each error text element
+        errorTxtElement.value = "";
+      });
+      // Select all elements with the class "name-input"
+      var nameInputs = document.querySelectorAll('.name-input');
+
+      // Loop through each selected element
+      nameInputs.forEach(function (nameInput) {
+        // Remove the ".error-active" class from each element
+        nameInput.classList.remove('error-active');
+      });
+
+      var iconElements = document.querySelectorAll(".askexpert-formsection .name-wrapper .right-icon-place");
+      iconElements.forEach(function (iconElement) {
+
+        // Hide each icon element by setting its display style property to "none"
+        iconElement.style.display = "none";
+      });
+
+
+      var nameInputs = document.querySelectorAll('.name-input span');
+
+      nameInputs.forEach(function (nameInput) {
+
+        nameInput.setAttribute('class', '');
+      });
+
+
+
+    });
+  }
+});

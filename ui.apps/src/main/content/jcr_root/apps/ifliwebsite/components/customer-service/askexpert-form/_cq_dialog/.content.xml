@@ -12,13 +12,13 @@
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="granite/ui/components/foundation/container">
                 <items jcr:primaryType="nt:unstructured">
-                    
+
                     <popupcrossiconmobile
-                    jcr:primaryType="nt:unstructured"
-                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                    fieldDescription="Add popup cross icon for mobile "
-                    fieldLabel="Add popup cross icon for mobile"
-                    name="./popupcrossiconmobile" />
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                        fieldDescription="Add popup cross icon for mobile "
+                        fieldLabel="Add popup cross icon for mobile"
+                        name="./popupcrossiconmobile" />
 
                     <popupmesgimg
                         jcr:primaryType="nt:unstructured"
@@ -62,29 +62,58 @@
                         fieldLabel="Add name placeholder"
                         name="./nameplaceholder" />
 
-                        <mobilelabel
+                    <namevalidation
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add name placeholder"
+                        fieldLabel="Add name validation"
+                        name="./namevalidation" />
+
+                    <namemax
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add name placeholder"
+                        fieldLabel="Add maxlength for name field"
+                        name="./namemax" />
+
+
+                    <mobilelabel
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldDescription="Add mobile label"
                         fieldLabel="Add mobile label"
                         name="./mobilelabel" />
 
-                        <mobileplaceholder
+                    <mobileplaceholder
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldDescription="Add mobile placeholder"
                         fieldLabel="Add mobile placeholder"
                         name="./mobileplaceholder" />
 
-                          
-                        <genderlabel
+                    <mobilevalidation
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add mobile validation"
+                        fieldLabel="Add mobile validation"
+                        name="./mobilevalidation" />
+
+                    <mobilemax
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add Maxlength for Mobile Number"
+                        fieldLabel="Add Maxlength for Mobile Number"
+                        name="./mobilemax" />
+
+
+                    <genderlabel
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldDescription="Add gender label"
                         fieldLabel="Add gender label"
                         name="./genderlabel" />
 
-                        <gender-multifield
+                    <gender-multifield
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
                         composite="{Boolean}true"
@@ -102,42 +131,42 @@
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                             fieldLabel="Enter image for greycolor"
-                                            name="./greycolor"/>
-
-                                            <whitecolor
+                                            name="./greycolor" />
+                                        <whitecolor
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                             fieldLabel="Enter image for whitecolor"
-                                            name="./whitecolor"/>
-
-                                            <gendertext
+                                            name="./whitecolor" />
+                                        <gendertext
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel="Enter gender text"
-                                            name="./gendertext"/>
-
-                                        
+                                            name="./gendertext" />
+                                        <gendercheck
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                            text="select If you want to active Gender Tab"
+                                            name="./gendercheck"
+                                            value="{Boolean}true" />
                                     </items>
                                 </columns>
                             </items>
                         </field>
                     </gender-multifield>
 
-                        <booknowbtn
+                    <booknowbtn
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldDescription="Add book now button text"
                         fieldLabel="Add book now button text"
                         name="./booknowbtn" />
 
-                        <timeslotbtn
+                    <timeslotbtn
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldDescription="Add time slot button text"
                         fieldLabel="Add time slot button text"
                         name="./timeslotbtn" />
-
-                        
 
 
                 </items>

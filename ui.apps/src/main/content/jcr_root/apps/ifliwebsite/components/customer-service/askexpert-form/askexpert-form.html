@@ -17,16 +17,14 @@
         <div class="askexpert-formsection">
             <div class="name-wrapper">
                 <label for="" class="name-label">${properties.namelabel}</label>
-                <input type="text" placeholder="${properties.nameplaceholder}" class="name-input">
-                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
-                    class="right-icon-place">
-
-                <span class="error-mesg"></span>
+                <input type="text" placeholder="${properties.nameplaceholder}" class="name-input" id="nameinput" data-validation="${properties.namevalidation}" maxlength="${properties.namemax}">
+                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place">
+                <span class="error-txt"></span>
 
             </div>
             <div class="name-wrapper">
                 <label for="" class="name-label">${properties.mobilelabel}</label>
-                <input type="text" placeholder="${properties.mobileplaceholder}" class="name-input">
+                <input type="text" placeholder="${properties.mobileplaceholder}" class="name-input" id="mobileinput" data-validation="${properties.mobilevalidation}" maxlength="${properties.mobilemax}">
                 <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
                     class="right-icon-place">
                 <span class="error-txt"></span>
@@ -38,7 +36,7 @@
                     <sly data-sly-list.variable="${resource.listChildren}">
                         <sly data-sly-test="${variable.name == 'gendermulti'}">
                             <sly data-sly-list.variableone="${variable.children}">
-                                <div data-class="cs-mobTab-" class="selected">
+                                <div data-class="cs-mobTab-" class="${variableone.gendercheck ? 'selected' : ''}">
                                     <img class="grey-img" src="${variableone.greycolor}" alt="male">
                                     <!--Grey Image -->
                                     <img class="white-img" src="${variableone.whitecolor}"
