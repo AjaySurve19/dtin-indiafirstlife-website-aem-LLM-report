@@ -1,0 +1,199 @@
+import { callTokenizationCreateCaseApi } from "./api";
+import { isFormValid } from "../../../navigationifl/header/js/validation";
+
+document.addEventListener('DOMContentLoaded', function () {
+    genderSelectionEvent();
+    crossIconFunctionalityEvents();
+    togglePopupVisibility();
+    timesslotbtnevent();
+    bookSlotButtonClickEvent();
+    bookNowButtonClickEvent();
+});
+
+
+function genderSelectionEvent() {
+    const genderDivs = document.querySelectorAll('.gender div');
+    genderDivs.forEach(div => {
+        div.addEventListener('click', function () {
+            // Remove the 'selected' class from all elements
+            genderDivs.forEach(div => {
+                div.classList.remove('selected');
+            });
+
+            // Add the 'selected' class to the clicked element's parent div
+            this.classList.add('selected');
+
+            // Retrieve the selected gender
+            const selectedGender = this.textContent.trim().toLowerCase();
+            console.log('Selected gender:', selectedGender);
+            // Add your logic here, like updating a form field or performing other actions
+        });
+    });
+}
+
+
+// cross functionality
+
+/* Input cross icon funtionality */
+function crossIconFunctionalityEvents() {
+    var crossIcons = $('.askexpert-formsection .name-wrapper .right-icon-place');
+    var inputFields = $('.askexpert-formsection .name-wrapper input');
+
+    crossIcons.on('click', function (event) {
+        var inputWrapper = $(event.target).closest('.name-wrapper');
+        inputWrapper.find('input').val('');
+        inputWrapper.find('input').removeClass('error-active');
+        inputWrapper.find('.error-txt').text('');
+        $(this).hide();
+    });
+
+    inputFields.on('input', function (event) {
+        var crossIcon = $(event.target).closest('.name-wrapper').find('.right-icon-place');
+        if (crossIcon.length) {
+            if ($(event.target).val().trim() !== '') {
+                crossIcon.show();
+            } else {
+                crossIcon.hide();
+            }
+        }
+    });
+}
+
+
+
+function togglePopupVisibility() {
+    const closeButton = document.querySelector('.desk-close-btn');
+    const closeButtonmob = document.querySelector('.mob-close');
+    const popupBackground = document.querySelector('.askexpert-formbg');
+
+    // Check if either close button exists and if popupBackground exists
+    if ((closeButton || closeButtonmob) && popupBackground) {
+        // Add click event listener to close buttons
+        if (closeButton) {
+            closeButton.addEventListener('click', function () {
+                togglePopup();
+            });
+        }
+
+        if (closeButtonmob) {
+            closeButtonmob.addEventListener('click', function () {
+                togglePopup();
+            });
+        }
+
+        // Add click event listener to popupBackground to hide it when clicked outside the form
+        popupBackground.addEventListener('click', function (event) {
+            if (event.target === popupBackground && !event.target.classList.contains('askexpert-form')) {
+                togglePopup();
+            }
+        });
+    }
+
+    // Function to toggle popup visibility
+    function togglePopup() {
+        popupBackground.style.display = popupBackground.style.display === 'none' ? 'block' : 'none';
+    }
+}
+
+function timesslotbtnevent() {
+
+    const timeslotBtn = document.querySelector('.timeslot-btn');
+    const askExpertPopup = document.querySelector('.askexpert-open');
+    const askExpertFormbg = document.querySelector('.askexpert-formbg');
+
+    if (timeslotBtn) {
+        timeslotBtn.addEventListener('click', function (e) {
+            e.preventDefault()
+            // Check if askExpertPopup is initially hidden
+            var form = $(event.target).closest('.askexpert-formsection');
+            var formValidation = isFormValid(form);
+            if (formValidation) {
+                if (getComputedStyle(askExpertPopup).display === 'none') {
+                    askExpertPopup.style.display = 'block'; // Show askExpertPopup
+                    askExpertFormbg.style.display = 'none'; // Hide askExpertFormbg
+                } else {
+                    askExpertPopup.style.display = 'none'; // Hide askExpertPopup
+                    askExpertFormbg.style.display = 'flex'; // Show askExpertFormbg
+                }
+
+            }
+          
+        });
+    }
+}
+
+function bookSlotButtonClickEvent() {
+    const bookSlotBtn = document.querySelector('.bookslot-btn');
+
+    if (bookSlotBtn) {
+        bookSlotBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            var form = $(event.target).closest('.askexpert-formsection');
+            var formValidation = isFormValid(form);
+            if (formValidation) {
+
+                var namevalue = document.querySelector("#nameinput").value;
+                var nameParts = namevalue.split(' ');
+                var firstName = nameParts[0];
+                var lastName = nameParts.slice(1).join(' '); // Join the remaining parts as last name
+                var mobilevalue = document.querySelector("#mobileinput").value;
+                var gendervalue = document.querySelector('.gender-opt .gender .selected p').textContent;
+                console.log(namevalue, mobilevalue, gendervalue)
+
+                let clientData = {
+
+                    'firstname': firstName,
+                    'lastname': lastName,
+                    'mobileno': mobilevalue,
+                    'gender': gendervalue,
+                    'comment': 'Urgent Urgent Urgent'
+
+                }
+
+                let identifer = 'bookCall';
+
+                callTokenizationCreateCaseApi(clientData, identifer);
+            }
+
+        });
+    }
+}
+
+function bookNowButtonClickEvent() {
+    const booknowbtn = document.querySelector('#book-now-btn')
+    if (booknowbtn) {
+        booknowbtn.addEventListener('click', function (e) {
+
+        e.preventDefault();
+
+            var namevalue = document.querySelector("#nameinput").value;
+            var nameParts = namevalue.split(' ');
+            var firstName = nameParts[0];
+            var lastName = nameParts.slice(1).join(' '); // Join the remaining parts as last name
+
+
+            var mobilevalue = document.querySelector("#mobileinput").value;
+            var gendervalue = document.querySelector('.gender-opt .gender .selected p').textContent;
+            var askdatevalue = document.querySelector("#caldate").value;
+            var timeSlotTime = document.querySelector('.select.bookTime').getAttribute('placeholder')
+            console.log(firstName, lastName, mobilevalue, gendervalue)
+
+            let clientData = {
+
+                'firstname': firstName,
+                'lastname': lastName,
+                'mobileno': mobilevalue,
+                'gender': gendervalue,
+                'date': askdatevalue,
+                'time': timeSlotTime
+            }
+
+            let identifer = 'timeSlot';
+
+            callTokenizationCreateCaseApi(clientData, identifer);
+        });
+
+    }
+
+}
