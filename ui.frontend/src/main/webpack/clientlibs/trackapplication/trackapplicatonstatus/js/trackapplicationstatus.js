@@ -78,7 +78,16 @@ document.addEventListener('DOMContentLoaded', function () {
         $('.trackapplicationstatus').addClass('dsp-none');
         $('.track-yourlife-section').removeClass('dsp-none');
         $('.trackyourlife').find('input').val('')
-
+        document.querySelectorAll(".applino-data").forEach(function (spantext) {
+            //if (spantext.innerHTML.trim() !== '') {
+                spantext.outerHTML = '';
+            //}
+        });
+        document.querySelectorAll(".policy-wrap").forEach(function (spantext) {
+            //if (spantext.innerHTML.trim() !== '') {
+                spantext.innerHTML = '';
+            //}
+        });
     })
 });
 

@@ -1,5 +1,6 @@
 import { callGetPolicyStatusApi, callGetPtsDataApi } from "./api";
 
+let srno;
 export function renderMyApplication(applicationObj, identifier) {
     let policyDetails;
 
@@ -10,7 +11,7 @@ export function renderMyApplication(applicationObj, identifier) {
     }
 
     $('.trackapplicationstatus').removeClass('dsp-none');
-
+    srno = 1;
     policyDetails.forEach(function (policyDetailEle, index) {
         let applicationNumber;
         if (identifier == 'emailMobile') {
@@ -88,28 +89,28 @@ function generateApplicationHTML(data, policyStatus, ptsData, index) {
     let applicationDate = data.applicationDate != "" && data.applicationDate !== undefined ? formatDate(data.applicationDate) : "";
 
     let policyStatusHTML = '';
-
-    if (policyStatus.toLowerCase().includes('inforce')) {
-        policyStatusHTML = `<div class="approvedwrapper">
+    if (!policyStatus.toLowerCase().includes("post issuance status")) {
+        if (policyStatus.toLowerCase().includes('inforce')) {
+            policyStatusHTML = `<div class="approvedwrapper">
         <img src="/content/dam/ifliwebsite/trackapplication/approved-status.svg" alt="" class="approved-img">
         <span class="rejected-status">${policyStatus}</span>
         </div>`;
-    } else if (policyStatus.toLowerCase().includes('wip')) {
-        policyStatusHTML = `<div class="inprocesswrapper">
+        } else if (policyStatus.toLowerCase().includes('wip') || policyStatus.toLowerCase().includes('inwarded')) {
+            policyStatusHTML = `<div class="inprocesswrapper">
         <img src="/content/dam/ifliwebsite/trackapplication/progress-status.svg" alt="" class="progress-img">
         <span class="rejected-status">${policyStatus}</span>
         </div>`;
-    } else {
-        policyStatusHTML = `<div class="rejectedwrapper">
+        } else {
+            policyStatusHTML = `<div class="rejectedwrapper">
         <img src="/content/dam/ifliwebsite/trackapplication/rejected-status.svg" alt="" class="rejected-img">
         <span class="rejected-status">${policyStatus}</span>
         </div>`;
 
-    }
+        }
 
-    let html = `<div class="applino-data">
+        let html = `<div class="applino-data">
             <ul class="applidata-lists">
-                <li class="applidata-srno">${index + 1}</li>
+                <li class="applidata-srno">${srno}</li>
                 <li class="applidata-no">${data.applicationNumber}</li>
                 <li class="applidata-data-time">${applicationDate != "" ? applicationDate.date : ""} <span class="applidata-time">${applicationDate != "" ? applicationDate.time : ""}</span></li>
                 <li class="product-selected-data">${data.productName}</li>
@@ -120,17 +121,12 @@ function generateApplicationHTML(data, policyStatus, ptsData, index) {
                     </div>
                 </li>
             </ul>
-            ${!isMobile() ? ptsHTMLDesktop(ptsData, 'desktop') : ''}
+            ${!isMobile() ? ptsHTMLDesktop(ptsData, policyStatus, 'desktop') : ''}
         </div>`;
 
-    // Check if it's mobile or desktop and call the respective function
-    // if (isMobile()) {
-    //     console.log('Mobile');
-    // } else {
-    //     html += ptsHTMLDesktop(ptsData, 'desktop');
-    // }
-
-    return html;
+        srno ++;
+        return html;
+    }
 }
 
 function isMobile() {
@@ -145,62 +141,100 @@ function isMobile() {
     }
 }
 
-// function ptsHTMLDesktop(data, identifier) {
-//     let index = 0;
-//     let html = `<div class="tracknow-section-desktop ${identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden'} dsp-none">`;
-
-//     for (let key in data) {
-//         if (data.hasOwnProperty(key) && key !== "AppNo" && key !== "policyno") {
-//             let value = data[key] !== "" ? data[key] : "N/A";
-//             let displayClass = data[key] !== "" ? "" : "dsp-none";
-
-//             html += `<div class="stepper-data ${displayClass}">
-//                 <div class="left-stepper-section">
-//                     <div class="status-change-wrapper">
-//                         <img class="stepper-icon dsp-none" src="/content/dam/ifliwebsite/track-application/succes.png" alt="">
-//                         <div class="status-number">${index + 1}</div>
-//                     </div>
-//                 </div>
-//                 <div class="right-track-data">
-//                     <p class="datetime-label">${key} Time</p>
-//                     <p class="date-time-value dsp-none"></p>
-//                     <p class="stepper-text">${value}</p>
-//                 </div>
-//             </div>`;
-//             index++; // Increment index for each valid key
-//         }
-//     }
-
-//     html += '</div>';
-//     return html;
-// }
-
-function ptsHTMLDesktop(data, identifier) {
+function ptsHTMLDesktop(data,policyStatus,identifier) {
     let index = 0;
-    let html = `<div class="tracknow-section-desktop ${identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden'} dsp-none">`;
+    let html = '<div class="tracknow-section-desktop '+(identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden')+'dsp-none">';
 
     for (let key in data) {
-        if (data.hasOwnProperty(key) && key !== "AppNo" && key !== "policyno" && data[key] != null && data[key] !== undefined && data[key] !== "") {
+        if (data.hasOwnProperty(key) && key !== "AppNo" && key !== "policyno" && data[key] != null && data[key] !== undefined && data[key] !== "" && data[key] !== "PODdt") {
             let value = data[key];
             let displayClass = "";
-
-            html += `<div class="stepper-data ${displayClass}">
-                <div class="left-stepper-section">
-                    <div class="status-change-wrapper">
-                        <img class="stepper-icon dsp-none" src="/content/dam/ifliwebsite/track-application/succes.png" alt="">
-                        <div class="status-number">${index + 1}</div>
-                    </div>
-                </div>
-                <div class="right-track-data">
-                    <p class="datetime-label">${key} Time</p>
-                    <p class="date-time-value dsp-none"></p>
-                    <p class="stepper-text">${value}</p>
-                </div>
-            </div>`;
+            if (key == "PTS_ReceivedTime") {
+                html += '<div class="stepper-data">'
+                html += '        <div class="left-stepper-section">'
+                html += '        <div class="status-change-wrapper">'
+                html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/success.png" alt="">'
+                /* html += '<div class="status-number">${index + 1}</div>'*/
+                html += '</div>'
+                html += '</div>'
+                html += '<div class="right-track-data">'
+                html += '<p class="datetime-label"> Submitted (Date and Time) </p>'
+                html += '<p class="date-time-value">' + value + '</p>'
+                html += '<p class="stepper-text">We have received your application</p>'
+                html += '</div>'
+                html += '</div>';
+            } else if (key=="AppStatusDetail") { 
+                if (policyStatus.toLowerCase().includes("wip") || policyStatus.toLowerCase().includes("application not inwarded")) {
+                    html += '<div class="stepper-data">'
+                    html += '        <div class="left-stepper-section">'
+                    html += '        <div class="status-change-wrapper">'
+                    html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/review.png" alt="">'
+                    /* html += '<div class="status-number">${index + 1}</div>'*/
+                    html += '</div>'
+                    html += '</div>'
+                    html += '<div class="right-track-data">'
+                    html += '<p class="datetime-label">Under Review</p>'
+                    html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'
+                    html += '<p class="stepper-text">Policy Status :' + policyStatus + '</p>'
+                    html += '</div>'
+                    html += '</div>';
+                } else if (policyStatus.toLowerCase() == ("declined") || policyStatus.toLowerCase() == ("postponed") || policyStatus.toLowerCase() == ("withdrawn") || policyStatus.toLowerCase() == ("not taken up") || policyStatus.toLowerCase() == ("rejected")) {
+                    html += '<div class="stepper-data">'
+                    html += '        <div class="left-stepper-section">'
+                    html += '        <div class="status-change-wrapper">'
+                    html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/success.png" alt="">'
+                    /* html += '<div class="status-number">${index + 1}</div>'*/
+                    html += '</div>'
+                    html += '</div>'
+                    html += '<div class="right-track-data">'
+                    html += '<p class="datetime-label">Terminal Decisioning</p>'
+                    if (data.PolicyIssuedt != '') { 
+                        html += '<p class="date-time-value">'
+                        html += 'Policy Issue Date: '+data.PolicyIssuedt+'</p > '
+                    }
+                    html += '<p class="stepper-text">Policy Status : ' + policyStatus + '</p>'
+                    html += '</div>'
+                    html += '</div>';
+                } else if(policyStatus.toLowerCase() == ("inforce")){ 
+                    html += '<div class="stepper-data">'
+                    html += '        <div class="left-stepper-section">'
+                    html += '        <div class="status-change-wrapper">'
+                    html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/success.png" alt="">'
+                    /* html += '<div class="status-number">${index + 1}</div>'*/
+                    html += '</div>'
+                    html += '</div>'
+                    html += '<div class="right-track-data">'
+                    html += '<p class="datetime-label">Application Approved</p>'
+                    if (data.PolicyIssuedt != '') { 
+                        html += '<p class="date-time-value">'
+                        html += 'Policy Issue Date: '+data.PolicyIssuedt+'</p > '
+                    }
+                   
+                    html += '<p class="stepper-text">Policy Status : ' + policyStatus + '</p>'
+                    html += '</div>'
+                    html += '</div>';
+                }
+            }
             index++; // Increment index for each valid key
         }
     }
-
+    if (data.hasOwnProperty("Dispatchdt")) { 
+        if (data.Dispatchdt != "") {
+            html += '<div class="stepper-data">'
+            html += '        <div class="left-stepper-section">'
+            html += '        <div class="status-change-wrapper">'
+            html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/success.png" alt="">'
+            /* html += '<div class="status-number">${index + 1}</div>'*/
+            html += '</div>'
+            html += '</div>'
+            html += '<div class="right-track-data">'
+            html += '<p class="datetime-label">Disptacher</p>'
+            html += '<p class="date-time-value">'+data.Dispatchdt+'</p>'
+            html += '<p class="stepper-text">Your Policy has been dispatched via '+data.DispatchCourierName+ ' and your AWB No is '+data.DispatchAWBNo+'.</p>'
+            html += '</div>'
+            html += '</div>';
+        }
+    }
     html += '</div>';
     return html;
 }
@@ -209,26 +243,26 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
     let applicationDate = data.applicationDate != "" && data.applicationDate !== undefined ? formatDate(data.applicationDate) : "";
 
     let policyStatusHTMLMobile = '';
-
-    if (policyStatus.toLowerCase().includes('inforce')) {
-        policyStatusHTMLMobile = `<div class="app-status">
+    if (!policyStatus.toLowerCase().includes("post issuance status")) {
+        if (policyStatus.toLowerCase().includes('inforce')) {
+            policyStatusHTMLMobile = `<div class="app-status approved-mob">
         <img src="/content/dam/ifliwebsite/trackapplication/approved-status.svg" alt="" class="policy-status-icon">
         <span class="status-text">${policyStatus}</span>
         </div>`;
-    } else if (policyStatus.toLowerCase().includes('wip')) {
-        policyStatusHTMLMobile = `<div class="app-status">
+        } else if (policyStatus.toLowerCase().includes('wip')) {
+            policyStatusHTMLMobile = `<div class="app-status">
         <img src="/content/dam/ifliwebsite/trackapplication/progress-status.svg" alt="" class="policy-status-icon">
         <span class="status-text">${policyStatus}</span>
         </div>`;
-    } else {
-        policyStatusHTMLMobile = `<div class="app-status">
+        } else {
+            policyStatusHTMLMobile = `<div class="app-status rejected-mob">
         <img src="/content/dam/ifliwebsite/trackapplication/rejected-status.svg" alt="" class="policy-status-icon">
         <span class="status-text">${policyStatus}</span>
         </div>`;
 
-    }
+        }
 
-    let html = `<div class="policy-status-section">
+        let html = `<div class="policy-status-section">
     <div class="appno-status-wrapper">
         <div class="applicationno-wrap">
             <label class="applino-label" for="">Application Number</label>
@@ -252,9 +286,10 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
     </div>
     </div>`;
 
-    html += ptsHTMLDesktop(ptsData, 'mobile');
+        html += ptsHTMLDesktop(ptsData, policyStatus, 'mobile');
 
-    return html;
+        return html;
+    }
 }
 
 function formatDate(inputDate) {
