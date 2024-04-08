@@ -6,17 +6,16 @@
                     <div class="learnOverview__cards_title">
                         <h2>${itemList.titleCard}</h2>
                     </div>
-                    <a data-sly-attribute.href="${itemList.viewallLinkCard ? itemList.viewallLinkCard : ''}">
+                    <a data-sly-attribute.href="${itemList.viewallLinkCard ? itemList.viewallLinkCard : ''}" data-sly-test="${itemList.viewallTxt}">
                         <div class="viewAll-btn">
-                            <span class="viewAll-btn_text">${itemList.viewallTxt ? itemList.viewallTxt : 'View
-                                All'}</span>
+                            <span class="viewAll-btn_text">${itemList.viewallTxt ? itemList.viewallTxt : ''}</span>
                             <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="arrow-right-circle">
                         </div>
                     </a>
                 </div>
                 <div class="cards_wrapper">
                     <sly data-sly-use.paretentContent="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier=(itemList.identifierCard ? itemList.identifierCard : ((itemList.titleCard=='Blogs' ? 'Blogs' : (itemList.titleCard=='Podcasts' ? 'podcast' : 'Blogs')))),
-                    tags=itemList.cat_typeCard,count=(card.count ? card.count : '3'),
+                    tags=itemList.cat_typeCard,count=(itemList.countCard ? itemList.countCard : '3'),
                     basepagepath=(itemList.basepagepathCard ? itemList.basepagepathCard : ((itemList.titleCard=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center/blog' : (itemList.titleCard=='Podcasts' ? '/content/ifliwebsite/in/en/podcast' : '/content/ifliwebsite/in/en/knowledge-center/blog')))),
                     specificpath='',pagepath='',pagetags=''}">
                         <sly data-sly-list.cardListitem="${paretentContent.getListBlogDetails['details']}">
@@ -56,8 +55,9 @@
                         </sly>
                     </sly>
                 </div>
+                <div class="others_section-load_more viewMore ${itemList.loadMoreCheck ? 'dsp-block' : 'dsp-none'}" data-sly-test="${itemList.loadMore}"><span>${itemList.loadMore}</span></div>
                 <div class="mobile-viewAll-section">
-                    <a data-sly-attribute.href="${itemList.viewallLinkCard ? itemList.viewallLinkCard : ''}">
+                    <a data-sly-attribute.href="${itemList.viewallLinkCard ? itemList.viewallLinkCard : ''}" data-sly-test="${itemList.viewallTxt}">
                         <div class="viewAll-btn">
                             <span class="viewAll-btn_text">${itemList.viewallTxt}</span>
                             <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="arrow-right-circle">
