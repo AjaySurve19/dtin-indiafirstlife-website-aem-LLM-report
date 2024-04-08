@@ -57,6 +57,7 @@ function processCardObjects(cardObj, searchInputVal, identifier, sectionWrapper,
     // If no results found and the message does not already exist, append "No Result Found" message to the correct section wrapper
     if (!hasResults && $(sectionWrapper).find('#noResultsMessage').length === 0) {
         $(sectionWrapper).append('<div id="noResultsMessage">No Result Found</div>');
+        $(sectionWrapper).parent().find('.viewMore').removeClass('dsp-block').addClass('dsp-none');
     }
 
 }
