@@ -191,34 +191,40 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-// Function to check viewport width and execute script accordingly
+
+// fot the footer's last column and border  
 function checkViewportWidth() {
     if (window.matchMedia("(max-width: 768px)").matches) {
-        var footercolumn = document.querySelectorAll(".footer-custom-container .cmp-container .footer-custom .footer-cust-main .footer-lv2 .row .col-sm-3");
+        var footercolumns = document.querySelectorAll(".footer-custom-container .cmp-container .footer-custom .footer-cust-main  .row .col-sm-3");
 
-        if (footercolumn.length > 0) {
-            var lastColumn = footercolumn[footercolumn.length - 1];
-            var fhdElement = lastColumn.querySelector('.fhd');
+        if (footercolumns.length > 0) {
+            footercolumns.forEach(function (column, index) {
+                var fhdElement = column.querySelector('.fhd');
 
-            if (fhdElement && fhdElement.textContent.trim() !== '') {
-                lastColumn.style.display = 'block';
-                lastColumn.style.display = 'flex';
-            } else {
-                lastColumn.style.display = 'none';
-                var previousSibling = lastColumn.previousElementSibling;
-                if (previousSibling) {
-                    previousSibling.style.borderBottom = 'none';
+                if (fhdElement && fhdElement.textContent.trim() !== '') {
+                    column.style.display = 'block';
+                    column.style.display = 'flex';
+                } else {
+                    column.style.display = 'none';
+                    if (index === footercolumns.length - 1) {
+                        column.previousElementSibling.style.borderBottom = 'none';
+                    }
                 }
-            }
+            });
         }
     }
 }
 
-// Call the function initially
-checkViewportWidth();
+// Call the function when the document is loaded or when necessary
+document.addEventListener("DOMContentLoaded", function () {
+    checkViewportWidth();
+});
 
-// Add event listener for resizing
-window.addEventListener('resize', checkViewportWidth);
+// Additionally, you might want to call the function on window resize to handle changes in viewport width
+window.addEventListener("resize", function () {
+    checkViewportWidth();
+});
+
 
 
 
