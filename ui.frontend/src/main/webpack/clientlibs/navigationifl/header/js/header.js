@@ -225,10 +225,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 // Header click events
+// $('.submenu-list-evt').on('click', function (e) {
+//   e.preventDefault();
+//   $(this).parent().toggleClass('active').next('.deskhumb-drop-suboption-div').toggleClass('dsp-none');
+// })
 $('.submenu-list-evt').on('click', function (e) {
   e.preventDefault();
-  $(this).parent().toggleClass('active').next('.deskhumb-drop-suboption-div').toggleClass('dsp-none');
-})
+  
+  // Remove 'active' class from all parent elements
+  $('.submenu-list-evt').parent().removeClass('active');
+  
+  // Hide all .deskhumb-drop-suboption-div elements
+  $('.deskhumb-drop-suboption-div').addClass('dsp-none');
+  
+  // Toggle 'active' class for the clicked parent element
+  $(this).parent().toggleClass('active');
+  
+  // Toggle 'dsp-none' class for the next .deskhumb-drop-suboption-div
+  $(this).parent().next('.deskhumb-drop-suboption-div').toggleClass('dsp-none');
+});
+
+
 
 $('.login-customer-evt').on('click', function (e) {
   e.stopPropagation();
@@ -289,10 +306,26 @@ $('.search_input_div-close_evt').on('click', function () {
   clearSearchResult();
 })
 
+// $('.main-mobile_heading_toggle_evt').on('click', function (e) {
+//   e.preventDefault();
+//   $(this).parent('.main-mobile_heading_evt').toggleClass('active').next('.menu-main_plans').toggleClass('dsp-none');
+// })
 $('.main-mobile_heading_toggle_evt').on('click', function (e) {
   e.preventDefault();
-  $(this).parent('.main-mobile_heading_evt').toggleClass('active').next('.menu-main_plans').toggleClass('dsp-none');
-})
+  
+  // Remove 'active' class from all tabs
+  $('.main-mobile_heading_evt').removeClass('active');
+  
+  // Hide all menu-main_plans
+  $('.menu-main_plans').addClass('dsp-none');
+  
+  // Toggle 'active' class for the clicked tab
+  $(this).parent('.main-mobile_heading_evt').toggleClass('active');
+  
+  // Toggle 'dsp-none' class for the next menu-main_plans
+  $(this).parent('.main-mobile_heading_evt').next('.menu-main_plans').toggleClass('dsp-none');
+});
+
 
 $('.more-submenu_list_toggle_evt').on('click', function (e) {
   e.preventDefault();

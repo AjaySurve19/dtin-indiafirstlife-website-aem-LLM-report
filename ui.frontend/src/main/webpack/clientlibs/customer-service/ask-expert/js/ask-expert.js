@@ -6,6 +6,91 @@ document.addEventListener('DOMContentLoaded', function () {
   genderSelectionEvent();
   bookTimePopupEvent();
   branchLocatorBookCallClick();
+
+
+  var inputField = document.getElementById('caldate');
+  var datePicker = airDatePickerFn(inputField);
+
+  // Event listener for input changes
+  inputField.addEventListener('input', function (event) {
+    var inputValue = inputField.value;
+
+    // Check if the input matches the format "dd/mm/yyyy" with slashes
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
+      var dateParts = inputValue.split('/');
+      var selectedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
+
+      // Check if the entered date is valid
+      if (!isNaN(selectedDate.getTime())) {
+        // Destroy existing datepicker instance
+        datePicker.destroy();
+
+        // Reinitialize datepicker with selected date
+        datePicker = airDatePickerFn(inputField);
+        datePicker.selectDate(selectedDate);
+        datePicker.show();
+      }
+    } else if (/^\d{1,2}$/.test(inputValue)) { // Check if input is one or two digits
+      if (parseInt(inputValue) > 31) return; // Prevent entering invalid day
+      if (inputValue.length === 2 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after day input
+    } else if (/^\d{2}\/\d{1,2}$/.test(inputValue)) { // Check if input is in format dd/m or dd/mm
+      var parts = inputValue.split('/');
+      if (parseInt(parts[1]) > 12) return; // Prevent entering invalid month
+      if (inputValue.length === 5 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after month input
+    } else if (/^\d{2}\/\d{2}\/\d{1,4}$/.test(inputValue)) { // Check if input is in format dd/mm/yyyy
+      if (inputValue.length === 10 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after year input
+    }
+
+    // Remove slash if user deletes it with backspace
+    if (event.inputType === 'deleteContentBackward' && inputValue.length === 2) {
+      inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+    } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 5) {
+      inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+    } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 10) {
+      inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+    }
+
+    $('.book-slot input').each(function () {
+      console.log($(this).attr('placeholder'));
+
+      let bookTime = $(this).attr('placeholder');
+
+      if (addClassToTimeSlots(bookTime, inputValue)) {
+        console.log(`${bookTime} has expired.`);
+        $(this).addClass('expired-time');
+        $(this).prop('disabled', true);
+      } else {
+        console.log(`${bookTime} is within the current hour.`);
+        $(this).removeClass('expired-time');
+        $(this).prop('disabled', false);
+      }
+    })
+
+  });
+
+  // Event listener for date selection
+  datePicker.on('selectDate', function (date, data) {
+    var formattedDate = formatDate(date); // Custom function to format date as "dd/mm/yyyy"
+    inputField.value = formattedDate;
+    datePicker.hide();
+  });
+
+  $('.book-slot input').each(function () {
+    console.log($(this).attr('placeholder'));
+
+    let bookTime = $(this).attr('placeholder');
+
+    if (addClassToTimeSlots(bookTime, '')) {
+      console.log(`${bookTime} has expired.`);
+      $(this).addClass('expired-time');
+      $(this).prop('disabled', true);
+    } else {
+      console.log(`${bookTime} is within the current hour.`);
+      $(this).removeClass('expired-time');
+      $(this).prop('disabled', false);
+    }
+  })
+
 });
 
 function genderSelectionEvent() {
@@ -247,3 +332,99 @@ function branchLocatorBookCallClick() {
     });
   }
 }
+
+function airDatePickerFn(element) {
+  var airDatepicker = new AirDatepicker(element, {
+    container: '#scroll-container',
+    position({ $datepicker, $target, $pointer, done }) {
+      let popper = Popper.createPopper($target, $datepicker, {
+        placement: 'bottom',
+        modifiers: [
+          {
+            name: 'flip',
+            options: {
+              padding: {
+                top: 64
+              }
+            }
+          },
+          {
+            name: 'offset',
+            options: {
+              offset: [0, 20]
+            }
+          },
+          {
+            name: 'arrow',
+            options: {
+              element: $pointer
+            }
+          }
+        ]
+      })
+      return function completeHide() {
+        popper.destroy();
+        done();
+      }
+    },
+    autoClose: true,
+    locale: {
+      days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+      months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      dateFormat: 'dd/MM/yyyy',
+    },
+  });
+  airDatepicker.init();
+  return airDatepicker;
+}
+
+function formatDate(date) {
+  var day = date.getDate();
+  var month = date.getMonth() + 1;
+  var year = date.getFullYear();
+
+  // Ensure two digits for day and month
+  day = day < 10 ? '0' + day : day;
+  month = month < 10 ? '0' + month : month;
+
+  return day + '/' + month + '/' + year;
+}
+
+
+function addClassToTimeSlots(timeSlots, timeDate) {
+  const currentTime = timeDate ? new Date(timeDate) : new Date(); // Get the current time
+  const currentHour = currentTime.getHours(); // Get the current hour
+
+  const [startTimeStr, endTimeStr] = timeSlots.split(' - '); // Split the time slot into start and end times
+  const startTime = parseTime(startTimeStr); // Parse the start time
+  const endTime = parseTime(endTimeStr); // Parse the end time
+
+  // Calculate the duration of the time slot
+  const duration = endTime - startTime;
+
+  // Calculate the remaining time within the time slot
+  const remainingTime = endTime - currentTime;
+
+  // Check if the time slot is expired
+  const isExpired = currentHour > endTime || (currentHour === endTime && remainingTime <= duration / 2);
+
+  return isExpired;
+}
+
+// Function to parse time strings in "h:mm AM/PM" format and return the hour
+function parseTime(timeStr) {
+  const [time, period] = timeStr.split(' ');
+  const [hours, minutes] = time.split(':');
+  let hours24 = parseInt(hours);
+  if (period === 'PM' && hours24 !== 12) {
+    hours24 += 12; // Convert to 24-hour format if PM (except for 12 PM)
+  } else if (period === 'AM' && hours24 === 12) {
+    hours24 = 0; // 12 AM is 0 hours in 24-hour format
+  }
+  return hours24; // Return the hour
+}
+
+

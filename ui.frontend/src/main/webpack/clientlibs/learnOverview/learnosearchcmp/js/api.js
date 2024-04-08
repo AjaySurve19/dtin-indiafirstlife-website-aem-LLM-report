@@ -1,9 +1,9 @@
 import { searchReqObj } from "./biz";
 
-export function callGetSearchApiCallBlogs() {
+export function callGetSearchApiCallBlogs(currentElement) {
     return new Promise(function (resolve, reject) {
         let apiUrl = apiConfig.blogs;
-        var requestData = searchReqObj();
+        var requestData = searchReqObj(currentElement);
 
         var requestJson = {
             "requestJson": requestData,

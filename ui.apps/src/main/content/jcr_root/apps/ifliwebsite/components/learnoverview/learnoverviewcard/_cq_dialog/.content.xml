@@ -39,13 +39,13 @@
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                             fieldLabel="View All CTA Link"
-                                            rootPath="/content/dam/ifliwebsite/"
+                                            rootPath="/content/ifliwebsite/"
                                             name="./viewallLinkCard"/>
                                         <basepagepathCard
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                             fieldLabel="Enter Base Page Path of topic whose listing needs to be fetched"
-                                            rootPath="/content/dam/ifliwebsite/"
+                                            rootPath="/content/ifliwebsite/"
                                             name="./basepagepathCard"/>
                                         <cattagsCard
                                             jcr:primaryType="nt:unstructured"

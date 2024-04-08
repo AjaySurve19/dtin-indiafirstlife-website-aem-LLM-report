@@ -166,7 +166,6 @@
         color: #221F20;
         font-family: $gotham-pro;
         font-size: rem(16px);
-        font-weight: map-get($font-weights, medium);
         line-height: 18.56px; /* 18.56px */
         letter-spacing: -0.2px;
         @include mobile{

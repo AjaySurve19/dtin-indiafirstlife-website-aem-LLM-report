@@ -5,7 +5,7 @@ export function chartgenerate(fund, fundname) {
     chart.destroy();
   }
   // Example data with date and value pairs for two series
-  var series1 = [
+  /*var series1 = [
     { x: '2024-06-01', y: 28 },
     { x: '2024-06-08', y: 28.6 },
     { x: '2023-06-12', y: 28.45 },
@@ -19,7 +19,7 @@ export function chartgenerate(fund, fundname) {
     { x: '2023-07-19', y: 29.2 },
     { x: '2023-07-28', y: 29.75 },
     // Add more data points as needed
-  ];
+  ];*/
 
   fund.forEach(function (obj) {
     obj.x = obj.EffectiveDate;
@@ -45,13 +45,13 @@ export function chartgenerate(fund, fundname) {
   var formattedMaxDate = maxDate.toISOString().split('T')[0];
   var options = {
     series: [
-      {
+     /* {
         name: 'Benchmark',
         type: 'line',
         color: '#19417A',
         data: series1,
 
-      },
+      },*/
       {
         name: fundname,
         type: 'area',
@@ -89,7 +89,7 @@ export function chartgenerate(fund, fundname) {
     },
     xaxis: {
       type: 'datetime',
-      categories: series1.map(point => point.x),
+     /* categories: series1.map(point => point.x),*/
       tickAmount: 12,
       labels: {
         datetimeFormatter: {

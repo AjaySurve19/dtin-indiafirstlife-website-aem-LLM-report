@@ -1,16 +1,19 @@
 import { renderBlogsData } from "./render";
 
 /* generateUnclaimAount request */
-export function searchReqObj() {
+export function searchReqObj(currentElement) {
 
     let searchReqObj = {};
+    let basePagePath = currentElement.data('basepagepath');
+    let identifier = currentElement.data('identifier');
+    let count = currentElement.data('count');
     searchReqObj = {
         "data": {
             "data": {
-                "identifier": "Blogs",
+                "identifier": identifier,
                 "tagList": [""],
                 "count": "",
-                "basepagepath": "/content/ifliwebsite/in/en/knowledge-center/blog",
+                "basepagepath": basePagePath,
                 "specificpath": "",
                 "pagepath": "",
                 "blogpage": "",
@@ -23,41 +26,48 @@ export function searchReqObj() {
     return searchReqObj;
 }
 
-export function getAllCardDetails(cardObj, inputValue) {
-    // console.log(cardObj);
-    renderBlogsData(cardObj, inputValue);
-
+export function getAllCardDetails(cardObj, inputValue, identifier) {
     // Extract all blog tags from the array of blog posts
-    const allBlogTags = cardObj.reduce((tags, post) => {
-        post.blogtags.forEach(tag => {
-            if (!tags.includes(tag)) {
-                tags.push(tag);
-            }
+    $(`[data-identifier=${identifier}] .cards_wrapper`).removeClass('cloned');
+
+    if (identifier === 'Blogs') {
+        const allBlogTags = cardObj.reduce((tags, post) => {
+            post.blogtags.forEach(tag => {
+                if (!tags.includes(tag)) {
+                    tags.push(tag.toLowerCase());
+                }
+            });
+            return tags;
+        }, []);
+
+        // Create an object to store filtered blog posts for each tag
+        const filteredBlogPostsByTag = {};
+
+        // Initialize the object with an empty array for "All" tag
+        filteredBlogPostsByTag['all'] = [];
+
+        // Initialize the object with empty arrays for each tag
+        allBlogTags.forEach(tag => {
+            filteredBlogPostsByTag[tag] = [];
         });
-        return tags;
-    }, []);
 
-    const blogPosts = cardObj
-    const tagsToFilter = allBlogTags
-
-    // Create an object to store filtered blog posts for each tag
-    const filteredBlogPostsByTag = {};
-
-    // Initialize the object with empty arrays for each tag
-    tagsToFilter.forEach(tag => {
-        filteredBlogPostsByTag[tag] = [];
-    });
-
-    // Iterate over each blog post and assign it to the appropriate tag array
-    blogPosts.forEach(post => {
-        post.blogtags.forEach(tag => {
-            if (tagsToFilter.includes(tag)) {
-                filteredBlogPostsByTag[tag].push(post);
-            }
+        // Iterate over each blog post and assign it to the appropriate tag array
+        cardObj.forEach(post => {
+            post.blogtags.forEach(tag => {
+                if (allBlogTags.includes(tag)) {
+                    filteredBlogPostsByTag[tag].push(post);
+                }
+            });
+            // Also push the post to the "All" tag array
+            filteredBlogPostsByTag['all'].push(post);
         });
-    });
+        console.log(filteredBlogPostsByTag);
+        renderBlogsData(filteredBlogPostsByTag, inputValue, identifier);
+    }
 
-    // renderBlogsData(filteredBlogPostsByTag);
-    // console.log(filteredBlogPostsByTag);
+    if (identifier === 'podcast' || identifier === 'videos') {
+        renderBlogsData(cardObj, inputValue, identifier);
+        console.log(cardObj);
+    }
 
 }

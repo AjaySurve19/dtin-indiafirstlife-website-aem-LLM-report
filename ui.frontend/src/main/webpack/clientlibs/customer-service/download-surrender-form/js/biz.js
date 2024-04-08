@@ -101,7 +101,7 @@ export function getLeadRequestFromPolicyData() {
     }
     
     var leadRequest = {
-        "source": "Portal",
+        "source": "website",
         "DOB": clientDetailsResponse.dateOfBirth ? changeDobFormateForLeadRequest(clientDetailsResponse.dateOfBirth) : "",
         "emailid": clientDetailsResponse.emailID ? clientDetailsResponse.emailID : "",
         "firstname": clientDetailsResponse.firstName ? clientDetailsResponse.firstName : "",
