@@ -130,7 +130,7 @@ try {
                 var leveltwoMenu = event.currentTarget.innerText.trim();
                 var leveloneMenu = '';
                 if(event.currentTarget.closest(".hover-show-content")){
-                    leveloneMenu = document.querySelector(`#${event.currentTarget.closest(".hover-show-content").getAttribute("id").split("-")[0]}`)
+                    leveloneMenu = document.querySelector(`#${event.currentTarget.closest(".hover-show-content").getAttribute("id").split("-")[0]}`).innerText;
                 }
                 var productId = '';
                 menuInteraction(leveloneMenu,leveltwoMenu, 'header' ,productId);
