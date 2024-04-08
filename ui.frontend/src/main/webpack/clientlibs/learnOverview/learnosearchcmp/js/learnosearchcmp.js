@@ -41,7 +41,7 @@ $(document).ready(function () {
 
     // Get the value of a specific query parameter
     const resultValue = searchParams.get('result');
-
+    $('.learn-bannersearch-input')[0].value = resultValue;
     if (resultValue !== "" && resultValue !== undefined && resultValue !== null) {
         $('.learnOverview__cards_section').each(function () {
             let currentElement = $(this);
@@ -95,6 +95,11 @@ $(document).ready(function () {
         if ($(this).val().length == "") {
             $('.apiData').remove();
             $('.cloned').removeClass('dsp-none');
+            if ($('.checked').length > 0) {
+                $('.viewMore').removeClass('dsp-none').addClass('dsp-block');
+            } else {
+                $('.viewMore').removeClass('dsp-block').addClass('dsp-none');
+            }
         } else {
             // var searchTerm = $(this).val(); // Get the search term from input field
             // // Check if the search term has a minimum of two characters

@@ -12,6 +12,7 @@
         display: flex;
         justify-content: space-between;
         // align-items: center;
+        gap: 24px;
         position: relative;
         @include mobile {
             // display: block;
@@ -174,17 +175,22 @@
 
 
         }
-        .cmp-teaser__picture {
-            img{
-                @include tab{
-                    height: 100%;
-                    width: 100%;
-                }
-                @include mobile{
-                    height: unset;
-                    width: unset;
+        .cmp-teaser__picture-wrap{
+            width: unset;
+            .cmp-teaser__picture {
+                img{
+                    
+                    @include tab{
+                        height: 100%;
+                        width: 100%;
+                    }
+                    @include mobile{
+                        height: unset;
+                        width: unset;
+                    }
                 }
             }
         }
+        
     }
 }
