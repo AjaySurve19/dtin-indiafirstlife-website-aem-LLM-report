@@ -73,7 +73,7 @@
                         font-weight: map-get($font-weights, medium);
                         line-height: 32px;
                         color:$dark-blue !important;
-                        pointer-events: none;
+                        // pointer-events: none;
                         text-decoration: none;
                     }
                 }

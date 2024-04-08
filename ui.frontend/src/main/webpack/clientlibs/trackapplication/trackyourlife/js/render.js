@@ -86,7 +86,7 @@ export function renderMyApplication(applicationObj, identifier) {
 }
 
 function generateApplicationHTML(data, policyStatus, ptsData, index) {
-    let applicationDate = data.applicationDate != "" && data.applicationDate !== undefined ? formatDate(data.applicationDate) : "";
+    let applicationDate = ptsData.PTS_ReceivedTime != "" && ptsData.PTS_ReceivedTime !== undefined ? formatDate(ptsData.PTS_ReceivedTime) : "";
 
     let policyStatusHTML = '';
     if (!policyStatus.toLowerCase().includes("post issuance status")) {
@@ -143,7 +143,7 @@ function isMobile() {
 
 function ptsHTMLDesktop(data,policyStatus,identifier) {
     let index = 0;
-    let html = '<div class="tracknow-section-desktop '+(identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden')+'dsp-none">';
+    let html = '<div class="tracknow-section-desktop '+(identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden')+' dsp-none">';
 
     for (let key in data) {
         if (data.hasOwnProperty(key) && key !== "AppNo" && key !== "policyno" && data[key] != null && data[key] !== undefined && data[key] !== "" && data[key] !== "PODdt") {
@@ -174,11 +174,24 @@ function ptsHTMLDesktop(data,policyStatus,identifier) {
                     html += '</div>'
                     html += '<div class="right-track-data">'
                     html += '<p class="datetime-label">Under Review</p>'
-                    html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'
-                    html += '<p class="stepper-text">Policy Status :' + policyStatus + '</p>'
+                    /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
+                    html += '<p class="stepper-text">Your Application is under review</p>'
                     html += '</div>'
                     html += '</div>';
                 } else if (policyStatus.toLowerCase() == ("declined") || policyStatus.toLowerCase() == ("postponed") || policyStatus.toLowerCase() == ("withdrawn") || policyStatus.toLowerCase() == ("not taken up") || policyStatus.toLowerCase() == ("rejected")) {
+                    html += '<div class="stepper-data">'
+                    html += '        <div class="left-stepper-section">'
+                    html += '        <div class="status-change-wrapper">'
+                    html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/success.png" alt="">'
+                    /* html += '<div class="status-number">${index + 1}</div>'*/
+                    html += '</div>'
+                    html += '</div>'
+                    html += '<div class="right-track-data">'
+                    html += '<p class="datetime-label">Under Review</p>'
+                    /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
+                    html += '<p class="stepper-text">Your Application has been reviewed</p>'
+                    html += '</div>'
+                    html += '</div>';
                     html += '<div class="stepper-data">'
                     html += '        <div class="left-stepper-section">'
                     html += '        <div class="status-change-wrapper">'
@@ -240,7 +253,7 @@ function ptsHTMLDesktop(data,policyStatus,identifier) {
 }
 
 function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
-    let applicationDate = data.applicationDate != "" && data.applicationDate !== undefined ? formatDate(data.applicationDate) : "";
+    let applicationDate = ptsData.PTS_ReceivedTime != "" && ptsData.PTS_ReceivedTime !== undefined ? formatDate(ptsData.PTS_ReceivedTime) : "";
 
     let policyStatusHTMLMobile = '';
     if (!policyStatus.toLowerCase().includes("post issuance status")) {
@@ -273,7 +286,7 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
 
     <div class="date-time-wrapper">
         <label for="" class="app-date-time">Application Date &amp; Time</label>
-        <p class="datetimevalue">${applicationDate !== "" ? applicationDate.date : ""}</p>
+        <p class="datetimevalue">${applicationDate !== "" ? applicationDate.date+" "+applicationDate.time : ""}</p>
     </div>
 
     <div class="date-time-wrapper">

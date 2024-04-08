@@ -19,10 +19,10 @@
     >.cmp-container {
         display: flex;
         gap: 24px;
-
-        @include laptop {
-            justify-content: space-between;
-        }
+        justify-content: space-between;
+        // @include laptop {
+        //     justify-content: space-between;
+        // }
 
 
         // change to tab view
