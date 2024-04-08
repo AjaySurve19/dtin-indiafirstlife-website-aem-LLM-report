@@ -175,10 +175,23 @@ function ptsHTMLDesktop(data,policyStatus,identifier) {
                     html += '<div class="right-track-data">'
                     html += '<p class="datetime-label">Under Review</p>'
                     /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
-                    html += '<p class="stepper-text">Policy Status :' + policyStatus + '</p>'
+                    html += '<p class="stepper-text">Your Application is under review</p>'
                     html += '</div>'
                     html += '</div>';
                 } else if (policyStatus.toLowerCase() == ("declined") || policyStatus.toLowerCase() == ("postponed") || policyStatus.toLowerCase() == ("withdrawn") || policyStatus.toLowerCase() == ("not taken up") || policyStatus.toLowerCase() == ("rejected")) {
+                    html += '<div class="stepper-data">'
+                    html += '        <div class="left-stepper-section">'
+                    html += '        <div class="status-change-wrapper">'
+                    html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/success.png" alt="">'
+                    /* html += '<div class="status-number">${index + 1}</div>'*/
+                    html += '</div>'
+                    html += '</div>'
+                    html += '<div class="right-track-data">'
+                    html += '<p class="datetime-label">Under Review</p>'
+                    /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
+                    html += '<p class="stepper-text">Your Application has been reviewed</p>'
+                    html += '</div>'
+                    html += '</div>';
                     html += '<div class="stepper-data">'
                     html += '        <div class="left-stepper-section">'
                     html += '        <div class="status-change-wrapper">'
