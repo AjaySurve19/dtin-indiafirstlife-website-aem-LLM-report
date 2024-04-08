@@ -41,7 +41,7 @@ $(document).ready(function () {
 
     // Get the value of a specific query parameter
     const resultValue = searchParams.get('result');
-
+    $('.learn-bannersearch-input')[0].value = resultValue;
     if (resultValue !== "" && resultValue !== undefined && resultValue !== null) {
         $('.learnOverview__cards_section').each(function () {
             let currentElement = $(this);
