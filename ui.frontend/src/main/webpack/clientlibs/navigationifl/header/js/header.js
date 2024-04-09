@@ -232,16 +232,16 @@ document.addEventListener("DOMContentLoaded", function () {
 // })
 $('.submenu-list-evt').on('click', function (e) {
   e.preventDefault();
-  
+
   // Remove 'active' class from all parent elements
   $('.submenu-list-evt').parent().removeClass('active');
-  
+
   // Hide all .deskhumb-drop-suboption-div elements
   $('.deskhumb-drop-suboption-div').addClass('dsp-none');
-  
+
   // Toggle 'active' class for the clicked parent element
   $(this).parent().toggleClass('active');
-  
+
   // Toggle 'dsp-none' class for the next .deskhumb-drop-suboption-div
   $(this).parent().next('.deskhumb-drop-suboption-div').toggleClass('dsp-none');
 });
@@ -313,16 +313,16 @@ $('.search_input_div-close_evt').on('click', function () {
 // })
 $('.main-mobile_heading_toggle_evt').on('click', function (e) {
   e.preventDefault();
-  
+
   // Remove 'active' class from all tabs
   $('.main-mobile_heading_evt').removeClass('active');
-  
+
   // Hide all menu-main_plans
   $('.menu-main_plans').addClass('dsp-none');
-  
+
   // Toggle 'active' class for the clicked tab
   $(this).parent('.main-mobile_heading_evt').toggleClass('active');
-  
+
   // Toggle 'dsp-none' class for the next menu-main_plans
   $(this).parent('.main-mobile_heading_evt').next('.menu-main_plans').toggleClass('dsp-none');
 });
@@ -531,7 +531,7 @@ document.addEventListener('DOMContentLoaded', function () {
       getProductName(productName ? productName : '');
       askExpertFormbg.style.display = 'flex';
 
-      
+
       document.querySelector("#nameinput").value = "";
       document.querySelector("#mobileinput").value = "";
       var errorTextElements = document.querySelectorAll(".askexpert-formsection .name-wrapper .error-txt");
@@ -552,16 +552,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
       var iconElements = document.querySelectorAll(".askexpert-formsection .name-wrapper .right-icon-place");
       iconElements.forEach(function (iconElement) {
-
-        // Hide each icon element by setting its display style property to "none"
         iconElement.style.display = "none";
       });
 
-
+      var spanElements = document.querySelectorAll('.askexpert-formsection .name-wrapper span');
+      spanElements.forEach(function (spanElement) {
+        spanElement.textContent = '';
+      });
+      
       var nameInputs = document.querySelectorAll('.name-input span');
-
       nameInputs.forEach(function (nameInput) {
-
         nameInput.setAttribute('class', '');
       });
 
