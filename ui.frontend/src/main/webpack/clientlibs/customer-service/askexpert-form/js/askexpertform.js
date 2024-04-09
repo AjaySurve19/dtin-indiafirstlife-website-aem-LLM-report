@@ -59,8 +59,6 @@ function crossIconFunctionalityEvents() {
     });
 }
 
-
-
 function togglePopupVisibility() {
     const closeButton = document.querySelector('.desk-close-btn');
     const closeButtonmob = document.querySelector('.mob-close');
@@ -175,10 +173,9 @@ function bookNowButtonClickEvent() {
 
             var mobilevalue = document.querySelector("#mobileinput").value;
             var gendervalue = document.querySelector('.gender-opt .gender .selected p').textContent;
-            var askdatevalue = document.querySelector("#caldate").value;
-            var timeSlotTime = document.querySelector('.select.bookTime').getAttribute('placeholder')
-            console.log(firstName, lastName, mobilevalue, gendervalue)
-
+            var askdatevalue = document.querySelector("#caldate-timeSlot").value;
+            var timeSlotTime = document.querySelector('.select.bookTime').placeholder;
+          
             let clientData = {
 
                 'firstname': firstName,
