@@ -7,7 +7,7 @@ try {
     var viewAllCta = document.querySelector('.knowledgecenter-main .adv-click');
     var knowledgeCenterTabs = document.querySelectorAll('.knowledgecenter-main .kldc-rhs .kldc-type span');
     // var knowledgeCenterCardButton = document.querySelectorAll('.knowledgecenter-main .kldc-body .kldc-card .kldc-rdm-btn'); // analytics changes
-    var knowledgeCenterCardButton = document.querySelectorAll('.knowledgecenter-main .kldc-body .kldc-card .kldc-card-link');
+    var knowledgeCenterCardButton = document.querySelectorAll('.knowledgecenter-main .kldc-body .kldc-card>a');
 
     if (viewAllCta) {
         viewAllCta.addEventListener('click', function (event) {
@@ -35,14 +35,14 @@ try {
         knowledgeCenterCardButton.forEach(function (element) {
             element.addEventListener('click', function (event) {
                 if(document.querySelector('.knowledgecenter-main .kldc-rhs .kldc-type span.active')){
-                    var tabTitle = document.querySelector('.knowledgecenter-main .kldc-rhs .kldc-type span.active').textContent.trim();
+                    var tabTitle = document.querySelector('.knowledgecenter-main .kldc-rhs .kldc-type span.active').innerText.trim();
                 }
                 else{
                     var tabTitle = "blogs";
                 }
-                var ctaText = event.target.textContent.trim();
+                var ctaText = '';
                 var ctaTitle = event.target.closest('.kldc-card').querySelector('.kldc-card-title').textContent.trim();
-                var knowledgecentercbtn = event.target.closest(".kldc-card-body").querySelector(".chip-text").textContent.trim();
+                var knowledgecentercbtn = Array.from(event.target.closest(".kldc-card-body").querySelectorAll(".chip-text"),function(el){return(el.innerText)}).join(", ");
                 var componentName = 'knowledge center';
                 knowledgecenterInteraction(tabTitle,ctaText,ctaTitle,knowledgecentercbtn,componentName);
             });
