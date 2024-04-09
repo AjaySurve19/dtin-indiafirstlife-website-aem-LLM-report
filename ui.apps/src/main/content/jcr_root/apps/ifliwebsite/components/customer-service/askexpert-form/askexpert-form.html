@@ -1,0 +1,77 @@
+<div class="askexpert-formbg">
+    <div class="askexpert-form">
+        <div class="mob-close-wrapper">
+            <img src="${properties.popupcrossiconmobile}" alt="" class="mob-close">
+        </div>
+        <div class="desktop-close-wrapper">
+
+
+            <div class="mesg-para-wrapper">
+                <img src="${properties.popupmesgimg}" alt="" class="mesg-img">
+                <p class="ask-form-header">${properties.popupheader}</p>
+            </div>
+            <img src="${properties.popupcrossicon}" alt="" class="desk-close-btn">
+        </div>
+        <p class="form-mesg">${properties.popupdescription}</p>
+
+        <div class="askexpert-formsection">
+            <div class="name-wrapper">
+                <label for="" class="name-label">${properties.namelabel}</label>
+                <input type="text" placeholder="${properties.nameplaceholder}" class="name-input" id="nameinput" data-validation="${properties.namevalidation}" maxlength="${properties.namemax}">
+                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place">
+                <span class="error-txt"></span>
+
+            </div>
+            <div class="name-wrapper">
+                <label for="" class="name-label">${properties.mobilelabel}</label>
+                <input type="text" placeholder="${properties.mobileplaceholder}" class="name-input" id="mobileinput" data-validation="${properties.mobilevalidation}" maxlength="${properties.mobilemax}">
+                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
+                    class="right-icon-place">
+                <span class="error-txt"></span>
+
+            </div>
+            <div class="gender-opt">
+                <label for="gender" data-key="gender">What’s your gender?</label>
+                <div class="gender">
+                    <sly data-sly-list.variable="${resource.listChildren}">
+                        <sly data-sly-test="${variable.name == 'gendermulti'}">
+                            <sly data-sly-list.variableone="${variable.children}">
+                                <div data-class="cs-mobTab-" class="${variableone.gendercheck ? 'selected' : ''}">
+                                    <img class="grey-img" src="${variableone.greycolor}" alt="male">
+                                    <!--Grey Image -->
+                                    <img class="white-img" src="${variableone.whitecolor}"
+                                        alt="male"><!--White  Image -->
+                                    <p>${variableone.gendertext}</p>
+                                </div>
+                            </sly>
+                        </sly>
+                    </sly>
+
+
+                    <!-- <div data-class="cs-mobTab-" class="">
+                            <img class="grey-img" src="/content/dam/ifliwebsite/icons/female-gery.svg" alt="male">  
+                            <img class="white-img" src="/content/dam/ifliwebsite/icons/female-white.svg" alt="male">
+                            <p>Female</p>
+                        </div>
+                    
+                        <div data-class="cs-mobTab-" class="">
+                            <img class="grey-img" src="/content/dam/ifliwebsite/icons/other-grey.svg" alt="male">  
+                            <img class="white-img" src="/content/dam/ifliwebsite/icons/transgender-white.svg" alt="male">
+                            <p>Other</p>
+                        </div> -->
+
+                </div>
+            </div>
+
+            <div class="bookcall-timeslot-wrapper">
+                <button class="bookslot-btn"> Book a call Now</button>
+                <button class="timeslot-btn"> Pick a time slot</button>
+
+            </div>
+
+
+
+        </div>
+
+    </div>
+</div>
