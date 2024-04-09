@@ -65,6 +65,7 @@ function callLeadCreationApi(access_token , bookCallData) {
             }else{
                 apiError.style.display = 'block';
             }
+            closeBookTimePopup();
         }
     }).catch(function (err) {
         console.error(err);

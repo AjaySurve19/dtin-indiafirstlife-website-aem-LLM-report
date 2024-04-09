@@ -5,8 +5,8 @@ import { showOtpErrorMessage } from './render';
 document.addEventListener("DOMContentLoaded", function () {
   sendOtpButtonClickEvent();
   resendOtpClickEvent();
-  closeOtpPopup(); 
-  verifyOtpPopupEvent();  
+  closeOtpPopup();
+  verifyOtpPopupEvent();
   otpCursorShift();
   // setupOtpCursorShift
   crossIconFunctionalityEvents();
@@ -23,13 +23,13 @@ function sendOtpButtonClickEvent() {
       var form = $(this).closest("form");
       var formvaldation = isFormValid(form);
 
-      if(formvaldation){
+      if (formvaldation) {
         callTokenizationGetCustomerDetails()
-          .then(function(resp) {
-              console.log('Tokenization and customer details retrieval successful');
+          .then(function (resp) {
+            console.log('Tokenization and customer details retrieval successful');
           })
-          .catch(function(error) {
-              console.error('Error:', error);
+          .catch(function (error) {
+            console.error('Error:', error);
           });
       }
     });
@@ -41,28 +41,28 @@ function verifyOtpPopupEvent() {
   var thankYouPopup = document.getElementById("popupreg");
 
   /* Open Thank You popup */
-  if(openThankuPopupBtn){
+  if (openThankuPopupBtn) {
     openThankuPopupBtn.addEventListener("click", function () {
 
       var form = $(this).closest(".sur-frm-wrps");
       var formvaldation = isOtpFormValid(form);
 
-      if(formvaldation){
+      if (formvaldation) {
         callValidateOtpApi()
-        .then(function(resp) {
-          callTokenizationApiLeadCreation();          
-        })
-        .catch(function(error) {
-          showOtpErrorMessage(error);          
-        });
-      }else{
+          .then(function (resp) {
+            callTokenizationApiLeadCreation();
+          })
+          .catch(function (error) {
+            showOtpErrorMessage(error);
+          });
+      } else {
         showOtpErrorMessage("Please Enter OTP");
-      }   
+      }
     });
   }
 
   /* Close popup thank you popup cross click*/
-  if(closethankuPopupBtn){
+  if (closethankuPopupBtn) {
     closethankuPopupBtn.addEventListener("click", function () {
       thankYouPopup.style.display = "none";
       clearDownloadSurrenderForm();
@@ -70,7 +70,7 @@ function verifyOtpPopupEvent() {
   }
 
   /* Close popup if user clicks outside of it */
-  if(thankYouPopup){
+  if (thankYouPopup) {
     thankYouPopup.addEventListener("click", function (event) {
       if (event.target === thankYouPopup) {
         thankYouPopup.style.display = "none";
@@ -78,7 +78,7 @@ function verifyOtpPopupEvent() {
       }
     });
   }
-  
+
 }
 
 /* OTP Popup Start */
@@ -92,7 +92,7 @@ export function openOtpPopup() {
 }
 
 /* OTP popup outside Click close popup Start */
-function closeOtpPopup() {  
+function closeOtpPopup() {
   /*if (otpPopup) {
      otpPopup.addEventListener('click', function (event) {
           if (event.target === otpPopup) {
@@ -105,21 +105,21 @@ function closeOtpPopup() {
       });
   }*/
   document.querySelector(".thnku-popup .close-pop").addEventListener('click', function (event) {
-   
+
     //clearOtpPopup();
     otpPopup.style.display = 'none';
     document.body.style.overflow = 'auto';
     clearDownloadSurrenderForm();
-})
+  })
   document.querySelector(".download-surrender-form .thnku-popup .close-pop").addEventListener('click', function (event) {
-   
-      //clearOtpPopup();
-      document.querySelector(".download-surrender-form .thnku-popup").style.display = 'none';
-      document.body.style.overflow = 'auto';
-      clearDownloadSurrenderForm();
+
+    //clearOtpPopup();
+    document.querySelector(".download-surrender-form .thnku-popup").style.display = 'none';
+    document.body.style.overflow = 'auto';
+    clearDownloadSurrenderForm();
   })
   document.querySelector(".surrender-otp-popup .otp-btn .cancel-btn").addEventListener('click', function (event) {
-   
+
     clearOtpPopup();
     otpPopup.style.display = 'none';
     document.body.style.overflow = 'auto';
@@ -132,33 +132,33 @@ function closeOtpPopup() {
     document.body.style.overflow = 'auto';
     clearDownloadSurrenderForm();
   })
-document.querySelector(".surrender-otp-popup .mobile-wrap span").addEventListener('click', function (event) {
-   
-  clearOtpPopup();
-  otpPopup.style.display = 'none';
-  document.body.style.overflow = 'auto';
-  clearDownloadSurrenderForm();
-})
-} 
+  document.querySelector(".surrender-otp-popup .mobile-wrap span").addEventListener('click', function (event) {
 
-function clearOtpPopup(){
+    clearOtpPopup();
+    otpPopup.style.display = 'none';
+    document.body.style.overflow = 'auto';
+    clearDownloadSurrenderForm();
+  })
+}
+
+function clearOtpPopup() {
   var otpPopupInputs = document.querySelectorAll('.otp-validation input');
   var apiError = document.querySelector('.otp-validation .api-error');
   if (otpPopupInputs.length > 0) {
-      otpPopupInputs.forEach(function (eachInput) {
-          eachInput.value = '';
-          if(eachInput.classList.contains('error-active')){
-            eachInput.classList.remove('error-active');
-          }          
-      });
+    otpPopupInputs.forEach(function (eachInput) {
+      eachInput.value = '';
+      if (eachInput.classList.contains('error-active')) {
+        eachInput.classList.remove('error-active');
+      }
+    });
   }
 
-  if(apiError){
-      apiError.innerText = '';
+  if (apiError) {
+    apiError.innerText = '';
   }
 }
 
-export function openThankyouPopup(){
+export function openThankyouPopup() {
   /* Close Otp popup */
   clearOtpPopup();
   otpPopup.style.display = 'none';
@@ -169,12 +169,12 @@ export function openThankyouPopup(){
 }
 
 /* Input cross icon funtionality */
-function crossIconFunctionalityEvents(){
+function crossIconFunctionalityEvents() {
   var crossIcons = document.querySelectorAll('.surrender-form-wrapper .cross-icon');
   var inputFields = document.querySelectorAll('.surrender-form-wrapper .input_wrapper input');
   let apiError = document.querySelector('.surrender-form .surrender-form-api-error');
 
-  if(crossIcons.length > 0){
+  if (crossIcons.length > 0) {
     crossIcons.forEach(function (eachCross) {
       eachCross.addEventListener('click', function (event) {
         var inputWrapper = event.target.closest('.input_wrapper');
@@ -183,48 +183,48 @@ function crossIconFunctionalityEvents(){
         inputWrapper.querySelector('.error-txt').innerText = '';
         eachCross.style.display = "none";
 
-        if(apiError.textContent != ''){
+        if (apiError.textContent != '') {
           apiError.textContent = '';
           apiError.style.display = 'none';
         }
-        
+
       });
     });
   }
-  
-  if(inputFields.length > 0){
+
+  if (inputFields.length > 0) {
     inputFields.forEach(function (eachInput) {
       eachInput.addEventListener('input', function (event) {
-        var crossIcon = event.target.closest('.input_wrapper').querySelector('.cross-icon'); 
-        if(crossIcon){
+        var crossIcon = event.target.closest('.input_wrapper').querySelector('.cross-icon');
+        if (crossIcon) {
           if (event.target.value.trim() !== '') {      /* Check if the input has a value */
             crossIcon.style.display = 'block';  /* Display the cross image */
           } else {
             crossIcon.style.display = 'none';  /* Hide the cross image if input is empty */
           }
-        }       
+        }
       });
     });
-  } 
+  }
 
 }
 
 /* Resend OTP Click */
-function resendOtpClickEvent(){
+function resendOtpClickEvent() {
   var resendOtp = document.querySelector('.surrender-otp-popup .resend-otp');
-  if(resendOtp){
+  if (resendOtp) {
     resendOtp.addEventListener('click', function (event) {
       event.preventDefault();
       callOtpTokenApi();
     })
-  }  
+  }
 }
 
 /* otp cursor shift */
 function otpCursorShift() {
   var otpInputs = document.querySelectorAll('.otp-inputs');
   if (otpInputs.length > 0) {
-    otpInputs.forEach(function (eachOtpInput,index) {
+    otpInputs.forEach(function (eachOtpInput, index) {
       eachOtpInput.addEventListener('input', function () {
         this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');
         var maxLength = parseInt(this.getAttribute('maxlength'));
@@ -251,7 +251,7 @@ function otpCursorShift() {
 
 
 /* clear form fields */
-function clearDownloadSurrenderForm(){
+function clearDownloadSurrenderForm() {
   var inputs = document.querySelectorAll('.surrender-form input');
   var crossIcons = document.querySelectorAll('.surrender-form .cross-icon');
   if (inputs.length > 0) {
@@ -267,7 +267,7 @@ function clearDownloadSurrenderForm(){
   }
 
   /* hide cross icons */
-  if(crossIcons.length > 0){
+  if (crossIcons.length > 0) {
     crossIcons.forEach(function (eachIcon) {
       eachIcon.style.display = 'none';  /* Hide the cross image if input is empty */
     })
@@ -275,130 +275,124 @@ function clearDownloadSurrenderForm(){
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-  var inputFields = document.querySelectorAll('#cal-inp-download');
+  var inputField = document.getElementById('cal-inp-download');
+  var datePicker = airDatePickerFn(inputField);
 
-  inputFields.forEach(function (inputField) {
-      var datePicker = airDatePickerFn(inputField);
+  // Event listener for input changes
+  inputField.addEventListener('input', function (event) {
+    var inputValue = inputField.value;
 
-      // Event listener for input changes
-      inputField.addEventListener('input', function (event) {
-          var inputValue = inputField.value;
+    // Check if the input matches the format "dd/mm/yyyy" with slashes
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
+      var dateParts = inputValue.split('/');
+      var selectedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
 
-          // Check if the input matches the format "dd/mm/yyyy" with slashes
-          if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
-              var dateParts = inputValue.split('/');
-              var selectedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
+      // Check if the entered date is valid
+      if (!isNaN(selectedDate.getTime())) {
+        // Destroy existing datepicker instance
+        datePicker.destroy();
 
-              // Check if the entered date is valid
-              var currentDate = new Date();
-              var errorSpan = $(this).next();
-              if (!isNaN(selectedDate.getTime())) {
-                  // Destroy existing datepicker instance
-                  datePicker.destroy();
+        // Reinitialize datepicker with selected date
+        datePicker = airDatePickerFn(inputField);
+        datePicker.selectDate(selectedDate);
+        datePicker.show();
+      }
+    } else if (/^\d{1,2}$/.test(inputValue)) { // Check if input is one or two digits
+      if (parseInt(inputValue) > 31) return; // Prevent entering invalid day
+      if (inputValue.length === 2 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after day input
+    } else if (/^\d{2}\/\d{1,2}$/.test(inputValue)) { // Check if input is in format dd/m or dd/mm
+      var parts = inputValue.split('/');
+      if (parseInt(parts[1]) > 12) return; // Prevent entering invalid month
+      if (inputValue.length === 5 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after month input
+    } else if (/^\d{2}\/\d{2}\/\d{1,4}$/.test(inputValue)) { // Check if input is in format dd/mm/yyyy
+      if (inputValue.length === 10 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after year input
+    }
 
-                  // Reinitialize datepicker with selected date
-                  datePicker = airDatePickerFn(inputField);
-                  datePicker.selectDate(selectedDate);
-                  datePicker.show();
-              }
-          } else if (/^\d{1,2}$/.test(inputValue)) { // Check if input is one or two digits
-              if (parseInt(inputValue) > 31) return; // Prevent entering invalid day
-              if (inputValue.length === 2 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after day input
-          } else if (/^\d{2}\/\d{1,2}$/.test(inputValue)) { // Check if input is in format dd/m or dd/mm
-              var parts = inputValue.split('/');
-              if (parseInt(parts[1]) > 12) return; // Prevent entering invalid month
-              if (inputValue.length === 5 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after month input
-          } else if (/^\d{2}\/\d{2}\/\d{1,4}$/.test(inputValue)) { // Check if input is in format dd/mm/yyyy
-              if (inputValue.length === 10 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after year input
-          }
+    // Remove slash if user deletes it with backspace
+    if (event.inputType === 'deleteContentBackward' && inputValue.length === 2) {
+      inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+    } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 5) {
+      inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+    } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 10) {
+      inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+    }
 
-          // Remove slash if user deletes it with backspace
-          if (event.inputType === 'deleteContentBackward' && inputValue.length === 2) {
-              inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
-          } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 5) {
-              inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
-          } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 10) {
-              inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
-          }
 
-          // Update datepicker when the year is manually entered
-          if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
-              var dateParts = inputValue.split('/');
-              var selectedYear = parseInt(dateParts[2]);
-              if (selectedYear !== new Date().getFullYear()) {
-                  var selectedDate = new Date(selectedYear, dateParts[1] - 1, dateParts[0]);
-                  datePicker.selectDate(selectedDate);
-              }
-          }
-      });
-
-      // Event listener for date selection
-      datePicker.on('selectDate', function (date, data) {
-          var formattedDate = formatDate(date);
-          inputField.value = formattedDate;
-          // hideError(); // Hide error message when a valid date is selected
-          datePicker.hide();
-      });
+    // Update datepicker when the year is manually entered
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
+      var dateParts = inputValue.split('/');
+      var selectedYear = parseInt(dateParts[2]);
+      if (selectedYear !== new Date().getFullYear()) {
+        var selectedDate = new Date(selectedYear, dateParts[1] - 1, dateParts[0]);
+        datePicker.selectDate(selectedDate);
+      }
+    }
   });
 
-  inputFields.forEach(function (inputField) {
-      inputField.addEventListener('keydown', function (event) {
-          // Allow only digits and certain special keys (e.g., arrow keys, backspace, delete)
-          if (!/^\d$/.test(event.key) && !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Backspace', 'Delete', 'Tab'].includes(event.key)) {
-              event.preventDefault();
-          } else if ((inputField.value.length === 2 || inputField.value.length === 5) && !['Backspace', 'Delete'].includes(event.key)) {
-              event.preventDefault(); // Prevent typing more than 2 digits for day and month
-          } else if (inputField.value.length >= 10 && !['Backspace', 'Delete'].includes(event.key)) {
-              event.preventDefault(); // Prevent typing more than 4 digits for year
-          }
-      });
+  // Event listener for date selection
+  datePicker.on('selectDate', function (date, data) {
+    var formattedDate = formatDate(date);
+    inputField.value = formattedDate;
+    // hideError(); // Hide error message when a valid date is selected
+    datePicker.hide();
+  });
+
+  inputField.addEventListener('keydown', function (event) {
+    // Allow only digits and certain special keys (e.g., arrow keys, backspace, delete)
+    if (!/^\d$/.test(event.key) && !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Backspace', 'Delete', 'Tab'].includes(event.key)) {
+      event.preventDefault();
+    } else if ((inputField.value.length === 2 || inputField.value.length === 5) && !['Backspace', 'Delete'].includes(event.key)) {
+      event.preventDefault(); // Prevent typing more than 2 digits for day and month
+    } else if (inputField.value.length >= 10 && !['Backspace', 'Delete'].includes(event.key)) {
+      event.preventDefault(); // Prevent typing more than 4 digits for year
+    }
   });
 });
 
 function airDatePickerFn(element) {
   var airDatepicker = new AirDatepicker(element, {
-      container: '#scroll-container',
-      position({ $datepicker, $target, $pointer, done }) {
-          let popper = Popper.createPopper($target, $datepicker, {
-              placement: 'bottom',
-              modifiers: [
-                  {
-                      name: 'flip',
-                      options: {
-                          padding: {
-                              top: 64
-                          }
-                      }
-                  },
-                  {
-                      name: 'offset',
-                      options: {
-                          offset: [0, 20]
-                      }
-                  },
-                  {
-                      name: 'arrow',
-                      options: {
-                          element: $pointer
-                      }
-                  }
-              ]
-          })
-          return function completeHide() {
-              popper.destroy();
-              done();
+    container: '#scroll-container',
+    position({ $datepicker, $target, $pointer, done }) {
+      let popper = Popper.createPopper($target, $datepicker, {
+        placement: 'bottom',
+        modifiers: [
+          {
+            name: 'flip',
+            options: {
+              padding: {
+                top: 64
+              }
+            }
+          },
+          {
+            name: 'offset',
+            options: {
+              offset: [0, 20]
+            }
+          },
+          {
+            name: 'arrow',
+            options: {
+              element: $pointer
+            }
           }
-      },
-      autoClose: true,
-      maxDate: new Date(),
-      locale: {
-          days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-          daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-          daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
-          months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-          monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-          dateFormat: 'dd/MM/yyyy',
-      },
+        ]
+      })
+      return function completeHide() {
+        popper.destroy();
+        done();
+      }
+    },
+    autoClose: true,
+    maxDate: new Date(),
+    locale: {
+      days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+      months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      dateFormat: 'dd/MM/yyyy',
+    },
   });
   airDatepicker.init();
   return airDatepicker;

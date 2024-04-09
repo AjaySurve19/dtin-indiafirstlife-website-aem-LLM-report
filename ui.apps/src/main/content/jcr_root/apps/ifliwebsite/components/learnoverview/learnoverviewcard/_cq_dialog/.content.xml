@@ -93,6 +93,17 @@
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel="Enter Wrapper ID"
                                             name="./wrapperID"/>
+                                        <loadMore
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Enter Load More Text"
+                                            name="./loadMore"/>
+                                        <loadMoreCheck
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                            name="./loadMoreCheck"
+                                            text="Check for Load More Show"
+                                            value="{Boolean}true"/>
                                     </items>
                                 </columns>
                             </items>

@@ -1,5 +1,6 @@
 import { callGetSearchResultApi } from "./api";
 import { renderSearchResult } from "./render";
+import { getProductName } from "../../../customer-service/askexpert-form/js/biz";
 
 /* var header = document.querySelector('.header_container');
 
@@ -225,10 +226,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 // Header click events
+// $('.submenu-list-evt').on('click', function (e) {
+//   e.preventDefault();
+//   $(this).parent().toggleClass('active').next('.deskhumb-drop-suboption-div').toggleClass('dsp-none');
+// })
 $('.submenu-list-evt').on('click', function (e) {
   e.preventDefault();
-  $(this).parent().toggleClass('active').next('.deskhumb-drop-suboption-div').toggleClass('dsp-none');
-})
+  
+  // Remove 'active' class from all parent elements
+  $('.submenu-list-evt').parent().removeClass('active');
+  
+  // Hide all .deskhumb-drop-suboption-div elements
+  $('.deskhumb-drop-suboption-div').addClass('dsp-none');
+  
+  // Toggle 'active' class for the clicked parent element
+  $(this).parent().toggleClass('active');
+  
+  // Toggle 'dsp-none' class for the next .deskhumb-drop-suboption-div
+  $(this).parent().next('.deskhumb-drop-suboption-div').toggleClass('dsp-none');
+});
+
+
 
 $('.login-customer-evt').on('click', function (e) {
   e.stopPropagation();
@@ -289,10 +307,26 @@ $('.search_input_div-close_evt').on('click', function () {
   clearSearchResult();
 })
 
+// $('.main-mobile_heading_toggle_evt').on('click', function (e) {
+//   e.preventDefault();
+//   $(this).parent('.main-mobile_heading_evt').toggleClass('active').next('.menu-main_plans').toggleClass('dsp-none');
+// })
 $('.main-mobile_heading_toggle_evt').on('click', function (e) {
   e.preventDefault();
-  $(this).parent('.main-mobile_heading_evt').toggleClass('active').next('.menu-main_plans').toggleClass('dsp-none');
-})
+  
+  // Remove 'active' class from all tabs
+  $('.main-mobile_heading_evt').removeClass('active');
+  
+  // Hide all menu-main_plans
+  $('.menu-main_plans').addClass('dsp-none');
+  
+  // Toggle 'active' class for the clicked tab
+  $(this).parent('.main-mobile_heading_evt').toggleClass('active');
+  
+  // Toggle 'dsp-none' class for the next menu-main_plans
+  $(this).parent('.main-mobile_heading_evt').next('.menu-main_plans').toggleClass('dsp-none');
+});
+
 
 $('.more-submenu_list_toggle_evt').on('click', function (e) {
   e.preventDefault();
@@ -486,3 +520,53 @@ function clearSearchResult() {
   }
 }
 
+
+document.addEventListener('DOMContentLoaded', function () {
+  const askExpertSection = document.querySelector('#ask-expertheader');
+  const askExpertFormbg = document.querySelector('.askexpert-formbg');
+
+  if (askExpertSection && askExpertFormbg) {
+    askExpertSection.addEventListener('click', function () {
+      let productName = $('.prod-detail-leftupper .cmp-teaser__description h1').text();
+      getProductName(productName ? productName : '');
+      askExpertFormbg.style.display = 'flex';
+
+      
+      document.querySelector("#nameinput").value = "";
+      document.querySelector("#mobileinput").value = "";
+      var errorTextElements = document.querySelectorAll(".askexpert-formsection .name-wrapper .error-txt");
+
+      // Loop through each selected element
+      errorTextElements.forEach(function (errorTxtElement) {
+        // Clear the value of each error text element
+        errorTxtElement.value = "";
+      });
+      // Select all elements with the class "name-input"
+      var nameInputs = document.querySelectorAll('.name-input');
+
+      // Loop through each selected element
+      nameInputs.forEach(function (nameInput) {
+        // Remove the ".error-active" class from each element
+        nameInput.classList.remove('error-active');
+      });
+
+      var iconElements = document.querySelectorAll(".askexpert-formsection .name-wrapper .right-icon-place");
+      iconElements.forEach(function (iconElement) {
+
+        // Hide each icon element by setting its display style property to "none"
+        iconElement.style.display = "none";
+      });
+
+
+      var nameInputs = document.querySelectorAll('.name-input span');
+
+      nameInputs.forEach(function (nameInput) {
+
+        nameInput.setAttribute('class', '');
+      });
+
+
+
+    });
+  }
+});
