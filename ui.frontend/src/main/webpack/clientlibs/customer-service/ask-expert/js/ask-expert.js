@@ -263,6 +263,20 @@ function addClassToTimeSlots(timeSlots, timeDate) {
     return true;
   }
 
+  // Check if the custom input date is a future date
+  if (timeDate) {
+    const customTime = new Date(timeDate);
+    const customYear = customTime.getFullYear();
+    const customMonth = customTime.getMonth();
+    const customDay = customTime.getDate();
+
+    if (customYear > currentYear ||
+      (customYear === currentYear && customMonth > currentMonth) ||
+      (customYear === currentYear && customMonth === currentMonth && customDay > currentDay)) {
+      return false;
+    }
+  }
+
   const [startTimeStr, endTimeStr] = timeSlots.split(' - '); // Split the time slot into start and end times
   const startTime = parseTime(startTimeStr); // Parse the start time
   const endTime = parseTime(endTimeStr); // Parse the end time
@@ -376,8 +390,6 @@ function airDateInit() {
     inputField.value = formattedDate;
     // hideError(); // Hide error message when a valid date is selected
     datePicker.hide();
-
-    updateTimeSlots(date);
   });
 
   inputField.addEventListener('keydown', function (event) {
