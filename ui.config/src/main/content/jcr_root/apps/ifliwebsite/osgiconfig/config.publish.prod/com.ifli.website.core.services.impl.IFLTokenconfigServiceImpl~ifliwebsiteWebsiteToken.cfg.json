@@ -5,5 +5,5 @@
   "clientSecret":"Mzc1MTc4NTItODkzOS00NWI1LTlmMDgtMGQ2YTZmY2NjMjky",
   "apiKey":"WebsiteToken",
   "clientID":"7a43f1f5130d41e7a1412dd9b583b201",
-  "granttype":"client_credentialss"
+  "granttype":"client_credentials"
 }
