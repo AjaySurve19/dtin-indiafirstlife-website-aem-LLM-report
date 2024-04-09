@@ -7,8 +7,6 @@ export function generateLeadCreation(clientData, identifer) {
         clientData.comments = `${clientData.time},${clientData.date}`;
     }
 
-    console.log(getProductName);
-
     reqObj = {
         "Eterm_CRM_Lead_Req": {
             "applicationno": "",
@@ -20,18 +18,18 @@ export function generateLeadCreation(clientData, identifer) {
             "utm_campaign": "",
             "premium": "",
             "state": "",
-            "lastname": clientData.lastName,
-            "firstname": clientData.firstName,
+            "lastname": clientData.lastname,
+            "firstname": clientData.firstname,
             "quoteid": "",
             "city": "",
             "utm_content": "",
             "pincode": "",
             "rapidLeadId": "",
-            "mobilenumber": clientData.mobilevalue,
+            "mobilenumber": clientData.mobileno,
             "sourceName": "Website",
-            "gender": clientData.gendervalue,
+            "gender": clientData.gender,
             "benefitoptions": "",
-            "productname": prodcutNameVal,
+            "productname": getProductName(),
             "comments": clientData.comments
         }
     }
@@ -40,5 +38,32 @@ export function generateLeadCreation(clientData, identifer) {
 }
 
 export function getProductName(productName) {
+    var productName = "";
+    if (document.querySelector(".prod-detail-leftupper h1") != null) {
+        productName = document.querySelector(".prod-detail-leftupper h1").innerText;
+    } 
     return productName;
+}
+
+export function genertaeOnlinelead(clientData, identifer) {
+    let reqObj = {};
+
+    reqObj = {
+            "lead_info": {
+                "first_name":clientData.firstname,
+                "last_name": clientData.lastname,
+                "mobile":clientData.mobileno,
+                "email": "",
+                "lead_form": "",
+                "Income": 0,
+                "DND": false,
+                "IsHNI": false,
+                "IsNRI": false,
+                "IsCustomerOnPortal": false,
+                "Newsletter": false
+            }
+        
+    }
+
+    return reqObj;
 }

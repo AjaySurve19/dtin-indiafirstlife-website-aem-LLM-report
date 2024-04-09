@@ -1,8 +1,7 @@
-import { generateLeadCreation } from "./biz";
+import { generateLeadCreation,genertaeOnlinelead} from "./biz";
 
 export function callTokenizationCreateCaseApi(clientData, identifer) {
     let apiUrl = apiConfig.tokenbasedapi;
-    //var data = "grant_type=client_credentials";
     var data = new FormData();
     data.append("siteidentifier", "api_sf_tokenization");
     var xhr = new XMLHttpRequest();
@@ -31,24 +30,38 @@ export function callTokenizationCreateCaseApi(clientData, identifer) {
         }
     });
     xhr.open("POST", apiUrl);
-    // xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
-    // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
     xhr.send(data);
 }
 
 function crmLeadCreation(access_token, clientData, identifer) {
     return new Promise(function (resolve, reject) {
-        var requestData = generateLeadCreation(clientData, identifer);
+        var requestData = "";
+        var requestJson = "";
+        let apiUrl = "";
+        if (document.querySelector(".prod-detail-leftupper h1") != null) {
+            requestData = generateLeadCreation(clientData, identifer);
 
-        var requestJson = {
-            "requestJson": requestData,
-            "headerJson": {
-                "Authorization": "Bearer " + access_token,
+            requestJson = {
+                "requestJson": requestData,
+                "headerJson": {
+                    "Authorization": "Bearer " + access_token,
+                }
             }
-        }
 
-        // let apiUrl = apiConfig.getCustomerDetails;
-        let apiUrl = 'https://uatgcpapi.indiafirstlife.com/api_etermcrm_leadcreation_sf/(data)';
+            apiUrl = apiConfig.etermLead;
+        } else { 
+            requestData = genertaeOnlinelead(clientData, identifer);
+
+            requestJson = {
+                "requestJson": requestData,
+                "headerJson": {
+                    "Authorization": "Bearer " + access_token,
+                }
+            }
+
+            apiUrl = apiConfig.onlineLead;
+        }
+        //let apiUrl = 'https://uatgcpapi.indiafirstlife.com/api_etermcrm_leadcreation_sf/(data)';
 
         callPostAPI(apiUrl, requestJson)
             .then(function (resp) {
