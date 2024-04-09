@@ -3,7 +3,7 @@
   "apiEndpoint":"https://apig.indiafirstlife.com/getcustomerdetails/oauth/token/",
   "siteNameIdentifier":"tokenizationGetCustomerDetails",
   "clientSecret":"",
-  "authorization":"Basic ZDlhNmMyMjcwNmE4NDlmM2IxZmNiZWM2YTE0MjgxMjU6TkRkbU56SXdPVGd0Wm1Rd1pDMDBabVZqTFRreE1XWXRNRFV5WkRrM1ptSTNNMlEw",
+  "authorization":"Basic YzcwMWJmODExYWEyNDY5YjgzMTdlM2I0MDJkOWQ4MGQ6TldRMU5qUTNaamd0TTJJMU9TMDBOems0TFRnek9ETXRaamt3WWpGallXRmxabVE0",
   "apiKey":"tokenizationGetCustomerDetails",
   "clientID":"",
   "granttype":"client_credentials"
