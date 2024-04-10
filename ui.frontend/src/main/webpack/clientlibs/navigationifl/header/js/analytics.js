@@ -4,6 +4,7 @@ import { searchInitiate } from '../../../analytics/js/data-layer';
 import { menuInteraction } from '../../../analytics/js/data-layer';
 import { selectLanguage } from '../../../analytics/js/data-layer';
 import { loginlogoutSelect } from '../../../analytics/js/data-layer';
+import { ctaInteraction } from '../../../analytics/js/data-layer';
 
 try {
     var logoImage = document.querySelector(".top_header_wrapper .header-logo");
@@ -24,6 +25,7 @@ try {
     var headerNavLinksMob = document.querySelectorAll("header .mobile_menu-main-screen .menu-main_redirection-plans .menu-main_plans a");
     var hamLinks = document.querySelectorAll(".desktopHumburger .deskHumbMenu .deskHumbList a");
     var hamLinksMob = document.querySelectorAll(".menu-main_more-wrapper .more-wrapper_list-div.mobile_menu_submenu-evt .menu-main_plans a");
+    var headerCardCta = document.querySelectorAll("header .hover-show-content .navbar-image-section .navbar-image__quest-div .quest-div__btns a");
 
     if (logoImage) {
         logoImage.addEventListener('click', function () {
@@ -184,6 +186,18 @@ try {
                 }
                 var productId = '';
                 menuInteraction(leveloneMenu,leveltwoMenu, 'hamburger' ,productId);
+            });
+        });
+    }
+
+    if (headerCardCta.length > 0) {
+        headerCardCta.forEach(function (element) {
+            element.addEventListener('click', function (event) {
+                var ctaText = event.currentTarget.innerText.trim();
+                var ctaTitle = event.currentTarget.closest(".navbar-image__quest-div").querySelector("p").innerText.trim();
+                var applicationId = '';
+                var productId = '';
+                ctaInteraction(ctaText,ctaTitle, "header" ,applicationId,productId);
             });
         });
     }
