@@ -112,12 +112,13 @@ if (document.querySelector(".popup-thankyou") != null) {
       document.querySelector(".popup-thankyou").style.display = 'none';
       document.body.style.overflow = 'auto'; // Enable scrolling
     }
-    if (document.querySelectorAll(".your-details-container .your-details-data").length == 1 || document.querySelectorAll(".your-details-container .your-details-data") == null || document.querySelectorAll(".your-details-container")[0].style.display == '' || document.querySelectorAll(".your-details-container")[0].style.display == 'none') {
-      if (document.querySelector('.feedback-comment') != null) {
-        //remove feedback comment
-        document.querySelector('.feedback-comment').value = "";
+    if(document.querySelectorAll(".your-details-container").length > 0){
+      if (document.querySelectorAll(".your-details-container .your-details-data").length == 1 || document.querySelectorAll(".your-details-container .your-details-data") == null || document.querySelectorAll(".your-details-container")[0].style.display == '' || document.querySelectorAll(".your-details-container")[0].style.display == 'none') {
+        if (document.querySelector('.feedback-comment') != null) {
+          //remove feedback comment
+          document.querySelector('.feedback-comment').value = "";
+        }
       }
-
 
       //remove feedback  checkbox
       if (document.querySelector('#vehicle1') != null) {
