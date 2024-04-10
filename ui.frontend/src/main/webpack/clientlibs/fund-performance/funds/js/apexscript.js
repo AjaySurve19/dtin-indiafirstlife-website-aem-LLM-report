@@ -28,7 +28,7 @@ export function chartgenerate(fund, fundname) {
     delete obj.UnitPrice;
   });
   var series2 = fund;
-
+  series2.sort((a, b) => new Date(a.x) - new Date(b.x));  
   var effectiveDates = series2.map(function (obj) {
     return obj.x;
   });
@@ -95,9 +95,16 @@ export function chartgenerate(fund, fundname) {
         datetimeFormatter: {
           month: 'MMM\'yyyy'
         }
-      },
+      }, title: {
+        text: "Date"
+    },
       min: new Date(formattedMinDate).getTime(),
       max: new Date(formattedMaxDate).getTime()
+    },
+    yaxis: {
+        title: {
+            text: 'NAV (in Rs.)'
+        }
     },
     grid: {
       position: 'front'
