@@ -74,6 +74,12 @@ document.addEventListener("DOMContentLoaded", function () {
     // Create a URL object from the stored URL
     const url = new URL(storedURL);
 
+    let localState = localStorage.getItem('stateVal');
+
+    if (localState != stateVal) {
+      cityVal = '';
+    }
+
     // Append the state and city to the URL
     appendStateAndCity(stateVal, cityVal, url);
   });
@@ -86,12 +92,6 @@ function appendStateAndCity(stateVal, cityVal, url) {
 
   // Get the current pathname without the .html extension
   let newPathname = url.pathname.replace('.html', '');
-
-  // Check if the state value has changed
-  if (!newPathname.includes(stateVal)) {
-    // State value has changed, reset cityVal
-    cityVal = "";
-  }
 
   // Add stateVal
   newPathname += `/${stateVal}`;
@@ -111,6 +111,7 @@ function appendStateAndCity(stateVal, cityVal, url) {
 
   // Update the browser history
   history.pushState({}, "", newUrl.href);
+  localStorage.setItem('stateVal', stateVal);
 }
 
 /**City Dropdown click */
