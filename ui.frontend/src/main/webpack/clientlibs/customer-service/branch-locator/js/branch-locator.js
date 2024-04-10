@@ -182,13 +182,25 @@ function appendStateAndCity(selectedValues) {
   // Get the current URL
   const url = new URL(location.href);
 
+  // Initialize an empty array to store data values
+  let dataValuesArray = [];
+
+  // Iterate over each li element in #states and #Cities and store their data-value attributes in the array
+  $('#states li, #Cities li').each(function () {
+    dataValuesArray.push($(this).data('value').toLowerCase().replace(' ', '-'));
+  });
+
+  // console.log(dataValuesArray);
+
   // Check if the pathname ends with .html
   if (url.pathname.endsWith(".html")) {
     // Remove the .html extension
     const newPathname = url.pathname.replace('.html', ''); // Removes the .html extension
 
     // Remove existing state and city from the pathname
-    const pathParts = newPathname.split('/');
+    var pathParts = newPathname.split('/');
+    pathParts = removeMatchingValues(dataValuesArray, pathParts);
+    // console.log(pathParts);
     const filteredParts = pathParts.filter(part => part !== stateVal && part !== cityVal);
 
     // Construct the new URL by appending state and city
@@ -211,7 +223,9 @@ function appendStateAndCity(selectedValues) {
     const newPathname = url.pathname.replace('.html', ''); // Removes the .html extension
 
     // Remove existing state and city from the pathname
-    const pathParts = newPathname.split('/');
+    var pathParts = newPathname.split('/');
+    pathParts = removeMatchingValues(dataValuesArray, pathParts);
+    // console.log(pathParts);
     const filteredParts = pathParts.filter(part => part !== stateVal && part !== cityVal);
 
     // Construct the new URL by appending state and city
@@ -222,7 +236,7 @@ function appendStateAndCity(selectedValues) {
       newUrl += "/" + cityVal;
     }
 
-    newUrl += ".html"; // Add back .html
+    // newUrl += ".html"; // Add back .html
 
     // Update the URL
     url.pathname = newUrl;
@@ -231,3 +245,10 @@ function appendStateAndCity(selectedValues) {
     history.pushState({}, "", url.href);
   }
 }
+
+function removeMatchingValues(arr1, arr2) {
+  // Filter out elements from arr2 that are not present in arr1
+  const filteredArr2 = arr2.filter(element => !arr1.includes(element));
+  return filteredArr2;
+}
+
