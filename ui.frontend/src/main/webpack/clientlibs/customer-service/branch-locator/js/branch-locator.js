@@ -87,6 +87,12 @@ function appendStateAndCity(stateVal, cityVal, url) {
   // Get the current pathname without the .html extension
   let newPathname = url.pathname.replace('.html', '');
 
+  // Check if the state value has changed
+  if (!newPathname.includes(stateVal)) {
+    // State value has changed, reset cityVal
+    cityVal = "";
+  }
+
   // Add stateVal
   newPathname += `/${stateVal}`;
 
