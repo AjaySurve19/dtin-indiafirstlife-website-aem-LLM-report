@@ -1,4 +1,5 @@
 import { callGetSearchApiCallBlogs } from "../../learnosearchcmp/js/api";
+import { getAllCardDetails } from "../../learnosearchcmp/js/biz";
 
 document.addEventListener('DOMContentLoaded', function () {
     viewMore();
@@ -22,14 +23,14 @@ function viewMore() {
                 callGetSearchApiCallBlogs(wrapperId).then(function (res) {
                     let dataDetails = res?.details;
 
-                    renderViewMoreCards(dataDetails, wrapperId);
-                    showMoreCard(self);
+                    getAllCardDetails(dataDetails, '', identifier);
+                    showMoreCard(self, visibleCount);
 
                 }).catch(function (error) {
                     console.error(error);
                 });
             }
-            showMoreCard(self);
+            showMoreCard(self, visibleCount);
         });
     });
 }
@@ -78,7 +79,7 @@ function generateCardHTML(data) {
     }
 }
 
-function showMoreCard(self) {
+function showMoreCard(self, visibleCount) {
     let ele = self.prev().children('.dsp-none'); // Select only hidden elements
     let batchSize = 6; // Number of elements to show per click
 
@@ -92,6 +93,6 @@ function showMoreCard(self) {
 
     // Hide the Load More button if no hidden elements left
     if (self.prev().children('.dsp-none').length === 0) {
-        self.addClass('dsp-none'); // Add dsp-none class to the Load More button
+        self.addClass('dsp-none').removeClass('dsp-block'); // Add dsp-none class to the Load More button
     }
 }
