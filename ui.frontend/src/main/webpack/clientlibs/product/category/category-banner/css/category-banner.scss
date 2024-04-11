@@ -23,7 +23,9 @@
         display: flex;
         gap: 24px;
         width: 100%;
-        @include laptop{
+        justify-content: space-between;
+
+        @include laptop {
             gap: 40px;
         }
 
@@ -32,7 +34,8 @@
             width: 100%;
             max-width: 520px;
             height: 100%;
-            @include laptop{
+
+            @include laptop {
                 width: 70%;
                 max-width: unset;
             }
@@ -69,7 +72,8 @@
                 font-weight: map-get($font-weights, medium);
                 line-height: 55px;
                 padding-bottom: 16px;
-                @include laptop{
+
+                @include laptop {
                     padding-bottom: 10px;
                 }
 
@@ -109,7 +113,8 @@
                     justify-content: space-between;
                     gap: 16px;
                     padding-bottom: 56px;
-                    @include laptop{
+
+                    @include laptop {
                         gap: 10px;
                         padding-bottom: 20px;
                     }
@@ -200,11 +205,12 @@
             text-align: right;
             max-width: 756px;
             height: 572px;
-            
-            @include laptop{
+
+            @include laptop {
                 max-width: unset;
                 width: unset;
             }
+
             @include tab {
                 line-height: 24px;
                 display: none;
@@ -226,15 +232,32 @@
                     // max-height: 450px;
                     @include laptop {
                         object-fit: contain;
-    max-height: 546px 
+                        max-height: 546px
+                    }
+
+                    @include mobile {
+                        display: none;
                     }
                 }
             }
         }
-        .cmp-teaser__picture-wrap{
-            .cmp-teaser__picture{
-                img{
-                    @include mobile{
+
+        .cmp-teaser__picture-wrap {
+            width: unset;
+
+            .cmp-teaser__picture {
+                img {
+                    max-width: 712px;
+                    max-height: 572px;
+                    width: 712px;
+
+                    @include laptop {
+                        object-fit: contain;
+                        max-height: 546px;
+                        width: 100%;
+                    }
+
+                    @include mobile {
                         display: none;
                     }
                 }

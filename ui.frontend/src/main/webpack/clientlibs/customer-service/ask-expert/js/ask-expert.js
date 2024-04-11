@@ -330,6 +330,7 @@ function airDateInit() {
       if (addClassToTimeSlots(bookTime, inputValue)) {
         // console.log(`${bookTime} has expired.`);
         $(this).addClass('expired-time');
+        $(this).removeClass('select');
         $(this).prop('disabled', true);
       } else {
         // console.log(`${bookTime} is within the current hour.`);
@@ -474,6 +475,7 @@ function airDatePickerFn(element) {
             if (addClassToTimeSlots(bookTime, formattedDate.date.toDateString())) {
               // console.log(`${bookTime} has expired.`);
               $(this).addClass('expired-time');
+              $(this).removeClass('select');
               $(this).prop('disabled', true);
             } else {
               // console.log(`${bookTime} is within the current hour.`);
@@ -481,8 +483,8 @@ function airDatePickerFn(element) {
               $(this).prop('disabled', false);
             }
           } else { 
-            $(this).removeClass('expired-time');
-            $(this).prop('disabled', false);
+            $('.book-slot input').removeClass('expired-time');
+            $('.book-slot input').prop('disabled', false);
           }
         });
     
