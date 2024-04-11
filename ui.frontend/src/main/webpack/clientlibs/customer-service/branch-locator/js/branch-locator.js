@@ -42,18 +42,77 @@ document.addEventListener("DOMContentLoaded", function () {
   branchapi();
 
   let selectedValues = {}; // Initialize an empty object to store values
-  $(document).on('click', '.bl-dropdown .dropdown_container ul li', function () {
 
+  // Event listener for dropdown item click
+  $(document).on('click', '.bl-dropdown .dropdown_container ul li', function () {
+    // Check if the clicked dropdown is for states
     if ($(this).parent().attr('id') === 'states') {
-      selectedValues.state = $(this).data('value');
+      selectedValues.state = $(this).data('value'); // Store the selected state value
     }
+    // Check if the clicked dropdown is for cities
     if ($(this).parent().attr('id') === 'Cities') {
-      selectedValues.city = $(this).data('value');
+      selectedValues.city = $(this).data('value'); // Store the selected city value
     }
-    appendStateAndCity(selectedValues);
+
+    let stateVal = (selectedValues.state !== "" && selectedValues.state !== undefined) ? selectedValues.state.toLowerCase() : "";
+    let cityVal = (selectedValues.city !== "" && selectedValues.city !== undefined) ? selectedValues.city.toLowerCase() : "";
+
+    // Function to retrieve the current URL
+    function getCurrentURL() {
+      return new URL(location.href).href;
+    }
+
+    // Check if the URL is already stored in local storage
+    if (!localStorage.getItem('currentURL')) {
+      // Store the URL in local storage
+      localStorage.setItem('currentURL', getCurrentURL());
+    }
+
+    // Get the current URL from local storage
+    const storedURL = localStorage.getItem('currentURL');
+
+    // Create a URL object from the stored URL
+    const url = new URL(storedURL);
+
+    let localState = localStorage.getItem('stateVal');
+
+    if (localState != stateVal) {
+      cityVal = '';
+    }
+
+    // Append the state and city to the URL
+    appendStateAndCity(stateVal, cityVal, url);
   });
 
 })
+
+function appendStateAndCity(stateVal, cityVal, url) {
+  stateVal = stateVal.replace(' ', '-');
+  cityVal = cityVal.replace(' ', '-');
+
+  // Get the current pathname without the .html extension
+  let newPathname = url.pathname.replace('.html', '');
+
+  // Add stateVal
+  newPathname += `/${stateVal}`;
+
+  // Add cityVal if not empty
+  if (cityVal !== "") {
+    newPathname += `/${cityVal}`;
+  }
+
+  // Check if the pathname ends with ".html"
+  if (url.pathname.endsWith(".html")) {
+    newPathname += ".html";
+  }
+
+  // Create a new URL object with the updated pathname
+  const newUrl = new URL(url.origin + newPathname);
+
+  // Update the browser history
+  history.pushState({}, "", newUrl.href);
+  localStorage.setItem('stateVal', stateVal);
+}
 
 /**City Dropdown click */
 function selectedCity() {
@@ -172,62 +231,3 @@ export function initSlick() {
   }
 }
 
-function appendStateAndCity(selectedValues) {
-  let stateVal = (selectedValues.state !== "" && selectedValues.state !== undefined) ? selectedValues.state.toLowerCase() : "";
-  let cityVal = (selectedValues.city !== "" && selectedValues.city !== undefined) ? selectedValues.city.toLowerCase() : "";
-
-  stateVal = stateVal.replace(' ', '-');
-  cityVal = cityVal.replace(' ', '-');
-
-  // Get the current URL
-  const url = new URL(location.href);
-
-  // Check if the pathname ends with .html
-  if (url.pathname.endsWith(".html")) {
-    // Remove the .html extension
-    const newPathname = url.pathname.replace('.html', ''); // Removes the .html extension
-
-    // Remove existing state and city from the pathname
-    const pathParts = newPathname.split('/');
-    const filteredParts = pathParts.filter(part => part !== stateVal && part !== cityVal);
-
-    // Construct the new URL by appending state and city
-    let newUrl = filteredParts.join('/') + "/" + stateVal;
-
-    // Add the city only if stateVal is not empty
-    if (cityVal !== "") {
-      newUrl += "/" + cityVal;
-    }
-
-    newUrl += ".html"; // Add back .html
-
-    // Update the URL
-    url.pathname = newUrl;
-
-    // Update the browser history
-    history.pushState({}, "", url.href);
-  } else {
-    // Remove the .html extension
-    const newPathname = url.pathname.replace('.html', ''); // Removes the .html extension
-
-    // Remove existing state and city from the pathname
-    const pathParts = newPathname.split('/');
-    const filteredParts = pathParts.filter(part => part !== stateVal && part !== cityVal);
-
-    // Construct the new URL by appending state and city
-    let newUrl = filteredParts.join('/') + "/" + stateVal;
-
-    // Add the city only if stateVal is not empty
-    if (cityVal !== "") {
-      newUrl += "/" + cityVal;
-    }
-
-    newUrl += ".html"; // Add back .html
-
-    // Update the URL
-    url.pathname = newUrl;
-
-    // Update the browser history
-    history.pushState({}, "", url.href);
-  }
-}
