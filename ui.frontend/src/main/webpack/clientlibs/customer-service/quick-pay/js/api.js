@@ -2,9 +2,10 @@ import { generateGetCustomerDetailsRequest } from "./biz";
 
 export function callTokenizationGetCustomerDetails() {
     return new Promise(function (resolve, reject) {
-        let apiUrl = apiConfig.tokenizationGetCustomerDetails;
-        var data = "grant_type=client_credentials";
-
+        let apiUrl = apiConfig.tokenbasedapi;
+        //var data = "grant_type=client_credentials";
+        var data = new FormData();
+        data.append("siteidentifier", "tokenizationGetCustomerDetails");
         var xhr = new XMLHttpRequest();
 
         xhr.addEventListener("readystatechange", function () {
@@ -19,8 +20,8 @@ export function callTokenizationGetCustomerDetails() {
         });
 
         xhr.open("POST", apiUrl);
-        xhr.setRequestHeader("Authorization", "Basic ZDlhNmMyMjcwNmE4NDlmM2IxZmNiZWM2YTE0MjgxMjU6TkRkbU56SXdPVGd0Wm1Rd1pDMDBabVZqTFRreE1XWXRNRFV5WkRrM1ptSTNNMlEw");
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        // xhr.setRequestHeader("Authorization", "Basic ZDlhNmMyMjcwNmE4NDlmM2IxZmNiZWM2YTE0MjgxMjU6TkRkbU56SXdPVGd0Wm1Rd1pDMDBabVZqTFRreE1XWXRNRFV5WkRrM1ptSTNNMlEw");
+        // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
 
         xhr.send(data);
     }).catch(function (error) {
@@ -34,10 +35,10 @@ export function callGetCustomerDetailsApi(access_token) {
         var requestData = generateGetCustomerDetailsRequest();
 
         var requestJson = {
-            "requestJson": requestData,
+            "requestJson": { "data": dataAes.encrypt(JSON.stringify(requestData))},
             "headerJson": {
                 "Authorization": "Bearer " + access_token,
-                "encryptedIsFalse": "true"
+                // "encryptedIsFalse": "true"
             }
         }
 
@@ -45,6 +46,7 @@ export function callGetCustomerDetailsApi(access_token) {
 
         callPostAPI(apiUrl, requestJson)
             .then(function (resp) {
+                var resp=dataAes.decrypt(resp)
                 resolve(resp)
             })
             .catch(function (err) {
