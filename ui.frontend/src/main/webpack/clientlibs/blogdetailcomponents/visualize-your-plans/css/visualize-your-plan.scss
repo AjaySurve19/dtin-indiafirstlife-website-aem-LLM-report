@@ -87,6 +87,7 @@
                 }
 
                 .visualize-your-plan-tab-container {
+                    overflow-x: scroll;
 
                     @include laptop {
                         overflow-x: scroll;
