@@ -10,7 +10,7 @@ export function generateLeadCreation(clientData, identifer) {
     reqObj = {
         "Eterm_CRM_Lead_Req": {
             "applicationno": "",
-            "source": "Website",
+            "source": "Website Ask an expert lead",
             "utm_medium": "",
             "paymentfrequency": "",
             "sumAssuredAmount": "",
@@ -26,7 +26,7 @@ export function generateLeadCreation(clientData, identifer) {
             "pincode": "",
             "rapidLeadId": "",
             "mobilenumber": clientData.mobileno,
-            "sourceName": "Website",
+            "sourceName": "Website Ask an expert lead",
             "gender": clientData.gender,
             "benefitoptions": "",
             "productname": getProductName(),
@@ -54,7 +54,7 @@ export function genertaeOnlinelead(clientData, identifer) {
                 "last_name": clientData.lastname,
                 "mobile":clientData.mobileno,
                 "email": "",
-                "lead_form": "",
+                "lead_form": "Website Ask an expert lead",
                 "Income": 0,
                 "DND": false,
                 "IsHNI": false,

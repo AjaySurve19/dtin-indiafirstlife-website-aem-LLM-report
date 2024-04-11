@@ -3,7 +3,7 @@
 export function generateGetCustomerDetailsRequest() {
     var customerDetailsRequest = {};
 
-    let dobValue = formatDate($('.datecal').val());
+    let dobValue = formatDate($('.quick_pay_wapper #cal-inp').val());
     let policyNumber = $('.policyNumber').val().trim();
 
     customerDetailsRequest = {
