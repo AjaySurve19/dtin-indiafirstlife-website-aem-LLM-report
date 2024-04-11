@@ -21,68 +21,140 @@ function hidePolicyDetailsSection() {
 }
 
 /* calender js functionality */
-function calenderInitialization() {
-  var currentDate = new Date();
-  if (document.querySelector('#cal-inp')) {
-    var airDatepicker = new AirDatepicker('#cal-inp', {
-      position({ $datepicker, $target, $pointer, done }) {
-        let popper = Popper.createPopper($target, $datepicker, {
-          placement: 'bottom',
-          modifiers: [
-            {
-              name: 'flip',
-              options: {
-                // fallbackPlacements: ['top', 'bottom'],
-                padding: {
-                  top: 10
-                },
-                'z-index': 200
-              }
-            },
-            {
-              name: 'offset',
-              options: {
-                offset: [0, 10]
-              }
-            },
-            {
-              name: 'arrow',
-              options: {
-                element: $pointer
+document.addEventListener('DOMContentLoaded', function () {
+  var inputField = document.getElementById('cal-inp');
+  var datePicker = airDatePickerFn(inputField);
+
+  // Event listener for input changes
+  inputField.addEventListener('input', function (event) {
+    var inputValue = inputField.value;
+
+    // Check if the input matches the format "dd/mm/yyyy" with slashes
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
+      var dateParts = inputValue.split('/');
+      var selectedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
+
+      // Check if the entered date is valid
+      if (!isNaN(selectedDate.getTime())) {
+        // Destroy existing datepicker instance
+        datePicker.destroy();
+
+        // Reinitialize datepicker with selected date
+        datePicker = airDatePickerFn(inputField);
+        datePicker.selectDate(selectedDate);
+        datePicker.show();
+      }
+    } else if (/^\d{1,2}$/.test(inputValue)) { // Check if input is one or two digits
+      if (parseInt(inputValue) > 31) return; // Prevent entering invalid day
+      if (inputValue.length === 2 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after day input
+    } else if (/^\d{2}\/\d{1,2}$/.test(inputValue)) { // Check if input is in format dd/m or dd/mm
+      var parts = inputValue.split('/');
+      if (parseInt(parts[1]) > 12) return; // Prevent entering invalid month
+      if (inputValue.length === 5 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after month input
+    } else if (/^\d{2}\/\d{2}\/\d{1,4}$/.test(inputValue)) { // Check if input is in format dd/mm/yyyy
+      if (inputValue.length === 10 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after year input
+    }
+
+    // Remove slash if user deletes it with backspace
+    if (event.inputType === 'deleteContentBackward' && inputValue.length === 2) {
+      inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+    } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 5) {
+      inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+    } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 10) {
+      inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+    }
+
+
+    // Update datepicker when the year is manually entered
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
+      var dateParts = inputValue.split('/');
+      var selectedYear = parseInt(dateParts[2]);
+      if (selectedYear !== new Date().getFullYear()) {
+        var selectedDate = new Date(selectedYear, dateParts[1] - 1, dateParts[0]);
+        datePicker.selectDate(selectedDate);
+      }
+    }
+  });
+
+  // Event listener for date selection
+  datePicker.on('selectDate', function (date, data) {
+    var formattedDate = formatDate(date);
+    inputField.value = formattedDate;
+    // hideError(); // Hide error message when a valid date is selected
+    datePicker.hide();
+  });
+
+  inputField.addEventListener('keydown', function (event) {
+    // Allow only digits and certain special keys (e.g., arrow keys, backspace, delete)
+    if (!/^\d$/.test(event.key) && !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Backspace', 'Delete', 'Tab'].includes(event.key)) {
+      event.preventDefault();
+    } else if ((inputField.value.length === 2 || inputField.value.length === 5) && !['Backspace', 'Delete'].includes(event.key)) {
+      event.preventDefault(); // Prevent typing more than 2 digits for day and month
+    } else if (inputField.value.length >= 10 && !['Backspace', 'Delete'].includes(event.key)) {
+      event.preventDefault(); // Prevent typing more than 4 digits for year
+    }
+  });
+});
+
+function airDatePickerFn(element) {
+  var airDatepicker = new AirDatepicker(element, {
+    container: '#scroll-container',
+    position({ $datepicker, $target, $pointer, done }) {
+      let popper = Popper.createPopper($target, $datepicker, {
+        placement: 'bottom',
+        modifiers: [
+          {
+            name: 'flip',
+            options: {
+              padding: {
+                top: 64
               }
             }
-          ]
-        })
+          },
+          {
+            name: 'offset',
+            options: {
+              offset: [0, 20]
+            }
+          },
+          {
+            name: 'arrow',
+            options: {
+              element: $pointer
+            }
+          }
+        ]
+      })
+      return function completeHide() {
+        popper.destroy();
+        done();
+      }
+    },
+    autoClose: true,
+    maxDate: new Date(),
+    locale: {
+      days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+      months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      dateFormat: 'dd/MM/yyyy',
+    },
+  });
+  airDatepicker.init();
+  return airDatepicker;
+}
 
+function formatDate(date) {
+  var day = date.getDate();
+  var month = date.getMonth() + 1;
+  var year = date.getFullYear();
 
-        return function completeHide() {
-          popper.destroy();
-          done();
-        }
-      }, onSelect({ date, formattedDate, datepicker }) {
-        if (document.querySelector(".ipdate-wrapper input").classList.contains("error-active")) {
-          document.querySelector(".ipdate-wrapper input").classList.remove("error-active");
-          document.querySelector(".ipdate-wrapper span").innerHTML = '';
-        }
-      },
-      autoClose: true,
-      // buttons: ['today', 'clear'],
-      locale: {
-        days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-        daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
-        months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-        monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-        // today: 'Today',
-        // clear: 'Clear',
-        dateFormat: 'dd/MM/yyyy',
-        timeFormat: 'hh:mm aa',
-        firstDay: 0
-      },
-      maxDate: currentDate,
-    });
-    airDatepicker.init();
-  }
+  // Ensure two digits for day and month
+  day = day < 10 ? '0' + day : day;
+  month = month < 10 ? '0' + month : month;
+
+  return day + '/' + month + '/' + year;
 }
 
 function categoryDropdownClick() {
