@@ -115,20 +115,26 @@
 
                 .ifl-text {
                     .cmp-text {
-                        p {
-                            color: var(--Grays-Black, #221F20);
-                            font-family: $gotham-pro;
-                            font-size: rem(24px);
-                            font-weight: map-get($font-weights, bold);
+                        ul {
+                            li{
+                                
+                                    color: var(--Grays-Black, #221F20);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(24px);
+                                    font-weight: map-get($font-weights, bold);
+                                    line-height: 25.92px;
+                                    list-style-type: disc;
 
-                            line-height: 25.92px;
-                            @include mobile{
-                                font-size: rem(14px);
-                                line-height: 16.24px;
-                               
-                                letter-spacing: -0.2px;
+                                    @include mobile{
+                                        font-size: rem(14px);
+                                        line-height: 16.24px;
+                                        letter-spacing: -0.2px;
+                                    }
+                                    
+        
+                                
+
                             }
-
                         }
                     }
 
