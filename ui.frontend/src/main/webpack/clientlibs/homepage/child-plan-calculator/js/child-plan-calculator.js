@@ -1,5 +1,6 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { callTokenization, callGetLeadCreationApi } from "./api";
+import { planContinueAnalytics, bannerCardAnalytics, planPrevAnalytics, planCreatedAnalytics } from "../js/analytics";
 
 // Function to handle input-close buttons
 function handleInputCloseButtons() {
@@ -68,11 +69,13 @@ chidPlanSections.forEach((section) => {
                                         elememt = e.target;
                                     }
                                     if (elememt.hasAttribute("data-sucess-redirect")) {
+                                        planCreatedAnalytics(e,res.Message.split(" ").pop(),elememt.getAttribute("data-sucess-redirect"));
                                         location.href = elememt.getAttribute("data-sucess-redirect");
                                     } else {
                                         elememt.parentElement.previousElementSibling.querySelectorAll(".tab-content .chosenBtn.active").forEach(function (inputEle) {
                                             let redirectionLink = inputEle.getAttribute("data-redirect");
                                             if (redirectionLink != "" && redirectionLink !== undefined) {
+                                                planCreatedAnalytics(e,res.Message.split(" ").pop(), redirectionLink);
                                                 location.href = redirectionLink;
                                             }
                                         })
@@ -321,11 +324,13 @@ chidPlanSections.forEach((section) => {
                         elememt = e.target;
                     }
                     if (elememt.hasAttribute("data-sucess-redirect")) {
+                        planCreatedAnalytics(e,res.Message.split(" ").pop(), elememt.getAttribute("data-sucess-redirect"));
                         location.href = elememt.getAttribute("data-sucess-redirect");
                     } else {
                         elememt.parentElement.previousElementSibling.querySelectorAll(".tab-content .chosenBtn.active").forEach(function (inputEle) {
                             let redirectionLink = inputEle.getAttribute("data-redirect");
                             if (redirectionLink != "" && redirectionLink !== undefined) {
+                                planCreatedAnalytics(e,res.Message.split(" ").pop(), redirectionLink);
                                 location.href = redirectionLink;
                             }
                         })
@@ -522,7 +527,7 @@ chidPlanSections.forEach((section) => {
                         cookieObj[inputName] = inputValue;
                     }
                 }
-
+                planContinueAnalytics(e);
                 nextPopup(e);
                 $('span.name').text(cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName);
                 document.querySelectorAll(".namelabel").forEach((popup) => {
@@ -540,6 +545,7 @@ chidPlanSections.forEach((section) => {
 
         previousBtn.addEventListener("click", (e) => {
             e.stopPropagation();
+            planPrevAnalytics(e);
             previousPopup();
         });
     }
@@ -764,7 +770,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const popups = document.querySelectorAll(".child-plan-calculator");
 
     teasers.forEach((teaser, index) => {
-        teaser.addEventListener("click", function () {
+        teaser.addEventListener("click", function (ele) {
+            bannerCardAnalytics(ele);
             // Hide all popups
             popups.forEach((popup) => {
                 popup.style.display = "none";

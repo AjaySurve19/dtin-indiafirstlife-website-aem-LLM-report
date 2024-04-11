@@ -36,6 +36,9 @@
             "loanpdf":ocdObj['tyk_ndp_apiDomain']+"/website_data/downloadPDF",
             "searchResult": "/content/ifl-commons-dev/api/search.json",
             "applicationStatus": "https://apig.indiafirstlife.com/api_policy_status/",
+            "etermLead": ocdObj['tyk_ndp_apiDomain'] + "/api_etermcrm_leadcreation_sf/",
+            "onlineLead": ocdObj['tyk_ndp_apiDomain']+"/api_onlineleadcreation_sf/"
+
         }
         return {
             apiConfig: apiConfig,

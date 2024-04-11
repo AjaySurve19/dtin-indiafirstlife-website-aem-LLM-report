@@ -415,16 +415,38 @@ document.addEventListener('DOMContentLoaded', function () {
     } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 10) {
       inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
     }
+
+
+    // Update datepicker when the year is manually entered
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
+      var dateParts = inputValue.split('/');
+      var selectedYear = parseInt(dateParts[2]);
+      if (selectedYear !== new Date().getFullYear()) {
+        var selectedDate = new Date(selectedYear, dateParts[1] - 1, dateParts[0]);
+        datePicker.selectDate(selectedDate);
+      }
+    }
   });
 
   // Event listener for date selection
-  datePicker.on('selectDate', function (date) {
-    var formattedDate = formatDate(date); // Custom function to format date as "dd/mm/yyyy"
+  datePicker.on('selectDate', function (date, data) {
+    var formattedDate = formatDate(date);
     inputField.value = formattedDate;
+    // hideError(); // Hide error message when a valid date is selected
     datePicker.hide();
   });
-});
 
+  inputField.addEventListener('keydown', function (event) {
+    // Allow only digits and certain special keys (e.g., arrow keys, backspace, delete)
+    if (!/^\d$/.test(event.key) && !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Backspace', 'Delete', 'Tab'].includes(event.key)) {
+      event.preventDefault();
+    } else if ((inputField.value.length === 2 || inputField.value.length === 5) && !['Backspace', 'Delete'].includes(event.key)) {
+      event.preventDefault(); // Prevent typing more than 2 digits for day and month
+    } else if (inputField.value.length >= 10 && !['Backspace', 'Delete'].includes(event.key)) {
+      event.preventDefault(); // Prevent typing more than 4 digits for year
+    }
+  });
+});
 
 function airDatePickerFn(element) {
   var airDatepicker = new AirDatepicker(element, {
@@ -461,6 +483,7 @@ function airDatePickerFn(element) {
       }
     },
     autoClose: true,
+    maxDate: new Date(),
     locale: {
       days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],

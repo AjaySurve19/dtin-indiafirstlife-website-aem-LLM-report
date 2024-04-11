@@ -128,10 +128,14 @@ function renderfundcardshtml(response,drop,key) {
     innerHTML +='<div class="limit-data active">'
     innerHTML +='<ul>'
     innerHTML +='<li data-sly-test="'+response.inceptiondate+'"><p>Inception Date</p><span>'+response.inceptiondate+'</span></li>'
-    innerHTML += '<li><p>As of Date</p><span>'
-    innerHTML +=response.asOfDate==null?"NA":response.asOfDate
-    innerHTML +='</span></li>'
-    innerHTML += '<li data-sly-test="' + response.fundnav + '"><p>NAV</p><span>'
+    // innerHTML += '<li><p>As of Date</p><span>'
+    // innerHTML +=response.asOfDate==null?"NA":response.asOfDate
+    // innerHTML +='</span></li>'
+    innerHTML += '<li data-sly-test="' + response.fundnav + '"><p>NAV'
+    if (response.asOfDate != null) { 
+        innerHTML += '('+response.asOfDate+')'
+    }
+    innerHTML += '</p > <span>'
     innerHTML += response.fundnav==null?"NA":response.fundnav
     innerHTML +='</span></li>'
     innerHTML +='<li data-sly-test="'+response.fundsize+'"><p>Fund Size</p><span>'+response.fundsize+'</span></li>'
@@ -143,18 +147,19 @@ function renderfundcardshtml(response,drop,key) {
     innerHTML +=  '</span></div></li>'
     innerHTML +='</ul>'
     innerHTML +='</div>'
-    innerHTML +='<div class="detailed-data"><div class="main-title"><h2>Returns</h2></div>'
-    innerHTML +='<table style="width: 100%;">'
-    innerHTML +='<tbody>'
-    innerHTML +='<tr><th>Period</th><th>Liquid Fund <span>(Returns in %)</span></th><th>Composite Benchmark* <span>(Returns in %)</span></th></tr>'
-    innerHTML +='<tr>'
-    innerHTML +='<td><p>1 Month</p></td><td class="green">5.22 <span>(-0.1%)</span></td><td class="green">5.22 <span>(-0.1%)</span> </td></tr>'
-    innerHTML +='<tr><td><p>6 Month</p></td><td class="red">5.22 <span>(-0.1%)</span></td><td class="red">5.22 <span>(-0.1%)</span> </td></tr>'
-    innerHTML +='</tbody>'
-    innerHTML +='</table>'
+    // innerHTML +='<div class="detailed-data"><div class="main-title"><h2>Returns</h2></div>'
+    // innerHTML +='<table style="width: 100%;">'
+    // innerHTML +='<tbody>'
+    // innerHTML +='<tr><th>Period</th><th>Liquid Fund <span>(Returns in %)</span></th><th>Composite Benchmark* <span>(Returns in %)</span></th></tr>'
+    // innerHTML +='<tr>'
+    // innerHTML +='<td><p>1 Month</p></td><td class="green">5.22 <span>(-0.1%)</span></td><td class="green">5.22 <span>(-0.1%)</span> </td></tr>'
+    // innerHTML +='<tr><td><p>6 Month</p></td><td class="red">5.22 <span>(-0.1%)</span></td><td class="red">5.22 <span>(-0.1%)</span> </td></tr>'
+    // innerHTML +='</tbody>'
+    // innerHTML +='</table>'
+    // innerHTML +='</div>'
     innerHTML +='</div>'
-    innerHTML +='</div>'
-    innerHTML +='<div class="view-morebtn"> <button class="view-btn">View More</button> <button class="return-btn">Check Returns</a> </div>'
+    innerHTML += '<div class="view-morebtn"> <button class="view-btn">View More</button>'
+    // innerHTML += '    < button class="return-btn" > Check Returns</a > </div > '
     innerHTML +='</div>'
     innerHTML += '</div>'
     
@@ -321,10 +326,14 @@ function otherrelatedfundshtml(response) {
     otherinnerHTML +='<div class="limit-data active">'
     otherinnerHTML +='<ul>'
     otherinnerHTML +='<li data-sly-test="'+response.inceptiondate+'"><p>Inception Date</p><span>'+response.inceptiondate+'</span></li>'
-    otherinnerHTML += '<li><p>As of Date</p><span>'
-    otherinnerHTML +=  response.asOfDate==null ?"NA":response.asOfDate 
-    otherinnerHTML += '</span></li>'
-    otherinnerHTML += '<li data-sly-test="' + response.fundnav + '"><p>NAV</p><span>'
+    // otherinnerHTML += '<li><p>As of Date</p><span>'
+    // otherinnerHTML +=  response.asOfDate==null ?"NA":response.asOfDate 
+    // otherinnerHTML += '</span></li>'
+    otherinnerHTML += '<li data-sly-test="' + response.fundnav + '"><p>NAV'
+    if (response.asOfDate != null) { 
+        otherinnerHTML += '('+response.asOfDate+')'
+    }
+    otherinnerHTML+='</p > <span>'
     otherinnerHTML += response.fundnav==null ?"NA":response.fundnav 
     otherinnerHTML +='</span></li>'
     otherinnerHTML +='<li data-sly-test="'+response.fundsize+'"><p>Fund Size</p><span>'+response.fundsize+'</span></li>'
@@ -345,7 +354,9 @@ function otherrelatedfundshtml(response) {
     otherinnerHTML +='</table>'
     otherinnerHTML +='</div>'
     otherinnerHTML +='</div>'
-    otherinnerHTML +='<div class="view-morebtn"> <button class="view-btn">View More</button> <button class="return-btn">Check Returns</a> </div>'
+    otherinnerHTML += '<div class="view-morebtn"> <button class="view-btn">View More</button>'
+    // otherinnerHTML += '<button class="return-btn" > Check Returns</button> '
+    otherinnerHTML += '</div > '
     otherinnerHTML +='</div>'
     otherinnerHTML += '</div>'
     

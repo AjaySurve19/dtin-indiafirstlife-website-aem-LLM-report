@@ -46,13 +46,7 @@
                                                                         <span>${fundetails.inceptiondate}</span>
                                                                     </li>
                                                                     <li>
-                                                                        <p>As of Date</p><span>${fundetails.asOfDate==""
-                                                                            ? 'NA'
-                                                                            :
-                                                                            fundetails.asOfDate}</span>
-                                                                    </li>
-                                                                    <li>
-                                                                        <p>NAV</p><span>${fundetails.fundnav=="" ? 'NA'
+                                                                        <p>NAV <sly data-sly-test="${fundetails.asOfDate}">(${fundetails.asOfDate})</sly></p><span>${fundetails.fundnav=="" ? 'NA'
                                                                             :
                                                                             fundetails.fundnav}</span>
                                                                     </li>
@@ -64,6 +58,15 @@
                                                                         <p>Fund Manager</p>
                                                                         <span>${fundetails.fundmanager}</span>
                                                                     </li>
+                                                                    <!-- <li>
+                                                                        <p>As of Date</p><span>${fundetails.asOfDate==""
+                                                                            ? 'NA'
+                                                                            :
+                                                                            fundetails.asOfDate}</span>
+                                                                    </li> -->
+                                                                   
+                                                                   
+                                                                   
                                                                     <li data-checkreturns="returns">
                                                                         <div>
                                                                             <p>${fundetails.numberOfYearsRetur} Returns
@@ -183,7 +186,7 @@
                                                         </div>
                                                         <div class="view-morebtn"> <button class="view-btn">View
                                                                 More</button>
-                                                            <button class="return-btn">Check Returns</a>
+                                                            <!-- <button class="return-btn">Check Returns</a> -->
                                                         </div>
                                                     </div>
                                                 </div>

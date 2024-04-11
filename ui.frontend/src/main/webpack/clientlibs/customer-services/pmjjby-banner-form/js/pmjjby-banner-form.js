@@ -152,7 +152,7 @@ function crossIconFunctionalityEvents() {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-    var inputFields = document.querySelectorAll('#cal-inp');
+    var inputFields = document.querySelectorAll('#cal-inp-pmjjby');
  
     inputFields.forEach(function (inputField) {
         var datePicker = airDatePickerFn(inputField);

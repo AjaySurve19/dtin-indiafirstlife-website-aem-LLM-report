@@ -199,7 +199,8 @@
             width: 100%;
             text-align: right;
             max-width: 756px;
-            // height: 572px;
+            height: 572px;
+            
             @include laptop{
                 max-width: unset;
                 width: unset;
@@ -226,6 +227,15 @@
                     @include laptop {
                         object-fit: contain;
     max-height: 546px 
+                    }
+                }
+            }
+        }
+        .cmp-teaser__picture-wrap{
+            .cmp-teaser__picture{
+                img{
+                    @include mobile{
+                        display: none;
                     }
                 }
             }

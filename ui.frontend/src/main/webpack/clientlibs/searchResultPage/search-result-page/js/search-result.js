@@ -35,7 +35,7 @@ function searchResultFn(inputValue) {
 
                 console.log(res);
                 if (resultData.length > 0 || assetData.length > 0 || cfResult.length > 0) {
-                    renderTabsSearch(resultData, assetData, cfResult);
+                    renderTabsSearch(resultData, assetData, removeDuplicates(cfResult));
                     //renderSearchPageFn(resultData, assetData, cfResult, count);
                 }
                 if (resultData.length == 0 && assetData.length == 0 && cfResult.length== 0) { 
@@ -48,4 +48,14 @@ function searchResultFn(inputValue) {
                 console.error(error);
             });
     }
+}
+function removeDuplicates(arr, key) {
+    return arr.reduce((acc, current) => {
+        const x = acc.find(item => item[key] === current[key]);
+        if (!x) {
+            return acc.concat([current]);
+        } else {
+            return acc;
+        }
+    }, []);
 }

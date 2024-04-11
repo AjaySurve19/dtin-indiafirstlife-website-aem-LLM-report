@@ -430,7 +430,8 @@
               }
 
               .approvedwrapper {
-                max-width: 98px;
+                // max-width: 98px;
+                max-width: 174px;
                 width: 100%;
                 border-radius: 40px;
                 border: 1px solid var(--Semantics-Red-600, #44ac53);
@@ -770,6 +771,14 @@
               font-weight: map-get($font-weights, medium);
               line-height: 13.92px;
             }
+          }
+          .approved-mob{
+            border: 1px solid var(--Semantics-Red-600, #44ac53);
+            background: var(--Semantics-Red-100, #ddf7e1);
+          }
+          .rejected-mob{
+            border: 1px solid var(--Semantics-Red-600, #cc4242);
+            background: var(--Semantics-Red-100, #ffdcdc);
           }
         }
 
