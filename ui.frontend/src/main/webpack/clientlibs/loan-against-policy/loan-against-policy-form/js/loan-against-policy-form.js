@@ -4,7 +4,7 @@ import { callValidateOtpApi } from "./api"
 
 document.addEventListener('DOMContentLoaded', function () {
   crossIconFunctionalityEvents();
-  dobCalenderInitialization();
+  //dobCalenderInitialization();
   showHideDetailsOfForm();
   verifyOtpLoanAgainst();
 });

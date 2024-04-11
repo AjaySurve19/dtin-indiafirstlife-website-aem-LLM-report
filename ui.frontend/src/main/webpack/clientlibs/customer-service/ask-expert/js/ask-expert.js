@@ -111,8 +111,19 @@ if (document.querySelector(".popup-thankyou") != null) {
     } else if (event.target === document.querySelector(".popup-thankyou-section")) {
       document.querySelector(".popup-thankyou").style.display = 'none';
       document.body.style.overflow = 'auto'; // Enable scrolling
+    } else if (event.target.classList.contains("cross-img-popup")) {
+      document.querySelector(".popup-thankyou").style.display = 'none';
+      document.body.style.overflow = 'auto'; // Enable scrolling
     }
-    if(document.querySelectorAll(".your-details-container").length > 0){
+    if (document.querySelector(".askexpert-form .name-input") != null) {
+      var formaskclear = document.querySelectorAll('.askexpert-form .name-input');
+      formaskclear.forEach(function (removeElement) {
+        removeElement.value = '';
+        removeElement.nextElementSibling.style.display = "none"
+      })
+      document.querySelector("#caldate-timeSlot").value = '';
+    }
+    if (document.querySelectorAll(".your-details-container").length > 0) {
       if (document.querySelectorAll(".your-details-container .your-details-data").length == 1 || document.querySelectorAll(".your-details-container .your-details-data") == null || document.querySelectorAll(".your-details-container")[0].style.display == '' || document.querySelectorAll(".your-details-container")[0].style.display == 'none') {
         if (document.querySelector('.feedback-comment') != null) {
           //remove feedback comment
@@ -319,6 +330,7 @@ function airDateInit() {
       if (addClassToTimeSlots(bookTime, inputValue)) {
         // console.log(`${bookTime} has expired.`);
         $(this).addClass('expired-time');
+        $(this).removeClass('select');
         $(this).prop('disabled', true);
       } else {
         // console.log(`${bookTime} is within the current hour.`);
@@ -410,6 +422,7 @@ function airDateInit() {
 }
 
 function airDatePickerFn(element) {
+  var currentDate = new Date();
   var airDatepicker = new AirDatepicker(element, {
     container: '#scroll-container',
     position({ $datepicker, $target, $pointer, done }) {
@@ -452,20 +465,29 @@ function airDatePickerFn(element) {
       monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
       dateFormat: 'dd/MM/yyyy',
     },
+    minDate: currentDate,
     onSelect: function (formattedDate) {
-      $('.book-slot input').each(function () {
-        let bookTime = $(this).attr('placeholder');
-
-        if (addClassToTimeSlots(bookTime, formattedDate.formattedDate)) {
-          // console.log(`${bookTime} has expired.`);
-          $(this).addClass('expired-time');
-          $(this).prop('disabled', true);
-        } else {
-          // console.log(`${bookTime} is within the current hour.`);
-          $(this).removeClass('expired-time');
-          $(this).prop('disabled', false);
-        }
-      });
+      var currenttimestamp = new Date();
+      currenttimestamp.setHours(0, 0, 0, 0);
+        $('.book-slot input').each(function () {
+          let bookTime = $(this).attr('placeholder');
+          if (formattedDate.date.toDateString()== currenttimestamp.toDateString()) {
+            if (addClassToTimeSlots(bookTime, formattedDate.date.toDateString())) {
+              // console.log(`${bookTime} has expired.`);
+              $(this).addClass('expired-time');
+              $(this).removeClass('select');
+              $(this).prop('disabled', true);
+            } else {
+              // console.log(`${bookTime} is within the current hour.`);
+              $(this).removeClass('expired-time');
+              $(this).prop('disabled', false);
+            }
+          } else { 
+            $('.book-slot input').removeClass('expired-time');
+            $('.book-slot input').prop('disabled', false);
+          }
+        });
+    
     }
   });
   airDatepicker.init();
@@ -482,4 +504,18 @@ function formatDate(date) {
   month = month < 10 ? '0' + month : month;
 
   return day + '/' + month + '/' + year;
+}
+
+function parseentireDate(dateString) {
+  var parts = dateString.split('/');
+  var day = parseInt(parts[0], 10);
+  var month = parseInt(parts[1], 10) - 1; // Months are 0-based in JavaScript
+  var year = parseInt(parts[2], 10);
+
+  // Create a new Date object
+  var date = new Date(year, month, day, 0, 24, 5); // Hours, minutes, seconds
+
+  // Format the date according to the desired format
+  var formattedDate = date.toString();
+  return formattedDate
 }
