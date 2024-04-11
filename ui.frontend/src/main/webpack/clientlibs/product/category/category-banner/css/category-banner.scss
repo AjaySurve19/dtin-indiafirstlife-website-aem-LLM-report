@@ -249,10 +249,12 @@
                 img {
                     max-width: 712px;
                     max-height: 572px;
+                    width: 712px;
 
                     @include laptop {
                         object-fit: contain;
-                        max-height: 546px
+                        max-height: 546px;
+                        width: 100%;
                     }
 
                     @include mobile {
