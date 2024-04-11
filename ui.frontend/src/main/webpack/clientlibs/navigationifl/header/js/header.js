@@ -270,11 +270,21 @@ $('.mobile-menu-close-evt').on('click', function () {
 
 $('.mobile-menu-back-evt').on('click', function () {
   $(this).parents('.mobile_menu_submenu-evt').addClass('dsp-none');
+  if ($(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').find('ul').length > 0) {
+    $(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').addClass('dsp-none');
+    $(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').find('ul').ad('dsp-none');
+  }
+
 })
 
 $('.mobile_menu_submenu-toggle-evt').on('click', function (e) {
   e.preventDefault();
-  $(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').toggleClass('dsp-none');
+  if ($(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').find('ul').length > 0) {
+    $(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').toggleClass('dsp-none');
+    $(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').find('ul').toggleClass('dsp-none')
+  } else { 
+    window.location.href=$(this).parent('.mobile_menu_submenu-evt')[0].getAttribute('href');
+  }
 })
 
 $('.mobile_more_submenu-toggle-evt').on('click', function () {

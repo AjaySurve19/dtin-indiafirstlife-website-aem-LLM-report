@@ -1,7 +1,7 @@
 <sly data-sly-use.model="${'com.ifli.website.core.models.ClaimBannerFormModel'}">
 <div class="claim-banner-form__title-container">
     <div class="claim-banner-form__title" data-sly-resource="${'claim-banner-title' @resourceType='/apps/ifliwebsite/components/title'}"></div>
-    <div class="disclaimer disclaimer-mob">
+    <div class="disclaimer disclaimer-mob" data-sly-test="${model.pretitle}">
         <div class="doc-img-wrapper">
             <img src="/content/dam/ifliwebsite/icons/doc-orange.svg" alt="doc-orange" class="doc-image">
         </div>
