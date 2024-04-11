@@ -60,6 +60,7 @@ const commonComponents = {
   smsservices: SOURCE_ROOT + '/clientlibs/customer-services/sms-services/main.ts',
   popupthankyou: SOURCE_ROOT + '/clientlibs/customer-services/getcallbackpage/popupthankyou/main.ts',
   askexpert: SOURCE_ROOT + '/clientlibs/customer-service/ask-expert/main.ts',
+  askexpertform: SOURCE_ROOT + '/clientlibs/customer-service/askexpert-form/main.ts',
   popup: SOURCE_ROOT + '/clientlibs/customer-service/popup/main.ts',
   branchlocator: SOURCE_ROOT + '/clientlibs/customer-service/branch-locator/main.ts',
   investorRelations: SOURCE_ROOT + '/clientlibs/investorRelations/main.ts',

@@ -1,6 +1,8 @@
 package com.ifli.website.core.models;
 import com.day.cq.commons.jcr.JcrConstants;
 import com.day.cq.wcm.api.NameConstants;
+import com.day.cq.wcm.api.Page;
+import com.day.cq.wcm.api.PageManager;
 import com.ifli.website.core.services.ResourceHelper;
 import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.resource.LoginException;
@@ -9,10 +11,13 @@ import org.apache.sling.models.annotations.DefaultInjectionStrategy;
 import org.apache.sling.models.annotations.Model;
 import org.apache.sling.models.annotations.injectorspecific.OSGiService;
 import javax.annotation.PostConstruct;
+import javax.inject.Inject;
 import javax.jcr.*;
 import org.apache.sling.models.annotations.injectorspecific.Self;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.Objects;
 
 @SuppressWarnings("squid:S2221")
 @Model(adaptables = SlingHttpServletRequest.class,defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
@@ -35,7 +40,8 @@ public class AnalyticsModel {
 	@Self
 	private SlingHttpServletRequest request;
 
-
+	@Inject
+	PageManager pageManager;
 	@PostConstruct
 	public void activate() {
 
@@ -64,14 +70,24 @@ public class AnalyticsModel {
 					siteSection="Home";
 				}
 			}
-
+			Page currentPage = pageManager.getContainingPage(path);
 			if(mainpage.getParent().getPath()!=null){
-				String spath=mainpage.getParent().getPath();
-				String y[]= spath.split("/");
-				siteSubSection=y[y.length-1];
-				if(mainpage.getPath().equals("/content/ifliwebsite/in/en")){
-					siteSubSection="";
+				if (currentPage.getAbsoluteParent(4) == null) {
+					siteSection = "";
+				} else {
+					siteSection = currentPage.getAbsoluteParent(4).getName();
 				}
+				if (currentPage.getAbsoluteParent(5) == null) {
+					siteSubSection = "";
+				} else {
+					siteSubSection = currentPage.getAbsoluteParent(5).getName();
+				}
+//				String spath=mainpage.getParent().getPath();
+//				String y[]= spath.split("/");
+//				siteSubSection=y[y.length-1];
+//				if(mainpage.getPath().equals("/content/ifliwebsite/in/en")){
+//					siteSubSection="";
+//				}
 			}
 
 			if(siteSubSection.equals("en")){

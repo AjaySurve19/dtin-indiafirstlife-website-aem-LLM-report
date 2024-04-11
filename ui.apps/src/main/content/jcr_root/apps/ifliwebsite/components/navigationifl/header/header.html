@@ -476,7 +476,7 @@
           </sly>
         </sly>
       </div>
-      <div data-sly-test="${properties.rightCtaTitle || properties.rightCtaLink }" class="ask-expert-section">
+      <div data-sly-test="${properties.rightCtaTitle || properties.rightCtaLink }" class="ask-expert-section" id="ask-expertheader">
         <a href="${properties.rightCtaLink}" target="${properties.rightCtaTarget ? '_blank' : ''}">
           <p>${properties.rightCtaTitle}</p>
           <img src="/content/dam/ifliwebsite/header/light-blue-arrow-btn.svg" class="blue-arrow" width="24px"
@@ -1157,7 +1157,7 @@
               </div>
             </div>
             <a data-sly-test="${properties.rightCtaTitle || properties.rightCtaLink }" href="${properties.rightCtaLink}"
-              target="${properties.rightCtaTarget ? '_blank' : ''}" class="ask-expert-div">
+              target="${properties.rightCtaTarget ? '_blank' : ''}" class="ask-expert-div ask-expert-section"  >
               <span>${properties.rightCtaTitle}</span>
               <img src="/content/dam/ifliwebsite/header/Arrow-Button-dark.svg" alt="arrow">
             </a>

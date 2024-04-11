@@ -8,6 +8,12 @@ document.addEventListener('DOMContentLoaded', function () {
   categoryDropdownClick();
   loginButtonClickEvent();
   crossIconFunctionalityEvents();
+
+  $('#pan').on('input', function() {
+    var currentValue = $(this).val();
+    $(this).val(currentValue.toUpperCase());
+  });
+
 });
 
 function hidePolicyDetailsSection() {
