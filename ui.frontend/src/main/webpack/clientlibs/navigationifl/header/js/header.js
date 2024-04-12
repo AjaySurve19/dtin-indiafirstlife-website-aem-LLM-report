@@ -276,11 +276,13 @@ $('.login-dropdwn-evt li').on('click', function (e) {
 $('.toggle-mob-menu-evt').on('click', function () {
   $('.mobile_menu_container').removeClass('dsp-none');
   $('.sticky-nav-footer-container').addClass('dsp-none');
+  $('body').css("overflow","hidden");
 })
 
 $('.mobile-menu-close-evt').on('click', function () {
   $('.mobile_menu_container').addClass('dsp-none');
   $('.sticky-nav-footer-container').removeClass('dsp-none');
+  $('body').css("overflow","auto");
   resetHam();
 })
 
