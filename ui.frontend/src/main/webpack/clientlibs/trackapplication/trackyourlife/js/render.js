@@ -112,7 +112,7 @@ function generateApplicationHTML(data, policyStatus, ptsData, index) {
             <ul class="applidata-lists">
                 <li class="applidata-srno">${srno}</li>
                 <li class="applidata-no">${data.applicationNumber}</li>
-                <li class="applidata-data-time">${applicationDate != "" ? applicationDate.date : ""} <span class="applidata-time">${applicationDate != "" ? applicationDate.time : ""}</span></li>
+                <li class="applidata-data-time">${applicationDate != "" ? applicationDate.date : ""} <span class="applidata-time"></span></li>
                 <li class="product-selected-data">${data.productName}</li>
                 <li class="applistatus">
                 ${policyStatusHTML}
@@ -241,7 +241,7 @@ function ptsHTMLDesktop(data,policyStatus,identifier) {
             html += '</div>'
             html += '</div>'
             html += '<div class="right-track-data">'
-            html += '<p class="datetime-label">Disptacher</p>'
+            html += '<p class="datetime-label">Disptach Details</p>'
             html += '<p class="date-time-value">'+data.Dispatchdt+'</p>'
             html += '<p class="stepper-text">Your Policy has been dispatched via '+data.DispatchCourierName+ ' and your AWB No is '+data.DispatchAWBNo+'.</p>'
             html += '</div>'
@@ -285,8 +285,8 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
     </div>
 
     <div class="date-time-wrapper">
-        <label for="" class="app-date-time">Application Date &amp; Time</label>
-        <p class="datetimevalue">${applicationDate !== "" ? applicationDate.date+" "+applicationDate.time : ""}</p>
+        <label for="" class="app-date-time">Application Date</label>
+        <p class="datetimevalue">${applicationDate !== "" ? applicationDate.date+" ": ""}</p>
     </div>
 
     <div class="date-time-wrapper">

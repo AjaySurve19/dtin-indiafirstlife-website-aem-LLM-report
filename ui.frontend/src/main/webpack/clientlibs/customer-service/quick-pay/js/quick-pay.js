@@ -178,11 +178,20 @@ function submitButtonClickEvent() {
                 callTokenizationGetCustomerDetails()
                     .then(function (resp) {
                         callGetCustomerDetailsApi(resp).then(function (res) {
-                            console.log(res);
-                            let data = JSON.stringify({ "policyno": $('.policyNumber').val().trim(), "identifier": "CP" })
-                            let encryptData = aes.encrypt(secretKey, data);
-                            let pathLink = $('.pathLink').val().trim();
-                            window.location.href = `${pathLink}.html?` + encryptData
+                            if (res.hasOwnProperty("clientDetailsResponse")) {
+                                if (res.clientDetailsResponse.length > 0) {
+                                    console.log(res);
+                                    document.querySelector(".quick_pay_wapper .apierror").innerHTML = '';
+                                    let data = JSON.stringify({ "policyno": $('.policyNumber').val().trim(), "identifier": "CP" })
+                                    let encryptData = aes.encrypt(secretKey, data);
+                                    let pathLink = $('.pathLink').val().trim();
+                                    window.location.href = `${pathLink}.html?` + encryptData
+                                } else {
+                                    document.querySelector(".quick_pay_wapper .apierror").innerHTML = res.message;
+                                }
+                            } else { 
+                                document.querySelector(".quick_pay_wapper .apierror").innerHTML = res.message;
+                            }
                         }).catch(function (error) {
                             console.log(error);
                         })
