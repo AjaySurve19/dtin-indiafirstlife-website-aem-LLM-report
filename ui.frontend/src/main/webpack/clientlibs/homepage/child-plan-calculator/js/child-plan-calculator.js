@@ -329,7 +329,7 @@ chidPlanSections.forEach((section) => {
                     } else {
                         elememt.parentElement.previousElementSibling.querySelectorAll(".tab-content .chosenBtn.active").forEach(function (inputEle) {
                             let redirectionLink = inputEle.getAttribute("data-redirect");
-                            if (redirectionLink != "" && redirectionLink !== undefined) {
+                            if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink!=null) {
                                 planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
                                 location.href = redirectionLink;
                             }
@@ -626,7 +626,7 @@ document.addEventListener("DOMContentLoaded", () => {
 /* DOB calender Initialization */
 function dobCalenderInitialization() {
     const currentDate = new Date();
-    const inputField = document.querySelectorAll("#cal-inp");
+    const inputField = document.querySelectorAll(".cal-inp");
     if (inputField.length > 0) {
         inputField.forEach(function (inputField) {
             var datePicker = airDatePickerFn(inputField);
