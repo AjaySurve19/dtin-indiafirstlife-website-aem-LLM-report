@@ -21,7 +21,7 @@ function hidePolicyDetailsSection() {
 }
 
 /* calender js functionality */
-document.addEventListener('DOMContentLoaded', function () {
+function calenderInitialization() {
   var inputField = document.getElementById('cal-inp');
   var datePicker = airDatePickerFn(inputField);
 
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
       event.preventDefault(); // Prevent typing more than 4 digits for year
     }
   });
-});
+}
 
 function airDatePickerFn(element) {
   var airDatepicker = new AirDatepicker(element, {

@@ -29,6 +29,14 @@
             })
             .catch(function (error) {
                 console.log(error);
+                if (document.querySelector('.iflloader-section') != "") {
+                    if (document.querySelector('.iflloader-section').style.display == 'block') {
+                        document.querySelector('.iflloader-section').style.display = "none";
+                    }
+                    if (document.querySelector(".apierror") != null) { 
+                        document.querySelector(".apierror").innerHTML = "Something went error";
+                    }
+                }
             });
     })
 }
