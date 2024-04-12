@@ -138,3 +138,41 @@
     padding: 0;
   }
 }
+
+.tabs-with-redirection {
+  .learno-filter-main-container{
+    .learno-tabs{
+      &.active{
+        a{
+          display: block;
+    padding: 4px 0px 2px 0px;
+    border-bottom: 2px solid #19417A;
+    background: none;
+    border-radius: 0;
+    color: #19417A;
+    font-family:$gotham-pro;
+    font-size: rem(16px);
+    font-weight: 500;
+    line-height: 18.56px;
+    border-radius: 0;
+    &:before{
+      content: "";
+    }
+
+        }
+      }
+      a{
+        display: block;
+        padding: 4px 0px 2px 0px;
+        background: none;
+        border-radius: 0;
+        color: #3B3939;
+        font-family: "Gotham Pro", sans-serif;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 18.56px;
+  
+      }
+    }
+  }
+}
