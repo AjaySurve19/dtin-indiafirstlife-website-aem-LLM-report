@@ -626,7 +626,7 @@ document.addEventListener("DOMContentLoaded", () => {
 /* DOB calender Initialization */
 function dobCalenderInitialization() {
     const currentDate = new Date();
-    const inputField = document.querySelectorAll("#cal-inp");
+    const inputField = document.querySelectorAll(".cal-inp");
     if (inputField.length > 0) {
         inputField.forEach(function (inputField) {
             var datePicker = airDatePickerFn(inputField);
