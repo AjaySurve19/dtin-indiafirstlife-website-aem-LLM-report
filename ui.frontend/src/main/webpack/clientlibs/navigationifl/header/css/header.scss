@@ -647,7 +647,7 @@
                 }
 
                 .navbar-image__quest-div {
-                    padding: 32px 26px 32px 16px;
+                    padding: 32px 20px 32px 20px;
 
                     p {
                         color: $white-1;
@@ -664,6 +664,7 @@
                         display: flex;
                         gap: 8px;
                         margin-top: 24px;
+                        justify-content: center;
 
                         .quest-div__select {
                             color: $white-1;
