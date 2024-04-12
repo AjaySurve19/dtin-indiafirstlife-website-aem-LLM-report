@@ -301,78 +301,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
-// calender
-// document.addEventListener('DOMContentLoaded', function () {
-//   var currentDate = new Date();
-//   if (document.querySelector('#cal-inp')) {
-//     var airDatepicker = new AirDatepicker('#cal-inp', {
-//       position({ $datepicker, $target, $pointer, done }) {
-//         let popper = Popper.createPopper($target, $datepicker, {
-//           placement: 'bottom',
-//           modifiers: [
-//             {
-//               name: 'flip',
-//               options: {
-//                 // fallbackPlacements: ['top', 'bottom'],
-//                 padding: {
-//                   top: 10
-//                 },
-//                 'z-index': 200
-//               }
-//             },
-//             {
-//               name: 'offset',
-//               options: {
-//                 offset: [0, 10]
-//               }
-//             },
-//             {
-//               name: 'arrow',
-//               options: {
-//                 element: $pointer
-//               }
-//             }
-//           ]
-//         })
-
-
-//         return function completeHide() {
-//           popper.destroy();
-//           done();
-//         }
-//       }, onSelect({ date, formattedDate, datepicker }) {
-//         if (document.querySelector(".calender-wrapper input").classList.contains("error-active")) {
-//           document.querySelector(".calender-wrapper input").classList.remove("error-active");
-//           document.querySelector(".calender-wrapper span").innerHTML = '';
-//         }
-//         if (DobAnalyticsFlag) {
-//           FeedbackDateAnalytics(datepicker.$el);
-//           DobAnalyticsFlag = false;
-//         }
-//         else {
-//           DobAnalyticsFlag = true;
-//         }
-//       },
-//       autoClose: true,
-//       // buttons: ['today', 'clear'],
-//       locale: {
-//         days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-//         daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-//         daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
-//         months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-//         monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-//         // today: 'Today',
-//         // clear: 'Clear',
-//         dateFormat: 'dd/MM/yyyy',
-//         timeFormat: 'hh:mm aa',
-//         firstDay: 0
-//       },
-//       maxDate: currentDate,
-//     });
-//     airDatepicker.init();
-//   }
-// });
-
 document.addEventListener('DOMContentLoaded', function () {
   var inputField = document.getElementById('cal-inp-new');
   var datePicker = airDatePickerFn(inputField);
@@ -683,6 +611,9 @@ if (timeSlotBtn) {
       popup.style.display = 'block';
       document.body.style.overflow = 'hidden';
       $('#air-datepicker-global-container').addClass('z-index-max')
+      if ($('#caldate-timeSlot').length > 0) {
+        $('#caldate-timeSlot').val(formatDate(new Date()));
+      }
     } // Disable scrolling
   });
 }
