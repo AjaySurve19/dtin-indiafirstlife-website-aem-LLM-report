@@ -149,6 +149,12 @@ document.addEventListener("DOMContentLoaded", function () {
       item.classList.add('active');
       content.classList.add('show');
       navbarOverlay.classList.remove('dsp-none');
+      // On hover of navbar the hambarburger closes.
+      desktopHamburger.classList.remove("turnImg");
+      navbarOverlay.classList.add('dsp-none');
+      desktopHamburger.src = "/content/dam/ifliwebsite/header/menu.svg";
+      desktopHumburgerContent.classList.remove("hidden");
+      document.querySelector("body").style.overflow = "auto";
     });
 
     item.addEventListener('mouseout', function () {
@@ -188,8 +194,11 @@ document.addEventListener("DOMContentLoaded", function () {
     // Change the image source based on the active class
     if (desktopHamburger.classList.contains("turnImg")) {
       desktopHamburger.src = "/content/dam/ifliwebsite/header/discard-dark.png";
+      document.querySelector("body").style.overflow = "hidden";
+      resetHam();
     } else {
       desktopHamburger.src = "/content/dam/ifliwebsite/header/menu.svg";
+      document.querySelector("body").style.overflow = "auto";
     }
 
     // Toggle visibility of the desktopHumburgerContent
@@ -230,8 +239,15 @@ document.addEventListener("DOMContentLoaded", function () {
 //   e.preventDefault();
 //   $(this).parent().toggleClass('active').next('.deskhumb-drop-suboption-div').toggleClass('dsp-none');
 // })
+
+// Initially open the first menu
+// $('.submenu-list-evt').first().parent().addClass('active').next('.deskhumb-drop-suboption-div').removeClass('dsp-none');
+
 $('.submenu-list-evt').on('click', function (e) {
   e.preventDefault();
+
+  // Check if the clicked parent is already active
+  var isActive = $(this).parent().hasClass('active');
 
   // Remove 'active' class from all parent elements
   $('.submenu-list-evt').parent().removeClass('active');
@@ -239,11 +255,10 @@ $('.submenu-list-evt').on('click', function (e) {
   // Hide all .deskhumb-drop-suboption-div elements
   $('.deskhumb-drop-suboption-div').addClass('dsp-none');
 
-  // Toggle 'active' class for the clicked parent element
-  $(this).parent().toggleClass('active');
-
-  // Toggle 'dsp-none' class for the next .deskhumb-drop-suboption-div
-  $(this).parent().next('.deskhumb-drop-suboption-div').toggleClass('dsp-none');
+  // If the clicked parent is not active, toggle 'active' class and show corresponding .deskhumb-drop-suboption-div
+  if (!isActive) {
+    $(this).parent().addClass('active').next('.deskhumb-drop-suboption-div').removeClass('dsp-none');
+  }
 });
 
 
@@ -266,6 +281,7 @@ $('.toggle-mob-menu-evt').on('click', function () {
 $('.mobile-menu-close-evt').on('click', function () {
   $('.mobile_menu_container').addClass('dsp-none');
   $('.sticky-nav-footer-container').removeClass('dsp-none');
+  resetHam();
 })
 
 $('.mobile-menu-back-evt').on('click', function () {
@@ -279,16 +295,20 @@ $('.mobile_menu_submenu-toggle-evt').on('click', function (e) {
 
 $('.mobile_more_submenu-toggle-evt').on('click', function () {
   $(this).next('.mobile_menu_submenu-evt').toggleClass('dsp-none');
+  $(this).next('.mobile_menu_submenu-evt').children('.menu-main_plans').removeClass("dsp-none");
 })
 
 $('#navbar-overlay-evt').on('click', function () {
   $(this).addClass('dsp-none');
   $('.desktopHumburger').removeClass('hidden');
   if ($('.turnImg').hasClass('turnImg')) {
-    $('.menu-image').attr('src', '/content/dam/ifliwebsite/header/menu.svg')
+    $('.menu-image').attr('src', '/content/dam/ifliwebsite/header/menu.svg');
+    document.querySelector("body").style.overflow = "auto";
     $('.menu-image').removeClass('turnImg');
   } else {
-    $('.menu-image').attr('src', '/content/dam/ifliwebsite/header/discard-dark.png')
+    $('.menu-image').attr('src', '/content/dam/ifliwebsite/header/discard-dark.png');
+    document.querySelector("body").style.overflow = "hidden";
+    resetHam();
     $('.menu-image').addClass('turnImg');
   }
 })
@@ -311,27 +331,54 @@ $('.search_input_div-close_evt').on('click', function () {
 //   e.preventDefault();
 //   $(this).parent('.main-mobile_heading_evt').toggleClass('active').next('.menu-main_plans').toggleClass('dsp-none');
 // })
+
 $('.main-mobile_heading_toggle_evt').on('click', function (e) {
   e.preventDefault();
 
-  // Remove 'active' class from all tabs
-  $('.main-mobile_heading_evt').removeClass('active');
+  // Check if the clicked parent is already active
+  var isActive = $(this).parent().hasClass('active');
 
-  // Hide all menu-main_plans
+  // Remove 'active' class from all parent elements
+  $('.main-mobile_heading_toggle_evt').parent().removeClass('active');
+
+  // Hide all .deskhumb-drop-suboption-div elements
   $('.menu-main_plans').addClass('dsp-none');
 
-  // Toggle 'active' class for the clicked tab
-  $(this).parent('.main-mobile_heading_evt').toggleClass('active');
-
-  // Toggle 'dsp-none' class for the next menu-main_plans
-  $(this).parent('.main-mobile_heading_evt').next('.menu-main_plans').toggleClass('dsp-none');
+  // If the clicked parent is not active, toggle 'active' class and show corresponding .deskhumb-drop-suboption-div
+  if (!isActive) {
+    $(this).parent().addClass('active').next('.menu-main_plans').removeClass('dsp-none');
+  }
 });
+
+
+
+// $('.more-submenu_list_toggle_evt').on('click', function (e) {
+//   e.preventDefault();
+//   $(this).parent('.more-submenu_list_evt').toggleClass('active').next('.more-submenu_list').toggleClass('dsp-none');
+// })
+
 
 
 $('.more-submenu_list_toggle_evt').on('click', function (e) {
   e.preventDefault();
-  $(this).parent('.more-submenu_list_evt').toggleClass('active').next('.more-submenu_list').toggleClass('dsp-none');
-})
+
+  // Check if the clicked parent is already active
+  var isActive = $(this).parent().hasClass('active');
+
+  // Remove 'active' class from all parent elements
+  $('.more-submenu_list_toggle_evt').parent().removeClass('active');
+
+  // Hide all .deskhumb-drop-suboption-div elements
+  $('.more-submenu_list').addClass('dsp-none');
+
+  // If the clicked parent is not active, toggle 'active' class and show corresponding .deskhumb-drop-suboption-div
+  if (!isActive) {
+    $(this).parent('.more-submenu_list_evt').addClass('active').next('.more-submenu_list').removeClass('dsp-none');
+  }
+});
+
+
+
 
 // $('#header-search-evt').on('keyup', function () {
 //   if ($(this).val() != '') {
@@ -570,6 +617,16 @@ function clearSearchResult() {
 //     });
 //   }
 // });
+
+function resetHam(){
+  $('.more-submenu_list_toggle_evt').parent().removeClass('active');
+  $('.more-submenu_list').addClass('dsp-none');
+  $('.main-mobile_heading_evt').removeClass("active");
+  $('.submenu-list-inner').removeClass("active");
+  $('.menu-main_plans').addClass("dsp-none");
+  $('.deskhumb-drop-suboption-div').addClass("dsp-none");
+  $('.more-wrapper_list-div.mobile_menu_submenu-evt').addClass('dsp-none');
+}
 
 
 document.addEventListener('DOMContentLoaded', function () {
