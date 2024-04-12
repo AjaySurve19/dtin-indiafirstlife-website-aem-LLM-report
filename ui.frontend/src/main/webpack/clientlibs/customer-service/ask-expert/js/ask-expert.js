@@ -416,9 +416,11 @@ function airDateInit() {
     }
     updateTimeSlots(event.target.value);
   });
-
+  
+  if ($('#caldate-timeSlot').length > 0) {
+    $('#caldate-timeSlot').val(formatDate(new Date()));
+  }
   updateTimeSlots(inputField.value);
-  $('#caldate-timeSlot').val(formatDate(new Date()));
 }
 
 function airDatePickerFn(element) {
@@ -469,25 +471,25 @@ function airDatePickerFn(element) {
     onSelect: function (formattedDate) {
       var currenttimestamp = new Date();
       currenttimestamp.setHours(0, 0, 0, 0);
-        $('.book-slot input').each(function () {
-          let bookTime = $(this).attr('placeholder');
-          if (formattedDate.date.toDateString()== currenttimestamp.toDateString()) {
-            if (addClassToTimeSlots(bookTime, formattedDate.date.toDateString())) {
-              // console.log(`${bookTime} has expired.`);
-              $(this).addClass('expired-time');
-              $(this).removeClass('select');
-              $(this).prop('disabled', true);
-            } else {
-              // console.log(`${bookTime} is within the current hour.`);
-              $(this).removeClass('expired-time');
-              $(this).prop('disabled', false);
-            }
-          } else { 
-            $('.book-slot input').removeClass('expired-time');
-            $('.book-slot input').prop('disabled', false);
+      $('.book-slot input').each(function () {
+        let bookTime = $(this).attr('placeholder');
+        if (formattedDate.date.toDateString() == currenttimestamp.toDateString()) {
+          if (addClassToTimeSlots(bookTime, formattedDate.date.toDateString())) {
+            // console.log(`${bookTime} has expired.`);
+            $(this).addClass('expired-time');
+            $(this).removeClass('select');
+            $(this).prop('disabled', true);
+          } else {
+            // console.log(`${bookTime} is within the current hour.`);
+            $(this).removeClass('expired-time');
+            $(this).prop('disabled', false);
           }
-        });
-    
+        } else {
+          $('.book-slot input').removeClass('expired-time');
+          $('.book-slot input').prop('disabled', false);
+        }
+      });
+
     }
   });
   airDatepicker.init();
