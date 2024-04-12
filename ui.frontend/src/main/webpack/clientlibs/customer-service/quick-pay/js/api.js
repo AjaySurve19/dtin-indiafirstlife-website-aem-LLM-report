@@ -46,8 +46,8 @@ export function callGetCustomerDetailsApi(access_token) {
 
         callPostAPI(apiUrl, requestJson)
             .then(function (resp) {
-                var resp=dataAes.decrypt(resp)
-                resolve(resp)
+                var resp = dataAes.decrypt(resp.responseJson.data);
+                resolve(JSON.parse(resp))
             })
             .catch(function (err) {
                 console.error(err);
