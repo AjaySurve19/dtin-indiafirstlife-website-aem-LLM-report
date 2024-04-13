@@ -25,6 +25,7 @@ function handleInputCloseButtons() {
 
 const chidPlanSections = document.querySelectorAll(".chid-plan-section");
 let cookieObj = {};
+let previousLabelName;
 let currentPopupIndex = 0;
 chidPlanSections.forEach((section) => {
     const childPlanSteps = section.querySelectorAll(".child-plan-step");
@@ -532,12 +533,24 @@ chidPlanSections.forEach((section) => {
                 $('span.name').text(cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName);
                 document.querySelectorAll(".namelabel").forEach((popup) => {
                     var childsname = popup.innerHTML;
-                    childsname = childsname.replace("&lt;&lt;child&gt;&gt;", (cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName));
+                    if(childsname.includes("&lt;&lt;child&gt;&gt;")){
+                        childsname = childsname.replace("&lt;&lt;child&gt;&gt;", (cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName));
+                        previousLabelName = cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName;
+                    }
+                    else{
+                        childsname = childsname.replace(previousLabelName, (cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName))
+                    }
                     popup.innerHTML = childsname;
                 })
                 document.querySelectorAll(".child-plan-heading").forEach((popup) => {
                     var childsname = popup.innerHTML;
-                    childsname = childsname.replace("&lt;&lt;child&gt;&gt;", (cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName));
+                    if( childsname.includes('&lt;&lt;child&gt;&gt;')){
+                        childsname = childsname.replace("&lt;&lt;child&gt;&gt;", (cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName));
+                        previousLabelName = cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName;
+                    }
+                    else{
+                        childsname = childsname.replace(previousLabelName, (cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName));
+                    }
                     popup.innerHTML = childsname;
                 })
             }
