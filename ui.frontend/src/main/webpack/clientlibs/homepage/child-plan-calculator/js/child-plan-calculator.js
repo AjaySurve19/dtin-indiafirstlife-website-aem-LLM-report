@@ -329,7 +329,7 @@ chidPlanSections.forEach((section) => {
                     } else {
                         elememt.parentElement.previousElementSibling.querySelectorAll(".tab-content .chosenBtn.active").forEach(function (inputEle) {
                             let redirectionLink = inputEle.getAttribute("data-redirect");
-                            if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink!=null) {
+                            if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null) {
                                 planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
                                 location.href = redirectionLink;
                             }
@@ -621,73 +621,78 @@ document.addEventListener("DOMContentLoaded", () => {
         $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
     })
 
+    $('.gender-tab:visible').eq(0).addClass('active');
+
 });
 
 /* DOB calender Initialization */
 function dobCalenderInitialization() {
     const currentDate = new Date();
-    const inputField = document.querySelectorAll(".cal-inp");
+    const inputField = document.querySelectorAll("#cal-inp");
     if (inputField.length > 0) {
         inputField.forEach(function (inputField) {
-            var datePicker = airDatePickerFn(inputField);
+            if (!inputField.datePicker) {
+                inputField.datePicker = datePicker;
+                var datePicker = airDatePickerFn(inputField);
 
-            // Event listener for input changes
-            inputField.addEventListener('input', function (event) {
-                var inputValue = inputField.value;
+                // Event listener for input changes
+                inputField.addEventListener('input', function (event) {
+                    var inputValue = inputField.value;
 
-                // Check if the input matches the format "dd/mm/yyyy" with slashes
-                if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
-                    var dateParts = inputValue.split('/');
-                    var selectedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
+                    // Check if the input matches the format "dd/mm/yyyy" with slashes
+                    if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
+                        var dateParts = inputValue.split('/');
+                        var selectedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
 
-                    // Check if the entered date is valid
-                    if (!isNaN(selectedDate.getTime())) {
-                        // Destroy existing datepicker instance
-                        datePicker.destroy();
+                        // Check if the entered date is valid
+                        if (!isNaN(selectedDate.getTime())) {
+                            // Destroy existing datepicker instance
+                            datePicker.destroy();
 
-                        // Reinitialize datepicker with selected date
-                        datePicker = airDatePickerFn(inputField);
-                        datePicker.selectDate(selectedDate);
-                        datePicker.show();
+                            // Reinitialize datepicker with selected date
+                            datePicker = airDatePickerFn(inputField);
+                            datePicker.selectDate(selectedDate);
+                            datePicker.show();
+                        }
+                    } else if (/^\d{1,2}$/.test(inputValue)) { // Check if input is one or two digits
+                        if (parseInt(inputValue) > 31) return; // Prevent entering invalid day
+                        if (inputValue.length === 2 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after day input
+                    } else if (/^\d{2}\/\d{1,2}$/.test(inputValue)) { // Check if input is in format dd/m or dd/mm
+                        var parts = inputValue.split('/');
+                        if (parseInt(parts[1]) > 12) return; // Prevent entering invalid month
+                        if (inputValue.length === 5 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after month input
+                    } else if (/^\d{2}\/\d{2}\/\d{1,4}$/.test(inputValue)) { // Check if input is in format dd/mm/yyyy
+                        if (inputValue.length === 10 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after year input
                     }
-                } else if (/^\d{1,2}$/.test(inputValue)) { // Check if input is one or two digits
-                    if (parseInt(inputValue) > 31) return; // Prevent entering invalid day
-                    if (inputValue.length === 2 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after day input
-                } else if (/^\d{2}\/\d{1,2}$/.test(inputValue)) { // Check if input is in format dd/m or dd/mm
-                    var parts = inputValue.split('/');
-                    if (parseInt(parts[1]) > 12) return; // Prevent entering invalid month
-                    if (inputValue.length === 5 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after month input
-                } else if (/^\d{2}\/\d{2}\/\d{1,4}$/.test(inputValue)) { // Check if input is in format dd/mm/yyyy
-                    if (inputValue.length === 10 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after year input
-                }
 
-                // Remove slash if user deletes it with backspace
-                if (event.inputType === 'deleteContentBackward' && inputValue.length === 2) {
-                    inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
-                } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 5) {
-                    inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
-                } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 10) {
-                    inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
-                }
-            });
+                    // Remove slash if user deletes it with backspace
+                    if (event.inputType === 'deleteContentBackward' && inputValue.length === 2) {
+                        inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+                    } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 5) {
+                        inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+                    } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 10) {
+                        inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+                    }
+                });
 
-            // Event listener for date selection
-            datePicker.on('selectDate', function (date) {
-                var formattedDate = formatDate(date); // Custom function to format date as "dd/mm/yyyy"
-                inputField.value = formattedDate;
-                datePicker.hide();
-            });
+                // Event listener for date selection
+                datePicker.on('selectDate', function (date) {
+                    var formattedDate = formatDate(date); // Custom function to format date as "dd/mm/yyyy"
+                    inputField.value = formattedDate;
+                    datePicker.hide();
+                });
 
-            inputField.addEventListener('keydown', function (event) {
-                // Allow only digits and certain special keys (e.g., arrow keys, backspace, delete)
-                if (!/^\d$/.test(event.key) && !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Backspace', 'Delete', 'Tab'].includes(event.key)) {
-                    event.preventDefault();
-                } else if ((inputField.value.length === 2 || inputField.value.length === 5) && !['Backspace', 'Delete'].includes(event.key)) {
-                    event.preventDefault(); // Prevent typing more than 2 digits for day and month
-                } else if (inputField.value.length >= 10 && !['Backspace', 'Delete'].includes(event.key)) {
-                    event.preventDefault(); // Prevent typing more than 4 digits for year
-                }
-            });
+                inputField.addEventListener('keydown', function (event) {
+                    // Allow only digits and certain special keys (e.g., arrow keys, backspace, delete)
+                    if (!/^\d$/.test(event.key) && !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Backspace', 'Delete', 'Tab'].includes(event.key)) {
+                        event.preventDefault();
+                    } else if ((inputField.value.length === 2 || inputField.value.length === 5) && !['Backspace', 'Delete'].includes(event.key)) {
+                        event.preventDefault(); // Prevent typing more than 2 digits for day and month
+                    } else if (inputField.value.length >= 10 && !['Backspace', 'Delete'].includes(event.key)) {
+                        event.preventDefault(); // Prevent typing more than 4 digits for year
+                    }
+                });
+            }
         });
     }
 }
@@ -744,12 +749,26 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 
+// function formatAndValidateAmountInput(input) {
+//     let value = input.value.replace(/[^\d]/g, '');
+//     if (value.startsWith('0')) {
+//         value = value.slice(1);
+//     }
+//     input.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+// }
+
 function formatAndValidateAmountInput(input) {
+    // Remove all non-numeric characters
     let value = input.value.replace(/[^\d]/g, '');
-    if (value.startsWith('0')) {
-        value = value.slice(1);
-    }
-    input.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+    // Remove leading zeros
+    value = value.replace(/^0+/, '');
+
+    // Convert the value to a number and format it with INR commas
+    value = Number(value).toLocaleString('en-IN');
+
+    // Update the input value
+    input.value = value;
 }
 
 
@@ -796,6 +815,12 @@ function airDatePickerFn(element) {
             monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
             dateFormat: 'dd/MM/yyyy',
         },
+        onSelect: function (formattedDate) {
+            console.log(formattedDate);
+            $('.cal-inp:visible').removeClass('error-active');
+            $('.cal-inp:visible').next().removeClass('d-block');
+            $('.cal-inp:visible').next().text('');
+        }
     });
     airDatepicker.init();
     return airDatepicker;
@@ -812,3 +837,4 @@ function formatDate(date) {
 
     return day + '/' + month + '/' + year;
 }
+
