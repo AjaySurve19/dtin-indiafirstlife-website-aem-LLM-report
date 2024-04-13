@@ -34,8 +34,9 @@ try {
     }
 
     if (logoImageMobile) {
+        
         logoImageMobile.addEventListener('click', function (event) {
-            event.preventDefault();
+            // event.preventDefault();
             headerctaClick('header logo', 'header', ' ');
         });
     }
