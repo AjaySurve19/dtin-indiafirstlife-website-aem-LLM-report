@@ -850,7 +850,7 @@ function dobValidation(event) {
     if (currentValue != "" && currentValue != undefined) {
         if (!pattern.test(currentValue)) {
             $(currentElement).find(".error-txt").addClass("d-block");
-            $(currentElement).find(".error-txt").css("display",'block');
+            $(currentElement).find(".error-txt").css("display","block");
             $(currentElement).find(".error-txt").removeClass("d-none");
             $(currentElement).find(".error-txt").text("Please Enter Valid Date of Birth (dd/mm/yyyy)");
             fvc.classList.remove("valid");
@@ -867,7 +867,7 @@ function dobValidation(event) {
             if (isNaN(dobDate.getTime()) || dobDate > new Date()) {
                 // Invalid date or future date
                 $(currentElement).find(".error-txt").addClass("d-block");
-                $(currentElement).find(".error-txt").css("display",'block');
+                $(currentElement).find(".error-txt").css("display","block");
                 $(currentElement).find(".error-txt").removeClass("d-none");
                 $(currentElement).find(".error-txt").text("Please Enter Valid Date of Birth");
                 fvc.classList.remove("valid");
@@ -882,7 +882,7 @@ function dobValidation(event) {
         }
     } else {
         $(currentElement).find(".error-txt").addClass("d-block");
-        $(currentElement).find(".error-txt").css("display",'block');
+        $(currentElement).find(".error-txt").css("display","block");
         $(currentElement).find(".error-txt").removeClass("d-none");
         $(currentElement).find(".error-txt").text("Please Enter Date of Birth");
         fvc.classList.remove("valid");
