@@ -141,6 +141,10 @@
 
 .tabs-with-redirection {
   .learno-filter-main-container{
+    display: flex;
+    @include mobile{
+      padding: 0;
+    }
     .learno-tabs{
       &.active{
         a{
