@@ -106,9 +106,11 @@ function timesslotbtnevent() {
             var form = $(event.target).closest('.askexpert-formsection');
             var formValidation = isFormValid(form);
             if (formValidation) {
+                
                 if (getComputedStyle(askExpertPopup).display === 'none') {
                     askExpertPopup.style.display = 'block'; // Show askExpertPopup
                     askExpertFormbg.style.display = 'none'; // Hide askExpertFormbg
+
                 } else {
                     askExpertPopup.style.display = 'none'; // Hide askExpertPopup
                     askExpertFormbg.style.display = 'flex'; // Show askExpertFormbg
@@ -130,6 +132,10 @@ function bookSlotButtonClickEvent() {
             var form = $(event.target).closest('.askexpert-formsection');
             var formValidation = isFormValid(form);
             if (formValidation) {
+                if (document.querySelector('.iflloader-section') != '' && document.querySelector('.iflloader-section') != null) {
+                    document.querySelector('.iflloader-section').style.display = "block";
+
+                }
 
                 var namevalue = document.querySelector("#nameinput").value;
                 var nameParts = namevalue.split(' ');
