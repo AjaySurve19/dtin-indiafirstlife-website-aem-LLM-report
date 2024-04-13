@@ -621,14 +621,18 @@ document.addEventListener("DOMContentLoaded", () => {
         $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
     })
 
-    $('.gender-tab:visible').eq(0).addClass('active');
+    $('.gender-tab').each(function () {
+        if ($(this).attr('id') == 'maleCustomTab') {
+            $(this).addClass('active');
+        }
+    })
 
 });
 
 /* DOB calender Initialization */
 function dobCalenderInitialization() {
     const currentDate = new Date();
-    const inputField = document.querySelectorAll("#cal-inp");
+    const inputField = document.querySelectorAll("#cal-inp-child");
     if (inputField.length > 0) {
         inputField.forEach(function (inputField) {
             if (!inputField.datePicker) {
@@ -672,6 +676,11 @@ function dobCalenderInitialization() {
                         inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
                     } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 10) {
                         inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+                    }
+
+                    if (inputValue == '') {
+                        $(inputField).removeClass('error-active');
+                        $(inputField).next('.error-txt').removeClass('d-block');
                     }
                 });
 
@@ -815,11 +824,10 @@ function airDatePickerFn(element) {
             monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
             dateFormat: 'dd/MM/yyyy',
         },
-        onSelect: function (formattedDate) {
-            console.log(formattedDate);
-            $('.cal-inp:visible').removeClass('error-active');
-            $('.cal-inp:visible').next().removeClass('d-block');
-            $('.cal-inp:visible').next().text('');
+        onSelect: function () {
+            $('.cal-inp-child:visible').removeClass('error-active');
+            $('.cal-inp-child:visible').next().removeClass('d-block');
+            $('.cal-inp-child:visible').next().text('');
         }
     });
     airDatepicker.init();
