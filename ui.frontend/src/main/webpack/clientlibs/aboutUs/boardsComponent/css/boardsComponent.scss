@@ -35,7 +35,7 @@
       @include mobile() {
         overflow-y: unset;
         display: flex;
-        padding: 16px;
+        padding: 16px 0;
         flex-direction: column;
         justify-content: center;
         align-items: flex-start;
@@ -149,11 +149,13 @@
   background: #fff;
 
   @include tab {
-    padding: 0 24px;
+   padding-left: 24px;
+   padding-right: 24px;
   }
 
   @include mobile {
-    padding: 0;
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   .cmp-container {

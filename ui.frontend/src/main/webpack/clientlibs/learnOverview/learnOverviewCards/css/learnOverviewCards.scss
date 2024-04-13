@@ -133,6 +133,28 @@
           width: 100%;
         }
 
+        &[data-video-link] {
+          position: relative;
+        }
+
+        &[data-video-link]:after {
+          content: url("/content/dam/ifliwebsite/icons/play-button.svg");
+          cursor: pointer;
+          display: block;
+          left: 40%;
+          position: absolute;
+          top: 36%;
+          -webkit-transform: scale(0.7);
+          transform: scale(0.7);
+
+          @include mobile() {
+            left: 32%;
+            top: 22%;
+            -webkit-transform: scale(0.5);
+            transform: scale(0.5);
+          }
+        }
+
         .card-img {
           width: 100%;
           height: 269px;
