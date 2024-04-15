@@ -28,40 +28,17 @@ export function generateSurrenderFormRequest() {
     let startDate = formatDate(financialYearDates[previousYear].start.toDateString());
     let endDate = formatDate(financialYearDates[previousYear].end.toDateString());
 
-    // surrenderFormRequest = {
-    //     "DocID": "22",
-    //     "ParameterList": {
-    //         "Product": productName,
-    //         "Start_Date": startDate,
-    //         "dob": dobVal,
-    //         "End_Date": endDate,
-    //         "COI_Num": !$('.colNumberLabel').hasClass('dsp-none') ? $('.coi-input').val() : "",
-    //         "Reg_Account_Number": !$('.registerLabel').hasClass('dsp-none') ? $('.register-input').val() : ""
-    //     }
-    // };
-
     surrenderFormRequest = {
         "esb_COI_Generic_Req": {
-            "Product_Type": "GCL",
-            "Master_Policy_Number": "G0001438",
+            "Product_Type": productName,
+            "Master_Policy_Number": "",
             "filter_type": "Application_number",
-            "filter_value": "10550600036955",
-            "Cover_Period_start_date": "",
-            "Cover_Period_end_date": "",
-            "Product_Code": "GCL"
+            "filter_value": $('.numberType-inputs').val(),
+            "Cover_Period_start_date": startDate,
+            "Cover_Period_end_date": endDate,
+            "Product_Code": productName
         }
     }
-    // surrenderFormRequest = {
-    //     "DocID": "22",
-    //     "ParameterList": {
-    //         "Product": "GJJ",
-    //         "Start_Date": "2021-06-01",
-    //         "dob": "1972-01-01 00:00:00.000",
-    //         "End_Date": "2022-05-31",
-    //         "COI_Num": "",
-    //         "Reg_Account_Number": "10090100004088"
-    //     }
-    // };
 
     return surrenderFormRequest;
 }
