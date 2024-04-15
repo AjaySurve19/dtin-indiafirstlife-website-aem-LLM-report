@@ -29,7 +29,7 @@ $(document).ready(function () {
     //     })
     // }
     // Loop through each dropdown container
-    $('.dropdown_container').each(function () {
+    $('#productName.dropdown_container,#fincialYear.dropdown_container,#numberType.dropdown_container').each(function () {
         // Set the default value to the first option within this dropdown
         var defaultOption = $(this).find('.dropdown_wrap .dropdown-content li:first-child').text();
         $(this).find('.dropdown_wrap .selectedText').text(defaultOption);
@@ -153,26 +153,26 @@ function crossIconFunctionalityEvents() {
 
 document.addEventListener('DOMContentLoaded', function () {
     var inputFields = document.querySelectorAll('#cal-inp-pmjjby');
- 
+
     inputFields.forEach(function (inputField) {
         var datePicker = airDatePickerFn(inputField);
- 
+
         // Event listener for input changes
         inputField.addEventListener('input', function (event) {
             var inputValue = inputField.value;
- 
+
             // Check if the input matches the format "dd/mm/yyyy" with slashes
             if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
                 var dateParts = inputValue.split('/');
                 var selectedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
- 
+
                 // Check if the entered date is valid
                 var currentDate = new Date();
                 var errorSpan = $(this).next();
                 if (!isNaN(selectedDate.getTime())) {
                     // Destroy existing datepicker instance
                     datePicker.destroy();
- 
+
                     // Reinitialize datepicker with selected date
                     datePicker = airDatePickerFn(inputField);
                     datePicker.selectDate(selectedDate);
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', function () {
             } else if (/^\d{2}\/\d{2}\/\d{1,4}$/.test(inputValue)) { // Check if input is in format dd/mm/yyyy
                 if (inputValue.length === 10 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after year input
             }
- 
+
             // Remove slash if user deletes it with backspace
             if (event.inputType === 'deleteContentBackward' && inputValue.length === 2) {
                 inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded', function () {
             } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 10) {
                 inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
             }
- 
+
             // Update datepicker when the year is manually entered
             if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
                 var dateParts = inputValue.split('/');
@@ -208,7 +208,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
         });
- 
+
         // Event listener for date selection
         datePicker.on('selectDate', function (date, data) {
             var formattedDate = formatDate(date);
@@ -217,7 +217,7 @@ document.addEventListener('DOMContentLoaded', function () {
             datePicker.hide();
         });
     });
- 
+
     inputFields.forEach(function (inputField) {
         inputField.addEventListener('keydown', function (event) {
             // Allow only digits and certain special keys (e.g., arrow keys, backspace, delete)
@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
- 
+
 function airDatePickerFn(element) {
     var airDatepicker = new AirDatepicker(element, {
         container: '#scroll-container',
@@ -280,15 +280,15 @@ function airDatePickerFn(element) {
     airDatepicker.init();
     return airDatepicker;
 }
- 
+
 function formatDate(date) {
     var day = date.getDate();
     var month = date.getMonth() + 1;
     var year = date.getFullYear();
- 
+
     // Ensure two digits for day and month
     day = day < 10 ? '0' + day : day;
     month = month < 10 ? '0' + month : month;
- 
+
     return day + '/' + month + '/' + year;
 }
