@@ -150,11 +150,13 @@ document.addEventListener("DOMContentLoaded", function () {
       content.classList.add('show');
       navbarOverlay.classList.remove('dsp-none');
       // On hover of navbar the hambarburger closes.
-      desktopHamburger.classList.remove("turnImg");
-      navbarOverlay.classList.add('dsp-none');
-      desktopHamburger.src = "/content/dam/ifliwebsite/header/menu.svg";
-      desktopHumburgerContent.classList.remove("hidden");
-      document.querySelector("body").style.overflow = "auto";
+      if($('.desktopHumburger').hasClass("hidden")){
+        desktopHamburger.classList.remove("turnImg");
+        navbarOverlay.classList.add('dsp-none');
+        desktopHamburger.src = "/content/dam/ifliwebsite/header/menu.svg";
+        desktopHumburgerContent.classList.remove("hidden");
+        document.querySelector("body").style.overflow = "auto";
+      }
     });
 
     item.addEventListener('mouseout', function () {
@@ -651,6 +653,7 @@ document.addEventListener('DOMContentLoaded', function () {
         let productName = $('.prod-detail-leftupper .cmp-teaser__description h1').text();
         getProductName(productName ? productName : '');
         askExpertFormbg.style.display = 'flex';
+        document.querySelector('body').style.overflow = 'hidden';
 
         document.querySelector("#nameinput").value = "";
         document.querySelector("#mobileinput").value = "";

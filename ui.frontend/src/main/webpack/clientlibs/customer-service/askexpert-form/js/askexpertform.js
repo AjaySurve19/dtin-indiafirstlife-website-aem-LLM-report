@@ -90,6 +90,7 @@ function togglePopupVisibility() {
     // Function to toggle popup visibility
     function togglePopup() {
         popupBackground.style.display = popupBackground.style.display === 'none' ? 'block' : 'none';
+        document.querySelector('body').style.overflow = document.querySelector('body').style.overflow === 'hidden' ? 'auto' : 'hidden';
     }
 }
 
