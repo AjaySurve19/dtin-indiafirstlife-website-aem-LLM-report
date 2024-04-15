@@ -35,7 +35,7 @@
     padding: 10px 16px;
     overflow-x: auto;
     overflow-y: hidden;
-    scroll-snap-type: x mandatory;
+    // scroll-snap-type: x mandatory;
     scroll-padding: 16px;
     height: 56px;
     // margin-top: 26px;
@@ -61,7 +61,7 @@
   }
 
   .learno-tabs {
-    scroll-snap-align: start;
+    scroll-snap-align: center;
 
     a {
       border-radius: 40px;
