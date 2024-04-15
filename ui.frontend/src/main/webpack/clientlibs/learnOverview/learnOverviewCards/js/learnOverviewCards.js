@@ -3,6 +3,15 @@ import { getAllCardDetails } from "../../learnosearchcmp/js/biz";
 
 document.addEventListener('DOMContentLoaded', function () {
     viewMore();
+
+    $('[data-video-link]').each(function () {
+        let videoLink = $(this).data('video-link');
+        if (!videoLink.includes('https://www.youtube.com/embed/')) {
+            let youtubeLink = 'https://www.youtube.com/embed/' + videoLink;
+            $(this).attr('data-video-link', youtubeLink);
+        }
+    });
+
 });
 
 
@@ -33,50 +42,6 @@ function viewMore() {
             showMoreCard(self, visibleCount);
         });
     });
-}
-
-function renderViewMoreCards(dataDetails, wrapperId) {
-
-    dataDetails.forEach(function (cardDetails) {
-        wrapperId.find('.cards_wrapper').append(generateCardHTML(cardDetails));
-    })
-
-}
-
-function generateCardHTML(data) {
-    let featuredImage = data.featuredImage ? data.featuredImage : '';
-    let pageUrl = data.pageurl ? data.pageurl : '';
-    let title = data.blogtitle ? data.blogtitle : data.podcasttitle ? data.podcasttitle : '';
-    let authorName = data.authorName ? data.authorName : data.poddesc ? data.poddesc : '';
-    let blogDate = data.blog_date ? data.blog_date : data.podcastdate ? data.podcastdate : '';
-    let viewcount = data.hasOwnProperty("viewcount") && data.viewcount != '' ? '• ' + data.viewcount + ' Views' : '';
-    let blogDesc = data.blog_desc ? data.blog_desc : '';
-    let podcastaudio = data.podcastaudio ? data.podcastaudio : '';
-
-    if ((featuredImage || pageUrl || title || authorName || blogDate || viewcount || blogDesc || podcastaudio)) {
-        return `
-            <a class="card dsp-none" href="${pageUrl}.html">
-                <div class="card_img-section card_video-section">
-                    <img src="${featuredImage}" alt="card-image" class="card-img">
-                    <video width="411" controls class="card-video ${data.podcastaudio ? data.podcastaudio : 'dsp-none'}">
-                        <source src="${podcastaudio}" type="video/mp4">
-                    </video>
-                </div>
-                <div class="card_content-section">
-                    <span class="card_title">${title}</span>
-                    <div class="card-details">
-                        <span>By ${authorName}</span>
-                        <span>• ${blogDate}</span>
-                        <span> ${viewcount} Views</span>
-                    </div>
-                    <div class="card-description">
-                        <p>${blogDesc}</p>
-                    </div>
-                </div>
-            </a>`;
-    } else {
-        return "";
-    }
 }
 
 function showMoreCard(self, visibleCount) {

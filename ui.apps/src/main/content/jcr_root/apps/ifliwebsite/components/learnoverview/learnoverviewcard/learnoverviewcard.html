@@ -24,12 +24,11 @@
                         <sly data-sly-list.cardListitem="${paretentContent.getListBlogDetails['details']}">
                             <!--/* ${cardListitem} */-->
                             <sly data-sly-test="${itemList.identifierCard == 'videos'}">
-                                <sly
-                                    data-sly-test.youtubeID="${cardListitem.youtubeId}" />
+                                <sly data-sly-test.youtubeID="${cardListitem.youtubeId}" />
                             </sly>
                             <a class="card" href="${cardListitem.pageurl @ extension='html'}">
                                 <div class="card_img-section card_video-section"
-                                    data-video-link="https://www.youtube.com/embed/${youtubeID ?  youtubeID : ''}">
+                                    data-video-link="${youtubeID ?  youtubeID : ''}">
                                     <img src="${cardListitem.podcastimage || cardListitem.featuredImage}"
                                         alt="card-image" class="card-img">
                                     <video width="411" controls class="card-video"
