@@ -3,6 +3,7 @@
 @import './../../../common/common-style/css/color';
 
 .ask-expert {
+
     // margin-top: 64px;
     // margin-bottom: 24px;
     @include mobile {
@@ -183,7 +184,7 @@
                     border-radius: 8px;
                     border: 1px solid var(--Grays-Gray-100, #DEDCDD);
                     background: var(--Grays-White, #FFF);
-                    color: var(--Grays-Gray-500, #221F20);//colr added
+                    color: var(--Grays-Gray-500, #221F20); //colr added
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-style: normal;
@@ -205,11 +206,28 @@
                         line-height: 16.24px;
                         letter-spacing: -0.2px;
                     }
+
                 }
 
-                .error-txt{
+                .right-icon-place {
+                    cursor: pointer;
+                    height: 24px;
+                    display: none;
+                    margin-left: 8px;
+                    position: absolute;
+                    right: 2%;
+                    top: 48px;
+                    width: 24px;
+
+                    @include mobile {
+                        top: 38px;
+                    }
+                }
+
+                .error-txt {
                     position: absolute;
                     bottom: -20px;
+
                     @include mobile {
                         bottom: -15px;
                     }
@@ -274,16 +292,17 @@
         }
     }
 
-    .api-error{
+    .api-error {
         display: none;
         line-height: 30px;
     }
 }
-.air-datepicker-global-container{
-    &.z-index-max  {
-       
-            z-index: 16;
-        
-       
+
+.air-datepicker-global-container {
+    &.z-index-max {
+
+        z-index: 16;
+
+
     }
 }
