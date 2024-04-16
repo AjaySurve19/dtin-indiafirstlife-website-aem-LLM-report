@@ -50,6 +50,9 @@ function bookTimePopupEvent() {
         popup.style.display = 'block';
         document.body.style.overflow = 'hidden'; // Disable scrolling
         $('#air-datepicker-global-container').addClass('z-index-max')
+        if ($('#caldate-timeSlot').length > 0) {
+          $('#caldate-timeSlot').val(formatDate(new Date()));
+        }
       }
 
     });
@@ -416,7 +419,7 @@ function airDateInit() {
     }
     updateTimeSlots(event.target.value);
   });
-  
+
   if ($('#caldate-timeSlot').length > 0) {
     $('#caldate-timeSlot').val(formatDate(new Date()));
   }
@@ -467,7 +470,6 @@ function airDatePickerFn(element) {
       monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
       dateFormat: 'dd/MM/yyyy',
     },
-    minDate: currentDate,
     onSelect: function (formattedDate) {
       var currenttimestamp = new Date();
       currenttimestamp.setHours(0, 0, 0, 0);
@@ -521,3 +523,32 @@ function parseentireDate(dateString) {
   var formattedDate = date.toString();
   return formattedDate
 }
+
+
+// populate the cross icon when user filling the input filed 
+function crossIconFunctionalityEvents() {
+  var crossIcons = $('#myForm .right-icon-place');
+  var inputFields = $('#myForm input');
+
+  crossIcons.on('click', function (event) {
+    var inputWrapper = $(event.target).closest('.cust-name-contact'); // Updated class name here
+    inputWrapper.find('input').val('');
+    inputWrapper.find('input').removeClass('error-active');
+    inputWrapper.find('.error-txt').text('');
+    $(this).hide();
+  });
+
+  inputFields.on('input', function (event) {
+    var crossIcon = $(this).closest('.cust-name-contact').find('.right-icon-place'); // Updated class name here
+    if ($(this).val().trim() !== '') {
+      crossIcon.show();
+    } else {
+      crossIcon.hide();
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  crossIconFunctionalityEvents();
+});
+

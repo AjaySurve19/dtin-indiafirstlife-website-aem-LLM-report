@@ -148,14 +148,28 @@ function changeDobFormateForLeadRequest(dob){
     return formattedDate;
 }
 
-export function toDownloadPdf(){
-    const pdfUrl = document.querySelector('#download-surrender-pdf');
-    if(pdfUrl){
-        const link = document.createElement('a');
-        link.href = pdfUrl.value;
-        link.setAttribute('download', 'download_surrender_form.pdf');
-        pdfUrl.appendChild(link);
-        link.click();
-        pdfUrl.removeChild(link);
-    }    
+export function toDownloadPdf() {
+    let policycode = JSON.parse(localStorage.getItem('customerPolicyData'));
+
+    if (policycode.getPolicySummaryResponse[0].productCode == 'T21') {
+        const pdfUrl = document.querySelector('#download-surrender-pdf');
+        if (pdfUrl) {
+            const link = document.createElement('a');
+            link.href = pdfUrl.value;
+            link.setAttribute('download', 'download_surrender_form_GRP.pdf');
+            pdfUrl.appendChild(link);
+            link.click();
+            pdfUrl.removeChild(link);
+        }
+    } else { 
+        const pdfUrl = document.querySelector('#download-surrender-pdf-common');
+        if (pdfUrl) {
+            const link = document.createElement('a');
+            link.href = pdfUrl.value;
+            link.setAttribute('download', 'download_surrender_form.pdf');
+            pdfUrl.appendChild(link);
+            link.click();
+            pdfUrl.removeChild(link);
+        }
+    }
 }
