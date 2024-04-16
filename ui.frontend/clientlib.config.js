@@ -183,7 +183,7 @@ const cliArray = [
   {name: 'applicationprogress', module:'trackapplication'},
   {name: 'quickpaycomponent', module:'quickpaycomponent'},
   {name: 'quickpayoption', module:'quickpayoption'},
-  {name: 'commoncoi', module:'customer-services'},
+  {name: 'commonCoi', module:'customer-services'},
 
 
 ]
