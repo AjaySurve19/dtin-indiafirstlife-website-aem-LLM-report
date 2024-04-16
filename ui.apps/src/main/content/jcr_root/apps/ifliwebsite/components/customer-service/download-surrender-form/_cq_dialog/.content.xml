@@ -382,8 +382,14 @@
                     <downloadsurrenderpdf
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                        fieldLabel="Select Download Surrender Pdf"
+                        fieldLabel="Select GRP Download Surrender Pdf"
                         name="./downloadSurrenderPdf"
+                        rootPath="/content/dam/ifliwebsite/"/>
+                    <commondownloadsurrenderpdf
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                        fieldLabel="Select Common Download Surrender Pdf"
+                        name="./commondownloadsurrenderpdf"
                         rootPath="/content/dam/ifliwebsite/"/>
                     <popup
                         jcr:primaryType="nt:unstructured"
