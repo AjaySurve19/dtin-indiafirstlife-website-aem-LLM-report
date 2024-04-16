@@ -42,17 +42,17 @@ $(document).ready(function () {
         }
     })
 
-    // $('#numberType .dropdown_wrap ul li').on('click', function (e) {
-    //     $('.label label').addClass('dsp-none');
-    //     $(`.${$(this).attr('value')}`).removeClass('dsp-none');
-    //     let eleID = $(`.${$(this).attr('value')}`).attr('id');
-    //     $('.register-wrapper input').addClass('dsp-none');
-    //     $(`.register-wrapper #${eleID}`).removeClass('dsp-none');
-    //     $(`.register-wrapper #${eleID}`).val('');
-    //     $(`.register-wrapper .error-txt`).removeClass('d-block');
-    //     $(`.register-wrapper #${eleID}`).removeClass('error-active');
-    //     $(`.register-wrapper .error-txt`).html('');
-    // })
+    $('#numberType .dropdown_wrap ul li').on('click', function (e) {
+        $('.label label').addClass('dsp-none');
+        $(`.${$(this).attr('value')}`).removeClass('dsp-none');
+        let eleID = $(`.${$(this).attr('value')}`).attr('id');
+        $('.register-wrapper input').addClass('dsp-none');
+        $(`.register-wrapper #${eleID}`).removeClass('dsp-none');
+        $(`.register-wrapper #${eleID}`).val('');
+        $(`.register-wrapper .error-txt`).removeClass('d-block');
+        $(`.register-wrapper #${eleID}`).removeClass('error-active');
+        $(`.register-wrapper .error-txt`).html('');
+    })
 
     $('.download-buttn').on('click', function (event) {
 
