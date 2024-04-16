@@ -106,15 +106,15 @@ $(document).ready(function () {
                     }
                     document.querySelector('.popup-thankyou').style.display = 'none';
                     // Check if any error messages with class 'error2-txt' exist
-                    var existingErrorMessages = $('.error2-txt');
-
-                    if (existingErrorMessages.length > 1) {
-                        // If more than one error message exists, remove all except one
-                        existingErrorMessages.slice(1).remove();
-                    } else if (existingErrorMessages.length === 0) {
-                        // If no error messages exist, append the error message
-                        $('.pmjjby-banner-subheading').after(`<span class="error2-txt">${res?.eoorM}</span>`);
-                    }
+                    var existingErrorMessages = $('.pmjjby-banner-form .error2-txt');
+                    $('.pmjjby-banner-right .error2-txt')[0].innerText=res.esb_COI_Generic_Resp.msg;
+                    // if (existingErrorMessages.length > 1) {
+                    //     // If more than one error message exists, remove all except one
+                    //     existingErrorMessages.slice(1).remove();
+                    // } else if (existingErrorMessages.length === 0) {
+                    //     // If no error messages exist, append the error message
+                    //     $('.pmjjby-banner-subheading').after(`<span class="error2-txt">${res?.eoorM}</span>`);
+                    // }
                 }
             }).catch(function (error) {
                 console.error(error);
