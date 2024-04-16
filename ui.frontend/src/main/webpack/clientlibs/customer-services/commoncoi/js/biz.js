@@ -28,12 +28,18 @@ export function generateSurrenderFormRequest() {
     let startDate = formatDate(financialYearDates[previousYear].start.toDateString());
     let endDate = formatDate(financialYearDates[previousYear].end.toDateString());
 
+    let numbertype = "";
+    document.querySelectorAll(".pmjjby-banner-form .register-wrapper input").forEach(function (numbertypes) {
+        if (!numbertypes.classList.contains("dsp-none")) { 
+            numbertype = numbertypes.value;
+        }
+    })
     surrenderFormRequest = {
         "esb_COI_Generic_Req": {
             "Product_Type": productName,
             "Master_Policy_Number": "",
             "filter_type": $('.colNumberLabel').hasClass('dsp-none') ? 'Application_number' : 'Member_number',
-            "filter_value": $('.numberType-inputs').val(),
+            "filter_value": numbertype,
             "Cover_Period_start_date": startDate,
             "Cover_Period_end_date": endDate,
             "Product_Code": productName
