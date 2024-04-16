@@ -58,6 +58,32 @@ $(document).ready(function () {
 
         var form = $(this).parents('.left_side_inputs');
         var formvaldation = isFormValid(form);
+
+        document.querySelectorAll(".pmjjby-banner-form .left_side_inputs_wrap input").forEach(function (input) {
+            if (input.hasAttribute("data-required")) {
+                if (input.value.trim() == "" || input.value == undefined) {
+                    if (input.getAttribute("data-required") == "no") {
+                        if (input.classList.contains("error-active")) {
+                            input.classList.remove("error-active");
+                            input.nextElementSibling.classList.remove("d-block")
+                            input.parentElement.querySelector("span").innerText = "";
+                            input.parentElement.classList.add("valid")
+                        }
+                    }
+                }
+            }
+        })
+        var validcounter = 0;
+        document.querySelectorAll(".pmjjby-banner-form .left_side_inputs_wrap input").forEach(function (input) {
+            if (input.parentElement.classList.contains("valid")) {
+                validcounter++;
+            }
+        })
+
+        if (validcounter == document.querySelectorAll(".pmjjby-banner-form .left_side_inputs_wrap input").length) {
+            formvaldation = true;
+        }
+
         if (formvaldation) {
 
             callGetFSurrenderForm().then(function (res) {
