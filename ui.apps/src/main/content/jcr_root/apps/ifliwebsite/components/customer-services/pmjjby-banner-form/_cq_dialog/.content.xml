@@ -94,6 +94,12 @@
                         fieldDescription="Enter Product Label"
                         fieldLabel="Enter Dob label text"
                         name="./dobLabel" />
+                    <dataRequired
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Label"
+                        fieldLabel="Enter Dob Required"
+                        name="./dataRequired" />
                     <ntLabel
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -143,6 +149,30 @@
                         fieldDescription="Enter Product Label"
                         fieldLabel="Enter Col No label text"
                         name="./colNumNoLabel" />
+                    <registerAcNoValidation
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Label"
+                        fieldLabel="Enter Register Account No label Validation"
+                        name="./registerAcNoValidation" />
+                    <registerAcNoMaxLength
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Label"
+                        fieldLabel="Enter Register Account No label Max Length"
+                        name="./registerAcNoMaxLength" />
+                    <colNumNoValidation
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Label"
+                        fieldLabel="Enter Col No label Validation"
+                        name="./colNumNoValidation" />
+                    <colNumNoMaxLength
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Label"
+                        fieldLabel="Enter Col No label Max Length"
+                        name="./colNumNoMaxLength" />
                     <registerAcNo
                         jcr:primaryType="nt:unstructured"
                         jcr:title="select concern category Multifield"

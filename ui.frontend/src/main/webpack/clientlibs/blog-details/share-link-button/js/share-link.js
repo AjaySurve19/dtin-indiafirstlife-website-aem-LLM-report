@@ -44,7 +44,7 @@ var shareUrlObj = {
 var sharelinks = document.querySelectorAll('.share-link__popup-links');
 sharelinks.forEach(function (element) {
     element.addEventListener('click', function (event) {
-        event.stopPropagation();
+        //event.stopPropagation();
         var iconclicked = event.currentTarget.getAttribute("data-share-medium");
         var link = window.location.href;
         var title;

@@ -42,22 +42,48 @@ $(document).ready(function () {
         }
     })
 
-    // $('#numberType .dropdown_wrap ul li').on('click', function (e) {
-    //     $('.label label').addClass('dsp-none');
-    //     $(`.${$(this).attr('value')}`).removeClass('dsp-none');
-    //     let eleID = $(`.${$(this).attr('value')}`).attr('id');
-    //     $('.register-wrapper input').addClass('dsp-none');
-    //     $(`.register-wrapper #${eleID}`).removeClass('dsp-none');
-    //     $(`.register-wrapper #${eleID}`).val('');
-    //     $(`.register-wrapper .error-txt`).removeClass('d-block');
-    //     $(`.register-wrapper #${eleID}`).removeClass('error-active');
-    //     $(`.register-wrapper .error-txt`).html('');
-    // })
+    $('#numberType .dropdown_wrap ul li').on('click', function (e) {
+        $('.label label').addClass('dsp-none');
+        $(`.${$(this).attr('value')}`).removeClass('dsp-none');
+        let eleID = $(`.${$(this).attr('value')}`).attr('id');
+        $('.register-wrapper input').addClass('dsp-none');
+        $(`.register-wrapper #${eleID}`).removeClass('dsp-none');
+        $(`.register-wrapper #${eleID}`).val('');
+        $(`.register-wrapper .error-txt`).removeClass('d-block');
+        $(`.register-wrapper #${eleID}`).removeClass('error-active');
+        $(`.register-wrapper .error-txt`).html('');
+    })
 
     $('.download-buttn').on('click', function (event) {
 
         var form = $(this).parents('.left_side_inputs');
         var formvaldation = isFormValid(form);
+
+        document.querySelectorAll(".pmjjby-banner-form .left_side_inputs_wrap input").forEach(function (input) {
+            if (input.hasAttribute("data-required")) {
+                if (input.value.trim() == "" || input.value == undefined) {
+                    if (input.getAttribute("data-required") == "no") {
+                        if (input.classList.contains("error-active")) {
+                            input.classList.remove("error-active");
+                            input.nextElementSibling.classList.remove("d-block")
+                            input.parentElement.querySelector("span").innerText = "";
+                            input.parentElement.classList.add("valid")
+                        }
+                    }
+                }
+            }
+        })
+        var validcounter = 0;
+        document.querySelectorAll(".pmjjby-banner-form .left_side_inputs_wrap input").forEach(function (input) {
+            if (input.parentElement.classList.contains("valid")) {
+                validcounter++;
+            }
+        })
+
+        if (validcounter == document.querySelectorAll(".pmjjby-banner-form .left_side_inputs_wrap input").length) {
+            formvaldation = true;
+        }
+
         if (formvaldation) {
 
             callGetFSurrenderForm().then(function (res) {
@@ -80,15 +106,15 @@ $(document).ready(function () {
                     }
                     document.querySelector('.popup-thankyou').style.display = 'none';
                     // Check if any error messages with class 'error2-txt' exist
-                    var existingErrorMessages = $('.error2-txt');
-
-                    if (existingErrorMessages.length > 1) {
-                        // If more than one error message exists, remove all except one
-                        existingErrorMessages.slice(1).remove();
-                    } else if (existingErrorMessages.length === 0) {
-                        // If no error messages exist, append the error message
-                        $('.pmjjby-banner-subheading').after(`<span class="error2-txt">${res?.eoorM}</span>`);
-                    }
+                    var existingErrorMessages = $('.pmjjby-banner-form .error2-txt');
+                    $('.pmjjby-banner-right .error2-txt')[0].innerText=res.esb_COI_Generic_Resp.msg;
+                    // if (existingErrorMessages.length > 1) {
+                    //     // If more than one error message exists, remove all except one
+                    //     existingErrorMessages.slice(1).remove();
+                    // } else if (existingErrorMessages.length === 0) {
+                    //     // If no error messages exist, append the error message
+                    //     $('.pmjjby-banner-subheading').after(`<span class="error2-txt">${res?.eoorM}</span>`);
+                    // }
                 }
             }).catch(function (error) {
                 console.error(error);

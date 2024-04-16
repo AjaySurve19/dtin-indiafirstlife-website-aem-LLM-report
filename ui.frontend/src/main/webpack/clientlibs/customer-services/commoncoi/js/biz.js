@@ -32,7 +32,7 @@ export function generateSurrenderFormRequest() {
         "esb_COI_Generic_Req": {
             "Product_Type": productName,
             "Master_Policy_Number": "",
-            "filter_type": "Application_number",
+            "filter_type": $('.colNumberLabel').hasClass('dsp-none') ? 'Application_number' : 'Member_number',
             "filter_value": $('.numberType-inputs').val(),
             "Cover_Period_start_date": startDate,
             "Cover_Period_end_date": endDate,
