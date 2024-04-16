@@ -58,7 +58,8 @@ if (emailElements.length > 0) {
       // Check if the input has a value
       if (emailElement.value.trim() !== '') {
 
-        imgElement.style.display = 'block'; // Display the cross image
+        $(emailElement).siblings('.right-icon-place').css("display", "block");
+        // imgElement.style.display = 'block'; // Display the cross image
         var eventId = event.target.getAttribute('id');
         if (event.currentTarget.value.length == event.currentTarget.maxLength && document.querySelector(".email-bdate-btn-wrapper .input_wrapper .error-txt").innerHTML != '') {
           this.classList.remove("error-active");
@@ -96,9 +97,11 @@ if (emailElements.length > 0) {
         //if(document.querySelector(".getcallback-container .input_wrapper").classList.contains(".valid")){
 
         //}
-        imgElement.setAttribute('data-id', eventId);
+        $(emailElement).siblings('.right-icon-place').attr('data-id', eventId)
+        // imgElement.setAttribute('data-id', eventId);
       } else {
-        imgElement.style.display = 'none';  // Hide the cross image
+        $(emailElement).siblings('.right-icon-place').css('display', 'none');
+        // imgElement.style.display = 'none';  // Hide the cross image
       }
     });
   });
@@ -438,7 +441,17 @@ function formatDate(date) {
 }
 
 
+var imgElements = document.querySelectorAll('.getcallback-container .right-icon-place');
 
+imgElements.forEach(function (imgElement) {
+    imgElement.addEventListener('click', function (event) {
+        // Clear the input value
+        imgElement.style.display = 'none';
+
+        var triggerthis = imgElement.getAttribute('data-id');
+        document.getElementById(triggerthis).value = '';
+    });
+});
 
 
 
