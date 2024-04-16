@@ -272,6 +272,9 @@ function bookTimeEvent() {
                 bookTimeSlotPopup.style.display = 'block';
                 document.body.style.overflow = 'hidden';
                 $('#air-datepicker-global-container').addClass('z-index-max');
+                if ($('#askopenpopup').length > 0) {
+                    $('#askopenpopup').val(formatDate(new Date()));
+                  }
                 getCallBackButtons(event.target);
             }// Disable scrolling
         });
