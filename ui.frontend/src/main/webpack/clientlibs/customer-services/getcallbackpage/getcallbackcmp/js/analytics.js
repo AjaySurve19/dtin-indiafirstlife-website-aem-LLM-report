@@ -43,7 +43,7 @@ export function FeedbackDateAnalytics(e){
 
 export function feedbackFormButton(e){
     var fetchType = e.currentTarget.closest(".email-bdate-btn-wrapper").querySelector(".email-date-wrapper .email-wrapper .policylabel:not(.dsp-none)").textContent.trim();
-    var dob = e.currentTarget.closest(".email-bdate-btn-wrapper").querySelector(".bdate-wrapper #cal-inp").value;
+    var dob = e.currentTarget.closest(".email-bdate-btn-wrapper").querySelector(".bdate-wrapper #cal-inp-cmp").value;
     var policyNo = "";
     if(e.currentTarget.closest(".email-bdate-btn-wrapper").querySelector(".email-date-wrapper .email-wrapper .policylabel:not(.dsp-none)").innerText.trim() == "Policy No"){
         policyNo = e.currentTarget.closest(".email-bdate-btn-wrapper").querySelector(".email-date-wrapper .email-wrapper [data-key='policyNumber']").value;
