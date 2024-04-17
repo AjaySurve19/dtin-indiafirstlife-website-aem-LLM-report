@@ -46,7 +46,10 @@
                                                                         <span>${fundetails.inceptiondate}</span>
                                                                     </li>
                                                                     <li>
-                                                                        <p>NAV <sly data-sly-test="${fundetails.asOfDate}">(${fundetails.asOfDate})</sly></p><span>${fundetails.fundnav=="" ? 'NA'
+                                                                        <p>NAV <sly
+                                                                                data-sly-test="${fundetails.asOfDate}">
+                                                                                (${fundetails.asOfDate})</sly>
+                                                                        </p><span>${fundetails.fundnav=="" ? 'NA'
                                                                             :
                                                                             fundetails.fundnav}</span>
                                                                     </li>
@@ -64,16 +67,16 @@
                                                                             :
                                                                             fundetails.asOfDate}</span>
                                                                     </li> -->
-                                                                   
-                                                                   
-                                                                   
+
+
+
                                                                     <li data-checkreturns="returns">
                                                                         <div>
-                                                                            <p>${fundetails.numberOfYearsRetur} Returns
+                                                                            <p data-sly-test="${fundetails.returnsPercentage!= ''}">${fundetails.numberOfYearsRetur} 
                                                                             </p>
-                                                                            <span>${fundetails.returnsPercentage == "" ?
+                                                                            <span data-sly-test="${fundetails.returnsPercentage!= ''}">${fundetails.returnsPercentage == "" ?
                                                                                 "NA" :
-                                                                                fundetails.returnsPercentage}</span>
+                                                                                fundetails.returnsPercentage} %</span>
                                                                         </div>
                                                                     </li>
                                                                 </ul>
@@ -86,76 +89,97 @@
                                                                     <tbody>
                                                                         <tr>
                                                                             <th>Period</th>
-                                                                            <th>${fundetails.fundname} <span>(Returns in %)</span>
+                                                                            <th>${fundetails.fundname} <span>(Returns in
+                                                                                    %)</span>
                                                                             </th>
                                                                             <!-- <th>Composite Benchmark* <span>(Returns in
                                                                                     %)</span>
                                                                             </th> -->
                                                                         </tr>
-                                                                        <tr data-sly-test="${fundetails.irrOneMonth}">
-                                                                            <td>
-                                                                                <p>1 Month</p>
-                                                                            </td>
-                                                                            <td class="green">${fundetails.irrOneMonth}
-                                                                            </td>
+                                                                        <tr
+                                                                            data-sly-test="${fundetails.irrOneMonth !='0'}">
+                                                                            <sly
+                                                                                data-sly-test="${fundetails.irrOneMonth}">
+                                                                                <td>
+                                                                                    <p>1 Month</p>
+                                                                                </td>
+                                                                                <td class="green">
+                                                                                    ${fundetails.irrOneMonth}
+                                                                                </td>
+                                                                            </sly>
                                                                         </tr>
-                                                                        <tr data-sly-test="${fundetails.irrThreeMonths}">
-                                                                            <td>
-                                                                                <p>3 Months</p>
-                                                                            </td>
-                                                                            <td class="green">${fundetails.irrThreeMonths}
-                                                                            </td>
+                                                                        <tr
+                                                                            data-sly-test="${fundetails.irrThreeMonths  !='0'}">
+                                                                            <sly
+                                                                                data-sly-test="${fundetails.irrThreeMonths}">
+                                                                                <td>
+                                                                                    <p>3 Months</p>
+                                                                                </td>
+                                                                                <td class="green">
+                                                                                    ${fundetails.irrThreeMonths}
+                                                                                </td>
                                                                         </tr>
-                                                                        <tr data-sly-test="${fundetails.irrSixMonths}">
+                                                                        <tr
+                                                                            data-sly-test="${fundetails.irrSixMonths   !='0'}">
+                                                                            
                                                                             <td>
                                                                                 <p>6 Months</p>
                                                                             </td>
                                                                             <td class="green">${fundetails.irrSixMonths}
                                                                             </td>
                                                                         </tr>
-                                                                        <tr data-sly-test="${fundetails.irrOneYears}">
+                                                                        <tr
+                                                                            data-sly-test="${fundetails.irrOneYears  !='0'}">
                                                                             <td>
                                                                                 <p>1 Year</p>
                                                                             </td>
                                                                             <td class="green">${fundetails.irrOneYears}
                                                                             </td>
                                                                         </tr>
-                                                                        <tr data-sly-test="${fundetails.irrTwoYears}"> 
+                                                                        <tr
+                                                                            data-sly-test="${fundetails.irrTwoYears   !='0'}">
                                                                             <td>
                                                                                 <p>2 Years</p>
                                                                             </td>
                                                                             <td class="green">${fundetails.irrTwoYears}
                                                                             </td>
                                                                         </tr>
-                                                                        <tr data-sly-test="${fundetails.irrThreeYears}">
+                                                                        <tr
+                                                                            data-sly-test="${fundetails.irrThreeYears   !='0'}">
                                                                             <td>
                                                                                 <p>3 Years</p>
                                                                             </td>
-                                                                            <td class="green">${fundetails.irrThreeYears}
+                                                                            <td class="green">
+                                                                                ${fundetails.irrThreeYears}
                                                                             </td>
                                                                         </tr>
-                                                                        <tr data-sly-test="${fundetails.irrFiveYears}">
+                                                                        <tr
+                                                                            data-sly-test="${fundetails.irrFiveYears   !='0'}">
                                                                             <td>
                                                                                 <p>5 Years</p>
                                                                             </td>
                                                                             <td class="green">${fundetails.irrFiveYears}
                                                                             </td>
                                                                         </tr>
-                                                                        <tr data-sly-test="${fundetails.irrSevenYears}"> 
+                                                                        <tr
+                                                                            data-sly-test="${fundetails.irrSevenYears   !='0'}">
                                                                             <td>
                                                                                 <p>7 Years</p>
                                                                             </td>
-                                                                            <td class="green">${fundetails.irrSevenYears}
+                                                                            <td class="green">
+                                                                                ${fundetails.irrSevenYears}
                                                                             </td>
                                                                         </tr>
-                                                                        <tr data-sly-test="${fundetails.irrTenYears}">
+                                                                        <tr
+                                                                            data-sly-test="${fundetails.irrTenYears   !='0'}">
                                                                             <td>
                                                                                 <p>10 Years</p>
                                                                             </td>
                                                                             <td class="green">${fundetails.irrTenYears}
                                                                             </td>
                                                                         </tr>
-                                                                        <tr data-sly-test="${fundetails.irrInception}">
+                                                                        <tr
+                                                                            data-sly-test="${fundetails.irrInception   !='0'}">
                                                                             <td>
                                                                                 <p>Since Inception</p>
                                                                             </td>
@@ -186,7 +210,7 @@
                                                         </div>
                                                         <div class="view-morebtn"> <button class="view-btn">View
                                                                 More</button>
-                                                            <!-- <button class="return-btn">Check Returns</a> -->
+                                                            <button class="return-btn" data-sly-test="${fundetails.returnsPercentage!= ''}">Check Returns</a>
                                                         </div>
                                                     </div>
                                                 </div>
