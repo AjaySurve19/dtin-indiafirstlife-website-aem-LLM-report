@@ -65,6 +65,11 @@ function crmLeadCreation(access_token, clientData, identifer) {
 
         callPostAPI(apiUrl, requestJson)
             .then(function (resp) {
+                if(  document.querySelector('.iflloader-section')!="")
+                {
+                    document.querySelector('.iflloader-section').style.display="none";
+        
+                }
                 resolve(resp)
             })
             .catch(function (err) {

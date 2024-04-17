@@ -1,12 +1,15 @@
 <sly data-sly-list.item="${resource.children}">
     <sly data-sly-test="${item.name=='learnOverviewCardMultifield'}">
         <sly data-sly-list.itemList="${item.children}">
-            <div class="learnOverview__cards_section box-container"  id="${itemList.wrapperID}" data-basepagepath="${itemList.basepagepathCard}" data-identifier="${itemList.identifierCard}" data-count="${itemList.countCard}">
+            <div class="learnOverview__cards_section box-container" id="${itemList.wrapperID}"
+                data-basepagepath="${itemList.basepagepathCard}" data-identifier="${itemList.identifierCard}"
+                data-count="${itemList.countCard}">
                 <div class="heading_wrapper">
                     <div class="learnOverview__cards_title">
                         <h2>${itemList.titleCard}</h2>
                     </div>
-                    <a data-sly-attribute.href="${itemList.viewallLinkCard ? itemList.viewallLinkCard : ''}" data-sly-test="${itemList.viewallTxt}">
+                    <a data-sly-attribute.href="${itemList.viewallLinkCard ? itemList.viewallLinkCard : ''}"
+                        data-sly-test="${itemList.viewallTxt}">
                         <div class="viewAll-btn">
                             <span class="viewAll-btn_text">${itemList.viewallTxt ? itemList.viewallTxt : ''}</span>
                             <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="arrow-right-circle">
@@ -20,8 +23,12 @@
                     specificpath='',pagepath='',pagetags=''}">
                         <sly data-sly-list.cardListitem="${paretentContent.getListBlogDetails['details']}">
                             <!--/* ${cardListitem} */-->
+                            <sly data-sly-test="${itemList.identifierCard == 'videos'}">
+                                <sly data-sly-test.youtubeID="${cardListitem.youtubeId}" />
+                            </sly>
                             <a class="card" href="${cardListitem.pageurl @ extension='html'}">
-                                <div class="card_img-section card_video-section">
+                                <div class="card_img-section card_video-section"
+                                    data-video-link="${youtubeID ?  youtubeID : ''}">
                                     <img src="${cardListitem.podcastimage || cardListitem.featuredImage}"
                                         alt="card-image" class="card-img">
                                     <video width="411" controls class="card-video"
@@ -55,9 +62,11 @@
                         </sly>
                     </sly>
                 </div>
-                <div class="others_section-load_more viewMore ${itemList.loadMoreCheck ? 'dsp-block checked' : 'dsp-none'}" data-sly-test="${itemList.loadMore}"><span>${itemList.loadMore}</span></div>
+                <div class="others_section-load_more viewMore ${itemList.loadMoreCheck ? 'dsp-block checked' : 'dsp-none'}"
+                    data-sly-test="${itemList.loadMore}"><span>${itemList.loadMore}</span></div>
                 <div class="mobile-viewAll-section">
-                    <a data-sly-attribute.href="${itemList.viewallLinkCard ? itemList.viewallLinkCard : ''}" data-sly-test="${itemList.viewallTxt}">
+                    <a data-sly-attribute.href="${itemList.viewallLinkCard ? itemList.viewallLinkCard : ''}"
+                        data-sly-test="${itemList.viewallTxt}">
                         <div class="viewAll-btn">
                             <span class="viewAll-btn_text">${itemList.viewallTxt}</span>
                             <img src="/content/dam/ifliwebsite/icons/arrow-right-circle.svg" alt="arrow-right-circle">
