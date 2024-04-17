@@ -53,7 +53,7 @@ function bookTimePopupEvent() {
         }
       }
     });
-  }
+  } 
 
   if (closeBtn.length > 0) {
     closeBtn.forEach(div => {
@@ -547,3 +547,4 @@ document.addEventListener('DOMContentLoaded', function () {
   crossIconFunctionalityEvents();
 });
 
+ 

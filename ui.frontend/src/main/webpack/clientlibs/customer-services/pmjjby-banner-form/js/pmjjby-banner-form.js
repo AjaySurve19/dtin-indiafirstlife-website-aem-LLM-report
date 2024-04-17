@@ -14,7 +14,7 @@ $(document).ready(function () {
                 document.body.style.overflow = 'auto';
             })
         })
-    }
+    } 
     // if (document.querySelector(".popup-thankyou") != null) {
     //     document.querySelector(".popup-thankyou").addEventListener('click', function (event) {
     //         if (event.target === document.querySelector(".popup-thankyou")) {
