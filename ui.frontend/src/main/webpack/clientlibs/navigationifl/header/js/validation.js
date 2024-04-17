@@ -546,7 +546,7 @@ function alphanumberic(event) {
         if (!pattern.test(currentValue)) {
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").removeClass("d-none");
-            $(currentElement).find(".error-txt").text("Please enter a valid Master Policy number!");
+            $(currentElement).find(".error-txt").text("Please enter valid alphanumberic values");
             fvc.classList.remove("valid");
             fvc.querySelector("input").classList.add("error-active");
         } else {
@@ -556,10 +556,10 @@ function alphanumberic(event) {
             fvc.classList.add("valid");
         }
     } else {
-        $(currentElement).find(".error-txt").text("");
-        $(currentElement).find(".error-txt").removeClass("d-block");
-        fvc.querySelector("input").classList.remove("error-active");
-        fvc.classList.add("valid");
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Please enter valid alphanumberic values");
+        fvc.querySelector("input").classList.add("error-active");
+        fvc.classList.remove("valid");
     }
 }
 
