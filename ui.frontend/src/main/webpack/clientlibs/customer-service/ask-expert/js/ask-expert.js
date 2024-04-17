@@ -37,14 +37,12 @@ function bookTimePopupEvent() {
   const timeSlotBtn = document.querySelector('.ask-expert .time-slot');
   if (timeSlotBtn != null) {
     timeSlotBtn.addEventListener('click', function (event) {
-
       let form = $(this).parent().parent();
       let formvaldation = isFormValid(form);
       event.preventDefault(); // Prevent the default form submission behavior
       if (formvaldation) {
         if (document.querySelector('.iflloader-section') != "") {
           document.querySelector('.iflloader-section').style.display = "none";
-
         }
         popup.setAttribute('data-key', event.target.getAttribute("data-key"));
         popup.style.display = 'block';
@@ -54,30 +52,27 @@ function bookTimePopupEvent() {
           $('#caldate-timeSlot').val(formatDate(new Date()));
         }
       }
-
     });
   }
 
-  /* Commented as added in popup.js */
-  /*     if (closeBtn.length > 0) {
-          closeBtn.forEach(div => {
-              div.addEventListener('click', function () {
-                  popup.style.display = 'none';
-                  document.body.style.overflow = 'auto'; // Enable scrolling 
-                  $('#air-datepicker-global-container').removeClass('z-index-max')
-              });
-          });
-      }
-  
-      if (popup) {
-          popup.addEventListener('click', function (event) {
-              if (event.target === popup) {
-                  popup.style.display = 'none';
-                  document.body.style.overflow = 'auto'; // Enable scrolling
-              }
-          });
-      } */
+  if (closeBtn.length > 0) {
+    closeBtn.forEach(div => {
+      div.addEventListener('click', function () {
+        popup.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Enable scrolling 
+        $('#air-datepicker-global-container').removeClass('z-index-max')
+      });
+    });
+  }
 
+  if (myform) {
+    myform.addEventListener('click', function (event) {
+      if (event.target === myform) {
+        popup.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Enable scrolling
+      }
+    });
+  }
 }
 
 if (document.querySelector('.ask-expert .call-back') != null) {
