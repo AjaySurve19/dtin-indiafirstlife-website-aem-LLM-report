@@ -32,7 +32,7 @@ function viewMore() {
                 callGetSearchApiCallBlogs(wrapperId).then(function (res) {
                     let dataDetails = res?.details;
 
-                    getAllCardDetails(dataDetails, '', identifier);
+                    getAllCardDetails(dataDetails, '', identifier, visibleCount);
                     showMoreCard(self, visibleCount);
 
                 }).catch(function (error) {

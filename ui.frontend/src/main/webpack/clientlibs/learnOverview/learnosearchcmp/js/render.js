@@ -1,5 +1,5 @@
-import { videopopupreinit} from "./learnosearchcmp"
-export function renderBlogsData(cardObj, searchInputVal, identifier) {
+import { videopopupreinit } from "./learnosearchcmp"
+export function renderBlogsData(cardObj, searchInputVal, identifier, visibleCount) {
     // Remove existing .apiData elements
 
     const sectionWrapper = $(`[data-identifier=${identifier}] .cards_wrapper`);
@@ -28,7 +28,7 @@ export function renderBlogsData(cardObj, searchInputVal, identifier) {
         });
 
         // Process card objects only once per sectionWrapper
-        processCardObjects(cardObj, searchInputVal, identifier, $(`[data-identifier=${identifier}] .apiData`), tagValue);
+        processCardObjects(cardObj, searchInputVal, identifier, $(`[data-identifier=${identifier}] .apiData`), tagValue, visibleCount);
     } else {
         console.log(`No .cards_wrapper element with data-id found in section`);
     }
@@ -39,7 +39,7 @@ function createClonedWrapper(sectionWrapper) {
     return clonedWrapper;
 }
 
-function processCardObjects(cardObj, searchInputVal, identifier, sectionWrapper, tagValue) {
+function processCardObjects(cardObj, searchInputVal, identifier, sectionWrapper, tagValue, visibleCount) {
     let hasResults = false;
     console.log(cardObj);
 
@@ -47,8 +47,11 @@ function processCardObjects(cardObj, searchInputVal, identifier, sectionWrapper,
     const filteredCardObj = (identifier === 'Blogs' && cardObj.hasOwnProperty(tagValue)) ? cardObj[tagValue] : cardObj;
 
     // Iterate through each card element in the filtered cardObj
-    filteredCardObj.forEach(function (cardEle) {
-        const html = generateCardHTML(cardEle, searchInputVal);
+    filteredCardObj.forEach(function (cardEle, index) {
+        if (visibleCount != "") {
+            isHidden = index >= visibleCount ? 'dsp-none' : '';
+        }
+        const html = generateCardHTML(cardEle, searchInputVal, isHidden);
         if (html !== "") {
             $(sectionWrapper).append(html); // Append to the section wrapper
             hasResults = true;
@@ -63,9 +66,9 @@ function processCardObjects(cardObj, searchInputVal, identifier, sectionWrapper,
 
 }
 
-function generateCardHTML(data, searchInputVal) {
+function generateCardHTML(data, searchInputVal, isHidden) {
     const isSearchValueIncluded = includesSearchValue(data, searchInputVal);
-    let featuredImage = data.featuredImage ? data.featuredImage :data.podcastimage ? data.podcastimage : '';
+    let featuredImage = data.featuredImage ? data.featuredImage : data.podcastimage ? data.podcastimage : '';
     let pageUrl = data.hasOwnProperty('pageurl') ? data.pageurl + '.html' : '';
     let title = data.blogtitle ? data.blogtitle : data.podcasttitle ? data.podcasttitle : '';
     let authorName = data.authorName ? data.authorName : data.poddesc ? data.poddesc : '';
@@ -73,24 +76,24 @@ function generateCardHTML(data, searchInputVal) {
     let viewcount = data.hasOwnProperty("viewcount") && data.viewcount != '' ? '• ' + data.viewcount + ' Views' : '';
     let blogDesc = data.blog_desc ? data.blog_desc : '';
     let podcastaudio = data.podcastaudio ? data.podcastaudio : '';
-    let youtubeId =data.hasOwnProperty('youtubeId') ? 'https://www.youtube.com/embed/' + data.youtubeId : '';
+    let youtubeId = data.hasOwnProperty('youtubeId') ? 'https://www.youtube.com/embed/' + data.youtubeId : '';
 
     let videostring = '';
-    if (youtubeId != null && youtubeId != undefined && youtubeId!='') {
+    if (youtubeId != null && youtubeId != undefined && youtubeId != '') {
         videostring = '<div class="card_img-section card_video-section" data-video-link="' + youtubeId + '">';
-    } else { 
+    } else {
         videostring = '<div class="card_img-section card_video-section">';
     }
-    videostring+='<img src = "'+featuredImage+'" alt = "card-image" class="card-img">'
+    videostring += '<img src = "' + featuredImage + '" alt = "card-image" class="card-img">'
     videostring += '</div>'
     let hrefattr = '';
-    if (pageUrl!='') { 
-        hrefattr = 'href='+pageUrl;
+    if (pageUrl != '') {
+        hrefattr = 'href=' + pageUrl;
     }
-    
+
     if (isSearchValueIncluded && (featuredImage || pageUrl || title || authorName || blogDate || viewcount || blogDesc || podcastaudio)) {
         return `
-            <a class="card" ${hrefattr}>
+            <a class="card ${isHidden}" ${hrefattr}>
                 ${videostring}
                 <div class="card_content-section">
                     <span class="card_title">${title}</span>
