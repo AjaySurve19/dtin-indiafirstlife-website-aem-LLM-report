@@ -161,7 +161,8 @@ public class NavUpdateImpl implements NavUpdateService {
 					session.save();
 					node.setProperty("numberOfYearsRetur","");
 					session.save();
-
+					node.setProperty("irrTenYears","");
+					session.save();
 					node.setProperty("irrTenYears",cleanedJsonObject.has("irrTenYears") ?  RoundToTwoDigits(cleanedJsonObject.get("irrTenYears").getAsString()):"0");
 					session.save();
 					if(returnsflag==false){
@@ -173,6 +174,8 @@ public class NavUpdateImpl implements NavUpdateService {
 							session.save();
 						}
 					}
+					node.setProperty("irrSevenYears","");
+					session.save();
 					node.setProperty("irrSevenYears",cleanedJsonObject.has("irrSevenYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrSevenYears").getAsString()) : "0");
 					session.save();
 					if(returnsflag==false){
@@ -184,6 +187,8 @@ public class NavUpdateImpl implements NavUpdateService {
 							session.save();
 						}
 					}
+					node.setProperty("irrFiveYears","");
+					session.save();
 					node.setProperty("irrFiveYears",cleanedJsonObject.has("irrFiveYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrFiveYears").getAsString()): "0");
 					session.save();
 					if(returnsflag==false){
@@ -195,6 +200,8 @@ public class NavUpdateImpl implements NavUpdateService {
 							session.save();
 						}
 					}
+					node.setProperty("irrThreeYears","");
+					session.save();
 					node.setProperty("irrThreeYears",cleanedJsonObject.has("irrThreeYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrThreeYears").getAsString()): "0");
 					session.save();
 					if(returnsflag==false){
@@ -206,6 +213,8 @@ public class NavUpdateImpl implements NavUpdateService {
 							session.save();
 						}
 					}
+					node.setProperty("irrTwoYears","");
+					session.save();
 					node.setProperty("irrTwoYears",cleanedJsonObject.has("irrTwoYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrTwoYears").getAsString()): "0");
 					session.save();
 					if(returnsflag==false){
@@ -217,6 +226,8 @@ public class NavUpdateImpl implements NavUpdateService {
 							session.save();
 						}
 					}
+					node.setProperty("irrOneYears","");
+					session.save();
 					node.setProperty("irrOneYears",cleanedJsonObject.has("irrOneYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrOneYears").getAsString()): "0");
 					session.save();
 					if(returnsflag==false){
@@ -228,6 +239,8 @@ public class NavUpdateImpl implements NavUpdateService {
 							session.save();
 						}
 					}
+					node.setProperty("irrSixMonths","");
+					session.save();
 					node.setProperty("irrSixMonths",cleanedJsonObject.has("irrSixMonths") ? RoundToTwoDigits(cleanedJsonObject.get("irrSixMonths").getAsString()): "0");
 					session.save();
 					if(returnsflag==false){
@@ -239,6 +252,8 @@ public class NavUpdateImpl implements NavUpdateService {
 							session.save();
 						}
 					}
+					node.setProperty("irrThreeMonths","");
+					session.save();
 					node.setProperty("irrThreeMonths",cleanedJsonObject.has("irrThreeMonths") ? RoundToTwoDigits(cleanedJsonObject.get("irrThreeMonths").getAsString()): "0");
 					session.save();
 					if(returnsflag==false){
@@ -250,6 +265,8 @@ public class NavUpdateImpl implements NavUpdateService {
 							session.save();
 						}
 					}
+					node.setProperty("irrOneMonth","");
+					session.save();
 					node.setProperty("irrOneMonth",cleanedJsonObject.has("irrOneMonth") ? RoundToTwoDigits(cleanedJsonObject.get("irrOneMonth").getAsString()): "0");
 					session.save();
 					if(returnsflag==false){
@@ -262,6 +279,8 @@ public class NavUpdateImpl implements NavUpdateService {
 						}
 					}
 				}
+				node.setProperty("irrInception","");
+				session.save();
 				node.setProperty("irrInception",cleanedJsonObject.has("irrInception") ? RoundToTwoDigits(cleanedJsonObject.get("irrInception").getAsString()):"0");
 				session.save();
 				if(returnsflag==false){
