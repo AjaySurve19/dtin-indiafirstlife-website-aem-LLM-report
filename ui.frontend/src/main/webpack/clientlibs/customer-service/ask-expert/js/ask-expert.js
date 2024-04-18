@@ -53,7 +53,7 @@ function bookTimePopupEvent() {
         }
       }
     });
-  }
+  } 
 
   if (closeBtn.length > 0) {
     closeBtn.forEach(div => {
@@ -322,20 +322,26 @@ function airDateInit() {
 
   // Function to update time slots based on date input
   function updateTimeSlots(inputValue) {
-    $('.book-slot input').each(function () {
-      let bookTime = $(this).attr('placeholder');
+    if (inputValue != "") {
+      $('.book-slot input').each(function () {
+        let bookTime = $(this).attr('placeholder');
 
-      if (addClassToTimeSlots(bookTime, inputValue)) {
-        // console.log(`${bookTime} has expired.`);
-        $(this).addClass('expired-time');
-        $(this).removeClass('select');
-        $(this).prop('disabled', true);
-      } else {
-        // console.log(`${bookTime} is within the current hour.`);
-        $(this).removeClass('expired-time');
-        $(this).prop('disabled', false);
-      }
-    });
+        if (addClassToTimeSlots(bookTime, inputValue)) {
+          // console.log(`${bookTime} has expired.`);
+          $(this).addClass('expired-time');
+          $(this).removeClass('select');
+          $(this).prop('disabled', true);
+        } else {
+          // console.log(`${bookTime} is within the current hour.`);
+          $(this).removeClass('expired-time');
+          $(this).prop('disabled', false);
+        }
+      });
+    }
+    else {
+      $('.book-slot input').addClass('expired-time');
+      $('.book-slot input').prop('disabled', true);
+    }
   }
 
   // Event listener for input changes
@@ -547,3 +553,4 @@ document.addEventListener('DOMContentLoaded', function () {
   crossIconFunctionalityEvents();
 });
 
+ 
