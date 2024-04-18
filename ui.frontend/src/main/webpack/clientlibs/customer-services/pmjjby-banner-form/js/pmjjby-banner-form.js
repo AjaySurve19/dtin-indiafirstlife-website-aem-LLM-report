@@ -52,6 +52,7 @@ $(document).ready(function () {
         $(`.register-wrapper .error-txt`).removeClass('d-block');
         $(`.register-wrapper #${eleID}`).removeClass('error-active');
         $(`.register-wrapper .error-txt`).html('');
+        $('.register-wrapper .right-icon-place').hide();
     })
 
     $('.download-buttn').on('click', function (event) {

@@ -73,7 +73,7 @@ function generateCardHTML(data, searchInputVal) {
     let viewcount = data.hasOwnProperty("viewcount") && data.viewcount != '' ? '• ' + data.viewcount + ' Views' : '';
     let blogDesc = data.blog_desc ? data.blog_desc : '';
     let podcastaudio = data.podcastaudio ? data.podcastaudio : '';
-    let youtubeId =data.hasOwnProperty('youtubeId') ? 'https://www.youtube.com/embed/'+data.youtubeId : '';
+    let youtubeId =data.hasOwnProperty('youtubeId') ? 'https://www.youtube.com/embed/' + data.youtubeId : '';
 
     let videostring = '';
     if (youtubeId != null && youtubeId != undefined && youtubeId!='') {
