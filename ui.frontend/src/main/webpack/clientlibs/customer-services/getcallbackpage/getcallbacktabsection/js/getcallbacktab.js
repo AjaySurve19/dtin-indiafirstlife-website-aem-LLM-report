@@ -304,7 +304,7 @@ function bookTimeEvent() {
              clearBookTimePopupValues(); 
              $('#air-datepicker-global-container').removeClass('z-index-max');
              
-         });
+         });=
      }   */
 
 }
@@ -351,6 +351,15 @@ function newUserBookCallClick() {
             var bookCallData = event;
 
             var formValidation = isFormValid(form);
+
+            $('.book-slot input').each(function () {
+                if ($(this).hasClass('select')) {
+                  formValidation = true;
+                } else {
+                  formValidation = false;
+                }
+              })
+
             if (formValidation) {
                 if (document.querySelector('.iflloader-section') != '' && document.querySelector('.iflloader-section') != null) {
                     document.querySelector('.iflloader-section').style.display = "block";
@@ -430,7 +439,7 @@ let cmpTabs = document.querySelectorAll('.cmp-tabs__tab');
 Array.from(cmpTabs).forEach(function (eleTab) {
     eleTab.addEventListener('click', function (e) {
         //remove span value from inactive tabs
-        var removespanvalue = document.querySelector('.error-txt');
+        var removespanvalue = document.querySelector('.getcallback-container .error-txt');
         removespanvalue.innerHTML = '';
 
         var removeinputvalue = document.querySelectorAll('.addname-value, .dateofbirth');

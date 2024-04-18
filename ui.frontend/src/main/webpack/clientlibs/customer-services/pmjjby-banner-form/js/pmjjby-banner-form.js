@@ -14,7 +14,7 @@ $(document).ready(function () {
                 document.body.style.overflow = 'auto';
             })
         })
-    }
+    } 
     // if (document.querySelector(".popup-thankyou") != null) {
     //     document.querySelector(".popup-thankyou").addEventListener('click', function (event) {
     //         if (event.target === document.querySelector(".popup-thankyou")) {
@@ -52,6 +52,7 @@ $(document).ready(function () {
         $(`.register-wrapper .error-txt`).removeClass('d-block');
         $(`.register-wrapper #${eleID}`).removeClass('error-active');
         $(`.register-wrapper .error-txt`).html('');
+        $('.register-wrapper .right-icon-place').hide();
     })
 
     $('.download-buttn').on('click', function (event) {
