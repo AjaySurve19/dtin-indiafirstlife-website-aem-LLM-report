@@ -92,7 +92,7 @@
     </div>
 </div>
 
-<div class="thnku-popup" id="popupreg">
+<!-- <div class="thnku-popup" id="popupreg">
     <div class="Succes-popup reg-Succes">
         <div class="close-pop">
             <img class="close-btn" id="closePopupBtn" src="${properties.thnkupopimg}"
@@ -104,7 +104,34 @@
             <p>${properties.applictiontext}</p>
         </div>
     </div>
-</div>
+</div> -->
+
+<!-- pop changes 17-04-2024 start -->
+
+    <div class="thnku-popup" id="popupreg">
+        <div class="Succes-popup reg-Succes">
+            <div class="popup-wrapper">
+                <div class="mob-img-wrapper">
+                    <img src="/content/dam/ifliwebsite/icons/mobile-line.svg" alt="" class="close-pop dsp-none mob-img" id="closePopupBtn">
+                </div>
+                <div class="titile_img_wrapper">
+                    <div class="sub-imgtitle-wrapper">
+                        <img class="title-img" src="/content/dam/iflibuyonline/images/thankyou-click.svg" alt="">
+                        <p class="popup-title">${properties.registrationsuccess}</p>
+                    </div>
+                    <div class="cross-img-wrapper">
+                        <img src="${properties.thnkupopimg}" alt="" class="close-pop cross-img-none" id="close-thank-you">
+                    </div>
+                </div>
+                <div class="regist-text">
+                    <p>${properties.registrationappli}<span>${properties.registrationNum}</span></p>
+                    <p>${properties.applictiontext}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- pop changes 17-04-2024 end -->
 
 <input type="hidden" id="download-surrender-pdf" value="${properties.downloadSurrenderPdf}">
 <input type="hidden" id="download-surrender-pdf-common" value="${properties.commondownloadsurrenderpdf}">
