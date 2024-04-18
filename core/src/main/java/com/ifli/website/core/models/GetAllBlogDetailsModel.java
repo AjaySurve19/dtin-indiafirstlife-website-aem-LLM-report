@@ -62,6 +62,10 @@ public class GetAllBlogDetailsModel {
 	@Inject
 	@Default(values = "")
 	String blogpagepath;
+
+	@Inject
+	@Default(values = "")
+	String categorypage;
 	Map<String, List<Object>> dataMap=new HashMap<>();
 
 
@@ -74,6 +78,7 @@ public class GetAllBlogDetailsModel {
 			LOGGER.info(" Inside Get all Blogs Deatils basepagepath{}:"+basepagepath);
 			LOGGER.info(" Inside Get all Blogs Deatils pagepath{}:");
 			boolean specificpaths=Boolean.parseBoolean(specificpath);
+			boolean catpage=Boolean.parseBoolean(categorypage);
 			LOGGER.info(" Inside Get all Blogs Deatils specificpaths{}");
 			boolean blogpages=Boolean.parseBoolean(blogpage);
 			LOGGER.info(" Inside Get all Blogs Deatils blogpages{}");
@@ -101,7 +106,7 @@ public class GetAllBlogDetailsModel {
 			}
 			LOGGER.info(" Inside Get all getListBlogDetails{}");
 			if(Objects.nonNull(blogDetailsModelService)){
-				dataMap=blogDetailsModelService.getListBlogDetails(identifier,tagList,count,basepagepath,specificpaths,pagepath,blogpages,pageList,blogpagepath,resResolverFactory);
+				dataMap=blogDetailsModelService.getListBlogDetails(identifier,tagList,count,basepagepath,specificpaths,pagepath,blogpages,pageList,blogpagepath,catpage,resResolverFactory);
 			}else{
 				LOGGER.info("Inside Objects.nonNull()");
 			}

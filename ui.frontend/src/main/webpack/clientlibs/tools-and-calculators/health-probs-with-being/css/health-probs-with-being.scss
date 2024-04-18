@@ -46,6 +46,9 @@
                                 width: 100%;
                                 max-width: none;
                             }
+                            @include tab{
+                                max-width: fit-content;
+                            }
                             .cmp-tabs__tab {
                                 display: flex;
                                 padding: 16px 24px;
@@ -99,6 +102,10 @@
                     @include mobile{
                         width: 100%;
                         height: 200px;
+                    }
+                    @include tab{
+                        width: 100%;
+                        height: auto;
                     }
                 }
             }
