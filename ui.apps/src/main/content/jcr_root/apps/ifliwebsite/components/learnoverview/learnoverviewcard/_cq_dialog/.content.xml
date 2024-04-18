@@ -104,6 +104,12 @@
                                             name="./loadMoreCheck"
                                             text="Check for Load More Show"
                                             value="{Boolean}true"/>
+                                        <catpage
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                            name="./catpage"
+                                            text="Check if Category Page"
+                                            value="{Boolean}true"/>
                                     </items>
                                 </columns>
                             </items>

@@ -62,8 +62,8 @@ public class BlogServlet extends SlingAllMethodsServlet {
 		boolean blogpage= Boolean.parseBoolean(dataJson.get("blogpage").getAsString());
 		List<String>  pagetags= new ArrayList<>();
 		String blogpagepath=dataJson.get("blogpagepath").getAsString();
-
-		Map<String, List<Object>> finalMap=blogDetailsModelService.getListBlogDetails(identifier, Arrays.asList(tagList),count,basepagepath,specificpath,pagepath,blogpage,pagetags,blogpagepath,resResolverFactory);
+		boolean catpage=false;
+		Map<String, List<Object>> finalMap=blogDetailsModelService.getListBlogDetails(identifier, Arrays.asList(tagList),count,basepagepath,specificpath,pagepath,blogpage,pagetags,blogpagepath,catpage,resResolverFactory);
 		response.getWriter().println(convertMapToJson(finalMap));
 	}
 	public JsonObject convertMapToJson(Map<String, List<Object>> finalMap) {
