@@ -1,3 +1,4 @@
+import { videopopupreinit} from "./learnosearchcmp"
 export function renderBlogsData(cardObj, searchInputVal, identifier) {
     // Remove existing .apiData elements
 
@@ -53,7 +54,7 @@ function processCardObjects(cardObj, searchInputVal, identifier, sectionWrapper,
             hasResults = true;
         }
     });
-
+    videopopupreinit();
     // If no results found and the message does not already exist, append "No Result Found" message to the correct section wrapper
     if (!hasResults && $(sectionWrapper).find('#noResultsMessage').length === 0) {
         $(sectionWrapper).append('<div id="noResultsMessage">No Result Found</div>');
@@ -64,25 +65,33 @@ function processCardObjects(cardObj, searchInputVal, identifier, sectionWrapper,
 
 function generateCardHTML(data, searchInputVal) {
     const isSearchValueIncluded = includesSearchValue(data, searchInputVal);
-    let featuredImage = data.featuredImage ? data.featuredImage : '';
-    let pageUrl = data.pageurl ? data.pageurl + '.html' : '';
+    let featuredImage = data.featuredImage ? data.featuredImage :data.podcastimage ? data.podcastimage : '';
+    let pageUrl = data.hasOwnProperty('pageurl') ? data.pageurl + '.html' : '';
     let title = data.blogtitle ? data.blogtitle : data.podcasttitle ? data.podcasttitle : '';
     let authorName = data.authorName ? data.authorName : data.poddesc ? data.poddesc : '';
     let blogDate = data.blog_date ? data.blog_date : data.podcastdate ? data.podcastdate : '';
     let viewcount = data.hasOwnProperty("viewcount") && data.viewcount != '' ? '• ' + data.viewcount + ' Views' : '';
     let blogDesc = data.blog_desc ? data.blog_desc : '';
     let podcastaudio = data.podcastaudio ? data.podcastaudio : '';
-    let youtubeId = data.youtubeId ? 'https://www.youtube.com/embed/' + data.youtubeId : '';
+    let youtubeId =data.hasOwnProperty('youtubeId') ? 'https://www.youtube.com/embed/' + data.youtubeId : '';
 
+    let videostring = '';
+    if (youtubeId != null && youtubeId != undefined && youtubeId!='') {
+        videostring = '<div class="card_img-section card_video-section" data-video-link="' + youtubeId + '">';
+    } else { 
+        videostring = '<div class="card_img-section card_video-section">';
+    }
+    videostring+='<img src = "'+featuredImage+'" alt = "card-image" class="card-img">'
+    videostring += '</div>'
+    let hrefattr = '';
+    if (pageUrl!='') { 
+        hrefattr = 'href='+pageUrl;
+    }
+    
     if (isSearchValueIncluded && (featuredImage || pageUrl || title || authorName || blogDate || viewcount || blogDesc || podcastaudio)) {
         return `
-            <a class="card" ${pageUrl ? 'href="' + pageUrl + '"' : ''}>
-                <div class="card_img-section card_video-section" data-video-link="${youtubeId}">
-                    <img src="${featuredImage}" alt="card-image" class="card-img">
-                    <video width="411" controls class="card-video ${data.podcastaudio ? data.podcastaudio : 'dsp-none'}">
-                        <source src="${podcastaudio}" type="video/mp4">
-                    </video>
-                </div>
+            <a class="card" ${hrefattr}>
+                ${videostring}
                 <div class="card_content-section">
                     <span class="card_title">${title}</span>
                     <div class="card-details">
