@@ -72,11 +72,11 @@ function generateCardHTML(data, searchInputVal) {
     let viewcount = data.hasOwnProperty("viewcount") && data.viewcount != '' ? '• ' + data.viewcount + ' Views' : '';
     let blogDesc = data.blog_desc ? data.blog_desc : '';
     let podcastaudio = data.podcastaudio ? data.podcastaudio : '';
-    let youtubeId = data.youtubeId ? 'https://www.youtube.com/embed/'+data.youtubeId : '';
+    let youtubeId = data.youtubeId ? 'https://www.youtube.com/embed/' + data.youtubeId : '';
 
     if (isSearchValueIncluded && (featuredImage || pageUrl || title || authorName || blogDate || viewcount || blogDesc || podcastaudio)) {
         return `
-            <a class="card" href="${pageUrl}">
+            <a class="card" ${pageUrl ? 'href="' + pageUrl + '"' : ''}>
                 <div class="card_img-section card_video-section" data-video-link="${youtubeId}">
                     <img src="${featuredImage}" alt="card-image" class="card-img">
                     <video width="411" controls class="card-video ${data.podcastaudio ? data.podcastaudio : 'dsp-none'}">
