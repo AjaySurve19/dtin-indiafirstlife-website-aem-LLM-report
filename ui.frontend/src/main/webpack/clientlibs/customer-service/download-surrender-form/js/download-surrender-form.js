@@ -104,20 +104,20 @@ function closeOtpPopup() {
           }
       });
   }*/
-  document.querySelector(".thnku-popup .close-pop").addEventListener('click', function (event) {
+  document.querySelectorAll(".thnku-popup .close-pop").forEach(function(e){e.addEventListener('click', function (event) {
 
     //clearOtpPopup();
     otpPopup.style.display = 'none';
     document.body.style.overflow = 'auto';
     clearDownloadSurrenderForm();
-  })
-  document.querySelector(".download-surrender-form .thnku-popup .close-pop").addEventListener('click', function (event) {
+  })});
+  document.querySelectorAll(".download-surrender-form .thnku-popup .close-pop").forEach(function(e){e.addEventListener('click', function (event) {
 
     //clearOtpPopup();
     document.querySelector(".download-surrender-form .thnku-popup").style.display = 'none';
     document.body.style.overflow = 'auto';
     clearDownloadSurrenderForm();
-  })
+  })});
   document.querySelector(".surrender-otp-popup .otp-btn .cancel-btn").addEventListener('click', function (event) {
 
     clearOtpPopup();
