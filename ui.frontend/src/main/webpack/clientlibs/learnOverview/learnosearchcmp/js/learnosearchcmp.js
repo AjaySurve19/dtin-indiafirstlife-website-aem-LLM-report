@@ -50,7 +50,7 @@ $(document).ready(function () {
                 // console.log(res)
                 let dataDetails = res?.details;
 
-                getAllCardDetails(dataDetails, resultValue, identifier);
+                getAllCardDetails(dataDetails, resultValue, identifier, '');
             }).catch(function (error) {
                 console.error(error);
             });
@@ -82,7 +82,7 @@ $(document).ready(function () {
                     }
                 });
 
-                getAllCardDetails(dataDetails, inputValue, identifier);
+                getAllCardDetails(dataDetails, inputValue, identifier, '');
             }).catch(function (error) {
                 console.error(error);
             });
@@ -113,3 +113,36 @@ $(document).ready(function () {
     })
 
 })
+
+export function videopopupreinit() {
+    // Open the video popup
+    function openPopup(link) {
+        const videoPopupIframe = document.querySelector('#videoPopup iframe');
+        videoPopupIframe.setAttribute('src', link);
+        document.querySelector('#videoPopup').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Close the video popup 
+    function closePopup() {
+        const videoPopupIframe = document.querySelector('#videoPopup iframe');
+        videoPopupIframe.setAttribute('src', '');
+        document.getElementById('videoPopup').style.display = 'none';
+        document.body.style.overflow = 'visible';
+    }
+
+    // Close the video popup if the overlay is clicked
+    window.addEventListener('click', function (event) {
+        if (event.target === document.getElementById('videoPopup')) {
+            closePopup();
+        }
+    });
+
+    // Add onclick functionality for elements with the data-video-link attribute
+    document.querySelectorAll('[data-video-link]').forEach(function (element) {
+        element.onclick = function (e) {
+            var link = e.currentTarget.getAttribute('data-video-link');
+            openPopup(link);
+        };
+    });
+}

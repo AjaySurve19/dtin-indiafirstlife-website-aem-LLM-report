@@ -116,7 +116,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 	}
 
 	@Override
-	public Map<String, List<Object>> getListBlogDetails(String identifier, List<String> tagstype, String count, String basepagepath, boolean specificpath,String pagepath, boolean blogpage, List<String> pagetags,String blogpagepath, ResourceResolverFactory resourceResolverFactory) {
+	public Map<String, List<Object>> getListBlogDetails(String identifier, List<String> tagstype, String count, String basepagepath, boolean specificpath,String pagepath, boolean blogpage, List<String> pagetags,String blogpagepath,boolean catpage, ResourceResolverFactory resourceResolverFactory) {
 		Map<String, List<Object>> mainMap=new LinkedHashMap<>();
 		ResourceResolver resourceResolver=null;
 		Session session=null;
@@ -363,6 +363,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				if(Objects.nonNull(mainMap)){
 					if(mainMap.get("details").size()!=0 && !Objects.equals(count,"") && (objectList.size()  < Integer.parseInt(count))){
 						logger.info("Inside Main map");
+						if(catpage==false){
 						int difference=Integer.parseInt(count)-objectList.size();
 						for(int i=0;i < difference;i++){
 							if(otherpages.size()!=0 && otherpages !=null){
@@ -372,6 +373,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 						if(Objects.nonNull(objectList)){
 							logger.info("Final ObjectList"+objectList);
 							mainMap.put("details", objectList);
+						}
 						}
 					}
 				}
