@@ -51,8 +51,8 @@ sharelinks.forEach(function (element) {
         if (document.querySelector(".custom-blog-banner .banner-text")) {
             title = document.querySelector(".custom-blog-banner .banner-text").innerHTML;
         }
-        else if (document.querySelector(".podcast_details-leftContainer .podcast_titleDesc .podcast_title")) {
-            title = document.querySelector(".podcast_details-leftContainer .podcast_titleDesc .podcast_title").innerHTML;
+        else if (document.querySelector(".podcast_details-title .podcast-title__wrap .podcast_titleDesc .podcast_title")) {
+            title = document.querySelector(".podcast_details-title .podcast-title__wrap .podcast_titleDesc .podcast_title").innerHTML;
         } else if (document.querySelector(".accidental-death-benefit .accidental-tittle p")) {
             title = document.querySelector(".accidental-death-benefit .accidental-tittle p").innerHTML;
         } else if (document.querySelector(".treasure-content .treasure-title")) { 

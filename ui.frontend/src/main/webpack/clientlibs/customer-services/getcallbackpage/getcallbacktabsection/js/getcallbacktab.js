@@ -274,7 +274,7 @@ function bookTimeEvent() {
                 $('#air-datepicker-global-container').addClass('z-index-max');
                 if ($('#askopenpopup').length > 0) {
                     $('#askopenpopup').val(formatDate(new Date()));
-                  }
+                }
                 getCallBackButtons(event.target);
             }// Disable scrolling
         });
@@ -351,15 +351,16 @@ function newUserBookCallClick() {
             var bookCallData = event;
 
             var formValidation = isFormValid(form);
-
+            var formValidationflag=false;
             $('.book-slot input').each(function () {
                 if ($(this).hasClass('select')) {
-                  formValidation = true;
-                } else {
-                  formValidation = false;
-                }
-              })
+                    formValidationflag = true;
+                } 
+            })
 
+            if(formValidationflag===true){
+                formValidation=true
+            }
             if (formValidation) {
                 if (document.querySelector('.iflloader-section') != '' && document.querySelector('.iflloader-section') != null) {
                     document.querySelector('.iflloader-section').style.display = "block";
@@ -468,10 +469,23 @@ Array.from(cmpTabs).forEach(function (eleTab) {
                 //remove feedback dropdown
                 document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML = document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
             }
+
+            // Get all <li> elements inside the dropdown
+            var listItems = document.querySelectorAll('.get-back-tab .dropdown-content li');
+
+            // Remove "active" class from all <li> elements
+            listItems.forEach(function (li) {
+                li.classList.remove('active');
+            });
+
+            // Add "active" class to the first <li> element
+            listItems[0].classList.add('active');
             let apiError = document.querySelector('.getcallback-container .getcustomerdetails-error');
             if (apiError && apiError.style.display == 'block') {
                 apiError.style.display = 'none';
             }
+
+
 
             // Check if the next sibling exists before trying to remove the class
             var nextSibling = removeElement.nextElementSibling.nextElementSibling;

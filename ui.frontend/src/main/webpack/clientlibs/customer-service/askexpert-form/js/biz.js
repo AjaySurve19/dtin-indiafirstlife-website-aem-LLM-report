@@ -54,13 +54,14 @@ export function genertaeOnlinelead(clientData, identifer) {
                 "last_name": clientData.lastname,
                 "mobile":clientData.mobileno,
                 "email": "",
-                "lead_form": "Website Ask an expert lead",
+                "lead_form": "Web lead",
                 "Income": 0,
                 "DND": false,
                 "IsHNI": false,
                 "IsNRI": false,
                 "IsCustomerOnPortal": false,
-                "Newsletter": false
+                "Newsletter": false,
+                "comments":"Website Ask an Expert lead.Slot Booked for the date "+clientData.date+" and Time "+clientData.time
             }
         
     }
