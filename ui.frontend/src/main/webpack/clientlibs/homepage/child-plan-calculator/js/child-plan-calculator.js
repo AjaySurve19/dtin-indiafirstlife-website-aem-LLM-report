@@ -668,7 +668,18 @@ function dobCalenderInitialization() {
 
                             // Reinitialize datepicker with selected date
                             datePicker = airDatePickerFn(inputField);
-                            datePicker.selectDate(selectedDate);
+                            if (inputField.dataset.key == 'yoursValidation') {
+                                if (isOlderThan18(selectedDate)) {
+                                    datePicker.selectDate(selectedDate);
+                                    $(this).removeClass('error-active');
+                                    $(this).next('.error-txt').hide().text('');
+                                } else {
+                                    $(this).addClass('error-active');
+                                    $(this).next('.error-txt').show().text('DOB Should be 18 Above');
+                                }
+                            } else {
+                                datePicker.selectDate(selectedDate);
+                            }
                             datePicker.show();
                         }
                     } else if (/^\d{1,2}$/.test(inputValue)) { // Check if input is one or two digits
@@ -694,16 +705,6 @@ function dobCalenderInitialization() {
                     if (inputValue == '') {
                         $(inputField).removeClass('error-active');
                         $(inputField).next('.error-txt').removeClass('d-block');
-                    }
-
-                    if (inputField.dataset.key == 'yoursValidation') {
-                        if (isOlderThan18(inputValue)) {
-                            $(this).removeClass('error-active');
-                            $(this).next('.error-txt').hide().text('');
-                        } else {
-                            $(this).addClass('error-active');
-                            $(this).next('.error-txt').show().text('DOB Should be 18 Above');
-                        }
                     }
                 });
 
@@ -855,7 +856,7 @@ function airDatePickerFn(element) {
                 $('.cal-inp-child:visible').next().removeClass('d-block');
                 $('.cal-inp-child:visible').next().text('');
             },
-            minDate: eighteenYearsAgo
+            maxDate: eighteenYearsAgo
         });
     } else {
         var airDatepicker = new AirDatepicker(element, {
@@ -924,11 +925,21 @@ function formatDate(date) {
 }
 
 function isOlderThan18(inputDate) {
-    // Parse the input date in "dd/mm/yyyy" format
-    var parts = inputDate.split('/');
-    var day = parseInt(parts[0], 10);
-    var month = parseInt(parts[1], 10);
-    var year = parseInt(parts[2], 10);
+    // Check if the input date is already formatted as "dd/mm/yyyy"
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputDate)) {
+        // Parse the input date without formatting
+        var parts = inputDate.split('/');
+        var day = parseInt(parts[0], 10);
+        var month = parseInt(parts[1], 10);
+        var year = parseInt(parts[2], 10);
+    } else {
+        // Parse the input date in "dd/mm/yyyy" format
+        var parts = inputDate.split('/');
+        var day = parseInt(parts[0], 10);
+        var month = parseInt(parts[1], 10);
+        var year = parseInt(parts[2], 10);
+    }
+
     var inputDateObj = new Date(year, month - 1, day);
 
     // Calculate the date 18 years ago
@@ -938,3 +949,4 @@ function isOlderThan18(inputDate) {
     // Compare the input date with 18 years ago
     return inputDateObj <= eighteenYearsAgo;
 }
+
