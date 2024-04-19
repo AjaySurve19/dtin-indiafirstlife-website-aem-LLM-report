@@ -50,7 +50,7 @@ $(document).ready(function () {
                 // console.log(res)
                 let dataDetails = res?.details;
 
-                getAllCardDetails(dataDetails, resultValue, identifier);
+                getAllCardDetails(dataDetails, resultValue, identifier, '');
             }).catch(function (error) {
                 console.error(error);
             });
@@ -82,7 +82,7 @@ $(document).ready(function () {
                     }
                 });
 
-                getAllCardDetails(dataDetails, inputValue, identifier);
+                getAllCardDetails(dataDetails, inputValue, identifier, '');
             }).catch(function (error) {
                 console.error(error);
             });
