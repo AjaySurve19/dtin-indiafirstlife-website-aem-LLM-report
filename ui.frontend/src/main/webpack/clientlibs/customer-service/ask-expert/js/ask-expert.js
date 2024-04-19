@@ -352,9 +352,7 @@ function airDateInit() {
           $('.book-slot input').prop('disabled', false);
         }
       })
-      if($('.datecal-wrapper .error-txt').text()!=''){
-        $('.datecal-wrapper input').addClass("error-active")
-      }
+     
     }
     else {
       $('.book-slot input').addClass('expired-time');
@@ -386,6 +384,9 @@ function airDateInit() {
 
         // Update time slots based on the selected date
         updateTimeSlots(inputValue);
+        if($('.askexpert-open .datecal-wrapper .error-txt').text()!=''){
+          $('.askexpert-open .datecal-wrapper input').addClass("error-active")
+        }
       }
     } else if (/^\d{1,2}$/.test(inputValue)) { // Check if input is one or two digits
       if (parseInt(inputValue) > 31) return; // Prevent entering invalid day
