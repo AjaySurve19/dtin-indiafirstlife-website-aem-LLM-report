@@ -44,7 +44,7 @@ public class IFLSitemapGenerator extends ResourceTreeSitemapGenerator {
 			SitemapException {
 		try {
 			final Page page = resource.adaptTo(Page.class);
-			final String location = this.externalizer.externalize(resource) + ".html";
+			final String location = this.externalizer.externalize(resource);
 			final Url url;
 			url = sitemap.addUrl(location);
 			final Calendar lastmod = Optional.ofNullable(page.getLastModified())
