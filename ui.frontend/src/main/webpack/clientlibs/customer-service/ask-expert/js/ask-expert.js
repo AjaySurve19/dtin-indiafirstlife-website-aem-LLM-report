@@ -53,7 +53,7 @@ function bookTimePopupEvent() {
         }
       }
     });
-  } 
+  }
 
   if (closeBtn.length > 0) {
     closeBtn.forEach(div => {
@@ -82,7 +82,10 @@ if (document.querySelector('.ask-expert .call-back') != null) {
     var formvaldation = isFormValid(form);
     const thankYouPopup = document.querySelector('.popup-thankyou');
     event.preventDefault();
-
+    if($('.datecal-wrapper .error-txt').text()!=''){
+      $('.datecal-wrapper input').addClass("error-active");
+      formvaldation=false;
+    }
     if (formvaldation) {
       if (document.querySelector('.iflloader-section') != '' && document.querySelector('.iflloader-section') != null) {
         document.querySelector('.iflloader-section').style.display = "block";
@@ -323,24 +326,42 @@ function airDateInit() {
   // Function to update time slots based on date input
   function updateTimeSlots(inputValue) {
     if (inputValue != "") {
+      let dateParts = inputValue.split('/');
+      let formattedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
+      var currenttimestamp = new Date();
+      currenttimestamp.setHours(0, 0, 0, 0);
       $('.book-slot input').each(function () {
         let bookTime = $(this).attr('placeholder');
+        if (formattedDate < currenttimestamp) {
+          if (addClassToTimeSlots(bookTime, formattedDate.toDateString())) {
+            // console.log(`${bookTime} has expired.`);
+            $(this).addClass('expired-time');
+            $(this).removeClass('select');
+            $(this).prop('disabled', true);
+            $('.datecal-wrapper .error-txt').html('select proper date');
+          } else {
+            // console.log(`${bookTime} is within the current hour.`);
+            $(this).removeClass('expired-time');
+            $(this).prop('disabled', false);
+            // jQuery code to set inner HTML of error-txt class
 
-        if (addClassToTimeSlots(bookTime, inputValue)) {
-          // console.log(`${bookTime} has expired.`);
-          $(this).addClass('expired-time');
-          $(this).removeClass('select');
-          $(this).prop('disabled', true);
+
+          }
         } else {
-          // console.log(`${bookTime} is within the current hour.`);
-          $(this).removeClass('expired-time');
-          $(this).prop('disabled', false);
+          $('.book-slot input').removeClass('expired-time');
+          $('.book-slot input').prop('disabled', false);
         }
-      });
+      })
+      if($('.datecal-wrapper .error-txt').text()!=''){
+        $('.datecal-wrapper input').addClass("error-active")
+      }
     }
     else {
       $('.book-slot input').addClass('expired-time');
       $('.book-slot input').prop('disabled', true);
+      if($('.datecal-wrapper .error-txt').text()!=''){
+        $('.datecal-wrapper input').addClass("error-active")
+      }
     }
   }
 
@@ -409,7 +430,7 @@ function airDateInit() {
     datePicker.hide();
   });
 
-  inputField.addEventListener('keydown', function (event) {
+  inputField.addEventListener('keydown,keypress', function (event) {
     // Allow only digits and certain special keys (e.g., arrow keys, backspace, delete)
     if (!/^\d$/.test(event.key) && !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Backspace', 'Delete', 'Tab'].includes(event.key)) {
       event.preventDefault();
@@ -471,17 +492,20 @@ function airDatePickerFn(element) {
       monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
       dateFormat: 'dd/MM/yyyy',
     },
+    minDate: currentDate, // Set minimum date to current date
     onSelect: function (formattedDate) {
       var currenttimestamp = new Date();
       currenttimestamp.setHours(0, 0, 0, 0);
       $('.book-slot input').each(function () {
         let bookTime = $(this).attr('placeholder');
-        if (formattedDate.date.toDateString() == currenttimestamp.toDateString()) {
+        if (formattedDate.date < currenttimestamp) {
           if (addClassToTimeSlots(bookTime, formattedDate.date.toDateString())) {
             // console.log(`${bookTime} has expired.`);
             $(this).addClass('expired-time');
             $(this).removeClass('select');
             $(this).prop('disabled', true);
+          $('.datecal-wrapper .error-txt').html('select proper date');
+
           } else {
             // console.log(`${bookTime} is within the current hour.`);
             $(this).removeClass('expired-time');
@@ -553,4 +577,3 @@ document.addEventListener('DOMContentLoaded', function () {
   crossIconFunctionalityEvents();
 });
 
- 
