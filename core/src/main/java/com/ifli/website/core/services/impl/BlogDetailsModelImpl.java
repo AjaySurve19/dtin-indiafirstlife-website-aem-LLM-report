@@ -155,7 +155,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				logger.info(" Inside Get all getListBlogDetails Page Tags{}");
 				if (Objects.nonNull(pagetags)){
 
-					if(!pagetags.isEmpty() && pagetags.size() > 0){
+					if(!pagetags.isEmpty() && pagetags.size() > 0 && !pagetags.get(0).isEmpty()){
 						logger.info(" Inside Get all getListBlogDetails Page Tags{}");
 						stringBuffer.append("and (");
 						for (int i=0;i<pagetags.size();i++) {
@@ -166,7 +166,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				}
 				logger.info(" Inside Get all getListBlogDetails Page Tags{}");
 				if (Objects.nonNull(tagstype)){
-					if(!tagstype.isEmpty() && tagstype.size() > 0 && !tagstype.get(0).equals(tagstype.isEmpty())){
+					if(!tagstype.isEmpty() && tagstype.size() > 0 && !tagstype.get(0).isEmpty()){
 						stringBuffer.append("and (");
 						for (int i=0;i<tagstype.size();i++) {
 							stringBuffer.append("s.[cat_type]='" + tagstype.get(i)+ "'");
