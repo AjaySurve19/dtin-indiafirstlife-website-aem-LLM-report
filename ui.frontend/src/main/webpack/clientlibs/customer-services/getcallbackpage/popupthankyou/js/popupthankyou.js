@@ -38,6 +38,9 @@ function resetFormAndSelectFirstGender() {
         }
         firstGenderOption.classList.add('selected');
     }
+
+    // Reset cross icons
+    $('#myForm .right-icon-place').hide();
 }
 
 const closeThankYouBtn = document.querySelector('.cross-img-wrapper #close-thank-you');
