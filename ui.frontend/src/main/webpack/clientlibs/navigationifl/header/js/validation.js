@@ -644,11 +644,11 @@ function onlynumeric(event) {
     var fvc = _obj.fvc;
 
     // Remove non-numeric characters from the input value 
-    var numericValue = currentValue.replaceAll(/[^0-9]/g, '');
+    var numericValue = currentValue.replaceAll(/[^0-9,]/g, '');
     event.currentTarget.value = numericValue;
 
     // Define the pattern to match only numeric characters
-    var pattern = /^[0-9]+$/;
+    var pattern = /^[0-9,]+$/;
 
     if (currentValue !== "" && currentValue !== undefined) {
         // Check if the input value matches the numeric pattern
