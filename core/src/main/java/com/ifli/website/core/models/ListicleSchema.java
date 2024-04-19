@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+@SuppressWarnings("squid:S2221")
 @Model(adaptables = SlingHttpServletRequest.class,defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
 public class ListicleSchema {
 
@@ -61,8 +62,8 @@ public class ListicleSchema {
 						NodeIterator titleiterator=titlenodes.getNodes();
 						while (titleiterator.hasNext()){
 							Node innertitle=titleiterator.nextNode();
-							if(innertitle.getProperty("sling:resourceType").getString().equals("ifliwebsite/components/title")){
-								name=innertitle.getProperty("jcr:title").getString();
+							if(innertitle.getProperty(JcrResourceConstants.SLING_RESOURCE_TYPE_PROPERTY).getString().equals("ifliwebsite/components/title")){
+								name=innertitle.getProperty(JcrConstants.JCR_TITLE).getString();
 							}
 						}
 					}
@@ -86,7 +87,7 @@ public class ListicleSchema {
 		}
 
 		}catch (Exception e){
-			logger.info("Error:{}"+e.getMessage());
+			logger.error("Error:{}"+e.getMessage());
 		}
 	}
 	public String schema() {

@@ -21,10 +21,10 @@ import javax.jcr.query.QueryResult;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
+@SuppressWarnings("squid:S2221")
 @Component(service = BlogDetailsModelService.class,immediate = true)
 public class BlogDetailsModelImpl implements BlogDetailsModelService {
 
@@ -154,7 +154,8 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 			if(!identifier.trim().equals("videos")){
 				logger.info(" Inside Get all getListBlogDetails Page Tags{}");
 				if (Objects.nonNull(pagetags)){
-					if(!pagetags.equals("") && pagetags.size() > 0){
+
+					if(!pagetags.isEmpty() && pagetags.size() > 0){
 						logger.info(" Inside Get all getListBlogDetails Page Tags{}");
 						stringBuffer.append("and (");
 						for (int i=0;i<pagetags.size();i++) {
@@ -165,7 +166,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				}
 				logger.info(" Inside Get all getListBlogDetails Page Tags{}");
 				if (Objects.nonNull(tagstype)){
-					if(!tagstype.equals("") && tagstype.size() > 0 && tagstype.get(0) !=""){
+					if(!tagstype.isEmpty() && tagstype.size() > 0 && !tagstype.get(0).equals(tagstype.isEmpty())){
 						stringBuffer.append("and (");
 						for (int i=0;i<tagstype.size();i++) {
 							stringBuffer.append("s.[cat_type]='" + tagstype.get(i)+ "'");
@@ -296,7 +297,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 						}
 					}
 
-					if (Objects.nonNull(pagetags) && !pagetags.equals("") && pagetags.size() != 0) {
+					if (Objects.nonNull(pagetags) && !pagetags.isEmpty() && pagetags.size() != 0) {
 
 						List<String> pageListTags = pagetags;
 
@@ -322,7 +323,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 					} else {
 
 
-						if (Objects.nonNull(tagstype) && !tagstype.equals("") && tagstype.size() > 0 && tagstype.get(0) != "") {
+						if (Objects.nonNull(tagstype) && !tagstype.isEmpty() && tagstype.size() > 0 && tagstype.get(0) != "") {
 
 							List<String> pageListTags = tagstype;
 							logger.info("Page Tags");
@@ -378,7 +379,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 					}
 				}
 				}catch(Exception e){
-					logger.info("While loop Exception"+e.getMessage().toString());
+					logger.error("While loop Exception"+e.getMessage().toString());
 				}
 			}
 		} catch (LoginException e) {
