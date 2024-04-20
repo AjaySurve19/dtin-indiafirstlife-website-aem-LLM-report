@@ -5,30 +5,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", function (event) {
-      if(event.target.getAttribute('href').startsWith("#")){
+      if (event.target.getAttribute("href").startsWith("#")) {
         event.preventDefault(); // Prevent the default behavior of anchor tag
         event.stopImmediatePropagation();
-      // Remove active class from all tabs
-      $(".learno-tabs a").removeClass("active");
-      // Add active class to the clicked tab
-      $(this).addClass("active");
-      clicked = true;
-      // Remove scroll event listener temporarily
-      window.removeEventListener("scroll", switchTabOnScroll);
-    //   var menuTab = document.querySelector(".main-tab");
-    //   menuTab.scrollLeft = tab.offsetLeft - (menuTab.offsetWidth - tab.offsetWidth) / 2;
-      $("html, body").animate(
-        {
-          scrollTop: $($.attr(this, "href")).offset().top - 200,
-        },
-        800,
-        function () {
-          // Reset clicked flag to false after animation is complete
-          clicked = false;
-          // Reattach scroll event listener
-          window.addEventListener("scroll", switchTabOnScroll);
-        }
-      );}
+        // Remove active class from all tabs
+        $(".learno-tabs a").removeClass("active");
+        // Add active class to the clicked tab
+        $(this).addClass("active");
+        clicked = true;
+        // Remove scroll event listener temporarily
+        window.removeEventListener("scroll", switchTabOnScroll);
+        //   var menuTab = document.querySelector(".main-tab");
+        //   menuTab.scrollLeft = tab.offsetLeft - (menuTab.offsetWidth - tab.offsetWidth) / 2;
+        $("html, body").animate(
+          {
+            scrollTop: $($.attr(this, "href")).offset().top - 200,
+          },
+          800,
+          function () {
+            // Reset clicked flag to false after animation is complete
+            clicked = false;
+            // Reattach scroll event listener
+            window.addEventListener("scroll", switchTabOnScroll);
+          }
+        );
+      }
     });
   });
 
@@ -49,7 +50,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   window.addEventListener("scroll", switchTabOnScroll);
-  
 });
 
 function switchTabOnScroll() {
@@ -57,37 +57,45 @@ function switchTabOnScroll() {
   const scrollPosition = window.scrollY;
   tabs.forEach((tab) => {
     const targetSectionId = tab.getAttribute("href");
-    if(targetSectionId.startsWith("#")){
-    const targetSection = document.querySelector(targetSectionId);
+    if (targetSectionId.startsWith("#")) {
+      const targetSection = document.querySelector(targetSectionId);
 
-    if (targetSection) {
-      const sectionTop = targetSection.offsetTop - 200; // Adjusted for better accuracy
-      const sectionHeight = targetSection.clientHeight;
+      if (targetSection) {
+        const sectionTop = targetSection.offsetTop - 200; // Adjusted for better accuracy
+        const sectionHeight = targetSection.clientHeight;
 
-      if (
-        scrollPosition >= sectionTop &&
-        scrollPosition < sectionTop + sectionHeight
-      ) {
-        // Remove active class from all tabs
-        // Add active class to the current tab
-        tabs.forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-    //     var menuTab = document.querySelector(".main-tab");
-    //   menuTab.scrollLeft = tab.offsetLeft - (menuTab.offsetWidth - tab.offsetWidth) / 2;
+        if (
+          scrollPosition >= sectionTop &&
+          scrollPosition < sectionTop + sectionHeight
+        ) {
+          // Remove active class from all tabs
+          // Add active class to the current tab
+          tabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+            //   var menuTab = document.querySelector(".main-tab");
+            // menuTab.scrollLeft = tab.offsetLeft - (menuTab.offsetWidth - tab.offsetWidth) / 2;
+        }
       }
-    }}
+    }
   });
 }
 
-window.addEventListener('load', function () {
-    var tabsContainer = document.querySelector('.tab-main');
-    var activeTab = document.querySelector('.learno-tabs.active');
 
-    // Scroll the active tab into view
-    if (activeTab) {
-        var containerWidth = tabsContainer.offsetWidth;
-        var tabWidth = activeTab.offsetWidth;
-        var scrollLeft = activeTab.offsetLeft - (containerWidth - tabWidth) / 2;
-        tabsContainer.scrollLeft = scrollLeft;
-    }
+
+
+window.addEventListener('load', function () {
+    var tabs = document.querySelectorAll('.learno-tabs');
+    var tabMenu = document.querySelector('.tabMenu');
+
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            tabs.forEach(function (t) {
+                t.classList.remove('activeTab');
+            });
+            tab.classList.add('activeTab');
+            tabMenu.scrollLeft = tab.offsetLeft - (tabMenu.offsetWidth - tab.offsetWidth) / 2;
+        });
+    });
 });
+
+
