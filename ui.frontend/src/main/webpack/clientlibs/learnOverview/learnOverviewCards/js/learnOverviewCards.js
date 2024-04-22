@@ -2,12 +2,12 @@ import { callGetSearchApiCallBlogs } from "../../learnosearchcmp/js/api";
 import { getAllCardDetails } from "../../learnosearchcmp/js/biz";
 
 document.addEventListener('DOMContentLoaded', function () {
-    $('.learnOverview__cards_section').each(function () {
-        var self = $('.others_section-load_more.viewMore');
-        let wrapperId = $(`#${$(this).attr('id')}`);
-        let visibleCount = parseInt(wrapperId.data('count'));
-        showMoreCard(self, visibleCount);
-    });
+    // $('.learnOverview__cards_section').each(function () {
+    //     var self = $('.others_section-load_more.viewMore');
+    //     let wrapperId = $(`#${$(this).attr('id')}`);
+    //     let visibleCount = parseInt(wrapperId.data('count'));
+    //     showMoreCard(self, visibleCount);
+    // });
     viewMore();
 
     $('[data-video-link]').each(function () {
