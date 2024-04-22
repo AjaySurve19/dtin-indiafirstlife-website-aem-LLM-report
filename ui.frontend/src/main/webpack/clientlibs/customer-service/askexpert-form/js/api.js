@@ -11,6 +11,8 @@ export function callTokenizationCreateCaseApi(clientData, identifer) {
             return crmLeadCreation(access_token, clientData, identifer).then(function (resp) {
 
                 var resp=resp.responseJson;
+                const askExpertPopup = document.querySelector('.askexpert-open');
+                askExpertPopup.removeAttribute("data-header-cta")
                 if(resp.hasOwnProperty("error")){
                     const thankYouPopup = document.querySelector('.popup-thankyou');
                     thankYouPopup.style.display = 'block';
@@ -76,11 +78,11 @@ function crmLeadCreation(access_token, clientData, identifer) {
 
         callPostAPI(apiUrl, requestJson)
             .then(function (resp) {
-                if(  document.querySelector('.iflloader-section')!="")
-                {
-                    document.querySelector('.iflloader-section').style.display="none";
+                // if(  document.querySelector('.iflloader-section')!="")
+                // {
+                //     document.querySelector('.iflloader-section').style.display="none";
         
-                }
+                // }
                 resolve(resp)
             })
             .catch(function (err) {
