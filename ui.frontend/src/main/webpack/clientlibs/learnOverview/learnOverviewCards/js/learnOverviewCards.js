@@ -32,7 +32,7 @@ function viewMore() {
                 callGetSearchApiCallBlogs(wrapperId).then(function (res) {
                     let dataDetails = res?.details;
 
-                    getAllCardDetails(dataDetails, '', identifier);
+                    getAllCardDetails(dataDetails, '', identifier, visibleCount);
                     showMoreCard(self, visibleCount);
 
                 }).catch(function (error) {
@@ -59,5 +59,7 @@ function showMoreCard(self, visibleCount) {
     // Hide the Load More button if no hidden elements left
     if (self.prev().children('.dsp-none').length === 0) {
         self.addClass('dsp-none').removeClass('dsp-block'); // Add dsp-none class to the Load More button
+    } else {
+        self.addClass('dsp-block').removeClass('dsp-none'); // Add dsp-none class to the Load More button
     }
 }

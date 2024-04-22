@@ -144,6 +144,9 @@ function callCreateCaseApi(access_token , bookCallData) {
             }
         } else {
             if (resp.responseJson.error) {
+                if(document.querySelector("#askopenpopup").style.display=='block'){
+                    document.querySelector("#askopenpopup").style.display="none";
+                }
                 apiError.textContent = resp.responseJson.error;
                 apiError.style.display = 'block';
             } else {

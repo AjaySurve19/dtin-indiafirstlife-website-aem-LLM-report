@@ -449,6 +449,11 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="Your name input placeholder"
                                                 name="./yrplace"/>
+                                            <extraValidation
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Enter Data Key for unquieness"
+                                                name="./extraValidation"/>
                                         </items>
                                     </column>
                                 </items>

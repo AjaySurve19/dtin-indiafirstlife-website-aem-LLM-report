@@ -123,7 +123,6 @@ function selectedCity() {
 
 /**State Dropdown click */
 export function dropdownclick(event, citiesByState) {
-  // if(event.target.hasAttribute("data-value")){
   const citiesDropdown = document.querySelector(".input-dropdown .dropdown_container .dropdown_wrap #Cities");
 
   const selectedState = event.target.getAttribute("data-value").toLowerCase();
@@ -133,22 +132,39 @@ export function dropdownclick(event, citiesByState) {
 
   if (selectedState !== "select") {
     const cities = citiesByState[selectedState];
-    cities.forEach(city => {
+    const uniqueCities = [...new Set(cities)]; // Get unique cities
+    uniqueCities.forEach(city => {
       const li = document.createElement("li");
       li.value = city;
       li.textContent = city;
       li.setAttribute("data-value", city);
       citiesDropdown.appendChild(li);
     });
+
     branchLocatorAnalyticsDropdown(event.currentTarget);
   }
+
   citiesDropdown.addEventListener("click", function (ele) {
     selectedCity();
     branchLocatorAnalyticsDropdown(ele.currentTarget);
     branchLocatorAnalytics(ele);
   });
+
+  // Filter out duplicates
+  const allCityElements = citiesDropdown.querySelectorAll("li");
+  const cityNames = new Set();
+  allCityElements.forEach(li => {
+    const cityName = li.textContent.trim();
+    if (cityNames.has(cityName)) {
+      li.style.display = "none"; // Hide duplicate city names
+    } else {
+      cityNames.add(cityName);
+    }
+  });
+
   filterCard(selectedState, '');
 }
+
 
 // }
 

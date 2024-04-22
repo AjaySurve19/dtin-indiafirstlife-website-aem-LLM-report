@@ -107,11 +107,11 @@ function timesslotbtnevent() {
             var form = $(event.target).closest('.askexpert-formsection');
             var formValidation = isFormValid(form);
             if (formValidation) {
-                
+               
                 if (getComputedStyle(askExpertPopup).display === 'none') {
                     askExpertPopup.style.display = 'block'; // Show askExpertPopup
                     askExpertFormbg.style.display = 'none'; // Hide askExpertFormbg
-
+                    askExpertPopup.setAttribute("data-header-cta","yes")
                 } else {
                     askExpertPopup.style.display = 'none'; // Hide askExpertPopup
                     askExpertFormbg.style.display = 'flex'; // Show askExpertFormbg
@@ -169,8 +169,9 @@ function bookNowButtonClickEvent() {
     const booknowbtn = document.querySelector('#book-now-btn')
     if (booknowbtn) {
         booknowbtn.addEventListener('click', function (e) {
-
-        e.preventDefault();
+            const askExpertPopup = document.querySelector('.askexpert-open');
+            if(askExpertPopup.hasAttribute("data-header-cta")){
+             e.preventDefault();
 
             var namevalue = document.querySelector("#nameinput").value;
             var nameParts = namevalue.split(' ');
@@ -194,8 +195,9 @@ function bookNowButtonClickEvent() {
             }
 
             let identifer = 'timeSlot';
-
+            askExpertPopup.removeAttribute("data-header-cta")
             callTokenizationCreateCaseApi(clientData, identifer);
+        }
         });
 
     }

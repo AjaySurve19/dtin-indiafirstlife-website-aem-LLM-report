@@ -56,7 +56,7 @@ export function getCallBackButtons(e){
 //Book A Call Button Analytics Start
 
 export function bookaCallButton(e){
-    var date = e.closest(".ask-popup").querySelector("form .pick-date #caldate").value;
+    var date = e.closest(".ask-popup").querySelector("form .pick-date #caldate-timeSlot").value;
     var timeSlot = e.closest('form.validForm').querySelector(".book-slot .select").placeholder;
     var applicationId = "";
     var productId='';
