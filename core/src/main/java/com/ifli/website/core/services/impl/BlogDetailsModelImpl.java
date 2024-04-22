@@ -323,7 +323,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 					} else {
 
 
-						if (Objects.nonNull(tagstype) && !tagstype.isEmpty() && tagstype.size() > 0 && tagstype.get(0) != "") {
+						if (Objects.nonNull(tagstype) && !tagstype.isEmpty() && tagstype.size() > 0 && !tagstype.get(0).isEmpty()) {
 
 							List<String> pageListTags = tagstype;
 							logger.info("Page Tags");
