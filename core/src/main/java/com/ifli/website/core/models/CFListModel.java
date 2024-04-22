@@ -38,7 +38,7 @@ public class CFListModel {
 				}
 				return contentFragmentReaderService.getFragmentDataList(resource,new ArrayList<>(), 1);
 			} catch (LoginException e) {
-				logger.info(e.getMessage());
+				logger.error("LoginException",e.getMessage());
 				return null;
 			}
 		}

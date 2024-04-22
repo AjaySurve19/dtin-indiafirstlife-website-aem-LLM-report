@@ -4,8 +4,8 @@ import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.ifli.website.core.constants.IFLConstants;
 import com.ifli.website.core.models.services.PodcastDetailsModelService;
-import com.ifli.website.core.services.FetchAssetService;
 import com.ifli.website.core.services.ResourceHelper;
 import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.SlingHttpServletResponse;
@@ -32,17 +32,17 @@ import java.util.Objects;
 @Component(service = Servlet.class, property ={
 		Constants.SERVICE_DESCRIPTION + "=Podcast Details Servlet",
 		"sling.servlet.methods=" + HttpConstants.METHOD_GET,
-		"sling.servlet.resourceTypes=/apps/podcast/api",
+		"sling.servlet.resourceTypes="+ IFLConstants.podcast_Node,
 		"sling.servlet.extensions="+"json"})
 public class PodcastApi extends SlingAllMethodsServlet {
 	@Reference
-	PodcastDetailsModelService podcastDetailsModelService;
+	transient PodcastDetailsModelService podcastDetailsModelService;
 
 	@Reference
-	ResourceResolverFactory resourceResolverFactory;
+	transient ResourceResolverFactory resourceResolverFactory;
 	@Reference
-	ResourceHelper resourceHelper;
-	private Logger logger = LoggerFactory.getLogger(this.getClass());
+	transient ResourceHelper resourceHelper;
+	transient Logger logger = LoggerFactory.getLogger(this.getClass());
 	@Override
 	protected void doGet(SlingHttpServletRequest request, SlingHttpServletResponse response) throws ServletException, IOException {
 		response.setContentType("application/json");
@@ -52,8 +52,7 @@ public class PodcastApi extends SlingAllMethodsServlet {
 			String count = request.getParameter("count");
 			String identifier=request.getParameter("identifier");
 			String currentpage=request.getParameter("currentPage");
-			Map<String, List<Object>> podcastDetails= new HashMap<>();
-			podcastDetails=podcastDetailsModelService.getPodcastDetails(resourceResolverFactory,count,identifier,page,currentpage);
+			Map<String, List<Object>> podcastDetails= podcastDetailsModelService.getPodcastDetails(resourceResolverFactory,count,identifier,page,currentpage);
 			if(Objects.isNull(page)) {
 				JsonObject responseObj = new JsonObject();
 				responseObj.addProperty("message","Please provide path in query parameter");
@@ -83,7 +82,11 @@ public class PodcastApi extends SlingAllMethodsServlet {
 		} catch (LoginException e) {
 			response.getWriter().println(e.getMessage());
 		}  catch (IOException e) {
-			throw new RuntimeException(e);
+			response.getWriter().println(e.getMessage());
+		}finally {
+			if(resourceResolver != null) {
+				resourceResolver.close();
+			}
 		}
 	}
 }

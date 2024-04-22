@@ -6,6 +6,7 @@ import com.ifli.website.core.models.services.InsuranceKiKitabIndexModelService;
 import com.ifli.website.core.models.services.PodcastDetailsModelService;
 import com.ifli.website.core.services.ResourceHelper;
 import org.apache.sling.api.resource.*;
+import org.apache.sling.jcr.resource.api.JcrResourceConstants;
 import org.osgi.service.component.annotations.Component;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -63,11 +64,18 @@ public class InsuranceKiKitabIndexImpl implements InsuranceKiKitabIndexModelServ
 			mainMap.putAll(groupItems(objectList));
 		}
 		catch (LoginException e) {
-			throw new RuntimeException(e);
+			LOGGER.error("Login Exception"+e.getMessage());
 		} catch (InvalidQueryException e) {
-			throw new RuntimeException(e);
+			LOGGER.error("InvalidQueryException Exception"+e.getMessage());
 		} catch (RepositoryException e) {
-			throw new RuntimeException(e);
+			LOGGER.error("RepositoryException Exception"+e.getMessage());
+		}finally {
+			if (resourceResolver != null) {
+				resourceResolver.close();
+			}
+			if (session != null && session.isLive()) {
+				session.logout();
+			}
 		}
 		return mainMap;
 	}
@@ -147,11 +155,18 @@ public class InsuranceKiKitabIndexImpl implements InsuranceKiKitabIndexModelServ
 			mainMap.putAll(groupItems(pageList));
 		}
 		catch (LoginException e) {
-			throw new RuntimeException(e);
+			LOGGER.error("Login Exception"+e.getMessage());
 		} catch (InvalidQueryException e) {
-			throw new RuntimeException(e);
+			LOGGER.error("InvalidQueryException Exception"+e.getMessage());
 		} catch (RepositoryException e) {
-			throw new RuntimeException(e);
+			LOGGER.error("RepositoryException"+e.getMessage());
+		}finally {
+			if (resourceResolver != null) {
+				resourceResolver.close();
+			}
+			if (session != null && session.isLive()) {
+				session.logout();
+			}
 		}
 		return mainMap;
 	}
@@ -211,27 +226,38 @@ public class InsuranceKiKitabIndexImpl implements InsuranceKiKitabIndexModelServ
 				NodeIterator nodeIterator1 = queryResult.getNodes();
 				nextNode = nodeIterator1.nextNode();
 			}
-			if (!prevNode.getPath().toString().equals(searchpath+"/"+ JcrConstants.JCR_CONTENT)){
-				Map<String, String> prevtitle = new HashMap<>();
-				String title=recursivelySearchNodes(prevNode, "ifliwebsite/components/accidental-death-benefit/accidental-death-benefit");
-				prevtitle.put("title",title);
-				prevtitle.put("url",prevNode.getParent().getPath());
-				newobjectList.add(prevtitle);
+			if (Objects.nonNull(prevNode)){
+				if (!prevNode.getPath().toString().equals(searchpath+"/"+ JcrConstants.JCR_CONTENT)){
+					Map<String, String> prevtitle = new HashMap<>();
+					String title=recursivelySearchNodes(prevNode, "ifliwebsite/components/accidental-death-benefit/accidental-death-benefit");
+					prevtitle.put("title",title);
+					prevtitle.put("url",prevNode.getParent().getPath());
+					newobjectList.add(prevtitle);
+				}
 			}
-			if (!nextNode.getPath().toString().equals(searchpath+"/"+ JcrConstants.JCR_CONTENT)){
-				Map<String, String> nexttile = new HashMap<>();
-				String ntitle=recursivelySearchNodes(nextNode, "ifliwebsite/components/accidental-death-benefit/accidental-death-benefit");
-				nexttile.put("title",ntitle);
-				nexttile.put("url",nextNode.getParent().getPath());
-				newobjectList.add(nexttile);
+			if (Objects.nonNull(nextNode)){
+				if (!nextNode.getPath().toString().equals(searchpath+"/"+ JcrConstants.JCR_CONTENT)){
+					Map<String, String> nexttile = new HashMap<>();
+					String ntitle=recursivelySearchNodes(nextNode, "ifliwebsite/components/accidental-death-benefit/accidental-death-benefit");
+					nexttile.put("title",ntitle);
+					nexttile.put("url",nextNode.getParent().getPath());
+					newobjectList.add(nexttile);
+				}
 			}
 			//objectList.add(newobjectList);
 		} catch (LoginException e) {
-			throw new RuntimeException(e);
+			LOGGER.error("LoginException"+e.getMessage());
 		} catch (InvalidQueryException e) {
-			throw new RuntimeException(e);
+			LOGGER.error("InvalidQueryException"+e.getMessage());
 		} catch (RepositoryException e) {
-			throw new RuntimeException(e);
+			LOGGER.error("RepositoryException"+e.getMessage());
+		}finally {
+			if (resourceResolver != null) {
+				resourceResolver.close();
+			}
+			if (session != null && session.isLive()) {
+				session.logout();
+			}
 		}
 		return newobjectList;
 	}
@@ -243,8 +269,8 @@ public class InsuranceKiKitabIndexImpl implements InsuranceKiKitabIndexModelServ
 		// Recursively search child nodes
 		while (nodeIterator.hasNext()) {
 			parentNode = nodeIterator.nextNode();
-			if (parentNode.hasProperty("sling:resourceType") &&
-					parentNode.getProperty("sling:resourceType").getString().equals("ifliwebsite/components/accidental-death-benefit/accidental-death-benefit")) {
+			if (parentNode.hasProperty(JcrResourceConstants.SLING_RESOURCE_TYPE_PROPERTY) &&
+					parentNode.getProperty(JcrResourceConstants.SLING_RESOURCE_TYPE_PROPERTY).getString().equals("ifliwebsite/components/accidental-death-benefit/accidental-death-benefit")) {
 
 				title = parentNode.getNode("heading").getProperty("text").getString();
 				break;
