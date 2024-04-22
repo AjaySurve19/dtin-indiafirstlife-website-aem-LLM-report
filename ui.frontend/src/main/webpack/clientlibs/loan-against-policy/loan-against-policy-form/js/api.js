@@ -143,9 +143,10 @@ export function websiteotp() {
 export function omnidocs(access_token) {
 
     let details = userdata;
+    
     var requestobj = {
         "policyNumber": details.getPolicySummaryResponse[0].policyNumber,
-        "date": details.clientDetailsResponse[0].dateOfBirth,
+        "date": formatteddate(),
         "username": details.clientDetailsResponse[0].firstName + details.clientDetailsResponse[0].lastName,
         "mobileNumber": details.clientDetailsResponse[0].mobileNumber,
         "emailID": details.clientDetailsResponse[0].emailID,
@@ -208,7 +209,7 @@ function callCreateCaseApi(access_token) {
 
     var requestData = {
         "source": "Website",
-        "channel": "Website",
+        "channel": "Persistency Campaign",
         "comments": "Loan against Policy",
         "email": userdata.clientDetailsResponse[0].emailID,
         "mobile": userdata.clientDetailsResponse[0].mobileNumber,
@@ -337,4 +338,21 @@ function callOtpTokenApi() {
 
         xhr.send(data);
     });
+}
+
+function formatteddate(){
+    var currentDate = new Date();
+
+// Extract day, month, and year
+    var day = currentDate.getDate();
+    var month = currentDate.getMonth() + 1; // Month starts from 0, so add 1
+    var year = currentDate.getFullYear();
+
+    // Format day and month to have leading zeros if needed
+    day = (day < 10) ? '0' + day : day;
+    month = (month < 10) ? '0' + month : month;
+
+    // Create formatted date string
+    var formattedDate = day + '/' + month + '/' + year;
+    return formattedDate;
 }
