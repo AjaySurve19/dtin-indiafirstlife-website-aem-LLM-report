@@ -8,17 +8,30 @@ export function callTokenizationCreateCaseApi(clientData, identifer) {
     xhr.addEventListener("readystatechange", function () {
         if (this.readyState === 4) {
             var access_token = JSON.parse(this.responseText).access_token;
-            crmLeadCreation(access_token, clientData, identifer).then(function () {
+            return crmLeadCreation(access_token, clientData, identifer).then(function (resp) {
 
-                const thankYouPopup = document.querySelector('.popup-thankyou');
-                thankYouPopup.style.display = 'block';
+                var resp=resp.responseJson;
+                const askExpertPopup = document.querySelector('.askexpert-open');
+                askExpertPopup.removeAttribute("data-header-cta")
+                if(resp.hasOwnProperty("error")){
+                    const thankYouPopup = document.querySelector('.popup-thankyou');
+                    thankYouPopup.style.display = 'block';
+    
+                    const askexpertform = document.querySelector('.askexpert-formbg');
+                    askexpertform.style.display="none";
+    
+                    const askexpertpopup = document.querySelector('.askexpert-open');
+                    askexpertpopup.style.display="none";
+                }else{
+                    const thankYouPopup = document.querySelector('.popup-thankyou');
+                    thankYouPopup.style.display = 'block';
 
-                const askexpertform = document.querySelector('.askexpert-formbg');
-                askexpertform.style.display="none";
+                    const askexpertform = document.querySelector('.askexpert-formbg');
+                    askexpertform.style.display="none";
 
-                const askexpertpopup = document.querySelector('.askexpert-open');
-                askexpertpopup.style.display="none";
-
+                    const askexpertpopup = document.querySelector('.askexpert-open');
+                    askexpertpopup.style.display="none";
+                }
 
 
 
@@ -65,6 +78,11 @@ function crmLeadCreation(access_token, clientData, identifer) {
 
         callPostAPI(apiUrl, requestJson)
             .then(function (resp) {
+                // if(  document.querySelector('.iflloader-section')!="")
+                // {
+                //     document.querySelector('.iflloader-section').style.display="none";
+        
+                // }
                 resolve(resp)
             })
             .catch(function (err) {

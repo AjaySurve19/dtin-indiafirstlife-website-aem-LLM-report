@@ -272,6 +272,9 @@ function bookTimeEvent() {
                 bookTimeSlotPopup.style.display = 'block';
                 document.body.style.overflow = 'hidden';
                 $('#air-datepicker-global-container').addClass('z-index-max');
+                if ($('#askopenpopup').length > 0) {
+                    $('#askopenpopup').val(formatDate(new Date()));
+                }
                 getCallBackButtons(event.target);
             }// Disable scrolling
         });
@@ -301,7 +304,7 @@ function bookTimeEvent() {
              clearBookTimePopupValues(); 
              $('#air-datepicker-global-container').removeClass('z-index-max');
              
-         });
+         });=
      }   */
 
 }
@@ -348,6 +351,16 @@ function newUserBookCallClick() {
             var bookCallData = event;
 
             var formValidation = isFormValid(form);
+            var formValidationflag=false;
+            $('.book-slot input').each(function () {
+                if ($(this).hasClass('select')) {
+                    formValidationflag = true;
+                } 
+            })
+
+            if(formValidationflag===true){
+                formValidation=true
+            }
             if (formValidation) {
                 if (document.querySelector('.iflloader-section') != '' && document.querySelector('.iflloader-section') != null) {
                     document.querySelector('.iflloader-section').style.display = "block";
@@ -427,7 +440,7 @@ let cmpTabs = document.querySelectorAll('.cmp-tabs__tab');
 Array.from(cmpTabs).forEach(function (eleTab) {
     eleTab.addEventListener('click', function (e) {
         //remove span value from inactive tabs
-        var removespanvalue = document.querySelector('.error-txt');
+        var removespanvalue = document.querySelector('.getcallback-container .error-txt');
         removespanvalue.innerHTML = '';
 
         var removeinputvalue = document.querySelectorAll('.addname-value, .dateofbirth');
@@ -456,10 +469,23 @@ Array.from(cmpTabs).forEach(function (eleTab) {
                 //remove feedback dropdown
                 document.querySelector('.getcallback-container .select-concern-catergory .selectedText').innerHTML = document.querySelector('.getcallback-container .select-concern-catergory .selectedText').getAttribute("data-default")
             }
+
+            // Get all <li> elements inside the dropdown
+            var listItems = document.querySelectorAll('.get-back-tab .dropdown-content li');
+
+            // Remove "active" class from all <li> elements
+            listItems.forEach(function (li) {
+                li.classList.remove('active');
+            });
+
+            // Add "active" class to the first <li> element
+            listItems[0].classList.add('active');
             let apiError = document.querySelector('.getcallback-container .getcustomerdetails-error');
             if (apiError && apiError.style.display == 'block') {
                 apiError.style.display = 'none';
             }
+
+
 
             // Check if the next sibling exists before trying to remove the class
             var nextSibling = removeElement.nextElementSibling.nextElementSibling;

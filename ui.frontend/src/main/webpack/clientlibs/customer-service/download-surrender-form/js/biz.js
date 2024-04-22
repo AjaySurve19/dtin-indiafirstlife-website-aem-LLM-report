@@ -113,7 +113,7 @@ export function getLeadRequestFromPolicyData() {
         "AnnualSavingsRequiredforCRM": "",
         "applicationno": policySummaryResponse.applicationNumber ? policySummaryResponse.applicationNumber : "",
         "benefitoptions": "",
-        "city": "Chennai",
+        "city": clientDetailsResponse.city,
         "DeductionUnder80C": "",
         "DND": true,
         "isCustomerOnPortal": false,

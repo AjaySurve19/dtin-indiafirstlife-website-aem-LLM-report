@@ -185,8 +185,9 @@
                         width: 100%;
                     }
                     @include mobile{
-                        height: unset;
-                        width: unset;
+                        // height: unset;
+                        // width: unset;
+                        width: 100%;
                     }
                 }
             }

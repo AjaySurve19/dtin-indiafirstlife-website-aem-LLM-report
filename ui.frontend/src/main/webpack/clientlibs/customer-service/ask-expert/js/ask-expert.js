@@ -37,14 +37,12 @@ function bookTimePopupEvent() {
   const timeSlotBtn = document.querySelector('.ask-expert .time-slot');
   if (timeSlotBtn != null) {
     timeSlotBtn.addEventListener('click', function (event) {
-
       let form = $(this).parent().parent();
       let formvaldation = isFormValid(form);
       event.preventDefault(); // Prevent the default form submission behavior
       if (formvaldation) {
         if (document.querySelector('.iflloader-section') != "") {
           document.querySelector('.iflloader-section').style.display = "none";
-
         }
         popup.setAttribute('data-key', event.target.getAttribute("data-key"));
         popup.style.display = 'block';
@@ -54,30 +52,33 @@ function bookTimePopupEvent() {
           $('#caldate-timeSlot').val(formatDate(new Date()));
         }
       }
-
     });
   }
 
-  /* Commented as added in popup.js */
-  /*     if (closeBtn.length > 0) {
-          closeBtn.forEach(div => {
-              div.addEventListener('click', function () {
-                  popup.style.display = 'none';
-                  document.body.style.overflow = 'auto'; // Enable scrolling 
-                  $('#air-datepicker-global-container').removeClass('z-index-max')
-              });
-          });
-      }
-  
-      if (popup) {
-          popup.addEventListener('click', function (event) {
-              if (event.target === popup) {
-                  popup.style.display = 'none';
-                  document.body.style.overflow = 'auto'; // Enable scrolling
-              }
-          });
-      } */
+  if (closeBtn.length > 0) {
+    closeBtn.forEach(div => {
+      div.addEventListener('click', function () {
+        popup.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Enable scrolling 
+        $('#air-datepicker-global-container').removeClass('z-index-max');
+        $('.askexpert-open .datecal-wrapper input').removeClass("error-active");
+        $('#book-now-btn').removeAttr('disabled');
+        $('#book-now-btn').css('opacity', '');
+        if ($('#caldate-timeSlot').length > 0) {
+          $('#caldate-timeSlot').val(formatDate(new Date()));
+        }
+      });
+    });
+  }
 
+  if (myform) {
+    myform.addEventListener('click', function (event) {
+      if (event.target === myform) {
+        popup.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Enable scrolling
+      }
+    });
+  }
 }
 
 if (document.querySelector('.ask-expert .call-back') != null) {
@@ -87,7 +88,10 @@ if (document.querySelector('.ask-expert .call-back') != null) {
     var formvaldation = isFormValid(form);
     const thankYouPopup = document.querySelector('.popup-thankyou');
     event.preventDefault();
-
+    if($('.datecal-wrapper .error-txt').text()!=''){
+      $('.datecal-wrapper input').addClass("error-active");
+      formvaldation=false;
+    }
     if (formvaldation) {
       if (document.querySelector('.iflloader-section') != '' && document.querySelector('.iflloader-section') != null) {
         document.querySelector('.iflloader-section').style.display = "block";
@@ -237,6 +241,9 @@ function branchLocatorBookCallClick() {
   let bookCallButton = document.querySelector('.askexpert-open #book-now-btn');
   if (bookCallButton) {
     bookCallButton.addEventListener('click', function (event) {
+      const askExpertPopup = document.querySelector('.askexpert-open');
+      if(askExpertPopup.hasAttribute("data-header-cta")==false){
+      event.preventDefault();
       var form = $(event.target).closest('.askexpert-open').find('form');
       var bookCallData = event;
 
@@ -244,7 +251,7 @@ function branchLocatorBookCallClick() {
       if (formValidation) {
         var isTimeSlotSelected = selectTimeSlotValidation();
         if (isTimeSlotSelected) {
-          if ((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonBranchLocator') {
+          if (event.target.getAttribute("id") == 'book-now-btn') {
             callTokenizationApiLeadCreation(bookCallData);
           }
         }
@@ -258,7 +265,7 @@ function branchLocatorBookCallClick() {
           }
 
         });
-        selectTimeSlotValidation();
+        selectTimeSlotValidation();}
         /* document.querySelector(".hidden-block").style.display = "none"; */
       }
     });
@@ -327,20 +334,50 @@ function airDateInit() {
 
   // Function to update time slots based on date input
   function updateTimeSlots(inputValue) {
-    $('.book-slot input').each(function () {
-      let bookTime = $(this).attr('placeholder');
+    if (inputValue != "") {
+      let dateParts = inputValue.split('/');
+      let formattedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
+      var currenttimestamp = new Date();
+      currenttimestamp.setHours(0, 0, 0, 0);
+      $('.book-slot input').each(function () {
+        let bookTime = $(this).attr('placeholder');
+        if (formattedDate <= currenttimestamp) {
+          if (addClassToTimeSlots(bookTime, formattedDate.toDateString())) {
+            // console.log(`${bookTime} has expired.`);
+            $(this).addClass('expired-time');
+            $(this).removeClass('select');
+            $(this).prop('disabled', true);
+            if (formattedDate < currenttimestamp) {
+              $('.datecal-wrapper .error-txt').html('select proper date');
+              if ($('.askexpert-open .datecal-wrapper .error-txt').text() != '') {
+                $('.askexpert-open .datecal-wrapper input').addClass("error-active")
+              }
+            }
+          } else {
+            // console.log(`${bookTime} is within the current hour.`);
+            $(this).removeClass('expired-time');
+            $(this).prop('disabled', false);
+            // jQuery code to set inner HTML of error-txt class
 
-      if (addClassToTimeSlots(bookTime, inputValue)) {
-        // console.log(`${bookTime} has expired.`);
-        $(this).addClass('expired-time');
-        $(this).removeClass('select');
-        $(this).prop('disabled', true);
-      } else {
-        // console.log(`${bookTime} is within the current hour.`);
-        $(this).removeClass('expired-time');
-        $(this).prop('disabled', false);
+
+          }
+        } else {
+          $('.book-slot input').removeClass('expired-time');
+          $('.book-slot input').prop('disabled', false);
+          $('.datecal-wrapper .error-txt').html('');
+          $('.askexpert-open .datecal-wrapper input').removeClass("error-active");
+        }
+      })
+    }
+    else {
+      $('.book-slot input').addClass('expired-time');
+      $('.book-slot input').prop('disabled', true);
+      if($('.datecal-wrapper .error-txt').text()!=''){
+        $('.datecal-wrapper input').addClass("error-active")
       }
-    });
+      $('#book-now-btn').removeAttr('disabled');
+      $('#book-now-btn').css('opacity', '');
+    }
   }
 
   // Event listener for input changes
@@ -408,7 +445,7 @@ function airDateInit() {
     datePicker.hide();
   });
 
-  inputField.addEventListener('keydown', function (event) {
+  inputField.addEventListener('keydown,keypress', function (event) {
     // Allow only digits and certain special keys (e.g., arrow keys, backspace, delete)
     if (!/^\d$/.test(event.key) && !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Backspace', 'Delete', 'Tab'].includes(event.key)) {
       event.preventDefault();
@@ -470,17 +507,26 @@ function airDatePickerFn(element) {
       monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
       dateFormat: 'dd/MM/yyyy',
     },
+    minDate: currentDate, // Set minimum date to current date
     onSelect: function (formattedDate) {
       var currenttimestamp = new Date();
       currenttimestamp.setHours(0, 0, 0, 0);
       $('.book-slot input').each(function () {
         let bookTime = $(this).attr('placeholder');
-        if (formattedDate.date.toDateString() == currenttimestamp.toDateString()) {
+        if (formattedDate.date <= currenttimestamp) {
           if (addClassToTimeSlots(bookTime, formattedDate.date.toDateString())) {
             // console.log(`${bookTime} has expired.`);
             $(this).addClass('expired-time');
             $(this).removeClass('select');
             $(this).prop('disabled', true);
+            if (formattedDate.date < currenttimestamp) {
+              $('.datecal-wrapper .error-txt').html('select proper date');
+              if ($('.askexpert-open .datecal-wrapper .error-txt').text() != '') {
+                $('.askexpert-open .datecal-wrapper input').addClass("error-active")
+              }
+              $('#book-now-btn').attr('disabled', 'true');
+              $('#book-now-btn').css('opacity', '0.5');
+            }
           } else {
             // console.log(`${bookTime} is within the current hour.`);
             $(this).removeClass('expired-time');
@@ -489,7 +535,12 @@ function airDatePickerFn(element) {
         } else {
           $('.book-slot input').removeClass('expired-time');
           $('.book-slot input').prop('disabled', false);
+          $('.datecal-wrapper .error-txt').html('');
+          $('.askexpert-open .datecal-wrapper input').removeClass("error-active");
+          $('#book-now-btn').removeAttr('disabled');
+          $('#book-now-btn').css('opacity', '');
         }
+        
       });
 
     }

@@ -28,6 +28,7 @@ import javax.jcr.RepositoryException;
 import javax.jcr.ValueFormatException;
 
 
+@SuppressWarnings("squid:S2221")
 @Component(service = SitemapGenerator.class)
 @ServiceRanking(20)
 public class IFLSitemapGenerator extends ResourceTreeSitemapGenerator {
@@ -89,6 +90,7 @@ public class IFLSitemapGenerator extends ResourceTreeSitemapGenerator {
 				&& Optional.ofNullable(resource.adaptTo(Page.class)).map(this::shouldInclude).orElse(Boolean.FALSE);
 	}
 
+	@SuppressWarnings("squid:CallToDeprecatedMethod")
 	private boolean shouldInclude(Page page) {
 		return defaultGenerator.isPublished(page)
 				&& !defaultGenerator.isNoIndex(page)

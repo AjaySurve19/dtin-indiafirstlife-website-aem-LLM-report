@@ -110,7 +110,7 @@ if (emailElements.length > 0) {
 //tab-functionality
 document.addEventListener('DOMContentLoaded', function () {
   existingUserBookCallClick();
-  var dateOfBirth = document.getElementById('cal-inp');
+  var dateOfBirth = document.getElementById('cal-inp-cmp');
   if (dateOfBirth) {
     dateOfBirth.addEventListener('click', function () {
       document.querySelector(".hidden-block").style.display = "none";
@@ -133,9 +133,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
         if (document.querySelector('.feedback-comment') != null) {
-          //remove feedback comment
+          //remove feedback commenterror-txt
           document.querySelector('.feedback-comment').value = "";
         }
+        //remove api error 
+        document.querySelector(".createcaseapi-error").innerHTML = ''
+
 
 
         //remove feedback  checkbox
@@ -150,7 +153,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         //remove span value from inactive tabs
-        var removespanvalue = document.querySelector('.error-txt');
+        var removespanvalue = document.querySelector('.getcallback-container .error-txt');
         removespanvalue.innerHTML = '';
 
         //change btn color
@@ -170,7 +173,7 @@ document.addEventListener('DOMContentLoaded', function () {
           document.querySelector(".calender-wrapper span").innerHTML = '';
         }
         //remove input cross icon 
-        var removecrossicon = document.querySelector('.right-icon-place');
+        var removecrossicon = document.querySelector('.email-bdate-btn-wrapper .email-wrapper .right-icon-place');
         removecrossicon.style.display = "none";
 
         var letfetchbutton = document.querySelector('.fetch-details-btn')
@@ -261,13 +264,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
     //open ifl loder 
 
-    var form = $(this).parent();
-
-    var mainparent = $(this).closest(".getcallback-container");
 
     var form = $(this).parent();
 
     var mainparent = $(this).closest(".getcallback-container");
+
+    var form = $(this).parent();
+
+    var mainparent = $(this).closest(".getcallback-container");
+
+
+    //remove api error 
+    document.querySelector(".createcaseapi-error").innerHTML = ''
 
     //find inputs that are not hidden
     var visibleInput = mainparent.find(".email-bdate-btn-wrapper .input_wrapper .policy-email:not(.dsp-none)");
@@ -305,7 +313,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 document.addEventListener('DOMContentLoaded', function () {
-  var inputField = document.getElementById('cal-inp-new');
+  var inputField = document.querySelector('.calender-input');
   var datePicker = airDatePickerFn(inputField);
 
   // Event listener for input changes
@@ -444,13 +452,13 @@ function formatDate(date) {
 var imgElements = document.querySelectorAll('.getcallback-container .right-icon-place');
 
 imgElements.forEach(function (imgElement) {
-    imgElement.addEventListener('click', function (event) {
-        // Clear the input value
-        imgElement.style.display = 'none';
+  imgElement.addEventListener('click', function (event) {
+    // Clear the input value
+    imgElement.style.display = 'none';
 
-        var triggerthis = imgElement.getAttribute('data-id');
-        document.getElementById(triggerthis).value = '';
-    });
+    var triggerthis = imgElement.getAttribute('data-id');
+    document.getElementById(triggerthis).value = '';
+  });
 });
 
 
@@ -517,7 +525,7 @@ document.addEventListener('DOMContentLoaded', function () {
           }
 
           //remove span value from inactive tabs
-          var removespanvalue = document.querySelector('.error-txt');
+          var removespanvalue = document.querySelector('.getcallback-container .error-txt');
           removespanvalue.innerHTML = '';
 
           //change btn color
@@ -609,8 +617,8 @@ export function openThankYouPopup() {
 }
 
 // book slot btn
-const popup = document.getElementById('askopenpopup');
 //const closeBtn = document.getElementById('askclosepopup');
+const popup = document.getElementById('askopenpopup');
 const timeSlotBtn = document.querySelector('#bookslotbtn');
 
 if (timeSlotBtn) {
@@ -663,6 +671,20 @@ function existingUserBookCallClick() {
       var bookCallData = event;
 
       var formValidation = isFormValid(form);
+      var formValidationflag=false;
+      $('.book-slot input').each(function () {
+        if ($(this).hasClass('select')) {
+          formValidationflag = true;
+        }
+      })
+
+      if (formValidationflag === true) {
+        formValidation = true
+      }
+      if($('#caldate-timeSlot').hasClass('error-active')){
+        formValidation=false;
+      }
+
       if (formValidation) {
         var count = 0;
         document.querySelectorAll('.book-slot .bookTime').forEach(function (div) {
@@ -674,7 +696,9 @@ function existingUserBookCallClick() {
           document.querySelector(".ask-popup .bookslot-error").innerText = "Please select the time slot";
         } else {
           if ((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonExistingUser') {
-            callTokenizationCreateCaseApi(bookCallData);
+            if(!event.target.closest('.askexpert-open').hasAttribute('data-header-cta')){
+              callTokenizationCreateCaseApi(bookCallData);
+            }
           }
         }
       } else {
@@ -707,8 +731,10 @@ let cmpTabs = document.querySelectorAll('.cmp-tabs__tab');
 Array.from(cmpTabs).forEach(function (eleTab) {
   eleTab.addEventListener('click', function (e) {
     //remove span value from inactive tabs
-    var removespanvalue = document.querySelector('.error-txt');
+    var removespanvalue = document.querySelector('.getcallback-container .error-txt');
     removespanvalue.innerHTML = '';
+
+    document.querySelector(".createcaseapi-error").innerHTML = '';
 
     var removeinputvalue = document.querySelectorAll('.policy-email');
     removeinputvalue.forEach(function (removeElement) {

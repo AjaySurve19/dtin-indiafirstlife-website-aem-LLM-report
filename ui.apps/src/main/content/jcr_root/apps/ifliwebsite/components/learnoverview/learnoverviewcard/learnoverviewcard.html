@@ -17,10 +17,11 @@
                     </a>
                 </div>
                 <div class="cards_wrapper">
+                
                     <sly data-sly-use.paretentContent="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier=(itemList.identifierCard ? itemList.identifierCard : ((itemList.titleCard=='Blogs' ? 'Blogs' : (itemList.titleCard=='Podcasts' ? 'podcast' : 'Blogs')))),
                     tags=itemList.cat_typeCard,count=(itemList.countCard ? itemList.countCard : '3'),
                     basepagepath=(itemList.basepagepathCard ? itemList.basepagepathCard : ((itemList.titleCard=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center/blog' : (itemList.titleCard=='Podcasts' ? '/content/ifliwebsite/in/en/podcast' : '/content/ifliwebsite/in/en/knowledge-center/blog')))),
-                    specificpath='',pagepath='',pagetags=''}">
+                    specificpath='',pagepath='',pagetags='',categorypage=itemList.catpage}">
                         <sly data-sly-list.cardListitem="${paretentContent.getListBlogDetails['details']}">
                             <!--/* ${cardListitem} */-->
                             <sly data-sly-test="${itemList.identifierCard == 'videos'}">

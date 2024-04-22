@@ -21,10 +21,10 @@ import javax.jcr.query.QueryResult;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
+@SuppressWarnings("squid:S2221")
 @Component(service = BlogDetailsModelService.class,immediate = true)
 public class BlogDetailsModelImpl implements BlogDetailsModelService {
 
@@ -116,7 +116,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 	}
 
 	@Override
-	public Map<String, List<Object>> getListBlogDetails(String identifier, List<String> tagstype, String count, String basepagepath, boolean specificpath,String pagepath, boolean blogpage, List<String> pagetags,String blogpagepath, ResourceResolverFactory resourceResolverFactory) {
+	public Map<String, List<Object>> getListBlogDetails(String identifier, List<String> tagstype, String count, String basepagepath, boolean specificpath,String pagepath, boolean blogpage, List<String> pagetags,String blogpagepath,boolean catpage, ResourceResolverFactory resourceResolverFactory) {
 		Map<String, List<Object>> mainMap=new LinkedHashMap<>();
 		ResourceResolver resourceResolver=null;
 		Session session=null;
@@ -154,7 +154,8 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 			if(!identifier.trim().equals("videos")){
 				logger.info(" Inside Get all getListBlogDetails Page Tags{}");
 				if (Objects.nonNull(pagetags)){
-					if(!pagetags.equals("") && pagetags.size() > 0){
+
+					if(!pagetags.isEmpty() && pagetags.size() > 0 && !pagetags.get(0).isEmpty()){
 						logger.info(" Inside Get all getListBlogDetails Page Tags{}");
 						stringBuffer.append("and (");
 						for (int i=0;i<pagetags.size();i++) {
@@ -165,7 +166,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				}
 				logger.info(" Inside Get all getListBlogDetails Page Tags{}");
 				if (Objects.nonNull(tagstype)){
-					if(!tagstype.equals("") && tagstype.size() > 0 && tagstype.get(0) !=""){
+					if(!tagstype.isEmpty() && tagstype.size() > 0 && !tagstype.get(0).isEmpty()){
 						stringBuffer.append("and (");
 						for (int i=0;i<tagstype.size();i++) {
 							stringBuffer.append("s.[cat_type]='" + tagstype.get(i)+ "'");
@@ -296,7 +297,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 						}
 					}
 
-					if (Objects.nonNull(pagetags) && !pagetags.equals("") && pagetags.size() != 0) {
+					if (Objects.nonNull(pagetags) && !pagetags.isEmpty() && pagetags.size() != 0) {
 
 						List<String> pageListTags = pagetags;
 
@@ -322,7 +323,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 					} else {
 
 
-						if (Objects.nonNull(tagstype) && !tagstype.equals("") && tagstype.size() > 0 && tagstype.get(0) != "") {
+						if (Objects.nonNull(tagstype) && !tagstype.isEmpty() && tagstype.size() > 0 && !tagstype.get(0).isEmpty()) {
 
 							List<String> pageListTags = tagstype;
 							logger.info("Page Tags");
@@ -363,6 +364,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				if(Objects.nonNull(mainMap)){
 					if(mainMap.get("details").size()!=0 && !Objects.equals(count,"") && (objectList.size()  < Integer.parseInt(count))){
 						logger.info("Inside Main map");
+						if(catpage==false){
 						int difference=Integer.parseInt(count)-objectList.size();
 						for(int i=0;i < difference;i++){
 							if(otherpages.size()!=0 && otherpages !=null){
@@ -373,10 +375,11 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 							logger.info("Final ObjectList"+objectList);
 							mainMap.put("details", objectList);
 						}
+						}
 					}
 				}
 				}catch(Exception e){
-					logger.info("While loop Exception"+e.getMessage().toString());
+					logger.error("While loop Exception"+e.getMessage().toString());
 				}
 			}
 		} catch (LoginException e) {

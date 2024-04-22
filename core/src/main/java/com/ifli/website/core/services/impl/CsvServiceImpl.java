@@ -1,7 +1,5 @@
 package com.ifli.website.core.services.impl;
 
-
-import com.adobe.cq.dam.cfm.ContentElement;
 import com.adobe.cq.dam.cfm.ContentFragment;
 import com.adobe.cq.dam.cfm.ContentFragmentException;
 import com.adobe.cq.dam.cfm.FragmentTemplate;
@@ -91,30 +89,37 @@ public class CsvServiceImpl implements CsvService {
 					resourceResolver.commit();
 					Resource cfResource = contentFragment.adaptTo(Resource.class);
 					Node cfNode = cfResource.adaptTo(Node.class);
-					Node jcrNode = cfNode.hasNode(JcrConstants.JCR_CONTENT) ? cfNode.getNode(JcrConstants.JCR_CONTENT) : null;
-					Node data = jcrNode.hasNode(DATA) ? jcrNode.getNode(DATA) : null;
-					Node master = data.hasNode(MASTER) ? data.getNode(MASTER) : null;
-					for (int i=0;i<row.length;i++){
-						String columnName=columnList.get(i).toLowerCase();
-						String columnValue=row[i].trim().isEmpty() ? "" : row[i].trim();
-						master.setProperty(columnName,columnValue);
+					if(cfNode.hasNode(JcrConstants.JCR_CONTENT)){
+						Node jcrNode = cfNode.getNode(JcrConstants.JCR_CONTENT);
+						if(jcrNode.hasNode(DATA)){
+							Node data =jcrNode.getNode(DATA) ;
+							if(data.hasNode(MASTER)){
+							Node master = data.getNode(MASTER) ;
+							if(Objects.nonNull(master)){
+								for (int i=0;i<row.length;i++){
+									String columnName=columnList.get(i).toLowerCase();
+									String columnValue=row[i].trim().isEmpty() ? "" : row[i].trim();
+									master.setProperty(columnName,columnValue);
+								}
+							}
+							session.save();
+							rowNo++;
+							resourceResolver.commit();}
+						}
 					}
-					session.save();
-					rowNo++;
-					resourceResolver.commit();
 				}
 				csvReader.close();
 				return true;
 			} catch (LoginException e) {
-				throw new RuntimeException(e);
+				logger.error("LoginException"+e.getMessage());
 			} catch (RepositoryException e) {
-				throw new RuntimeException(e);
+				logger.error("RepositoryException"+e.getMessage());
 			} catch (UnsupportedEncodingException e) {
-				throw new RuntimeException(e);
+				logger.error("UnsupportedEncodingException"+e.getMessage());
 			} catch (IOException e) {
-				throw new RuntimeException(e);
+				logger.error("IOException"+e.getMessage());
 			} catch (ContentFragmentException e) {
-				throw new RuntimeException(e);
+				logger.error("ContentFragmentException"+e.getMessage());
 			} finally {
 				if(resourceResolver != null && resourceResolver.isLive()) {
 					resourceResolver.close();
@@ -178,13 +183,19 @@ public class CsvServiceImpl implements CsvService {
 						resourceResolver.commit();
 						Resource cfResource = contentFragment.adaptTo(Resource.class);
 						Node cfNode = cfResource.adaptTo(Node.class);
-						Node jcrNode = cfNode.hasNode(JcrConstants.JCR_CONTENT) ? cfNode.getNode(JcrConstants.JCR_CONTENT) : null;
-						Node data = jcrNode.hasNode(DATA) ? jcrNode.getNode(DATA) : null;
-						Node master = data.hasNode(MASTER) ? data.getNode(MASTER) : null;
-						for (int i=0;i<row.length;i++){
-							String columnName=columnList.get(i).toLowerCase();
-							String columnValue=row[i].trim().isEmpty() ? "" : row[i].trim();
-							master.setProperty(columnName,columnValue);
+						if(cfNode.hasNode(JcrConstants.JCR_CONTENT)){
+							Node jcrNode = cfNode.getNode(JcrConstants.JCR_CONTENT);
+							if(jcrNode.hasNode(DATA)){
+								Node data =  jcrNode.getNode(DATA);
+								if(data.hasNode(MASTER)){
+									Node master =data.getNode(MASTER);
+									for (int i=0;i<row.length;i++){
+										String columnName=columnList.get(i).toLowerCase();
+										String columnValue=row[i].trim().isEmpty() ? "" : row[i].trim();
+										master.setProperty(columnName,columnValue);
+									}
+								}
+							}
 						}
 						session.save();
 						rowNo++;

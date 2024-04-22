@@ -546,7 +546,7 @@ function alphanumberic(event) {
         if (!pattern.test(currentValue)) {
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").removeClass("d-none");
-            $(currentElement).find(".error-txt").text("Please enter a valid Master Policy number!");
+            $(currentElement).find(".error-txt").text("Please enter valid alphanumberic values");
             fvc.classList.remove("valid");
             fvc.querySelector("input").classList.add("error-active");
         } else {
@@ -556,10 +556,10 @@ function alphanumberic(event) {
             fvc.classList.add("valid");
         }
     } else {
-        $(currentElement).find(".error-txt").text("");
-        $(currentElement).find(".error-txt").removeClass("d-block");
-        fvc.querySelector("input").classList.remove("error-active");
-        fvc.classList.add("valid");
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Please enter valid alphanumberic values");
+        fvc.querySelector("input").classList.add("error-active");
+        fvc.classList.remove("valid");
     }
 }
 
@@ -644,11 +644,11 @@ function onlynumeric(event) {
     var fvc = _obj.fvc;
 
     // Remove non-numeric characters from the input value 
-    var numericValue = currentValue.replaceAll(/[^0-9]/g, '');
+    var numericValue = currentValue.replaceAll(/[^0-9,]/g, '');
     event.currentTarget.value = numericValue;
 
     // Define the pattern to match only numeric characters
-    var pattern = /^[0-9]+$/;
+    var pattern = /^[0-9,]+$/;
 
     if (currentValue !== "" && currentValue !== undefined) {
         // Check if the input value matches the numeric pattern
@@ -880,6 +880,23 @@ function dobValidation(event) {
                 event.currentTarget.classList.remove("error-active");
             }
         }
+
+        if ($(currentElement).find('input').data('key') == 'yoursValidation') {
+            if (isOlderThan18(currentValue)) {
+                $(currentElement).find(".error-txt").removeClass("d-block");
+                $(currentElement).find(".error-txt").css("display","none");
+                $(currentElement).find(".error-txt").addClass("d-none");
+                $(currentElement).find(".error-txt").text("");
+                event.currentTarget.classList.remove("error-active");
+            } else {
+                $(currentElement).find(".error-txt").addClass("d-block");
+                $(currentElement).find(".error-txt").css("display","block");
+                $(currentElement).find(".error-txt").removeClass("d-none");
+                $(currentElement).find(".error-txt").text("DOB Should be 18 Above");
+                event.currentTarget.classList.add("error-active");
+            }
+        }
+
     } else {
         $(currentElement).find(".error-txt").addClass("d-block");
         $(currentElement).find(".error-txt").css("display","block");
@@ -890,3 +907,18 @@ function dobValidation(event) {
     }
 }
 
+function isOlderThan18(inputDate) {
+    // Parse the input date in "dd/mm/yyyy" format
+    var parts = inputDate.split('/');
+    var day = parseInt(parts[0], 10);
+    var month = parseInt(parts[1], 10);
+    var year = parseInt(parts[2], 10);
+    var inputDateObj = new Date(year, month - 1, day);
+
+    // Calculate the date 18 years ago
+    var eighteenYearsAgo = new Date();
+    eighteenYearsAgo.setFullYear(eighteenYearsAgo.getFullYear() - 18);
+
+    // Compare the input date with 18 years ago
+    return inputDateObj <= eighteenYearsAgo;
+}

@@ -1,5 +1,6 @@
 package com.ifli.website.core.constants;
 
+@SuppressWarnings("CQRules:CQBP-71")
 public class IFLIComponentConstants {
 
     public static final String CLAIMFORM_COMPONENT="/apps/ifliwebsite/components/claimpages/claim-form-cards";

@@ -26,7 +26,7 @@ export function searchReqObj(currentElement) {
     return searchReqObj;
 }
 
-export function getAllCardDetails(cardObj, inputValue, identifier) {
+export function getAllCardDetails(cardObj, inputValue, identifier, visibleCount) {
     // Extract all blog tags from the array of blog posts
     $(`[data-identifier=${identifier}] .cards_wrapper`).removeClass('cloned');
 
@@ -62,11 +62,11 @@ export function getAllCardDetails(cardObj, inputValue, identifier) {
             filteredBlogPostsByTag['all'].push(post);
         });
         console.log(filteredBlogPostsByTag);
-        renderBlogsData(filteredBlogPostsByTag, inputValue, identifier);
+        renderBlogsData(filteredBlogPostsByTag, inputValue, identifier, visibleCount);
     }
 
     if (identifier === 'podcast' || identifier === 'videos') {
-        renderBlogsData(cardObj, inputValue, identifier);
+        renderBlogsData(cardObj, inputValue, identifier, visibleCount);
         console.log(cardObj);
     }
 
