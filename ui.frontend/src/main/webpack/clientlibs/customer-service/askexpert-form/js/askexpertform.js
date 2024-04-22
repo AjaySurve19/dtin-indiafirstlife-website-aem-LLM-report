@@ -195,7 +195,7 @@ function bookNowButtonClickEvent() {
             }
 
             let identifer = 'timeSlot';
-            askExpertPopup.removeAttribute("data-header-cta")
+           
             callTokenizationCreateCaseApi(clientData, identifer);
         }
         });
