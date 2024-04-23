@@ -1,4 +1,3 @@
-<!-- <meta name="robots" content="noindex, nofollow"/> -->
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/content/dam/ifliwebsite/icons/favicon.png" />
@@ -6,8 +5,8 @@
 <sly data-sly-test="${pageProperties.facebookver}"><meta name="facebook-domain-verification" content="${pageProperties.facebookver}" /></sly><sly data-sly-test="${!pageProperties.facebookver}"><meta name="facebook-domain-verification" content="${inheritedPageProperties.facebookver}" /></sly>
 <sly data-sly-test="${pageProperties.gsc}"><meta name="google-site-verification" content="${pageProperties.gsc}" /></sly><sly data-sly-test="${!pageProperties.gsc}"><meta name="google-site-verification" content="${inheritedPageProperties.gsc}" /></sly>
 <sly data-sly-test="${!wcmmode.edit}">
-<sly data-sly-use.obj="${'com.ifli.website.core.models.HrefLangModel'}"><sly data-sly-test="${obj.getAlternateLanguageLinks}"><sly data-sly-list.item="${obj.getAlternateLanguageLinks}"><link rel="alternate" href="${item.contentPath}" hreflang="${item.langCode}"/></sly></sly><link rel="alternate" href="${currentPage.path}" hreflang="x-default"/></sly>
-</sly>
+<!-- <sly data-sly-use.obj="${'com.ifli.website.core.models.HrefLangModel'}"><sly data-sly-test="${obj.getAlternateLanguageLinks}"><sly data-sly-list.item="${obj.getAlternateLanguageLinks}"><link rel="alternate" href="${item.contentPath}" hreflang="${item.langCode}"/></sly></sly><link rel="alternate" href="${currentPage.path}" hreflang="x-default"/></sly>
+</sly> -->
 <!--Meta Tags Start here -->
 <sly data-sly-list.metaTags="${resource.children}"><sly data-sly-test="${metaTags.name=='metaTags'}"><sly data-sly-list="${metaTags.children}"><meta name="${item.metaName}" content="${item.metaContent}" /></sly></sly></sly>
 <!--Meta Tags Ends here -->

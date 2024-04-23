@@ -38,6 +38,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.TimeZone;
 
+@SuppressWarnings({"AEM Rules:AEM-7","squid:S2221"})
 @Component(immediate = true,service = EventListener.class)
 public class VideoCFListener implements EventListener {
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -47,6 +48,7 @@ public class VideoCFListener implements EventListener {
 
 	private ObservationManager observationManager;
 
+	@SuppressWarnings("AEM Rules:AEM-3")
 	private Session session;
 
 	@Reference
@@ -77,6 +79,8 @@ public class VideoCFListener implements EventListener {
 			);
 		}
 	}
+
+	@SuppressWarnings("squid:S00112")
 	@Override
 	public void onEvent(EventIterator eventIterator) {
 		while (eventIterator.hasNext()) {

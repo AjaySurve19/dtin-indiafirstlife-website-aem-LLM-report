@@ -241,6 +241,9 @@ function branchLocatorBookCallClick() {
   let bookCallButton = document.querySelector('.askexpert-open #book-now-btn');
   if (bookCallButton) {
     bookCallButton.addEventListener('click', function (event) {
+      const askExpertPopup = document.querySelector('.askexpert-open');
+      if(askExpertPopup.hasAttribute("data-header-cta")==false){
+      event.preventDefault();
       var form = $(event.target).closest('.askexpert-open').find('form');
       var bookCallData = event;
 
@@ -248,7 +251,7 @@ function branchLocatorBookCallClick() {
       if (formValidation) {
         var isTimeSlotSelected = selectTimeSlotValidation();
         if (isTimeSlotSelected) {
-          if ((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonBranchLocator') {
+          if (event.target.getAttribute("id") == 'book-now-btn') {
             callTokenizationApiLeadCreation(bookCallData);
           }
         }
@@ -262,7 +265,7 @@ function branchLocatorBookCallClick() {
           }
 
         });
-        selectTimeSlotValidation();
+        selectTimeSlotValidation();}
         /* document.querySelector(".hidden-block").style.display = "none"; */
       }
     });

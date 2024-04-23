@@ -24,7 +24,7 @@
     <p class="blogquote-title">${properties.blogquotetitle ? properties.blogquotetitle : 'IndiaFirst Life Guaranteed Protection Plus Plan'} </p> 
 
     <div class="quote-container">
-        <sly data-sly-test="${properties.checkblogquote=='false'}">
+        <sly data-sly-test="${properties.checkblogquote}">
         <sly data-sly-list.variable="${resource.listChildren}">
             <sly data-sly-test="${variable.name == 'blogquotefield'}">
                 <sly data-sly-list.variableone="${variable.children}">

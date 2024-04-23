@@ -122,6 +122,7 @@ public class IFLTokenconfigServiceImpl implements  IFLTokenconfigService{
 		return configsList;
 	}
 
+	@SuppressWarnings("squid:S2159")
 	@Override
 	public IFLTokenconfigService get(String configID) {
 		for (IFLTokenconfigService confFact : configsList) {

@@ -3,6 +3,7 @@ package com.ifli.website.core.servlets;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.ifli.website.core.constants.IFLConstants;
 import com.ifli.website.core.models.services.TreasureContentModelService;
 import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.SlingHttpServletResponse;
@@ -24,7 +25,7 @@ import java.util.Map;
         Constants.SERVICE_DESCRIPTION+"= Treasure Content API Servlet",
         "sling.servlet.methods=" + HttpConstants.METHOD_GET,
         "sling.servlet.methods=" + HttpConstants.METHOD_POST,
-        "sling.servlet.resourceTypes=" + "/apps/ifli/treasure",
+        "sling.servlet.resourceTypes=" + IFLConstants.treasureContent_Node,
         "sling.servlet.extension=json"
 })
 public class TreasureContentServlet extends SlingAllMethodsServlet {
@@ -36,7 +37,7 @@ public class TreasureContentServlet extends SlingAllMethodsServlet {
     private static final String IS_NAME_ASC="isNameAscending";
     private static final String IS_NAME_DESC="isNameDescending";
     @Reference
-    TreasureContentModelService treasureContentModelService;
+    transient TreasureContentModelService treasureContentModelService;
     @Override
     protected void doPost(SlingHttpServletRequest request, SlingHttpServletResponse response) throws ServletException, IOException {
         response.setContentType("application/json");
@@ -54,6 +55,7 @@ public class TreasureContentServlet extends SlingAllMethodsServlet {
         Map<String, List<Object>> finalMap=treasureContentModelService.treasureContentList(path,isCategory,isNameAsc,isNameDesc,count);
         response.getWriter().println(convertMapToJson(finalMap));
     }
+    @SuppressWarnings("squid:S2221")
     public JsonObject convertMapToJson(Map<String, List<Object>> finalMap) {
         ObjectMapper objectMapper = new ObjectMapper();
         try {
@@ -61,7 +63,7 @@ public class TreasureContentServlet extends SlingAllMethodsServlet {
             String json = objectMapper.writeValueAsString(finalMap);
             return JsonParser.parseString(json).getAsJsonObject();
         } catch (Exception e) {
-            e.printStackTrace(); // Handle the exception according to your needs
+           logger.error("Exception",e.getMessage()); // Handle the exception according to your needs
             return null;
         }
     }

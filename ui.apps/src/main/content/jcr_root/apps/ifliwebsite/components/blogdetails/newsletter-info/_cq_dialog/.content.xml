@@ -52,6 +52,7 @@
                         fieldLabel="select blog quote"
                         value="{Boolean}true"
                         text="Select if  needs to be active"
+                        uncheckedValue="false"
                         name="./checkblogquote" />
                         
                         

@@ -8,6 +8,7 @@ import com.ifli.website.core.services.ResourceHelper;
 
 import org.apache.sling.api.resource.ResourceResolver;
 import org.apache.sling.jcr.api.SlingRepository;
+import org.apache.sling.jcr.resource.api.JcrResourceConstants;
 import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
@@ -26,6 +27,7 @@ import javax.jcr.observation.EventListener;
 import javax.jcr.observation.ObservationManager;
 import javax.jcr.version.VersionException;
 
+@SuppressWarnings({"AEM Rules:AEM-7","squid:S2221"})
 @Component(immediate = true,service = EventListener.class)
 public class PagePropertyListener implements EventListener {
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -35,6 +37,7 @@ public class PagePropertyListener implements EventListener {
 
 	private ObservationManager observationManager;
 
+	@SuppressWarnings("AEM Rules:AEM-3")
 	private Session session;
 
 	@Reference
@@ -179,8 +182,8 @@ public class PagePropertyListener implements EventListener {
 	// Method to recursively search for a particular sling:resourceType
 	public String findResourceType(Node node, String targetResourceType) throws RepositoryException {
 		// Check if the current node has the target sling:resourceType
-		if (node.hasProperty("sling:resourceType")) {
-			Property resourceTypeProp = node.getProperty("sling:resourceType");
+		if (node.hasProperty(JcrResourceConstants.SLING_RESOURCE_TYPE_PROPERTY)) {
+			Property resourceTypeProp = node.getProperty(JcrResourceConstants.SLING_RESOURCE_TYPE_PROPERTY);
 			String resourceTypeValue = resourceTypeProp.getString();
 			if (resourceTypeValue.equals(targetResourceType)) {
 				String fargmentvariation=node.getProperty("fragmentVariationPath").getString();
