@@ -148,8 +148,8 @@
           transform: scale(0.7);
 
           @include mobile() {
-            left: 32%;
-            top: 22%;
+            left: 20%;
+            top: 0%;
             -webkit-transform: scale(0.5);
             transform: scale(0.5);
           }

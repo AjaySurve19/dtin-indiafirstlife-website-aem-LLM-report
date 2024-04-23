@@ -2,6 +2,7 @@ package com.ifli.website.core.servlets;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.ifli.website.core.constants.IFLConstants;
 import com.ifli.website.core.services.FetchAssetService;
 import com.ifli.website.core.services.ResourceHelper;
 import org.apache.sling.api.SlingHttpServletRequest;
@@ -25,13 +26,13 @@ import java.util.Objects;
 @Component(service = Servlet.class, property ={
 		Constants.SERVICE_DESCRIPTION + "=Assets Details Servlet",
 		"sling.servlet.methods=" + HttpConstants.METHOD_GET,
-		"sling.servlet.resourceTypes=/apps/asset/pdf"})
+		"sling.servlet.resourceTypes="+ IFLConstants.assets_Node})
 public class AssetServlet extends SlingAllMethodsServlet {
 	@Reference
-	FetchAssetService fetchAssetService;
+	transient FetchAssetService fetchAssetService;
 
 	@Reference
-	ResourceHelper resourceHelper;
+	transient ResourceHelper resourceHelper;
 
 	@Override
 	protected void doGet(SlingHttpServletRequest request, SlingHttpServletResponse response) throws ServletException, IOException {
@@ -57,7 +58,7 @@ public class AssetServlet extends SlingAllMethodsServlet {
 		} catch (LoginException e) {
 			response.getWriter().println(e.getMessage());
 		}  catch (IOException e) {
-			throw new RuntimeException(e);
+			response.getWriter().println(e.getMessage());
 		}
 	}
 }

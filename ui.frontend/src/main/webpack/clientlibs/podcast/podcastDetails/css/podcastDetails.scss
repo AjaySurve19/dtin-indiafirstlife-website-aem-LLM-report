@@ -22,6 +22,9 @@
       display: flex;
       gap: 354px;
       align-items: center;
+      @include tab {
+        justify-content: space-between;
+      }
       @include mobile() {
         margin: 8px 0px;
         gap: 0px;

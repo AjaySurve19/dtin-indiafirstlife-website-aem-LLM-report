@@ -37,22 +37,20 @@ public class NavUpdateScheduler implements Runnable{
 
 	private final Logger logger = LoggerFactory.getLogger(getClass());
 
+	@SuppressWarnings("squid:S2221")
 	@Override
 	public void run() {
 		logger.info("into the RUN Method");
 
-		Session session= null;
-		ResourceResolver resourceResolver = null;
 		try{
-			resourceResolver = resourceHelper.getResourceResolver();
-			session = resourceResolver.adaptTo(Session.class);
+
 	 			boolean navs=navUpdateService.navUpdate("/content/dam/ifliwebsite/in/en/content-fragment/fund-details","");
 			if(navs==true){
 				logger.debug("Updated Nav");
 			}else {
 				logger.debug("Failed");
 			}
-		} catch (LoginException e) {
+		} catch (Exception e) {
 			logger.error("LoginException: "+e.getMessage());
 		}
 

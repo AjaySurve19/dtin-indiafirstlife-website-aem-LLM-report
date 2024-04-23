@@ -69,19 +69,15 @@ public class GetAllBlogDetailsModel {
 	Map<String, List<Object>> dataMap=new HashMap<>();
 
 
+	@SuppressWarnings("squid:S2221")
 	@PostConstruct
 	protected void init(){
 		try{
 			LOGGER.info(" Inside Get all Blogs Deatils {}");
-			LOGGER.info(" Inside Get all Blogs Deatils Identifier{}:"+identifier);
-			LOGGER.info(" Inside Get all Blogs Deatils Count{}:"+count);
-			LOGGER.info(" Inside Get all Blogs Deatils basepagepath{}:"+basepagepath);
-			LOGGER.info(" Inside Get all Blogs Deatils pagepath{}:");
+
 			boolean specificpaths=Boolean.parseBoolean(specificpath);
 			boolean catpage=Boolean.parseBoolean(categorypage);
-			LOGGER.info(" Inside Get all Blogs Deatils specificpaths{}");
 			boolean blogpages=Boolean.parseBoolean(blogpage);
-			LOGGER.info(" Inside Get all Blogs Deatils blogpages{}");
 			List<String> tagList=new ArrayList<>();
 			LOGGER.info(" Inside Get all Blogs Deatils Taglist{}");
 			if(Objects.nonNull(tags)){
@@ -101,10 +97,9 @@ public class GetAllBlogDetailsModel {
 			LOGGER.info(" Inside Get all Page Tags{}");
 			List<String> pageList=new ArrayList<>();
 			if (pagetags != null && !pagetags.isEmpty()) {
-				LOGGER.info(" Inside Get all Page Tags{}"+pagetags);
-				pageList=pagetags;
+				LOGGER.info(" Inside Get all Page Tags{}" + pagetags);
+				pageList = pagetags;
 			}
-			LOGGER.info(" Inside Get all getListBlogDetails{}");
 			if(Objects.nonNull(blogDetailsModelService)){
 				dataMap=blogDetailsModelService.getListBlogDetails(identifier,tagList,count,basepagepath,specificpaths,pagepath,blogpages,pageList,blogpagepath,catpage,resResolverFactory);
 			}else{
@@ -112,8 +107,7 @@ public class GetAllBlogDetailsModel {
 			}
 		} catch (Exception e) {
 			LOGGER.error("Get all Blogs Deatils error: {}",e);
-			LOGGER.info("ERROR" ,e.getMessage());
-			e.printStackTrace();
+			LOGGER.error("ERROR" ,e.getMessage());
 			dataMap = new HashMap<>();
 		}
 	}

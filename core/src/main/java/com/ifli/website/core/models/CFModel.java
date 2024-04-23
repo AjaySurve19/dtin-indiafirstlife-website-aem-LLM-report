@@ -39,7 +39,7 @@ public class CFModel {
 				}
 				return contentFragmentReaderService.getFragmentData(resource,new HashMap<>(), 1);
 			} catch (LoginException e) {
-				logger.info(e.getMessage());
+				logger.error("LoginException",e.getMessage());
 				return null;
 			}
 		}

@@ -261,6 +261,11 @@
             margin: 8px auto;
             height: 22px;
             // position: relative;
+            @include mobile {
+                z-index: 13;
+                position: relative;
+                margin: auto;
+            }
           }
           
           .slick-dots-container > ul {
@@ -274,6 +279,9 @@
             align-items: center;
             bottom: unset;
             height: 100%;
+            @include mobile {
+                bottom: 1px;
+            }
           }
           
           .slick-dots-container > ul li {

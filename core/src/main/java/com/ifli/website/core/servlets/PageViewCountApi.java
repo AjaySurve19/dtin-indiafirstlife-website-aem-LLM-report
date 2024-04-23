@@ -3,6 +3,7 @@ package com.ifli.website.core.servlets;
 import com.day.cq.commons.jcr.JcrConstants;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import com.ifli.website.core.constants.IFLConstants;
 import com.ifli.website.core.services.ResourceHelper;
 import org.apache.jackrabbit.commons.JcrUtils;
 import org.apache.sling.api.SlingHttpServletRequest;
@@ -29,10 +30,10 @@ import java.util.Objects;
 @Component(service = Servlet.class, property ={
 		Constants.SERVICE_DESCRIPTION + "=View Count Servlet",
 		"sling.servlet.methods=" + HttpConstants.METHOD_POST,
-		"sling.servlet.resourceTypes=/apps/pages/viewcount"})
+		"sling.servlet.resourceTypes="+ IFLConstants.view_Node})
 public class PageViewCountApi extends SlingAllMethodsServlet {
 	@Reference
-	ResourceHelper resourceHelper;
+	transient ResourceHelper resourceHelper;
 
 	@Override
 	protected void doPost(SlingHttpServletRequest request, SlingHttpServletResponse response)
@@ -87,9 +88,9 @@ public class PageViewCountApi extends SlingAllMethodsServlet {
 			}catch (LoginException e) {
 				response.getWriter().println(e.getMessage());
 			} catch (RepositoryException e) {
-				throw new RuntimeException(e);
+				response.getWriter().println(e.getMessage());
 			} catch (JSONException e) {
-				throw new RuntimeException(e);
+				response.getWriter().println(e.getMessage());
 			} finally {
 				if(resourceResolver != null && resourceResolver.isLive()) {
 					resourceResolver.close();

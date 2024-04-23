@@ -75,11 +75,11 @@ public class TokenApiImpl implements TokenApiService {
 
 		accessapi = JsonParser.parseString(responseJsonString).getAsJsonObject();
 		} catch (UnsupportedEncodingException e) {
-			throw new RuntimeException(e);
+			logger.error("UnsupportedEncodingException"+e.getMessage());
 		} catch (ClientProtocolException e) {
-			throw new RuntimeException(e);
+			logger.error("ClientProtocolException"+e.getMessage());
 		} catch (IOException e) {
-			throw new RuntimeException(e);
+			logger.error("IOException"+e.getMessage());
 		}
 		return accessapi;
 	}

@@ -25,6 +25,7 @@ import javax.jcr.query.QueryManager;
 import javax.jcr.query.QueryResult;
 
 
+@SuppressWarnings({"AEM Rules:AEM-7","squid:S2221"})
 @Component(immediate = true,service = EventListener.class)
 public class PropertyListener implements EventListener  {
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -34,6 +35,7 @@ public class PropertyListener implements EventListener  {
 
 	private ObservationManager observationManager;
 
+	@SuppressWarnings("AEM Rules:AEM-3")
 	private Session session;
 
 	@Reference

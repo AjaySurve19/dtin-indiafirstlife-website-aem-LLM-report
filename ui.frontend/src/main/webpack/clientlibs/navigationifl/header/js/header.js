@@ -151,7 +151,7 @@ document.addEventListener("DOMContentLoaded", function () {
       navbarOverlay.classList.remove('dsp-none');
       document.querySelector("body").style.overflow = "hidden";
       // On hover of navbar the hambarburger closes.
-      if($('.desktopHumburger').hasClass("hidden")){
+      if ($('.desktopHumburger').hasClass("hidden")) {
         desktopHamburger.classList.remove("turnImg");
         navbarOverlay.classList.add('dsp-none');
         desktopHamburger.src = "/content/dam/ifliwebsite/header/menu.svg";
@@ -282,13 +282,13 @@ $('.login-dropdwn-evt li').on('click', function (e) {
 $('.toggle-mob-menu-evt').on('click', function () {
   $('.mobile_menu_container').removeClass('dsp-none');
   $('.sticky-nav-footer-container').addClass('dsp-none');
-  $('body').css("overflow","hidden");
+  $('body').css("overflow", "hidden");
 })
 
 $('.mobile-menu-close-evt').on('click', function () {
   $('.mobile_menu_container').addClass('dsp-none');
   $('.sticky-nav-footer-container').removeClass('dsp-none');
-  $('body').css("overflow","auto");
+  $('body').css("overflow", "auto");
   resetHam();
 })
 
@@ -306,8 +306,8 @@ $('.mobile_menu_submenu-toggle-evt').on('click', function (e) {
   if ($(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').find('ul').length > 0) {
     $(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').toggleClass('dsp-none');
     $(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').find('ul').toggleClass('dsp-none')
-  } else { 
-    window.location.href=$(this).parent('.mobile_menu_submenu-evt')[0].getAttribute('href');
+  } else {
+    window.location.href = $(this).parent('.mobile_menu_submenu-evt')[0].getAttribute('href');
   }
 })
 
@@ -528,28 +528,45 @@ function searchResultFn(inputValue) {
         let resultData = res?.searchResult || [];
         let assetData = res?.assetResult || [];
         let cfResult = res?.cfResult || [];
-        if (resultData.length > 0 || assetData.length > 0 || cfResult.length > 0) {
-          renderSearchResult(resultData, assetData, cfResult, parseInt(count[0]));
 
-          if ($('.popular_searches_div-popular_searches .searchresultstate h3').length > 0) {
-            // Case when search results are found
-            $('.search_result_div-default').removeClass("dsp-none").addClass("dsp-block");
-            $('.search_result_div-no_results').removeClass('dsp-block').addClass('dsp-none');
-            $('.popular_searches_div-popular_searches .searchopenstate').toggleClass("dsp-block dsp-none");
-            $('.popular_searches_div-popular_searches .searchresultstate').toggleClass("dsp-none dsp-block");
+        // Check if any results are found
+        if (resultData.length > 0 || assetData.length > 0 || cfResult.length > 0) {
+          // Render search results and return true
+          renderSearchResult(resultData, assetData, cfResult, parseInt(count[0]));
+          return true;
+        } else {
+          // If no results found, return false
+          return false;
+        }
+      })
+      .then(function (resultsFound) {
+        if (resultsFound) {
+          // Show search results if found
+          $('.search_result_div-default').removeClass("dsp-none").addClass("dsp-block");
+          $('.search_result_div-no_results').removeClass('dsp-block').addClass('dsp-none'); // Hide no results found message
+
+          $('.popular_searches_div-popular_searches .searchopenstate').toggleClass("dsp-block dsp-none");
+          $('.popular_searches_div-popular_searches .searchresultstate').toggleClass("dsp-none dsp-block");
+          $('.popular_searches_div-popular_searches .searchresultstate').addClass('apiHit');
+          if ($('.popular_searches_div-popular_searches .searchresultstate').hasClass('apiHit')) {
+            $('.popular_searches_div-popular_searches .searchresultstate').addClass('dsp-block').removeClass('dsp-none');
           }
         } else {
-          // Case when no search results are found
-          // Case when no search results are found
+          // No search results found
           const inputValue = $('#header-search-evt').val();
           if (inputValue.length >= 3) {
+            // Show no results message
             $('.search_result_div-no_results').removeClass('dsp-none').addClass('dsp-block');
             $('.search_result_div-no_results .no_results-heading .searchword').text(' ' + inputValue);
           }
+
+          // Hide search results
           $('.search_result_div-default').addClass("dsp-none");
+
+          // Hide search result state
           $('.popular_searches_div-popular_searches .searchopenstate').addClass("dsp-none");
           $('.popular_searches_div-popular_searches .searchresultstate').removeClass("dsp-block").addClass("dsp-none");
-
+          $('.popular_searches_div-popular_searches .searchresultstate').removeClass('apiHit');
         }
       })
       .catch(function (error) {
@@ -624,7 +641,7 @@ function clearSearchResult() {
 //       spanElements.forEach(function (spanElement) {
 //         spanElement.textContent = '';
 //       });
-      
+
 //       var nameInputs = document.querySelectorAll('.name-input span');
 //       nameInputs.forEach(function (nameInput) {
 //         nameInput.setAttribute('class', '');
@@ -636,7 +653,7 @@ function clearSearchResult() {
 //   }
 // });
 
-function resetHam(){
+function resetHam() {
   $('.more-submenu_list_toggle_evt').parent().removeClass('active');
   $('.more-submenu_list').addClass('dsp-none');
   $('.main-mobile_heading_evt').removeClass("active");
@@ -652,7 +669,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const askExpertFormbg = document.querySelector('.askexpert-formbg');
 
   if (askExpertFormbg) {
-    askExpertSections.forEach(function(askExpertSection) {
+    askExpertSections.forEach(function (askExpertSection) {
       askExpertSection.addEventListener('click', function () {
         let productName = $('.prod-detail-leftupper .cmp-teaser__description h1').text();
         getProductName(productName ? productName : '');
@@ -686,7 +703,7 @@ document.addEventListener('DOMContentLoaded', function () {
         spanElements.forEach(function (spanElement) {
           spanElement.textContent = '';
         });
-        
+
         var nameInputs = document.querySelectorAll('.name-input span');
         nameInputs.forEach(function (nameInput) {
           nameInput.setAttribute('class', '');
