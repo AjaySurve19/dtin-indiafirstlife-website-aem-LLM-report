@@ -35,6 +35,12 @@ $(document).ready(function () {
         $(this).find('.dropdown_wrap .selectedText').text(defaultOption);
     });
 
+    if ($('#registerLabel').hasClass('dsp-none')) {
+        $('#masterPolicy').parents('.left_side_inputs_wrap').css('display','flex');
+    } else {
+        $('#masterPolicy').parents('.left_side_inputs_wrap').css('display','none');
+    }
+
     Array.from($('#numberType .dropdown_wrap ul li')).forEach(function (ele) {
         if ($(ele).text().trim() == $('#numberType .selectedText').text().trim()) {
             // console.log($(ele));
@@ -53,6 +59,15 @@ $(document).ready(function () {
         $(`.register-wrapper #${eleID}`).removeClass('error-active');
         $(`.register-wrapper .error-txt`).html('');
         $('.register-wrapper .right-icon-place').hide();
+        if (eleID == 'registerLabel') {
+            $('#masterPolicy').parents('.left_side_inputs_wrap').css('display','none');
+            $('#masterPolicy').removeClass('dsp-none');
+            $('#masterPolicy').val('');
+        } else {
+            $('#masterPolicy').parents('.left_side_inputs_wrap').css('display','flex');
+            $('#masterPolicy').removeClass('dsp-none');
+            $('#masterPolicy').val('');
+        }
     })
 
     $('.download-buttn').on('click', function (event) {

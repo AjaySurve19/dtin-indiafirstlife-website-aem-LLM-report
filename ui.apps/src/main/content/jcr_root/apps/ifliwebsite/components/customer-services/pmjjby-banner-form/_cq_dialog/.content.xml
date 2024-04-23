@@ -204,6 +204,12 @@
                             </items>
                         </field>
                     </registerAcNo>
+                    <policyLabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Label"
+                        fieldLabel="Enter Policy Label Text"
+                        name="./policyLabel" />
                     <downloadText
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
