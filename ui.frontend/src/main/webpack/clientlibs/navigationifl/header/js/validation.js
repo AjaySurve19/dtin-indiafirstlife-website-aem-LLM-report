@@ -845,7 +845,7 @@ function dobValidation(event) {
     event.currentTarget.value = currentValue;
 
     // Regular expression pattern for date of birth in the format "dd/mm/yyyy" with only '/' and numbers
-    var pattern = /^\/?\d*\/?\d*\/?\d*$/;
+    var pattern = /^\d{1,2}\/\d{1,2}\/\d{4}$/;
 
     if (currentValue != "" && currentValue != undefined) {
         if (!pattern.test(currentValue)) {
