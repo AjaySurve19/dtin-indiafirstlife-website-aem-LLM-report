@@ -6,15 +6,19 @@ document.addEventListener('DOMContentLoaded', function () {
     var activeTab = document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tablist');
     if (activeTab) {
         activeTab.addEventListener('click', function () {
-           callClaimCenterPdfAPI();
+            var searchInputRefresh = document.querySelector(".download_claim_form_tab_orange .cmp-tabs__tabpanel--active .search_section .search_wrapper input");
+
+            callClaimCenterPdfAPI();
 
             /* attach click event for search Button on tab change Start */
-            clickEventSearchButton()
+            clickEventSearchButton();
             /* attach click event for search Button on tab change End */
 
             /* attach click event for category dropdown on tab change Start */
             clickEventCategoryDrop();
             /* attach click event for category dropdown on tab change End */
+
+            searchInputRefresh.value = ''; // Resetting the input value to an empty string
         });
     }
 
