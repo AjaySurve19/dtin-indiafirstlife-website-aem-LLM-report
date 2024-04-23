@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
   //dobCalenderInitialization();
   showHideDetailsOfForm();
   verifyOtpLoanAgainst();
+  setRequiredLoanAmt();
 });
 
 // cross functionality
@@ -430,3 +431,24 @@ function clearOtpPopup() {
     apiError.innerText = '';
   }
 }
+
+document.querySelector("#requiredLoanAmt").addEventListener("input",function(element){
+  requiredloanammount()
+})
+
+function requiredloanammount(){
+  const eligibleAmt = Number(document.getElementById("eligibleLoanAmt").textContent)
+  const requiredAmt = Number(document.getElementById("requiredLoanAmt").value);
+ 
+    if (requiredAmt > eligibleAmt) {
+      document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML="The Required Loan Amount should be Less then Eligible Loan Amount"
+      document.querySelector("#requiredLoanAmt").parentElement.classList.add("error-active");
+    } else{
+      if(document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML!=''){
+        document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML=""
+        document.querySelector("#requiredLoanAmt").parentElement.classList.remove("error-active");
+      }
+    }
+}
+
+

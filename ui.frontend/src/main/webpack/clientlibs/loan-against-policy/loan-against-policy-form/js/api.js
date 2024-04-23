@@ -18,7 +18,7 @@ export function callTokenizationLoanAgainstPolicyApi() {
     });
 
     xhr.open("POST", apiUrl);
-   // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
     //xhr.setRequestHeader("Authorization", "Basic ZDlhNmMyMjcwNmE4NDlmM2IxZmNiZWM2YTE0MjgxMjU6TkRkbU56SXdPVGd0Wm1Rd1pDMDBabVZqTFRreE1XWXRNRFV5WkRrM1ptSTNNMlEw");
 
     xhr.send(data);
@@ -50,7 +50,7 @@ export function callLoanAgainstPolicyApi(access_token) {
 
     callPostAPI(apiUrl, requestJson).then(function (resp) {
 
-        var resp=JSON.parse(dataAes.decrypt(resp.responseJson.data))
+        var resp = JSON.parse(dataAes.decrypt(resp.responseJson.data))
         if (resp.statusCode == 200 && !resp.errorMessage) {
             document.querySelector(".loan-against-policy-form-cont .getpolicydetails-error").innerHTML = "";
             if (document.querySelector('.iflloader-section') != "") {
@@ -63,26 +63,32 @@ export function callLoanAgainstPolicyApi(access_token) {
                     // userdata=response;
                     userdata = resp;
 
-                    document.querySelector(".mobileNumber").value = resp.clientDetailsResponse[0].mobileNumber;
+                    document.querySelector(".lapEmailID").textContent = resp.clientDetailsResponse[0].emailID;
+                    document.querySelector(".mobileNumber").textContent = resp.clientDetailsResponse[0].mobileNumber;
                     document.getElementById("policyNumb").textContent = resp.getPolicySummaryResponse[0].policyNumber;
                     document.querySelectorAll(".policyHolderName").forEach(function (element) {
                         var clientDetails = resp.clientDetailsResponse[0];
                         var fullName = clientDetails.firstName + " " + clientDetails.lastName;
                         element.textContent = fullName;
                     });
-                    document.getElementById("policyStat").textContent = resp.getPolicySummaryResponse[0].policyStatus;
-                    document.getElementById("policyIssueDate").textContent = resp.getPolicySummaryResponse[0].riskCommencementDate;
-                    document.getElementById("policyTerm").textContent = resp.getPolicySummaryResponse[0].policyTerm+"Yrs";
-                    document.getElementById("policyPaymentTerm").textContent = resp.getPolicySummaryResponse[0].premiumTerm+"Yrs";
-                    document.getElementById("eligibleLoanAmt").textContent = resp.getPolicySummaryResponse[0].premiumDueAmount;
-                    document.getElementById("requiredLoanAmt").textContent = resp.getPolicySummaryResponse[0].premiumDueAmount;
+                    // document.getElementById("policyStat").textContent = resp.getPolicySummaryResponse[0].policyStatus;
+                    // document.getElementById("policyIssueDate").textContent = resp.getPolicySummaryResponse[0].riskCommencementDate;
+                    // document.getElementById("policyTerm").textContent = resp.getPolicySummaryResponse[0].policyTerm+"Yrs";
+                    // document.getElementById("policyPaymentTerm").textContent = resp.getPolicySummaryResponse[0].premiumTerm+"Yrs";
+                    const eligibleLoanAmt = document.getElementById("eligibleLoanAmt");
+                    eligibleLoanAmt.textContent = resp.getPolicySummaryResponse[0].premiumDueAmount;
+                    
+                    // document.querySelector(".placelap").textContent= resp.clientDetailsResponse[0].city;
 
+                    // document.getElementById("requiredLoanAmt").value = resp.getPolicySummaryResponse[0].premiumDueAmount;
+                    document.querySelector(".loan-against-policy-data .currentdatelap").textContent=formatteddate();
 
                     formDetails.style.display = "block";
                     formWithLoginButton.style.display = "none";
                 } else {
                     document.querySelector(".loan-against-policy-form-cont .getpolicydetails-error").innerHTML = resp.message;
                 }
+                
             } else {
                 document.querySelector(".loan-against-policy-form-cont .getpolicydetails-error").innerHTML = resp.message;
             }
@@ -120,9 +126,9 @@ function changeDobFormate(dob) {
 /**After  OTP verify*/
 export function websiteotp() {
     let apiUrl = apiConfig.tokenbasedapi;
-   // var data = "grant_type=client_credentials&client_id=ff82fdc39d4a4a36a31683ab5f60aedf&client_secret=YWIyOWE3YjMtZGFjYS00MmM3LWIyM2MtYjA5NmVmZmZhZjhl";
-   var data = new FormData();
-   data.append("siteidentifier", "WebsiteToken");
+    // var data = "grant_type=client_credentials&client_id=ff82fdc39d4a4a36a31683ab5f60aedf&client_secret=YWIyOWE3YjMtZGFjYS00MmM3LWIyM2MtYjA5NmVmZmZhZjhl";
+    var data = new FormData();
+    data.append("siteidentifier", "WebsiteToken");
     var xhr = new XMLHttpRequest();
 
     xhr.addEventListener("readystatechange", function () {
@@ -143,7 +149,6 @@ export function websiteotp() {
 export function omnidocs(access_token) {
 
     let details = userdata;
-    
     var requestobj = {
         "policyNumber": details.getPolicySummaryResponse[0].policyNumber,
         "date": formatteddate(),
@@ -166,17 +171,17 @@ export function omnidocs(access_token) {
     callPostAPI(apiUrl, requestJson).then(function (resp) {
 
         var response = JSON.parse(aes.decrypt(secretKey, resp.responseJson.response));
-        response=JSON.parse(response.Message);
+        response = JSON.parse(response.Message);
         if (response.hasOwnProperty("Omni_Response")) {
 
             if (response.Omni_Response = "Document(s) uploaded successfully.") {
                 callTokenizationCreateCaseApi();
-            }else{
-                var errorsrep=JSON.parse(response.Message);
-                document.querySelector(".surrender-otp-popup .verify-otp-error").innerHTML=errorsrep.Doc_Status;
+            } else {
+                var errorsrep = JSON.parse(response.Message);
+                document.querySelector(".surrender-otp-popup .verify-otp-error").innerHTML = errorsrep.Doc_Status;
             }
         } else {
-            document.querySelector(".surrender-otp-popup .verify-otp-error").innerHTML=response.error;
+            document.querySelector(".surrender-otp-popup .verify-otp-error").innerHTML = response.error;
         }
     })
 
@@ -236,18 +241,18 @@ function callCreateCaseApi(access_token) {
             /* clear inputs Book a time Popup */
             /* clearBookTimePopupValues();  */
 
-            if ( document.querySelector(".surrender-otp-popup .verify-otp-error").style.display == 'block') {
+            if (document.querySelector(".surrender-otp-popup .verify-otp-error").style.display == 'block') {
                 document.querySelector(".surrender-otp-popup .verify-otp-error").style.display = 'none';
             }
         } else {
             if (resp.responseJson.error) {
                 openThankyouPopup();
-               // document.querySelector("#popupreg .regist-text h5").innerHTML ="";
-                document.querySelectorAll("#popupreg .regist-text p").forEach(function (inputtext) { 
+                // document.querySelector("#popupreg .regist-text h5").innerHTML ="";
+                document.querySelectorAll("#popupreg .regist-text p").forEach(function (inputtext) {
                     inputtext.innerHTML = "";
                 })
                 document.querySelector("#popupreg .regist-text p").innerHTML = resp.responseJson.error;
-               // document.querySelector(".surrender-otp-popup .verify-otp-error").textContent = resp.responseJson.error;
+                // document.querySelector(".surrender-otp-popup .verify-otp-error").textContent = resp.responseJson.error;
                 //document.querySelector(".surrender-otp-popup .verify-otp-error").style.display = 'block';
             } else {
                 //document.querySelector(".surrender-otp-popup .verify-otp-error").style.display = 'block';
@@ -258,7 +263,7 @@ function callCreateCaseApi(access_token) {
     });
 }
 
-export function callValidateOtpApi(){
+export function callValidateOtpApi() {
     return new Promise(function (resolve, reject) {
         var requestData = toGenerateValidateOtpRequest();
         callOtpTokenApi().then(function (otp_access_token) {
@@ -286,27 +291,27 @@ export function callValidateOtpApi(){
                     console.error(err);
                     reject(err); /*  Reject the promise in case of an error */
                 });
-        }) .catch(function(error) {
+        }).catch(function (error) {
             console.error('Error:', error.message);
-          });
-    }); 
+        });
+    });
 }
 export function toGenerateValidateOtpRequest() {
     let otpValue = '';
-    var MobileNo = document.querySelector('.loan-policy-data-form [data-key=MobileNo]').value;
+    var MobileNo = document.querySelector('.loan-policy-data-form [data-key=MobileNo]').textContent;
     document.querySelectorAll('.otp-input-wrapper input').forEach(function (eachDigitInput) {
         otpValue += eachDigitInput.value;
     });
 
     var validateOtpRequest = {
-        "ESBOTP":{
-            "validateOTP":{
-                "MobileNo":MobileNo ? MobileNo : "",
-                "Email":"",
-                "OTPGenStatus":"val",
-                "IP":"ESB",
-                "OTP":otpValue ? otpValue : "",
-                "TypeOfEvent":"mobile_verif"
+        "ESBOTP": {
+            "validateOTP": {
+                "MobileNo": MobileNo ? MobileNo : "",
+                "Email": "",
+                "OTPGenStatus": "val",
+                "IP": "ESB",
+                "OTP": otpValue ? otpValue : "",
+                "TypeOfEvent": "mobile_verif"
             }
         }
     }
@@ -322,7 +327,7 @@ function callOtpTokenApi() {
         data.append("siteidentifier", "api_darapi_tokengenerate");
         var xhr = new XMLHttpRequest();
 
-        xhr.addEventListener("readystatechange", function () { 
+        xhr.addEventListener("readystatechange", function () {
             if (this.readyState === 4) {
                 if (this.status >= 200 && this.status < 300) {
                     resolve(JSON.parse(this.responseText).access_token);
