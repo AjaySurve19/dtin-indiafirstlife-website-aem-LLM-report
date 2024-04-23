@@ -40,6 +40,9 @@ public class CFListModel {
 			} catch (LoginException e) {
 				logger.error("LoginException",e.getMessage());
 				return null;
+			}catch (Exception e){
+				logger.error("CFListModel Exception",e.getMessage());
+				return null;
 			}
 		}
 		return null;
