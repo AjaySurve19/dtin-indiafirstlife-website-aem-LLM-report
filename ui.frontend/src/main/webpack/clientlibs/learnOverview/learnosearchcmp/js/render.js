@@ -48,7 +48,7 @@ function processCardObjects(cardObj, searchInputVal, identifier, sectionWrapper,
 
     // Iterate through each card element in the filtered cardObj
     filteredCardObj.forEach(function (cardEle, index) {
-        var isHidden;
+        var isHidden = "";
         if (visibleCount != "") {
             isHidden = index >= visibleCount ? 'dsp-none' : '';
         }
