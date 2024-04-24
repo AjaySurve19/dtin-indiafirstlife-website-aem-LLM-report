@@ -207,6 +207,8 @@
             align-items: center;
             border-radius: 100px;
             background: $honorable-blue;
+            cursor: pointer;
+
 
             a {
                 color: #FFF;
@@ -215,6 +217,7 @@
                 font-style: normal;
                 font-weight: map-get($font-weights, regular);
                 line-height: 18.56px;
+                cursor: pointer;
 
                 @include mobile{
                     font-size: rem(14px);
