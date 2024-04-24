@@ -149,6 +149,7 @@ document.addEventListener("DOMContentLoaded", function () {
       item.classList.add('active');
       content.classList.add('show');
       navbarOverlay.classList.remove('dsp-none');
+      document.querySelector("body").style.overflow = "hidden";
       // On hover of navbar the hambarburger closes.
       if ($('.desktopHumburger').hasClass("hidden")) {
         desktopHamburger.classList.remove("turnImg");
@@ -162,6 +163,7 @@ document.addEventListener("DOMContentLoaded", function () {
     item.addEventListener('mouseout', function () {
       item.classList.remove('active');
       content.classList.remove('show');
+      document.querySelector("body").style.overflow = "auto";
       if (!$('.menu-image').hasClass('turnImg')) {
         navbarOverlay.classList.add('dsp-none');
       }
@@ -171,11 +173,13 @@ document.addEventListener("DOMContentLoaded", function () {
       item.classList.add('active');
       content.classList.add('show');
       navbarOverlay.classList.remove('dsp-none');
+      document.querySelector("body").style.overflow = "hidden";
     });
 
     content.addEventListener('mouseout', function () {
       item.classList.remove('active');
       content.classList.remove('show');
+      document.querySelector("body").style.overflow = "auto";
       if (!$('.menu-image').hasClass('turnImg')) {
         navbarOverlay.classList.add('dsp-none');
       }
