@@ -203,9 +203,6 @@ export function callTokenizationCreateCaseApi() {
     });
 
     xhr.open("POST", apiUrl);
-    // xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
-    // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-
     xhr.send(data);
 }
 
@@ -360,4 +357,114 @@ function formatteddate(){
     // Create formatted date string
     var formattedDate = day + '/' + month + '/' + year;
     return formattedDate;
+}
+
+/**Get Policy Detail Token for User Screen */
+export function callTokenizationpolicyDetails() {
+
+    let apiUrl = apiConfig.tokenbasedapi;
+    // var data = "grant_type=client_credentials";
+    var data = new FormData();
+    data.append("siteidentifier", "tokenizationGetPolicyDetails");
+    var xhr = new XMLHttpRequest();
+
+    xhr.addEventListener("readystatechange", function () {
+        if (this.readyState === 4) {
+            var token = JSON.parse(this.responseText).access_token;
+            callPolicyApi(token);
+        }
+    });
+
+    xhr.open("POST", apiUrl);
+    xhr.send(data);
+}
+/**Get Policy Detail Fetch data for User Screen */
+export function callPolicyApi(access_token) {
+    const currentUrl = window.location.href;
+    const searchParams = new URLSearchParams(new URL(currentUrl).search);
+    let resultValue = searchParams.get('policy');
+    resultValue=aes.decrypt(secretKey,resultValue)
+    var requestData = {
+        "applicationNumber":"",
+        "policyNumber": resultValue,
+        "clientDetails": "yes"
+    }
+    
+    var requestJson = {
+        "requestJson": { "data": dataAes.encrypt(JSON.stringify(requestData)) },
+        "headerJson": {
+            "Authorization": "Bearer " + access_token
+        }
+    }
+
+    let apiUrl = apiConfig.getPolicyDetailsNDP;
+
+    callPostAPI(apiUrl, requestJson).then(function (resp) {
+
+        var resp = JSON.parse(dataAes.decrypt(resp.responseJson.data))
+        if (resp.statusCode == 200 && !resp.errorMessage) {
+            document.querySelector(".loan-against-policy-form-cont .getpolicydetails-error").innerHTML = "";
+            if (document.querySelector('.iflloader-section') != "") {
+                document.querySelector('.iflloader-section').style.display = "none";
+            }
+            if (resp.hasOwnProperty("clientDetailsResponse")) {
+                if (resp.clientDetailsResponse.length > 0) {
+                    userdata = resp;
+
+                    document.querySelector(".loan-policy-data .lapEmailID").textContent = resp.clientDetailsResponse[0].emailID;
+                    document.querySelector(".loan-policy-data .mobileNumber").textContent = resp.clientDetailsResponse[0].mobileNumber;
+                    document.querySelector(".loan-policy-data #policyNumb").textContent = resp.getPolicyDetailsResponse.policyDetails[0].policyNumber;
+                    document.querySelectorAll(".loan-policy-data .policyHolderName").forEach(function (element) {
+                        var clientDetails = resp.clientDetailsResponse[0];
+                        var fullName = clientDetails.firstName + " " + clientDetails.lastName;
+                        element.textContent = fullName;
+                    });
+                   
+                    const eligibleLoanAmt = document.querySelector(".loan-policy-data #eligibleLoanAmt");
+                    eligibleLoanAmt.textContent = resp.getPolicyDetailsResponse.policyDetails[0].premiumDueAmount;
+                    document.querySelector(".loan-policy-data #requiredLoanAmt").setAttribute("readonly",true)
+                    document.querySelector(".loan-against-policy-data .currentdatelap").textContent=formatteddate();
+                } else {
+                    document.querySelector(".loan-against-policy-form-cont .getpolicydetails-error").innerHTML = resp.message;
+                }
+                
+            } else {
+                document.querySelector(".loan-against-policy-form-cont .getpolicydetails-error").innerHTML = resp.message;
+            }
+        }
+    }).catch(function (err) {
+        console.error(err);
+    });
+
+}
+
+/**Website Token */
+export function webSiteTokenApi(requestobj) {
+    let apiUrl = apiConfig.tokenbasedapi;
+    var data = new FormData();
+    data.append("siteidentifier", "WebsiteToken");
+    var xhr = new XMLHttpRequest();
+  
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        var access_token = JSON.parse(this.responseText).access_token;
+        chartdata(access_token, requestobj);
+      }
+    });
+  
+    xhr.open("POST", apiUrl);
+    xhr.send(data);
+  
+}
+
+/**Save Required Amount In Database */
+function saveAmtDatabase() { 
+
+    document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML=""
+    document.querySelector("#requiredLoanAmt").parentElement.classList.remove("error-active");
+    let thankYouPopup = document.getElementById("popupreg");
+    thankYouPopup.style.display = "flex";
+    document.body.style.overflow = "hidden";
+    
+    thankYouPopup.querySelectorAll("p")[thankYouPopup.querySelectorAll("p").length - 1].innerHTML = document.querySelector(".loan-policy-data #agentthankmsg").value;
 }

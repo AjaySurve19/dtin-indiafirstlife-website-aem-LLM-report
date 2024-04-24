@@ -1,0 +1,10 @@
+// Configuration created by Apache Sling JCR Installer
+{
+  "apiEndpoint":"https://uatgcpapi.indiafirstlife.com/getpolicydetail/oauth/token",
+  "siteNameIdentifier":"tokenizationGetPolicyDetails",
+  "clientSecret":"",
+  "authorization":"Basic YTAwMmYyZjliYWQwNDY0NmExMDg4ZDMwN2FmYWY4ZDg6WlRCbU5tVXhNVFl0TjJZeFpTMDBOR1E1TFRrNFpXVXRZVFUwWlRZMk4ySXdOR1Ux",
+  "apiKey":"tokenizationGetPolicyDetails",
+  "clientID":"",
+  "granttype":"client_credentials"
+}
