@@ -4,6 +4,10 @@ export function renderBlogsData(cardObj, searchInputVal, identifier, visibleCoun
 
     const sectionWrapper = $(`[data-identifier=${identifier}] .cards_wrapper`);
 
+    if (visibleCount == "" && searchInputVal != "") {
+        $(sectionWrapper).parent().find('.viewMore').removeClass('dsp-block').addClass('dsp-none');
+    }
+
     // Check if the .cards_wrapper with data-id exists before proceeding
     if (sectionWrapper.length > 0) {
         if (!sectionWrapper.hasClass('cloned')) {
@@ -41,7 +45,7 @@ function createClonedWrapper(sectionWrapper) {
 
 function processCardObjects(cardObj, searchInputVal, identifier, sectionWrapper, tagValue, visibleCount) {
     let hasResults = false;
-    console.log(cardObj);
+    // console.log(cardObj);
 
     // Get the filtered card objects based on the identifier
     const filteredCardObj = (identifier === 'Blogs' && cardObj.hasOwnProperty(tagValue)) ? cardObj[tagValue] : cardObj;
