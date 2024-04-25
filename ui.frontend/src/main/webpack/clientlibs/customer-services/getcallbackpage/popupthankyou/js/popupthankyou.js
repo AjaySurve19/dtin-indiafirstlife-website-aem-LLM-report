@@ -46,7 +46,7 @@ function resetFormAndSelectFirstGender() {
 const closeThankYouBtn = document.querySelector('.cross-img-wrapper #close-thank-you');
 closeThankYouBtn.addEventListener('click', resetFormAndSelectFirstGender);
 
-const closePopup = document.querySelector('.popup-wrapper .close-popup-icon');
+const closePopup = document.querySelector('.popup-wrapper .close-popup-icon');0
 closePopup.addEventListener('click', resetFormAndSelectFirstGender);
 
 const clospopupshadowline = document.querySelector('.mob-img-wrapper #close-thank-you');
