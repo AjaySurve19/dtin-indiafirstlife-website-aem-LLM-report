@@ -1,5 +1,6 @@
 import { callTokenizationCreateCaseApi } from "./api";
 import { isFormValid } from "../../../navigationifl/header/js/validation";
+import { bookCallButtonHeader,getCallBackButtonsHeader } from "../js/analytics";
 
 document.addEventListener('DOMContentLoaded', function () {
     genderSelectionEvent();
@@ -151,6 +152,7 @@ function bookSlotButtonClickEvent() {
                 var lastName = nameParts.slice(1).join(' '); // Join the remaining parts as last name
                 var mobilevalue = document.querySelector("#mobileinput").value;
                 var gendervalue = document.querySelector('.gender-opt .gender .selected p').textContent;
+                bookCallButtonHeader(e.currentTarget.innerText.trim(),mobilevalue,gendervalue);
                 console.log(namevalue, mobilevalue, gendervalue)
 
                 let clientData = {
@@ -202,7 +204,7 @@ function bookNowButtonClickEvent() {
                 }
 
                 let identifer = 'timeSlot';
-
+                getCallBackButtonsHeader(askdatevalue,timeSlotTime);
                 callTokenizationCreateCaseApi(clientData, identifer);
             }
         });
