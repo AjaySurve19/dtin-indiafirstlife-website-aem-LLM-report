@@ -617,8 +617,8 @@ export function openThankYouPopup() {
 }
 
 // book slot btn
-const popup = document.getElementById('askopenpopup');
 //const closeBtn = document.getElementById('askclosepopup');
+const popup = document.getElementById('askopenpopup');
 const timeSlotBtn = document.querySelector('#bookslotbtn');
 
 if (timeSlotBtn) {
@@ -671,14 +671,19 @@ function existingUserBookCallClick() {
       var bookCallData = event;
 
       var formValidation = isFormValid(form);
-
+      var formValidationflag=false;
       $('.book-slot input').each(function () {
         if ($(this).hasClass('select')) {
-          formValidation = true;
-        } else {
-          formValidation = false;
+          formValidationflag = true;
         }
       })
+
+      if (formValidationflag === true) {
+        formValidation = true
+      }
+      if($('#caldate-timeSlot').hasClass('error-active')){
+        formValidation=false;
+      }
 
       if (formValidation) {
         var count = 0;
@@ -691,7 +696,9 @@ function existingUserBookCallClick() {
           document.querySelector(".ask-popup .bookslot-error").innerText = "Please select the time slot";
         } else {
           if ((event.target.closest('.askexpert-open')).getAttribute('data-key') == 'bookSlotButtonExistingUser') {
-            callTokenizationCreateCaseApi(bookCallData);
+            if(!event.target.closest('.askexpert-open').hasAttribute('data-header-cta')){
+              callTokenizationCreateCaseApi(bookCallData);
+            }
           }
         }
       } else {

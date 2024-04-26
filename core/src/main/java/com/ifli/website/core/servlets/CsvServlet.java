@@ -1,5 +1,6 @@
 package com.ifli.website.core.servlets;
 
+import com.ifli.website.core.constants.IFLConstants;
 import com.ifli.website.core.services.CsvService;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.sling.api.SlingHttpServletRequest;
@@ -24,7 +25,7 @@ import java.util.Objects;
 		Constants.SERVICE_DESCRIPTION + "= AsianPaints Revamp CSV Endpoint Servlet",
 		"sling.servlet.methods=" + HttpConstants.METHOD_GET,
 		"sling.servlet.methods=" + HttpConstants.METHOD_POST,
-		"sling.servlet.resourceTypes=" + "/apps/ifli/branch",
+		"sling.servlet.resourceTypes=" + IFLConstants.csv_Node,
 		"sling.servlet.extension=json"
 })
 public class CsvServlet extends SlingAllMethodsServlet {

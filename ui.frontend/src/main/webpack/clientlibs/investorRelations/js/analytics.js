@@ -33,7 +33,7 @@ export function downloadPdfAnalytics(e){
 //Download PDF Dropdown filter Analytics Start
 
 export function downloadPdfFilterAnalytics(e){
-        var filterValue = e.currentTarget.innerText.trim();
+        var filterValue = e.currentTarget.querySelector(".active").innerText.trim();
         var ctaTitle = e.currentTarget.closest(".medi-addr").querySelector(".add-label").innerText.trim();
         var componentName = "download section";
         if(e.currentTarget.closest(".investment-tab-container")){

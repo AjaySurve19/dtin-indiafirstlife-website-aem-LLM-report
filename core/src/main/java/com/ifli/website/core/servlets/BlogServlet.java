@@ -2,6 +2,7 @@ package com.ifli.website.core.servlets;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.*;
+import com.ifli.website.core.constants.IFLConstants;
 import com.ifli.website.core.models.services.BlogDetailsModelService;
 import com.ifli.website.core.models.services.TreasureContentModelService;
 import org.apache.sling.api.SlingHttpServletRequest;
@@ -28,7 +29,7 @@ import java.util.Map;
 		Constants.SERVICE_DESCRIPTION+"= Blogs Content API Servlet",
 		"sling.servlet.methods=" + HttpConstants.METHOD_GET,
 		"sling.servlet.methods=" + HttpConstants.METHOD_POST,
-		"sling.servlet.resourceTypes=" + "/apps/ifli/blogs",
+		"sling.servlet.resourceTypes=" + IFLConstants.blog_Node,
 		"sling.servlet.extension=json"
 })
 public class BlogServlet extends SlingAllMethodsServlet {
@@ -37,10 +38,10 @@ public class BlogServlet extends SlingAllMethodsServlet {
 	private static final String DATA="data";
 
 	@Reference
-	BlogDetailsModelService blogDetailsModelService;
+	transient 	BlogDetailsModelService blogDetailsModelService;
 
 	@Reference
-	ResourceResolverFactory resResolverFactory;
+	transient ResourceResolverFactory resResolverFactory;
 	@Override
 	protected void doPost(SlingHttpServletRequest request, SlingHttpServletResponse response) throws ServletException, IOException {
 		response.setContentType("application/json");
@@ -62,10 +63,11 @@ public class BlogServlet extends SlingAllMethodsServlet {
 		boolean blogpage= Boolean.parseBoolean(dataJson.get("blogpage").getAsString());
 		List<String>  pagetags= new ArrayList<>();
 		String blogpagepath=dataJson.get("blogpagepath").getAsString();
-
-		Map<String, List<Object>> finalMap=blogDetailsModelService.getListBlogDetails(identifier, Arrays.asList(tagList),count,basepagepath,specificpath,pagepath,blogpage,pagetags,blogpagepath,resResolverFactory);
+		boolean catpage=false;
+		Map<String, List<Object>> finalMap=blogDetailsModelService.getListBlogDetails(identifier, Arrays.asList(tagList),count,basepagepath,specificpath,pagepath,blogpage,pagetags,blogpagepath,catpage,resResolverFactory);
 		response.getWriter().println(convertMapToJson(finalMap));
 	}
+	@SuppressWarnings("squid:S2221")
 	public JsonObject convertMapToJson(Map<String, List<Object>> finalMap) {
 		ObjectMapper objectMapper = new ObjectMapper();
 		try {
@@ -73,7 +75,7 @@ public class BlogServlet extends SlingAllMethodsServlet {
 			String json = objectMapper.writeValueAsString(finalMap);
 			return JsonParser.parseString(json).getAsJsonObject();
 		} catch (Exception e) {
-			e.printStackTrace(); // Handle the exception according to your needs
+			logger.error("Exception"+e.getMessage()); // Handle the exception according to your needs
 			return null;
 		}
 	}

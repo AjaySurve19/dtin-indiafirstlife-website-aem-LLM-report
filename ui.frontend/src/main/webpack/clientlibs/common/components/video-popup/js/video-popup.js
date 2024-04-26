@@ -30,6 +30,15 @@ document.addEventListener('DOMContentLoaded', function () {
         };
     });
 
+    // Attach event listener to a parent element
+    document.addEventListener('click', function (e) {
+        // Check if the clicked element has the data-video-link attribute
+        if (e.target && e.target.matches('[data-video-link]')) {
+            var link = e.target.getAttribute('data-video-link');
+            openPopup(link);
+        }
+    });
+
     // Add onclick functionality for the button in JavaScript to close the popup
     try {
         document.getElementById('close-popup').onclick = closePopup;

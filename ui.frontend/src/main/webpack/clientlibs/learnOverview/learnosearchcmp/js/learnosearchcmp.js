@@ -46,11 +46,12 @@ $(document).ready(function () {
         $('.learnOverview__cards_section').each(function () {
             let currentElement = $(this);
             let identifier = currentElement.data('identifier');
+            let visibleCount = currentElement.data('count');
             callGetSearchApiCallBlogs(currentElement).then(function (res) {
                 // console.log(res)
                 let dataDetails = res?.details;
 
-                getAllCardDetails(dataDetails, resultValue, identifier);
+                getAllCardDetails(dataDetails, resultValue, identifier, visibleCount);
             }).catch(function (error) {
                 console.error(error);
             });
@@ -63,6 +64,7 @@ $(document).ready(function () {
         $('.learnOverview__cards_section').each(function () {
             let currentElement = $(this);
             let identifier = currentElement.data('identifier');
+            let visibleCount = currentElement.data('count');
             callGetSearchApiCallBlogs(currentElement).then(function (res) {
                 // console.log(res)
                 let dataDetails = res?.details;
@@ -82,7 +84,7 @@ $(document).ready(function () {
                     }
                 });
 
-                getAllCardDetails(dataDetails, inputValue, identifier);
+                getAllCardDetails(dataDetails, inputValue, identifier, visibleCount);
             }).catch(function (error) {
                 console.error(error);
             });
@@ -94,7 +96,7 @@ $(document).ready(function () {
     $('.learn-bannersearch-input').on('input', function () {
         if ($(this).val().length == "") {
             $('.apiData').remove();
-            $('.cloned').removeClass('dsp-none');
+            $('.cards_wrapper').removeClass('dsp-none');
             if ($('.checked').length > 0) {
                 $('.viewMore').removeClass('dsp-none').addClass('dsp-block');
             } else {
@@ -113,3 +115,36 @@ $(document).ready(function () {
     })
 
 })
+
+export function videopopupreinit() {
+    // Open the video popup
+    function openPopup(link) {
+        const videoPopupIframe = document.querySelector('#videoPopup iframe');
+        videoPopupIframe.setAttribute('src', link);
+        document.querySelector('#videoPopup').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Close the video popup 
+    function closePopup() {
+        const videoPopupIframe = document.querySelector('#videoPopup iframe');
+        videoPopupIframe.setAttribute('src', '');
+        document.getElementById('videoPopup').style.display = 'none';
+        document.body.style.overflow = 'visible';
+    }
+
+    // Close the video popup if the overlay is clicked
+    window.addEventListener('click', function (event) {
+        if (event.target === document.getElementById('videoPopup')) {
+            closePopup();
+        }
+    });
+
+    // Add onclick functionality for elements with the data-video-link attribute
+    document.querySelectorAll('[data-video-link]').forEach(function (element) {
+        element.onclick = function (e) {
+            var link = e.currentTarget.getAttribute('data-video-link');
+            openPopup(link);
+        };
+    });
+}

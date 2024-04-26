@@ -38,12 +38,15 @@ function resetFormAndSelectFirstGender() {
         }
         firstGenderOption.classList.add('selected');
     }
+
+    // Reset cross icons
+    $('#myForm .right-icon-place').hide();
 }
 
 const closeThankYouBtn = document.querySelector('.cross-img-wrapper #close-thank-you');
 closeThankYouBtn.addEventListener('click', resetFormAndSelectFirstGender);
 
-const closePopup = document.querySelector('.popup-wrapper .close-popup-icon');
+const closePopup = document.querySelector('.popup-wrapper .close-popup-icon');0
 closePopup.addEventListener('click', resetFormAndSelectFirstGender);
 
 const clospopupshadowline = document.querySelector('.mob-img-wrapper #close-thank-you');

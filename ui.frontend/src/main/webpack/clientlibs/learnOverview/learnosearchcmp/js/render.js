@@ -1,4 +1,5 @@
-export function renderBlogsData(cardObj, searchInputVal, identifier) {
+import { videopopupreinit } from "./learnosearchcmp"
+export function renderBlogsData(cardObj, searchInputVal, identifier, visibleCount) {
     // Remove existing .apiData elements
 
     const sectionWrapper = $(`[data-identifier=${identifier}] .cards_wrapper`);
@@ -27,7 +28,7 @@ export function renderBlogsData(cardObj, searchInputVal, identifier) {
         });
 
         // Process card objects only once per sectionWrapper
-        processCardObjects(cardObj, searchInputVal, identifier, $(`[data-identifier=${identifier}] .apiData`), tagValue);
+        processCardObjects(cardObj, searchInputVal, identifier, $(`[data-identifier=${identifier}] .apiData`), tagValue, visibleCount);
     } else {
         console.log(`No .cards_wrapper element with data-id found in section`);
     }
@@ -38,22 +39,44 @@ function createClonedWrapper(sectionWrapper) {
     return clonedWrapper;
 }
 
-function processCardObjects(cardObj, searchInputVal, identifier, sectionWrapper, tagValue) {
+function processCardObjects(cardObj, searchInputVal, identifier, sectionWrapper, tagValue, visibleCount) {
     let hasResults = false;
-    console.log(cardObj);
+    // console.log(cardObj);
 
     // Get the filtered card objects based on the identifier
     const filteredCardObj = (identifier === 'Blogs' && cardObj.hasOwnProperty(tagValue)) ? cardObj[tagValue] : cardObj;
 
+    let searchValueIncludedArray = []; // Array to store whether search value is included for each card
     // Iterate through each card element in the filtered cardObj
-    filteredCardObj.forEach(function (cardEle) {
-        const html = generateCardHTML(cardEle, searchInputVal);
-        if (html !== "") {
-            $(sectionWrapper).append(html); // Append to the section wrapper
-            hasResults = true;
+    filteredCardObj.forEach(function (cardEle, index) {
+
+        const isSearchValueIncluded = includesSearchValue(cardEle, searchInputVal);
+        searchValueIncludedArray.push(isSearchValueIncluded);
+
+        let trueCount = searchValueIncludedArray.filter(value => value === true).length;
+
+        var isHidden = "";
+        if (visibleCount !== "" && trueCount > visibleCount) {
+            isHidden = 'dsp-none ' + index;
+        }
+        if (searchValueIncludedArray.length > 0) {
+            const html = generateCardHTML(cardEle, searchInputVal, isHidden);
+            if (html !== "") {
+                $(sectionWrapper).append(html); // Append to the section wrapper
+                hasResults = true;
+            }
         }
     });
 
+    let trueCount = searchValueIncludedArray.filter(value => value === true).length;
+
+    if ((searchValueIncludedArray.length > 0 && trueCount <= visibleCount)) {
+        $(sectionWrapper).parent().find('.viewMore').removeClass('dsp-block').addClass('dsp-none');
+    } else {
+        $(sectionWrapper).parent().find('.viewMore').removeClass('dsp-none').addClass('dsp-block');
+    }
+
+    videopopupreinit();
     // If no results found and the message does not already exist, append "No Result Found" message to the correct section wrapper
     if (!hasResults && $(sectionWrapper).find('#noResultsMessage').length === 0) {
         $(sectionWrapper).append('<div id="noResultsMessage">No Result Found</div>');
@@ -62,27 +85,35 @@ function processCardObjects(cardObj, searchInputVal, identifier, sectionWrapper,
 
 }
 
-function generateCardHTML(data, searchInputVal) {
+function generateCardHTML(data, searchInputVal, isHidden) {
     const isSearchValueIncluded = includesSearchValue(data, searchInputVal);
-    let featuredImage = data.featuredImage ? data.featuredImage : '';
-    let pageUrl = data.pageurl ? data.pageurl + '.html' : '';
+    let featuredImage = data.featuredImage ? data.featuredImage : data.podcastimage ? data.podcastimage : '';
+    let pageUrl = data.hasOwnProperty('pageurl') ? data.pageurl + '.html' : '';
     let title = data.blogtitle ? data.blogtitle : data.podcasttitle ? data.podcasttitle : '';
     let authorName = data.authorName ? data.authorName : data.poddesc ? data.poddesc : '';
     let blogDate = data.blog_date ? data.blog_date : data.podcastdate ? data.podcastdate : '';
     let viewcount = data.hasOwnProperty("viewcount") && data.viewcount != '' ? '• ' + data.viewcount + ' Views' : '';
     let blogDesc = data.blog_desc ? data.blog_desc : '';
     let podcastaudio = data.podcastaudio ? data.podcastaudio : '';
-    let youtubeId = data.youtubeId ? 'https://www.youtube.com/embed/'+data.youtubeId : '';
+    let youtubeId = data.hasOwnProperty('youtubeId') ? 'https://www.youtube.com/embed/' + data.youtubeId : '';
+
+    let videostring = '';
+    if (youtubeId != null && youtubeId != undefined && youtubeId != '') {
+        videostring = '<div class="card_img-section card_video-section" data-video-link="' + youtubeId + '">';
+    } else {
+        videostring = '<div class="card_img-section card_video-section">';
+    }
+    videostring += '<img src = "' + featuredImage + '" alt = "card-image" class="card-img">'
+    videostring += '</div>'
+    let hrefattr = '';
+    if (pageUrl != '') {
+        hrefattr = 'href=' + pageUrl;
+    }
 
     if (isSearchValueIncluded && (featuredImage || pageUrl || title || authorName || blogDate || viewcount || blogDesc || podcastaudio)) {
         return `
-            <a class="card" href="${pageUrl}">
-                <div class="card_img-section card_video-section" data-video-link="${youtubeId}">
-                    <img src="${featuredImage}" alt="card-image" class="card-img">
-                    <video width="411" controls class="card-video ${data.podcastaudio ? data.podcastaudio : 'dsp-none'}">
-                        <source src="${podcastaudio}" type="video/mp4">
-                    </video>
-                </div>
+            <a class="card ${isHidden}" ${hrefattr}>
+                ${videostring}
                 <div class="card_content-section">
                     <span class="card_title">${title}</span>
                     <div class="card-details">

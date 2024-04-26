@@ -83,13 +83,16 @@ public class NavUpdateImpl implements NavUpdateService {
 
 			return false;
 		} catch (LoginException e) {
-			throw new RuntimeException(e);
+			logger.error("LoginException",e.getMessage());
 		} finally {
-			resourceResolver.close();
-			if (session.isLive()) {
+			if (resourceResolver != null) {
+				resourceResolver.close();
+			}
+			if (session != null && session.isLive()) {
 				session.logout();
 			}
 		}
+		return false;
 	}
 
 	public void contentFragmentUpdate(Session session, JsonElement navjson, String nav) {
@@ -368,12 +371,13 @@ public class NavUpdateImpl implements NavUpdateService {
 			logger.debug("Nav Details: ", navresponseJsonString);
 			return navresponseJsonString;
 		} catch (UnsupportedEncodingException e) {
-			throw new RuntimeException(e);
+			logger.debug("UnsupportedEncodingException"+e.getMessage());
 		} catch (ClientProtocolException e) {
-			throw new RuntimeException(e);
+			logger.debug("ClientProtocolException"+e.getMessage());
 		} catch (IOException e) {
-			throw new RuntimeException(e);
+			logger.debug("IOException"+e.getMessage());
 		}
+		return "";
 	}
 
 	public  String navreturn(){
@@ -435,12 +439,13 @@ public class NavUpdateImpl implements NavUpdateService {
 			logger.debug("Nav Returns Details: ", navresponseJsonString);
 			return navresponseJsonString;
 		} catch (UnsupportedEncodingException e) {
-			throw new RuntimeException(e);
+			logger.error("UnsupportedEncodingException", e.getMessage());
 		} catch (ClientProtocolException e) {
-			throw new RuntimeException(e);
+			logger.error("ClientProtocolException", e.getMessage());
 		} catch (IOException e) {
-			throw new RuntimeException(e);
+			logger.error("IOException", e.getMessage());
 		}
+		return  "";
 	}
 
 	public  String RoundToTwoDigits(String irr){

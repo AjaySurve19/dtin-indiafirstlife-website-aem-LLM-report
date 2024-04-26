@@ -52,6 +52,7 @@ $(document).ready(function () {
         $(`.register-wrapper .error-txt`).removeClass('d-block');
         $(`.register-wrapper #${eleID}`).removeClass('error-active');
         $(`.register-wrapper .error-txt`).html('');
+        $('.register-wrapper .right-icon-place').hide();
     })
 
     $('.download-buttn').on('click', function (event) {
@@ -72,6 +73,8 @@ $(document).ready(function () {
                     document.querySelector('.popup-thankyou').style.display = 'block';
                     document.body.style.overflow = 'hidden';
                     downloadPdf(base64String, 'PMJJBY_COI_form.pdf');
+                    $('.input_wrapper').find('input').val('');
+                    $('.input_wrapper').find('.right-icon-place').css('display','none');
                 } else {
                     console.log('Error');
                     if (document.querySelector('.iflloader-section') != "") {

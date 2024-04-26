@@ -233,7 +233,7 @@
           }
         }
 
-        .border-bottom {}
+        // .border-bottom {}
       }
     }
   }
@@ -258,10 +258,12 @@
         position: unset;
         top: unset;
         z-index: unset;
+
         @include mobile {
           padding: 24px 0 8px;
           border-bottom: 1px solid #DEDCDD;
           margin-bottom: 40px;
+          flex-wrap: nowrap;
         }
 
         .cmp-tabs__tab {
@@ -290,6 +292,7 @@
             border-radius: 8px 8px 1px 1px;
             border-bottom: 3px solid orange;
             padding: 17px 24px 16px 24px;
+
             &::before {
               content: "";
               width: unset;
@@ -297,6 +300,7 @@
               background-image: url("/content/dam/ifliwebsite/icons/right-tab-arrow.png");
 
             }
+
             @include mobile {
               padding: 20px 16px;
 
@@ -307,8 +311,9 @@
     }
   }
 }
-.non-stickey-tab{
-  .cmp-tabs__tablist{
+
+.non-stickey-tab {
+  .cmp-tabs__tablist {
     position: sticky;
     z-index: 1;
   }

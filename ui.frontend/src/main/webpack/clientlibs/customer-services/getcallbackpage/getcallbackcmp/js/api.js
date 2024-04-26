@@ -1,5 +1,5 @@
 import { generateGetCustomerDetailsRequest } from "../js/biz";
-import { generateCreateCaseRequest , updateCreateCaseRequest } from "../js/biz";
+import { generateCreateCaseRequest, updateCreateCaseRequest } from "../js/biz";
 import { openThankYouPopup } from "../js/getcallback";
 import { customerPolicyDetailsHtmlTemplate } from "../js/render";
 import { closeBookTimePopup } from "../../../../customer-service/popup/js/popup";
@@ -17,24 +17,24 @@ export function callTokenizationGetCustomerDetails(analyticsElem) {
     xhr.addEventListener("readystatechange", function () {
         if (this.readyState === 4) {
             var access_token = JSON.parse(this.responseText).access_token;
-            callGetCustomerDetailsApi(access_token,analyticsElem);
+            callGetCustomerDetailsApi(access_token, analyticsElem);
         }
     });
 
     xhr.open("POST", apiUrl);
     //xhr.setRequestHeader("Authorization", "Basic ZDlhNmMyMjcwNmE4NDlmM2IxZmNiZWM2YTE0MjgxMjU6TkRkbU56SXdPVGd0Wm1Rd1pDMDBabVZqTFRreE1XWXRNRFV5WkRrM1ptSTNNMlEw");
-   // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
 
     xhr.send(data);
 }
 
 /* get customer Details API Call */
-function callGetCustomerDetailsApi(access_token,analyticsElem) {
+function callGetCustomerDetailsApi(access_token, analyticsElem) {
 
     var requestData = generateGetCustomerDetailsRequest();
 
     var requestJson = {
-        "requestJson": { "data": dataAes.encrypt(JSON.stringify(requestData))},
+        "requestJson": { "data": dataAes.encrypt(JSON.stringify(requestData)) },
         "headerJson": {
             "Authorization": "Bearer " + access_token
             //"encryptedIsFalse":"true"
@@ -44,14 +44,16 @@ function callGetCustomerDetailsApi(access_token,analyticsElem) {
     let apiUrl = apiConfig.getCustomerDetails;
     let apiError = document.querySelector('.getcallback-container .getcustomerdetails-error');
     callPostAPI(apiUrl, requestJson).then(function (resp) {
-        if(  document.querySelector('.iflloader-section')!="")
-        {
-            document.querySelector('.iflloader-section').style.display="none";
+        if (document.querySelector('.iflloader-section') != "") {
+            document.querySelector('.iflloader-section').style.display = "none";
+            document.body.style.overflow = 'auto';
+
+
 
         }
-       
+
         if (resp.statusCode == 200) {
-        
+
             var resp = dataAes.decrypt(resp.responseJson.data);
             resp = JSON.parse(resp);
             if (resp.success == 'true') {
@@ -97,23 +99,23 @@ export function callTokenizationCreateCaseApi(bookCallData) {
     xhr.addEventListener("readystatechange", function () {
         if (this.readyState === 4) {
             var access_token = JSON.parse(this.responseText).access_token;
-            callCreateCaseApi(access_token , bookCallData);
+            callCreateCaseApi(access_token, bookCallData);
         }
     });
 
     xhr.open("POST", apiUrl);
-   // xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
-   // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    // xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
+    // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
 
     xhr.send(data);
 }
 
 /* createcase API Call */
-function callCreateCaseApi(access_token , bookCallData) {
+function callCreateCaseApi(access_token, bookCallData) {
 
     var requestData = generateCreateCaseRequest();
-    if(bookCallData){
-        requestData = updateCreateCaseRequest(requestData , bookCallData);
+    if (bookCallData) {
+        requestData = updateCreateCaseRequest(requestData, bookCallData);
     }
 
     var requestJson = {
@@ -126,24 +128,28 @@ function callCreateCaseApi(access_token , bookCallData) {
     let apiUrl = apiConfig.createcase_sf;
     let apiError = document.querySelector('.getcallback-container .createcaseapi-error');
     callPostAPI(apiUrl, requestJson).then(function (resp) {
-        if(  document.querySelector('.iflloader-section')!="")
-        {
-            document.querySelector('.iflloader-section').style.display="none";
+        if (document.querySelector('.iflloader-section') != "") {
+            document.querySelector('.iflloader-section').style.display = "none";
+            document.body.style.overflow = 'auto';
+
 
         }
         if (resp.statusCode == 200 && resp.responseJson.hasOwnProperty('success')) {
             openThankYouPopup();
             /* Close Book time Popup */
-            if(bookCallData){
+            if (bookCallData) {
                 closeBookTimePopup();
             }
             /* clear inputs Book a time Popup */
             /* clearBookTimePopupValues();  */
-            if(apiError.style.display == 'block'){
+            if (apiError.style.display == 'block') {
                 apiError.style.display = 'none';
             }
         } else {
             if (resp.responseJson.error) {
+                if (document.querySelector("#askopenpopup").style.display == 'block') {
+                    document.querySelector("#askopenpopup").style.display = "none";
+                }
                 apiError.textContent = resp.responseJson.error;
                 apiError.style.display = 'block';
             } else {
