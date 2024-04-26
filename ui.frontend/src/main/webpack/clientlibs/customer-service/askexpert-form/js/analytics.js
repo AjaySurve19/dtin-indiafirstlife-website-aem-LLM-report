@@ -1,0 +1,22 @@
+import { askanexpertctaClick,bookaCall } from "../../../analytics/js/data-layer";
+
+//Header Book A Call Form Button Analytics Start
+
+export function getCallBackButtonsHeader(date,timeSlot){
+    var applicationId = "ask an expert";
+    var productId='';
+    bookaCall(date,timeSlot,applicationId,productId);
+}
+
+//Header Book A Call Form Button Analytics End
+
+//Header Get Call Back Form Button Analytics Start
+
+export function bookCallButtonHeader(ctaText,mobileNo,gender){
+    var applicationId = '';
+    var componentName = "ask an expert";
+    var productId='';
+    askanexpertctaClick(ctaText,mobileNo,gender,applicationId,productId,componentName);
+}
+
+//Header Get Call Back Form Button Analytics End

@@ -7,7 +7,10 @@ import { pageintialization } from '../../../analytics/js/data-layer';
         const pageType = document.getElementById('pageType').value;
         const siteSection = document.getElementById('siteSection').value;
         const siteSubSection = document.getElementById('siteSubSection').value;
-            pageintialization(pageName, pageType, siteSection, siteSubSection);
+        var productId = productId ? productId : '';
+        var loginStatus = '';
+        var userId = '';
+            pageintialization(pageName, pageType, siteSection, siteSubSection,productId,loginStatus,userId);
         });
     } catch (err) {
         console.log(err)
