@@ -124,7 +124,7 @@ function changeDobFormate(dob) {
 }
 
 /**After  OTP verify*/
-export function websiteotp() {
+export function websiteotp(requestobj) {
     let apiUrl = apiConfig.tokenbasedapi;
     // var data = "grant_type=client_credentials&client_id=ff82fdc39d4a4a36a31683ab5f60aedf&client_secret=YWIyOWE3YjMtZGFjYS00MmM3LWIyM2MtYjA5NmVmZmZhZjhl";
     var data = new FormData();
@@ -134,7 +134,7 @@ export function websiteotp() {
     xhr.addEventListener("readystatechange", function () {
         if (this.readyState === 4) {
             var access_token = JSON.parse(this.responseText).access_token;
-            omnidocs(access_token);
+            omnidocs(access_token,requestobj);
         }
     });
 
@@ -146,20 +146,20 @@ export function websiteotp() {
 }
 
 /**Generate and upload PDF For loan against*/
-export function omnidocs(access_token) {
+export function omnidocs(access_token,requestobj) {
 
     let details = userdata;
     var requestobj = {
-        "policyNumber": details.getPolicySummaryResponse[0].policyNumber,
+        "policyNumber": document.querySelector(".loan-policy-data-form #policyNumb").innerHTML,
         "date": formatteddate(),
-        "username": details.clientDetailsResponse[0].firstName + details.clientDetailsResponse[0].lastName,
-        "mobileNumber": details.clientDetailsResponse[0].mobileNumber,
-        "emailID": details.clientDetailsResponse[0].emailID,
+        "username":  document.querySelector(".loan-policy-data-form .policyHolderName").innerHTML,
+        "mobileNumber":  document.querySelector(".loan-policy-data-form .mobileNumber").innerHTML,
+        "emailID": document.querySelector(".loan-policy-data-form .lapEmailID").innerHTML,
         "TRUE": "true",
-        "premiumDueAmount": details.getPolicySummaryResponse[0].premiumDueAmount,
-        "premiumDueAmountWords": toWords(Number(details.getPolicySummaryResponse[0].premiumDueAmount)),
+        "premiumDueAmount": document.querySelector(".loan-policy-data-form #eligibleLoanAmt").innerHTML,
+        "premiumDueAmountWords": toWords(Number(document.querySelector(".loan-policy-data-form #eligibleLoanAmt").innerHTML)),
         "Verified by OTP (Default Text)": "Verified OTP",
-        "pincode": details.clientDetailsResponse[0].pincode
+        "pincode": document.querySelector(".loan-policy-data-form #placelap").value
     }
     var requestJson = {
         "requestJson": { "data": aes.encrypt(secretKey, JSON.stringify(requestobj)) },
@@ -213,9 +213,9 @@ function callCreateCaseApi(access_token) {
         "source": "Website",
         "channel": "Persistency Campaign",
         "comments": "Loan against Policy",
-        "email": userdata.clientDetailsResponse[0].emailID,
-        "mobile": userdata.clientDetailsResponse[0].mobileNumber,
-        "policyNumber": userdata.getPolicySummaryResponse[0].policyNumber,
+        "email": document.querySelector(".loan-policy-data-form .lapEmailID").innerHTML,
+        "mobile": document.querySelector(".loan-policy-data-form .mobileNumber").innerHTML,
+        "policyNumber": document.querySelector(".loan-policy-data-form #policyNumb").innerHTML,
         "caseSubType": "Policy Loans",
         "caseType": "Policy Servicing",
         "category": "Request"
@@ -241,6 +241,9 @@ function callCreateCaseApi(access_token) {
             if (document.querySelector(".surrender-otp-popup .verify-otp-error").style.display == 'block') {
                 document.querySelector(".surrender-otp-popup .verify-otp-error").style.display = 'none';
             }
+            let thankYouPopup = document.getElementById("popupreg");
+            thankYouPopup.querySelectorAll("p")[thankYouPopup.querySelectorAll("p").length - 1].innerHTML = document.querySelector(".loan-policy-data #userthankmsg").value;
+            thankYouPopup.querySelectorAll("p")[thankYouPopup.querySelectorAll("p").length - 1].innerHTML.replaceAll("<<caseid>>",resp.message)
         } else {
             if (resp.responseJson.error) {
                 openThankyouPopup();
@@ -380,6 +383,7 @@ export function callTokenizationpolicyDetails() {
 }
 /**Get Policy Detail Fetch data for User Screen */
 export function callPolicyApi(access_token) {
+   
     const currentUrl = window.location.href;
     const searchParams = new URLSearchParams(new URL(currentUrl).search);
     let resultValue = searchParams.get('policy');
@@ -423,7 +427,8 @@ export function callPolicyApi(access_token) {
                     const eligibleLoanAmt = document.querySelector(".loan-policy-data #eligibleLoanAmt");
                     eligibleLoanAmt.textContent = resp.getPolicyDetailsResponse.policyDetails[0].premiumDueAmount;
                     document.querySelector(".loan-policy-data #requiredLoanAmt").setAttribute("readonly",true)
-                    document.querySelector(".loan-against-policy-data .currentdatelap").textContent=formatteddate();
+                    document.querySelector(".loan-against-policy-data .currentdatelap").textContent = formatteddate();
+                    webSiteTokenApi();
                 } else {
                     document.querySelector(".loan-against-policy-form-cont .getpolicydetails-error").innerHTML = resp.message;
                 }
@@ -439,7 +444,7 @@ export function callPolicyApi(access_token) {
 }
 
 /**Website Token */
-export function webSiteTokenApi(requestobj) {
+export function webSiteTokenApi() {
     let apiUrl = apiConfig.tokenbasedapi;
     var data = new FormData();
     data.append("siteidentifier", "WebsiteToken");
@@ -448,7 +453,7 @@ export function webSiteTokenApi(requestobj) {
     xhr.addEventListener("readystatechange", function () {
       if (this.readyState === 4) {
         var access_token = JSON.parse(this.responseText).access_token;
-        chartdata(access_token, requestobj);
+        saveAmtDatabase(access_token);
       }
     });
   
@@ -458,13 +463,105 @@ export function webSiteTokenApi(requestobj) {
 }
 
 /**Save Required Amount In Database */
-function saveAmtDatabase() { 
+function saveAmtDatabase(access_token) { 
 
-    document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML=""
-    document.querySelector("#requiredLoanAmt").parentElement.classList.remove("error-active");
-    let thankYouPopup = document.getElementById("popupreg");
-    thankYouPopup.style.display = "flex";
-    document.body.style.overflow = "hidden";
+    let loandata = {}
+
+    const currentUrl = window.location.href;
+    const searchParams = new URLSearchParams(new URL(currentUrl).search);
+    const resultValue = searchParams.get('policy');
+    if (resultValue != null) {
+        loandata = {
+            "loanAgainstPolicyReq": {
+                "policyNumber": document.getElementById("policyNumb").textContent,
+                "policyHolder": "",
+                "policyTerm": "",
+                "policyStatus": "",
+                "policyPaymentTerm": "",
+                "policyIssueDate": "",
+                "eligibleLoanAmount": "",
+                "requiredLoanAmount": "",
+                "flag": "",
+                "operation": "retrieve"
+            }
+        }
+    } else {
+        loandata = {
+            "loanAgainstPolicyReq": {
+                "policyNumber": document.getElementById("policyNumb").textContent,
+                "policyHolder": "",
+                "policyTerm": "",
+                "policyStatus": "",
+                "policyPaymentTerm": "",
+                "policyIssueDate": "",
+                "eligibleLoanAmount": document.querySelector(".loan-against-policy-data #eligibleLoanAmt").textContent,
+                "requiredLoanAmount":document.querySelector(".loan-against-policy-data #requiredLoanAmt").value,
+                "flag": "",
+                "operation": "save"
+            }
+        }
+    }
+      
     
-    thankYouPopup.querySelectorAll("p")[thankYouPopup.querySelectorAll("p").length - 1].innerHTML = document.querySelector(".loan-policy-data #agentthankmsg").value;
+    var requestJson = {
+        "requestJson": { "data": aes.encrypt(secretKey, JSON.stringify(loandata)) },
+        "headerJson": {
+          "Authorization": "Bearer " + access_token
+        }
+    }
+    let apiUrl = apiConfig.loanAgianstPolicy;
+    callPostAPI(apiUrl, requestJson).then(function (resp) { 
+      
+        if (resp.statusCode == 200) { 
+            var resp = JSON.parse(aes.decrypt(secretKey,resp.responseJson.response));
+            if (resultValue == null) {
+            
+                communication(access_token)
+            } else { 
+                
+                    document.querySelector(".loan-policy-data-form #requiredLoanAmt").value = resp.requiredLoanAmount;
+            }
+            
+        }
+    })
+}
+
+function communication(access_token) { 
+
+    var communication = {
+        "Generic_Comunication_Req": {
+            "AppNo": "MOL4610739",
+            "MobileNo": document.querySelector('.loan-policy-data-form [data-key=MobileNo]').textContent,
+            "ToEmailId": document.querySelector('.loan-policy-data-form .lapEmailID').textContent,
+            "FromEmailId": "no-reply@indiafirstlife.com",
+            "EmailSubject": "IndiaFirst Life Insurance: Document Upload Pending",
+            "Source": "Osource",
+            "Templates": {
+                "SMS_text": "Dear "+document.querySelector('.loan-policy-data-form .policyHolderName').textContent+", <p>As per our telephonic conversation we have filled the Loan application form. Kindly review thedetails and submit your request at by clicking on this link "+window.location.href+"?policy="+aes.encrypt(secretKey,document.getElementById("policyNumb").textContent)+". Thank you for safeguarding your family future.<br/><br/>For any query you can callus on 1800 209 8700 or email us on customer.first@indiafirstlife.com</p>",
+                "WhatsApp_text":"",
+                "EmailContent":  "Dear "+document.querySelector('.loan-policy-data-form .policyHolderName').textContent+", <p>As per our telephonic conversation we have filled the Loan application form. Kindly review thedetails and submit your request at by clicking on this link "+window.location.href+"?policy="+aes.encrypt(secretKey,document.getElementById("policyNumb").textContent)+". Thank you for safeguarding your family future.<br/><br/>For any query you can callus on 1800 209 8700 or email us on customer.first@indiafirstlife.com</p>"         
+            }
+        }
+    }
+    var requestJson = {
+        "requestJson": { "data": aes.encrypt(secretKey, JSON.stringify(communication)) },
+        "headerJson": {
+          "Authorization": "Bearer " + access_token
+        }
+    }
+    let apiUrl = apiConfig.genericCommunication;
+    callPostAPI(apiUrl, requestJson).then(function (resp) { 
+        if (resp.statusCode == 200) { 
+            if (resp.statusCode == 200) {
+                document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML = ""
+                document.querySelector("#requiredLoanAmt").parentElement.classList.remove("error-active");
+                let thankYouPopup = document.getElementById("popupreg");
+                thankYouPopup.style.display = "flex";
+                document.body.style.overflow = "hidden";
+                thankYouPopup.querySelectorAll("p")[thankYouPopup.querySelectorAll("p").length - 1].innerHTML = document.querySelector(".loan-policy-data #agentthankmsg").value;
+            } else { 
+                thankYouPopup.querySelectorAll("p")[thankYouPopup.querySelectorAll("p").length - 1].innerHTML ="Something went Wrong"
+            }
+        }
+    })
 }

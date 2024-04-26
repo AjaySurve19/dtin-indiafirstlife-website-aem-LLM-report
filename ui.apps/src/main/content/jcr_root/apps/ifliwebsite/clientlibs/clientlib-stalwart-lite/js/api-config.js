@@ -39,7 +39,9 @@
             "etermLead": ocdObj['tyk_ndp_apiDomain'] + "/api_etermcrm_leadcreation_sf/",
             "onlineLead": ocdObj['tyk_ndp_apiDomain']+"/api_onlineleadcreation_sf/",
             "commoncoi": "https://apig.indiafirstlife.com/api_coi_generic/",
-            "getPolicyDetailsNDP":ocdObj['tyk_ndp_apiDomain']+"/getpolicydetail/"
+            "getPolicyDetailsNDP": ocdObj['tyk_ndp_apiDomain'] + "/getpolicydetail/",
+            "loanAgianstPolicy": ocdObj['tyk_ndp_apiDomain'] + "/website_data/loan-agianst-policy",
+            "genericCommunication": ocdObj['tyk_ndp_apiDomain'] + "/website_data/genericCommunication"
 
         }
         return {
