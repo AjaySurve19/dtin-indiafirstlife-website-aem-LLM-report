@@ -243,7 +243,7 @@ function callCreateCaseApi(access_token) {
             }
             let thankYouPopup = document.getElementById("popupreg");
             thankYouPopup.querySelectorAll("p")[thankYouPopup.querySelectorAll("p").length - 1].innerHTML = document.querySelector(".loan-policy-data #userthankmsg").value;
-            thankYouPopup.querySelectorAll("p")[thankYouPopup.querySelectorAll("p").length - 1].innerHTML.replaceAll("<<caseid>>",resp.message)
+            thankYouPopup.querySelectorAll("p")[thankYouPopup.querySelectorAll("p").length - 1].innerHTML.replaceAll("<<caseid>>",resp.responseJson.caseNumber)
         } else {
             if (resp.responseJson.error) {
                 openThankyouPopup();
@@ -534,7 +534,7 @@ function communication(access_token) {
             "MobileNo": document.querySelector('.loan-policy-data-form [data-key=MobileNo]').textContent,
             "ToEmailId": document.querySelector('.loan-policy-data-form .lapEmailID').textContent,
             "FromEmailId": "no-reply@indiafirstlife.com",
-            "EmailSubject": "IndiaFirst Life Insurance: Document Upload Pending",
+            "EmailSubject": "Loan Against Policy",
             "Source": "Osource",
             "Templates": {
                 "SMS_text": "Dear "+document.querySelector('.loan-policy-data-form .policyHolderName').textContent+", <p>As per our telephonic conversation we have filled the Loan application form. Kindly review thedetails and submit your request at by clicking on this link "+window.location.href+"?policy="+aes.encrypt(secretKey,document.getElementById("policyNumb").textContent)+". Thank you for safeguarding your family future.<br/><br/>For any query you can callus on 1800 209 8700 or email us on customer.first@indiafirstlife.com</p>",
