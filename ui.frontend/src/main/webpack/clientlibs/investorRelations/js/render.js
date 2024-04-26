@@ -4,6 +4,7 @@ import { downloadPdfFilterAnalytics } from "./analytics";
 var pdfdetails={};
 var staticcards;
 var analyticsFlag=false;
+var filterClickFlag=false;
 document.addEventListener('DOMContentLoaded', function () {
     staticcards = document.querySelector(".invester-relation .Annual-Report").innerHTML;
     apipdfDetail();
@@ -21,22 +22,29 @@ export function renderddropdown(resp,path) {
         sortRenderdropdown(currentFolderNamesArray,drop);
         drop.querySelector(".dropdown_wep .dropdown-contnt").addEventListener("click", function (event) {
             rendercards(event, dropitem,path);
+            if(filterClickFlag){
+                downloadPdfFilterAnalytics(event);
+            }
         });
     });
     document.querySelectorAll(".invester-relation .medi-addr[data-click]").forEach(function(element){
         let elementselect = element.getAttribute("data-click").trim();
         if (elementselect == "true") { 
+            filterClickFlag = false;
             element.querySelector(".dropdown_wep .dropdown-contnt li").click();
             if(element.dataset.dropdownKey == 'currentfolder_name' ){
                 analyticsFlag = true;
             }
         }
     });
-    document.querySelectorAll(".investor-relation-column .financial-year [data-dropdown-key=\"parent_folder_name\"] .dropdown_cont .dropdown_wep .dropdown-contnt li").forEach(function (e) {
-        e.addEventListener("click", function (event) {
-            downloadPdfFilterAnalytics(event);
-        });
-    });
+    filterClickFlag = true;
+    // document.querySelectorAll(".investor-relation-column .financial-year [data-dropdown-key=\"parent_folder_name\"] .dropdown_cont .dropdown_wep .dropdown-contnt li").forEach(function (e) {
+    //     e.addEventListener("click", function (event) {
+    //         if(filterClickFlag){
+    //             downloadPdfFilterAnalytics(event);
+    //         }
+    //     });
+    // });
 }
 
 
@@ -107,18 +115,18 @@ function rendercards(event, dropitem,path) {
          }
     }
     document.querySelector("[data-sectionpathname='"+path+"'].invester-relation .Annual-Report").innerHTML += staticcards;
-    document.querySelectorAll(".invester-relation .Annual-Report .Report-card").forEach(function(element){
+    document.querySelectorAll("[data-sectionpathname='"+path+"'].invester-relation .Annual-Report .Report-card").forEach(function(element){
         element.addEventListener("click",function(event){
             downloadPdfAnalytics(event);
         });
     });
-    document.querySelectorAll(".investor-relation-column .financial-year [data-dropdown-key=\"currentfolder_name\"] .dropdown_cont .dropdown_wep .dropdown-contnt li").forEach(function (e) {
-        e.addEventListener("click", function (event) {
-            if(analyticsFlag){
-                downloadPdfFilterAnalytics(event);
-            }
-        });
-    });
+    // document.querySelectorAll(".investor-relation-column .financial-year [data-dropdown-key=\"currentfolder_name\"] .dropdown_cont .dropdown_wep .dropdown-contnt li").forEach(function (e) {
+    //     e.addEventListener("click", function (event) {
+    //         if(analyticsFlag && filterClickFlag){
+    //             downloadPdfFilterAnalytics(event);
+    //         }
+    //     });
+    // });
 }
 /**Render All Cards */
 export function renderAllcards(resp,path) { 
@@ -133,7 +141,7 @@ export function renderAllcards(resp,path) {
         rendercardsHTML(cards[i],path);
     }
     document.querySelector("[data-sectionpathname='"+path+"'].invester-relation .Annual-Report").innerHTML += staticcards;
-    document.querySelectorAll(".invester-relation .Annual-Report .Report-card").forEach(function(element){
+    document.querySelectorAll("data-sectionpathname='"+path+"'].invester-relation.Annual-Report .Report-card").forEach(function(element){
         element.addEventListener("click",function(event){
             downloadPdfAnalytics(event);
         });
