@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
     timesslotbtnevent();
     bookSlotButtonClickEvent();
     bookNowButtonClickEvent();
+    CrossFormIcon();
 });
 
 
@@ -40,12 +41,18 @@ function crossIconFunctionalityEvents() {
     var crossIcons = $('.askexpert-formsection .name-wrapper .right-icon-place');
     var inputFields = $('.askexpert-formsection .name-wrapper input');
 
+
+
     crossIcons.on('click', function (event) {
         var inputWrapper = $(event.target).closest('.name-wrapper');
         inputWrapper.find('input').val('');
         inputWrapper.find('input').removeClass('error-active');
         inputWrapper.find('.error-txt').text('');
         $(this).hide();
+
+
+
+
     });
 
     inputFields.on('input', function (event) {
@@ -108,18 +115,18 @@ function timesslotbtnevent() {
             var form = $(event.target).closest('.askexpert-formsection');
             var formValidation = isFormValid(form);
             if (formValidation) {
-               
+
                 if (getComputedStyle(askExpertPopup).display === 'none') {
                     askExpertPopup.style.display = 'block'; // Show askExpertPopup
                     askExpertFormbg.style.display = 'none'; // Hide askExpertFormbg
-                    askExpertPopup.setAttribute("data-header-cta","yes")
+                    askExpertPopup.setAttribute("data-header-cta", "yes")
                 } else {
                     askExpertPopup.style.display = 'none'; // Hide askExpertPopup
                     askExpertFormbg.style.display = 'flex'; // Show askExpertFormbg
                 }
 
             }
-          
+
         });
     }
 }
@@ -172,36 +179,85 @@ function bookNowButtonClickEvent() {
     if (booknowbtn) {
         booknowbtn.addEventListener('click', function (e) {
             const askExpertPopup = document.querySelector('.askexpert-open');
-            if(askExpertPopup.hasAttribute("data-header-cta")){
-             e.preventDefault();
+            if (askExpertPopup.hasAttribute("data-header-cta")) {
+                e.preventDefault();
 
-            var namevalue = document.querySelector("#nameinput").value;
-            var nameParts = namevalue.split(' ');
-            var firstName = nameParts[0];
-            var lastName = nameParts.slice(1).join(' '); // Join the remaining parts as last name
+                var namevalue = document.querySelector("#nameinput").value;
+                var nameParts = namevalue.split(' ');
+                var firstName = nameParts[0];
+                var lastName = nameParts.slice(1).join(' '); // Join the remaining parts as last name
 
 
-            var mobilevalue = document.querySelector("#mobileinput").value;
-            var gendervalue = document.querySelector('.gender-opt .gender .selected p').textContent;
-            var askdatevalue = document.querySelector("#caldate-timeSlot").value;
-            var timeSlotTime = document.querySelector('.select.bookTime').placeholder;
-          
-            let clientData = {
+                var mobilevalue = document.querySelector("#mobileinput").value;
+                var gendervalue = document.querySelector('.gender-opt .gender .selected p').textContent;
+                var askdatevalue = document.querySelector("#caldate-timeSlot").value;
+                var timeSlotTime = document.querySelector('.select.bookTime').placeholder;
 
-                'firstname': firstName,
-                'lastname': lastName,
-                'mobileno': mobilevalue,
-                'gender': gendervalue,
-                'date': askdatevalue,
-                'time': timeSlotTime
+                let clientData = {
+
+                    'firstname': firstName,
+                    'lastname': lastName,
+                    'mobileno': mobilevalue,
+                    'gender': gendervalue,
+                    'date': askdatevalue,
+                    'time': timeSlotTime
+                }
+
+                let identifer = 'timeSlot';
+                getCallBackButtonsHeader(askdatevalue,timeSlotTime);
+                callTokenizationCreateCaseApi(clientData, identifer);
             }
-
-            let identifer = 'timeSlot';
-            getCallBackButtonsHeader(askdatevalue,timeSlotTime);
-            callTokenizationCreateCaseApi(clientData, identifer);
-        }
         });
 
     }
 
 }
+
+
+function CrossFormIcon() {
+    const selectedGenderOption = document.querySelector('.askexpert-form .askexpert-formsection .gender-opt .selected');
+    const firstGenderOption = document.querySelector('.askexpert-form .askexpert-formsection .gender-opt .gender div:first-child');
+
+    if (!selectedGenderOption || selectedGenderOption !== firstGenderOption) {
+        if (selectedGenderOption) {
+            selectedGenderOption.classList.remove('selected');
+        }
+        firstGenderOption.classList.add('selected');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const deskCloseBtn = document.querySelector('.desk-close-btn');
+    if (deskCloseBtn) {
+        deskCloseBtn.addEventListener('click', CrossFormIcon);
+    }
+});
+
+
+
+
+function resetGenderHeader() {
+    const firstGenderOption = document.querySelector('.askexpert-form .askexpert-formbg .askexpert-form .askexpert-formsection .gender-opt .gender div:first-child');
+    const selectedGenderOption = document.querySelector('.askexpert-form .askexpert-formbg .askexpert-form .askexpert-formsection .gender-opt .selected');
+
+    // Reset gender selection
+    if (!selectedGenderOption || selectedGenderOption !== firstGenderOption) {
+        if (selectedGenderOption) {
+            selectedGenderOption.classList.remove('selected');
+        }
+        firstGenderOption.classList.add('selected');
+    }
+}
+
+// Attach event listener to closeThankYouBtn elements   
+const closeThankYouBtns = document.querySelectorAll('.askexpert-form .askexpert-formbg .askexpert-form .desk-close-btn');
+closeThankYouBtns.forEach(button => {
+    button.addEventListener('click', resetGenderHeader);
+});
+
+// Attach event listener to thankyoupopclosedesk elements
+const thankyoupopclosedesk = document.querySelectorAll('.popup-thankyou .popup-thankyou-section .cross-img-popup');
+thankyoupopclosedesk.forEach(button => {
+    button.addEventListener('click', resetGenderHeader);
+});
+
