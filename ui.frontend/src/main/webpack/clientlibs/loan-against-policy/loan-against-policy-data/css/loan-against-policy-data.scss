@@ -75,6 +75,11 @@
               width: 100%;
               position: relative;
 
+              &::placeholder{
+              font-weight: map-get($font-weights, medium);
+
+              }
+
               .input-field {
                 // display: contents;
                 width: 100%;
@@ -173,11 +178,12 @@
                 height: 24px;
                 width: 24px;
                 position: absolute;
-                right: 3%;
+                right: 2%;
                 margin-left: 8px;
                 display: none;
                 cursor: pointer;
-                top: 10px;
+                top: 7px;
+                z-index: 5;
               }
             }
           }
@@ -215,6 +221,9 @@
 
               @include mobile {
                 width: 85%;
+              }
+              p{
+                font-size: rem(14px);
               }
 
             }
@@ -265,11 +274,12 @@
                     height: 24px;
                     width: 24px;
                     position: absolute;
-                    right: 3%;
+                    right: 2%;
                     margin-left: 8px;
                     display: none;
                     cursor: pointer;
-                    top: 10px;
+                    top: 7px;
+                    z-index: 5;
                   }
 
 
@@ -286,8 +296,15 @@
                 align-items: center;
                 gap: 10px;
 
+                @include mobile {
+                  flex-direction: column;
+                  align-items: baseline;
+                }
+
                 .input_label {
                   width: 15%;
+                  font-weight: map-get($font-weights, regular);
+
 
                   @include mobile {
                     width: 22%;
@@ -306,12 +323,28 @@
               }
             }
 
-            p {
+            .date-field {
               font-size: 14px;
+
+              @include mobile {
+                display: flex;
+                flex-direction: column;
+                align-items: baseline;
+                height: 59px;
+                gap: 10px;
+              }
 
               span {
                 font-size: 14px;
+                font-weight: map-get($font-weights, medium);
+                margin-top: 6px;
+
+
               }
+              .input_label{
+                font-weight: map-get($font-weights, regular);
+
+              } 
             }
           }
 

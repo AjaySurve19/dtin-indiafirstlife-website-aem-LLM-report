@@ -53,9 +53,9 @@
             <label class="input_label" for="requiredLoanAmt">Required Loan Amount</label>
             <div class="input-field-wrapper input-field-flex ">
                 <span>₹ </span>
-                <input type="text" class="input-field policy-inp" id="requiredLoanAmt" placeholder="" data-validation="onlynumeric">
-                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
-                alt="right-icon-placeholder" class="right-icon-place">
+                <input type="text" class="input-field policy-inp" id="requiredLoanAmt" placeholder="">
+                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
+                    class="right-icon-place">
             </div>
             <span class="error-txt d-block"></span>
         </div>
@@ -68,7 +68,7 @@
                 <span class="error-txt d-block"></span>
             </div>
 
-            <div class="placeanddate"> 
+            <div class="placeanddate">
                 <div class="input_wrapper">
                     <!-- <label class="input_label" for="requiredLoanAmt">Required Loan Amount</label> -->
                     <div class="place-input-wrap">
@@ -76,18 +76,23 @@
                         <div class="input-field-wrapper input-field-flex ">
                             <!-- <p><b>Place: </b></p> -->
                             <input type="text" class="input-field" id="placelap">
+                            <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                                alt="right-icon-placeholder" class="right-icon-place">
+
+
                         </div>
+                        <span class="error-txt d-block"></span>
                     </div>
-                   
-                    <span class="error-txt d-block"></span>
+
                 </div>
-                <p><b>Date: </b><span class="currentdatelap"></span></p>
+                <p class="date-field"><label class="input_label">Date: </label><span class="currentdatelap"></span></p>
             </div>
         </div>
         <div class="loan-policy-buttons">
             <button class="cancel-buttn"><span>Cancel</span></button>
             <button class="submit-buttn-lap" style="display: none;" id="agentbutton"><span>Submit</span></button>
-            <button class="get-otp-buttn otp-btn" style="display: none;" id="userotpbutton"><span>Get OTP</span></button>
+            <button class="get-otp-buttn otp-btn" style="display: none;" id="userotpbutton"><span>Get
+                    OTP</span></button>
         </div>
 
         <input class="feedback-text" type="hidden" id="userthankmsg" value="${properties.userthankmsg}">
