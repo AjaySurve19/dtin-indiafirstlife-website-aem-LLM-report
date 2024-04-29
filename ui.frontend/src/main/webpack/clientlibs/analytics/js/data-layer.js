@@ -1533,3 +1533,19 @@ export function vippolicyacdownloadDocument(documentTitle,selectedProduct,compon
         }
     })
 }
+
+//when user click on any document to download it
+export function cprdownloadDocument(documentTitle,selectedProduct,selectedCategory,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"cprdownloadDocument",
+        "data":{
+            "documentTitle":documentTitle,
+            "selectedProduct":selectedProduct,
+            "selectedCategory":selectedCategory,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}

@@ -14,7 +14,8 @@ export function downloadPdfAnalytics(e){
         }
         var productId='';
         downloadDocument(documentTitle,selectedMonth,selectedYear,componentName,productId);
-        cffdownloadDocument(documentTitle,selectedMonth,selectedYear,componentName,productId)
+        cffdownloadDocument(documentTitle,selectedMonth,selectedYear,componentName,productId);
+        cprdownloadDocument(documentTitle,selectedMonth,selectedYear,componentName,productId)
     }
     else{
         var documentTitle = e.currentTarget.innerText.trim();
