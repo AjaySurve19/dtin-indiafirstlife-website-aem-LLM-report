@@ -30,11 +30,12 @@
                         </sly>
                         <ul class="dropdown-content life-assured-dropdown dsp-none">
                             <sly data-sly-list.lifeassuredlist="${model.getLifeAssuredOptions.lifeAssuredOptionsList}">
+                                
                                 <sly data-sly-test="${lifeassuredlistList.count == 1}">
-                                        <li class="active" data-claimtype="${lifeassuredlist.key}"><a>${lifeassuredlist.type}</a></li>
+                                        <li class="active ${lifeassuredlist.disabledcheck ? 'disabled':''}" data-claimtype="${lifeassuredlist.key}" a>${lifeassuredlist.type}</a></li>
                                 </sly>
                                 <sly data-sly-test="${lifeassuredlistList.count!=1}">
-                                        <li data-claimtype="${lifeassuredlist.key}"><a>${lifeassuredlist.type}</a></li>
+                                        <li data-claimtype="${lifeassuredlist.key}" class="${lifeassuredlist.disabledcheck ? 'disabled':''}"><a>${lifeassuredlist.type}</a></li>
                                 </sly>
                             </sly>
                         </ul>
