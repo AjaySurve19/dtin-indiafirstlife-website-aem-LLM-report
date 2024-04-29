@@ -1,4 +1,4 @@
-import { downloadDocument } from "./../../analytics/js/data-layer";
+import { downloadDocument, cffdownloadDocument } from "./../../analytics/js/data-layer";
 import { filterAppy } from "./../../analytics/js/data-layer";
 
 //Download PDF Analytics Start
@@ -14,6 +14,7 @@ export function downloadPdfAnalytics(e){
         }
         var productId='';
         downloadDocument(documentTitle,selectedMonth,selectedYear,componentName,productId);
+        cffdownloadDocument(documentTitle,selectedMonth,selectedYear,componentName,productId)
     }
     else{
         var documentTitle = e.currentTarget.innerText.trim();
@@ -25,6 +26,7 @@ export function downloadPdfAnalytics(e){
         }
         var productId='';
         downloadDocument(documentTitle,selectedMonth,selectedYear,componentName,productId);
+        cffdownloadDocument(documentTitle,selectedMonth,selectedYear,componentName,productId);
     }
 }
 

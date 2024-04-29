@@ -1502,3 +1502,34 @@ export function planstepleadCreated(planName,stageName,leadId,mobileNo,emailId,g
         }
     })
 }
+
+//when user click on any document to download it
+export function cffdownloadDocument(documentTitle,selectedGroup,selectedPeriod,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"cffdownloadDocument",
+        "data":{
+            "documentTitle":documentTitle,
+            "selectedGroup":selectedGroup,
+            "selectedPeriod":selectedPeriod,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user click on any document to download it
+export function vippolicyacdownloadDocument(documentTitle,selectedProduct,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"vippolicyacdownloadDocument",
+        "data":{
+            "documentTitle":documentTitle,
+            "selectedProduct":selectedProduct,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
