@@ -42,7 +42,7 @@ try {
                 }
                 var ctaText = '';
                 var ctaTitle = event.target.closest('.kldc-card').querySelector('.kldc-card-title').textContent.trim();
-                var knowledgecentercbtn = Array.from(event.target.closest(".kldc-card-body").querySelectorAll(".chip-text"),function(el){return(el.innerText)}).join(", ");
+                var knowledgecentercbtn = Array.from(event.target.closest(".kldc-card").querySelectorAll(".kldc-card-body .chip-text"),function(el){return(el.innerText)}).join(", ");
                 var componentName = 'knowledge center';
                 knowledgecenterInteraction(tabTitle,ctaText,ctaTitle,knowledgecentercbtn,componentName);
             });

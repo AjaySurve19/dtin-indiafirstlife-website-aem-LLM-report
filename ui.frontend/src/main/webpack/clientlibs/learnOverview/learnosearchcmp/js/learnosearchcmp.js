@@ -46,11 +46,12 @@ $(document).ready(function () {
         $('.learnOverview__cards_section').each(function () {
             let currentElement = $(this);
             let identifier = currentElement.data('identifier');
+            let visibleCount = currentElement.data('count');
             callGetSearchApiCallBlogs(currentElement).then(function (res) {
                 // console.log(res)
                 let dataDetails = res?.details;
 
-                getAllCardDetails(dataDetails, resultValue, identifier, '');
+                getAllCardDetails(dataDetails, resultValue, identifier, visibleCount);
             }).catch(function (error) {
                 console.error(error);
             });
@@ -63,6 +64,7 @@ $(document).ready(function () {
         $('.learnOverview__cards_section').each(function () {
             let currentElement = $(this);
             let identifier = currentElement.data('identifier');
+            let visibleCount = currentElement.data('count');
             callGetSearchApiCallBlogs(currentElement).then(function (res) {
                 // console.log(res)
                 let dataDetails = res?.details;
@@ -82,7 +84,7 @@ $(document).ready(function () {
                     }
                 });
 
-                getAllCardDetails(dataDetails, inputValue, identifier, '');
+                getAllCardDetails(dataDetails, inputValue, identifier, visibleCount);
             }).catch(function (error) {
                 console.error(error);
             });
@@ -94,7 +96,7 @@ $(document).ready(function () {
     $('.learn-bannersearch-input').on('input', function () {
         if ($(this).val().length == "") {
             $('.apiData').remove();
-            $('.cloned').removeClass('dsp-none');
+            $('.cards_wrapper').removeClass('dsp-none');
             if ($('.checked').length > 0) {
                 $('.viewMore').removeClass('dsp-none').addClass('dsp-block');
             } else {

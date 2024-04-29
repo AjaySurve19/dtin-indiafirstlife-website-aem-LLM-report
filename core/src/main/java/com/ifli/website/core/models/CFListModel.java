@@ -29,8 +29,9 @@ public class CFListModel {
 	ResourceHelper resourceHelper;
 	public List<Map> getData(){
 		if(Objects.nonNull(resourcePath)){
+			ResourceResolver resourceResolver=null;
 			try {
-				ResourceResolver resourceResolver = resourceHelper.getResourceResolver();
+				resourceResolver = resourceHelper.getResourceResolver();
 				Resource resource = resourceResolver.getResource(resourcePath);
 				if(Objects.isNull(resource)){
 					logger.info("Path Doesn't exist in repo. PATH: {}",resourcePath);
@@ -40,6 +41,11 @@ public class CFListModel {
 			} catch (LoginException e) {
 				logger.error("LoginException",e.getMessage());
 				return null;
+			}catch (Exception e){
+				logger.error("CFListModel Exception",e.getMessage());
+				return null;
+			}finally {
+				resourceResolver.close();
 			}
 		}
 		return null;

@@ -11,11 +11,15 @@ import com.ifli.website.core.services.ContentFragmentReaderService;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.jcr.resource.api.JcrResourceConstants;
 import org.osgi.service.component.annotations.Component;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.*;
+
 @Component(service = ContentFragmentReaderService.class, immediate = true)
 public class ContentFragmentReaderServiceImpl implements ContentFragmentReaderService {
 
+	private Logger logger = LoggerFactory.getLogger(ContentFragmentReaderServiceImpl.class);
 	@Override
 	public Map<String, Object> getAdaptedFragment(Resource resource,Map<String, Object> stringObjectMap){
 		Iterable<Resource> children = resource.getChildren();
@@ -51,6 +55,7 @@ public class ContentFragmentReaderServiceImpl implements ContentFragmentReaderSe
 
 	@Override
 	public List<Map> getFragmentDataList(Resource resource, List<Map> list, int iterationCount) {
+		logger.info("Content Resource");
 		if(resource.getResourceType().equals(DamConstants.NT_DAM_ASSET)) {
 			ContentFragment contentFragment = resource.adaptTo(ContentFragment.class);
 			list.add(getData(resource, contentFragment));
@@ -59,6 +64,7 @@ public class ContentFragmentReaderServiceImpl implements ContentFragmentReaderSe
 			for (Resource child : resource.getChildren()) {
 				if(child.getResourceType().equals(DamConstants.NT_DAM_ASSET)){
 					ContentFragment contentFragment = child.adaptTo(ContentFragment.class);
+					logger.info("Content Fragment Path :"+child.getPath().toString());
 					list.add(getData(child,contentFragment));
 				}else if (iterationCount == 1 && (child.getResourceType().equals(JcrResourceConstants.NT_SLING_FOLDER) || child.getResourceType().equals(JcrResourceConstants.NT_SLING_ORDERED_FOLDER) || child.getResourceType().equals(JcrConstants.NT_FOLDER))){
 					getFragmentDataList(child,list,iterationCount+1);
@@ -68,6 +74,7 @@ public class ContentFragmentReaderServiceImpl implements ContentFragmentReaderSe
 		return list;
 	}
 	public Map<String,Object> getData(Resource resource,ContentFragment contentFragment){
+
 		Iterator<ContentElement> elements = contentFragment.getElements();
 		Map<String,Object> dataMapping = new HashMap<>();
 		while(elements.hasNext()){

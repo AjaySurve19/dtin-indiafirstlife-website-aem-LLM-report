@@ -347,7 +347,7 @@
         }
 
         .banner-desclaimer {
-            padding: 20px 24px;
+
             border-radius: 12px;
             background: $PaleCornflower-Blue;
 
@@ -373,6 +373,8 @@
                 &__content {
                     display: flex;
                     align-items: center;
+                    
+    
                 }
 
                 &__description {
@@ -402,6 +404,15 @@
                         }
                     }
                 }
+                .cmp-teaser__link{
+                    padding: 20px 24px;
+                    display: flex;
+                    flex-direction: row-reverse;
+                    gap: 30px;
+                    justify-content: flex-start;
+                    align-items: center;
+                }
+
             }
         }
 

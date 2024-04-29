@@ -30,12 +30,12 @@ public class GroupList {
 
 	@Inject
 	List<Map> cflist;
-	@OSGiService
-	ResourceHelper resourceHelper;
+
 	Map<String, List<Object>> dataMap=new HashMap<>();
 
 	@PostConstruct
 	protected void init(){
+		try {
 		Map<String, List<Object>> groupedItems = new LinkedHashMap<>();
 		for (Object item : cflist) {
 			Map<String, String> itemMap = (Map<String, String>) item;
@@ -44,6 +44,9 @@ public class GroupList {
 			groupedItems.get(title).add(item);
 		}
 		dataMap=groupedItems;
+		}catch (Exception e){
+			logger.error("GroupList Exception",e.getMessage());
+		}
 	}
 
 	public Map<String, List<Object>> getObjectList() {

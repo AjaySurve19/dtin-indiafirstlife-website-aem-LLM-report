@@ -57,6 +57,12 @@
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                     fieldLabel=" Key for Type of Life assured"
                                                                     name="./key"/>
+                                                                <disabledcheck
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                    text="select If you want to disable Tab"
+                                                                    name="./disabledcheck"
+                                                                    value="{Boolean}true" />
                                                             </items>
                                                         </columns>
                                                     </items>
