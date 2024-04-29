@@ -1,6 +1,6 @@
 import { isFormValid, isOtpFormValid } from '../../../navigationifl/header/js/validation'
 import { callTokenizationLoanAgainstPolicyApi, websiteotp } from './api'
-import { callValidateOtpApi,callTokenizationpolicyDetails,webSiteTokenApi} from "./api"
+import { callValidateOtpApi, callTokenizationpolicyDetails, webSiteTokenApi } from "./api"
 
 document.addEventListener('DOMContentLoaded', function () {
   crossIconFunctionalityEvents();
@@ -82,9 +82,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (parseInt(parts[1]) > 12) return; // Prevent entering invalid month
       if (inputValue.length === 5 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after month input
     } else if (/^\d{2}\/\d{2}\/\d{1,4}$/.test(inputValue)) { // Check if input is in format dd/mm/yyyy
-      if (inputValue.length > 10) { 
-        inputField.value = inputValue.value.slice(0,10);
-    }
+      if (inputValue.length > 10) {
+        inputField.value = inputValue.value.slice(0, 10);
+      }
       if (inputValue.length === 10 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after year input
     }
 
@@ -124,9 +124,9 @@ document.addEventListener('DOMContentLoaded', function () {
     } else if ((inputField.value.length === 2 || inputField.value.length === 5) && !['Backspace', 'Delete'].includes(event.key)) {
       event.preventDefault(); // Prevent typing more than 2 digits for day and month
     } else if (inputField.value.length >= 10 && !['Backspace', 'Delete'].includes(event.key)) {
-      if (inputField.value.length > 10) {                  
+      if (inputField.value.length > 10) {
         inputField.value = inputField.value.slice(0, 10);
-    }
+      }
       event.preventDefault(); // Prevent typing more than 4 digits for year
     }
   });
@@ -222,7 +222,31 @@ function showHideDetailsOfForm() {
     }
   });
   cancelBtn.addEventListener('click', function () {
+
+
+
     formDetails.style.display = "none";
+    document.querySelector('.input-field-wrapper .policy-inp').value = '';
+    var crossIcons = document.querySelectorAll('.loan-policy-data-form .right-icon-place');
+
+    document.querySelector('.input-field-wrapper.input-field-flex').classList.remove('error-active')
+
+    // Hide all cross icons by setting display to 'none'
+    crossIcons.forEach(function (crossIcon) {
+      crossIcon.style.display = 'none';
+    });
+    var inputWrapper = document.querySelector('.input-field-wrapper.input-field-flex');
+
+    // Remove the "error-active" class
+    inputWrapper.classList.remove('error-active');
+
+    document.querySelector("#input-policy-numb").value;
+    document.querySelector('.input_wrapper .calender-wrapper #cal-inp').value='';
+
+      var errorTextElement = document.querySelector('.loan-policy-data-form .input_wrapper .error-txt');
+    if (errorTextElement) {
+        errorTextElement.textContent = '';
+    }
     formWithLoginButton.style.display = "block";
     document.querySelector(".loan-against-policy-data #requiredLoanAmt").value = "";
     document.querySelector(".loan-against-policy-form #input-policy-numb").value = "";
@@ -351,27 +375,53 @@ function clearOtpPopup() {
   }
 }
 
-document.querySelector("#requiredLoanAmt").addEventListener("input",function(element){
-  requiredloanammount()
+document.querySelector("#requiredLoanAmt").addEventListener("input", function (element) {
+  requiredloanammount(element)
 })
 
-function requiredloanammount(){
+function requiredloanammount(element) {
   const eligibleAmt = Number(document.getElementById("eligibleLoanAmt").textContent)
-  const requiredAmt = Number(document.getElementById("requiredLoanAmt").value);
- 
-    if (requiredAmt > eligibleAmt) {
-      document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML="The Required Loan Amount should be Less then Eligible Loan Amount"
+  const requiredAmt = Number(document.getElementById("requiredLoanAmt").value.replaceAll(",", ""));
+  let value = element.currentTarget.value.replace(/[^\d]/g, '');
+  element.currentTarget.value = value;
+  value = Number(value).toLocaleString('en-IN');
+  element.currentTarget.value = value;
+  var currentValue = element.currentTarget.value;
+  var numericValue = currentValue.replaceAll(/[^0-9,]/g, '');
+  element.currentTarget.value = numericValue;
+
+  // Define the pattern to match only numeric characters
+  var pattern = /^[0-9,]+$/;
+
+  if (currentValue !== "" && currentValue !== undefined) {
+    // Check if the input value matches the numeric pattern
+    if (!pattern.test(currentValue)) {
+      // Display error message and mark input as invalid
+      document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML = "Please enter a amount";
       document.querySelector("#requiredLoanAmt").parentElement.classList.add("error-active");
-    } else{
-      if(document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML!=''){
-        document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML=""
-        document.querySelector("#requiredLoanAmt").parentElement.classList.remove("error-active");
-      }
+    } else {
+      // Hide error message and mark input as valid
+      document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML = ""
+      document.querySelector("#requiredLoanAmt").parentElement.classList.remove("error-active");
     }
+  } else {
+    // Display error message if input is empty and mark input as invalid
+    document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML = "Please enter a amount";
+    document.querySelector("#requiredLoanAmt").parentElement.classList.add("error-active");
+  }
+  if (requiredAmt > eligibleAmt) {
+    document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML = "The Required Loan Amount should be Less then Eligible Loan Amount"
+    document.querySelector("#requiredLoanAmt").parentElement.classList.add("error-active");
+  } else {
+   // if (document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML == '') {
+      document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML = ""
+      document.querySelector("#requiredLoanAmt").parentElement.classList.remove("error-active");
+    //}
+  }
 }
 
 /**Identify user screen or agent screen */
-function agentscreen() { 
+function agentscreen() {
   const currentUrl = window.location.href;
   const searchParams = new URLSearchParams(new URL(currentUrl).search);
   const resultValue = searchParams.get('policy');
@@ -384,15 +434,15 @@ function agentscreen() {
     if (document.querySelector(".loan-policy-data #agentbutton").style.display == "block") {
       document.querySelector(".loan-policy-data #agentbutton").style.display = "none";
     }
-    if (document.querySelector(".loan-policy-data .userscreen").style.display == "none") { 
+    if (document.querySelector(".loan-policy-data .userscreen").style.display == "none") {
       document.querySelector(".loan-policy-data .userscreen").style.display = "block";
     }
     if (document.querySelector('.iflloader-section') != '' && document.querySelector('.iflloader-section') != null) {
       document.querySelector('.iflloader-section').style.display = "block";
     }
     callTokenizationpolicyDetails()
-  } else { 
-    if (document.querySelector(".loan-policy-data .userscreen").style.display == "block") { 
+  } else {
+    if (document.querySelector(".loan-policy-data .userscreen").style.display == "block") {
       document.querySelector(".loan-policy-data .userscreen").style.display = "none";
     }
     if (document.querySelector(".loan-policy-data #userotpbutton").style.display == "block") {
@@ -407,17 +457,20 @@ document.querySelector(".loan-policy-data #agentbutton").addEventListener('click
   const requiredAmt = document.getElementById("requiredLoanAmt").value;
   if (requiredAmt != null && requiredAmt != '') {
     webSiteTokenApi();
-  } else { 
-    document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML="The Field is required"
+  } else {
+    document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML = "The Field is required"
     document.querySelector("#requiredLoanAmt").parentElement.classList.add("error-active");
   }
 })
- 
-document.querySelector(".thnku-popup .close-pop").addEventListener('click', function (event) { 
+
+document.querySelector(".thnku-popup .close-pop").addEventListener('click', function (event) {
   let formDetails = document.querySelector(".loan-policy-data-cont");
   let formWithLoginButton = document.querySelector(".loan-against-policy-cont");
   if (formDetails.style.display == "block") {
     formDetails.style.display = "none";
+    document.querySelector(".input-field-wrapper #input-policy-numb").value='';
+    document.querySelector('.input_wrapper .calender-wrapper #cal-inp').value='';
+
   }
   if (formWithLoginButton.style.display == "none") {
     formWithLoginButton.style.display = "block";
