@@ -1,7 +1,25 @@
+import { inputfieldInteraction, searchInitiate } from '../../../analytics/js/data-layer';
 import { callClaimCenterPdfAPI } from './api';
 document.addEventListener('DOMContentLoaded', function () {
 
     callClaimCenterPdfAPI();
+
+    $('.category_select .dropdown_container .dropdown-content li').each(function() {
+        $(this).on('click', function() {
+            const fieldName = $(event.target).closest('li').data('value'); // Change 'closet' to 'closest'
+            const componentName = "download claim form";
+            const productId = "";
+            console.log(fieldName, componentName, productId);
+    
+            inputfieldInteraction(fieldName, componentName, productId);
+        });
+    });
+
+    $('#search_input').on('keyup input', function() {
+        const componentName = "download claim form";
+        const productId = "";
+        searchInitiate(componentName,productId);
+    })
 
     var activeTab = document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tablist');
     if (activeTab) {
