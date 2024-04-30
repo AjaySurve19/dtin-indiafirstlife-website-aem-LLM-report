@@ -537,9 +537,9 @@ function communication(access_token) {
             "EmailSubject": "Loan Against Policy",
             "Source": "Osource",
             "Templates": {
-                "SMS_text": "Dear "+document.querySelector('.loan-policy-data-form .policyHolderName').textContent+", <p>As per our telephonic conversation we have filled the Loan application form. Kindly review thedetails and submit your request at by clicking on this link "+window.location.href+"?policy="+aes.encrypt(secretKey,document.getElementById("policyNumb").textContent)+". Thank you for safeguarding your family future.<br/><br/>For any query you can callus on 1800 209 8700 or email us on customer.first@indiafirstlife.com</p>",
+                "SMS_text": "Dear "+document.querySelector('.loan-policy-data-form .policyHolderName').textContent+",As per our telephonic conversation we have filled the Loan application form. Kindly review the details and submit your request at by clicking on this link "+window.location.href+"?policy=. Thank you for safeguarding your family future.For any query you can callus on 1800 209 8700 or email us on customer.first@indiafirstlife.com",
                 "WhatsApp_text":"",
-                "EmailContent":  "Dear "+document.querySelector('.loan-policy-data-form .policyHolderName').textContent+",As per our telephonic conversation we have fill the Loan application form. Kindly review the details and submit your request by clicking on the this link"+window.location.href+"?policy="+aes.encrypt(secretKey,document.getElementById("policyNumb").textContent)+" Thank you for safeguarding your family future. For any query you can call us on 1800 209 8700 or email us on customer.first@indiafirstlife.com."         
+                "EmailContent":  "Dear "+document.querySelector('.loan-policy-data-form .policyHolderName').textContent+",As per our telephonic conversation we have fill the Loan application form. Kindly review the details and submit your request by clicking on the this link "+window.location.href+"?policy="+aes.encrypt(secretKey,document.getElementById("policyNumb").textContent)+" Thank you for safeguarding your family future. For any query you can call us on 1800 209 8700 or email us on customer.first@indiafirstlife.com."         
             }
         }
     }
