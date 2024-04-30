@@ -41,23 +41,41 @@ function createClonedWrapper(sectionWrapper) {
 
 function processCardObjects(cardObj, searchInputVal, identifier, sectionWrapper, tagValue, visibleCount) {
     let hasResults = false;
-    console.log(cardObj);
+    // console.log(cardObj);
 
     // Get the filtered card objects based on the identifier
     const filteredCardObj = (identifier === 'Blogs' && cardObj.hasOwnProperty(tagValue)) ? cardObj[tagValue] : cardObj;
 
+    let searchValueIncludedArray = []; // Array to store whether search value is included for each card
     // Iterate through each card element in the filtered cardObj
     filteredCardObj.forEach(function (cardEle, index) {
-        var isHidden;
-        if (visibleCount != "") {
-            isHidden = index >= visibleCount ? 'dsp-none' : '';
+
+        const isSearchValueIncluded = includesSearchValue(cardEle, searchInputVal);
+        searchValueIncludedArray.push(isSearchValueIncluded);
+
+        let trueCount = searchValueIncludedArray.filter(value => value === true).length;
+
+        var isHidden = "";
+        if (visibleCount !== "" && trueCount > visibleCount) {
+            isHidden = 'dsp-none ' + index;
         }
-        const html = generateCardHTML(cardEle, searchInputVal, isHidden);
-        if (html !== "") {
-            $(sectionWrapper).append(html); // Append to the section wrapper
-            hasResults = true;
+        if (searchValueIncludedArray.length > 0) {
+            const html = generateCardHTML(cardEle, searchInputVal, isHidden);
+            if (html !== "") {
+                $(sectionWrapper).append(html); // Append to the section wrapper
+                hasResults = true;
+            }
         }
     });
+
+    let trueCount = searchValueIncludedArray.filter(value => value === true).length;
+
+    if ((searchValueIncludedArray.length > 0 && trueCount <= visibleCount)) {
+        $(sectionWrapper).parent().find('.viewMore').removeClass('dsp-block').addClass('dsp-none');
+    } else {
+        $(sectionWrapper).parent().find('.viewMore').removeClass('dsp-none').addClass('dsp-block');
+    }
+
     videopopupreinit();
     // If no results found and the message does not already exist, append "No Result Found" message to the correct section wrapper
     if (!hasResults && $(sectionWrapper).find('#noResultsMessage').length === 0) {
