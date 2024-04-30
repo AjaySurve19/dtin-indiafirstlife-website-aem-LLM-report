@@ -72,6 +72,7 @@ public class CsvServlet extends SlingAllMethodsServlet {
 						separationConfigMap.put("configName",configName);
 						separationConfigMap.put("cf_model",cfmodel);
 						separationConfigMap.put("cf_folderpath",folderpath);
+						separationConfigMap.put("fragment-name",request.getRequestParameter("fragment-name").getString());
 //						separationConfigMap.put("fragment-name",request.getRequestParameter("fragment-name").getString());
 						switch (selector) {
 							case "fragmentCreation":
