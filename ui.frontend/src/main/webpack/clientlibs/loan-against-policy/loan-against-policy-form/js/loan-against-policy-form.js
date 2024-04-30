@@ -456,7 +456,9 @@ function agentscreen() {
 document.querySelector(".loan-policy-data #agentbutton").addEventListener('click', function () {
   const requiredAmt = document.getElementById("requiredLoanAmt").value;
   if (requiredAmt != null && requiredAmt != '') {
-    webSiteTokenApi();
+    if (document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML == "" && document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML != '0') {
+      webSiteTokenApi();
+    }
   } else {
     document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML = "The Field is required"
     document.querySelector("#requiredLoanAmt").parentElement.classList.add("error-active");
