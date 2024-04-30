@@ -8,15 +8,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
 /* Input cross icon funtionality */
 function crossIconFunctionalityEvents() {
-    var crossIcons = document.querySelectorAll('cancel-buttn.loan-policy-data-form .input_wrapper .input-field-flex .right-icon-place');
-    var inputFields = document.querySelectorAll('.loan-policy-data-form .input_wrapper .input-field-wrapper input,.placeanddate .input_wrapper .place-input-wrap .input-field-wrapper input');
+    var crossIcons =  document.querySelectorAll('.loan-policy-data-form .right-icon-place');
+    var inputFields =  document.querySelectorAll('.loan-policy-data-form .input-field-wrapper input');
 
     crossIcons.forEach(function(crossIcon) {
         crossIcon.addEventListener('click', function(event) {
             var inputWrapper = event.target.closest('.input_wrapper .input-field-flex');
             inputWrapper.querySelector('input').value = '';
             inputWrapper.querySelector('input').classList.remove('error-active');
-            inputWrapper.parentElement.querySelector('.error-txt').textContent = '';
+            document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML = ""
+            document.querySelector("#requiredLoanAmt").parentElement.classList.remove("error-active");
             this.style.display = 'none';
         });
     });
