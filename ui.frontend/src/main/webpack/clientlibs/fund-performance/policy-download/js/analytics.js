@@ -1,4 +1,4 @@
-import { filterAppy,downloadDocument } from "../../../analytics/js/data-layer";
+import { filterAppy,downloadDocument, vippolicyacdownloadDocument } from "../../../analytics/js/data-layer";
 
 // policy Download dropdown Analytics Start
 
@@ -27,6 +27,7 @@ policyDownloadCard.forEach(function(element){
         componentName = window.location.href.split("/").pop().split(".")[0];
         productId = '';
         downloadDocument(documentTitle,selectedMonth,selectedYear,componentName,productId);
+        vippolicyacdownloadDocument(documentTitle,selectedMonth,'vip download card',productId);
     });
 });
 
