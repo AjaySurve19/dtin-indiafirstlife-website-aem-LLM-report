@@ -37,9 +37,9 @@ export function generateSurrenderFormRequest() {
     surrenderFormRequest = {
         "esb_COI_Generic_Req": {
             "Product_Type": productName,
-            "Master_Policy_Number": "",
-            "filter_type": $('.colNumberLabel').hasClass('dsp-none') ? 'Application_number' : 'Member_number',
-            "filter_value": numbertype,
+            "Master_Policy_Number": $('#masterPolicy').val(),
+            "filter_type": $('.colNumberLabel').hasClass('dsp-none') ? 'Application_number' : 'Member ID',
+            "filter_value": $('.colNumberLabel').hasClass('dsp-none') ? $('.register-wrapper #registerLabel').val() : $('.register-wrapper #colNumberLabel').val(),
             "Cover_Period_start_date": startDate,
             "Cover_Period_end_date": endDate,
             "Product_Code": productName
