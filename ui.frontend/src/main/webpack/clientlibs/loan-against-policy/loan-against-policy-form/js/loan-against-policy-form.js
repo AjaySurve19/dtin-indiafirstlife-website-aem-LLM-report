@@ -7,6 +7,12 @@ document.addEventListener('DOMContentLoaded', function () {
   showHideDetailsOfForm();
   verifyOtpLoanAgainst();
   agentscreen();
+  let checkbox = document.querySelector(".loan-policy-data #acknowlege");
+  checkbox.addEventListener('change', function() {
+    if (this.checked) {
+      document.querySelector(".loan-policy-data #usercheckbox").innerHTML='';
+    } 
+  });
 });
 
 /* Input cross icon funtionality */
@@ -478,3 +484,4 @@ document.querySelector(".thnku-popup .close-pop").addEventListener('click', func
     formWithLoginButton.style.display = "block";
   }
 })
+

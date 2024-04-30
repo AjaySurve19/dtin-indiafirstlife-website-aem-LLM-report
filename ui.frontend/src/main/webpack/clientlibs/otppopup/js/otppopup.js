@@ -16,9 +16,24 @@ function sendOtpButtonClickEvent() {
   const sendOtpButton = document.querySelector(".otp-btn");
   if (sendOtpButton)
     sendOtpButton.addEventListener("click", function (event) {
-      event.preventDefault();
-      document.querySelector(".surrender-otp-popup #otpfirstfield").focus();
-      callOtpTokenApi();
+      if (document.querySelector(".loan-policy-data #acknowlege") != null) {
+        if (document.querySelector(".loan-policy-data #acknowlege").checked == true && document.querySelector(".loan-policy-data #placelap").value != "") {
+          event.preventDefault();
+          document.querySelector(".surrender-otp-popup #otpfirstfield").focus();
+          callOtpTokenApi();
+        } else { 
+          if (document.querySelector(".loan-policy-data #acknowlege").checked == false) {
+            document.querySelector(".loan-policy-data #usercheckbox").innerHTML = "Please accept disclaimer";
+          }
+          if (document.querySelector(".loan-policy-data #placelap").value=='') { 
+            document.querySelector(".loan-policy-data #placeerror").innerHTML="Please enter valid place"
+          }
+        }
+      } else {
+        event.preventDefault();
+        document.querySelector(".surrender-otp-popup #otpfirstfield").focus();
+        callOtpTokenApi();
+      }
     });
 }
 

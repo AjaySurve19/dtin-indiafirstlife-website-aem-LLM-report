@@ -539,7 +539,7 @@ function communication(access_token) {
             "Templates": {  
                 "SMS_text": "Dear "+document.querySelector('.loan-policy-data-form .policyHolderName').textContent+",As per our telephonic conversation we have fill the Loan application form. Kindly review the details and submit your request by clicking on the this link "+window.location.href+"?policy="+dataAes.encrypt(document.getElementById("policyNumb").textContent)+". Thank you for safeguarding your family future. For any query you can call us on 1800 209 8700 or email us on customer.first@indiafirstlife.com.",
                 "WhatsApp_text":"",
-                "EmailContent":  "Dear "+document.querySelector('.loan-policy-data-form .policyHolderName').textContent+",As per our telephonic conversation we have fill the Loan application form. Kindly review the details and submit your request by clicking on the this link "+window.location.href+"?policy="+aes.encrypt(secretKey,document.getElementById("policyNumb").textContent)+" Thank you for safeguarding your family future. For any query you can call us on 1800 209 8700 or email us on customer.first@indiafirstlife.com."         
+                "EmailContent":  "Dear "+document.querySelector('.loan-policy-data-form .policyHolderName').textContent+",As per our telephonic conversation we have fill the Loan application form. Kindly review the details and submit your request by clicking on the this link "+window.location.href+"?policy="+dataAes.encrypt(document.getElementById("policyNumb").textContent)+" Thank you for safeguarding your family future. For any query you can call us on 1800 209 8700 or email us on customer.first@indiafirstlife.com."         
             }
         }
     }

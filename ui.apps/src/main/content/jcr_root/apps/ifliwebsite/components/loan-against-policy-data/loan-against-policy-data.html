@@ -65,9 +65,9 @@
                 <!-- <p class="feedback-text"> <span>I</span> <span class="policyHolderName"></span> <span>${properties.desccheckbox @ context= 'html'}</span> </p> -->
 
                 <div class="feedback-text"> ${properties.desccheckbox @ context= 'html'}</div>
-                <span class="error-txt d-block"></span>
+                
             </div>
-
+            <span class="error-txt d-block" id="usercheckbox"></span>
             <div class="placeanddate">
                 <div class="input_wrapper">
                     <!-- <label class="input_label" for="requiredLoanAmt">Required Loan Amount</label> -->
@@ -75,13 +75,13 @@
                         <label for="" class="input_label">Place :</label>
                         <div class="input-field-wrapper input-field-flex ">
                             <!-- <p><b>Place: </b></p> -->
-                            <input type="text" class="input-field" id="placelap">
+                            <input type="text" class="input-field" id="placelap" data-validation="onlyAlpha">
                             <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
                                 alt="right-icon-placeholder" class="right-icon-place">
 
 
                         </div>
-                        <span class="error-txt d-block"></span>
+                        <span class="error-txt d-block" id="placeerror"></span>
                     </div>
 
                 </div>
