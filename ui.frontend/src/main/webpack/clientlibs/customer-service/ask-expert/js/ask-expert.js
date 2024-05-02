@@ -382,7 +382,8 @@ function airDateInit() {
 
   // Event listener for input changes
   inputField.addEventListener('input', function (event) {
-    var inputValue = inputField.value;
+    var inputValue = inputField.value.replace(/[^\d/]/g, '');
+    this.value = inputValue;
 
     // Check if the input matches the format "dd/mm/yyyy" with slashes
     if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
