@@ -1,3 +1,4 @@
+import { ctaInteraction } from "../../../analytics/js/data-layer";
 import { dropdownitems, charttokenization } from "./api";
 import { individualfundDetails } from "./render"
 document.addEventListener('DOMContentLoaded', function () {
@@ -531,6 +532,12 @@ export function viewAllBtn() {
     params.addEventListener("click", function (event) {
       event.stopImmediatePropagation();
       event.stopPropagation();
+      const ctaText = "view more";
+      const ctaTitle = "debut fund/hybrid funds/equity fund....";
+      const applicationId = "";
+      const productId = ""
+      const componentName = "fund performance";
+      ctaInteraction(ctaText, ctaTitle, componentName,applicationId,productId);
       if (document.querySelector(".ifl-fund-performance .fund-detail-main").style.display == 'none' || document.querySelector(".ifl-fund-performance .fund-detail-main").style.display == 'none') {
         document.querySelector(".ifl-fund-performance .fund-detail-main").style.display = 'block';
       }

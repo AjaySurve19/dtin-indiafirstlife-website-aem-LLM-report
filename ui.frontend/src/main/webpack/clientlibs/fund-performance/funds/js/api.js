@@ -2,6 +2,7 @@ import { renderdropdown, individualfundDetails, groupBy } from "./render";
 import { funddropdown } from "./fundfactsheet";
 import { productshtml } from "./productsuggestion";
 import { chartgenerate} from "./apexscript"
+import { inputfieldInteraction } from "../../../analytics/js/data-layer";
 var fundetails = null;
 /**Graphql  api to fetch the Data from fundPerformance content Fragment*/
 export function fundsapiquery(event, dropitem) {
@@ -64,6 +65,9 @@ export function dropdownitems(response) {
   document.querySelectorAll(".ifl-fund-performance .input_wrapper-drop").forEach(function (drop) {
     let dropitem = drop.getAttribute("data-dropdown-key").trim();
     drop.querySelector(".dropdown_wrap .dropdown-content").addEventListener("click", function (event) {
+      const fieldName = event.target.closest('li').dataset.productname;
+      const componentName = 'fund performance';
+      inputfieldInteraction(fieldName, componentName, '');
       if (fundetails == null) {
         fundsapiquery(event, dropitem);
       } else {

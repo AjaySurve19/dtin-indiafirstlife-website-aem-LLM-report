@@ -96,6 +96,7 @@ public class NavUpdateImpl implements NavUpdateService {
 	}
 
 	public void contentFragmentUpdate(Session session, JsonElement navjson, String nav) {
+		logger.debug("Content Fragment Update");
 		JsonObject jsonObject = navjson.getAsJsonObject();
 		JsonObject cleanedJsonObject = new JsonObject();
 		for (String key: jsonObject.keySet()) {
@@ -119,11 +120,14 @@ public class NavUpdateImpl implements NavUpdateService {
 			Query query = queryManager.createQuery(stringBuffer.toString(), Query.JCR_SQL2);
 			QueryResult queryResult = query.execute();
 			NodeIterator nodeIterator = queryResult.getNodes();
+			logger.debug("Fund Update QUERY {}",nodeIterator.getSize());
 			while (nodeIterator.hasNext()) {
 				boolean returnsflag=false;
 				Node node = nodeIterator.nextNode();
 				if (nav.equals("nav")) {
 					node.setProperty("fundnav", cleanedJsonObject.get("unitBarePrice").getAsString());
+					session.save();
+					logger.debug("Nav",cleanedJsonObject.get("unitBarePrice").getAsString());
 					LocalDate date = LocalDate.parse(cleanedJsonObject.get("effectiveDate").getAsString());
 
 					// Define a formatter to format the date
@@ -132,6 +136,7 @@ public class NavUpdateImpl implements NavUpdateService {
 					// Format the date using the defined formatter
 					String formattedDate = date.format(formatter);
 					node.setProperty("asOfDate", formattedDate);
+					logger.debug("formattedDate",formattedDate);
 					session.save();
 				}
 				if(nav.equals("navreturns")){
@@ -298,6 +303,8 @@ public class NavUpdateImpl implements NavUpdateService {
 			}
 		} catch (RepositoryException e) {
 			logger.error("RepositoryException", e.getMessage());
+		}catch (Exception e){
+			logger.error("Exception", e.getMessage());
 		}
 
 	}
