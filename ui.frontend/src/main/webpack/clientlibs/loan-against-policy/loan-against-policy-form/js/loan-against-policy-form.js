@@ -241,6 +241,11 @@ function showHideDetailsOfForm() {
     crossIcons.forEach(function (crossIcon) {
       crossIcon.style.display = 'none';
     });
+    var crossIconsform = document.querySelectorAll('.loan-against-policy-form-cont .right-icon-place');
+    // Hide all cross icons by setting display to 'none'
+    crossIconsform.forEach(function (crossIcon) {
+      crossIcon.style.display = 'none';
+    });
     var inputWrapper = document.querySelector('.input-field-wrapper.input-field-flex');
 
     // Remove the "error-active" class
@@ -258,6 +263,10 @@ function showHideDetailsOfForm() {
     document.querySelector(".loan-against-policy-form #input-policy-numb").value = "";
     document.querySelector(".loan-against-policy-form #input-policy-numb").nextElementSibling.style.display = "none";
     document.querySelector(".loan-against-policy-form #cal-inp").value = "";
+    if (document.getElementById("requiredLoanAmt").value != '') { 
+      document.getElementById("requiredLoanAmt").value = '';
+      document.querySelector("#requiredLoanAmt").nextElementSibling.style.display = "none";
+    }
   });
 }
 
@@ -416,7 +425,7 @@ function requiredloanammount(element) {
     document.querySelector("#requiredLoanAmt").parentElement.classList.add("error-active");
   }
   if (requiredAmt > eligibleAmt) {
-    document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML = "The Required Loan Amount should be Less then Eligible Loan Amount"
+    document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML = "The Required Loan Amount should be Less than Eligible Loan Amount"
     document.querySelector("#requiredLoanAmt").parentElement.classList.add("error-active");
   } else {
    // if (document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML == '') {
@@ -480,8 +489,23 @@ document.querySelector(".thnku-popup .close-pop").addEventListener('click', func
     document.querySelector('.input_wrapper .calender-wrapper #cal-inp').value='';
 
   }
+  if (document.getElementById("requiredLoanAmt").value != '') { 
+    document.getElementById("requiredLoanAmt").value = '';
+    document.querySelector("#requiredLoanAmt").nextElementSibling.style.display = "none";
+  }
   if (formWithLoginButton.style.display == "none") {
     formWithLoginButton.style.display = "block";
   }
+    var crossIcons = document.querySelectorAll('.loan-policy-data-form .right-icon-place');
+
+    // Hide all cross icons by setting display to 'none'
+    crossIcons.forEach(function (crossIcon) {
+      crossIcon.style.display = 'none';
+    });
+    var crossIconsform = document.querySelectorAll('.loan-against-policy-form-cont .right-icon-place');
+    // Hide all cross icons by setting display to 'none'
+    crossIconsform.forEach(function (crossIcon) {
+      crossIcon.style.display = 'none';
+    });
 })
 
