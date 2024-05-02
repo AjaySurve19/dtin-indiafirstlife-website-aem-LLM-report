@@ -52,9 +52,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
 function clickEventCategoryDrop(){
     var categoryDrop = document.querySelector(".download_claim_form_tab_orange .cmp-tabs__tabpanel--active .category_select .dropdown_container");
+    if (categoryDrop == null) { 
+        categoryDrop = document.querySelector(".download_claim_form_container .category_select .dropdown_container");
+    }
     if(categoryDrop){
         categoryDrop.addEventListener('click', function (event) {
-            document.querySelector(".download_claim_form_tab_orange .cmp-tabs__tabpanel--active .search_section .search_wrapper input").value = "";
+            if (document.querySelector(".download_claim_form_tab_orange .cmp-tabs__tabpanel--active .search_section .search_wrapper input") != null) {
+                document.querySelector(".download_claim_form_tab_orange .cmp-tabs__tabpanel--active .search_section .search_wrapper input").value = "";
+            } else { 
+                document.querySelector(".download_claim_form_container .search_section .search_wrapper input").value = "";
+            }
             callClaimCenterPdfAPI();
         });
     }    
@@ -62,6 +69,9 @@ function clickEventCategoryDrop(){
 
 function clickEventSearchButton(){
     var searchButton = document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active .search_button');
+    if (searchButton == null) { 
+        searchButton = document.querySelector('.download_claim_form_container .search_button');
+    }
     if (searchButton) {
         searchButton.addEventListener('click', function () {
             callClaimCenterPdfAPI(true);
