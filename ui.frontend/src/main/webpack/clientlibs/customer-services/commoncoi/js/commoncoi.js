@@ -119,7 +119,8 @@ $(document).ready(function () {
                     }
                     document.querySelector('.popup-thankyou').style.display = 'block';
                     document.body.style.overflow = 'hidden';
-                    downloadPdf(base64String, 'COMMONCOI.pdf');
+                    let pdfName = $('.colNumberLabel').hasClass('dsp-none') ? $('.register-wrapper #registerLabel').val() : $('.register-wrapper #colNumberLabel').val();
+                    downloadPdf(base64String, `${pdfName}.pdf`);
                     $('.input_wrapper').find('input').val('');
                     $('.input_wrapper').find('.right-icon-place').css('display','none')
                 } else {
