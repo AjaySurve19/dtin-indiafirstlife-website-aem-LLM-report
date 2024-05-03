@@ -401,6 +401,9 @@ function requiredloanammount(element) {
   element.currentTarget.value = value;
   value = Number(value).toLocaleString('en-IN');
   element.currentTarget.value = value;
+  if (element.currentTarget.value == '0') {
+    element.currentTarget.value = '';
+  }
   var currentValue = element.currentTarget.value;
   var numericValue = currentValue.replaceAll(/[^0-9,]/g, '');
   element.currentTarget.value = numericValue;

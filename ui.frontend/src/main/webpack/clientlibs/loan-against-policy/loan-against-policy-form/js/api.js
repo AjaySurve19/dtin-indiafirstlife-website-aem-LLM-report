@@ -452,7 +452,10 @@ export function webSiteTokenApi() {
   
     xhr.addEventListener("readystatechange", function () {
       if (this.readyState === 4) {
-        var access_token = JSON.parse(this.responseText).access_token;
+          var access_token = JSON.parse(this.responseText).access_token;
+        if (document.querySelector('.iflloader-section') != "") {
+            document.querySelector('.iflloader-section').style.display = "block";
+        }
         saveAmtDatabase(access_token);
       }
     });
@@ -513,6 +516,9 @@ function saveAmtDatabase(access_token) {
     callPostAPI(apiUrl, requestJson).then(function (resp) { 
       
         if (resp.statusCode == 200) { 
+            if (document.querySelector('.iflloader-section') != "") {
+                document.querySelector('.iflloader-section').style.display = "block";
+            }
             var resp = JSON.parse(aes.decrypt(secretKey,resp.responseJson.response));
             if (resultValue == null) {
             
