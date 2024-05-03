@@ -57,7 +57,7 @@ public class NavUpdateImpl implements NavUpdateService {
 	@Override
 	public boolean navUpdate(String resourcePath, String category) {
 
-		logger.debug("Nav Update API Response");
+		logger.info("Nav Update API Response");
 		ResourceResolver resourceResolver = null;
 		Session session = null;
 		try {
@@ -116,18 +116,18 @@ public class NavUpdateImpl implements NavUpdateService {
 			}else if(nav.equals("navreturns")) {
 				stringBuffer.append("SELECT * FROM [nt:unstructured] AS s WHERE ISDESCENDANTNODE([/content/dam/ifliwebsite/in/en/content-fragment/fund-details]) and s.[fundcode]='" + cleanedJsonObject.get("fundcode").getAsString() +"'");
 			}
-			logger.debug("Fund Update QUERY {}", stringBuffer);
+			logger.info("Fund Update QUERY {}", stringBuffer);
 			Query query = queryManager.createQuery(stringBuffer.toString(), Query.JCR_SQL2);
 			QueryResult queryResult = query.execute();
 			NodeIterator nodeIterator = queryResult.getNodes();
-			logger.debug("Fund Update QUERY {}",nodeIterator.getSize());
+			logger.info("Fund Update QUERY {}",nodeIterator.getSize());
 			while (nodeIterator.hasNext()) {
 				boolean returnsflag=false;
 				Node node = nodeIterator.nextNode();
 				if (nav.equals("nav")) {
 					node.setProperty("fundnav", cleanedJsonObject.get("unitBarePrice").getAsString());
 					session.save();
-					logger.debug("Nav",cleanedJsonObject.get("unitBarePrice").getAsString());
+					logger.info("Nav",cleanedJsonObject.get("unitBarePrice").getAsString());
 					LocalDate date = LocalDate.parse(cleanedJsonObject.get("effectiveDate").getAsString());
 
 					// Define a formatter to format the date
@@ -136,7 +136,7 @@ public class NavUpdateImpl implements NavUpdateService {
 					// Format the date using the defined formatter
 					String formattedDate = date.format(formatter);
 					node.setProperty("asOfDate", formattedDate);
-					logger.debug("formattedDate",formattedDate);
+					logger.info("formattedDate",formattedDate);
 					session.save();
 				}
 				if(nav.equals("navreturns")){
@@ -340,7 +340,7 @@ public class NavUpdateImpl implements NavUpdateService {
 			}
 
 			JsonObject accessapi = JsonParser.parseString(responseJsonString).getAsJsonObject();
-			logger.debug("Access Token:" + accessapi);
+			logger.info("Access Token:" + accessapi);
 			HttpPost navpost = new HttpPost(navConfigurationService.getNavDetailsApiUrl());
 			navpost.addHeader("Content-Type", "application/json");
 			navpost.addHeader("Authorization", "Bearer " + accessapi.get("access_token").getAsString());
@@ -375,7 +375,7 @@ public class NavUpdateImpl implements NavUpdateService {
 			}
 
 
-			logger.debug("Nav Details: ", navresponseJsonString);
+			logger.info("Nav Details: ", navresponseJsonString);
 			return navresponseJsonString;
 		} catch (UnsupportedEncodingException e) {
 			logger.debug("UnsupportedEncodingException"+e.getMessage());

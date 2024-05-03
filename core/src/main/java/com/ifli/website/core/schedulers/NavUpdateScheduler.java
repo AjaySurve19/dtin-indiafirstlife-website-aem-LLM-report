@@ -40,15 +40,15 @@ public class NavUpdateScheduler implements Runnable{
 	@SuppressWarnings("squid:S2221")
 	@Override
 	public void run() {
-		logger.debug("into the RUN Method");
+		logger.info("into the RUN Method");
 
 		try{
 
 	 			boolean navs=navUpdateService.navUpdate("/content/dam/ifliwebsite/in/en/content-fragment/fund-details","");
 			if(navs==true){
-				logger.debug("Updated Nav");
+				logger.info("Updated Nav");
 			}else {
-				logger.debug("Failed");
+				logger.info("Failed");
 			}
 		} catch (Exception e) {
 			logger.error("LoginException: "+e.getMessage());
