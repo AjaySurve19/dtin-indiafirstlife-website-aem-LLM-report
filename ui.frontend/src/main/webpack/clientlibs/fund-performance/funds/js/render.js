@@ -140,54 +140,26 @@ function renderfundcardshtml(response,drop,key) {
     innerHTML +='</span></li>'
     innerHTML +='<li data-sly-test="'+response.fundsize+'"><p>Fund Size</p><span>'+response.fundsize+'</span></li>'
     innerHTML +='<li data-sly-test="'+response.fundmanager+'"><p>Fund Manager</p><span>'+response.fundmanager+'</span></li>'
-    if (response.numberOfYearsRetur != '') {
-        innerHTML += '<li><div><p>'
-        innerHTML += response.numberOfYearsRetur == null ? "" : response.numberOfYearsRetur
-        innerHTML += '</p><span>'
-        innerHTML += response.returnsPercentage == null ? "" : response.returnsPercentage+' %'
-        innerHTML += '</span></div></li>'
-    }
+    innerHTML += '<li><div><p>'
+    innerHTML += response.numberOfYearsRetur==null ?"NA":response.numberOfYearsRetur
+    innerHTML +=     '</p><span>'
+    innerHTML += response.returnsPercentage==null ?"NA":response.returnsPercentage
+    innerHTML +=  '</span></div></li>'
     innerHTML +='</ul>'
     innerHTML +='</div>'
-    innerHTML +='<div class="detailed-data"><div class="main-title"><h2>Returns</h2></div>'
-    innerHTML +='<table style="width: 100%;">'
-    innerHTML +='<tbody>'
-    innerHTML += '<tr><th>Period</th><th>' + response.fundname + ' <span>(Returns in %)</span></th></tr>'
-    if (response.irrOneMonth != '' && response.irrOneMonth != '0') {
-        innerHTML += '<tr><td><p>1 Month</p></td><td class="green">'+response.irrOneMonth+'</td></tr>'
-    }
-    if (response.irrThreeMonths != '' && response.irrThreeMonths != '0') {
-        innerHTML += '<tr><td><p>3 Months</p></td><td class="green">'+response.irrThreeMonths+'</td></tr>'
-    }
-    if (response.irrSixMonths != '' && response.irrSixMonths != '0') {
-        innerHTML += '<tr><td><p>6 Months</p></td><td class="green">'+response.irrSixMonths+'</td></tr>'
-    }
-    if (response.irrOneYears != '' && response.irrOneYears != '0') {
-        innerHTML += '<tr><td><p>1 Year</p></td><td class="green">'+response.irrOneYears+'</td></tr>'
-    }
-    if (response.irrTwoYears != '' && response.irrTwoYears != '0') {
-        innerHTML += '<tr><td><p>2 Years</p></td><td class="green">'+response.irrTwoYears+'</td></tr>'
-    }
-    if (response.irrFiveYears != '' && response.irrFiveYears != '0') {
-        innerHTML += '<tr><td><p>5 Years</p></td><td class="green">'+response.irrFiveYears+'</td></tr>'
-    }
-    if (response.irrSevenYears != '' && response.irrSevenYears != '0') {
-        innerHTML += '<tr><td><p>7 Years</p></td><td class="green">'+response.irrSevenYears+'</td></tr>'
-    }
-    if (response.irrTenYears != '' && response.irrTenYears != '0') {
-        innerHTML += '<tr><td><p>10 Years</p></td><td class="green">'+response.irrTenYears+'</td></tr>'
-    }
-    if (response.irrInception != '' && response.irrInception != '0') {
-        innerHTML += '<tr><td><p>Since Inception</p></td><td class="green">'+response.irrInception+'</td></tr>'
-    }
-    innerHTML +='</tbody>'
-    innerHTML +='</table>'
-    innerHTML +='</div>'
+    // innerHTML +='<div class="detailed-data"><div class="main-title"><h2>Returns</h2></div>'
+    // innerHTML +='<table style="width: 100%;">'
+    // innerHTML +='<tbody>'
+    // innerHTML +='<tr><th>Period</th><th>Liquid Fund <span>(Returns in %)</span></th><th>Composite Benchmark* <span>(Returns in %)</span></th></tr>'
+    // innerHTML +='<tr>'
+    // innerHTML +='<td><p>1 Month</p></td><td class="green">5.22 <span>(-0.1%)</span></td><td class="green">5.22 <span>(-0.1%)</span> </td></tr>'
+    // innerHTML +='<tr><td><p>6 Month</p></td><td class="red">5.22 <span>(-0.1%)</span></td><td class="red">5.22 <span>(-0.1%)</span> </td></tr>'
+    // innerHTML +='</tbody>'
+    // innerHTML +='</table>'
+    // innerHTML +='</div>'
     innerHTML +='</div>'
     innerHTML += '<div class="view-morebtn"> <button class="view-btn">View More</button>'
-    if (response.numberOfYearsRetur != '' && response.numberOfYearsRetur!=null) {
-        innerHTML += '    <button class="return-btn" > Check Returns</a > </button> '
-    }
+    // innerHTML += '    < button class="return-btn" > Check Returns</a > </div > '
     innerHTML +='</div>'
     innerHTML += '</div>'
     
@@ -365,53 +337,25 @@ function otherrelatedfundshtml(response) {
     otherinnerHTML += response.fundnav==null ?"NA":response.fundnav 
     otherinnerHTML +='</span></li>'
     otherinnerHTML +='<li data-sly-test="'+response.fundsize+'"><p>Fund Size</p><span>'+response.fundsize+'</span></li>'
-    otherinnerHTML += '<li data-sly-test="' + response.fundmanager + '"><p>Fund Manager</p><span>' + response.fundmanager + '</span></li>'
-    if (response.numberOfYearsRetur !=null) {
-        otherinnerHTML += '<li><div><p>' + response.numberOfYearsRetur + '</p><span>'
-        otherinnerHTML += response.returnsPercentage == null ? "NA" : response.returnsPercentage+' %'
-        otherinnerHTML += '</span></div></li>'
-    }
+    otherinnerHTML +='<li data-sly-test="'+response.fundmanager+'"><p>Fund Manager</p><span>'+response.fundmanager+'</span></li>'
+    otherinnerHTML += '<li><div><p>' + response.numberOfYearsRetur + ' Returns</p><span>'
+    otherinnerHTML += response.returnsPercentage==null ?"NA":response.returnsPercentage 
+    otherinnerHTML +='</span></div></li>'
     otherinnerHTML +='</ul>'
     otherinnerHTML +='</div>'
     otherinnerHTML +='<div class="detailed-data"><div class="main-title"><h2>Returns</h2></div>'
     otherinnerHTML +='<table style="width: 100%;">'
     otherinnerHTML +='<tbody>'
-    otherinnerHTML += '<tr><th>Period</th><th>' + response.fundname + ' <span>(Returns in %)</span></th></tr>'
-    if (response.irrOneMonth != '' && response.irrOneMonth != '0') {
-        otherinnerHTML += '<tr><td><p>1 Month</p></td><td class="green">'+response.irrOneMonth+'</td></tr>'
-    }
-    if (response.irrThreeMonths != '' && response.irrThreeMonths != '0') {
-        otherinnerHTML += '<tr><td><p>3 Months</p></td><td class="green">'+response.irrThreeMonths+'</td></tr>'
-    }
-    if (response.irrSixMonths != '' && response.irrSixMonths != '0') {
-        otherinnerHTML += '<tr><td><p>6 Months</p></td><td class="green">'+response.irrSixMonths+'</td></tr>'
-    }
-    if (response.irrOneYears != '' && response.irrOneYears != '0') {
-        otherinnerHTML += '<tr><td><p>1 Year</p></td><td class="green">'+response.irrOneYears+'</td></tr>'
-    }
-    if (response.irrTwoYears != '' && response.irrTwoYears != '0') {
-        otherinnerHTML += '<tr><td><p>2 Years</p></td><td class="green">'+response.irrTwoYears+'</td></tr>'
-    }
-    if (response.irrFiveYears != '' && response.irrFiveYears != '0') {
-        otherinnerHTML += '<tr><td><p>5 Years</p></td><td class="green">'+response.irrFiveYears+'</td></tr>'
-    }
-    if (response.irrSevenYears != '' && response.irrSevenYears != '0') {
-        otherinnerHTML += '<tr><td><p>7 Years</p></td><td class="green">'+response.irrSevenYears+'</td></tr>'
-    }
-    if (response.irrTenYears != '' && response.irrTenYears != '0') {
-        otherinnerHTML += '<tr><td><p>10 Years</p></td><td class="green">'+response.irrTenYears+'</td></tr>'
-    }
-    if (response.irrInception != '' && response.irrInception != '0') {
-        otherinnerHTML += '<tr><td><p>Since Inception</p></td><td class="green">'+response.irrInception+'</td></tr>'
-    }
+    otherinnerHTML +='<tr><th>Period</th><th>Liquid Fund <span>(Returns in %)</span></th><th>Composite Benchmark* <span>(Returns in %)</span></th></tr>'
+    otherinnerHTML +='<tr>'
+    otherinnerHTML +='<td><p>1 Month</p></td><td class="green">5.22 <span>(-0.1%)</span></td><td class="green">5.22 <span>(-0.1%)</span> </td></tr>'
+    otherinnerHTML +='<tr><td><p>6 Month</p></td><td class="red">5.22 <span>(-0.1%)</span></td><td class="red">5.22 <span>(-0.1%)</span> </td></tr>'
     otherinnerHTML +='</tbody>'
     otherinnerHTML +='</table>'
     otherinnerHTML +='</div>'
     otherinnerHTML +='</div>'
     otherinnerHTML += '<div class="view-morebtn"> <button class="view-btn">View More</button>'
-    if (response.numberOfYearsRetur != '' && response.numberOfYearsRetur !=null ) {
-        otherinnerHTML += '<button class="return-btn" > Check Returns</button> '
-    }
+    // otherinnerHTML += '<button class="return-btn" > Check Returns</button> '
     otherinnerHTML += '</div > '
     otherinnerHTML +='</div>'
     otherinnerHTML += '</div>'
