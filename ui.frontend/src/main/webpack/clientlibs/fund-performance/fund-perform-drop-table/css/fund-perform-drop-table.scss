@@ -1,0 +1,182 @@
+@import "./../../../common/common-style/css/responsive";
+@import "./../../../common/common-style/css/fonts";
+@import "./../../../common/common-style/css/color";
+
+.fundyeartabledrop {
+  .fund-table-drop {
+    display: flex;
+    gap: 24px;
+    padding-bottom: 24px;
+
+    @include mobile {
+      flex-direction: column;
+    }
+
+    .input_wrapper {
+      max-width: 411px;
+      width: 100%;
+
+      @include mobile {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .input_label {
+        color: $Aubergine;
+        font-size: rem(14px);
+        font-weight: map-get($font-weights, regular);
+        line-height: 19.6px;
+        letter-spacing: -0.2px;
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .funds-drp {
+        .dropdown_container {
+          justify-content: left;
+
+          width: 100%;
+          padding: 13px 16px;
+          border-radius: 8px;
+          z-index: unset;
+
+          &::after {
+            position: absolute;
+            right: 0;
+            height: 24px;
+            width: 24px;
+            margin-right: 16px;
+
+            @include mobile {
+              right: 10px;
+              margin-right: unset;
+            }
+          }
+
+          .dropdown_wrap {
+            .selectedText {
+              text-align: left;
+
+              @include mobile {
+                padding-right: 12px;
+              }
+            }
+          }
+
+          .dropdown-content {
+            z-index: 1;
+            max-height: 250px;
+            overflow-y: scroll;
+            margin-top: 5px;
+
+            &::-webkit-scrollbar {
+              width: 2px;
+              /* width of the entire scrollbar */
+            }
+
+            &::-webkit-scrollbar-thumb {
+              background-color: #19417a;
+            }
+
+            li {
+              padding: 14px 16px;
+            //   height: 44px;
+              display: flex;
+              align-items: center;
+              font-size: rem(16px);
+              line-height: 25.6px;
+              letter-spacing: -0.3px;
+              font-weight: map-get($font-weights, regular);
+
+              &:hover {
+                background: #ffefe4;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .fund-new-table {
+    .tab-content {
+      .table {
+        padding: 24px 0;
+        padding-top: 0;
+
+        table {
+          width: 100%;
+          border: 1px solid #19417a;
+          border-radius: 16px;
+          overflow: hidden;
+          border-collapse: separate;
+
+          thead {
+            tr {
+              border: 1px solid #19417a;
+
+              th {
+                padding: 24px 0;
+                background: #19417a;
+                color: #fff;
+                font-size: rem(18px);
+                line-height: 24px;
+                font-weight: map-get($font-weights, medium);
+              }
+            }
+          }
+
+          tbody {
+            border: 1px solid #19417a;
+            border-collapse: separate;
+
+            tr {
+              border: 1px solid #19417a;
+
+              th {
+                padding: 24px 0;
+                background: #19417a;
+                color: #fff;
+                font-size: rem(18px);
+                line-height: 24px;
+                font-weight: map-get($font-weights, medium);
+              }
+
+              td {
+                text-align: center;
+                border-top: 1px solid #19417a;
+                font-size: rem(16px);
+                line-height: 24px;
+                color: $Aubergine;
+                font-weight: map-get($font-weights, regular);
+                padding: 8px 0;
+
+                @include mobile() {
+                  width: 33%;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .tabel-end-disclaimer {
+      color: $Aubergine;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: map-get($font-weights, regular);
+      line-height: 24px;
+
+      @include mobile {
+        font-size: rem(10px);
+        line-height: 16px;
+      }
+
+      /* 200% */
+      span {
+        font-weight: map-get($font-weights, bold);
+      }
+    }
+  }
+}

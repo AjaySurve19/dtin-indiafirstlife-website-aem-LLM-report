@@ -273,8 +273,7 @@
                         .limit-data {
                             padding: 16px 24px;
                             display: none;
-                            min-height: 201px;
-                            height: 100%;
+
                             @include mobile {
                                 padding: 16px;
                             }
@@ -354,9 +353,7 @@
                                         align-items: center;
                                         border-bottom: 1px solid #DEDCDD;
                                         padding: 16px 0;
-                                        justify-content: space-between;
-                                        padding-right: 10px;
-                                        padding-left: 10px;
+
                                         &:first-child {
                                             background: #F4F3F4;
                                             border-bottom: none;
