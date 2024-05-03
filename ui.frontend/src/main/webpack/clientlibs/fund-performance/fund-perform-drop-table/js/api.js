@@ -90,13 +90,39 @@ function renderTable(bonus) {
   });
 
   if (filteredData.length > 0) {
-    // Update the table with the filtered data
+    filteredData.sort((a, b) => {
+      // Split the year ranges and parse them as integers
+      let yearA = parseInt(a.years.split('-')[0]);
+      let yearB = parseInt(b.years.split('-')[0]);
+
+      // Compare the years in descending order
+      if (yearA > yearB) {
+        return -1;
+      }
+      if (yearA < yearB) {
+        return 1;
+      }
+      // If the years are equal, compare the second part of the range
+      let subYearA = parseInt(a.years.split('-')[1]);
+      let subYearB = parseInt(b.years.split('-')[1]);
+      if (subYearA > subYearB) {
+        return -1;
+      }
+      if (subYearA < subYearB) {
+        return 1;
+      }
+      return 0;
+    });
+  
+
+    // Update the table with the sorted filtered data
     updateTable(filteredData);
     console.log(filteredData);
   } else {
     $('.fund-new-table').addClass('dsp-none');
   }
 }
+
 
 function updateProductNameDropdown() {
   let selectedTypeOfBonus = selectedValues['type_of_bonus'];
