@@ -80,7 +80,7 @@
 
             li {
               padding: 14px 16px;
-            //   height: 44px;
+              //   height: 44px;
               display: flex;
               align-items: center;
               font-size: rem(16px);
@@ -161,22 +161,23 @@
       }
     }
 
-    .tabel-end-disclaimer {
-      color: $Aubergine;
-      font-size: 12px;
-      font-style: normal;
-      font-weight: map-get($font-weights, regular);
-      line-height: 24px;
+  }
 
-      @include mobile {
-        font-size: rem(10px);
-        line-height: 16px;
-      }
+  .tabel-end-disclaimer {
+    color: $Aubergine;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: map-get($font-weights, regular);
+    line-height: 24px;
 
-      /* 200% */
-      span {
-        font-weight: map-get($font-weights, bold);
-      }
+    @include mobile {
+      font-size: rem(10px);
+      line-height: 16px;
+    }
+
+    /* 200% */
+    span {
+      font-weight: map-get($font-weights, bold);
     }
   }
 }
