@@ -2,7 +2,12 @@ import { cardAnalyticsCall } from '../js/analytics';
 
 export function ClaimFormHtmlTemplate(loopCard, searchBtnClick) {
     var claimCenterPdfWrapper = document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active');
-    claimCenterPdfWrapper.querySelector('.claimCenterWrapper_pdf').innerHTML = "";
+    if (claimCenterPdfWrapper != null) {
+        claimCenterPdfWrapper.querySelector('.claimCenterWrapper_pdf').innerHTML = "";
+    } else { 
+        claimCenterPdfWrapper = document.querySelector(".download_claim_form_container");
+        document.querySelector('.claimCenterWrapper_pdf').innerHTML = "";
+    }
     loopCard.forEach(function (renderEle) {
         var categoryValue = claimCenterPdfWrapper.querySelector('.search_section .selectedText').textContent.trim();
         categoryValue = categoryValue.toLowerCase();
@@ -28,6 +33,9 @@ export function ClaimFormHtmlTemplate(loopCard, searchBtnClick) {
 /* Call renderCenterPdfCard on search Button Click Start */
 function callRenderCardOnSearch(renderEle, categoryFlag) {
     var claimCenterPdfWrapper = document.querySelector('.download_claim_form_tab_orange .cmp-tabs__tabpanel--active');
+    if (claimCenterPdfWrapper == null) { 
+        claimCenterPdfWrapper = document.querySelector(".download_claim_form_container");
+    }
     var serachText = claimCenterPdfWrapper.querySelector('.search_section .search_wrapper input').value.trim();
     var cardDescription = renderEle.properties.metadata.hasOwnProperty('desc') ? renderEle.properties.metadata.desc.toLowerCase() : "";
     var cardHeading = renderEle.properties.metadata.hasOwnProperty('heading') ? renderEle.properties.metadata.heading.toLowerCase() : "";
