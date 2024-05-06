@@ -516,15 +516,14 @@ function saveAmtDatabase(access_token) {
     callPostAPI(apiUrl, requestJson).then(function (resp) { 
       
         if (resp.statusCode == 200) { 
-            if (document.querySelector('.iflloader-section') != "") {
-                document.querySelector('.iflloader-section').style.display = "block";
-            }
             var resp = JSON.parse(aes.decrypt(secretKey,resp.responseJson.response));
             if (resultValue == null) {
             
                 communication(access_token)
             } else { 
-                
+                if (document.querySelector('.iflloader-section') != "") {
+                    document.querySelector('.iflloader-section').style.display = "none";
+                }
                     document.querySelector(".loan-policy-data-form #requiredLoanAmt").value = resp.requiredLoanAmount;
             }
             
