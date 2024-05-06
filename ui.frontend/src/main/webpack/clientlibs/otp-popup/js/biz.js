@@ -49,7 +49,7 @@ function changeDobFormate(dob) {
 
 export function toGenerateOtpRequest(){
     var generateOtpRequest = {};
-    var MobileNo = document.querySelector('.surrender-form [data-key=MobileNo]').value;
+    var MobileNo = document.querySelector('.surrender-form [data-key=MobileNo]').textContent;
     generateOtpRequest = {
         "ESBOTP":{
             "generateOTP":{
@@ -67,7 +67,7 @@ export function toGenerateOtpRequest(){
 
 export function toGenerateValidateOtpRequest() {
     let otpValue = '';
-    var MobileNo = document.querySelector('.surrender-form [data-key=MobileNo]').value;
+    var MobileNo = document.querySelector('.surrender-form [data-key=MobileNo]').textContent;
     document.querySelectorAll('.otp-input-wrapper input').forEach(function (eachDigitInput) {
         otpValue += eachDigitInput.value;
     });

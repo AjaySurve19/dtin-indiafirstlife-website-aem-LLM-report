@@ -368,6 +368,15 @@ function airDateInit() {
           $('.askexpert-open .datecal-wrapper input').removeClass("error-active");
         }
       })
+      let selectone = false;
+      $('.book-slot input').each(function () {
+        if (selectone == false) {
+          if (!$(this).hasClass('expired-time')) {
+            $(this).addClass('select');
+            selectone = true;
+          }
+        }
+    })
     }
     else {
       $('.book-slot input').addClass('expired-time');
@@ -382,8 +391,15 @@ function airDateInit() {
 
   // Event listener for input changes
   inputField.addEventListener('input', function (event) {
-    var inputValue = inputField.value;
-
+    var inputValue = inputField.value.replace(/[^\d/]/g, '');
+    this.value = inputValue;
+    $('.book-slot input').each(function () {
+      $(this).removeClass('expired-time');
+      $(this).removeClass('select');
+      $(this).prop('disabled', false);
+    })
+    $('#book-now-btn').removeAttr('disabled');
+      $('#book-now-btn').css('opacity', '');
     // Check if the input matches the format "dd/mm/yyyy" with slashes
     if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
       var dateParts = inputValue.split('/');

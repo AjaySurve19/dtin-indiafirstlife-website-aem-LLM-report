@@ -1,6 +1,6 @@
 /* render.js */
 export function toUpdateOtpPopup() {
-    var MobileNo = document.querySelector('.loan-policy-data-form [data-key=MobileNo]').value;
+    var MobileNo = document.querySelector('.loan-policy-data-form [data-key=MobileNo]').textContent;
     var otpPopup = document.querySelector('.surrender-otp-popup .otp-mobile-number');
 
     otpPopup.textContent = '+91 ' + MobileNo;

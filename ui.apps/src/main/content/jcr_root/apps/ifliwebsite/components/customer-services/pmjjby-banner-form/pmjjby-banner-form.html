@@ -28,7 +28,7 @@
                     </div>
                 </div>
             </div>
-            <div class="left_side_inputs_wrap">
+            <div class="left_side_inputs_wrap" data-sly-test="${properties.fyLabel}">
                 <div class="input_wrapper">
                     <label for="searchInput" class="input_label">${properties.fyLabel}</label>
                     <!-- <div class="input_wrap">
@@ -55,7 +55,7 @@
 
                 </div>
             </div>
-            <div class="left_side_inputs_wrap">
+            <div class="left_side_inputs_wrap" data-sly-test="${properties.dobLabel}">
                 <div class="input_wrapper">
                     <label for="searchInput" class="input_label">${properties.dobLabel}</label>
                     <!-- <div class="input_wrap">
@@ -64,7 +64,7 @@
                             class="calender-icon">
                     </div> -->
                     <div class="calender-wrapper" id="dobInput">
-                    <input class="calender-input" id="cal-inp-pmjjby" type="text" placeholder="DD/MM/YYYY"
+                        <input class="calender-input" id="cal-inp-pmjjby" type="text" placeholder="DD/MM/YYYY"
                             data-validation="dobValidation" data-required="${properties.dataRequired}">
                         <span class="error-txt"></span>
                     </div>
@@ -96,8 +96,10 @@
                     </div>
                 </div>
                 <div class="input_wrapper label">
-                    <label for="searchInput" class="input_label registerLabel" id="registerLabel">${properties.registerAcNoLabel}</label>
-                    <label for="searchInput" class="input_label colNumberLabel dsp-none" id="colNumberLabel">${properties.colNumNoLabel}</label>
+                    <label for="searchInput" class="input_label registerLabel"
+                        id="registerLabel">${properties.registerAcNoLabel}</label>
+                    <label for="searchInput" class="input_label colNumberLabel dsp-none"
+                        id="colNumberLabel">${properties.colNumNoLabel}</label>
                     <!-- <div class="input_wrap">
                         <input type="text" placeholder="Enter Number">
                     </div> -->
@@ -119,11 +121,26 @@
                     </div> */-->
                     <div class="register-wrapper">
                         <input class="register-input numberType-inputs" type="text" placeholder="Enter Number"
-                            data-validation="${properties.registerAcNoValidation}" maxlength="${properties.registerAcNoMaxLength}" id="registerLabel">
+                            data-validation="${properties.registerAcNoValidation}"
+                            maxlength="${properties.registerAcNoMaxLength}" id="registerLabel">
                         <input class="coi-input numberType-inputs dsp-none" type="text" placeholder="Enter Number"
-                            data-validation="${properties.colNumNoValidation}" maxlength="${properties.colNumNoMaxLength}" id="colNumberLabel">
-                            <span class="error-txt"></span>
-                            <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place">
+                            data-validation="${properties.colNumNoValidation}"
+                            maxlength="${properties.colNumNoMaxLength}" id="colNumberLabel">
+                        <span class="error-txt"></span>
+                        <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                            alt="right-icon-placeholder" class="right-icon-place">
+                    </div>
+                </div>
+            </div>
+            <div class="left_side_inputs_wrap" data-sly-test="${properties.policyLabel}">
+                <div class="input_wrapper">
+                    <label for="searchInput" class="input_label">${properties.policyLabel}</label>
+                    <div class="register-wrapper">
+                        <input class="numberType-inputs" id="masterPolicy" maxlength="20" type="text" placeholder="Policy Number"
+                            data-validation="alphanumberic">
+                        <span class="error-txt"></span>
+                        <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                        alt="right-icon-placeholder" class="right-icon-place">
                     </div>
                 </div>
             </div>

@@ -101,7 +101,7 @@ const commonComponents = {
   quickpaycomponent: SOURCE_ROOT + '/clientlibs/quickpay-component/main.ts',
   quickpayoption: SOURCE_ROOT + '/clientlibs/quickpay-option/main.ts',
   commonCoi : SOURCE_ROOT+'/clientlibs/customer-services/commoncoi/main.ts',
-
+  fundperformanceDrop : SOURCE_ROOT + '/clientlibs/fund-performance/fund-perform-drop-table/main.ts'
 }
 
 const learnOverviewComponents = {

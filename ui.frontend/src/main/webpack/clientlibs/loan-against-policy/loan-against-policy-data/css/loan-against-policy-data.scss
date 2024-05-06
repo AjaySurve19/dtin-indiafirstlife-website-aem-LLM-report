@@ -3,41 +3,47 @@
 @import '../../../common/common-style/css/color';
 
 
-.loan-policy-data-cont{
+.loan-policy-data-cont {
   display: none;
-  .cmp-container{
-    .loan-against-policy-data{
-      .loan-policy-data{
-        .loant-policy-data-title{
-          color:  #221F20;
+
+  .cmp-container {
+    .loan-against-policy-data {
+      .loan-policy-data {
+        .loant-policy-data-title {
+          color: #221F20;
           font-family: $gotham-pro;
           font-size: rem(32px);
           font-weight: map-get($font-weights, medium);
-          line-height: 34.56px; /* 30.24px */
+          line-height: 34.56px;
+          /* 30.24px */
           margin-bottom: 10px;
           width: 100%;
-  
-          @include mobile{
+
+          @include mobile {
             font-size: rem(24px);
             line-height: 25.92px;
             // margin: 0;
           }
         }
-        .loan-policy-data-subtitle{
+
+        .loan-policy-data-subtitle {
           color: #221F20;
           font-family: $gotham-pro;
           font-size: rem(18px);
           font-weight: map-get($font-weights, regular);
-          line-height: 24px; /* 34.56px */
+          line-height: 24px;
+          /* 34.56px */
           margin-bottom: 32px;
-  
-          @include mobile{
+
+          @include mobile {
             font-size: rem(16px);
-            line-height: 22px; /* 21.6px */
+            line-height: 22px;
+            /* 21.6px */
           }
         }
-        .loan-policy-data-form{
-          .input_wrapper{
+
+        .loan-policy-data-form {
+          .input_wrapper {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
@@ -45,10 +51,12 @@
             flex: 1 0 0;
             max-width: 436px;
             width: 100%;
+
             @include mobile {
-                width: 100%;
+              width: 100%;
             }
-            .input_label{
+
+            .input_label {
               width: 100%;
               color: $Aubergine;
               font-family: $gotham-pro;
@@ -58,118 +66,299 @@
               line-height: 19.6px;
               letter-spacing: -0.2px;
             }
-            .input-field-wrapper{
+
+            .input-field-wrapper {
               padding: 10px 16px;
               border-radius: 8px;
-              border: 1px solid  #DEDCDD;
-              background:  #FFF;
+              border: 1px solid #DEDCDD;
+              background: #FFF;
               width: 100%;
               position: relative;
-              .input-field{
-                display: contents;
-                  width: 100%;
-                  background: transparent;
-                  position: relative;
-                  z-index: 1;   
+
+              &::placeholder{
+              font-weight: map-get($font-weights, medium);
+
               }
-              p{
+
+              .input-field {
+                // display: contents;
+                width: 100%;
+                background: transparent;
+                position: relative;
+                z-index: 1;
+              }
+
+              .policy-inp {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0px;
+                left: 0;
+                border-radius: 8px;
+                padding-left: 33px;
+              }
+
+              .policynm {
+                display: contents;
+              }
+
+              p {
                 font-weight: map-get($font-weights, medium);
               }
             }
-            .input-gray-background{
+
+            .input-field-flex {
+              display: flex;
+              gap: 10px;
+            }
+
+            .input-gray-background {
               background-color: #F4F3F4;
             }
           }
-          .loan-policy-form-data{
+
+          .loan-policy-form-data {
             display: flex;
             flex-wrap: wrap;
             gap: 24px 16px;
             margin-top: 32px;
             margin-bottom: 32px;
-            @include mobile{
-              gap:16px;
+
+            @include mobile {
+              gap: 16px;
               margin-top: 24px;
               margin-bottom: 24px;
             }
-            .loan-policy-card{
-              border-left: 1px solid  #DEDCDD;
+
+            .loan-policy-card {
+              border-left: 1px solid #DEDCDD;
               padding-left: 16px;
               max-width: 416px;
               width: 100%;
-              @include mobile{
+
+              @include mobile {
                 max-width: unset;
                 width: 47%;
               }
 
-              label{
+              label {
                 color: #615D5F;
                 font-family: $gotham-pro;
                 font-size: rem(14px);
                 font-weight: map-get($font-weights, regular);
-                line-height: 22.4px; /* 22.4px */
+                line-height: 22.4px;
+                /* 22.4px */
               }
-              p{
+
+              p {
                 color: #221F20;
                 font-family: $gotham-pro;
                 font-size: rem(16px);
                 font-weight: map-get($font-weights, medium);
-                line-height: 18.56px; /* 18.56px */
+                line-height: 18.56px;
+                /* 18.56px */
                 letter-spacing: -0.2px;
                 margin-top: 12px;
                 margin-bottom: 8px;
-              } 
+
+                @include mobile {
+                  word-wrap: break-word;
+                }
+              }
             }
-            .hideinUI{
+
+            .hideinUI {
               display: none;
             }
           }
 
+          .input_wrapper {
+            .input-field-flex {
+              .right-icon-place {
+                height: 24px;
+                width: 24px;
+                position: absolute;
+                right: 2%;
+                margin-left: 8px;
+                display: none;
+                cursor: pointer;
+                top: 7px;
+                z-index: 5;
+              }
+            }
+          }
+
           .feedback-check {
-            margin: 16px 0 32px 0px;
+            margin: 16px 0 16px 0px;
             display: flex;
             gap: 12px;
             align-items: center;
-            display: none;
-  
+            // display: none;
+
+
             @include mobile {
-                margin-top: 16px;
-                margin-bottom: 16px;
-                align-items: flex-start;
+              margin-top: 16px;
+              margin-bottom: 16px;
+              align-items: flex-start;
             }
-  
+
             .feeback-checkbox {
-                border-radius: 4px;
-                background: var(--Brand-Light-Blue-Light-Blue-500, #258EC9);
-                height: 24px;
-                width: 24px;
-                cursor: pointer;
+              border-radius: 4px;
+              background: var(--Brand-Light-Blue-Light-Blue-500, #258EC9);
+              height: 24px;
+              width: 24px;
+              cursor: pointer;
             }
-  
+
             .feedback-text {
-                color: #221F20;
-                font-family: $gotham-pro;
-                font-size: rem(12px);
-                font-weight: 400;
-                line-height: 13.92px;
-                letter-spacing: -0.3px;
-                width: 95%;
-  
-                @include mobile {
-                    width: 85%;
-                }
-  
+              color: #221F20;
+              font-family: $gotham-pro;
+              font-size: rem(12px);
+              font-weight: 400;
+              line-height: 13.92px;
+              letter-spacing: -0.3px;
+              width: 95%;
+
+              @include mobile {
+                width: 85%;
+              }
+              p{
+                font-size: rem(14px);
+              }
+
             }
-  
+
+            .policyHolderName {
+              font-weight: bold;
+            }
+
           }
-          .loan-policy-buttons{
+
+          .placeanddate {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            align-items: center;
+            margin-top: 16px;
+            .input_wrapper {
+              display: flex;
+              flex-direction: column;
+              align-items: flex-start;
+              gap: 8px;
+              flex: 1 0 0;
+              max-width: 436px;
+              width: 100%;
+
+              @include mobile {
+                width: 100%;
+              }
+
+              .placeanddate {
+                .input-field-wrapper {
+                  padding: 10px 16px;
+                  border-radius: 8px;
+                  border: 1px solid #DEDCDD;
+                  background: #FFF;
+                  width: 60% !important;
+                  position: relative;
+
+                  .input-field {
+                    width: 100%;
+                    background: transparent;
+                    position: relative;
+                    z-index: 1;
+                  }
+
+                  .right-icon-place {
+
+                    height: 24px;
+                    width: 24px;
+                    position: absolute;
+                    right: 2%;
+                    margin-left: 8px;
+                    display: none;
+                    cursor: pointer;
+                    top: 7px;
+                    z-index: 5;
+                  }
+
+
+
+                  p {
+                    font-weight: map-get($font-weights, medium);
+                  }
+                }
+              }
+
+              .place-input-wrap {
+                display: flex;
+                width: 100%;
+                align-items: center;
+                gap: 10px;
+
+                @include mobile {
+                  flex-direction: column;
+                  align-items: baseline;
+                }
+
+                .input_label {
+                  width: 15%;
+                  font-weight: map-get($font-weights, regular);
+
+
+                  @include mobile {
+                    width: 22%;
+                  }
+
+                }
+
+                .input-field-wrapper {}
+              }
+
+
+
+              .input-field-flex {
+                display: flex;
+                gap: 10px;
+              }
+            }
+
+            .date-field {
+              font-size: 14px;
+
+              @include mobile {
+                display: flex;
+                flex-direction: column;
+                align-items: baseline;
+                height: 59px;
+                gap: 10px;
+              }
+
+              span {
+                font-size: 14px;
+                font-weight: map-get($font-weights, medium);
+                margin-top: 6px;
+
+
+              }
+              .input_label{
+                font-weight: map-get($font-weights, regular);
+
+              } 
+            }
+          }
+
+          .loan-policy-buttons {
             display: flex;
             margin-top: 32px;
             gap: 24px;
-            @include mobile{
+
+            @include mobile {
               margin-top: 24px;
               gap: 16px;
             }
-            .cancel-buttn{
+
+            .cancel-buttn {
               display: flex;
               max-width: 244px;
               width: 100%;
@@ -177,28 +366,32 @@
               padding: 0px 60px;
               justify-content: center;
               align-items: center;
-              border: 0.4px solid  #757172;
+              border: 0.4px solid #757172;
               border-radius: 100px;
               background: $white-1;
-              @include mobile{
+
+              @include mobile {
                 height: 40px;
                 align-self: stretch;
                 padding: 0px 24px;
               }
+
               span {
-                  color: #1C2945;
-                  // color: $white-1;
-                  font-family: $gotham-pro;
-                  font-size: rem(16px);
-                  font-weight: map-get($font-weights, medium);
-                  line-height: 18.56px;
-                  @include mobile{
-                    font-size: rem(14px);
-                    line-height: 16.24px;
-                  }
+                color: #1C2945;
+                // color: $white-1;
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 18.56px;
+
+                @include mobile {
+                  font-size: rem(14px);
+                  line-height: 16.24px;
+                }
               }
             }
-            .get-otp-buttn{
+
+            .get-otp-buttn {
               display: flex;
               height: 48px;
               padding: 0px 60px;
@@ -210,29 +403,68 @@
               max-width: 244px;
               width: 100%;
               border: none;
-              @include mobile{
-                  align-self: stretch;
-                  height: 40px;
-                  padding: 0px 24px;
+
+              @include mobile {
+                align-self: stretch;
+                height: 40px;
+                padding: 0px 24px;
               }
+
               span {
-                  color: $white-1;
-                  font-family: $gotham-pro;
-                  font-size: rem(16px);
-                  font-weight: map-get($font-weights, medium);
-                  line-height: 18.56px;
-                  @include mobile{
-                    font-size: rem(14px);
-                    line-height: 16.24px;
-                  }
+                color: $white-1;
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 18.56px;
+
+                @include mobile {
+                  font-size: rem(14px);
+                  line-height: 16.24px;
+                }
+              }
+            }
+
+            .submit-buttn-lap {
+              display: flex;
+              height: 48px;
+              padding: 0px 60px;
+              justify-content: center;
+              align-items: center;
+              // align-self: stretch;
+              border-radius: 100px;
+              background: $honorable-blue;
+              max-width: 244px;
+              width: 100%;
+              border: none;
+
+              @include mobile {
+                align-self: stretch;
+                height: 40px;
+                padding: 0px 24px;
+              }
+
+              span {
+                color: $white-1;
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 18.56px;
+
+                @include mobile {
+                  font-size: rem(14px);
+                  line-height: 16.24px;
+                }
               }
             }
           }
+          input#placelap{
+            border-radius: 8px;
+            border: 0.4px solid #B3B0B1;
+            background: #FFFFFF;
+            padding: 7px 12px;
+          }
         }
       }
-    }  
+    }
   }
 }
-
-
-
