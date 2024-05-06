@@ -559,6 +559,9 @@ function communication(access_token) {
     callPostAPI(apiUrl, requestJson).then(function (resp) { 
         if (resp.statusCode == 200) { 
             if (resp.statusCode == 200) {
+                if (document.querySelector('.iflloader-section') != "") {
+                    document.querySelector('.iflloader-section').style.display = "none";
+                }
                 document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML = ""
                 document.querySelector("#requiredLoanAmt").parentElement.classList.remove("error-active");
                 let thankYouPopup = document.getElementById("popupreg");
