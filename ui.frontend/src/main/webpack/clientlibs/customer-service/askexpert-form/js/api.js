@@ -12,7 +12,14 @@ export function callTokenizationCreateCaseApi(clientData, identifer) {
 
                 var resp=resp.responseJson;
                 const askExpertPopup = document.querySelector('.askexpert-open');
-                askExpertPopup.removeAttribute("data-header-cta")
+                askExpertPopup.removeAttribute("data-header-cta");
+                document.querySelectorAll('.gender div').forEach(function(element,index){
+                    if (index == 0) {
+                      element.classList.add('selected');
+                    } else { 
+                      element.classList.remove('selected');
+                    }
+                  });
                 if(resp.hasOwnProperty("error")){
                     const thankYouPopup = document.querySelector('.popup-thankyou');
                     thankYouPopup.style.display = 'block';

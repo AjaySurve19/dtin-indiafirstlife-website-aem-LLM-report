@@ -67,6 +67,13 @@ function bookTimePopupEvent() {
         if ($('#caldate-timeSlot').length > 0) {
           $('#caldate-timeSlot').val(formatDate(new Date()));
         }
+        document.querySelectorAll('.gender div').forEach(function(element,index){
+          if (index == 0) {
+            element.classList.add('selected');
+          } else { 
+            element.classList.remove('selected');
+          }
+        });
       });
     });
   }
@@ -393,11 +400,19 @@ function airDateInit() {
   inputField.addEventListener('input', function (event) {
     var inputValue = inputField.value.replace(/[^\d/]/g, '');
     this.value = inputValue;
+   
     $('.book-slot input').each(function () {
       $(this).removeClass('expired-time');
       $(this).removeClass('select');
       $(this).prop('disabled', false);
     })
+    if (inputValue == '') { 
+      $('.book-slot input').each(function () {
+        $(this).addClass('expired-time');
+        $(this).removeClass('select');
+        $(this).prop('disabled', true);
+      })
+    }
     $('#book-now-btn').removeAttr('disabled');
       $('#book-now-btn').css('opacity', '');
     // Check if the input matches the format "dd/mm/yyyy" with slashes
@@ -556,6 +571,15 @@ function airDatePickerFn(element) {
           $('#book-now-btn').removeAttr('disabled');
           $('#book-now-btn').css('opacity', '');
         }
+          let selectone = false;
+        $('.book-slot input').each(function () {
+          if (selectone == false) {
+            if (!$(this).hasClass('expired-time')) {
+              $(this).addClass('select');
+              selectone = true;
+            }
+          }
+        })
         
       });
 
