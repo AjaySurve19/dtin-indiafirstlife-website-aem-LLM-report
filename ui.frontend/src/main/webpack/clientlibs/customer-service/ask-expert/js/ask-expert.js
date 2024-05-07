@@ -64,9 +64,7 @@ function bookTimePopupEvent() {
         $('.askexpert-open .datecal-wrapper input').removeClass("error-active");
         $('#book-now-btn').removeAttr('disabled');
         $('#book-now-btn').css('opacity', '');
-        if ($('#caldate-timeSlot').length > 0) {
-          $('#caldate-timeSlot').val(formatDate(new Date()));
-        }
+       
         document.querySelectorAll('.gender div').forEach(function(element,index){
           if (index == 0) {
             element.classList.add('selected');
@@ -74,6 +72,10 @@ function bookTimePopupEvent() {
             element.classList.remove('selected');
           }
         });
+        resetDatepicker();
+        if ($('#caldate-timeSlot').length > 0) {
+          $('#caldate-timeSlot').val(formatDate(new Date()));
+        }
       });
     });
   }
@@ -334,67 +336,74 @@ function parseTime(timeStr) {
   }
   return hours24; // Return the hour
 }
+export function resetDatepicker() {
+  var inputField = document.getElementById('caldate-timeSlot');
+  var datePicker = airDatePickerFn(inputField);
+  // Destroy existing datepicker instance
+  datePicker.destroy();
+  // Reinitialize datepicker
+  datePicker = airDatePickerFn(inputField);
+  updateTimeSlots(inputField.value);
+}
+ // Function to update time slots based on date input
+ function updateTimeSlots(inputValue) {
+  if (inputValue != "") {
+    let dateParts = inputValue.split('/');
+    let formattedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
+    var currenttimestamp = new Date();
+    currenttimestamp.setHours(0, 0, 0, 0);
+    $('.book-slot input').each(function () {
+      let bookTime = $(this).attr('placeholder');
+      if (formattedDate <= currenttimestamp) {
+        if (addClassToTimeSlots(bookTime, formattedDate.toDateString())) {
+          // console.log(`${bookTime} has expired.`);
+          $(this).addClass('expired-time');
+          $(this).removeClass('select');
+          $(this).prop('disabled', true);
+          if (formattedDate < currenttimestamp) {
+            $('.datecal-wrapper .error-txt').html('select proper date');
+            if ($('.askexpert-open .datecal-wrapper .error-txt').text() != '') {
+              $('.askexpert-open .datecal-wrapper input').addClass("error-active")
+            }
+          }
+        } else {
+          // console.log(`${bookTime} is within the current hour.`);
+          $(this).removeClass('expired-time');
+          $(this).prop('disabled', false);
+          // jQuery code to set inner HTML of error-txt class
 
+
+        }
+      } else {
+        $('.book-slot input').removeClass('expired-time');
+        $('.book-slot input').prop('disabled', false);
+        $('.datecal-wrapper .error-txt').html('');
+        $('.askexpert-open .datecal-wrapper input').removeClass("error-active");
+      }
+    })
+    let selectone = false;
+    $('.book-slot input').each(function () {
+      if (selectone == false) {
+        if (!$(this).hasClass('expired-time')) {
+          $(this).addClass('select');
+          selectone = true;
+        }
+      }
+    })
+  }
+  else {
+    $('.book-slot input').addClass('expired-time');
+    $('.book-slot input').prop('disabled', true);
+    if($('.datecal-wrapper .error-txt').text()!=''){
+      $('.datecal-wrapper input').addClass("error-active")
+    }
+    $('#book-now-btn').removeAttr('disabled');
+    $('#book-now-btn').css('opacity', '');
+  }
+}
 function airDateInit() {
   var inputField = document.getElementById('caldate-timeSlot');
   var datePicker = airDatePickerFn(inputField);
-
-  // Function to update time slots based on date input
-  function updateTimeSlots(inputValue) {
-    if (inputValue != "") {
-      let dateParts = inputValue.split('/');
-      let formattedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
-      var currenttimestamp = new Date();
-      currenttimestamp.setHours(0, 0, 0, 0);
-      $('.book-slot input').each(function () {
-        let bookTime = $(this).attr('placeholder');
-        if (formattedDate <= currenttimestamp) {
-          if (addClassToTimeSlots(bookTime, formattedDate.toDateString())) {
-            // console.log(`${bookTime} has expired.`);
-            $(this).addClass('expired-time');
-            $(this).removeClass('select');
-            $(this).prop('disabled', true);
-            if (formattedDate < currenttimestamp) {
-              $('.datecal-wrapper .error-txt').html('select proper date');
-              if ($('.askexpert-open .datecal-wrapper .error-txt').text() != '') {
-                $('.askexpert-open .datecal-wrapper input').addClass("error-active")
-              }
-            }
-          } else {
-            // console.log(`${bookTime} is within the current hour.`);
-            $(this).removeClass('expired-time');
-            $(this).prop('disabled', false);
-            // jQuery code to set inner HTML of error-txt class
-
-
-          }
-        } else {
-          $('.book-slot input').removeClass('expired-time');
-          $('.book-slot input').prop('disabled', false);
-          $('.datecal-wrapper .error-txt').html('');
-          $('.askexpert-open .datecal-wrapper input').removeClass("error-active");
-        }
-      })
-      let selectone = false;
-      $('.book-slot input').each(function () {
-        if (selectone == false) {
-          if (!$(this).hasClass('expired-time')) {
-            $(this).addClass('select');
-            selectone = true;
-          }
-        }
-    })
-    }
-    else {
-      $('.book-slot input').addClass('expired-time');
-      $('.book-slot input').prop('disabled', true);
-      if($('.datecal-wrapper .error-txt').text()!=''){
-        $('.datecal-wrapper input').addClass("error-active")
-      }
-      $('#book-now-btn').removeAttr('disabled');
-      $('#book-now-btn').css('opacity', '');
-    }
-  }
 
   // Event listener for input changes
   inputField.addEventListener('input', function (event) {
@@ -542,6 +551,9 @@ function airDatePickerFn(element) {
     onSelect: function (formattedDate) {
       var currenttimestamp = new Date();
       currenttimestamp.setHours(0, 0, 0, 0);
+      $('.book-slot input').each(function () {
+            $(this).removeClass('select');
+      })
       $('.book-slot input').each(function () {
         let bookTime = $(this).attr('placeholder');
         if (formattedDate.date <= currenttimestamp) {

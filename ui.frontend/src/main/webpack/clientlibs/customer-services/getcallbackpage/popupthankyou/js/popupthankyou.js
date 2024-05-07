@@ -27,20 +27,21 @@ function resetFormAndSelectFirstGender() {
     const myform = document.querySelector('.ask-expert #myForm');
     const firstGenderOption = document.querySelector('#myForm .gender-opt .gender div:first-child');
     const selectedGenderOption = document.querySelector('#myForm .gender-opt .selected');
+    if (myform != null) {
+        // Reset the form
+        myform.reset();
 
-    // Reset the form
-    myform.reset();
-
-    // Reset gender selection
-    if (!selectedGenderOption || selectedGenderOption !== firstGenderOption) {
-        if (selectedGenderOption) {
-            selectedGenderOption.classList.remove('selected');
+        // Reset gender selection
+        if (!selectedGenderOption || selectedGenderOption !== firstGenderOption) {
+            if (selectedGenderOption) {
+                selectedGenderOption.classList.remove('selected');
+            }
+            firstGenderOption.classList.add('selected');
         }
-        firstGenderOption.classList.add('selected');
-    }
 
-    // Reset cross icons
-    $('#myForm .right-icon-place').hide();
+        // Reset cross icons
+        $('#myForm .right-icon-place').hide();
+    }
 }
 
 const closeThankYouBtn = document.querySelector('.cross-img-wrapper #close-thank-you');
