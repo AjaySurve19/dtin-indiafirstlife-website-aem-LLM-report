@@ -18,6 +18,14 @@ document.addEventListener('click', function (event) {
     // Update the selectedValues object with the new selection
     selectedValues[dropType] = selectedValue;
 
+    // Remove the disabled class from the dropdown container
+    document.querySelectorAll('.fundyeartabledrop .dropdown_container').forEach(function(drop){
+      if(drop.classList.contains('disabled')){
+        drop.classList.remove('disabled');
+      }
+    })
+   
+
     if (dropType === 'type_of_bonus') {
       $('#product_name .selectedText').text('Product Name');
       selectedValues['product_name'] = '';

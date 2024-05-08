@@ -59,6 +59,13 @@
                                                                     fieldDescription="Key for The Dropdown"
                                                                     fieldLabel="Key for The Dropdown"
                                                                     name="./key" />
+                                                                <dropdown-active
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                    name="./dropdownActive"
+                                                                    text="Select if disable the dropdown?"
+                                                                    uncheckedValue="false"
+                                                                    value="true" />
                                                             </items>
                                                         </columns>
                                                     </items>
@@ -177,7 +184,7 @@
                             </columns>
                         </items>
                     </tabSection>
-                   
+
                 </items>
             </column>
         </items>
