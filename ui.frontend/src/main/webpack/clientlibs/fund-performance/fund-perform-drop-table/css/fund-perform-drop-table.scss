@@ -34,7 +34,6 @@
       .funds-drp {
         .dropdown_container {
           justify-content: left;
-
           width: 100%;
           padding: 13px 16px;
           border-radius: 8px;
@@ -51,6 +50,11 @@
               right: 10px;
               margin-right: unset;
             }
+          }
+
+          &.disabled {
+            pointer-events: none;
+            opacity: 0.5;
           }
 
           .dropdown_wrap {
