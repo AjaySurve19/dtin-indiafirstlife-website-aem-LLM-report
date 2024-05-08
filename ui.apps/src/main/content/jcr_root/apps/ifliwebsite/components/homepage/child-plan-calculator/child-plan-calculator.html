@@ -14,7 +14,7 @@
                             <label for="yourchild" class="namelabel">${properties.chidnmlabel}</label>
                             <div class="input_wrap">
                                 <input type="text" class="child-plan-input " placeholder="${properties.chinput}"
-                                    maxlength="50" data-validation="fullname" data-key="name" name="childsName">
+                                    maxlength="50" data-validation="fullname" data-child="Child’s Name" data-key="name" name="childsName">
                                 <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg"
                                     alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn">
                                 <span class="error-txt"></span>
@@ -112,7 +112,7 @@
                             <label for="yourchild" class="namelabel">${properties.labelnm}</label>
                             <div class="input_wrap calender-wrapper">
                                 <input type="text" class="child-plan-input cal-inp-child" type="text" id="cal-inp-child"
-                                    placeholder="${properties.chnameinput}" data-validation="dobValidation" data-key="dob" name="childBDay">
+                                    placeholder="${properties.chnameinput}" data-validation="dobValidation" data-key="dob" name="childBDay" data-child="Child’s DOB">
                                 <!-- <img src="/content/dam/ifliwebsite/icons/input-icon-close-blue.svg" alt="right-icon-placeholder" class="right-icon-place cross-icon custom-close-btn"> -->
                                 <span class="error-txt"></span>
                             </div>
@@ -136,7 +136,7 @@
                         <div class="child-plan-step popups-list popup5${popup5List.count}">
                             <div class="popup-wrapper">
                                 <div class="child-plan-content">
-                                    <h6 class="child-plan-heading">${popup5.childplanhd}</h6>
+                                    <h6 class="child-plan-heading"  data-label="${popup5.crmcomment}">${popup5.childplanhd}</h6>
                                     <p class="child-plan-text">${popup5.pgtext}</p>
                                 </div>
                                 <form action="/" class="child-plan-form ">
@@ -178,7 +178,7 @@
                                         style="display: none;">
                                         <div class="popup-wrapper">
                                             <div class="child-plan-content">
-                                                <h6 class="child-plan-heading">${subquestion.questionin}</h6>
+                                                <h6 class="child-plan-heading" data-label="${subquestion.crmcomment}">${subquestion.questionin}</h6>
                                                 <!-- <p class="child-plan-text">${subquestion.questionin}</p> -->
                                             </div>
                                             <form action="/" class="child-plan-form ">
@@ -226,7 +226,7 @@
                         <sly data-sly-list.popup6="${item.children}">
                             <div class="popup-wrapper">
                                 <div class="child-plan-content">
-                                    <h6 class="child-plan-heading">${popup6.cldplanhead @context='html'}</h6>
+                                    <h6 class="child-plan-heading" data-label="${popup6.crmcomment}">${popup6.cldplanhead @context='html'}</h6>
                                     <p class="child-plan-text">${popup6.pgtexts}</p>
                                 </div>
                                 <form action="/" class="child-plan-form">
@@ -328,7 +328,7 @@
                                                 <sly data-sly-test="${item.name=='questionMultifield'}">
                                                     <sly data-sly-list.listItem="${item.children}">
                                                         <div class="tab-container">
-                                                            <p class="tab-tittle">${listItem.ysnotext}</p>
+                                                            <p class="tab-tittle" data-label="${listItem.crmcomment}">${listItem.ysnotext}</p>
                                                             <div class="tab-content">
                                                                 <div class="chosenBtn active"
                                                                     id="maleBtn-${listItemList.count}"

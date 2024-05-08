@@ -6,34 +6,35 @@ export function generateLeadCreationRequest() {
         cookieObj = JSON.parse(localStorage.getItem('cookieObj'));
     }
 
-    let commentVal = cookieObj.invest;
+    let commentVal;
+    let commentsValues = [];
 
-    if (commentVal == 'Yes') {
-        commentVal = commentVal + ' ready to invest in a market linked plan'
-    } else {
-        commentVal = commentVal + ' ready to invest in a market linked plan'
+    for (const key in cookieObj) {
+        if (key.includes('comments')) {
+            commentsValues.push(cookieObj[key]);
+        }
     }
-
+    commentVal = commentsValues.join(', ');
     let fullName = cookieObj.yourName.split(" ");
     let firstName = fullName[0].trim();
     let lastName = fullName[1].trim();
 
     let leadCreationReqObj = {
-        "source": "Website",
+        "source": "Homepage Goals",
         "DOB": cookieObj.yourBDay,
         "emailid": cookieObj.email,
         "firstname": firstName,
         "middlename": "",
         "lastname": lastName,
         "mobileNumber": cookieObj.mobileNo,
-        "income": cookieObj.income ? Number(cookieObj.income) : "",
+        "income": cookieObj.income ? Number(cookieObj.income.replace(/,/g, '')) : "",
         "gender": cookieObj.gender,
         "AnnualSavingsRequiredforCRM": "",
         "applicationno": "",
         "benefitoptions": "",
         "city": "",
         "DeductionUnder80C": "",
-        "DND": true,
+        "DND": false,
         "isCustomerOnPortal": false,
         "IsHNI": false,
         "IsNRI": false,
@@ -52,7 +53,7 @@ export function generateLeadCreationRequest() {
         "sumAssuredAmount": "",
         "utm_campaign": "",
         "utm_content": "",
-        "utm_medium": "",
+        "utm_medium":cookieObj.utm_medium,
         "VisitorID": "",
         "comment": commentVal
     }
