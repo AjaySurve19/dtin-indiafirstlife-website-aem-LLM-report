@@ -241,7 +241,9 @@ if (document.querySelector(".popup-thankyou") != null) {
           }
         })
       }
-
+      if ($('#caldate-timeSlot').length > 0) {
+        $('#caldate-timeSlot').val(formatDate(new Date()));
+      }
     }
   });
 }
@@ -601,7 +603,7 @@ function airDatePickerFn(element) {
   return airDatepicker;
 }
 
-function formatDate(date) {
+export function formatDate(date) {
   var day = date.getDate();
   var month = date.getMonth() + 1;
   var year = date.getFullYear();
