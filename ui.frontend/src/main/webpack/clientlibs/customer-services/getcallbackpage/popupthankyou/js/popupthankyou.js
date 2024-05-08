@@ -42,6 +42,9 @@ function resetFormAndSelectFirstGender() {
         // Reset cross icons
         $('#myForm .right-icon-place').hide();
     }
+    if ($('#caldate-timeSlot').length > 0) {
+        $('#caldate-timeSlot').val(formatDate(new Date()));
+      }
 }
 
 const closeThankYouBtn = document.querySelector('.cross-img-wrapper #close-thank-you');
@@ -55,3 +58,15 @@ clospopupshadowline.addEventListener('click', resetFormAndSelectFirstGender);
 
 const clospopupssline = document.querySelector('.mobtab-img-wrapper .close-popup-icon');
 clospopupssline.addEventListener('click', resetFormAndSelectFirstGender);
+
+function formatDate(date) {
+    var day = date.getDate();
+    var month = date.getMonth() + 1;
+    var year = date.getFullYear();
+  
+    // Ensure two digits for day and month
+    day = day < 10 ? '0' + day : day;
+    month = month < 10 ? '0' + month : month;
+  
+    return day + '/' + month + '/' + year;
+  }
