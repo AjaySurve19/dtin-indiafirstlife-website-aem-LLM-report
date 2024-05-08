@@ -90,22 +90,29 @@ function generateApplicationHTML(data, policyStatus, ptsData, index) {
 
     let policyStatusHTML = '';
     if (!policyStatus.toLowerCase().includes("post issuance status")) {
-        if (policyStatus.toLowerCase().includes('inforce')) {
-            policyStatusHTML = `<div class="approvedwrapper">
+        if (expiredApplication(applicationDate) > 90) {
+            policyStatusHTML = `<div class="expiredwrapper">
+            <img src="/content/dam/ifliwebsite/trackapplication/expired-status.svg" alt="" class="approved-img">
+            <span class="expired-status">Expired</span>
+            </div>`;
+        } else {
+            if (policyStatus.toLowerCase().includes('inforce')) {
+                policyStatusHTML = `<div class="approvedwrapper">
         <img src="/content/dam/ifliwebsite/trackapplication/approved-status.svg" alt="" class="approved-img">
         <span class="rejected-status">${policyStatus}</span>
         </div>`;
-        } else if (policyStatus.toLowerCase().includes('wip') || policyStatus.toLowerCase().includes('inwarded')) {
-            policyStatusHTML = `<div class="inprocesswrapper">
+            } else if (policyStatus.toLowerCase().includes('wip') || policyStatus.toLowerCase().includes('inwarded')) {
+                policyStatusHTML = `<div class="inprocesswrapper">
         <img src="/content/dam/ifliwebsite/trackapplication/progress-status.svg" alt="" class="progress-img">
         <span class="rejected-status">${policyStatus}</span>
         </div>`;
-        } else {
-            policyStatusHTML = `<div class="rejectedwrapper">
+            } else {
+                policyStatusHTML = `<div class="rejectedwrapper">
         <img src="/content/dam/ifliwebsite/trackapplication/rejected-status.svg" alt="" class="rejected-img">
         <span class="rejected-status">${policyStatus}</span>
         </div>`;
 
+            }
         }
 
         let html = `<div class="applino-data">
@@ -115,10 +122,14 @@ function generateApplicationHTML(data, policyStatus, ptsData, index) {
                 <li class="applidata-data-time">${applicationDate != "" ? applicationDate.date : ""} <span class="applidata-time"></span></li>
                 <li class="product-selected-data">${data.productName}</li>
                 <li class="applistatus">
-                ${policyStatusHTML}
-                    <div class="track-btn-wrapper">
-                        <button class="track-now-btn"><span>Track Now</span</button>
-                    </div>
+                ${policyStatusHTML}`
+        html += `          <div class="track-btn-wrapper">`
+        if (expiredApplication(applicationDate) > 90) {
+            html += ` <button class="track-now-btn" disabled style="background-color: unset;opacity: 0.5;"><span>Track Now</span</button>`
+        } else { 
+            html += ` <button class="track-now-btn"><span>Track Now</span</button>`
+        }
+        html+= `</div>
                 </li>
             </ul>
             ${!isMobile() ? ptsHTMLDesktop(ptsData, policyStatus, 'desktop') : ''}
@@ -256,23 +267,31 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
     let applicationDate = ptsData.PTS_ReceivedTime != "" && ptsData.PTS_ReceivedTime !== undefined ? formatDate(ptsData.PTS_ReceivedTime) : "";
 
     let policyStatusHTMLMobile = '';
+    
     if (!policyStatus.toLowerCase().includes("post issuance status")) {
-        if (policyStatus.toLowerCase().includes('inforce')) {
-            policyStatusHTMLMobile = `<div class="app-status approved-mob">
+        if (expiredApplication(applicationDate) > 90) {
+            policyStatusHTMLMobile = `<div class="app-status expired-mob">
+            <img src="/content/dam/ifliwebsite/trackapplication/expired-status.svg" alt="" class="policy-status-icon">
+            <span class="status-text">Expired</span>
+            </div>`;
+        } else {
+            if (policyStatus.toLowerCase().includes('inforce')) {
+                policyStatusHTMLMobile = `<div class="app-status approved-mob">
         <img src="/content/dam/ifliwebsite/trackapplication/approved-status.svg" alt="" class="policy-status-icon">
         <span class="status-text">${policyStatus}</span>
         </div>`;
-        } else if (policyStatus.toLowerCase().includes('wip')) {
-            policyStatusHTMLMobile = `<div class="app-status">
+            } else if (policyStatus.toLowerCase().includes('wip')) {
+                policyStatusHTMLMobile = `<div class="app-status">
         <img src="/content/dam/ifliwebsite/trackapplication/progress-status.svg" alt="" class="policy-status-icon">
         <span class="status-text">${policyStatus}</span>
         </div>`;
-        } else {
-            policyStatusHTMLMobile = `<div class="app-status rejected-mob">
+            } else {
+                policyStatusHTMLMobile = `<div class="app-status rejected-mob">
         <img src="/content/dam/ifliwebsite/trackapplication/rejected-status.svg" alt="" class="policy-status-icon">
         <span class="status-text">${policyStatus}</span>
         </div>`;
 
+            }
         }
 
         let html = `<div class="policy-status-section">
@@ -293,10 +312,14 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
         <label for="" class="app-date-time">Product</label>
         <p class="datetimevalue">${data.productName}</p>
     </div>
-    <div class="track-btn-wrapper">
-        <!-- <button class="track-now-btn">Track Now</button> -->
-        <button class="track-now-btn"><span>Track Now</span></button>
-    </div>
+    <div class="track-btn-wrapper">`
+        if (expiredApplication(applicationDate) > 90) {
+            html +=   `<!-- <button class="track-now-btn">Track Now</button> -->
+        <button class="track-now-btn" disabled style="background-color: unset;opacity: 0.5;"><span>Track Now</span></button>`
+        } else { 
+            html +=    `<button class="track-now-btn" style="background-color: unset"><span>Track Now</span></button>`
+        }
+        html +=  `</div>
     </div>`;
 
         html += ptsHTMLDesktop(ptsData, policyStatus, 'mobile');
@@ -321,3 +344,17 @@ function formatDate(inputDate) {
         time: formattedTime
     };
 }
+
+function expiredApplication(date) {
+    // Define the input date (22/03/2024)
+    const inputDateStr = date.date;
+    const [day, month, year] = inputDateStr.split('/'); // Split the input date into day, month, and year
+    
+    // Create a new Date object with the correct format (YYYY-MM-DD)
+        const inputDate = new Date(`${year}-${month}-${day}`);
+        const startDate = new Date(inputDate);
+        const currentDate = new Date();
+        const timeDifference = currentDate.getTime() - startDate.getTime();
+        const daysDifference = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+        return daysDifference
+  }
