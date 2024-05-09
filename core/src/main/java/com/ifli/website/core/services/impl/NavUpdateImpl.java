@@ -230,15 +230,15 @@ public class NavUpdateImpl implements NavUpdateService {
 			HttpPost navpost = new HttpPost(navConfigurationService.getNavDetailsApiUrl());
 			navpost.addHeader("Content-Type", "application/json");
 			navpost.addHeader("Authorization", "Bearer " + accessapi.get("access_token").getAsString());
-			navpost.addHeader("EncryptedIsFalse", "true");
+			navpost.addHeader("encryptedIsFalse", "true");
 			JsonObject jsonObject = new JsonObject();
 			LocalDate currentDate = LocalDate.now();
-
+			LocalDate previousDate = currentDate.minusDays(1);
 			// Define the desired date format
 			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
 
 			// Format the current date using the defined formatter
-			String formattedDate = currentDate.format(formatter);
+			String formattedDate = previousDate.format(formatter);
 			jsonObject.addProperty("effectiveDate", formattedDate);
 			String jsonString = jsonObject.toString();
 			navpost.setEntity(new StringEntity(jsonString));
@@ -261,7 +261,7 @@ public class NavUpdateImpl implements NavUpdateService {
 			}
 
 
-			logger.debug("Nav Details: ", navresponseJsonString);
+			logger.debug("Nav Details: "+ navresponseJsonString);
 			return navresponseJsonString;
 		} catch (UnsupportedEncodingException e) {
 			logger.debug("UnsupportedEncodingException"+e.getMessage());
@@ -329,7 +329,7 @@ public class NavUpdateImpl implements NavUpdateService {
 			}
 
 
-			logger.debug("Nav Returns Details: ", navresponseJsonString);
+			logger.debug("Nav Returns Details: "+ navresponseJsonString);
 			return navresponseJsonString;
 		} catch (UnsupportedEncodingException e) {
 			logger.error("UnsupportedEncodingException", e.getMessage());
