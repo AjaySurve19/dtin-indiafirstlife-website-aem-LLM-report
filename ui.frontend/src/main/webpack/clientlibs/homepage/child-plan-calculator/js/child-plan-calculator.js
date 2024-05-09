@@ -905,7 +905,7 @@ function formatAndValidateAmountInput(input) {
 function airDatePickerFn(element) {
     var currentDate = new Date()
     var eighteenYearsAgo = new Date(currentDate.getFullYear() - 18, currentDate.getMonth(), currentDate.getDate());
-    if (element.dataset.key == 'yoursValidation') {
+    if (element.dataset.key == 'childValidation') {
         var airDatepicker = new AirDatepicker(element, {
             container: '#scroll-container',
             position({ $datepicker, $target, $pointer, done }) {
