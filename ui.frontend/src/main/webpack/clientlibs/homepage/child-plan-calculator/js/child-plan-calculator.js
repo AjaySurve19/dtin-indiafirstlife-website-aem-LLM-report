@@ -124,47 +124,52 @@ chidPlanSections.forEach((section) => {
                     } else {
 
                         var nextadataid = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
+                        if (nextadataid != null) {
+                            if (nextadataid.style.display == "block") {
+                                nextadataid.style.display = "none";
+                                var nextSibling = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
 
-                        if (nextadataid.style.display == "block") {
-                            nextadataid.style.display = "none";
-                            var nextSibling = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
+                                while (nextSibling !== null) {
+                                    if (!nextSibling.hasAttribute("data-id")) {
+                                        nextSibling.style.display = "block";
+                                        currentPopupIndex++
+                                        break;
+                                    }
 
-                            while (nextSibling !== null) {
-                                if (!nextSibling.hasAttribute("data-id")) {
-                                    nextSibling.style.display = "block";
-                                    currentPopupIndex++
-                                    break;
+                                    // Move to the next sibling
+                                    nextSibling = nextSibling.nextElementSibling;
                                 }
 
-                                // Move to the next sibling
-                                nextSibling = nextSibling.nextElementSibling;
+                            } else {
+                                nextadataid.style.display = "block";
                             }
 
-                        } else {
-                            nextadataid.style.display = "block";
-                        }
-
-                        popups[currentPopupIndex].style.display = "none";
-                        nextadataid.classList.add("closestrelated");
-                        popups[currentPopupIndex].classList.add("closestblock");
-                        if (e.currentTarget != null) {
-                            if (e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
-                                if (e.currentTarget.getAttribute("data-sucess-redirect") == null || e.currentTarget.getAttribute("data-sucess-redirect") == "null") {
+                            popups[currentPopupIndex].style.display = "none";
+                            nextadataid.classList.add("closestrelated");
+                            popups[currentPopupIndex].classList.add("closestblock");
+                            if (e.currentTarget != null) {
+                                if (e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
+                                    if (e.currentTarget.getAttribute("data-sucess-redirect") == null || e.currentTarget.getAttribute("data-sucess-redirect") == "null") {
+                                        e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                                    }
+                                }
+                                if (!e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
                                     e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                                 }
-                            }
-                            if (!e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
-                                e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
-                            }
-                        } else {
-                            if (e.target.hasAttribute(("data-sucess-redirect"))) {
-                                if (e.target.getAttribute("data-sucess-redirect") == null || e.target.getAttribute("data-sucess-redirect") == "null") {
+                            } else {
+                                if (e.target.hasAttribute(("data-sucess-redirect"))) {
+                                    if (e.target.getAttribute("data-sucess-redirect") == null || e.target.getAttribute("data-sucess-redirect") == "null") {
+                                        e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                                    }
+                                }
+                                if (!e.target.hasAttribute(("data-sucess-redirect"))) {
                                     e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                                 }
                             }
-                            if (!e.target.hasAttribute(("data-sucess-redirect"))) {
-                                e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
-                            }
+                        } else {
+                            let objString = JSON.stringify(cookieObj);
+
+                            localStorage.setItem('cookieObj', objString);
                         }
                     }
                 } else { 
@@ -538,12 +543,6 @@ chidPlanSections.forEach((section) => {
             var formvaldation = isFormValid(form);
             $('.child-plan-form-wrrp').each(function () {
                 $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
-            })
-        
-            $('.gender-tab').each(function () {
-                if ($(this).attr('id') == 'maleCustomTab') {
-                    $(this).addClass('active');
-                }
             })
             
             if (formvaldation) {
