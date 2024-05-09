@@ -21,12 +21,12 @@ policyDownloadDropdown.forEach(function(element){
 var policyDownloadCard = document.querySelectorAll(".policy-account-download .fund-factsheet .vip-funds .vipfund .download-cards .cards p a");
 policyDownloadCard.forEach(function(element){
     element.addEventListener("click",function(e){
-        documentTitle = e.currentTarget.innerText.trim();
-        selectedMonth = e.currentTarget.closest(".fund-factsheet").querySelector(".fp-Input .funds-drp .selectedText").innerText.trim();
+        documentTitle = e.target.innerText.trim();
+        selectedMonth = e.target.closest(".fund-factsheet").querySelector(".fp-Input .funds-drp .selectedText").innerText.trim();
         selectedYear = '';
         componentName = window.location.href.split("/").pop().split(".")[0];
         productId = '';
-        downloadDocument(documentTitle,selectedMonth,selectedYear,componentName,productId);
+        // downloadDocument(documentTitle,selectedMonth,selectedYear,componentName,productId);
         vippolicyacdownloadDocument(documentTitle,selectedMonth,'vip download card',productId);
     });
 });
