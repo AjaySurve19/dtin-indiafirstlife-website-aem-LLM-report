@@ -494,6 +494,11 @@
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                     fieldLabel="child's plan heading"
                                                                     name="./childplanhd"/>
+                                                                <crmcomment
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="CRM Comment"
+                                                                    name="./crmcomment"/>
                                                                 <pgtext
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -590,6 +595,11 @@
                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                         fieldLabel="Validation for the field"
                                                                                         name="./incomequesinamountvalidation"/>
+                                                                                    <crmcomment
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="CRM Comment"
+                                                                                        name="./crmcomment"/>
                                                                                     <incomeques
                                                                                         jcr:primaryType="nt:unstructured"
                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
@@ -604,6 +614,11 @@
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/container">
                                                                                                     <items jcr:primaryType="nt:unstructured">
+                                                                                                        <crmcomment
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                                            fieldLabel="CRM Comment"
+                                                                                                            name="./crmcomment"/>
                                                                                                         <incomequesin
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -772,6 +787,11 @@
                                                                         </cui>
                                                                     </uiSettings>
                                                                 </cldplanhead>
+                                                                <crmcomment
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="CRM Comment"
+                                                                    name="./crmcomment"/>
                                                                 <pgtexts
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -983,6 +1003,11 @@
                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                             fieldLabel="Your name input placeholder"
                                                                                             name="./ysnotext"/>
+                                                                                        <crmcomment
+                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                            fieldLabel="CRM Comment"
+                                                                                            name="./crmcomment"/>
                                                                                         <redirectYes
                                                                                             jcr:primaryType="nt:unstructured"
                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"

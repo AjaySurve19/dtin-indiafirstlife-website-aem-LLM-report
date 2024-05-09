@@ -108,11 +108,12 @@ function timesslotbtnevent() {
     const timeslotBtn = document.querySelector('.timeslot-btn');
     const askExpertPopup = document.querySelector('.askexpert-open');
     const askExpertFormbg = document.querySelector('.askexpert-formbg');
-    if ($('#caldate-timeSlot').length > 0) {
-        $('#caldate-timeSlot').val(formatDate(new Date()));
-      }
+   
     if (timeslotBtn) {
         timeslotBtn.addEventListener('click', function (e) {
+            if ($('#caldate-timeSlot').length > 0) {
+                $('#caldate-timeSlot').val(formatDate(new Date()));
+              }
             e.preventDefault()
             // Check if askExpertPopup is initially hidden
             var form = $(event.target).closest('.askexpert-formsection');

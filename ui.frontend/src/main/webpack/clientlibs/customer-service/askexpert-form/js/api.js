@@ -9,7 +9,11 @@ export function callTokenizationCreateCaseApi(clientData, identifer) {
         if (this.readyState === 4) {
             var access_token = JSON.parse(this.responseText).access_token;
             return crmLeadCreation(access_token, clientData, identifer).then(function (resp) {
+                if (document.querySelector('.iflloader-section') != '' && document.querySelector('.iflloader-section') != null) {
+                    if(document.querySelector('.iflloader-section').style.display=="block")
+                    document.querySelector('.iflloader-section').style.display = "none";
 
+                }
                 var resp=resp.responseJson;
                 const askExpertPopup = document.querySelector('.askexpert-open');
                 askExpertPopup.removeAttribute("data-header-cta");
