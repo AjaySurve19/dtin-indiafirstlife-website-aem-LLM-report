@@ -536,6 +536,16 @@ chidPlanSections.forEach((section) => {
             e.preventDefault();
             var form = $('.child-plan-form:visible');
             var formvaldation = isFormValid(form);
+            $('.child-plan-form-wrrp').each(function () {
+                $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
+            })
+        
+            $('.gender-tab').each(function () {
+                if ($(this).attr('id') == 'maleCustomTab') {
+                    $(this).addClass('active');
+                }
+            })
+            
             if (formvaldation) {
 
                 if ($('.child-plan-form:visible').closest(".chid-plan-section")[0].querySelector('#previousBtn').classList.contains("dsp-none")) {
@@ -697,7 +707,7 @@ document.addEventListener("DOMContentLoaded", () => {
     handleGenderTabClicks();
     handleYesNoTabSection();
     dobCalenderInitialization();
-    document.querySelectorAll('.child-plan-input[data-key="numericValidation"]').forEach((amountin) => {
+    document.querySelectorAll('.child-plan-input[data-validation="onlynumeric"]').forEach((amountin) => {
 
         amountin.addEventListener('input', function (event) {
             if (event.currentTarget != null) {
@@ -728,6 +738,7 @@ function dobCalenderInitialization() {
             if (!inputField.datePicker) {
                 inputField.datePicker = datePicker;
                 var datePicker = airDatePickerFn(inputField);
+                inputField.datePicker = datePicker;
 
                 // Event listener for input changes
                 inputField.addEventListener('input', function (event) {
