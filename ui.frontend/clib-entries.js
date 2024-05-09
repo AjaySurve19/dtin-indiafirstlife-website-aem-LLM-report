@@ -101,7 +101,11 @@ const commonComponents = {
   quickpaycomponent: SOURCE_ROOT + '/clientlibs/quickpay-component/main.ts',
   quickpayoption: SOURCE_ROOT + '/clientlibs/quickpay-option/main.ts',
   commonCoi : SOURCE_ROOT+'/clientlibs/customer-services/commoncoi/main.ts',
-  fundperformanceDrop : SOURCE_ROOT + '/clientlibs/fund-performance/fund-perform-drop-table/main.ts'
+  fundperformanceDrop : SOURCE_ROOT + '/clientlibs/fund-performance/fund-perform-drop-table/main.ts',
+  // language 
+  hindicommon: SOURCE_ROOT + '/clientlibs/clientlib-hindi/common-hindi/main.ts',
+  gujraticommon: SOURCE_ROOT + '/clientlibs/clientlib-gujrati/common-gujrati/main.ts',
+  telugucommon: SOURCE_ROOT + '/clientlibs/clientlib-telugu/common-telugu/main.ts',
 }
 
 const learnOverviewComponents = {
@@ -158,6 +162,7 @@ const trackapplication = {
  
                                    
 }
+
 
 const sitemapComponent = {
   sitemap: SOURCE_ROOT + '/clientlibs/sitemap/main.ts' ,

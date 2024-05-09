@@ -51,4 +51,14 @@
     <sly data-sly-list="${page.htmlPageItems}"><script data-sly-test="${item.location.name == 'header'}"
             data-sly-element="${item.element.name @ context='unsafe'}" data-sly-attribute="${item.attributes}"></script>
     </sly>
+    <sly data-sly-test="${'/content/ifliwebsite/in/hi' in currentPage.path}">
+      <sly data-sly-use.clientLib="/libs/granite/sightly/templates/clientlib.html" data-sly-call="${clientlib.css @ categories='ifliwebsite.hindicommon'}" />
+  </sly>
+    <sly data-sly-test="${'/content/ifliwebsite/in/gu' in currentPage.path}">
+      <sly data-sly-use.clientLib="/libs/granite/sightly/templates/clientlib.html" data-sly-call="${clientlib.css @ categories='ifliwebsite.gujraticommon'}" />
+  </sly>
+    <sly data-sly-test="${'/content/ifliwebsite/in/te' in currentPage.path}">
+      <sly data-sly-use.clientLib="/libs/granite/sightly/templates/clientlib.html" data-sly-call="${clientlib.css @ categories='ifliwebsite.telugucommon'}" />
+  </sly>
 </template>
+  

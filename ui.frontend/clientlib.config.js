@@ -186,6 +186,11 @@ const cliArray = [
   {name: 'commonCoi', module:'customer-services'},
   {name: 'fundperformanceDrop', module:'fundperformance'},
 
+  {name: 'hindicommon', module:'hindi'},
+  {name: 'gujraticommon', module:'gujrati'},
+  {name: 'telugucommon', module:'telugu'},
+
+
 ]
 
 const libsArr = []
