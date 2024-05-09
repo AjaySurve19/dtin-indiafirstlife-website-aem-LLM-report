@@ -1,10 +1,10 @@
 {
-  "navDetailsApiUrl":"https://uatgcpapi.indiafirstlife.com/getfundnavdetails/",
+  "navDetailsApiUrl":"https://apig.indiafirstlife.com/getfundnavdetails/",
   "navReturnsGrant.type":"client_credentials",
-  "navAuthUrl":"https://uatgcpapi.indiafirstlife.com/getfundnavdetails/oauth/token/",
-  "navReturnsauthUrl":"https://uatgcpapi.indiafirstlife.com/getfundirrdetail/oauth/token/",
+  "navAuthUrl":"https://apig.indiafirstlife.com/getfundnavdetails/oauth/token/",
+  "navReturnsauthUrl":"https://apig.indiafirstlife.com/getfundirrdetail/oauth/token/",
   "navReturnsauthHeader":"Basic MTgxZTUyYjg2MmMxNDM4ZTlkZWZkNGM4ZDhjMTQyMWY6WkRWbU9HVmxPRGN0WWpGa1l5MDBNVFF6TFRoaVltWXRORGxrTldVNE16Vm1PREE0",
-  "navReturnsApiUrl":"https://uatgcpapi.indiafirstlife.com/getfundirrdetail/",
+  "navReturnsApiUrl":"https://apig.indiafirstlife.com/getfundirrdetail/",
   "navauthHeader":"Basic ZDI4ZDg5ZDkyZWZhNGM5NmI2NTA2MDkzZTFjYjQ3MTY6Tm1Wa01XUmtOMlF0TnpoaVppMDBNamc1TFdKak9EY3ROekU0TVRrek5qRTVOalps",
   "navGrant.type":"client_credentials"
 }
