@@ -257,12 +257,14 @@ chidPlanSections.forEach((section) => {
                         }
                     } else if ($('.tab-content .gender-tab:visible').hasClass('active')) {
                         var inputName = 'gender';
-                        var inputValue = $('.tab-content .gender-tab.active:visible').text().trim();
+                        if ($('.tab-content .gender-tab.active:visible')[0].parentElement.parentElement.parentElement.parentElement.parentElement.querySelector(".child-plan-heading").hasAttribute("data-label") != true) {
+                            var inputValue = $('.tab-content .gender-tab.active:visible').text().trim();
 
-                        // Check if the input has a value
-                        if (inputValue.trim() !== "") {
-                            // Store the input value in the object with its key name
-                            cookieObj[inputName] = inputValue;
+                            // Check if the input has a value
+                            if (inputValue.trim() !== "") {
+                                // Store the input value in the object with its key name
+                                cookieObj[inputName] = inputValue;
+                            }
                         }
                     }
 
@@ -541,9 +543,9 @@ chidPlanSections.forEach((section) => {
             e.preventDefault();
             var form = $('.child-plan-form:visible');
             var formvaldation = isFormValid(form);
-            $('.child-plan-form-wrrp').each(function () {
-                $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
-            })
+            // $('.child-plan-form-wrrp').each(function () {
+            //     $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
+            // })
 
             if (form.find('input').hasClass('error-active')) {
                 formvaldation = false
@@ -593,6 +595,8 @@ chidPlanSections.forEach((section) => {
                             radioval += "/" + form[0].querySelector(".child-plan-input").value;
                         }
                         cookieObj['comments_' + form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label").toLowerCase().replaceAll(" ", "_")] = form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label") + " " + radioval;
+                    } else if (form[0].querySelectorAll(".gender-tab").length > 0) { 
+                        cookieObj['comments_' + form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label").toLowerCase().replaceAll(" ", "_")] = form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label") + " " +form[0].querySelector(".gender-tab.active").innerText;
                     } else {
                         cookieObj['comments_' + form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label").toLowerCase().replaceAll(" ", "_")] = form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label") + " " + form[0].querySelector(".child-plan-input").value;
                     }
@@ -604,6 +608,7 @@ chidPlanSections.forEach((section) => {
                         }
                     })
                 }
+            
                 if (form[0].parentElement.querySelectorAll("input").length > 0) {
                     form[0].parentElement.querySelectorAll("input").forEach(function (tab) {
                         if (tab.hasAttribute("data-child")) {
