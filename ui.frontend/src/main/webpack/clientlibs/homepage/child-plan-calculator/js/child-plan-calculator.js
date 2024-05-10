@@ -894,6 +894,20 @@ document.addEventListener("DOMContentLoaded", function () {
                                 $(this).addClass('active');
                             }
                         })
+                        
+                        $('.custom-tab').removeClass('active');
+                        $('.custom-tab').each(function () {
+                            if ($(this).attr('id') == 'maleCustomTab') {
+                                $(this).addClass('active');
+                            }
+                        })
+                        
+                        $('.chosenBtn').removeClass('active');
+                        $('.chosenBtn').each(function () {
+                            if ($(this).attr('id') == 'maleBtn-1') {
+                                $(this).addClass('active');
+                            }
+                        })
 
                     })
                 }
