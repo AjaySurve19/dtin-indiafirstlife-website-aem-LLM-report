@@ -881,7 +881,7 @@ function dobValidation(event) {
             }
         }
 
-        if ($(currentElement).find('input').data('key') == 'yoursValidation') {
+        if ($(currentElement).find('input').data('key') == 'childValidation') {
             if (isOlderThan18(currentValue)) {
                 $(currentElement).find(".error-txt").removeClass("d-block");
                 $(currentElement).find(".error-txt").css("display","none");

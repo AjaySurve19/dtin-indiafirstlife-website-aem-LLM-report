@@ -547,6 +547,10 @@ chidPlanSections.forEach((section) => {
             //     $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
             // })
 
+            if (form.find('input').hasClass('error-active')) {
+                formvaldation = false
+            }
+
             if (formvaldation) {
 
                 if ($('.child-plan-form:visible').closest(".chid-plan-section")[0].querySelector('#previousBtn').classList.contains("dsp-none")) {
@@ -765,8 +769,8 @@ function dobCalenderInitialization() {
 
                             // Reinitialize datepicker with selected date
                             datePicker = airDatePickerFn(inputField);
-                            if (inputField.dataset.key == 'yoursValidation') {
-                                if (isOlderThan18(selectedDate)) {
+                            if (inputField.dataset.key == 'childValidation') {
+                                if (isOlderThan18(inputValue)) {
                                     datePicker.selectDate(selectedDate);
                                     $(this).removeClass('error-active');
                                     $(this).next('.error-txt').hide().text('');
@@ -875,6 +879,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     popup.querySelectorAll(".child-plan-form").forEach((forms) => {
                         forms.reset();
                         $(forms).find('input').next('.cross-icon').css('display', 'none');
+                        $(forms).find('input').removeClass('error-active');
+                        $(forms).find('.error-txt').removeClass('d-block').text('');
                         dobCalenderInitialization();
 
                         $('.child-plan-form-wrrp').find('.child-plan-form-wrapper input[type="radio"]').prop('checked', false);
@@ -966,9 +972,9 @@ function airDatePickerFn(element) {
                 dateFormat: 'dd/MM/yyyy',
             },
             onSelect: function (formattedDate) {
-                $('.cal-inp-child:visible').removeClass('error-active');
-                $('.cal-inp-child:visible').next().removeClass('d-block');
-                $('.cal-inp-child:visible').next().text('');
+                $(element).removeClass('error-active');
+                $(element).next().removeClass('d-block');
+                $(element).next().text('');
             },
             maxDate: eighteenYearsAgo
         });
@@ -1016,9 +1022,9 @@ function airDatePickerFn(element) {
                 dateFormat: 'dd/MM/yyyy',
             },
             onSelect: function () {
-                $('.cal-inp-child:visible').removeClass('error-active');
-                $('.cal-inp-child:visible').next().removeClass('d-block');
-                $('.cal-inp-child:visible').next().text('');
+                $(element).removeClass('error-active');
+                $(element).next().removeClass('d-block');
+                $(element).next().text('');
             },
         });
     }
