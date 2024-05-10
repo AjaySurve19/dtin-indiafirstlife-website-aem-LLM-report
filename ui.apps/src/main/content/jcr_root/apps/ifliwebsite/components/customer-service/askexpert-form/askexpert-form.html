@@ -31,7 +31,7 @@
 
             </div>
             <div class="gender-opt">
-                <label for="gender" data-key="gender">What’s your gender?</label>
+                <label for="gender" data-key="gender">${properties.genderlabel}</label>
                 <div class="gender">
                     <sly data-sly-list.variable="${resource.listChildren}">
                         <sly data-sly-test="${variable.name == 'gendermulti'}">
@@ -64,8 +64,8 @@
             </div>
 
             <div class="bookcall-timeslot-wrapper">
-                <button class="bookslot-btn"> Book a call Now</button>
-                <button class="timeslot-btn"> Pick a time slot</button>
+                <button class="bookslot-btn"> ${properties.booknowbtn}</button>
+                <button class="timeslot-btn"> ${properties.timeslotbtn}</button>
 
             </div>
 

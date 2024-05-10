@@ -124,47 +124,52 @@ chidPlanSections.forEach((section) => {
                     } else {
 
                         var nextadataid = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
+                        if (nextadataid != null) {
+                            if (nextadataid.style.display == "block") {
+                                nextadataid.style.display = "none";
+                                var nextSibling = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
 
-                        if (nextadataid.style.display == "block") {
-                            nextadataid.style.display = "none";
-                            var nextSibling = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
+                                while (nextSibling !== null) {
+                                    if (!nextSibling.hasAttribute("data-id")) {
+                                        nextSibling.style.display = "block";
+                                        currentPopupIndex++
+                                        break;
+                                    }
 
-                            while (nextSibling !== null) {
-                                if (!nextSibling.hasAttribute("data-id")) {
-                                    nextSibling.style.display = "block";
-                                    currentPopupIndex++
-                                    break;
+                                    // Move to the next sibling
+                                    nextSibling = nextSibling.nextElementSibling;
                                 }
 
-                                // Move to the next sibling
-                                nextSibling = nextSibling.nextElementSibling;
+                            } else {
+                                nextadataid.style.display = "block";
                             }
 
-                        } else {
-                            nextadataid.style.display = "block";
-                        }
-
-                        popups[currentPopupIndex].style.display = "none";
-                        nextadataid.classList.add("closestrelated");
-                        popups[currentPopupIndex].classList.add("closestblock");
-                        if (e.currentTarget != null) {
-                            if (e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
-                                if (e.currentTarget.getAttribute("data-sucess-redirect") == null || e.currentTarget.getAttribute("data-sucess-redirect") == "null") {
+                            popups[currentPopupIndex].style.display = "none";
+                            nextadataid.classList.add("closestrelated");
+                            popups[currentPopupIndex].classList.add("closestblock");
+                            if (e.currentTarget != null) {
+                                if (e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
+                                    if (e.currentTarget.getAttribute("data-sucess-redirect") == null || e.currentTarget.getAttribute("data-sucess-redirect") == "null") {
+                                        e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                                    }
+                                }
+                                if (!e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
                                     e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                                 }
-                            }
-                            if (!e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
-                                e.currentTarget.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
-                            }
-                        } else {
-                            if (e.target.hasAttribute(("data-sucess-redirect"))) {
-                                if (e.target.getAttribute("data-sucess-redirect") == null || e.target.getAttribute("data-sucess-redirect") == "null") {
+                            } else {
+                                if (e.target.hasAttribute(("data-sucess-redirect"))) {
+                                    if (e.target.getAttribute("data-sucess-redirect") == null || e.target.getAttribute("data-sucess-redirect") == "null") {
+                                        e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
+                                    }
+                                }
+                                if (!e.target.hasAttribute(("data-sucess-redirect"))) {
                                     e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                                 }
                             }
-                            if (!e.target.hasAttribute(("data-sucess-redirect"))) {
-                                e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
-                            }
+                        } else {
+                            let objString = JSON.stringify(cookieObj);
+
+                            localStorage.setItem('cookieObj', objString);
                         }
                     }
                 } else { 
@@ -536,6 +541,10 @@ chidPlanSections.forEach((section) => {
             e.preventDefault();
             var form = $('.child-plan-form:visible');
             var formvaldation = isFormValid(form);
+            $('.child-plan-form-wrrp').each(function () {
+                $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
+            })
+            
             if (formvaldation) {
 
                 if ($('.child-plan-form:visible').closest(".chid-plan-section")[0].querySelector('#previousBtn').classList.contains("dsp-none")) {
@@ -697,7 +706,7 @@ document.addEventListener("DOMContentLoaded", () => {
     handleGenderTabClicks();
     handleYesNoTabSection();
     dobCalenderInitialization();
-    document.querySelectorAll('.child-plan-input[data-key="numericValidation"]').forEach((amountin) => {
+    document.querySelectorAll('.child-plan-input[data-validation="onlynumeric"]').forEach((amountin) => {
 
         amountin.addEventListener('input', function (event) {
             if (event.currentTarget != null) {
@@ -728,6 +737,7 @@ function dobCalenderInitialization() {
             if (!inputField.datePicker) {
                 inputField.datePicker = datePicker;
                 var datePicker = airDatePickerFn(inputField);
+                inputField.datePicker = datePicker;
 
                 // Event listener for input changes
                 inputField.addEventListener('input', function (event) {
@@ -894,7 +904,7 @@ function formatAndValidateAmountInput(input) {
 function airDatePickerFn(element) {
     var currentDate = new Date()
     var eighteenYearsAgo = new Date(currentDate.getFullYear() - 18, currentDate.getMonth(), currentDate.getDate());
-    if (element.dataset.key == 'yoursValidation') {
+    if (element.dataset.key == 'childValidation') {
         var airDatepicker = new AirDatepicker(element, {
             container: '#scroll-container',
             position({ $datepicker, $target, $pointer, done }) {
