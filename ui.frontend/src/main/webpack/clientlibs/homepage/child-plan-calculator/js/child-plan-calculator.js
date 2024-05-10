@@ -172,7 +172,7 @@ chidPlanSections.forEach((section) => {
                             localStorage.setItem('cookieObj', objString);
                         }
                     }
-                } else { 
+                } else {
                     let objString = JSON.stringify(cookieObj);
 
                     localStorage.setItem('cookieObj', objString);
@@ -544,7 +544,7 @@ chidPlanSections.forEach((section) => {
             $('.child-plan-form-wrrp').each(function () {
                 $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
             })
-            
+
             if (formvaldation) {
 
                 if ($('.child-plan-form:visible').closest(".chid-plan-section")[0].querySelector('#previousBtn').classList.contains("dsp-none")) {
@@ -586,11 +586,11 @@ chidPlanSections.forEach((section) => {
                             }
                         })
                         if (form[0].querySelector(".child-plan-input") != null) {
-                            radioval+="/"+form[0].querySelector(".child-plan-input").value;
+                            radioval += "/" + form[0].querySelector(".child-plan-input").value;
                         }
                         cookieObj['comments_' + form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label").toLowerCase().replaceAll(" ", "_")] = form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label") + " " + radioval;
-                    } else { 
-                        cookieObj['comments_' + form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label").toLowerCase().replaceAll(" ", "_")] = form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label") + " " +form[0].querySelector(".child-plan-input").value;
+                    } else {
+                        cookieObj['comments_' + form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label").toLowerCase().replaceAll(" ", "_")] = form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label") + " " + form[0].querySelector(".child-plan-input").value;
                     }
                 }
                 if (form[0].parentElement.querySelectorAll(".tab-tittle").length > 0) {
@@ -743,7 +743,7 @@ function dobCalenderInitialization() {
                 inputField.addEventListener('input', function (event) {
                     var inputValue = inputField.value;
                     var inputValue = inputField.value;
-                  
+
                     // Remove any characters that are not digits or slash (/)
                     var sanitizedValue = inputValue.replace(/[^\d\/]/g, '');
                     // Update the input field value with the sanitized value
@@ -782,8 +782,8 @@ function dobCalenderInitialization() {
                         if (parseInt(parts[1]) > 12) return; // Prevent entering invalid month
                         if (inputValue.length === 5 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after month input
                     } else if (/^\d{2}\/\d{2}\/\d{1,4}$/.test(inputValue)) { // Check if input is in format dd/mm/yyyy
-                        if (inputValue.length > 10) { 
-                            inputField.value = inputValue.value.slice(0,10);
+                        if (inputValue.length > 10) {
+                            inputField.value = inputValue.value.slice(0, 10);
                         }
                         if (inputValue.length === 10 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after year input
                     }
@@ -811,11 +811,11 @@ function dobCalenderInitialization() {
                 });
 
                 inputField.addEventListener('keydown', function (event) {
-                    if ((inputField.value.length === 2 || inputField.value.length === 5) && !['Backspace', 'Delete'].includes(event.key)) { 
+                    if ((inputField.value.length === 2 || inputField.value.length === 5) && !['Backspace', 'Delete'].includes(event.key)) {
                         event.preventDefault(); // Prevent typing more than 2 digits for day and month
                     } else if (inputField.value.length >= 10 && !['Backspace', 'Delete'].includes(event.key)) {
-                        if (inputField.value.length > 10) { 
-                          
+                        if (inputField.value.length > 10) {
+
                             inputField.value = inputField.value.slice(0, 10);
                         }
                         event.preventDefault(); // Prevent typing more than 4 digits for year
@@ -871,6 +871,19 @@ document.addEventListener("DOMContentLoaded", function () {
                         forms.reset();
                         $(forms).find('input').next('.cross-icon').css('display', 'none');
                         dobCalenderInitialization();
+
+                        $('.child-plan-form-wrrp').find('.child-plan-form-wrapper input[type="radio"]').prop('checked', false);
+                        $('.child-plan-form-wrrp').each(function () {
+                            $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
+                        })
+
+                        $('.gender-tab').removeClass('active');
+                        $('.gender-tab').each(function () {
+                            if ($(this).attr('id') == 'maleCustomTab') {
+                                $(this).addClass('active');
+                            }
+                        })
+
                     })
                 }
             });
