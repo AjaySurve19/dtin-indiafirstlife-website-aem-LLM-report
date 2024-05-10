@@ -388,6 +388,11 @@
                                                     </cui>
                                                 </uiSettings>
                                             </childplheading>
+                                            <crmcommentgender
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="CRM Comment"
+                                                name="./crmcommentgender"/>
                                             <pragphtext
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
