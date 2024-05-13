@@ -168,15 +168,19 @@ chidPlanSections.forEach((section) => {
                             }
                         } else {
                             let objString = JSON.stringify(cookieObj);
-
+                            if (localStorage.hasOwnProperty('cookieObj')) {
+                                localStorage.removeItem('cookieObj')
+                            }
                             localStorage.setItem('cookieObj', objString);
                         }
                     }
-                } else { 
+                } else {
                     let objString = JSON.stringify(cookieObj);
-
+                    if (localStorage.hasOwnProperty('cookieObj')) {
+                        localStorage.removeItem('cookieObj')
+                    }
                     localStorage.setItem('cookieObj', objString);
-
+                    cookieObj = {};
                     document.cookie = "*.indiafirst.com=" + encodeURIComponent(objString) + "; domain=*." +
                         location.hostname.split('.').reverse()[1] + "." +
                         location.hostname.split('.').reverse()[0] + "; path=/"
@@ -185,7 +189,7 @@ chidPlanSections.forEach((section) => {
 
                         callGetLeadCreationApi(access_token).then(function (res) {
                             console.log(res);
-
+                           
                             var elememt = "";
                             if (e.currentTarget != null) {
                                 elememt = e.currentTarget;
@@ -257,21 +261,25 @@ chidPlanSections.forEach((section) => {
                         }
                     } else if ($('.tab-content .gender-tab:visible').hasClass('active')) {
                         var inputName = 'gender';
-                        var inputValue = $('.tab-content .gender-tab.active:visible').text().trim();
+                        if ($('.tab-content .gender-tab.active:visible')[0].parentElement.parentElement.parentElement.parentElement.parentElement.querySelector(".child-plan-heading").hasAttribute("data-label") != true) {
+                            var inputValue = $('.tab-content .gender-tab.active:visible').text().trim();
 
-                        // Check if the input has a value
-                        if (inputValue.trim() !== "") {
-                            // Store the input value in the object with its key name
-                            cookieObj[inputName] = inputValue;
+                            // Check if the input has a value
+                            if (inputValue.trim() !== "") {
+                                // Store the input value in the object with its key name
+                                cookieObj[inputName] = inputValue;
+                            }
                         }
                     }
 
                 }
                 if (popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display == "block") {
                     let objString = JSON.stringify(cookieObj);
-
+                    if (localStorage.hasOwnProperty('cookieObj')) {
+                        localStorage.removeItem('cookieObj')
+                    }
                     localStorage.setItem('cookieObj', objString);
-
+                    cookieObj = {};
                     document.cookie = "*.indiafirst.com=" + encodeURIComponent(objString) + "; domain=*." +
                         location.hostname.split('.').reverse()[1] + "." +
                         location.hostname.split('.').reverse()[0] + "; path=/"
@@ -280,7 +288,7 @@ chidPlanSections.forEach((section) => {
 
                         callGetLeadCreationApi(access_token).then(function (res) {
                             console.log(res);
-
+                           
                             var elememt = "";
                             if (e.currentTarget != null) {
                                 elememt = e.currentTarget;
@@ -350,9 +358,11 @@ chidPlanSections.forEach((section) => {
             }
 
             let objString = JSON.stringify(cookieObj);
-
+            if (localStorage.hasOwnProperty('cookieObj')) {
+                localStorage.removeItem('cookieObj')
+            }
             localStorage.setItem('cookieObj', objString);
-
+            cookieObj = {};
             document.cookie = "*.indiafirst.com=" + encodeURIComponent(objString) + "; domain=*." +
                 location.hostname.split('.').reverse()[1] + "." +
                 location.hostname.split('.').reverse()[0] + "; path=/"
@@ -361,7 +371,7 @@ chidPlanSections.forEach((section) => {
 
                 callGetLeadCreationApi(access_token).then(function (res) {
                     console.log(res);
-
+                    cookieObj = {};
                     var elememt = "";
                     if (e.currentTarget != null) {
                         elememt = e.currentTarget;
@@ -541,10 +551,14 @@ chidPlanSections.forEach((section) => {
             e.preventDefault();
             var form = $('.child-plan-form:visible');
             var formvaldation = isFormValid(form);
-            $('.child-plan-form-wrrp').each(function () {
-                $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
-            })
-            
+            // $('.child-plan-form-wrrp').each(function () {
+            //     $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
+            // })
+
+            if (form.find('input').hasClass('error-active')) {
+                formvaldation = false
+            }
+
             if (formvaldation) {
 
                 if ($('.child-plan-form:visible').closest(".chid-plan-section")[0].querySelector('#previousBtn').classList.contains("dsp-none")) {
@@ -586,11 +600,13 @@ chidPlanSections.forEach((section) => {
                             }
                         })
                         if (form[0].querySelector(".child-plan-input") != null) {
-                            radioval+="/"+form[0].querySelector(".child-plan-input").value;
+                            radioval += "/" + form[0].querySelector(".child-plan-input").value;
                         }
                         cookieObj['comments_' + form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label").toLowerCase().replaceAll(" ", "_")] = form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label") + " " + radioval;
-                    } else { 
-                        cookieObj['comments_' + form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label").toLowerCase().replaceAll(" ", "_")] = form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label") + " " +form[0].querySelector(".child-plan-input").value;
+                    } else if (form[0].querySelectorAll(".gender-tab").length > 0) { 
+                        cookieObj['comments_' + form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label").toLowerCase().replaceAll(" ", "_")] = form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label") + " " +form[0].querySelector(".gender-tab.active").innerText;
+                    } else {
+                        cookieObj['comments_' + form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label").toLowerCase().replaceAll(" ", "_")] = form[0].parentElement.querySelector(".child-plan-heading").getAttribute("data-label") + " " + form[0].querySelector(".child-plan-input").value;
                     }
                 }
                 if (form[0].parentElement.querySelectorAll(".tab-tittle").length > 0) {
@@ -600,6 +616,7 @@ chidPlanSections.forEach((section) => {
                         }
                     })
                 }
+            
                 if (form[0].parentElement.querySelectorAll("input").length > 0) {
                     form[0].parentElement.querySelectorAll("input").forEach(function (tab) {
                         if (tab.hasAttribute("data-child")) {
@@ -743,7 +760,7 @@ function dobCalenderInitialization() {
                 inputField.addEventListener('input', function (event) {
                     var inputValue = inputField.value;
                     var inputValue = inputField.value;
-                  
+
                     // Remove any characters that are not digits or slash (/)
                     var sanitizedValue = inputValue.replace(/[^\d\/]/g, '');
                     // Update the input field value with the sanitized value
@@ -760,8 +777,8 @@ function dobCalenderInitialization() {
 
                             // Reinitialize datepicker with selected date
                             datePicker = airDatePickerFn(inputField);
-                            if (inputField.dataset.key == 'yoursValidation') {
-                                if (isOlderThan18(selectedDate)) {
+                            if (inputField.dataset.key == 'childValidation') {
+                                if (isOlderThan18(inputValue)) {
                                     datePicker.selectDate(selectedDate);
                                     $(this).removeClass('error-active');
                                     $(this).next('.error-txt').hide().text('');
@@ -782,8 +799,8 @@ function dobCalenderInitialization() {
                         if (parseInt(parts[1]) > 12) return; // Prevent entering invalid month
                         if (inputValue.length === 5 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after month input
                     } else if (/^\d{2}\/\d{2}\/\d{1,4}$/.test(inputValue)) { // Check if input is in format dd/mm/yyyy
-                        if (inputValue.length > 10) { 
-                            inputField.value = inputValue.value.slice(0,10);
+                        if (inputValue.length > 10) {
+                            inputField.value = inputValue.value.slice(0, 10);
                         }
                         if (inputValue.length === 10 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after year input
                     }
@@ -811,11 +828,11 @@ function dobCalenderInitialization() {
                 });
 
                 inputField.addEventListener('keydown', function (event) {
-                    if ((inputField.value.length === 2 || inputField.value.length === 5) && !['Backspace', 'Delete'].includes(event.key)) { 
+                    if ((inputField.value.length === 2 || inputField.value.length === 5) && !['Backspace', 'Delete'].includes(event.key)) {
                         event.preventDefault(); // Prevent typing more than 2 digits for day and month
                     } else if (inputField.value.length >= 10 && !['Backspace', 'Delete'].includes(event.key)) {
-                        if (inputField.value.length > 10) { 
-                          
+                        if (inputField.value.length > 10) {
+
                             inputField.value = inputField.value.slice(0, 10);
                         }
                         event.preventDefault(); // Prevent typing more than 4 digits for year
@@ -858,6 +875,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (closeButtons.length > 0) {
         closeButtons.forEach((button) => {
             button.addEventListener("click", function () {
+                cookieObj = {};
                 // Hide the corresponding popup when close button is clicked
                 const popup = button.closest(".child-plan-calculator");
                 currentPopupIndex = 0;
@@ -870,7 +888,50 @@ document.addEventListener("DOMContentLoaded", function () {
                     popup.querySelectorAll(".child-plan-form").forEach((forms) => {
                         forms.reset();
                         $(forms).find('input').next('.cross-icon').css('display', 'none');
+                        $(forms).find('input').removeClass('error-active');
+                        $(forms).find('.error-txt').removeClass('d-block').text('');
+                        const inputField = document.querySelectorAll("#cal-inp-child");
+                        if (inputField.length > 0) {
+                            inputField.forEach(function (inputField) { 
+                                inputField.datePicker = datePicker;
+                                var datePicker = airDatePickerFn(inputField);
+                                datePicker.destroy();
+                            })}
                         dobCalenderInitialization();
+
+                        $('.child-plan-form-wrrp').find('.child-plan-form-wrapper input[type="radio"]').prop('checked', false);
+                        $('.child-plan-form-wrrp').each(function () {
+                            $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
+                        })
+
+                        $('.gender-tab').removeClass('active');
+                        $('.gender-tab').each(function () {
+                            if ($(this).attr('id') == 'maleCustomTab') {
+                                $(this).addClass('active');
+                            }
+                        })
+                        
+                        $('.tab-container').each(function (index, element) { 
+                            element.querySelectorAll(".custom-tab").forEach(function (elememtcheck,position) {
+                                if (position == 0) {
+                                    elememtcheck.classList.add("active")
+                                } else { 
+                                    elememtcheck.classList.remove("active")
+                                }
+                             })
+                        })
+                    
+                        $('.tab-container').each(function (index,element) {
+                            element.querySelectorAll(".chosenBtn").forEach(function (elememtcheck,position) {
+                                if (position == 0) {
+                                    elememtcheck.classList.add("active")
+                                } else { 
+                                    elememtcheck.classList.remove("active")
+                                }
+                             })
+                           
+                        })
+
                     })
                 }
             });
@@ -896,7 +957,9 @@ function formatAndValidateAmountInput(input) {
 
     // Convert the value to a number and format it with INR commas
     value = Number(value).toLocaleString('en-IN');
-
+    if (value== '0') { 
+        value = '';
+    }
     // Update the input value
     input.value = value;
 }
@@ -948,9 +1011,9 @@ function airDatePickerFn(element) {
                 dateFormat: 'dd/MM/yyyy',
             },
             onSelect: function (formattedDate) {
-                $('.cal-inp-child:visible').removeClass('error-active');
-                $('.cal-inp-child:visible').next().removeClass('d-block');
-                $('.cal-inp-child:visible').next().text('');
+                $(element).removeClass('error-active');
+                $(element).next().removeClass('d-block');
+                $(element).next().text('');
             },
             maxDate: eighteenYearsAgo
         });
@@ -998,9 +1061,9 @@ function airDatePickerFn(element) {
                 dateFormat: 'dd/MM/yyyy',
             },
             onSelect: function () {
-                $('.cal-inp-child:visible').removeClass('error-active');
-                $('.cal-inp-child:visible').next().removeClass('d-block');
-                $('.cal-inp-child:visible').next().text('');
+                $(element).removeClass('error-active');
+                $(element).next().removeClass('d-block');
+                $(element).next().text('');
             },
         });
     }

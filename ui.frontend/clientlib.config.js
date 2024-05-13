@@ -185,6 +185,7 @@ const cliArray = [
   {name: 'quickpayoption', module:'quickpayoption'},
   {name: 'commonCoi', module:'customer-services'},
   {name: 'fundperformanceDrop', module:'fundperformance'},
+  {name: 'chatpoopupcore', module:'homepage'},
 
 ]
 
