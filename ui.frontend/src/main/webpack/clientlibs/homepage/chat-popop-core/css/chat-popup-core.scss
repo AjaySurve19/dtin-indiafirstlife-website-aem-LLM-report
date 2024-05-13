@@ -24,6 +24,9 @@
         transform: translate(-50%, -50%);
         width: 438px;
         z-index: 100;
+        @include mobile{
+            width: 95%;
+        }
 
 
         .core-chat-popup {
@@ -47,8 +50,8 @@
                 .image {
                     .cmp-image {
                         img {
-                            height: 40px;
-                            width: 40px;
+                            height: 26px;
+                            width: 26px;
                         }
                     }
                 }
