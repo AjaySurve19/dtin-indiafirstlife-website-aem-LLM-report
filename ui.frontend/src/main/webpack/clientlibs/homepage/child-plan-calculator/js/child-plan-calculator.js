@@ -288,7 +288,9 @@ chidPlanSections.forEach((section) => {
 
                         callGetLeadCreationApi(access_token).then(function (res) {
                             console.log(res);
-                           
+                            if (localStorage.hasOwnProperty('cookieObj')) {
+                                localStorage.removeItem('cookieObj')
+                            }
                             var elememt = "";
                             if (e.currentTarget != null) {
                                 elememt = e.currentTarget;
@@ -372,6 +374,9 @@ chidPlanSections.forEach((section) => {
                 callGetLeadCreationApi(access_token).then(function (res) {
                     console.log(res);
                     cookieObj = {};
+                    if (localStorage.hasOwnProperty('cookieObj')) {
+                        localStorage.removeItem('cookieObj')
+                    }
                     var elememt = "";
                     if (e.currentTarget != null) {
                         elememt = e.currentTarget;
@@ -612,7 +617,7 @@ chidPlanSections.forEach((section) => {
                 if (form[0].parentElement.querySelectorAll(".tab-tittle").length > 0) {
                     form[0].parentElement.querySelectorAll(".tab-tittle").forEach(function (tab) {
                         if (tab.hasAttribute("data-label")) {
-                            cookieObj['comments_' + tab.getAttribute("data-label").toLowerCase().replaceAll(" ", "_")] = tab.getAttribute("data-label") + " " + tab.nextElementSibling.querySelector(".active").innerHTML;
+                            cookieObj['comments_' + tab.getAttribute("data-label").toLowerCase().replaceAll(" ", "_")] = tab.getAttribute("data-label") + " " + tab.nextElementSibling.querySelector(".active").innerText;
                         }
                     })
                 }
@@ -627,7 +632,7 @@ chidPlanSections.forEach((section) => {
                 if (form[0].parentElement.querySelectorAll(".tab-tittle").length > 0) {
                     form[0].parentElement.querySelectorAll(".tab-tittle").forEach(function (tab) {
                         if (tab.hasAttribute("data-label")) {
-                            cookieObj['comments_' + tab.getAttribute("data-label").toLowerCase().replaceAll(" ", "_")] = tab.getAttribute("data-label") + " " + tab.nextElementSibling.querySelector(".active").innerHTML;
+                            cookieObj['comments_' + tab.getAttribute("data-label").toLowerCase().replaceAll(" ", "_")] = tab.getAttribute("data-label") + " " + tab.nextElementSibling.querySelector(".active").innerText;
                         }
                     })
                 }
@@ -876,6 +881,9 @@ document.addEventListener("DOMContentLoaded", function () {
         closeButtons.forEach((button) => {
             button.addEventListener("click", function () {
                 cookieObj = {};
+                if (localStorage.hasOwnProperty('cookieObj')) {
+                    localStorage.removeItem('cookieObj')
+                }
                 // Hide the corresponding popup when close button is clicked
                 const popup = button.closest(".child-plan-calculator");
                 currentPopupIndex = 0;
