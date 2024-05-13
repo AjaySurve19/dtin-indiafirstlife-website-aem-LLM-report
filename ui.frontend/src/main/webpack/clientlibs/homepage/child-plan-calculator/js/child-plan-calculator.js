@@ -168,15 +168,19 @@ chidPlanSections.forEach((section) => {
                             }
                         } else {
                             let objString = JSON.stringify(cookieObj);
-
+                            if (localStorage.hasOwnProperty('cookieObj')) {
+                                localStorage.removeItem('cookieObj')
+                            }
                             localStorage.setItem('cookieObj', objString);
                         }
                     }
                 } else {
                     let objString = JSON.stringify(cookieObj);
-
+                    if (localStorage.hasOwnProperty('cookieObj')) {
+                        localStorage.removeItem('cookieObj')
+                    }
                     localStorage.setItem('cookieObj', objString);
-
+                    cookieObj = {};
                     document.cookie = "*.indiafirst.com=" + encodeURIComponent(objString) + "; domain=*." +
                         location.hostname.split('.').reverse()[1] + "." +
                         location.hostname.split('.').reverse()[0] + "; path=/"
@@ -185,7 +189,7 @@ chidPlanSections.forEach((section) => {
 
                         callGetLeadCreationApi(access_token).then(function (res) {
                             console.log(res);
-
+                           
                             var elememt = "";
                             if (e.currentTarget != null) {
                                 elememt = e.currentTarget;
@@ -271,9 +275,11 @@ chidPlanSections.forEach((section) => {
                 }
                 if (popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display == "block") {
                     let objString = JSON.stringify(cookieObj);
-
+                    if (localStorage.hasOwnProperty('cookieObj')) {
+                        localStorage.removeItem('cookieObj')
+                    }
                     localStorage.setItem('cookieObj', objString);
-
+                    cookieObj = {};
                     document.cookie = "*.indiafirst.com=" + encodeURIComponent(objString) + "; domain=*." +
                         location.hostname.split('.').reverse()[1] + "." +
                         location.hostname.split('.').reverse()[0] + "; path=/"
@@ -282,7 +288,7 @@ chidPlanSections.forEach((section) => {
 
                         callGetLeadCreationApi(access_token).then(function (res) {
                             console.log(res);
-
+                           
                             var elememt = "";
                             if (e.currentTarget != null) {
                                 elememt = e.currentTarget;
@@ -352,9 +358,11 @@ chidPlanSections.forEach((section) => {
             }
 
             let objString = JSON.stringify(cookieObj);
-
+            if (localStorage.hasOwnProperty('cookieObj')) {
+                localStorage.removeItem('cookieObj')
+            }
             localStorage.setItem('cookieObj', objString);
-
+            cookieObj = {};
             document.cookie = "*.indiafirst.com=" + encodeURIComponent(objString) + "; domain=*." +
                 location.hostname.split('.').reverse()[1] + "." +
                 location.hostname.split('.').reverse()[0] + "; path=/"
@@ -363,7 +371,7 @@ chidPlanSections.forEach((section) => {
 
                 callGetLeadCreationApi(access_token).then(function (res) {
                     console.log(res);
-
+                    cookieObj = {};
                     var elememt = "";
                     if (e.currentTarget != null) {
                         elememt = e.currentTarget;
@@ -867,6 +875,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (closeButtons.length > 0) {
         closeButtons.forEach((button) => {
             button.addEventListener("click", function () {
+                cookieObj = {};
                 // Hide the corresponding popup when close button is clicked
                 const popup = button.closest(".child-plan-calculator");
                 currentPopupIndex = 0;
@@ -881,6 +890,13 @@ document.addEventListener("DOMContentLoaded", function () {
                         $(forms).find('input').next('.cross-icon').css('display', 'none');
                         $(forms).find('input').removeClass('error-active');
                         $(forms).find('.error-txt').removeClass('d-block').text('');
+                        const inputField = document.querySelectorAll("#cal-inp-child");
+                        if (inputField.length > 0) {
+                            inputField.forEach(function (inputField) { 
+                                inputField.datePicker = datePicker;
+                                var datePicker = airDatePickerFn(inputField);
+                                datePicker.destroy();
+                            })}
                         dobCalenderInitialization();
 
                         $('.child-plan-form-wrrp').find('.child-plan-form-wrapper input[type="radio"]').prop('checked', false);
@@ -895,18 +911,25 @@ document.addEventListener("DOMContentLoaded", function () {
                             }
                         })
                         
-                        $('.custom-tab').removeClass('active');
-                        $('.custom-tab').each(function () {
-                            if ($(this).attr('id') == 'maleCustomTab') {
-                                $(this).addClass('active');
-                            }
+                        $('.tab-container').each(function (index, element) { 
+                            element.querySelectorAll(".custom-tab").forEach(function (elememtcheck,position) {
+                                if (position == 0) {
+                                    elememtcheck.classList.add("active")
+                                } else { 
+                                    elememtcheck.classList.remove("active")
+                                }
+                             })
                         })
-                        
-                        $('.chosenBtn').removeClass('active');
-                        $('.chosenBtn').each(function () {
-                            if ($(this).attr('id') == 'maleBtn-1') {
-                                $(this).addClass('active');
-                            }
+                    
+                        $('.tab-container').each(function (index,element) {
+                            element.querySelectorAll(".chosenBtn").forEach(function (elememtcheck,position) {
+                                if (position == 0) {
+                                    elememtcheck.classList.add("active")
+                                } else { 
+                                    elememtcheck.classList.remove("active")
+                                }
+                             })
+                           
                         })
 
                     })
@@ -934,7 +957,9 @@ function formatAndValidateAmountInput(input) {
 
     // Convert the value to a number and format it with INR commas
     value = Number(value).toLocaleString('en-IN');
-
+    if (value== '0') { 
+        value = '';
+    }
     // Update the input value
     input.value = value;
 }
