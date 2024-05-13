@@ -58,6 +58,16 @@ chidPlanSections.forEach((section) => {
                 while (loopingresult !== null) {
                     if (loopingresult.classList.contains("popup7")) {
                         if (loopingresult.style.display == "block") {
+                            let objString = JSON.stringify(cookieObj);
+                            if (localStorage.hasOwnProperty('cookieObj')) {
+                                localStorage.removeItem('cookieObj')
+                            }
+                            localStorage.setItem('cookieObj', objString);
+                            cookieObj = {};
+                            document.cookie = "*.indiafirst.com=" + encodeURIComponent(objString) + "; domain=*." +
+                                location.hostname.split('.').reverse()[1] + "." +
+                                location.hostname.split('.').reverse()[0] + "; path=/"
+        
                             callTokenization().then(function (access_token) {
 
                                 callGetLeadCreationApi(access_token).then(function (res) {
@@ -69,6 +79,7 @@ chidPlanSections.forEach((section) => {
                                     } else {
                                         elememt = e.target;
                                     }
+                                    resetclose();
                                     if (elememt.hasAttribute("data-sucess-redirect")) {
                                         planCreatedAnalytics(e, res.Message.split(" ").pop(), elememt.getAttribute("data-sucess-redirect"));
                                         location.href = elememt.getAttribute("data-sucess-redirect");
@@ -120,7 +131,7 @@ chidPlanSections.forEach((section) => {
                                 e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                             }
                         }
-
+                      
                     } else {
 
                         var nextadataid = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
@@ -166,13 +177,7 @@ chidPlanSections.forEach((section) => {
                                     e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                                 }
                             }
-                        } else {
-                            let objString = JSON.stringify(cookieObj);
-                            if (localStorage.hasOwnProperty('cookieObj')) {
-                                localStorage.removeItem('cookieObj')
-                            }
-                            localStorage.setItem('cookieObj', objString);
-                        }
+                        } 
                     }
                 } else {
                     let objString = JSON.stringify(cookieObj);
@@ -196,6 +201,7 @@ chidPlanSections.forEach((section) => {
                             } else {
                                 elememt = e.target;
                             }
+                            resetclose();
                             if (elememt.hasAttribute("data-sucess-redirect")) {
                                 location.href = elememt.getAttribute("data-sucess-redirect");
                             } else {
@@ -297,6 +303,7 @@ chidPlanSections.forEach((section) => {
                             } else {
                                 elememt = e.target;
                             }
+                            resetclose();
                             if (elememt.hasAttribute("data-sucess-redirect")) {
                                 location.href = elememt.getAttribute("data-sucess-redirect");
                             } else {
@@ -383,6 +390,7 @@ chidPlanSections.forEach((section) => {
                     } else {
                         elememt = e.target;
                     }
+                    resetclose();
                     if (elememt.hasAttribute("data-sucess-redirect")) {
                         planCreatedAnalytics(e, res.Message.split(" ").pop(), elememt.getAttribute("data-sucess-redirect"));
                         location.href = elememt.getAttribute("data-sucess-redirect");
@@ -408,6 +416,10 @@ chidPlanSections.forEach((section) => {
 
     function previousPopup() {
         if (currentPopupIndex > 0) {
+            if(popups[currentPopupIndex].querySelector(".child-plan-heading")!=null && popups[currentPopupIndex].querySelector(".child-plan-heading").hasAttribute("data-label"))
+            if (cookieObj.hasOwnProperty("comments_"+popups[currentPopupIndex].querySelector(".child-plan-heading").getAttribute("data-label").replaceAll(" ","_").toLowerCase())){
+                delete (cookieObj[("comments_" + popups[currentPopupIndex].querySelector(".child-plan-heading").getAttribute("data-label").replaceAll(" ", "_").toLowerCase())])
+            }
             if (popups[currentPopupIndex].classList.contains("closestblock")) {
                 if (popups[currentPopupIndex].parentElement.querySelector(".closestrelated").hasAttribute("data-id")) {
 
@@ -556,10 +568,7 @@ chidPlanSections.forEach((section) => {
             e.preventDefault();
             var form = $('.child-plan-form:visible');
             var formvaldation = isFormValid(form);
-            // $('.child-plan-form-wrrp').each(function () {
-            //     $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
-            // })
-
+        
             if (form.find('input').hasClass('error-active')) {
                 formvaldation = false
             }
@@ -876,6 +885,10 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    resetclose();
+
+});
+function resetclose() { 
     const closeButtons = document.querySelectorAll("#closePopupBtn");
     if (closeButtons.length > 0) {
         closeButtons.forEach((button) => {
@@ -945,17 +958,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         });
     }
-
-});
-
-// function formatAndValidateAmountInput(input) {
-//     let value = input.value.replace(/[^\d]/g, '');
-//     if (value.startsWith('0')) {
-//         value = value.slice(1);
-//     }
-//     input.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-// }
-
+}
 function formatAndValidateAmountInput(input) {
     // Remove all non-numeric characters
     let value = input.value.replace(/[^\d]/g, '');
@@ -1116,4 +1119,3 @@ function isOlderThan18(inputDate) {
     // Compare the input date with 18 years ago
     return inputDateObj <= eighteenYearsAgo;
 }
-
