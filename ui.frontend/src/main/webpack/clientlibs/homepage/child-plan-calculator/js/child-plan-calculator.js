@@ -177,13 +177,7 @@ chidPlanSections.forEach((section) => {
                                     e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                                 }
                             }
-                        } else {
-                            let objString = JSON.stringify(cookieObj);
-                            if (localStorage.hasOwnProperty('cookieObj')) {
-                                localStorage.removeItem('cookieObj')
-                            }
-                            localStorage.setItem('cookieObj', objString);
-                        }
+                        } 
                     }
                 } else {
                     let objString = JSON.stringify(cookieObj);
