@@ -21,13 +21,13 @@ try{
 // Learn Overview Banner Search button analytics START
 
 try{
-    var learnCardReadAll = document.querySelectorAll('.learnoverviewcard .cards_wrapper .card .card_content-section .card-button .card_button-btn');
+    var learnCardReadAll = document.querySelectorAll('.learnoverviewcard .cards_wrapper a.card');
     learnCardReadAll.forEach(function (btn) {    
         btn.addEventListener('click', function(e){
         var tabTitle = e.currentTarget.closest(".learnOverview__cards_section").querySelector(".heading_wrapper .learnOverview__cards_title").textContent.trim();
-        var ctaText = e.currentTarget.textContent.trim();
+        var ctaText = '';
         var blogTitle = e.currentTarget.closest(".card").querySelector(".card_content-section .card_title").textContent.trim();
-        var planType = e.currentTarget.closest(".card").querySelector(".card_content-section .card-tag .tag-text").textContent.trim();
+        var planType = '';
         var componentName = "learn overview card";
         var productId='';
         knowledgecenterInteraction(tabTitle,ctaText,blogTitle,planType,componentName,productId);

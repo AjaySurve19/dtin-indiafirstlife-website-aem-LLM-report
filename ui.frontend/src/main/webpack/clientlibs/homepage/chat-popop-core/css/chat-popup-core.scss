@@ -1,0 +1,88 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/fonts';
+@import '../../../common/common-style/css/responsive';
+
+.chat-core-popup-wrapper {
+    display: none;
+    background: rgba(27, 27, 27, .89);
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+   
+
+    >.cmp-container {
+        background: #fff;
+        border: 1px solid;
+        border-radius: 16px;
+        height: fit-content;
+        left: 50%;
+        position: absolute;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 438px;
+        z-index: 100;
+        @include mobile{
+            width: 95%;
+        }
+
+
+        .core-chat-popup {
+            >.cmp-container {
+                align-items: center;
+                display: flex;
+                justify-content: space-between;
+                padding: 27px;
+
+                .text {
+                    .cmp-text {
+                        h2 {
+                            font-size: rem(24px);
+                            color: #000000;
+                            font-family: $gotham-pro;
+                            font-weight: map-get($font-weights, medium);
+                        }
+                    }
+                }
+
+                .image {
+                    .cmp-image {
+                        img {
+                            height: 26px;
+                            width: 26px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .core-chat-iframe {
+            padding-bottom: 27px;
+
+            >.cmp-container {
+                .iframe {
+                    div {
+                        iframe {
+                            height: 403px;
+                            overflow-y: auto;
+                            scrollbar-color: var(--thumbBG) var(--scrollbarBG);
+                            scrollbar-width: thin;
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+        }
+
+
+        .new {
+            &.newpar {
+                display: none;
+            }
+
+        }
+    }
+
+}

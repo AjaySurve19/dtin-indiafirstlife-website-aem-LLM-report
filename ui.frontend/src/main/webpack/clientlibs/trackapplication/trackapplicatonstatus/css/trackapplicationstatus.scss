@@ -460,7 +460,37 @@
                   display: none !important;
                 }
               }
+              .expiredwrapper {
+                // max-width: 98px;
+                max-width: 174px;
+                width: 100%;
+                border-radius: 40px;
+                border: 1px solid var(--Semantics-Red-600, #A9A9A9);
+                background: var(--Semantics-Red-100, #D3D3D3);
+                display: flex;
+                gap: 8px;
+                padding: 6px 8px;
 
+                img {
+                  height: 16px;
+                  width: 16px;
+                }
+
+                .rejected-status {
+                  color: var(--Grays-Black, #221f20);
+                  font-family: $gotham-pro;
+                  font-size: rem(12px);
+                  font-weight: map-get($font-weights, medium);
+                  line-height: 13.92px;
+                  width: 100%;
+                  position: relative;
+                  display: block;
+                }
+
+                &.dsp-none {
+                  display: none !important;
+                }
+              }
               .inprocesswrapper {
                 max-width: 98px;
                 width: 100%;
@@ -779,6 +809,10 @@
           .rejected-mob{
             border: 1px solid var(--Semantics-Red-600, #cc4242);
             background: var(--Semantics-Red-100, #ffdcdc);
+          }
+          .expired-mob{
+            border: 1px solid var(--Semantics-Red-600, #A9A9A9);
+            background: var(--Semantics-Red-100, #D3D3D3);
           }
         }
 

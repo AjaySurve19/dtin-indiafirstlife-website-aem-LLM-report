@@ -9,10 +9,21 @@ export function callTokenizationCreateCaseApi(clientData, identifer) {
         if (this.readyState === 4) {
             var access_token = JSON.parse(this.responseText).access_token;
             return crmLeadCreation(access_token, clientData, identifer).then(function (resp) {
+                if (document.querySelector('.iflloader-section') != '' && document.querySelector('.iflloader-section') != null) {
+                    if(document.querySelector('.iflloader-section').style.display=="block")
+                    document.querySelector('.iflloader-section').style.display = "none";
 
+                }
                 var resp=resp.responseJson;
                 const askExpertPopup = document.querySelector('.askexpert-open');
-                askExpertPopup.removeAttribute("data-header-cta")
+                askExpertPopup.removeAttribute("data-header-cta");
+                document.querySelectorAll('.gender div').forEach(function(element,index){
+                    if (index == 0) {
+                      element.classList.add('selected');
+                    } else { 
+                      element.classList.remove('selected');
+                    }
+                  });
                 if(resp.hasOwnProperty("error")){
                     const thankYouPopup = document.querySelector('.popup-thankyou');
                     thankYouPopup.style.display = 'block';

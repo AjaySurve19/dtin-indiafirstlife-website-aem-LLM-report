@@ -154,7 +154,7 @@ function closeBookTimePopupEvent() {
             bookTimeSlotPopup.style.display = 'none';
             document.body.style.overflow = 'auto'; // Enable scrolling
             /* clear inputs Book a time Popup */
-            clearBookTimePopupValues();
+           // clearBookTimePopupValues();
             $('#air-datepicker-global-container').removeClass('z-index-max');
 
         });
