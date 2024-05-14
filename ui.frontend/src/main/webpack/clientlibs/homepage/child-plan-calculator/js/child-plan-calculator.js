@@ -79,7 +79,7 @@ chidPlanSections.forEach((section) => {
                                     } else {
                                         elememt = e.target;
                                     }
-                                    resetclose();
+                                    closeallpopup();
                                     if (elememt.hasAttribute("data-sucess-redirect")) {
                                         planCreatedAnalytics(e, res.Message.split(" ").pop(), elememt.getAttribute("data-sucess-redirect"));
                                         location.href = elememt.getAttribute("data-sucess-redirect");
@@ -207,7 +207,7 @@ chidPlanSections.forEach((section) => {
                             } else {
                                 elememt = e.target;
                             }
-                            resetclose();
+                            closeallpopup();
                             if (elememt.hasAttribute("data-sucess-redirect")) {
                                 location.href = elememt.getAttribute("data-sucess-redirect");
                             } else {
@@ -309,7 +309,7 @@ chidPlanSections.forEach((section) => {
                             } else {
                                 elememt = e.target;
                             }
-                            resetclose();
+                            closeallpopup();
                             if (elememt.hasAttribute("data-sucess-redirect")) {
                                 location.href = elememt.getAttribute("data-sucess-redirect");
                             } else {
@@ -396,7 +396,7 @@ chidPlanSections.forEach((section) => {
                     } else {
                         elememt = e.target;
                     }
-                    resetclose();
+                    closeallpopup();
                     if (elememt.hasAttribute("data-sucess-redirect")) {
                         planCreatedAnalytics(e, res.Message.split(" ").pop(), elememt.getAttribute("data-sucess-redirect"));
                         location.href = elememt.getAttribute("data-sucess-redirect");
@@ -1140,4 +1140,14 @@ function isOlderThan18(inputDate) {
 
     // Compare the input date with 18 years ago
     return inputDateObj <= eighteenYearsAgo;
+}
+
+function closeallpopup() {
+    const popup = document.querySelectorAll(".child-plan-calculator");
+    popup.forEach(function (elememt) {
+        if (elememt.style.display == "block") { 
+            elememt.style.display = "none"
+        }
+        document.querySelector('body').style.overflow = 'unset';
+     })
 }
