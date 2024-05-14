@@ -56,8 +56,8 @@ export function dropdownitems(response) {
   document.querySelectorAll(".ifl-fund-performance .input_wrapper-drop").forEach(function (drop) {
     let dropitem = drop.getAttribute("data-dropdown-key").trim();
     drop.querySelector(".dropdown_wrap .dropdown-content").addEventListener("click", function (event) {
-      const fieldName = event.target.closest('li').dataset.productname;
-      const componentName = 'fund performance';
+      var fieldName = event.target.closest('.input_wrapper').querySelector(".input_label").innerText.trim();
+      var componentName = 'fund performance';
       inputfieldInteraction(fieldName, componentName, '');
       if (fundetails == null) {
         fundsapiquery(event, dropitem);

@@ -533,7 +533,7 @@ export function viewAllBtn() {
       event.stopImmediatePropagation();
       event.stopPropagation();
       const ctaText = "view more";
-      const ctaTitle = "debut fund/hybrid funds/equity fund....";
+      const ctaTitle = event.target.closest('.funddetails-cards').querySelector(".title").innerText.trim();
       const applicationId = "";
       const productId = ""
       const componentName = "fund performance";
