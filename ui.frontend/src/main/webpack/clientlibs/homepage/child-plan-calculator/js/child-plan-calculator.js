@@ -137,7 +137,6 @@ chidPlanSections.forEach((section) => {
                         var nextadataid = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
                         if (nextadataid != null) {
                             if (nextadataid.style.display == "block") {
-                                nextadataid.style.display = "none";
                                 var nextSibling = popups[currentPopupIndex].parentElement.querySelector(".child-plan-step[data-id='" + relatedquestion + "']");
 
                                 while (nextSibling !== null) {
@@ -145,19 +144,26 @@ chidPlanSections.forEach((section) => {
                                         nextSibling.style.display = "block";
                                         currentPopupIndex++
                                         break;
-                                    }
-
+                                    } 
                                     // Move to the next sibling
                                     nextSibling = nextSibling.nextElementSibling;
                                 }
 
                             } else {
                                 nextadataid.style.display = "block";
+                                nextadataid.classList.add("closestrelated");
                             }
-
-                            popups[currentPopupIndex].style.display = "none";
-                            nextadataid.classList.add("closestrelated");
-                            popups[currentPopupIndex].classList.add("closestblock");
+                            
+                            if (popups[currentPopupIndex].style.display == "block") {
+                                popups[currentPopupIndex].style.display = "none";
+                            } else { 
+                                if (popups[currentPopupIndex + 1].style.display== "block") { 
+                                    popups[currentPopupIndex + 1].style.display = "none";
+                                }
+                            }
+                           
+                                popups[currentPopupIndex].classList.add("closestblock");
+                            
                             if (e.currentTarget != null) {
                                 if (e.currentTarget.hasAttribute(("data-sucess-redirect"))) {
                                     if (e.currentTarget.getAttribute("data-sucess-redirect") == null || e.currentTarget.getAttribute("data-sucess-redirect") == "null") {
@@ -172,7 +178,7 @@ chidPlanSections.forEach((section) => {
                                     if (e.target.getAttribute("data-sucess-redirect") == null || e.target.getAttribute("data-sucess-redirect") == "null") {
                                         e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                                     }
-                                }
+                                }   
                                 if (!e.target.hasAttribute(("data-sucess-redirect"))) {
                                     e.target.setAttribute("data-sucess-redirect", popups[currentPopupIndex].querySelector("input[type='radio']:checked").getAttribute("data-sectionredirection"));
                                 }
@@ -428,7 +434,23 @@ chidPlanSections.forEach((section) => {
                         popups[currentPopupIndex].parentElement.querySelector(".closestrelated").style.display = "none";
                         popups[currentPopupIndex].style.display = "block";
                         popups[currentPopupIndex].classList.remove("closestblock");
-
+                        popups[currentPopupIndex].parentElement.querySelectorAll(".closestrelated").forEach(function (blocks) { 
+                            if (blocks.hasAttribute("data-id")) {
+                                if (blocks.classList.contains("closestrelated")) {
+                                    blocks.classList.remove('closestrelated')
+                                }
+                            }
+                            if (blocks.classList.contains("closestblock")) { 
+                                blocks.classList.remove('closestblock')
+                            }
+                        })
+                        popups[currentPopupIndex].parentElement.querySelectorAll(".closestblock").forEach(function (blocks) { 
+                            if (blocks.hasAttribute("data-id")) {
+                                if (blocks.classList.contains("closestblock")) {
+                                    blocks.classList.remove('closestblock')
+                                }
+                            }
+                        })
                     } else {
                         popups[currentPopupIndex].parentElement.querySelector(".closestrelated").style.display = "block";
                         // popups[currentPopupIndex].style.display = "none";
