@@ -79,15 +79,17 @@ chidPlanSections.forEach((section) => {
                                     } else {
                                         elememt = e.target;
                                     }
-                                    closeallpopup();
+                                  
                                     if (elememt.hasAttribute("data-sucess-redirect")) {
                                         planCreatedAnalytics(e, res.Message.split(" ").pop(), elememt.getAttribute("data-sucess-redirect"));
+                                        closeallpopup();
                                         location.href = elememt.getAttribute("data-sucess-redirect");
                                     } else {
                                         elememt.parentElement.previousElementSibling.querySelectorAll(".tab-content .chosenBtn.active").forEach(function (inputEle) {
                                             let redirectionLink = inputEle.getAttribute("data-redirect");
                                             if (redirectionLink != "" && redirectionLink !== undefined) {
                                                 planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
+                                                closeallpopup();
                                                 location.href = redirectionLink;
                                             }
                                         })
@@ -207,7 +209,7 @@ chidPlanSections.forEach((section) => {
                             } else {
                                 elememt = e.target;
                             }
-                            closeallpopup();
+                          
                             if (elememt.hasAttribute("data-sucess-redirect")) {
                                 location.href = elememt.getAttribute("data-sucess-redirect");
                             } else {
@@ -396,15 +398,17 @@ chidPlanSections.forEach((section) => {
                     } else {
                         elememt = e.target;
                     }
-                    closeallpopup();
+                  
                     if (elememt.hasAttribute("data-sucess-redirect")) {
                         planCreatedAnalytics(e, res.Message.split(" ").pop(), elememt.getAttribute("data-sucess-redirect"));
+                        closeallpopup();
                         location.href = elememt.getAttribute("data-sucess-redirect");
                     } else {
                         elememt.parentElement.previousElementSibling.querySelectorAll(".tab-content .chosenBtn.active").forEach(function (inputEle) {
                             let redirectionLink = inputEle.getAttribute("data-redirect");
                             if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null) {
                                 planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
+                                closeallpopup();
                                 location.href = redirectionLink;
                             }
                         })
@@ -1143,11 +1147,66 @@ function isOlderThan18(inputDate) {
 }
 
 function closeallpopup() {
-    const popup = document.querySelectorAll(".child-plan-calculator");
+    let popup = document.querySelectorAll(".child-plan-calculator");
+    currentPopupIndex = 0;
     popup.forEach(function (elememt) {
         if (elememt.style.display == "block") { 
             elememt.style.display = "none"
-        }
+        } 
+        popup = elememt;
+        popup.querySelectorAll('.child-plan-step').forEach(function (step) {
+            step.style.display = 'none';
+        });
+        popup.style.display = "none";
+        document.querySelector('body').style.overflow = 'unset';
+        popup.querySelectorAll(".child-plan-form").forEach((forms) => {
+            forms.reset();
+            $(forms).find('input').next('.cross-icon').css('display', 'none');
+            $(forms).find('input').removeClass('error-active');
+            $(forms).find('.error-txt').removeClass('d-block').text('');
+            const inputField = document.querySelectorAll("#cal-inp-child");
+            if (inputField.length > 0) {
+                inputField.forEach(function (inputField) { 
+                    inputField.datePicker = datePicker;
+                    var datePicker = airDatePickerFn(inputField);
+                    datePicker.destroy();
+                })}
+            dobCalenderInitialization();
+
+            $('.child-plan-form-wrrp').find('.child-plan-form-wrapper input[type="radio"]').prop('checked', false);
+            $('.child-plan-form-wrrp').each(function () {
+                $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
+            })
+
+            $('.gender-tab').removeClass('active');
+            $('.gender-tab').each(function () {
+                if ($(this).attr('id') == 'maleCustomTab') {
+                    $(this).addClass('active');
+                }
+            })
+            
+            $('.tab-container').each(function (index, element) { 
+                element.querySelectorAll(".custom-tab").forEach(function (elememtcheck,position) {
+                    if (position == 0) {
+                        elememtcheck.classList.add("active")
+                    } else { 
+                        elememtcheck.classList.remove("active")
+                    }
+                 })
+            })
+        
+            $('.tab-container').each(function (index,element) {
+                element.querySelectorAll(".chosenBtn").forEach(function (elememtcheck,position) {
+                    if (position == 0) {
+                        elememtcheck.classList.add("active")
+                    } else { 
+                        elememtcheck.classList.remove("active")
+                    }
+                 })
+               
+            })
+
+        })
         document.querySelector('body').style.overflow = 'unset';
      })
 }
