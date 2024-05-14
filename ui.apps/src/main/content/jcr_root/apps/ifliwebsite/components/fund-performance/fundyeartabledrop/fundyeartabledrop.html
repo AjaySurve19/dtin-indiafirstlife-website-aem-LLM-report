@@ -52,6 +52,14 @@
         </div>
     </div>
 </div>
-<div class="tabel-end-disclaimer">
-    <p>${properties.disclaimerdiscrition @ context='html'}</p>
-</div>
+
+
+<sly data-sly-list.item="${resource.children}">
+    <sly data-sly-test="${item.name=='disclaimer_multi'}">
+        <sly data-sly-list.disclaimer="${item.children}">
+            <div data-bonus-type="${disclaimer.type}" class="tabel-end-disclaimer" style="display: none;">
+            <p >${disclaimer.disclaimerdiscrition @ context='html'}</p>
+        </div>
+        </sly>
+    </sly>
+</sly>
