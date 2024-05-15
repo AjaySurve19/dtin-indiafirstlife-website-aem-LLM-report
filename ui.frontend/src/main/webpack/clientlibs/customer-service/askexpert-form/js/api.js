@@ -14,6 +14,11 @@ export function callTokenizationCreateCaseApi(clientData, identifer) {
                     document.querySelector('.iflloader-section').style.display = "none";
 
                 }
+                $('.book-slot input').each(function () {
+                    if ($(this).hasClass('select')) {
+                        $(this).removeClass('select');
+                    }
+                })
                 var resp=resp.responseJson;
                 const askExpertPopup = document.querySelector('.askexpert-open');
                 askExpertPopup.removeAttribute("data-header-cta");
@@ -41,7 +46,8 @@ export function callTokenizationCreateCaseApi(clientData, identifer) {
                     askexpertform.style.display="none";
 
                     const askexpertpopup = document.querySelector('.askexpert-open');
-                    askexpertpopup.style.display="none";
+                    askexpertpopup.style.display = "none";
+                   
                 }
 
 
