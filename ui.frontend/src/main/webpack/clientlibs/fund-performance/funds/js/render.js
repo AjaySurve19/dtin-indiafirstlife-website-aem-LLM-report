@@ -56,7 +56,8 @@ export function renderdropdown(event, dropitem,response) {
             if (firstselected != event.target.closest(".input_wrapper-drop").previousElementSibling.querySelector(".input_label").innerHTML) {
                 const groupedData = groupBy(response, event.target.closest(".input_wrapper-drop").previousElementSibling.getAttribute("data-dropdown-key"));
                 selcteddata = groupBy(groupedData[firstselected], selectedtarget);
-                currentdrop = event.target.closest("a")
+                currentdrop = event.target.closest("a");
+                selcteddata = selcteddata;
                 if (currentdrop == null) {
                     currentdrop = event.target.querySelector("a").innerHTML
                     selcteddata = selcteddata[event.target.querySelector("a").innerHTML];
