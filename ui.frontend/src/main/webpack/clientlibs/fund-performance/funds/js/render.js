@@ -10,10 +10,11 @@ export function groupBy(array, key) {
         (result[obj[key]] = result[obj[key]] || []).push(obj);
 
         // Add all objects to the 'all' key
-        if (!result['All']) {
-            result['All'] = [];
+        let keyName = $('#allElement').text().trim();
+        if (!result[keyName]) {
+            result[keyName] = [];
         }
-        result['All'].push(obj);
+        result[keyName].push(obj);
 
         return result;
     }, {});
