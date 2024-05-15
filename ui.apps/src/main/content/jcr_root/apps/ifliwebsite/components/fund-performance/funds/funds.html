@@ -14,6 +14,7 @@
                                             <div class="dropdown_wrap">
                                                 <p class="selectedText">${dropdown.title}</p>
                                                 <ul class="dropdown-content dsp-none">
+                                                    <li data-droptype="cust_type" data-productname="all"><a>All</a></li>
                                                     <sly
                                                         data-sly-use.groupitems="${'com.ifli.website.core.models.GroupList' @ resourcePath=foldername,propertyname=dropdown.key,cflist=dataMap}">
                                                         <sly data-sly-list.keyName="${groupitems.getObjectList}">

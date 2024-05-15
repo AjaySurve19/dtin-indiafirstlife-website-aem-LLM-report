@@ -6,7 +6,15 @@ var fundetails = null;
 /**Group by function of object on bais of particular key */
 export function groupBy(array, key) {
     return array.reduce((result, obj) => {
+        // Group by the specified key
         (result[obj[key]] = result[obj[key]] || []).push(obj);
+
+        // Add all objects to the 'all' key
+        if (!result['All']) {
+            result['All'] = [];
+        }
+        result['All'].push(obj);
+
         return result;
     }, {});
 }
