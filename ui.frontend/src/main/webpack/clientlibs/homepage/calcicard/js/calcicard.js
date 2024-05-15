@@ -29,7 +29,7 @@ $('.calci-card-section .calci-card-section__wrapper .cmp-container').each(functi
                     {
                         breakpoint: 768,
                         settings: {
-                            slidesToShow: 1.55,
+                            slidesToShow: 1.65,
                             arrows: false,
                             dots:true,
                             slidesToScroll: 1
@@ -49,7 +49,7 @@ $('.calci-card-section .calci-card-section__wrapper .cmp-container').each(functi
                     {
                         breakpoint: 768,
                         settings: {
-                            slidesToShow: 1.55,
+                            slidesToShow: 1.65,
                             arrows: false,
                             slidesToScroll: 1,
                             dots: true
