@@ -1,0 +1,36 @@
+<div class="tenders-dropdown">
+    <sly data-sly-list.foldername="${properties.cfpath}">
+        <sly data-sly-use.content="${'com.ifli.website.core.models.CFListModel' @ resourcePath=foldername}">
+            <sly data-sly-set.dataMap="${content.data}">
+                <!--/*Dropdown */-->
+                <sly data-sly-list.item="${resource.children}">
+                    <sly data-sly-test="${item.name=='tabs'}">
+                        <sly data-sly-list.dropdown="${item.children}">
+                            <div class="input_wrapper" id="${dropdown.key}">
+                                <label for="searchInput" class="input_label">${dropdown.title}</label>
+                                <div class="funds-drp">
+                                    <div class="dropdown_container ${dropdown.dropdownActive ? 'disabled' : ''}">
+                                        <div class="dropdown_wrap">
+                                            <p class="selectedText">${dropdown.title}</p>
+                                            <ul class="dropdown-content dsp-none">
+                                                <sly
+                                                    data-sly-use.groupitems="${'com.ifli.website.core.models.GroupList' @ resourcePath=foldername,propertyname=dropdown.key,cflist=dataMap}">
+                                                    <sly data-sly-list.keyName="${groupitems.getObjectList}">
+                                                        <li data-droptype="${dropdown.key}"
+                                                            data-productname="${keyName}">${keyName}</li>
+                                                    </sly>
+                                                </sly>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </sly>
+                    </sly>
+                </sly>
+            </sly>
+        </sly>
+    </sly>
+</div>
+
+
