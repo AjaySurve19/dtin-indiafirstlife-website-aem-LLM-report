@@ -31,7 +31,7 @@ import java.util.*;
 public class CsvServiceImpl implements CsvService {
 	@Reference
 	ResourceHelper resourceHelper;
-	private static final String SLING_FOLDER = "sling:Folder";
+	private static final String SLING_FOLDER = JcrResourceConstants.NT_SLING_FOLDER;
 	private Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	String CF_MODEL;

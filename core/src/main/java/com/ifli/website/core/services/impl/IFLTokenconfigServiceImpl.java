@@ -119,7 +119,7 @@ public class IFLTokenconfigServiceImpl implements  IFLTokenconfigService{
 
 	@Override
 	public List<IFLTokenconfigService> getAllConfigs(){
-		return configsList;
+		return new ArrayList<>(configsList);
 	}
 
 	@SuppressWarnings("squid:S2159")

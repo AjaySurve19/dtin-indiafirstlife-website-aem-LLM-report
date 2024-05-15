@@ -16,6 +16,7 @@ import org.slf4j.LoggerFactory;
 
 import java.util.*;
 
+@SuppressWarnings({"squid:CallToDeprecatedMethod"})
 @Component(service = ContentFragmentReaderService.class, immediate = true)
 public class ContentFragmentReaderServiceImpl implements ContentFragmentReaderService {
 

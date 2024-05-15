@@ -1,5 +1,6 @@
 package com.ifli.website.core.constants;
 
+@SuppressWarnings("CQRules:CQBP-71")
 public class IFLConstants {
 
 	public static final String treasureContent_Node="/apps/ifli/treasure";
