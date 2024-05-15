@@ -44,6 +44,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 
+@SuppressWarnings("squid:S2221")
 @Component(service = NavUpdateService.class, immediate = true)
 public class NavUpdateImpl implements NavUpdateService {
 
@@ -264,11 +265,11 @@ public class NavUpdateImpl implements NavUpdateService {
 			logger.debug("Nav Details: "+ navresponseJsonString);
 			return navresponseJsonString;
 		} catch (UnsupportedEncodingException e) {
-			logger.debug("UnsupportedEncodingException"+e.getMessage());
+			logger.error("UnsupportedEncodingException"+e.getMessage());
 		} catch (ClientProtocolException e) {
-			logger.debug("ClientProtocolException"+e.getMessage());
+			logger.error("ClientProtocolException"+e.getMessage());
 		} catch (IOException e) {
-			logger.debug("IOException"+e.getMessage());
+			logger.error("IOException"+e.getMessage());
 		}
 		return "";
 	}

@@ -38,7 +38,6 @@ public class GetAllBlogDetailsModel {
 	private String[] tags;;
 
 	@Inject
-	@Optional
 	private List<String>  pagetags;
 
 	@Inject
