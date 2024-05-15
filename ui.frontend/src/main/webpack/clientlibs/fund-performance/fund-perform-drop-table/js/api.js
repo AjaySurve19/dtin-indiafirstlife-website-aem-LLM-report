@@ -160,4 +160,15 @@ function updateProductNameDropdown() {
     // Append the li element to the ul
     productList.append(li);
   });
+  document.querySelectorAll(".tabel-end-disclaimer").forEach(function (disclaimer) {
+    if (selectedTypeOfBonus == disclaimer.getAttribute("data-bonus-type")) {
+      if (disclaimer.style.display == "none") {
+        disclaimer.style.display = "block"
+      }
+    } else {
+      if (disclaimer.style.display == "block") {
+        disclaimer.style.display = "none"
+      }
+    }
+  })
 }
