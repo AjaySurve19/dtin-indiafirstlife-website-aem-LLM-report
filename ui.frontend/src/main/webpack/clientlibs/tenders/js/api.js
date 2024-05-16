@@ -10,9 +10,10 @@ let bonusData = []; // Variable to store the received bonus data
 let selectedValues = {}; // Initialize an object to track selected values for each dropdown
 
 export function yearsFn(selectedValues) {
+    let lang='_locale: "'+document.getElementsByTagName('html')[0].getAttribute('lang')+'"';
     var requestBody = {
         query: `{
-        tendersList{
+        tendersList(${lang}){
           items{
             year,
             tenderNo,
@@ -104,6 +105,58 @@ function updateProductNameDropdown() {
 
 function updateTable(bonuses) {
 
+    var langdata = {
+        en: {
+            tenderno: "Tender No :",
+                deptm: " Finance1",
+                tender_name:"Tender Name",
+                finalsdate: "Final Submission Date",
+                tender_pdf:"Tender PDF" 
+
+
+        },
+        hi: {
+            tenderno: "टेंडर नं:",
+            deptm: "वित्त",
+            tender_name:"विक्रेता",
+            finalsdate: "अंतिम प्रस्तुति तिथि",
+            tender_pdf:"निविदा फाइल" 
+
+
+
+
+
+        },
+        ma: {
+            tenderno: " निविदा क्र :",
+            deptm: "वित्त",
+            tender_name:"विक्रेता",
+            finalsdate: "अंतिम सबमिशन तारीख",
+            tender_pdf:"निविदा फाइल" 
+
+
+
+
+
+
+        },
+        gu: {
+            tenderno: " ટેન્ડર નં :",
+            deptm: "ફાઇનાન્સ",
+            tender_name:"વિક્રેતા",
+            finalsdate: "અંતિમ સબમિશન તારીખ",
+            tender_pdf:"ટેન્ડર ફાઇલ" 
+
+
+        }
+
+    }
+
+
+
+    var langAttribute = document.documentElement.getAttribute('lang');
+    let langData = langdata[langAttribute]
+
     // Get the table body element
     let tableBody = document.querySelector('.tender-info-section .cmp-contentfragmentlist');
     // Clear existing table rows
@@ -119,23 +172,23 @@ function updateTable(bonuses) {
             <h3 class="cmp-contentfragment__title"></h3>
             <dl class="cmp-contentfragment__elements">
               <div class="cmp-contentfragment__element cmp-contentfragment__element--tenderNo" data-cmp-contentfragment-element-type="string">
-                <dt class="cmp-contentfragment__element-title">Tender No :</dt>
+                <dt class="cmp-contentfragment__element-title">${langData.tenderno}</dt>
                 <dd class="cmp-contentfragment__element-value">${tenderData.tenderNo}</dd>
               </div>
               <div class="cmp-contentfragment__element cmp-contentfragment__element--dept" data-cmp-contentfragment-element-type="string">
-                <dt class="cmp-contentfragment__element-title">Dept :</dt>
+                <dt class="cmp-contentfragment__element-title">${langData.deptm}</dt>
                 <dd class="cmp-contentfragment__element-value">${tenderData.dept}</dd>
               </div>
               <div class="cmp-contentfragment__element cmp-contentfragment__element--rfqForWebsiteAnalytics" data-cmp-contentfragment-element-type="string">
-                <dt class="cmp-contentfragment__element-title">Tender Name</dt>
+                <dt class="cmp-contentfragment__element-title">${langData.tender_name}</dt>
                 <dd class="cmp-contentfragment__element-value">${tenderData.rfqForWebsiteAnalytics}</dd>
               </div>
               <div class="cmp-contentfragment__element cmp-contentfragment__element--finalSubmissionDate" data-cmp-contentfragment-element-type="calendar">
-                <dt class="cmp-contentfragment__element-title">Final Submission Date :</dt>
+                <dt class="cmp-contentfragment__element-title">${langData.finalsdate}</dt>
                 <dd class="cmp-contentfragment__element-value">${tenderData.finalSubmissionDate}</dd>
               </div>
               <div class="cmp-contentfragment__element cmp-contentfragment__element--tenderPdf" data-cmp-contentfragment-element-type="string">
-                <dt class="cmp-contentfragment__element-title">Tender PDF</dt>
+                <dt class="cmp-contentfragment__element-title">${langData.tender_pdf}</dt>
                 <dd class="cmp-contentfragment__element-value">${tenderData.tenderPdf.html}</dd>
               </div>
             </dl>
