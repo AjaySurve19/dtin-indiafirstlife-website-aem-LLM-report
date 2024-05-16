@@ -300,7 +300,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 						}
 
 						if (Objects.nonNull(pagetags) && !pagetags.isEmpty() && pagetags.size() != 0) {
-
+							@SuppressWarnings("squid:S2384")
 							List<String> pageListTags = pagetags;
 
 							if (blogDetail.containsKey("textTag")) {
@@ -326,7 +326,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 
 
 							if (Objects.nonNull(tagstype) && !tagstype.isEmpty() && tagstype.size() > 0 && !tagstype.get(0).isEmpty()) {
-
+								@SuppressWarnings("squid:S2384")
 								List<String> pageListTags = tagstype;
 								logger.info("Page Tags");
 								if (blogDetail.containsKey("textTag")) {

@@ -3,6 +3,7 @@ package com.ifli.website.core.servlets;
 import com.day.cq.commons.jcr.JcrConstants;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.ifli.website.core.constants.IFLConstants;
 import com.ifli.website.core.services.ResourceHelper;
 import org.apache.jackrabbit.commons.JcrUtils;
@@ -12,8 +13,7 @@ import org.apache.sling.api.resource.LoginException;
 import org.apache.sling.api.resource.ResourceResolver;
 import org.apache.sling.api.servlets.HttpConstants;
 import org.apache.sling.api.servlets.SlingAllMethodsServlet;
-import org.apache.sling.commons.json.JSONException;
-import org.apache.sling.commons.json.JSONObject;
+import com.google.gson.JsonObject;
 import org.osgi.framework.Constants;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
@@ -54,9 +54,11 @@ public class PageViewCountApi extends SlingAllMethodsServlet {
 				}
 
 				Node countroot=resourceResolver.getResource("/content/ifliwebsite/in/counts").adaptTo(Node.class);
-				JSONObject jsonObject = new JSONObject(requestBody.toString());
-
-				String path=jsonObject.getString("path").toString();
+				JsonObject jsonObject = new JsonObject();
+				if (jsonObject!=null){
+					jsonObject= JsonParser.parseString(requestBody.toString()).getAsJsonObject();
+				}
+				String path=jsonObject.get("path").toString();
 				String page_title = path.substring(path.lastIndexOf("/")).replaceAll("/", "");
 				if (page_title.equals("")) {
 					String[] pageTitles = path.split("/");
@@ -89,7 +91,7 @@ public class PageViewCountApi extends SlingAllMethodsServlet {
 				response.getWriter().println(e.getMessage());
 			} catch (RepositoryException e) {
 				response.getWriter().println(e.getMessage());
-			} catch (JSONException e) {
+			} catch (Exception e) {
 				response.getWriter().println(e.getMessage());
 			} finally {
 				if(resourceResolver != null && resourceResolver.isLive()) {
