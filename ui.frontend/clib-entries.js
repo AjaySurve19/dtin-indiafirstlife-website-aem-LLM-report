@@ -102,7 +102,8 @@ const commonComponents = {
   quickpayoption: SOURCE_ROOT + '/clientlibs/quickpay-option/main.ts',
   commonCoi : SOURCE_ROOT+'/clientlibs/customer-services/commoncoi/main.ts',
   fundperformanceDrop : SOURCE_ROOT + '/clientlibs/fund-performance/fund-perform-drop-table/main.ts',
-  chatpoopupcore : SOURCE_ROOT + '/clientlibs/homepage/chat-popop-core/main.ts'
+  chatpoopupcore : SOURCE_ROOT + '/clientlibs/homepage/chat-popop-core/main.ts',
+  tenders: SOURCE_ROOT + '/clientlibs/tenders/main.ts'
 }
 
 const learnOverviewComponents = {
