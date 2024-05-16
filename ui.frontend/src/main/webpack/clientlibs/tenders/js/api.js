@@ -111,8 +111,9 @@ function updateTable(bonuses) {
     $('.closed-tenders .contentfragmentlist').removeClass('dsp-none');
     $('.closed-tenders .cmp-contentfragmentlist').html('');
     tableBody.innerHTML = '';
-
+    bonuses.sort((a, b) => new Date(b.finalSubmissionDate) - new Date(a.finalSubmissionDate));
     bonuses.forEach(function (tenderData) {
+        console.log(bonuses)
         let tenderHTML = `
           <article class="cmp-contentfragment cmp-contentfragment--tender-2" data-cmp-contentfragment-model="ifliwebsite/models/tenders">
             <h3 class="cmp-contentfragment__title"></h3>
