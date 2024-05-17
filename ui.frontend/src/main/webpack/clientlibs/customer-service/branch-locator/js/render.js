@@ -83,9 +83,9 @@ export function rendercards(resp) {
         cardshtml += '<div class="img-phone">';
         cardshtml += '<span><img src="/content/dam/ifliwebsite/icons/call-us-icons.svg" alt="call-img"></span>';
         cardshtml += '<span><p>' + (branchdata[j].hasOwnProperty('primary_contact_no') ? branchdata[j].primary_contact_no : '') + '</p></span>';
-        cardshtml += '</div>';
         cardshtml += '<div class="sms-img">';
         cardshtml += '<img src="/content/dam/ifliwebsite/icons/mesgicon.svg" alt="">';
+        cardshtml += '</div>';
         cardshtml += '</div>';
         cardshtml += '<div class="btn" data-lat="' +
             (branchdata[j].hasOwnProperty('lat') ? branchdata[j].lat : '') + '" ' +

@@ -462,7 +462,7 @@
                         .img-phone {
                             display: flex;
                             align-items: center;
-                            gap: 8px;
+                            gap: 12px;
                             cursor: pointer;
 
                             span:nth-child(1) {
@@ -483,13 +483,14 @@
                                     text-decoration-line: underline;
                                 }
                             }
-                        }
 
-                        .sms-img {
-                            img {
-
-                                height: 32px;
-                                width: 32px;
+                            .sms-img {
+                                margin-left: 12px;
+                                img {
+    
+                                    height: 32px;
+                                    width: 32px;
+                                }
                             }
                         }
 
