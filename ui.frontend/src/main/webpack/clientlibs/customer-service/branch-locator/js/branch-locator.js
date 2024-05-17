@@ -1,6 +1,7 @@
-import { branchapi } from "./api"
+import { branchapi, callTokenizationApiIFLI } from "./api";
 import { filterCard } from "./render";
 import { branchLocatorAnalyticsDropdown, branchLocatorAnalytics } from "./analytics";
+import { isFormValid } from "../../../navigationifl/header/js/validation";
 /**Overflow to the cards Section */
 export function toggleOverflow() {
   //---1 for scroll on desktop
@@ -18,24 +19,6 @@ export function toggleOverflow() {
   }
 }
 
-// Slick for cards data
-// export function initSlick() {
-//   if ($(window).width() <= 767) {
-//     $('.branchlocator-card').slick({
-//       slidesToShow: 1.1,
-//       slidesToScroll: 1,
-//       autoplay: true,
-//       dots: true,
-//       autoplaySpeed: 50000,
-//       // Your other settings
-//     });
-//   } else {
-//     // Destroy the Slick instance if it exists and the window width is larger
-//     if ($('.slider').hasClass('slick-initialized')) {
-//       $('.slider').slick('unslick');
-//     }
-//   }
-// }
 
 /**API Call to fetch branch data from api */
 document.addEventListener("DOMContentLoaded", function () {
@@ -246,4 +229,136 @@ export function initSlick() {
     }
   }
 }
+// sms popup after click the sms image inside the bl cards 
+export function initializeSMSPopup() {
+  var smsicons = document.querySelectorAll('.branch-locator .branchlocatorcard-map .branchlocator-card .card .inside-card .phone-btn .sms-img');
+  var smspopupop = document.querySelector('.branch-locator .bl-sms-popup');
+
+  smsicons.forEach(function (smsicon) {
+    smsicon.addEventListener('click', function () {
+      smspopupop.style.display = "block";
+      smspopupop.style.display = "flex";
+    });
+  });
+
+  var crossiconclosepopup = document.querySelector('.branch-locator .bl-sms-popup .bl-sms .desktop-close-wrapper .smsdesk-close-btn');
+  crossiconclosepopup.addEventListener('click', function () {
+    smspopupop.style.display = "none";
+  });
+  document.querySelector('.branch-locator .bl-sms-popup .bl-sms .mob-close-wrapper').addEventListener('click', function () {
+    smspopupop.style.display = "none";
+  });
+  window.addEventListener('click', function (event) {
+    if (event.target === smspopupop) {
+      smspopupop.style.display = "none";
+    }
+  });
+}
+
+
+
+// cross icon show after putting the value in the input filed
+export function smscrossIconFunctionalityEvents() {
+  var crossIcons = $('.sms-formsection .smsname-wrapper .right-icon-place');
+  var inputFields = $('.sms-formsection .smsname-wrapper input');
+  crossIcons.on('click', function (event) {
+    var inputWrapper = $(event.target).closest('.smsname-wrapper');
+    inputWrapper.find('input').val('');
+    inputWrapper.find('input').removeClass('error-active');
+    inputWrapper.find('.error-txt').text('');
+    $(this).hide();
+  });
+
+  inputFields.on('input', function (event) {
+    var crossIcon = $(event.target).closest('.smsname-wrapper').find('.right-icon-place');
+    if (crossIcon.length) {
+      if ($(event.target).val().trim() !== '') {
+        crossIcon.show();
+      } else {
+        crossIcon.hide();
+      }
+    }
+  });
+}
+
+// gender select function 
+export function smsgenderSelectionEvent() {
+  const genderDivs = document.querySelectorAll('.smsgender div');
+  genderDivs.forEach(div => {
+    div.addEventListener('click', function () {
+      // Remove the 'selected' class from all elements
+      genderDivs.forEach(div => {
+        div.classList.remove('selected');
+      });
+
+      // Add the 'selected' class to the clicked element's parent div
+      this.classList.add('selected');
+
+      // Retrieve the selected gender
+      const selectedGender = this.textContent.trim().toLowerCase();
+      console.log('Selected gender:', selectedGender);
+      // Add your logic here, like updating a form field or performing other actions
+    });
+  });
+}
+
+// reset sms popup form
+export function smsresetForm() {
+  const myform = document.querySelector('.branch-locator .bl-sms-popup .sms-formsection');
+  const firstGenderOption = document.querySelector('.sms-formsection .gender-smsopt .smsgender div:first-child');
+  const selectedGenderOption = document.querySelector('sms-formsection .gender-smsopt .selected');
+  if (myform != null)  {
+    // Reset the input fields
+    myform.querySelectorAll('input').forEach(input => input.value = '');
+
+    // Reset gender selection
+    if (!selectedGenderOption || selectedGenderOption !== firstGenderOption) {
+      if (selectedGenderOption) {
+        selectedGenderOption.classList.remove('selected');
+      }
+      firstGenderOption.classList.add('selected');
+    }
+
+    // Reset cross icons
+    myform.querySelectorAll('.right-icon-place').forEach(icon => {
+      icon.style.display = 'none';
+    });
+  }
+
+}
+
+// for validation after click the book btn show the error 
+export function smsbookSlotButtonClickEvent() {
+  const smsbookSlotBtn = document.querySelector('.sms-btn');
+
+  if (smsbookSlotBtn) {
+    smsbookSlotBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var form = $(event.target).closest('.sms-formsection');
+      var formValidation = isFormValid(form);
+      if (formValidation) {
+        if (document.querySelector('.iflloader-section') != '' && document.querySelector('.iflloader-section') != null) {
+          document.querySelector('.iflloader-section').style.display = "block";
+
+        }
+        var namevalue = document.querySelector(".bl-sms-popup #nameinput").value;
+        var nameParts = namevalue.split(' ');
+        var userrequest = {
+          "firstName": nameParts[0],
+          "lastName": nameParts[1],
+          "mobilevalue": document.querySelector(".bl-sms-popup #mobileinput").value,
+          "gendervalue": document.querySelector('.bl-sms-popup .gender-smsopt .smsgender .selected p').textContent
+        }
+
+        callTokenizationApiIFLI(userrequest);
+        
+      }
+
+    });
+  }
+}
+
+
+
+
 
