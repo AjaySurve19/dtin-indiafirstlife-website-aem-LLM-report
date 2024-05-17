@@ -1,5 +1,5 @@
 /**Render Dropdown */
-import { dropdownclick, toggleOverflow, initSlick } from "./branch-locator";
+import { dropdownclick, toggleOverflow, initSlick,initializeSMSPopup,smscrossIconFunctionalityEvents,smsgenderSelectionEvent,smsbookSlotButtonClickEvent} from "./branch-locator";
 import { branchLocatorCardAnalytics } from "./analytics";
 import { initMap, markerclick } from "./map-init";
 var citiesByState = {};
@@ -84,6 +84,9 @@ export function rendercards(resp) {
         cardshtml += '<span><img src="/content/dam/ifliwebsite/icons/call-us-icons.svg" alt="call-img"></span>';
         cardshtml += '<span><p>' + (branchdata[j].hasOwnProperty('primary_contact_no') ? branchdata[j].primary_contact_no : '') + '</p></span>';
         cardshtml += '</div>';
+        cardshtml += '<div class="sms-img">';
+        cardshtml += '<img src="/content/dam/ifliwebsite/icons/mesgicon.svg" alt="">';
+        cardshtml += '</div>';
         cardshtml += '<div class="btn" data-lat="' +
             (branchdata[j].hasOwnProperty('lat') ? branchdata[j].lat : '') + '" ' +
             'data-long="' + (branchdata[j].hasOwnProperty('lng') ? branchdata[j].lng : '') + '">';
@@ -95,6 +98,10 @@ export function rendercards(resp) {
     }
 
     document.querySelector(".branchlocatorcard-map .branchlocator-card").innerHTML = cardshtml;
+    initializeSMSPopup();
+    smscrossIconFunctionalityEvents();
+    smsgenderSelectionEvent();
+    smsbookSlotButtonClickEvent();
     // Add event listeners to buttons
     document.querySelectorAll('.branchlocator-card .card .btn').forEach(function (button) {
         button.addEventListener('click', function (element) {
@@ -230,3 +237,4 @@ export function filterCard(state, city) {
     rendercards(map);
     initMap(map)
 }
+
