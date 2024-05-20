@@ -189,6 +189,7 @@ const cliArray = [
   {name: 'tenders', module:'tenders'},
   {name: 'giftplanfooter', module:'giftcampaign'},
   {name: 'giftplanfaq', module:'giftcampaign'},
+  {name: 'Investmentstrategies', module:'giftcampaign'},
 
 
 
