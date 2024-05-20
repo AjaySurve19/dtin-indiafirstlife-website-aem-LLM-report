@@ -118,9 +118,13 @@ $("#trackButton").click(function (event) {
 $(".track_claimback").click(function (event) {
     var currenturl = window.location.href
     currenturl = currenturl.split("/");
-    window.location.href = window.location.href.replace("/" + currenturl[currenturl.length - 1], ".html");
-    sessionStorage.sremoveItem("trackclaim");
-    sessionStorage.sremoveItem("trackdetails");
+    if (window.location.href.includes("wcmmode=disabled")) {
+        window.location.href = window.location.href.replace("/" + currenturl[currenturl.length - 1], ".html");
+    } else { 
+        window.location.href = window.location.href.replace("/" + currenturl[currenturl.length - 1], "");
+    }
+    sessionStorage.removeItem("trackclaim");
+    sessionStorage.removeItem("trackdetails");
 })
 
 function tracktype(type) {

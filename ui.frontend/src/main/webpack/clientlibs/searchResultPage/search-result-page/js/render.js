@@ -1,3 +1,4 @@
+import { replaceDomain } from "../../../common/common-style/js/analytics";
 import { tabclicks } from "./search-result";
 var cardscount = parseInt(document.getElementById("searchpagecount").value);
 function renderContent(data, $container, generateHTMLFunction, visibleItemCount) {
@@ -62,7 +63,7 @@ function generateResultHTML(data) {
     let viewcount = data.hasOwnProperty("viewcount") && data.viewcount != '' ?  '• '+data.viewcount+' Views' : '';
 
 
-    var blogHTML = '<a href="' + redirection + '" class="blogs_section-blog_wrapper">'
+    var blogHTML = '<a href="' +replaceDomain(redirection) + '" class="blogs_section-blog_wrapper">'
     if (featureImage != '') {
         blogHTML += '            <img src="' + featureImage + '" alt="banner">'
     }
@@ -157,6 +158,20 @@ function generateProductsHTML(data) {
 
     // Set the product detail page URL as the href of the "Learn more" button
     $productsHTML.find('.plan_buttons-calculate').append(productDetailPageUrl);
+    var htmlString = productBuyNowUrlAndCtaText;
+    var pattern = /href="([^"]*)"/;
+    var matchhref = htmlString.match(pattern);
+    if (matchhref) {
+        var currentHref = matchhref[1];
+        
+        // Define the new href value
+        var newHref = replaceDomain(currentHref);
+        
+        // Replace the old href value with the new one
+        var newHtmlString = htmlString.replace(pattern, 'href="' + newHref + '"');
+        
+        productBuyNowUrlAndCtaText=newHtmlString; 
+    }
     $productsHTML.find('.plan_buttons-learn').append(productBuyNowUrlAndCtaText);
 
     // Return the outer HTML of the modified jQuery object
@@ -214,7 +229,7 @@ function generateOthersHTML(data) {
         desc = '';
     }
     var documentHTML = '<div class="others_section-result_div">' +
-        '<a  href="' + documentURL + '" target="_blank">' +
+        '<a  href="' + replaceDomain(documentURL)+ '" target="_blank">' +
         '        <h3>' + documentTitle + '</h3>' +
         '        <p>' + desc + '</p>' +
         '        <div class="result_div-know_more" >Know More</div>' +
