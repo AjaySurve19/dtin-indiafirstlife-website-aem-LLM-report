@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Append the state and city to the URL
     appendStateAndCity(stateVal, cityVal, url);
   });
-
+  smsbookSlotButtonClickEvent();
 })
 
 function appendStateAndCity(stateVal, cityVal, url) {
@@ -244,13 +244,16 @@ export function initializeSMSPopup() {
   var crossiconclosepopup = document.querySelector('.branch-locator .bl-sms-popup .bl-sms .desktop-close-wrapper .smsdesk-close-btn');
   crossiconclosepopup.addEventListener('click', function () {
     smspopupop.style.display = "none";
+    smsresetForm();
   });
   document.querySelector('.branch-locator .bl-sms-popup .bl-sms .mob-close-wrapper').addEventListener('click', function () {
     smspopupop.style.display = "none";
+    smsresetForm();
   });
   window.addEventListener('click', function (event) {
     if (event.target === smspopupop) {
       smspopupop.style.display = "none";
+      smsresetForm();
     }
   });
 }
@@ -306,13 +309,13 @@ export function smsgenderSelectionEvent() {
 export function smsresetForm() {
   const myform = document.querySelector('.branch-locator .bl-sms-popup .sms-formsection');
   const firstGenderOption = document.querySelector('.sms-formsection .gender-smsopt .smsgender div:first-child');
-  const selectedGenderOption = document.querySelector('sms-formsection .gender-smsopt .selected');
+  const selectedGenderOption = document.querySelector('.sms-formsection .gender-smsopt .selected');
   if (myform != null)  {
     // Reset the input fields
     myform.querySelectorAll('input').forEach(input => input.value = '');
 
     // Reset gender selection
-    if (!selectedGenderOption || selectedGenderOption !== firstGenderOption) {
+    if (selectedGenderOption!=null) {
       if (selectedGenderOption) {
         selectedGenderOption.classList.remove('selected');
       }
