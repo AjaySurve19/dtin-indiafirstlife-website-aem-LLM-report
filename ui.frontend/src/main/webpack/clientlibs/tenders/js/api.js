@@ -59,15 +59,23 @@ document.addEventListener('click', function (event) {
             selectedValues['showTendersrpfsFor'] = '';
         }
         var tabs = document.querySelectorAll('.cmp-tabs__tab');
-
+        let tabpanel = document.querySelectorAll(".cmp-tabs__tabpanel");
         tabs.forEach(function (tab) {
             tab.classList.remove('cmp-tabs__tab--active');
         });
+        document.querySelectorAll(".cmp-tabs__tabpanel").forEach(function (tabpanel) {
+            tabpanel.classList.remove('cmp-tabs__tabpanel--active');
+        });
         if (tabs.length > 0) {
             tabs[0].classList.add('cmp-tabs__tab--active');
+            tabpanel[0].classList.add('cmp-tabs__tabpanel--active');
         }
 
-        yearsFn(selectedValues);
+        if (bonusData.length == 0) {
+            yearsFn(selectedValues);
+        } else { 
+            updateProductNameDropdown();
+        }
         renderTable(bonusData); // Call renderTable here
     }
 });
@@ -226,12 +234,12 @@ function updateTable(bonuses) {
 function renderTable(bonus) {
     // Filter the data based on the selected values from each dropdown
     let filteredData = bonus.filter(item => {
-        if (selectedValues['year'] != '' && selectedValues['showTendersrpfsFor'] == '') {
+        if (selectedValues['year'] != '' && (selectedValues['showTendersrpfsFor']==undefined || selectedValues['showTendersrpfsFor']=='')) {
             return (item.year === selectedValues['year']);
-        } else if (selectedValues['year'] == '' && selectedValues['showTendersrpfsFor'] != '') {
-            return (item.showTendersrpfsFor === selectedValues['showTendersrpfsFor']);
-        } else if (item.year != '' && item.dept != '') {
-            return (item.year === selectedValues['year'] && item.dept === selectedValues['showTendersrpfsFor'])
+        } else if (selectedValues['year'] == undefined  && selectedValues['showTendersrpfsFor'] != '') {
+            return (item.dept.toLowerCase() === selectedValues['showTendersrpfsFor'].toLowerCase());
+        } else if ((selectedValues['year'] != ''  && selectedValues['year'] != undefined) && (selectedValues['showTendersrpfsFor'] != '' && selectedValues['showTendersrpfsFor']!=undefined)) {
+            return (item.year.toLowerCase() === selectedValues['year'].toLowerCase() && item.dept.toLowerCase() === selectedValues['showTendersrpfsFor'].toLowerCase())
         }
 
     })
@@ -269,7 +277,19 @@ function renderTable(bonus) {
     } else {
         // Hide the tender info section if no data is available
         $('.tender-info-section .contentfragmentlist').addClass('dsp-none');
-
+        if (document.querySelector('.tender-info-section .contentfragmentlist .cmp-contentfragmentlist').innerHTML == '') {
+            $('.tender-info-section .contentfragmentlist').addClass('dsp-none');
+            document.querySelector('.tender-info-section .active-tender-span').style.display = 'block';
+        } else {
+            document.querySelector('.tender-info-section .active-tender-span').style.display = 'none';
+        }
+        if (document.querySelector('.closed-tenders .contentfragmentlist .cmp-contentfragmentlist').innerHTML == '') {
+            $('.closed-tenders .contentfragmentlist').addClass('dsp-none');
+            document.querySelector('.closed-tenders .closed-tender-span').style.display = 'block';
+    
+        } else {
+            document.querySelector('.closed-tenders .closed-tender-span').style.display = 'none';
+        }
 
     }
 }
