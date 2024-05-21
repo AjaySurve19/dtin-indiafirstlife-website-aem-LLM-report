@@ -27,8 +27,8 @@
                 padding: 22px 0px 26px 0px;
 
                 @include mobile {
-                    // padding: 18px 28px 18px 15px;
-                    line-height: normal;
+                    padding: 59px 0px 19px 0px;
+                    line-height: 11px;
                 }
 
             }
@@ -50,6 +50,7 @@
 
                 @include mobile {
                     line-height: normal;
+                    padding: 18px 15px;
                 }
 
                 // p {

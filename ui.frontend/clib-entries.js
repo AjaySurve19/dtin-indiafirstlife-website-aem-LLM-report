@@ -107,6 +107,7 @@ const commonComponents = {
   giftplanfooter: SOURCE_ROOT + '/clientlibs/gift-campaign/gift-plan-footer/main.ts',
   giftplanfaq: SOURCE_ROOT + '/clientlibs/gift-campaign/giftplan-faq/main.ts',
   Investmentstrategies: SOURCE_ROOT + '/clientlibs/gift-campaign/Investment-strategies/main.ts',
+  globalequityfund: SOURCE_ROOT + '/clientlibs/gift-campaign/global-equity-fund/main.ts',
 
 }
 
