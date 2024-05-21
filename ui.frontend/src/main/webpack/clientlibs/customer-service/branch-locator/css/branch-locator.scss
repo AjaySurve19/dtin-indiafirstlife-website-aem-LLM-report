@@ -458,6 +458,10 @@
                         display: flex;
                         justify-content: space-between;
                         width: 100%;
+                        align-items: center;
+                        @include mobile {
+                            gap: 21px;
+                        }
 
                         .img-phone {
                             display: flex;
@@ -467,8 +471,8 @@
 
                             span:nth-child(1) {
                                 img {
-                                    width: 28px;
-                                    height: 28px;
+                                    width: 32px;
+                                    height: 32px;
                                 }
                             }
 

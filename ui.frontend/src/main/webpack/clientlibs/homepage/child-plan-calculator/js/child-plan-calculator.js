@@ -1169,12 +1169,16 @@ function closeallpopup() {
             $(forms).find('.error-txt').removeClass('d-block').text('');
             const inputField = document.querySelectorAll("#cal-inp-child");
             if (inputField.length > 0) {
-                inputField.forEach(function (inputField) { 
-                    inputField.datePicker = datePicker;
-                    var datePicker = airDatePickerFn(inputField);
-                    datePicker.destroy();
-                })}
+                inputField.forEach(function (inputField) {
+                    if (inputField.datePicker) {
+                        inputField.datePicker.destroy(); // Destroy existing date picker instance
+                    }
+                    var datePicker = airDatePickerFn(inputField); // Initialize new date picker
+                    inputField.datePicker = datePicker; // Store reference to the new date picker instance
+                });
+            }
             dobCalenderInitialization();
+            
 
             $('.child-plan-form-wrrp').find('.child-plan-form-wrapper input[type="radio"]').prop('checked', false);
             $('.child-plan-form-wrrp').each(function () {

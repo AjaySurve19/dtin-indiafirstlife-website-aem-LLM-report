@@ -104,7 +104,10 @@ const commonComponents = {
   fundperformanceDrop : SOURCE_ROOT + '/clientlibs/fund-performance/fund-perform-drop-table/main.ts',
   chatpoopupcore : SOURCE_ROOT + '/clientlibs/homepage/chat-popop-core/main.ts',
   tenders: SOURCE_ROOT + '/clientlibs/tenders/main.ts',
-  // giftcampaign: SOURCE_ROOT + '/clientlibs/gift-campaign/main.ts',
+  giftplanfooter: SOURCE_ROOT + '/clientlibs/gift-campaign/gift-plan-footer/main.ts',
+  giftplanfaq: SOURCE_ROOT + '/clientlibs/gift-campaign/giftplan-faq/main.ts',
+  Investmentstrategies: SOURCE_ROOT + '/clientlibs/gift-campaign/Investment-strategies/main.ts',
+
 }
 
 const learnOverviewComponents = {
