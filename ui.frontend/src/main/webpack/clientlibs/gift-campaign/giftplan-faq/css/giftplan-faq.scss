@@ -176,31 +176,27 @@
                 color: #FFF;
                 font-family: $gotham-pro;
                 font-size: rem(28px);
-                font-style: normal;
                 font-weight: map-get($font-weights, bold);
                 line-height: normal;
                 padding: 9px 24px 10px 24px;
                 text-transform: capitalize;
 
                 @include mobile {
-                    font-size: 20.093px;
-                    font-weight: 700;
-                    line-height: 30.026px;
+                    font-size: rem(20px);
+                    line-height: 30px;
                 }
 
                 .cmp-button__text {
                     color: #FFF;
                     font-family: $gotham-pro;
                     font-size: rem(28px);
-                    font-style: normal;
                     font-weight: map-get($font-weights, bold);
                     line-height: normal;
                     text-transform: capitalize;
                     padding: 9px 24px 10px 24px;
 
                     @include mobile {
-                        font-size: 20.093px;
-                        font-weight: 700;
+                        font-size: rem(20px);
                         line-height: 30.026px;
                     }
                 }
