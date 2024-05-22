@@ -1,6 +1,7 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { callGetApplicationApi, callTokenizationGetEmailMobileApi, callGetEmailMobileApi, callTokenizationApplicationApi } from "./api";
 import { getApplicationResp } from "./biz";
+import { trackapplicationProceed } from "../../../analytics/js/data-layer";
 
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -263,8 +264,10 @@ document.addEventListener('DOMContentLoaded', function () {
             // Remove background color and font color from all tabs
             document.querySelectorAll('.wrapper').forEach(function (wrapper) {
                 wrapper.classList.add('dsp-none');
+                wrapper.classList.remove('active');
             });
             document.getElementById(this.getAttribute('data-tab')).classList.remove('dsp-none');
+            document.getElementById(this.getAttribute('data-tab')).classList.add('active');
 
             document.querySelectorAll(".appno-input , .date-ip").forEach(function (input) {
                 input.classList.remove('error-active');
@@ -284,11 +287,13 @@ document.addEventListener('DOMContentLoaded', function () {
             trackTabs.forEach(function (tab) {
                 tab.style.backgroundColor = '#ffffff'; // Reset background color
                 tab.style.color = '#221F20'; // Reset font color
+                tab.classList.remove("active");
             });
 
             // Set background color and font color for the clicked tab
             event.target.style.backgroundColor = '#E4F5FC';
             event.target.style.color = '#19417A';
+            event.target.classList.add("active");
         });
     });
 });
@@ -302,7 +307,22 @@ $(".log-in-btn").click(function (event) {
     var form = $(this).parent();
     var formvaldation = isFormValid(form);
     if (formvaldation) {
-        console.log("logged IN")
+        console.log("logged IN");
+        console.log(event);
+        var applicationId='';
+        var mobileNo ='';
+        var emailId = '';
+        var activeTab = event.target.closest(".tracktab-section").querySelector(".tracktab.active");
+        if(activeTab.dataset.tab == 'tab1'){
+            applicationId = document.querySelector(`.tracktab-section #${activeTab.dataset.tab}.active .appNo-wrap .appno-input`).value;
+        }
+        if(activeTab.dataset.tab == 'tab2'){
+            emailId = document.querySelector(`.tracktab-section #${activeTab.dataset.tab}.active .appNo-wrap .appno-input`).value;
+        }
+        if(activeTab.dataset.tab == 'tab3'){
+            mobileNo = document.querySelector(`.tracktab-section #${activeTab.dataset.tab}.active .appNo-wrap .appno-input`).value;
+        }
+        trackapplicationProceed(event.target.innerHTML.trim(),activeTab.innerText.trim(),applicationId,mobileNo,emailId,'track application form section','');
 
         if ($('[data-tab="ApplicationTab"]:visible').length > 0) {
 

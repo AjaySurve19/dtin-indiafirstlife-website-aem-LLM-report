@@ -1,6 +1,7 @@
 import { callGetSearchResultApi } from "./api";
 import { renderSearchResult } from "./render";
 import { getProductName } from "../../../customer-service/askexpert-form/js/biz";
+import { replaceDomain} from "../../../common/common-style/js/replace-domain"
 
 /* var header = document.querySelector('.header_container');
 
@@ -110,9 +111,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   $('.search_input_div-icon').on('click', function (event) {
     var inputValue = $(this).next().val().trim();
-    var resultPagePath = $('#resultPagePath').val().trim();
+    var resultPagePath = replaceDomain($('#resultPagePath').val().trim());
     if (inputValue) {
-      window.location.href = `${resultPagePath}.html?result=${inputValue}`; // Redirect to the result page
+      window.location.href = `${resultPagePath}?result=${inputValue}`; // Redirect to the result page
     }
   })
 
@@ -122,9 +123,13 @@ document.addEventListener("DOMContentLoaded", function () {
     if (inputValue != '') {
       $('.search_result_div-typing_state').removeClass('dsp-none');
       if (event.key === 'Enter') {
-        var resultPagePath = $('#resultPagePath').val().trim();
+        var resultPagePath = replaceDomain($('#resultPagePath').val().trim());
         if (inputValue.length >= 3) {
-          window.location.href = `${resultPagePath}.html?result=${inputValue}`; // Redirect to the result page
+          if (window.location.href.includes("wcmmode=disabled")) {
+            window.location.href = `${resultPagePath}.html?result=${inputValue}`; // Redirect to the result page
+          } else { 
+            window.location.href = `${resultPagePath}?result=${inputValue}`;
+          }
         }
       } else {
         searchResultFn(inputValue);

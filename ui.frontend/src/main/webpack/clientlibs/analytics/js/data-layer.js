@@ -1549,3 +1549,38 @@ export function cprdownloadDocument(documentTitle,selectedProduct,selectedCatego
         }
     })
 }
+
+//when user click on proceed of track application
+
+export function trackapplicationProceed(ctaText,trackingType,applicationId,mobileNo,emailId,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"trackapplicationProceed",
+        "data":{
+            "ctaText":ctaText,
+            "trackingType":trackingType,
+            "applicationId":applicationId,
+            "mobileNo":mobileNo,
+            "emailId":emailId,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user click on send otp
+export function sendotpClick(policyNo,dob,mobileNo,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"sendotpClick",
+        "data":{
+            "policyNo":policyNo,
+            "dob":dob,
+            "mobileNo":mobileNo,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}

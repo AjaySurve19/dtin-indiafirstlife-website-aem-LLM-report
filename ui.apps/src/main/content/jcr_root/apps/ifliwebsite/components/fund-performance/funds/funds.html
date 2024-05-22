@@ -7,13 +7,14 @@
                     <sly data-sly-list.item="${resource.children}">
                         <sly data-sly-test="${item.name=='tabs'}">
                             <sly data-sly-list.dropdown="${item.children}">
-                                <div class="input_wrapper input_wrapper-drop" data-dropdown-key="${dropdown.key}"> <label for="searchInput"
+                                <div class="input_wrapper input_wrapper-drop" data-dropdown-key="${dropdown.key}" data-all-option="${dropdown.dropdownAllOption}"> <label for="searchInput"
                                         class="input_label">${dropdown.title}</label>
                                     <div class="funds-drp fundoptiondrp">
                                         <div class="dropdown_container">
                                             <div class="dropdown_wrap">
                                                 <p class="selectedText">${dropdown.title}</p>
                                                 <ul class="dropdown-content dsp-none">
+                                                    <li data-sly-test="${dropdown.dropdownAllOption}" data-droptype="cust_type" data-productname="${dropdown.dropdownAllOption}" id="allElement"><a>${dropdown.dropdownAllOption}</a></li>
                                                     <sly
                                                         data-sly-use.groupitems="${'com.ifli.website.core.models.GroupList' @ resourcePath=foldername,propertyname=dropdown.key,cflist=dataMap}">
                                                         <sly data-sly-list.keyName="${groupitems.getObjectList}">

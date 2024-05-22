@@ -1,0 +1,206 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.faq-main-container {
+    >.cmp-container {
+        .faq-teaser-mn {
+            margin-top: 41px;
+
+            @include mobile {
+                margin-top: 29px;
+            }
+
+            .cmp-teaser {
+                display: flex;
+                flex-direction: row-reverse;
+                align-items: flex-start;
+                justify-content: center;
+                gap: 18px;
+                padding-top: 8px;
+                // padding-bottom: 28px;
+                // border-bottom: 3px solid var(--IFL-orange, #E95A0C);
+
+                @include mobile {
+                    flex-direction: column-reverse;
+                    align-items: center;
+                    gap: 23px;
+                    flex-shrink: 0;
+
+                }
+
+                .cmp-teaser__content {
+                    display: flex;
+                    flex-direction: column;
+                    font-family: $gotham-pro;
+                    font-size: rem(40px);
+                    font-weight: map-get($font-weights, bold);
+                    line-height: 38.28px;
+                    text-align: left;
+                    padding-bottom: 17px;
+                    border-bottom: 3px solid var(--IFL-orange, #E95A0C);
+
+                    @include mobile {
+                        align-items: center;
+                        font-size: 25px;
+                        text-transform: capitalize;
+                        line-height: normal;
+                        padding-bottom: 28px;
+                    }
+
+                    .cmp-teaser__pretitle {
+                        color: #E95A0C;
+                    }
+
+                    .cmp-teaser__title {
+                        color: var(--IFL-Blue, #003F7A);
+
+                        @include mobile {
+                            text-align: center;
+                        }
+                    }
+                }
+
+                .cmp-teaser__image {
+                    .cmp-image {
+                        .cmp-image__image {
+                            width: inherit;
+                        }
+                    }
+                }
+            }
+        }
+
+        .gift-plan-faq-confg {
+            @include mobile {
+                padding-top: 32px;
+            }
+
+            >.cmp-contentfragmentlist {
+                .cmp-contentfragment {
+                    &.hidden {
+                        display: none;
+                    }
+
+                    .cmp-contentfragment__title {
+                        display: none;
+                    }
+
+                    .cmp-contentfragment__elements {
+                        border-bottom: 3px solid #CCCCCC;
+                        padding-bottom: 24px;
+
+                        .cmp-contentfragment__element-title {
+                            display: none;
+                        }
+
+                        .cmp-contentfragment__element--faqQuestion {
+                            .cmp-contentfragment__element-value {
+                                position: relative;
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 15.31px;
+                                text-align: left;
+                                color: #003F7A;
+                                cursor: pointer;
+                                margin-top: 23px;
+
+                                @include mobile {
+                                    padding-right: 25px;
+                                    // margin-top: 55px;
+                                }
+
+                                &::before {
+                                    background: url('/content/dam/ifliwebsite/gift-campign/plus-faq.svg');
+                                    background-repeat: no-repeat;
+                                    content: " ";
+                                    height: 21px;
+                                    position: absolute;
+                                    right: 40px;
+                                    bottom: 0;
+                                    width: 21px;
+
+                                    @include mobile {
+                                        right: 0;
+                                        bottom: initial;
+                                    }
+                                }
+                            }
+
+                            &.active {
+                                .cmp-contentfragment__element-value {
+                                    &::before {
+                                        background: url('/content/dam/ifliwebsite/gift-campign/negative-faq.svg');
+                                    }
+                                }
+                            }
+                        }
+
+                        .cmp-contentfragment__element--faqAnswer {
+                            display: none;
+                            max-width: 621px;
+                            padding: 24px 0px 0px 36px;
+
+                            @include mobile {
+                                padding: 24px 30px 0px 26px;
+                            }
+
+                            .cmp-contentfragment__element-value {
+                                color: var(--IFL-Blue, #003F7A);
+                                font-family: $gotham-pro;
+                                font-size: rem(12px);
+                                font-style: normal;
+                                font-weight: map-get($font-weights, regular);
+                                line-height: normal;
+                                text-transform: capitalize;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .gift-more-btn {
+            width: 100%;
+            padding: 40px 0px 35px 0px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            .cmp-button {
+                border-radius: 100px;
+                background: #003F7A;
+                border: none;
+                color: #FFF;
+                font-family: $gotham-pro;
+                font-size: rem(28px);
+                font-weight: map-get($font-weights, bold);
+                line-height: normal;
+                padding: 9px 24px 10px 24px;
+                text-transform: capitalize;
+
+                @include mobile {
+                    font-size: rem(20px);
+                    line-height: 30px;
+                }
+
+                .cmp-button__text {
+                    color: #FFF;
+                    font-family: $gotham-pro;
+                    font-size: rem(28px);
+                    font-weight: map-get($font-weights, bold);
+                    line-height: normal;
+                    text-transform: capitalize;
+                    padding: 9px 24px 10px 24px;
+
+                    @include mobile {
+                        font-size: rem(20px);
+                        line-height: 30.026px;
+                    }
+                }
+            }
+        }
+    }
+}

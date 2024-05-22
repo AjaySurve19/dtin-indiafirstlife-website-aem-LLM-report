@@ -60,6 +60,12 @@
                                                                     fieldDescription="Key for The Dropdown"
                                                                     fieldLabel="Key for The Dropdown"
                                                                     name="./key" />
+                                                                <dropdownAllOption
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldDescription="Label for The Dropdown All Option"
+                                                                    fieldLabel="Label for The Dropdown All Option"
+                                                                    name="./dropdownAllOption" />
                                                             </items>
                                                         </columns>
                                                     </items>

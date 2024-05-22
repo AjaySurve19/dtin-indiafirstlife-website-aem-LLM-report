@@ -1,3 +1,4 @@
+import {replaceDomain} from "../../../common/common-style/js/replace-domain"
 export function renderSearchResult(resultData, assetData, cfResult, count) {
     const $popularSearches = $('.popular_searches_div-popular_searches .searchresultstate');
     $popularSearches.empty(); // Clear existing content
@@ -25,7 +26,8 @@ export function renderSearchResult(resultData, assetData, cfResult, count) {
 
 function generateResultHTML(data) {
     // Generate HTML for each data item
-    return `<h3><a href="${data.url}">${data.title}</a></h3>`;
+    let pageurl = replaceDomain(data.url);
+    return `<h3><a href="${pageurl}">${data.title}</a></h3>`;
 }
 
 function generateResultPdfHTML(data) {

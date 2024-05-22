@@ -19,7 +19,7 @@ import org.slf4j.LoggerFactory;
 
 import java.util.Objects;
 
-@SuppressWarnings("squid:S2221")
+@SuppressWarnings({"squid:S2221","squid:CallToDeprecatedMethod"})
 @Model(adaptables = SlingHttpServletRequest.class,defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
 public class AnalyticsModel {
 

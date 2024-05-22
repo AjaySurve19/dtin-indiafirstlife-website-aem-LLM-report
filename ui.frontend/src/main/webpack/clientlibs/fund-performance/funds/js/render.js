@@ -6,10 +6,24 @@ var fundetails = null;
 /**Group by function of object on bais of particular key */
 export function groupBy(array, key) {
     return array.reduce((result, obj) => {
+        // Group by the specified key
         (result[obj[key]] = result[obj[key]] || []).push(obj);
+
+        // Add all objects to the 'all' key
+        if ($('[data-dropdown-key=' + key + ']').length > 0) {
+            if ($('[data-dropdown-key=' + key + ']').attr("data-all-option") != undefined) {
+                let keyName = $('[data-dropdown-key=' + key + ']').attr("data-all-option").trim();
+                if (!result[keyName]) {
+                    result[keyName] = [];
+                }
+                result[keyName].push(obj);
+            }
+        }
+
         return result;
     }, {});
 }
+
 /**Dropdown : Identifies length of dropdown and populates the relational dropdown */
 export function renderdropdown(event, dropitem,response) { 
     
@@ -31,16 +45,22 @@ export function renderdropdown(event, dropitem,response) {
             const groupedData = groupBy(response, selectedtarget);
             let currentdrop = event.target.closest("a")
             if (currentdrop == null) {
-                currentdrop =event.target.querySelector("a").innerHTML;
-            } else { 
-                currentdrop =  event.target.innerHTML;
+                currentdrop = event.target.querySelector("a").innerHTML;
+            } else {
+                currentdrop = event.target.innerHTML;
             }
             const nextdrop = groupBy(groupedData[currentdrop], nextelement);
-            const selectobj = groupedData[currentdrop];
+            let selectobj = groupedData[currentdrop];
+           
             event.target.closest(".input_wrapper-drop").nextElementSibling.querySelector(".fundoptiondrp .dropdown_wrap .selectedText").innerHTML = event.target.closest(".input_wrapper-drop").nextElementSibling.querySelector(".input_label").innerHTML;
             dropdownhtml(Object.keys(nextdrop), event.target.closest(".input_wrapper-drop").nextElementSibling, nextelement);
-            for (var i = 0; i < selectobj.length;i++) { 
-                renderfundcardshtml(selectobj[i]);
+            if (selectedtarget == "cust_type") {
+                renderfundcat(selectobj);
+            } else {
+                selectobj=removeDuplicates(selectobj,nextelement);
+                for (var i = 0; i < selectobj.length; i++) {
+                    renderfundcardshtml(selectobj[i]);
+                }
             }
             viewAllBtn();
             checkreturns();
@@ -56,7 +76,8 @@ export function renderdropdown(event, dropitem,response) {
             if (firstselected != event.target.closest(".input_wrapper-drop").previousElementSibling.querySelector(".input_label").innerHTML) {
                 const groupedData = groupBy(response, event.target.closest(".input_wrapper-drop").previousElementSibling.getAttribute("data-dropdown-key"));
                 selcteddata = groupBy(groupedData[firstselected], selectedtarget);
-                currentdrop = event.target.closest("a")
+                currentdrop = event.target.closest("a");
+                selcteddata = selcteddata;
                 if (currentdrop == null) {
                     currentdrop = event.target.querySelector("a").innerHTML
                     selcteddata = selcteddata[event.target.querySelector("a").innerHTML];
@@ -92,15 +113,23 @@ export function renderdropdown(event, dropitem,response) {
 function dropdownhtml(params, drop, key) {
     drop.querySelector(".dropdown_wrap .dropdown-content").innerHTML = '';
     params.forEach((currentValue, index) => {
-        let dropitems = '<li><a data-droptype='+key+' data-productname='+currentValue+'>' + currentValue + '</a></li>';
-        drop.querySelector(".dropdown_wrap .dropdown-content").innerHTML += dropitems;
+        if (currentValue.includes('All')) {
+            let dropitems = '<li><a data-droptype=' + key + ' data-productname="' + currentValue + '" data-all-option="'+currentValue+'">' + currentValue + '</a></li>';
+            drop.querySelector(".dropdown_wrap .dropdown-content").innerHTML += dropitems;
+        }
+    });
+    params.forEach((currentValue, index) => {
+        if (!currentValue.includes('All')) {
+            let dropitems = '<li><a data-droptype=' + key + ' data-productname="' + currentValue + '">' + currentValue + '</a></li>';
+            drop.querySelector(".dropdown_wrap .dropdown-content").innerHTML += dropitems;
+        }
     });
 }
 
 /**Render the Cards of basis of the selected dropdown */
 function renderfundcardshtml(response,drop,key) { 
     
-    var innerHTML = '';
+    let innerHTML = '';
     innerHTML +='<div class="cards" data-fundType="'+fundetails.fundcategorization+'" data-productname="'+response.productuin+'" data-fundcode="'+response.fundcode+'" data-fundname="'+response.fundname+'" data-asset="'+response.assetallocation+'" data-sfin="'+response.sfinnumber+'"">'
     innerHTML +='<div class="cards-wrap">'
     innerHTML +='<div class="card-title">'
@@ -172,30 +201,31 @@ export function individualfundDetails(carddetails,response) {
     document.querySelector(".ifl-fund-performance .individualcard .otherfunds .fund-cards").innerHTML = '';
     document.querySelector(".ifl-fund-performance .individualcard .factsheet-card-wrap").innerHTML = '';
     let selecteddropdown;
-    
-    let selectcardobj = {
-        "productname": carddetails.target.closest(".cards").getAttribute("data-productname"),
-        "fundname":carddetails.target.closest(".cards").getAttribute("data-fundname")
-    }
-    if (response != null) { 
-        fundetails = response;
-    }
-    if (fundetails != null) {
-        selecteddropdown = fundetails;
-        var selectedfund = null;
-        document.querySelector(".ifl-fund-performance .fund-detail-main .individualcard .orangecard").innerHTML = '';
-        selecteddropdown.forEach(function(obj) {
-            if (hasSpecificValues(obj, selectcardobj.productname, selectcardobj.fundname)) {
-                selectedfund = obj.fundname;
-                individualfundDetailshtml(obj)
-            }
-        });
-        fundfactsheetsapi((selectcardobj.fundname).replaceAll(" ", "-"));
-        productsapi(selectcardobj.fundname);
-        otherrelatedfunds(selecteddropdown, selectcardobj.productname, selectcardobj.fundname, selectedfund);
-        charttokenization(document.querySelector(".chart-table .filters li.active").getAttribute("data-tabkey"));
-    } else { 
-        fundsapiquery(carddetails);
+    if (carddetails.target.closest(".cards") != null) {
+        let selectcardobj = {
+            "productname": carddetails.target.closest(".cards").getAttribute("data-productname"),
+            "fundname": carddetails.target.closest(".cards").getAttribute("data-fundname")
+        }
+        if (response != null) {
+            fundetails = response;
+        }
+        if (fundetails != null) {
+            selecteddropdown = fundetails;
+            var selectedfund = null;
+            document.querySelector(".ifl-fund-performance .fund-detail-main .individualcard .orangecard").innerHTML = '';
+            selecteddropdown.forEach(function (obj) {
+                if (hasSpecificValues(obj, selectcardobj.productname, selectcardobj.fundname)) {
+                    selectedfund = obj.fundname;
+                    individualfundDetailshtml(obj)
+                }
+            });
+            fundfactsheetsapi((selectcardobj.fundname).replaceAll(" ", "-"));
+            productsapi(selectcardobj.fundname);
+            otherrelatedfunds(selecteddropdown, selectcardobj.productname, selectcardobj.fundname, selectedfund);
+            charttokenization(document.querySelector(".chart-table .filters li.active").getAttribute("data-tabkey"));
+        } else {
+            fundsapiquery(carddetails);
+        }
     }
 }
 
@@ -361,4 +391,88 @@ function otherrelatedfundshtml(response) {
     otherinnerHTML += '</div>'
     
     document.querySelector(".ifl-fund-performance .individualcard .otherfunds .fund-cards").innerHTML += otherinnerHTML;
+}
+
+function renderfundcat(resp) {
+
+    let catresp = resp;
+    catresp = groupBy(resp,'fundcategorization')
+    let cat = Object.keys(catresp)
+    for (let j = 0; j < cat.length; j++) {
+        if (cat[j] != '') {
+            let innerHTML = '';
+            innerHTML += '<div class="funds fund-cat pdtb-32-mb-16" data-fund-div="' + cat[j] + '">'
+            innerHTML += ' <div class="title">'
+            innerHTML += '    <p>' + cat[j] + ' Funds</p>'
+            innerHTML += '</div>'
+            innerHTML += '<div class="fund-cards fundslick">'
+            let funds = removeDuplicates(catresp[cat[j]], 'fundname');
+            for (let k = 0; k < funds.length; k++) {
+                let response =funds[k];
+                innerHTML += '<div class="cards" data-fundType="' + response.fundcategorization + '" data-productname="' + response.productuin + '" data-fundcode="' + response.fundcode + '" data-fundname="' + response.fundname + '" data-asset="' + response.assetallocation + '" data-sfin="' + response.sfinnumber + '"">'
+                innerHTML += '<div class="cards-wrap">'
+                innerHTML += '<div class="card-title">'
+                innerHTML += '<p data-sly-test="' + response.fundname + '">' + response.fundname + '</p>'
+                innerHTML += '<span data-sly-test="' + response.sfinnumber + '">(SFIN:' + response.sfinnumber + ')</span>'
+                innerHTML += '</div>'
+                innerHTML += '<div class="risklevel">'
+                if (response.riskcategory == "High Risk") {
+                    innerHTML += '<p class="high-risk risk-factor">' + response.riskcategory + '</p>'
+                } else if (response.riskcategory == "Medium Risk") {
+                    innerHTML += '<p class="medium-risk risk-factor">' + response.riskcategory + '</p>'
+                } else if (response.riskcategory == "Low Risk") {
+                    innerHTML += '<p class="v-low risk-factor">' + response.riskcategory + '</p>'
+                } else if (response.riskcategory == "Very High Risk") {
+                    innerHTML += '<p class="very-high risk-factor">' + response.riskcategory + '</p>'
+                } else {
+                    innerHTML += '<p class="high-risk risk-factor">' + response.riskcategory + '</p>'
+                }
+        
+                if (response.highperforming != null) {
+                    innerHTML += '<span class="perform-level" data-sly-test="' + response.highperforming + '">' + response.highperforming + '</span>'
+                }
+                innerHTML += '</div>'
+                innerHTML += '<div class="fund-data">'
+                innerHTML += '<div class="limit-data active">'
+                innerHTML += '<ul>'
+                innerHTML += '<li data-sly-test="' + response.inceptiondate + '"><p>Inception Date</p><span>' + response.inceptiondate + '</span></li>'
+                innerHTML += '<li data-sly-test="' + response.fundnav + '"><p>NAV'
+                if (response.asOfDate != null) {
+                    innerHTML += '(' + response.asOfDate + ')'
+                }
+                innerHTML += '</p > <span>'
+                innerHTML += response.fundnav == null ? "NA" : response.fundnav
+                innerHTML += '</span></li>'
+                innerHTML += '<li data-sly-test="' + response.fundsize + '"><p>Fund Size</p><span>' + response.fundsize + '</span></li>'
+                innerHTML += '<li data-sly-test="' + response.fundmanager + '"><p>Fund Manager</p><span>' + response.fundmanager + '</span></li>'
+                innerHTML += '<li><div><p>'
+                innerHTML += response.numberOfYearsRetur == null ? "NA" : response.numberOfYearsRetur
+                innerHTML += '</p><span>'
+                innerHTML += response.returnsPercentage == null ? "NA" : response.returnsPercentage
+                innerHTML += '</span></div></li>'
+                innerHTML += '</ul>'
+                innerHTML += '</div>'
+                innerHTML += '</div>'
+                innerHTML += '<div class="view-morebtn"> <button class="view-btn">View More</button>'
+                innerHTML += '</div>'
+                innerHTML += '</div>'
+                innerHTML += '</div>'
+            }
+            innerHTML += '</div>'
+            innerHTML += '</div>'
+            document.querySelector(".ifl-fund-performance .funddetails-cards").innerHTML += innerHTML;
+        }
+    }
+    //slickcardsinit();
+}
+
+function removeDuplicates(arr, key) {
+    return arr.reduce((acc, current) => {
+        const x = acc.find(item => item[key] === current[key]);
+        if (!x) {
+            return acc.concat([current]);
+        } else {
+            return acc;
+        }
+    }, []);
 }
