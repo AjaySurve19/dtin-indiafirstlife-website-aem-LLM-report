@@ -60,6 +60,12 @@
                                                                     fieldDescription="Key for The Dropdown"
                                                                     fieldLabel="Key for The Dropdown"
                                                                     name="./key" />
+                                                                <dropdownAllOption
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldDescription="Label for The Dropdown All Option"
+                                                                    fieldLabel="Label for The Dropdown All Option"
+                                                                    name="./dropdownAllOption" />
                                                             </items>
                                                         </columns>
                                                     </items>
@@ -71,12 +77,6 @@
                                                 fieldDescription="Key On which Fields Cards Need to Visible"
                                                 fieldLabel="Key On which Fields Cards Need to Visible"
                                                 name="./categorycards" />
-                                            <dropdownAllOption
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldDescription="Label for The Dropdown All Option"
-                                                fieldLabel="Label for The Dropdown All Option"
-                                                name="./dropdownAllOption" />
                                         </items>
                                     </column>
                                 </items>

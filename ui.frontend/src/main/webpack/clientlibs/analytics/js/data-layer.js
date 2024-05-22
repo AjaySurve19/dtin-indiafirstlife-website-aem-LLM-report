@@ -1568,3 +1568,19 @@ export function trackapplicationProceed(ctaText,trackingType,applicationId,mobil
         }
     })
 }
+
+//when user click on send otp
+export function sendotpClick(policyNo,dob,mobileNo,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"sendotpClick",
+        "data":{
+            "policyNo":policyNo,
+            "dob":dob,
+            "mobileNo":mobileNo,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
