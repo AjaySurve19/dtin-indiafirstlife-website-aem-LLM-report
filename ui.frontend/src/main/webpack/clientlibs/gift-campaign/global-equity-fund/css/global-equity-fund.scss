@@ -6,17 +6,16 @@
     >.cmp-container {
         width: 100%;
         background-color: #BDEDFB;
+        padding: 70px 0px 90px 0px;
 
+        @include mobile {
+            padding: 40px 0px 50px 0px;
+        }
     }
+
 }
 
 .global-equity-fund-cont {
-    padding: 70px 0px 90px 0px;
-
-    @include mobile {
-        padding: 40px 0px 50px 0px;
-    }
-
     >.cmp-container {
         .your-wealth-teaser {
             .cmp-teaser {
@@ -49,146 +48,269 @@
             }
         }
 
-        .equity-fund-carousel-contnr {
-            padding-top: 72px;
-            max-width: 1056px;
-            margin: 0 auto;
-            width: 100%;
+        .global-funds-crsl-contnr {
+            margin-top: 72px;
 
             >.cmp-container {
-                border-radius: 22px;
-                padding: 50px;
-                box-shadow: 8px 6px 14.3px rgba(0, 0, 0, 0.20);
-                background-image: linear-gradient(122deg, #A1E6FF -53.8%, #FFF 35.6%);
+                // padding-top: 72px;
+                max-width: 1056px;
+                margin: 0 auto;
+                width: 100%;
 
-                .equity-fund-texts {
-                    margin-bottom: 25px;
 
-                    .cmp-text {
-                        color: #003F7A;
-                        font-family: $gotham-pro;
-                        font-size: rem(32px);
-                        font-style: normal;
-                        font-weight: map-get($font-weights, bold);
-                        line-height: normal;
-                    }
-                }
+                .equity-fund-carousel-contnr {
+                    // padding-top: 72px;
+                    // max-width: 1056px;
+                    // margin: 0 auto;
+                    // width: 100%;
+                    border-radius: 22px;
+                    padding: 50px;
+                    // box-shadow: 8px 6px 14.3px rgba(0, 0, 0, 0.20);
+                    background-image: linear-gradient(122deg, #A1E6FF -53.8%, #FFF 35.6%);
 
-                .equity-fund-cards-container {
                     >.cmp-container {
-                        display: flex;
-                        flex-wrap: wrap;
-                        gap: 21px 33px;
+                        // border-radius: 22px;
+                        // padding: 50px;
+                        // box-shadow: 8px 6px 14.3px rgba(0, 0, 0, 0.20);
+                        // background-image: linear-gradient(122deg, #A1E6FF -53.8%, #FFF 35.6%);
 
-                        .global-euqlity-cards {
-                            max-width: 439px;
-                            width: 100%;
-                            min-height: 193px;
-                            flex-shrink: 0;
-                            border-radius: 22.074px;
-                            border: 1.766px solid #2CC8FF;
-                            padding: 21px;
+                        .equity-fund-texts {
+                            margin-bottom: 25px;
 
-                            // .cmp-teaser,
-                            // &.gobal-equity-table-text .cmp-text{
-                            //     max-width: 439px;
-                            //     width: 100%;
-                            //     min-height: 193px;
-                            //     flex-shrink: 0;
-                            //     border-radius: 22.074px;
-                            //     border: 1.766px solid #2CC8FF;
-                            //     padding: 21px;
-                            // }
-                            .cmp-teaser {
+                            .cmp-text {
+                                color: #003F7A;
+                                font-family: $gotham-pro;
+                                font-size: rem(32px);
+                                font-style: normal;
+                                font-weight: map-get($font-weights, bold);
+                                line-height: normal;
+                            }
+                        }
+
+                        .equity-fund-cards-container {
+                            >.cmp-container {
+                                width: 100%;
                                 display: flex;
-                                flex-direction: row-reverse;
-                                gap: 15px;
-                                align-items: center;
-                                height: 100%;
+                                flex-wrap: wrap;
+                                gap: 21px 33px;
+
+                                .global-euqlity-cards {
+                                    // max-width: 439px;
+                                    width: 48%;
+                                    min-height: 193px;
+                                    flex-shrink: 0;
+                                    border-radius: 22.074px;
+                                    border: 1.766px solid #2CC8FF;
+                                    padding: 21px;
+
+                                    // .cmp-teaser,
+                                    // &.gobal-equity-table-text .cmp-text{
+                                    //     max-width: 439px;
+                                    //     width: 100%;
+                                    //     min-height: 193px;
+                                    //     flex-shrink: 0;
+                                    //     border-radius: 22.074px;
+                                    //     border: 1.766px solid #2CC8FF;
+                                    //     padding: 21px;
+                                    // }
+                                    .cmp-teaser {
+                                        display: flex;
+                                        flex-direction: row-reverse;
+                                        gap: 15px;
+                                        align-items: center;
+                                        height: 100%;
+
+                                        .cmp-teaser__content {
+                                            display: flex;
+                                            flex-direction: column;
+                                            gap: 13px;
+
+                                            .cmp-teaser__title {
+                                                color: #E95A0C;
+                                                font-family: $gotham-pro;
+                                                font-size: rem(24px);
+                                                font-style: normal;
+                                                font-weight: map-get($font-weights, bold);
+                                                line-height: 19.08px;
+                                            }
+
+                                            .cmp-teaser__description {
+                                                color: #E95A0C;
+                                                font-family: $gotham-pro;
+                                                font-size: rem(18px);
+                                                font-style: normal;
+                                                font-weight: map-get($font-weights, medium);
+                                                line-height: normal;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                .euqlity-common-cards {
+                                    .cmp-teaser {
+                                        .cmp-teaser__image {
+                                            display: none;
+                                        }
+                                    }
+                                }
+
+                                .gb-euqlity-images {
+                                    width: 48%;
+                                    min-height: 193px;
+                                    -ms-flex-negative: 0;
+                                    flex-shrink: 0;
+                                    border-radius: 22.074px;
+                                    position: relative;
+
+                                    .cmp-teaser {
+                                        .cmp-teaser__content {
+                                            position: absolute;
+                                            bottom: 0;
+                                        }
+
+                                        .cmp-teaser__image {
+                                            .cmp-image__image {
+                                                width: 100%;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                .image.gb-euqlity-images.global-euqlity-cards {
+                                    position: relative;
+                                }
+
+                                .bloomberg-text-ab {
+                                    position: absolute;
+
+                                }
+
+                                .gobal-equity-table-text {
+                                    .cmp-text {
+                                        table {
+                                            tbody {
+                                                tr {
+                                                    th {
+                                                        color: #E95A0C;
+                                                        font-family: $gotham-pro;
+                                                        font-size: rem(24px);
+                                                        font-weight: map-get($font-weights, bold);
+                                                        line-height: normal;
+                                                        border-bottom: 2px dotted #2CC8FF;
+                                                        padding: 10px;
+                                                        // border-right: 2px dotted #2CC8FF;
+                                                        //  padding-right: 13px;
+                                                    }
+
+                                                    & td {
+                                                        color: #E95A0C;
+                                                        text-align: center;
+                                                        font-family: $gotham-pro;
+                                                        font-size: rem(18px);
+                                                        font-weight: map-get($font-weights, medium);
+                                                        line-height: normal;
+                                                        padding: 10px;
+                                                        border-bottom: 2px dotted #2CC8FF;
+                                                        border-right: 2px dotted #2CC8FF;
+                                                    }
+
+                                                    & td:last-child {
+                                                        border: none;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+
+                            }
+                        }
+
+                        .risk-meter-teaser {
+                            margin-top: 23px;
+                            padding-bottom: 16px;
+                            border-bottom: 1.766px dotted #2CC8FF;
+
+                            .cmp-teaser {
+                                margin-left: 51px;
 
                                 .cmp-teaser__content {
                                     display: flex;
-                                    flex-direction: column;
-                                    gap: 13px;
+                                    gap: 4px;
+                                    font-family: $gotham-pro;
+                                    font-size: rem(22px);
+                                    color: #E95A0C;
+                                    line-height: normal;
 
                                     .cmp-teaser__title {
-                                        color: #E95A0C;
-                                        font-family: $gotham-pro;
-                                        font-size: rem(24px);
-                                        font-style: normal;
                                         font-weight: map-get($font-weights, bold);
-                                        line-height: 19.08px;
                                     }
 
                                     .cmp-teaser__description {
-                                        color: #E95A0C;
-                                        font-family: $gotham-pro;
-                                        font-size: rem(18px);
-                                        font-style: normal;
                                         font-weight: map-get($font-weights, medium);
-                                        line-height: normal;
                                     }
                                 }
-                            }
-                        }
 
-                        .gb-euqlity-images.global-euqlity-cards {
-                            padding: 0;
-                            border: 0;
-
-                            .cmp-image {
-                                img {
-                                    width: 100%;
+                                .cmp-teaser__image {
+                                    display: none;
                                 }
                             }
                         }
-                    }
-                }
 
-                .risk-meter-teaser {
-                    padding-bottom: 16px;
-                    border-bottom: 1.766px dotted #2CC8FF;
+                        .fund-invest-notes {
+                            padding-top: 12px;
+                            margin-left: 30px;
 
-                    .cmp-teaser {
-                        .cmp-teaser__content {
-                            display: flex;
-                            gap: 4px;
-                            font-family: $gotham-pro;
-                            font-size: rem(22px);
-                            color: #E95A0C;
-                            line-height: normal;
-
-                            .cmp-teaser__title {
+                            .cmp-text {
+                                color: var(--IFL-Blue, #003F7A);
+                                font-family: $gotham-pro;
+                                font-size: rem(12px);
                                 font-weight: map-get($font-weights, bold);
+                                line-height: normal;
                             }
-
-                            .cmp-teaser__description {
-                                font-weight: map-get($font-weights, regular);
-                            }
-                        }
-
-                        .cmp-teaser__image {
-                            display: none;
                         }
                     }
                 }
 
-                .fund-invest-notes {
-                    padding-top: 12px;
+                .slick-prev {
+                    left: -120px;
+                }
 
-                    .cmp-text {
-                        color: var(--IFL-Blue, #003F7A);
-                        font-family: $gotham-pro;
-                        font-size: rem(12px);
-                        font-weight: map-get($font-weights, bold);
-                        line-height: normal;
-                    }
+                .slick-next {
+                    right: -73px;
+                }
+
+                .slick-prev:before {
+                    content: '';
+                    background: url('/content/dam/ifliwebsite/gift-campign/fi-sr-angle-left.svg');
+                    width: 57px;
+                    height: 57px;
+                    background-repeat: no-repeat;
+                    position: absolute;
+                }
+
+                .slick-next:before {
+                    content: '';
+                    background: url('/content/dam/ifliwebsite/gift-campign/fi-sr-angle-right.svg');
+                    width: 57px;
+                    height: 57px;
+                    background-repeat: no-repeat;
+                    position: absolute;
                 }
             }
         }
 
         .cmp-image__image {
             width: initial;
+        }
+    }
+
+    @media screen and (max-width: 1206px) and (min-width: 1025px) {
+        .global-funds-crsl-contnr{
+            >.cmp-container{
+                padding: 0 40px;
+            }
         }
     }
 }
