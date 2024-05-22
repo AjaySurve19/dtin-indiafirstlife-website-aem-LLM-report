@@ -1,4 +1,4 @@
-import { replaceDomain } from '../../../common/common-style/js/analytics.js';
+import { replaceDomain } from '../../../common/common-style/js/replace-domain.js';
 import {renderClaimDetails}  from './render.js'
 
 // document.addEventListener('DOMContentLoaded', function () {

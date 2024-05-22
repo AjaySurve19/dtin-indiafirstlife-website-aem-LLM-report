@@ -1,4 +1,4 @@
-import { replaceDomain } from "../../../common/common-style/js/analytics";
+import { replaceDomain } from "../../../common/common-style/js/replace-domain";
 import { tabclicks } from "./search-result";
 var cardscount = parseInt(document.getElementById("searchpagecount").value);
 function renderContent(data, $container, generateHTMLFunction, visibleItemCount) {
