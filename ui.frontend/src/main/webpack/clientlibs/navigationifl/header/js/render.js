@@ -1,4 +1,4 @@
-import {replaceDomain} from "../../../common/common-style/js/analytics"
+import {replaceDomain} from "../../../common/common-style/js/replace-domain"
 export function renderSearchResult(resultData, assetData, cfResult, count) {
     const $popularSearches = $('.popular_searches_div-popular_searches .searchresultstate');
     $popularSearches.empty(); // Clear existing content

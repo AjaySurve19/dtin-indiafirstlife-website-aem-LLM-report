@@ -1,4 +1,4 @@
-import { replaceDomain } from "../../../common/common-style/js/analytics";
+import { replaceDomain } from "../../../common/common-style/js/replace-domain";
 import { videopopupreinit } from "./learnosearchcmp"
 export function renderBlogsData(cardObj, searchInputVal, identifier, visibleCount) {
     // Remove existing .apiData elements

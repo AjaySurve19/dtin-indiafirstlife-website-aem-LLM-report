@@ -1,7 +1,7 @@
 import { callGetSearchResultApi } from "./api";
 import { renderSearchResult } from "./render";
 import { getProductName } from "../../../customer-service/askexpert-form/js/biz";
-import { replaceDomain} from "../../../common/common-style/js/analytics"
+import { replaceDomain} from "../../../common/common-style/js/replace-domain"
 
 /* var header = document.querySelector('.header_container');
 

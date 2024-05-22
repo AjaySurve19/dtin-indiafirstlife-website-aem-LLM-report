@@ -1,4 +1,4 @@
-import { replaceDomain } from "../../../common/common-style/js/analytics";
+import { replaceDomain } from "../../../common/common-style/js/replace-domain";
 
 export function podcastCardsHtmlTemplate(allCardsData, searchInputValue) {
     var podcastCardsWrapper = document.querySelector('.podcastlisting__cards_section .cards_wrapper');
