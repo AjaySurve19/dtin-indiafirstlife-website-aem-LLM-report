@@ -955,6 +955,10 @@ function resetclose() {
                         })
 
                         $('.gender-tab').removeClass('active');
+                        if ($('.gender-tab .active').length === 0) {  // Check if there are no elements with 'active' class
+                            $('.img-gray').css('display', 'none');
+                            $('.img-white').css('display', 'inline');
+                        }
                         $('.gender-tab').each(function () {
                             if ($(this).attr('id') == 'maleCustomTab') {
                                 $(this).addClass('active');
