@@ -533,7 +533,12 @@ export function viewAllBtn() {
       event.stopImmediatePropagation();
       event.stopPropagation();
       const ctaText = "view more";
-      const ctaTitle = event.target.closest('.funddetails-cards').querySelector(".title").innerText.trim();
+      let ctaTitle = "";
+      if (event.target.closest('.funddetails-cards') != null) {
+        event.target.closest('.funddetails-cards').querySelector(".title").innerText.trim();
+      } else { 
+        event.target.closest('.otherfunds').querySelector(".title").innerText.trim()
+      }
       const applicationId = "";
       const productId = ""
       const componentName = "fund performance";
