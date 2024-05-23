@@ -28,10 +28,10 @@ document.addEventListener("DOMContentLoaded", function () {
             for (let i = initiallyDisplayed; i < listItems.length; i++) {
                 listItems[i].style.display = (listItems[i].style.display === "none") ? "list-item" : "none";
             }
-            if (button.textContent === "Read More") {
-                button.textContent = "Read Less";
-            } else {
+            if (button.textContent === "Read Less") {
                 button.textContent = "Read More";
+            } else {
+                button.textContent = "Read Less";
             }
         });
     });
