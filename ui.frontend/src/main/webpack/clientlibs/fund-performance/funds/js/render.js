@@ -42,7 +42,13 @@ export function renderdropdown(event, dropitem,response) {
         let selectedtarget = event.target.closest(".input_wrapper-drop").getAttribute("data-dropdown-key");
         if (event.target.closest(".input_wrapper-drop").nextElementSibling != null) {
             let nextelement = event.target.closest(".input_wrapper-drop").nextElementSibling.getAttribute("data-dropdown-key");
-            const groupedData = groupBy(response, selectedtarget);
+            let groupedData = "";
+            if (event.target.closest(".input_wrapper-drop").previousElementSibling != null) {
+                groupedData = groupBy(response, event.target.closest(".input_wrapper-drop").previousElementSibling.getAttribute("data-dropdown-key"));
+                groupedData=groupBy(groupedData[event.target.closest(".input_wrapper-drop").previousElementSibling.querySelector("p").innerText],selectedtarget)
+            } else {
+                groupedData=groupBy(response, selectedtarget);
+            }
             let currentdrop = event.target.closest("a")
             if (currentdrop == null) {
                 currentdrop = event.target.querySelector("a").innerHTML;
