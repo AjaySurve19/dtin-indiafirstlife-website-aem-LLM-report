@@ -214,35 +214,21 @@
                                     -ms-flex-negative: 0;
                                     flex-shrink: 0;
                                     border-radius: 22.074px;
-                                    position: relative;
+                                    height: 100%;
 
                                     @include mobile {
                                         width: 100%;
                                     }
+                                    .cmp-image{
+                                        img{
+                                            width: 100%;
 
-                                    >.cmp-teaser {
-                                        .cmp-teaser__content {
-                                            position: absolute;
-                                            bottom: 0;
-                                        }
-
-                                        .cmp-teaser__image {
-                                            .cmp-image__image {
-                                                width: 100%;
-
-
-                                            }
                                         }
                                     }
                                 }
 
                                 .image.gb-euqlity-images.global-euqlity-cards {
                                     position: relative;
-                                }
-
-                                .bloomberg-text-ab {
-                                    position: absolute;
-
                                 }
 
                                 .gobal-equity-table-text {
@@ -259,7 +245,12 @@
                                                         border-bottom: 2px dotted #2CC8FF;
                                                         padding: 10px;
                                                         border-right: 2px dotted #2CC8FF;
-                                                        //  padding-right: 13px;
+
+                                                        @include mobile {
+                                                            font-size: 15px;
+                                                            line-height: 14px;
+                                                            padding: 7px;
+                                                        }
                                                     }
 
                                                     & th:last-child {
@@ -277,6 +268,12 @@
                                                         padding: 10px;
                                                         border-bottom: 2px dotted #2CC8FF;
                                                         border-right: 2px dotted #2CC8FF;
+
+                                                        @include mobile {
+                                                            font-size: 11px;
+                                                            line-height: 10px;
+                                                            padding: 7px;
+                                                        }
                                                     }
 
                                                     & td:last-child {
@@ -296,6 +293,10 @@
                                                 }
                                             }
                                         }
+
+                                        p {
+                                            display: none;
+                                        }
                                     }
                                 }
 
@@ -304,16 +305,22 @@
                         }
 
                         .risk-meter-teaser {
-                            margin-top: 23px;
-                            padding-bottom: 16px;
+                            margin-top: 38px;
+                            padding-bottom: 15px;
                             border-bottom: 1.766px dotted #2CC8FF;
 
+                            @include mobile {
+                                margin-top: 20px;
+                                padding-bottom: 20px;
+                            }
+
                             >.cmp-teaser {
-                                margin-left: 51px;
 
                                 .cmp-teaser__content {
                                     display: flex;
                                     gap: 4px;
+                                    align-items: center;
+                                    justify-content: center;
                                     font-family: $gotham-pro;
                                     font-size: rem(22px);
                                     color: #E95A0C;
