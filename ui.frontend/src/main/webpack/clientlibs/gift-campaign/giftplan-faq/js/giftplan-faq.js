@@ -58,10 +58,10 @@ document.addEventListener("DOMContentLoaded", function () {
       for (let i = initiallyDisplayed; i < faqItems.length; i++) {
           faqItems[i].classList.toggle("hidden");
       }
-      if (loadMoreButton.textContent === "Load more") { 
-          loadMoreButton.textContent = "Load less"; 
-      } else {
+      if (loadMoreButton.textContent === "Load less") { 
           loadMoreButton.textContent = "Load more"; 
+      } else {
+          loadMoreButton.textContent = "Load less"; 
       }
   });
 });
