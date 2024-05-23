@@ -187,7 +187,10 @@ const cliArray = [
   {name: 'fundperformanceDrop', module:'fundperformance'},
   {name: 'chatpoopupcore', module:'homepage'},
   {name: 'tenders', module:'tenders'},
-  // {name: 'giftcampaign', module:'giftcampaign'},
+  {name: 'giftplanbanner', module:'giftcampaign'},
+  {name: 'giftplanform', module:'giftcampaign'},
+
+  
 
 
 ]
