@@ -1,5 +1,6 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
-import { callGetFSurrenderForm } from './api'
+import { callGetFSurrenderForm } from './api';
+import { downloadDocument } from "../../../analytics/js/data-layer";
 
 $(document).ready(function () {
 
@@ -60,6 +61,7 @@ $(document).ready(function () {
         var form = $(this).parents('.left_side_inputs');
         var formvaldation = isFormValid(form);
         if (formvaldation) {
+            downloadDocument('coi form','',document.querySelector("#fincialYear .selectedText").innerText.trim(),'download coi form section','');
 
             callGetFSurrenderForm().then(function (res) {
                 // console.log(res);

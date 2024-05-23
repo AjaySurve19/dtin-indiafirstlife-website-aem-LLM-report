@@ -101,7 +101,7 @@ export function rendercards(resp) {
     initializeSMSPopup();
     smscrossIconFunctionalityEvents();
     smsgenderSelectionEvent();
-    smsbookSlotButtonClickEvent();
+    //smsbookSlotButtonClickEvent();
     // Add event listeners to buttons
     document.querySelectorAll('.branchlocator-card .card .btn').forEach(function (button) {
         button.addEventListener('click', function (element) {

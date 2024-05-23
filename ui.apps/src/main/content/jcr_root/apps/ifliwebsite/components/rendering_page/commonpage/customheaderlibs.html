@@ -83,3 +83,6 @@
         </sly>  
     </sly>
 </sly>
+
+<sly data-sly-test="${pageProperties.domainpath}"><input type="hidden" data-domain="${pageProperties.domainpath}" data-contentroot="${pageProperties.rootpath}" id="doaminroot"></sly>
+<sly data-sly-test="${!pageProperties.domainpath}"><input type="hidden" data-domain="${inheritedPageProperties.domainpath}" data-contentroot="${inheritedPageProperties.rootpath}" id="doaminroot"></sly>

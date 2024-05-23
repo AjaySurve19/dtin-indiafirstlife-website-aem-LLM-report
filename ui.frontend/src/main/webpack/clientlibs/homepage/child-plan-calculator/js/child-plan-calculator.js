@@ -955,6 +955,10 @@ function resetclose() {
                         })
 
                         $('.gender-tab').removeClass('active');
+                        if ($('.gender-tab .active').length === 0) {  // Check if there are no elements with 'active' class
+                            $('.img-gray').css('display', 'none');
+                            $('.img-white').css('display', 'inline');
+                        }
                         $('.gender-tab').each(function () {
                             if ($(this).attr('id') == 'maleCustomTab') {
                                 $(this).addClass('active');
@@ -1167,14 +1171,16 @@ function closeallpopup() {
             $(forms).find('input').next('.cross-icon').css('display', 'none');
             $(forms).find('input').removeClass('error-active');
             $(forms).find('.error-txt').removeClass('d-block').text('');
-            const inputField = document.querySelectorAll("#cal-inp-child");
-            if (inputField.length > 0) {
-                inputField.forEach(function (inputField) { 
+            const inputFields = document.querySelectorAll("#cal-inp-child");
+            if (inputFields.length > 0) {
+                inputFields.forEach(function (inputField) { 
                     inputField.datePicker = datePicker;
                     var datePicker = airDatePickerFn(inputField);
                     datePicker.destroy();
-                })}
+                })
+            }
             dobCalenderInitialization();
+            
 
             $('.child-plan-form-wrrp').find('.child-plan-form-wrapper input[type="radio"]').prop('checked', false);
             $('.child-plan-form-wrrp').each(function () {

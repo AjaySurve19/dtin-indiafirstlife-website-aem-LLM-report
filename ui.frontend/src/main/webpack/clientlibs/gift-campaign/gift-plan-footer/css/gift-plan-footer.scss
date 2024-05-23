@@ -2,3 +2,73 @@
 @import './../../../common/common-style/css/fonts';
 @import './../../../common/common-style/css/color';
 
+
+.footer-disclaimer-container.box-container {
+    max-width: inherit;
+    background-color: #6F767B;
+
+}
+
+.footer-disclaimer-container {
+
+    >.cmp-container {
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+
+        .footer-dis-text {
+            .cmp-text {
+                color: #FFF;
+                font-family: $gotham-pro;
+                font-size: rem(12px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 12px;
+                text-align: left;
+                padding: 22px 0px 26px 0px;
+
+                @include mobile {
+                    padding: 59px 0px 19px 0px;
+                    line-height: 11px;
+                }
+
+            }
+        }
+
+        .footer-content-text {
+            padding-bottom: 59px;
+
+            .cmp-text {
+                border-radius: 8px;
+                border: 1px solid var(--white, #FFF);
+                padding: 16px 23px 16px 23px;
+                color: #FFF;
+                font-family: $gotham-pro;
+                font-size: rem(12px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 11.48px;
+                text-align: left;
+
+                @include mobile {
+                    line-height: normal;
+                    padding: 18px 15px;
+                }
+
+                // p {
+                //     color: #FFF;
+                //     font-family: $gotham-pro;
+                //     font-size: rem(12px);
+                //     font-weight: map-get($font-weights, medium);
+                //     line-height: 11.48px;
+                //     text-align: left;
+
+                // }
+            }
+        }
+    }
+
+    @media screen and (max-width: 1366px) and (min-width: 1025px) {
+        .cmp-container {
+            max-width: 93%;
+        }
+    }
+}
