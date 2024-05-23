@@ -9,8 +9,7 @@
         padding: 70px 0px 90px 0px;
 
         @include mobile {
-            padding: 40px 0px 132px 0px;
-            // margin-bottom: 100px;
+            padding: 27px 0px 132px 0px;
         }
     }
 
@@ -48,6 +47,10 @@
                             color: var(--IFL-Blue, #003F7A);
                             padding-bottom: 14px;
                             border-bottom: 3px solid var(--IFL-orange, #E95A0C);
+
+                            @include mobile {
+                                padding-bottom: 19px;
+                            }
                         }
 
                         @include mobile {
@@ -56,11 +59,26 @@
                         }
                     }
                 }
+
+                .cmp-teaser__image {
+                    .cmp-image {
+                        .cmp-image__image {
+                            @include mobile {
+                                width: 94px;
+                                height: 91px;
+                            }
+                        }
+                    }
+                }
             }
         }
 
         .global-funds-crsl-contnr {
             margin-top: 72px;
+
+            @include mobile {
+                margin-top: 29px;
+            }
 
             >.cmp-container {
                 // padding-top: 72px;
@@ -110,7 +128,7 @@
                                 .global-euqlity-cards {
                                     // max-width: 439px;
                                     width: 48%;
-                                    min-height: 193px;
+                                    // min-height: 193px;
                                     flex-shrink: 0;
                                     border-radius: 22.074px;
                                     border: 1.766px solid #2CC8FF;
@@ -118,6 +136,7 @@
 
                                     @include mobile {
                                         width: 100%;
+                                        // min-height: initial;
                                         padding: 12px 22px 12px 12px;
                                     }
 
@@ -169,6 +188,15 @@
                                                 }
                                             }
                                         }
+
+                                        .cmp-teaser__image {
+                                            img {
+                                                @include mobile {
+                                                    width: 62px;
+                                                    height: 62px;
+                                                }
+                                            }
+                                        }
                                     }
                                 }
 
@@ -182,37 +210,25 @@
 
                                 .gb-euqlity-images {
                                     width: 48%;
-                                    min-height: 193px;
+                                    // min-height: 193px;
                                     -ms-flex-negative: 0;
                                     flex-shrink: 0;
                                     border-radius: 22.074px;
-                                    position: relative;
+                                    height: 100%;
 
                                     @include mobile {
                                         width: 100%;
                                     }
+                                    .cmp-image{
+                                        img{
+                                            width: 100%;
 
-                                    >.cmp-teaser {
-                                        .cmp-teaser__content {
-                                            position: absolute;
-                                            bottom: 0;
-                                        }
-
-                                        .cmp-teaser__image {
-                                            .cmp-image__image {
-                                                width: 100%;
-                                            }
                                         }
                                     }
                                 }
 
                                 .image.gb-euqlity-images.global-euqlity-cards {
                                     position: relative;
-                                }
-
-                                .bloomberg-text-ab {
-                                    position: absolute;
-
                                 }
 
                                 .gobal-equity-table-text {
@@ -228,9 +244,19 @@
                                                         line-height: normal;
                                                         border-bottom: 2px dotted #2CC8FF;
                                                         padding: 10px;
-                                                        // border-right: 2px dotted #2CC8FF;
-                                                        //  padding-right: 13px;
+                                                        border-right: 2px dotted #2CC8FF;
+
+                                                        @include mobile {
+                                                            font-size: 15px;
+                                                            line-height: 14px;
+                                                            padding: 7px;
+                                                        }
                                                     }
+
+                                                    & th:last-child {
+                                                        border-right: none;
+                                                    }
+
 
                                                     & td {
                                                         color: #E95A0C;
@@ -242,13 +268,34 @@
                                                         padding: 10px;
                                                         border-bottom: 2px dotted #2CC8FF;
                                                         border-right: 2px dotted #2CC8FF;
+
+                                                        @include mobile {
+                                                            font-size: 11px;
+                                                            line-height: 10px;
+                                                            padding: 7px;
+                                                        }
                                                     }
 
                                                     & td:last-child {
+                                                        border-right: none;
+                                                    }
+                                                }
+
+                                                & tr:last-child {
+
+                                                    td {
                                                         border: none;
+                                                    }
+
+                                                    td:first-child {
+                                                        border-right: 2px dotted #2CC8FF;
                                                     }
                                                 }
                                             }
+                                        }
+
+                                        p {
+                                            display: none;
                                         }
                                     }
                                 }
@@ -258,16 +305,22 @@
                         }
 
                         .risk-meter-teaser {
-                            margin-top: 23px;
-                            padding-bottom: 16px;
+                            margin-top: 38px;
+                            padding-bottom: 15px;
                             border-bottom: 1.766px dotted #2CC8FF;
 
+                            @include mobile {
+                                margin-top: 20px;
+                                padding-bottom: 20px;
+                            }
+
                             >.cmp-teaser {
-                                margin-left: 51px;
 
                                 .cmp-teaser__content {
                                     display: flex;
                                     gap: 4px;
+                                    align-items: center;
+                                    justify-content: center;
                                     font-family: $gotham-pro;
                                     font-size: rem(22px);
                                     color: #E95A0C;
