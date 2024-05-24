@@ -163,15 +163,18 @@ function categoryDropdownClick() {
     dropdownOptions.forEach(function (element) {
       element.addEventListener('click', function (event) {
         var selectedDropdown = event.target.getAttribute("data-category");
+        if (event.target.getAttribute("data-category")== null) { 
+          selectedDropdown=event.target.parentElement.getAttribute("data-category")
+        }
 
         /* clear inputs */
         clearInputValues();
 
         /* change data validation */
-        if (selectedDropdown == "group") {
+        if (selectedDropdown.toLowerCase() == "group") {
           document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'groupPolicyNumber');
         }
-        if (selectedDropdown == "individual") {
+        if (selectedDropdown.toLowerCase() == "retail") {
           document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'policyNumber');
         }
         document.querySelector('.unclaimed-amount-sec #policy').setAttribute("placeholder",event.target.getAttribute("data-keyplaceholder"));
