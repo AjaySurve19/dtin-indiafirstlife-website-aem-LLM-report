@@ -266,9 +266,13 @@
                         border: none;
                         font-size: 20px;
                         font-weight: map-get($font-weights, bold);
+                        display: flex;
+                        align-items: center;
 
                         @include mobile {
                             height: 19px;
+                            font-size: rem(11px);
+                            line-height: 16px;
                         }
                     }
                 }
@@ -276,9 +280,11 @@
                 .giftplan-wrapper {
                     .cmp-container {
                         display: flex;
-                        gap: 22px;
+                        column-gap: 22px;
                         flex-wrap: wrap;
                         padding-bottom: 32px;
+                        row-gap: 0px;
+
 
                         @include mobile {
                             gap: 14px;
@@ -360,6 +366,7 @@
 
                             .show {
                                 display: flex;
+                                justify-content: flex-end;
                             }
 
                             .remove {
@@ -744,6 +751,9 @@
                                             @include tab {
                                                 padding: 7px 10px;
                                             }
+                                            @include mobile{
+                                                padding: 10px 12px;
+                                            }
                                         }
                                         span{
                                             position: absolute;
@@ -812,7 +822,7 @@
                                         font-weight: map-get($font-weights, medium);
                                         line-height: normal;
                                         width: 100%;
-                                        padding: 10px 10px;
+                                        padding: 10px 12px;
                                         height: 32px;
                                         &::placeholder{
                                             color: #B2B2B2;
@@ -867,6 +877,9 @@
                                         font-style: normal;
                                         font-weight: map-get($font-weights, regular);
                                         line-height: normal;
+                                        @include tab{
+                                            width: 27%;
+                                        }
 
                                         @include mobile {
                                             width: 100%;
@@ -982,6 +995,10 @@
                                         width: 100%;
                                         padding: 10px 12px;
                                         height: 32px;
+                                        @include tab{
+                                            max-width: unset;
+                                            width: 100%;
+                                        }
                                         @include mobile{
                                             max-width: unset;
                                             width: 100%;
@@ -1075,6 +1092,8 @@
                                             .dropdown-content {
                                                 li {
                                                     padding: 14px 16px;
+                                                    background: #F4F4F4;
+                                                    border-bottom: 2px solid #D1D1D1;
                                                     a {
 
                                                         color: var(--IFL-Blue, #003F7A);
@@ -1266,6 +1285,7 @@
                                     display: flex;
                                     align-items: center;
                                     text-align: center;
+                                    justify-content: center;
                                     
 
                                     @include mobile {
@@ -1292,6 +1312,9 @@
                                     background: #E95A0C;
                                     border-radius: 65.571px;
                                     text-align: center;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
                                     @include mobile{
                                         font-size: 16px;
                                         line-height: 18px;
