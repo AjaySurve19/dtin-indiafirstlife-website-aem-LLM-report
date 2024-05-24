@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
     jcr:primaryType="nt:unstructured"
     jcr:title="invest In form"
     sling:resourceType="cq/gui/components/authoring/dialog">
@@ -11,145 +12,216 @@
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="granite/ui/components/foundation/container">
                 <items jcr:primaryType="nt:unstructured">
-                    <description
+                    <investintitle
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="Enter Description"
-                        fieldLabel="Enter Description"
-                        name="./description"/>
-                    <askexpert-image
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                        fieldDescription="Askexpert Image"
-                        fieldLabel="Askexpert Image"
-                        name="./askexpertimg"/>
-                    <askexpert-title
+                        fieldDescription="Enter Invest in title"
+                        fieldLabel="Enter Invest in title"
+                        name="./investintitle" />
+                    <namelabel
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="Askexpert Title"
-                        fieldLabel="Askexpert Title"
-                        name="./askexperttitle"/>
-                    <askexpert-description
+                        fieldDescription="Enter Label for Name Field"
+                        fieldLabel="Enter Label for Name Field"
+                        name="./namelabel" />
+                    <mobileplaceholder
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="Askexpert Description"
-                        fieldLabel="Askexpert Description"
-                        name="./askexpertdescription"/>
-                    <gender-label
+                        fieldDescription="Enter placeholder For Mobile Field"
+                        fieldLabel="Enter placeholder For Mobile Field"
+                        name="./mobileplaceholder" />
+                    <mobilelabel
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="gender Label"
-                        fieldLabel="gender label"
-                        name="./genderlabel"/>
-                    <gender-datakey
+                        fieldDescription="Enter Label for Mobile Field"
+                        fieldLabel="Enter Label for Mobile Field"
+                        name="./mobilelabel" />
+                    <mobilevalidation
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="gender datakey"
-                        fieldLabel="gender datakey"
-                        name="./genderDatakey"/>
-                    <askgendermultisection
+                        fieldDescription="Add Validation for Mobile"
+                        fieldLabel="Add Validation for Mobile"
+                        name="./mobilevalidation" />
+
+                    <datelabel
                         jcr:primaryType="nt:unstructured"
-                        jcr:title="Askgender Multifield"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Label for Date Field"
+                        fieldLabel="Enter Label for Date Field"
+                        name="./datelabel" />
+                    <dateplaceholder
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter placeholder for DOB"
+                        fieldLabel="Enter placeholder for DOB"
+                        name="./dateplaceholder" />
+
+                    <datevalidation
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add validation for date"
+                        fieldLabel="Add validation for date"
+                        name="./datevalidation" />
+
+                    <emaillabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter label for Email "
+                        fieldLabel="Enter label for Email"
+                        name="./emaillabel" />
+
+                    <emailplaceholder
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Placeholder For Email "
+                        fieldLabel="Enter Placeholder For Email"
+                        name="./emailplaceholder" />
+
+
+                    <emailvalidation
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add Email Validation "
+                        fieldLabel="Add Email Validation"
+                        name="./emailvalidation" />
+
+                    <incomelabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Label For Income Field"
+                        fieldLabel="Enter Label For Income Field"
+                        name="./incomelabel" />
+
+                    <incomedropdown
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="select concern category Multifield"
                         sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
                         composite="{Boolean}true">
                         <field
                             jcr:primaryType="nt:unstructured"
                             sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
-                            name="./askgendermultisection">
+                            name="./incomemultidrop">
                             <items jcr:primaryType="nt:unstructured">
                                 <column
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/container">
                                     <items jcr:primaryType="nt:unstructured">
-                                        <genderimg
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                            fieldDescription="Add Img path"
-                                            fieldLabel="ADD Img path"
-                                            name="./genderimg"/>
-                                        <genderimgsecond
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                            fieldDescription="ADD Img Second Image"
-                                            fieldLabel="ADD Img Second Image"
-                                            name="./genderimgsecond"/>
-                                        <gendertext
+
+                                        <incomedropdown
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                            fieldDescription="Enter Gender Text"
-                                            fieldLabel="ADD Gender Text"
-                                            name="./gendertext"/>
-                                        <gendercheck
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
-                                            fieldLabel="gender check if tab needs to be active"
-                                            name="./gendercheck"
-                                            text="gender check if tab needs to be active"/>
+                                            fieldDescription="Income Value "
+                                            fieldLabel="Income Value"
+                                            name="./Incomedropdownvalue" />
+
                                     </items>
                                 </column>
                             </items>
                         </field>
-                    </askgendermultisection>
-                    <name-label
+                    </incomedropdown>
+
+                    <educationlabel
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="Name Label"
-                        fieldLabel="Name label"
-                        name="./namelabel"/>
-                    <name-placeholder
+                        fieldDescription="Enter Label For Education Field"
+                        fieldLabel="Enter Label For Education Field"
+                        name="./educationlabel" />
+
+                    <educationdropdown
                         jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="Enter Placeholder"
-                        fieldLabel="Enter Placeholder"
-                        name="./nameplaceholder"/>
-                    <name-datakey
+                        jcr:title="select concern category Multifield"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true">
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            name="./educationmultidrop">
+                            <items jcr:primaryType="nt:unstructured">
+                                <column
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                    <items jcr:primaryType="nt:unstructured">
+
+                                        <educationdropdown
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldDescription="Education Value "
+                                            fieldLabel="Education Value"
+                                            name="./educationdropdown" />
+
+                                    </items>
+                                </column>
+                            </items>
+                        </field>
+                    </educationdropdown>
+
+                    <occupationlabel
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                    fieldDescription="Enter Label For Occupation Field"
+                    fieldLabel="Enter Label For Occupation Field"
+                    name="./occupationlabel" />
+
+                    <occupationdropdown
+                    jcr:primaryType="nt:unstructured"
+                    jcr:title="select concern category Multifield"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                    composite="{Boolean}true">
+                    <field
                         jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="Enter name datakey"
-                        fieldLabel="Enter name datakey"
-                        name="./nameDatakey"/>
-                    <phone-label
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="Phone Label"
-                        fieldLabel="Phone Label"
-                        name="./phonelabel"/>
-                    <phone-placeholder
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="Enter Placeholder"
-                        fieldLabel="Enter Placeholder"
-                        name="./phoneplaceholder"/>
-                    <phone-datakey
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="Enter phone datakey"
-                        fieldLabel="Enter phone datakey"
-                        name="./phoneDatakey"/>
-                    <blue-askbtn
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="blue ask button"
-                        fieldLabel="blue ask button"
-                        name="./blueaskbtn"/>
-                    <blueaskbtndatakey
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="blue ask button datakey"
-                        fieldLabel="blue ask button datakey"
-                        name="./blueaskbtnDatakey"/>
-                    <white-askbtn
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="White ask button"
-                        fieldLabel="White ask button"
-                        name="./whiteaskbtn"/>
-                    <whiteaskbtndatakey
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldDescription="White ask button datakey"
-                        fieldLabel="White ask button datakey"
-                        name="./whiteaskbtnDatakey"/>
+                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                        name="./occupationmultidrop">
+                        <items jcr:primaryType="nt:unstructured">
+                            <column
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                <items jcr:primaryType="nt:unstructured">
+
+                                    <occupationdropdown
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldDescription="Occupation Value "
+                                        fieldLabel="Occupation Value"
+                                        name="./occupationdropdown" />
+
+                                </items>
+                            </column>
+                        </items>
+                    </field>
+                </occupationdropdown>
+
+                <genderlabel
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldDescription="Enter Label For Gender Field"
+                fieldLabel="Enter Label For Gender Field"
+                name="./genderlabel" />
+
+                <checkboxtext
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldDescription="Enter Text for  Checkbox"
+                fieldLabel="Enter Text For Checkbox"
+                name="./checkboxtext" />
+                <submittbnlabel
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldDescription="Enter label for Submit Button"
+                fieldLabel="Enter label for Submit Button"
+                name="./submittbnlabel" />
+
+                <contactbtnlabel
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldDescription="Enter label for Contact Button"
+                fieldLabel="Enter label for Contact Button"
+                name="./contactbtnlabel" />
+
+                
+                
+
+
+
                 </items>
             </column>
         </items>
