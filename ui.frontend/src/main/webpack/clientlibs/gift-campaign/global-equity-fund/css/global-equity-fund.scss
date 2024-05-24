@@ -346,6 +346,11 @@
                                     .cmp-teaser__description {
                                         font-weight: map-get($font-weights, medium);
                                     }
+
+                                    @include mobile {
+                                        font-size: rem(14px);
+                                        line-height: 13px;
+                                    }
                                 }
 
                                 .cmp-teaser__image {
@@ -372,6 +377,8 @@
 
                                 @include mobile {
                                     padding: 0 3.7px;
+                                    font-size: 8px;
+                                    line-height: 7.57px;
                                 }
                             }
                         }
