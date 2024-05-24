@@ -140,7 +140,7 @@ function submitbtnfunctionality() {
     if (submitBtn) {
         submitBtn.addEventListener('click', function (event) {
             // Inside the event listener function, 'this' refers to the submit button element
-            var form = this.closest('.investform');
+            var form = $(this).closest('.investform').find('.input_wrapper');
             var formValidation = isFormValid(form);
             if (formValidation) {
                 console.log("hello");
