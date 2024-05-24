@@ -532,16 +532,16 @@ export function viewAllBtn() {
     params.addEventListener("click", function (event) {
       event.stopImmediatePropagation();
       event.stopPropagation();
-      const ctaText = "view more";
+      let ctaText = event.target.innerText.trim();
       let ctaTitle = "";
       if (event.target.closest('.funddetails-cards') != null) {
-        event.target.closest('.funddetails-cards').querySelector(".title").innerText.trim();
+        ctaTitle = event.target.closest('.fund-cat.funds').querySelector(".title").innerText.trim();
       } else { 
-        event.target.closest('.otherfunds').querySelector(".title").innerText.trim()
+        ctaTitle = event.target.closest('.otherfunds').querySelector(".title").innerText.trim()
       }
-      const applicationId = "";
-      const productId = ""
-      const componentName = "fund performance";
+      let applicationId = "";
+      let productId = ""
+      let componentName = "fund performance";
       ctaInteraction(ctaText, ctaTitle, componentName,applicationId,productId);
       if (document.querySelector(".ifl-fund-performance .fund-detail-main").style.display == 'none' || document.querySelector(".ifl-fund-performance .fund-detail-main").style.display == 'none') {
         document.querySelector(".ifl-fund-performance .fund-detail-main").style.display = 'block';
