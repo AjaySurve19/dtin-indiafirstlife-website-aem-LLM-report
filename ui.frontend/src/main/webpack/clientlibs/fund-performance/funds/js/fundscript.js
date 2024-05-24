@@ -550,6 +550,11 @@ export function viewAllBtn() {
         cards.style.display = 'none';
       });
       individualfundDetails(event);
+      
+      document.querySelectorAll('.dropdown-content').forEach(function (container) {
+        container.classList.remove("dsp-block");
+        container.classList.add("dsp-none");
+      });
     })
   })
 }

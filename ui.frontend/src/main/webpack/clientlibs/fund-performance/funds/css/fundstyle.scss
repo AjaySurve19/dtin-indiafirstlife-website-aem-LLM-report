@@ -86,9 +86,18 @@
                             line-height: 25.6px;
                             letter-spacing: -0.3px;
                             font-weight: map-get($font-weights, regular);
+                            cursor: pointer;
 
+
+                            &.active {
+                                background: #FFEFE4;
+                            }
                             &:hover {
                                 background: #FFEFE4;
+                            }
+                            
+                            a {
+                                cursor: pointer;
                             }
                         }
 
