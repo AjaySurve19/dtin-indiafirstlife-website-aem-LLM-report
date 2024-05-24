@@ -30,6 +30,7 @@
     }
 
     .cmp-container {
+      
         .plan-container {
             grid-area: first;
 
@@ -1315,6 +1316,10 @@
                                     display: flex;
                                     align-items: center;
                                     justify-content: center;
+                                    @include tab{
+                                        max-width: unset;
+                                        width: 100%;
+                                    }
                                     @include mobile{
                                         font-size: 16px;
                                         line-height: 18px;
