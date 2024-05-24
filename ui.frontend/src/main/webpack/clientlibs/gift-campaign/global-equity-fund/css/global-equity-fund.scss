@@ -32,7 +32,6 @@
 
                 .cmp-teaser__content {
                     .cmp-teaser__description {
-                        // color: #E95A0C;
                         font-family: $gotham-pro;
                         font-size: rem(40px);
                         font-weight: map-get($font-weights, bold);
@@ -81,17 +80,19 @@
             }
 
             >.cmp-container {
-                // padding-top: 72px;
                 max-width: 1056px;
                 margin: 0 auto;
                 width: 100%;
 
-
                 .equity-fund-carousel-contnr {
                     border-radius: 22px;
-                    padding: 50px;
                     // box-shadow: 8px 6px 14.3px rgba(0, 0, 0, 0.20);
                     background-image: linear-gradient(122deg, #A1E6FF -53.8%, #FFF 35.6%);
+                    padding: 52px 37px 33px 51px;
+
+                    @include tab {
+                        padding: 43px 30px 30px 30px;
+                    }
 
                     @include mobile {
                         padding: 39px 22px;
@@ -101,6 +102,12 @@
 
                         .equity-fund-texts {
                             margin-bottom: 25px;
+                            padding-left: 24px;
+
+                            @include mobile {
+                                margin-bottom: 20px;
+                                padding: 0;
+                            }
 
                             .cmp-text {
                                 color: #003F7A;
@@ -125,6 +132,12 @@
                                 flex-wrap: wrap;
                                 gap: 21px 33px;
 
+                                @include mobile {
+                                    flex-wrap: initial;
+                                    flex-direction: column;
+                                    gap: 20px;
+                                }
+
                                 .global-euqlity-cards {
                                     // max-width: 439px;
                                     width: 48%;
@@ -133,6 +146,10 @@
                                     border-radius: 22.074px;
                                     border: 1.766px solid #2CC8FF;
                                     padding: 21px;
+
+                                    @include tab {
+                                        width: 47%;
+                                    }
 
                                     @include mobile {
                                         width: 100%;
@@ -219,16 +236,13 @@
                                     @include mobile {
                                         width: 100%;
                                     }
-                                    .cmp-image{
-                                        img{
+
+                                    .cmp-image {
+                                        img {
                                             width: 100%;
 
                                         }
                                     }
-                                }
-
-                                .image.gb-euqlity-images.global-euqlity-cards {
-                                    position: relative;
                                 }
 
                                 .gobal-equity-table-text {
@@ -243,7 +257,7 @@
                                                         font-weight: map-get($font-weights, bold);
                                                         line-height: normal;
                                                         border-bottom: 2px dotted #2CC8FF;
-                                                        padding: 10px;
+                                                        padding: 8px;
                                                         border-right: 2px dotted #2CC8FF;
 
                                                         @include mobile {
@@ -257,7 +271,6 @@
                                                         border-right: none;
                                                     }
 
-
                                                     & td {
                                                         color: #E95A0C;
                                                         text-align: center;
@@ -265,7 +278,7 @@
                                                         font-size: rem(18px);
                                                         font-weight: map-get($font-weights, medium);
                                                         line-height: normal;
-                                                        padding: 10px;
+                                                        padding: 8px;
                                                         border-bottom: 2px dotted #2CC8FF;
                                                         border-right: 2px dotted #2CC8FF;
 
@@ -333,6 +346,11 @@
                                     .cmp-teaser__description {
                                         font-weight: map-get($font-weights, medium);
                                     }
+
+                                    @include mobile {
+                                        font-size: rem(14px);
+                                        line-height: 13px;
+                                    }
                                 }
 
                                 .cmp-teaser__image {
@@ -345,12 +363,23 @@
                             padding-top: 12px;
                             margin-left: 30px;
 
+                            @include mobile {
+                                padding-top: 20px;
+                                margin: 0;
+                            }
+
                             >.cmp-text {
                                 color: var(--IFL-Blue, #003F7A);
                                 font-family: $gotham-pro;
                                 font-size: rem(12px);
                                 font-weight: map-get($font-weights, bold);
                                 line-height: normal;
+
+                                @include mobile {
+                                    padding: 0 3.7px;
+                                    font-size: 8px;
+                                    line-height: 7.57px;
+                                }
                             }
                         }
                     }
@@ -367,7 +396,7 @@
                 }
 
                 .slick-next {
-                    right: -73px;
+                    right: -60px;
 
                     @include mobile {
                         right: 156px;
@@ -400,11 +429,56 @@
             width: initial;
         }
     }
+}
 
-    @media screen and (max-width: 1206px) and (min-width: 1025px) {
-        .global-funds-crsl-contnr {
-            >.cmp-container {
-                padding: 0 40px;
+@media screen and (max-width: 1206px) and (min-width: 1025px) {
+    .global-equity-fund-cont {
+        >.cmp-container {
+            .global-funds-crsl-contnr {
+                >.cmp-container {
+                    padding: 0 40px;
+
+                    .slick-prev {
+                        left: -50px;
+                    }
+
+                    .slick-next {
+                        right: 11px;
+                    }
+
+                    .equity-fund-carousel-contnr {
+                        >.cmp-container {
+                            .equity-fund-cards-container {
+                                >.cmp-container {
+                                    .global-euqlity-cards {
+                                        width: 47%;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 1025px) and (min-width: 768px) {
+    .global-equity-fund-cont {
+        >.cmp-container {
+            .global-funds-crsl-contnr {
+                >.cmp-container {
+                    padding: 0 30px;
+
+                    .slick-prev {
+                        left: -40px;
+                    }
+
+                    .slick-next {
+                        right: 14px;
+                    }
+                }
             }
         }
     }

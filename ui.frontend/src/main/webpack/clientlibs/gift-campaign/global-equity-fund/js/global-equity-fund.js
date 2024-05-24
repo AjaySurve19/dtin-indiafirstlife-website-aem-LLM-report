@@ -11,7 +11,7 @@ $(document).ready(function () {
         breakpoint: 768,
         settings: {
           arrows: true,
-          dots: true,
+          dots: false,
         },
       },
     ],

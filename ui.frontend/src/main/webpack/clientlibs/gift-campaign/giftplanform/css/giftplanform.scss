@@ -10,12 +10,15 @@
         grid-template-areas:
             "first form"
             "second form";
+            gap: 7%;
 
         @include tab {
             grid-template-areas:
                 "first"
                 "form"
                 "second";
+            gap: 0px;
+
         }
 
         @include mobile {
@@ -261,9 +264,15 @@
                         padding: 5px 7px;
                         color: #ffffff;
                         border: none;
+                        font-size: 20px;
+                        font-weight: map-get($font-weights, bold);
+                        display: flex;
+                        align-items: center;
 
                         @include mobile {
                             height: 19px;
+                            font-size: rem(11px);
+                            line-height: 16px;
                         }
                     }
                 }
@@ -271,9 +280,11 @@
                 .giftplan-wrapper {
                     .cmp-container {
                         display: flex;
-                        gap: 22px;
+                        column-gap: 22px;
                         flex-wrap: wrap;
                         padding-bottom: 32px;
+                        row-gap: 0px;
+
 
                         @include mobile {
                             gap: 14px;
@@ -354,7 +365,8 @@
                             }
 
                             .show {
-                                display: block;
+                                display: flex;
+                                justify-content: flex-end;
                             }
 
                             .remove {
@@ -444,6 +456,7 @@
 
                                 @include mobile {
                                     display: block;
+                                    margin-bottom: 28px;
                                 }
 
 
@@ -485,7 +498,7 @@
 
                                         width: 100%;
                                         border-radius: 31px;
-                                        padding: 7px 15px;
+                                        padding: 10px 12px;
                                         height: 32px;
                                         color: var(--IFL-Blue, #003F7A);
                                         font-family: $gotham-pro;
@@ -548,6 +561,7 @@
 
                                 @include mobile {
                                     display: block;
+                                    margin-bottom: 28px;
                                 }
 
 
@@ -597,29 +611,9 @@
                                         .country-code {
                                             max-width: 32px;
                                             width: 100%;
-                                            padding: 12px 3px 6px 5px;
+                                            padding: 5px 3px;
                                             border-radius: 6.328px;
                                             border: 0.904px solid #858585;
-                                            color: #B2B2B2;
-                                            font-family: $gotham-pro;
-                                            font-size: rem(12px);
-                                            font-style: normal;
-                                            font-weight: map-get($font-weights, medium);
-                                            line-height: normal;
-
-                                            @include mobile {
-                                                height: 32px;
-                                            }
-
-
-                                        }
-
-                                        .mobnumber {
-                                            max-width: 109px;
-                                            width: 100%;
-                                            border-radius: 6.328px;
-                                            border: 0.904px solid #858585;
-                                            padding: 7px 12px;
                                             color: #003F7A;
                                             font-family: $gotham-pro;
                                             font-size: rem(16px);
@@ -627,19 +621,47 @@
                                             font-weight: map-get($font-weights, medium);
                                             line-height: normal;
 
-                                            @include tab {
-                                                max-width: unset;
-                                                width: 100%;
-                                            }
-
                                             @include mobile {
-                                                max-width: unset;
-                                                width: 100%;
                                                 height: 32px;
                                             }
 
 
                                         }
+                                        .cont-wrap{
+                                            height: 32px;
+                                            @include tab{
+                                                width: 100%;
+                                            }
+                                            .mobnumber {
+                                                max-width: 109px;
+                                                width: 100%;
+                                                border-radius: 6.328px;
+                                                border: 0.904px solid #858585;
+                                                padding: 10px 12px;
+                                                color: #003F7A;
+                                                font-family: $gotham-pro;
+                                                font-size: rem(16px);
+                                                font-style: normal;
+                                                font-weight: map-get($font-weights, medium);
+                                                line-height: normal;
+                                                height: 100%;
+    
+                                                @include tab {
+                                                    max-width: unset;
+                                                    width: 100%;
+                                                }
+    
+                                                @include mobile {
+                                                    max-width: unset;
+                                                    width: 100%;
+                                                    height: 32px;
+                                                }
+    
+    
+                                            }
+                                        }
+
+                                       
                                         span{
                                             position: absolute;
                                             top: 34px;
@@ -689,6 +711,7 @@
                                         font-weight: map-get($font-weights, medium);
                                         line-height: normal;
                                         position: relative;
+                                        height: 32px;
 
                                         @include tab {
                                             max-width: unset;
@@ -705,7 +728,7 @@
 
                                         .dateinput {
                                             width: 100%;
-                                            padding: 7px 15px;
+                                            padding: 10px 12px;
                                             border-radius: 6.328px;
                                             border: 0.904px solid #858585;
                                             color: var(--IFL-Blue, #003F7A);
@@ -714,6 +737,7 @@
                                             font-style: normal;
                                             font-weight: map-get($font-weights, medium);
                                             line-height: normal;
+                                            height: 100%;
 
                                             &::placeholder {
                                                 color: #B2B2B2;
@@ -726,6 +750,9 @@
 
                                             @include tab {
                                                 padding: 7px 10px;
+                                            }
+                                            @include mobile{
+                                                padding: 10px 12px;
                                             }
                                         }
                                         span{
@@ -750,7 +777,7 @@
                                 justify-content: space-between;
 
                                 @include mobile {
-                                    margin-bottom: 25px;
+                                    margin-bottom: 28px;
                                 }
 
 
@@ -795,7 +822,11 @@
                                         font-weight: map-get($font-weights, medium);
                                         line-height: normal;
                                         width: 100%;
-                                        padding: 7px 15px;
+                                        padding: 10px 12px;
+                                        height: 32px;
+                                        &::placeholder{
+                                            color: #B2B2B2;
+                                        }
 
                                         @include mobile {
                                             height: 32px;
@@ -830,6 +861,7 @@
 
                                 @include mobile {
                                     display: block;
+                                    margin-bottom: 28px;
                                 }
 
                                 .income-wrapper {
@@ -845,6 +877,9 @@
                                         font-style: normal;
                                         font-weight: map-get($font-weights, regular);
                                         line-height: normal;
+                                        @include tab{
+                                            width: 27%;
+                                        }
 
                                         @include mobile {
                                             width: 100%;
@@ -861,6 +896,7 @@
                                         justify-content: space-between;
                                         border-radius: 6.328px;
                                         border: 0.904px solid #858585;
+                                        padding: 10px 12px;
 
                                         @include tab {
                                             max-width: unset;
@@ -872,6 +908,15 @@
                                             width: 100%;
                                             height: 32px;
                                         }
+
+                                        &::after{
+                                            content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                            height: 16px;
+                                            width: 16px;
+                                            transform: rotate(0deg);
+                                        }
+
+                                      
 
                                         .dropdown_wrap {
                                             width: 100%;
@@ -900,6 +945,7 @@
 
                                             .dropdown-content {
                                                 li {
+                                                    padding: 14px 16px;
                                                     a {
                                                         color: var(--IFL-Blue, #003F7A);
                                                         font-family: $gotham-pro;
@@ -909,9 +955,21 @@
                                                         line-height: normal;
                                                     }
                                                 }
+
+                                              
+        
                                             }
                                         }
                                     }
+                                    .rotate_img {
+                                        &::after{
+                                            content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                            height: 16px;
+                                            width: 16px;
+                                            transform: rotate(180deg);
+                                        }
+                                    }
+                                   
 
                                 }
 
@@ -932,6 +990,21 @@
                                         margin-top: 25px;
                                         gap: 10px;
                                     }
+                                    .dropdown_container{
+                                        max-width: 151px;
+                                        width: 100%;
+                                        padding: 10px 12px;
+                                        height: 32px;
+                                        @include tab{
+                                            max-width: unset;
+                                            width: 100%;
+                                        }
+                                        @include mobile{
+                                            max-width: unset;
+                                            width: 100%;
+                                        }
+
+                                    }
 
                                 }
                             }
@@ -941,7 +1014,7 @@
                                 align-items: center;
                                 gap: 5px;
                                 justify-content: space-between;
-                                margin-bottom: 33px;
+                                margin-bottom: 27px;
 
                                 @include mobile {
                                     display: block;
@@ -966,13 +1039,14 @@
 
 
                                     .dropdown_container {
-                                        max-width: 175px;
+                                        max-width: 135px;
                                         width: 100%;
                                         height: 32px;
                                         display: flex;
                                         justify-content: space-between;
                                         border-radius: 6.328px;
                                         border: 0.904px solid #858585;
+                                        height: 32px;
 
                                         @include tab {
                                             max-width: unset;
@@ -983,7 +1057,13 @@
                                             max-width: unset;
                                             width: 100%;
                                         }
-
+                                        &::after{
+                                            content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                            height: 16px;
+                                            width: 16px;
+                                            transform: rotate(0deg);
+                                        }
+                                      
                                         .dropdown_wrap {
                                             width: 100%;
 
@@ -1011,6 +1091,9 @@
 
                                             .dropdown-content {
                                                 li {
+                                                    padding: 14px 16px;
+                                                    background: #F4F4F4;
+                                                    border-bottom: 2px solid #D1D1D1;
                                                     a {
 
                                                         color: var(--IFL-Blue, #003F7A);
@@ -1023,9 +1106,20 @@
 
 
                                                 }
+                                              
                                             }
+                                           
                                         }
                                     }
+                                    .rotate_img {
+                                        &::after{
+                                            content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                            height: 16px;
+                                            width: 16px;
+                                            transform: rotate(180deg);
+                                        }
+                                    }
+                                   
 
                                 }
 
@@ -1036,7 +1130,7 @@
                                     width: 95%;
 
                                     @include mobile {
-                                        margin-top: 25px;
+                                        margin-top: 27px;
                                         width: 100%;
                                     }
 
@@ -1140,6 +1234,7 @@
                                     .active {
                                         background: #E95A0C;
                                         color: #ffffff;
+                                        border: none;
 
                                     }
 
@@ -1189,12 +1284,14 @@
                                     padding: 7px 12px;
                                     display: flex;
                                     align-items: center;
+                                    text-align: center;
+                                    justify-content: center;
                                     
 
                                     @include mobile {
                                         font-size: 16px;
                                         line-height: 18px;
-                                        max-width: 121px;
+                                        max-width: unset;
                                         width: 100%;
                                         height: 26px;
                                         padding: 7px 12px;
@@ -1214,6 +1311,10 @@
                                     line-height: 24px;
                                     background: #E95A0C;
                                     border-radius: 65.571px;
+                                    text-align: center;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
                                     @include mobile{
                                         font-size: 16px;
                                         line-height: 18px;

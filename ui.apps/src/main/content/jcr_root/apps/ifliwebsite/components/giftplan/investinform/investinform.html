@@ -1,25 +1,28 @@
 <div class="investin-container">
-    <p class="investin-title">Invest in dollars. Earn in dollars.</p>
+    <p class="investin-title">${properties.investintitle}</p>
     <div class="blueline"></div>
     <div class="investform">
-        <div class="name-label-wrapper">
+        <div class="name-label-wrapper input_wrapper">
             <label for="" class="name-label">Name :</label>
             <div class="name-wrapper">
-                <input type="text" placeholder="Full Name (First and Last)" class="name-input" data-validation="fullname">
+                <input type="text" placeholder="Full Name (First and Last)" class="name-input"
+                    data-validation="fullname">
                 <span class="error-txt"></span>
                 <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
                     class="right-icon-place">
             </div>
 
         </div>
-        <div class="mobile-date-wrapper">
+        <div class="mobile-date-wrapper ">
             <div class="mobileno-wrapper">
-                <label class="mobileno name-label" for="">Mobile No:</label>
+                <label class="mobileno name-label" for="">${properties.mobilelabel}</label>
                 <div class="no-code-wrapper">
+
                     <input type="text" class="country-code" placeholder="+91">
-                    <div class="cont-wrap">
-                    <input type="text" placeholder="xxxxxxxxxx" class="mobnumber" data-validation="mobileNo">
-                    <span class="error-txt"></span>
+                    <div class="cont-wrap input_wrapper">
+                        <input type="text" placeholder="${properties.mobileplaceholder}" class="mobnumber"
+                            data-validation="${properties.mobilevalidation}">
+                        <span class="error-txt"></span>
 
                     </div>
                     <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
@@ -28,10 +31,11 @@
                 </div>
 
             </div>
-            <div class="dob-wrapper">
-                <label for="" class="date-label">Date of Birth:</label>
+            <div class="dob-wrapper input_wrapper">
+                <label for="" class="date-label">${properties.datelabel}</label>
                 <div class="dateinput-wrapper">
-                    <input type="text" class="dateinput" placeholder="DD \ MM \ YYYY" data-validation="dobValidation">
+                    <input type="text" class="dateinput" placeholder="${properties.dateplaceholder}"
+                        data-validation="${properties.datevalidation}">
                     <span class="error-txt"></span>
 
                 </div>
@@ -40,10 +44,11 @@
 
 
         </div>
-        <div class="email-wrapper">
-            <label for="" class="emaillabel">Email ID:</label>
+        <div class="email-wrapper input_wrapper">
+            <label for="" class="emaillabel">${properties.emaillabel}</label>
             <div class="emailip-wrapper">
-                <input type="text" class="email-input" placeholder="Your Email Id" data-validation="emailaddressValidation">
+                <input type="text" class="email-input" placeholder="${properties.emailplaceholder}"
+                    data-validation="${properties.emailvalidation}">
                 <span class="error-txt"></span>
                 <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
                     class="right-icon-place">
@@ -54,26 +59,40 @@
         </div>
         <div class="income-education-container">
             <div class="income-wrapper">
-                <label for="" class="income-label">Income :</label>
-                <div class="dropdown_container select-concern-catergory gender-select rotate_img incomedrop">
+                <label for="" class="income-label">${properties.incomelabel}</label>
+                <div class="dropdown_container select-concern-catergory gender-select incomedrop">
                     <div class="dropdown_wrap">
                         <p class="selectedText" data-default="Male" data-key="gender">Select</p>
                         <ul class="dropdown-content dsp-none">
-                            <li data-value="male" class="active"><a>Male</a></li>
-                            <li data-value="female"><a>Female</a></li>
+                            <sly data-sly-list.variable="${resource.listChildren}">
+                                <sly data-sly-test="${variable.name == 'incomemultidrop'}">
+                                    <sly data-sly-list.variableone="${variable.children}">
+                                        <li data-value="male" class="active"><a>${variableone.Incomedropdownvalue}</a>
+                                        </li>
+                                        <!-- <li data-value="female"><a>Female</a></li> -->
+                                    </sly>
+                                </sly>
+                            </sly>
+
                         </ul>
                     </div>
                 </div>
 
             </div>
             <div class="education-wrapper income-wrapper">
-                <label for="" class="income-label">Education:</label>
-                <div class="dropdown_container select-concern-catergory gender-select rotate_img">
+                <label for="" class="income-label">${properties.educationlabel}</label>
+                <div class="dropdown_container select-concern-catergory gender-select">
                     <div class="dropdown_wrap">
                         <p class="selectedText" data-default="Male" data-key="gender">Select</p>
                         <ul class="dropdown-content dsp-none">
-                            <li data-value="male" class="active"><a>Male</a></li>
-                            <li data-value="female"><a>Female</a></li>
+                            <sly data-sly-list.variable="${resource.listChildren}">
+                                <sly data-sly-test="${variable.name == 'educationmultidrop'}">
+                                    <sly data-sly-list.variabletwo="${variable.children}">
+                                        <li data-value="" class="active"><a>${variabletwo.educationdropdown}</a></li>
+                                    </sly>
+                                </sly>
+                            </sly>
+                            <!-- <li data-value="female"><a>Female</a></li> -->
                         </ul>
                     </div>
                 </div>
@@ -83,13 +102,20 @@
 
         <div class="occupation-gender-container">
             <div class="income-wrapper occupation-cont">
-                <label for="" class="income-label">Occupation:</label>
-                <div class="dropdown_container select-concern-catergory gender-select rotate_img">
+                <label for="" class="income-label">${properties.occupationlabel}</label>
+                <div class="dropdown_container select-concern-catergory gender-select">
                     <div class="dropdown_wrap">
                         <p class="selectedText" data-default="Male" data-key="gender">Select</p>
                         <ul class="dropdown-content dsp-none">
-                            <li data-value="male" class="active"><a>Male</a></li>
-                            <li data-value="female"><a>Female</a></li>
+                            <sly data-sly-list.variable="${resource.listChildren}">
+                                <sly data-sly-test="${variable.name == 'occupationmultidrop'}">
+                                    <sly data-sly-list.variablethree="${variable.children}">
+                                        <li data-value="male" class="active"><a>${variablethree.occupationdropdown}</a></li>
+                                    </sly>
+                                </sly>
+                            </sly>
+
+                            <!-- <li data-value="female"><a>Female</a></li> -->
                         </ul>
                     </div>
                 </div>
@@ -109,12 +135,12 @@
         <div class="check-container">
             <input type="checkbox" class="checkboximg">
             <p class="checktxt">
-                I authorise IndiaFirst Life to contact me overriding my registry on NDNC
+               ${properties.checkboxtext}
             </p>
         </div>
         <div class="submit-contact-wrapper">
-            <a href="#" class="submit-btn">Submit Now</a>
-            <a href="#" class="contact-btn">Contact Us Now</a>
+            <a href="#" class="submit-btn">${properties.submittbnlabel}</a>
+            <a href="#" class="contact-btn">${properties.contactbtnlabel}</a>
 
         </div>
     </div>
