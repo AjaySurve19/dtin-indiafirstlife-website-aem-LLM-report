@@ -1,0 +1,60 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+
+
+.thankyoumesg{
+    .cmp-text{
+        margin-bottom: 61px;
+        margin-top: 108px;
+        @include mobile{
+            margin-top: 37px;
+            margin-bottom: 33px;
+        }
+        p{
+            font-size: rem(32px);
+            line-height: 32px;
+            font-family: $gotham-pro;
+            font-weight: map-get($font-weights, bold);
+            color: #003F7A;
+            text-align: center;
+            @include mobile{
+                font-size: 18px;
+                line-height: 18px;
+            }
+
+
+        }
+    }
+}
+.contactdetails{
+    .cmp-text{
+        border: 1px solid #003F7A;
+        border-radius: 31px;
+        margin-bottom: 113px;
+        @include mobile{
+            border-radius: 17px;
+            border: 1.7px solid #003F7A;
+
+            
+        }
+        p{
+            font-size: rem(24px);
+            line-height: 22px.97;
+            font-family: $gotham-pro;
+            font-weight: map-get($font-weights, regular);
+            color: #003F7A;
+            text-align: center;
+            padding: 21px 103px 21px 101px;
+
+            @include mobile{
+                font-size: 13px;
+                padding: 17px 9px 12px 8px;
+
+            }
+            
+
+        }
+    }
+}
