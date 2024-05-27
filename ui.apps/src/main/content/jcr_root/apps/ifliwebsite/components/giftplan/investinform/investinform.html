@@ -22,11 +22,12 @@
                     <div class="cont-wrap input_wrapper">
                         <input type="text" placeholder="${properties.mobileplaceholder}" class="mobnumber"
                             data-validation="${properties.mobilevalidation}">
+                        <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                            alt="right-icon-placeholder" class="right-icon-place">
                         <span class="error-txt"></span>
 
                     </div>
-                    <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
-                        class="right-icon-place">
+
 
                 </div>
 
@@ -62,14 +63,13 @@
                 <label for="" class="income-label">${properties.incomelabel}</label>
                 <div class="dropdown_container select-concern-catergory gender-select incomedrop">
                     <div class="dropdown_wrap">
-                        <p class="selectedText" data-default="Male" data-key="gender">Select</p>
+                        <p class="selectedText" data-default="Select" data-key="">Select</p>
                         <ul class="dropdown-content dsp-none">
                             <sly data-sly-list.variable="${resource.listChildren}">
                                 <sly data-sly-test="${variable.name == 'incomemultidrop'}">
                                     <sly data-sly-list.variableone="${variable.children}">
                                         <li data-value="male" class="active"><a>${variableone.Incomedropdownvalue}</a>
                                         </li>
-                                        <!-- <li data-value="female"><a>Female</a></li> -->
                                     </sly>
                                 </sly>
                             </sly>
@@ -83,7 +83,7 @@
                 <label for="" class="income-label">${properties.educationlabel}</label>
                 <div class="dropdown_container select-concern-catergory gender-select">
                     <div class="dropdown_wrap">
-                        <p class="selectedText" data-default="Male" data-key="gender">Select</p>
+                        <p class="selectedText" data-default="Select" data-key="">Select</p>
                         <ul class="dropdown-content dsp-none">
                             <sly data-sly-list.variable="${resource.listChildren}">
                                 <sly data-sly-test="${variable.name == 'educationmultidrop'}">
@@ -92,7 +92,6 @@
                                     </sly>
                                 </sly>
                             </sly>
-                            <!-- <li data-value="female"><a>Female</a></li> -->
                         </ul>
                     </div>
                 </div>
@@ -105,17 +104,17 @@
                 <label for="" class="income-label">${properties.occupationlabel}</label>
                 <div class="dropdown_container select-concern-catergory gender-select">
                     <div class="dropdown_wrap">
-                        <p class="selectedText" data-default="Male" data-key="gender">Select</p>
+                        <p class="selectedText" data-default="Select" data-key="">Select</p>
                         <ul class="dropdown-content dsp-none">
                             <sly data-sly-list.variable="${resource.listChildren}">
                                 <sly data-sly-test="${variable.name == 'occupationmultidrop'}">
                                     <sly data-sly-list.variablethree="${variable.children}">
-                                        <li data-value="male" class="active"><a>${variablethree.occupationdropdown}</a></li>
+                                        <li data-value="male" class="active"><a>${variablethree.occupationdropdown}</a>
+                                        </li>
                                     </sly>
                                 </sly>
                             </sly>
 
-                            <!-- <li data-value="female"><a>Female</a></li> -->
                         </ul>
                     </div>
                 </div>
@@ -135,7 +134,7 @@
         <div class="check-container">
             <input type="checkbox" class="checkboximg">
             <p class="checktxt">
-               ${properties.checkboxtext}
+                ${properties.checkboxtext}
             </p>
         </div>
         <div class="submit-contact-wrapper">
