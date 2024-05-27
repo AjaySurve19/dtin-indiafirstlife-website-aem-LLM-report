@@ -30,11 +30,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
 /* Input cross icon funtionality */
 function crossIconFunctionalityEvents() {
-    var crossIcons = $('.investform .no-code-wrapper .right-icon-place, .investform .name-wrapper .right-icon-place,.investform .emailip-wrapper .right-icon-place');
-    var inputFields = $('.investform .name-wrapper input,.investform .no-code-wrapper input, .investform .emailip-wrapper input');
+    var crossIcons = $('.investform .no-code-wrapper .right-icon-place, .investform .name-wrapper .right-icon-place,.investform .emailip-wrapper .right-icon-place, .investform .mobile-date-wrapper .mobileno-wrapper .cont-wrap .right-icon-place');
+    var inputFields = $('.investform .name-wrapper input,.investform .no-code-wrapper input, .investform .emailip-wrapper input ,.mobile-date-wrapper .mobileno-wrapper .cont-wrap input');
 
     crossIcons.on('click', function (event) {
-        var inputWrapper = $(event.target).closest('.name-wrapper ,.mobnumber,.emailip-wrapper');
+        var inputWrapper = $(event.target).closest('.name-wrapper ,.mobnumber,.emailip-wrapper,.mobile-date-wrapper .mobileno-wrapper .cont-wrap');
         inputWrapper.find('input').val('');
         inputWrapper.find('input').removeClass('error-active');
         inputWrapper.find('.error-txt').text('');
@@ -42,7 +42,7 @@ function crossIconFunctionalityEvents() {
     });
 
     inputFields.on('input', function (event) {
-        var crossIcon = $(event.target).closest('.name-wrapper, .mobnumber,.emailip-wrapper').find('.right-icon-place');
+        var crossIcon = $(event.target).closest('.name-wrapper, .mobnumber,.emailip-wrapper ,.mobile-date-wrapper .mobileno-wrapper .cont-wrap').find('.right-icon-place');
         if (crossIcon.length) {
             if ($(event.target).val().trim() !== '') {
                 crossIcon.show();
@@ -143,10 +143,55 @@ function submitbtnfunctionality() {
             var form = $(this).closest('.investform').find('.input_wrapper');
             var formValidation = isFormValid(form);
             if (formValidation) {
-                console.log("hello");
+                console.log("form is valid");
+
+                formreset()
             }
         });
     }
 
 }
 
+
+function formreset() {
+    document.querySelector('.investform .name-input').value = '';
+    document.querySelector('.investform .mobnumber').value = '';
+    document.querySelector('.investform .dateinput').value = '';
+    document.querySelector('.investform .email-input').value = '';
+    var defaultOptions = document.querySelectorAll('.selectedText');
+    defaultOptions.forEach(function (defaultOption) {
+        defaultOption.textContent = defaultOption.getAttribute('data-default');
+    });
+
+    var selectedTexts = document.querySelectorAll('.selectedText');
+
+    selectedTexts.forEach(function (element) {
+        element.classList.remove('blueclr');
+    });
+
+
+    var genderDivs = document.querySelectorAll('.gender-container div');
+    genderDivs.forEach(function (div, index) {
+        div.classList.remove('active');
+        if (index === 0) {
+            div.classList.add('active');
+        }
+    });
+
+    // hide all icons
+    var investinContainers = document.querySelectorAll('.investin-container');
+
+    investinContainers.forEach(function (container) {
+        var rightIconPlaces = container.querySelectorAll('.right-icon-place');
+        rightIconPlaces.forEach(function (element) {
+            element.style.display = 'none';
+        });
+    });
+
+
+
+
+
+
+
+}

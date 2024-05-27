@@ -634,7 +634,7 @@
                                                 width: 100%;
                                             }
                                             .mobnumber {
-                                                max-width: 109px;
+                                                // max-width: 156px;
                                                 width: 100%;
                                                 border-radius: 6.328px;
                                                 border: 0.904px solid #858585;
@@ -697,13 +697,13 @@
                                         font-style: normal;
                                         font-weight: map-get($font-weights, regular);
                                         line-height: normal;
-                                        max-width: 121px;
+                                        max-width: 54px;
                                         width: 100%;
                                     }
 
                                     .dateinput-wrapper {
 
-                                        max-width: 167px;
+                                        // max-width: 167px;
                                         width: 100%;
                                         color: var(--IFL-Blue, #003F7A);
                                         font-family: $gotham-pro;
@@ -924,7 +924,7 @@
 
                                             .selectedText {
                                                 text-align: left;
-                                                color: var(--IFL-Blue, #003F7A);
+                                                color: var(--IFL-Blue, #B2B2B2);
                                                 font-family: $gotham-pro;
                                                 font-size: rem(16px);
                                                 font-style: normal;
@@ -1069,7 +1069,7 @@
                                             width: 100%;
 
                                             .selectedText {
-                                                color: var(--IFL-Blue, #003F7A);
+                                                color: var(--IFL-Blue, #B2B2B2);
                                                 font-family: $gotham-pro;
                                                 font-size: rem(16px);
                                                 font-style: normal;
