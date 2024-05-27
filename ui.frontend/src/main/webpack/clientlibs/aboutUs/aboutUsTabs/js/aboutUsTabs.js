@@ -1,3 +1,5 @@
+import { tabInteraction } from "../../../analytics/js/data-layer";
+
 document.addEventListener('DOMContentLoaded', function() {
     $('.about-us-orange-tabs .cmp-tabs__tablist li').each(function() {
         $(this).on('click', function(event) {

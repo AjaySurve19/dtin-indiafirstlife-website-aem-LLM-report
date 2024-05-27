@@ -193,6 +193,8 @@ const cliArray = [
   {name: 'Investmentstrategies', module:'giftcampaign'},
   {name: 'giftplanbanner', module:'giftcampaign'},
   {name: 'giftplanform', module:'giftcampaign'},
+  {name: 'giftplanthankyou', module:'giftcampaign'},
+
 ]
 
 const libsArr = []

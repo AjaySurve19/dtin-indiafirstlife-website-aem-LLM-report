@@ -1349,3 +1349,16 @@
 
 
 }
+.flex-center{
+    >.cmp-container{
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        .plan-container{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+}
