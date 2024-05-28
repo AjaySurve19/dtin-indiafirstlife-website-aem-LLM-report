@@ -10,7 +10,7 @@
         grid-template-areas:
             "first form"
             "second form";
-            gap: 7%;
+        gap: 7%;
 
         @include tab {
             grid-template-areas:
@@ -30,7 +30,7 @@
     }
 
     .cmp-container {
-      
+
         .plan-container {
             grid-area: first;
 
@@ -589,7 +589,8 @@
                                         font-weight: map-get($font-weights, regular);
                                         line-height: normal;
                                     }
-                                    span{
+
+                                    span {
                                         position: absolute;
                                         top: 31px;
                                     }
@@ -608,9 +609,94 @@
                                             width: 100%;
                                         }
 
+                                        .cout-code{
 
+                                        }
+                                        .dropdown_container {
+                                            max-width: 66px;
+                                            width: 100%;
+                                            height: 32px;
+                                            display: flex;
+                                            justify-content: space-between;
+                                            border-radius: 6.328px;
+                                            border: 0.904px solid #858585;
+                                            padding: 10px 6px;
+    
+                                            @include tab {
+                                                max-width: unset;
+                                                width: 100%;
+                                            }
+    
+                                            @include mobile {
+                                                max-width: unset;
+                                                width: 100%;
+                                                height: 32px;
+                                            }
+    
+                                            &::after {
+                                                content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                                height: 16px;
+                                                width: 16px;
+                                                transform: rotate(0deg);
+                                            }
+    
+    
+    
+                                            .dropdown_wrap {
+                                                width: 100%;
+    
+                                                .selectedText {
+                                                    text-align: left;
+                                                    color: var(--IFL-Blue, #B2B2B2);
+                                                    font-family: $gotham-pro;
+                                                    font-size: rem(16px);
+                                                    font-style: normal;
+                                                    font-weight: map-get($font-weights, medium);
+                                                    line-height: normal;
+    
+    
+    
+                                                }
+    
+                                                .blueclr {
+                                                    color: var(--IFL-Blue, #003F7A);
+    
+                                                }
+    
+                                                .clrwhite {
+                                                    color: #B2B2B2;
+                                                }
+    
+                                                .dropdown-content {
+                                                    li {
+                                                        padding: 14px 16px;
+    
+                                                        a {
+                                                            color: var(--IFL-Blue, #003F7A);
+                                                            font-family: $gotham-pro;
+                                                            font-size: rem(16px);
+                                                            font-style: normal;
+                                                            font-weight: map-get($font-weights, medium);
+                                                            line-height: normal;
+                                                        }
+                                                    }
+    
+    
+    
+                                                }
+                                            }
+                                        }
+    
+                                        .rotate_img {
+                                            &::after {
+                                                content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                                height: 16px;
+                                                width: 16px;
+                                                transform: rotate(180deg);
+                                            }
+                                        }
                                         .country-code {
-                                            max-width: 32px;
+                                            max-width: 52px;
                                             width: 100%;
                                             padding: 5px 3px;
                                             border-radius: 6.328px;
@@ -628,13 +714,16 @@
 
 
                                         }
-                                        .cont-wrap{
+
+                                        .cont-wrap {
                                             height: 32px;
-                                            @include tab{
+
+                                            @include tab {
                                                 width: 100%;
                                             }
+
                                             .mobnumber {
-                                                // max-width: 156px;
+                                                max-width: 160px;
                                                 width: 100%;
                                                 border-radius: 6.328px;
                                                 border: 0.904px solid #858585;
@@ -646,24 +735,24 @@
                                                 font-weight: map-get($font-weights, medium);
                                                 line-height: normal;
                                                 height: 100%;
-    
+
                                                 @include tab {
                                                     max-width: unset;
                                                     width: 100%;
                                                 }
-    
+
                                                 @include mobile {
                                                     max-width: unset;
                                                     width: 100%;
                                                     height: 32px;
                                                 }
-    
-    
+
+
                                             }
                                         }
 
-                                       
-                                        span{
+
+                                        span {
                                             position: absolute;
                                             top: 34px;
                                         }
@@ -726,8 +815,24 @@
                                             height: 32px;
                                         }
 
+                                        &::after{
+                                            content: url('/content/dam/ifliwebsite/icons/calender-24img.svg');
+                                            display: block;
+                                            height: 24px;
+                                            width: 24px;
+                                            right: 3%;
+                                            margin-left: 8px;
+                                            position: absolute;
+                                            cursor: pointer;
+                                            top: 3px;
+                                            opacity: 0.3;
+
+                                        }
+                                       
+
 
                                         .dateinput {
+                                            max-width: 160px;
                                             width: 100%;
                                             padding: 10px 12px;
                                             border-radius: 6.328px;
@@ -752,11 +857,13 @@
                                             @include tab {
                                                 padding: 7px 10px;
                                             }
-                                            @include mobile{
+
+                                            @include mobile {
                                                 padding: 10px 12px;
                                             }
                                         }
-                                        span{
+
+                                        span {
                                             position: absolute;
                                             top: 33px;
                                         }
@@ -825,7 +932,8 @@
                                         width: 100%;
                                         padding: 10px 12px;
                                         height: 32px;
-                                        &::placeholder{
+
+                                        &::placeholder {
                                             color: #B2B2B2;
                                         }
 
@@ -833,7 +941,8 @@
                                             height: 32px;
                                         }
                                     }
-                                    span{
+
+                                    span {
                                         position: absolute;
                                     }
 
@@ -878,7 +987,8 @@
                                         font-style: normal;
                                         font-weight: map-get($font-weights, regular);
                                         line-height: normal;
-                                        @include tab{
+
+                                        @include tab {
                                             width: 27%;
                                         }
 
@@ -910,14 +1020,14 @@
                                             height: 32px;
                                         }
 
-                                        &::after{
+                                        &::after {
                                             content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
                                             height: 16px;
                                             width: 16px;
                                             transform: rotate(0deg);
                                         }
 
-                                      
+
 
                                         .dropdown_wrap {
                                             width: 100%;
@@ -947,6 +1057,7 @@
                                             .dropdown-content {
                                                 li {
                                                     padding: 14px 16px;
+
                                                     a {
                                                         color: var(--IFL-Blue, #003F7A);
                                                         font-family: $gotham-pro;
@@ -957,20 +1068,21 @@
                                                     }
                                                 }
 
-                                              
-        
+
+
                                             }
                                         }
                                     }
+
                                     .rotate_img {
-                                        &::after{
+                                        &::after {
                                             content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
                                             height: 16px;
                                             width: 16px;
                                             transform: rotate(180deg);
                                         }
                                     }
-                                   
+
 
                                 }
 
@@ -991,16 +1103,19 @@
                                         margin-top: 25px;
                                         gap: 10px;
                                     }
-                                    .dropdown_container{
+
+                                    .dropdown_container {
                                         max-width: 151px;
                                         width: 100%;
                                         padding: 10px 12px;
                                         height: 32px;
-                                        @include tab{
+
+                                        @include tab {
                                             max-width: unset;
                                             width: 100%;
                                         }
-                                        @include mobile{
+
+                                        @include mobile {
                                             max-width: unset;
                                             width: 100%;
                                         }
@@ -1058,13 +1173,14 @@
                                             max-width: unset;
                                             width: 100%;
                                         }
-                                        &::after{
+
+                                        &::after {
                                             content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
                                             height: 16px;
                                             width: 16px;
                                             transform: rotate(0deg);
                                         }
-                                      
+
                                         .dropdown_wrap {
                                             width: 100%;
 
@@ -1095,6 +1211,7 @@
                                                     padding: 14px 16px;
                                                     background: #F4F4F4;
                                                     border-bottom: 2px solid #D1D1D1;
+
                                                     a {
 
                                                         color: var(--IFL-Blue, #003F7A);
@@ -1107,20 +1224,21 @@
 
 
                                                 }
-                                              
+
                                             }
-                                           
+
                                         }
                                     }
+
                                     .rotate_img {
-                                        &::after{
+                                        &::after {
                                             content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
                                             height: 16px;
                                             width: 16px;
                                             transform: rotate(180deg);
                                         }
                                     }
-                                   
+
 
                                 }
 
@@ -1287,7 +1405,7 @@
                                     align-items: center;
                                     text-align: center;
                                     justify-content: center;
-                                    
+
 
                                     @include mobile {
                                         font-size: 16px;
@@ -1316,11 +1434,13 @@
                                     display: flex;
                                     align-items: center;
                                     justify-content: center;
-                                    @include tab{
+
+                                    @include tab {
                                         max-width: unset;
                                         width: 100%;
                                     }
-                                    @include mobile{
+
+                                    @include mobile {
                                         font-size: 16px;
                                         line-height: 18px;
                                         max-width: 153px;
@@ -1349,12 +1469,14 @@
 
 
 }
-.flex-center{
-    >.cmp-container{
+
+.flex-center {
+    >.cmp-container {
         display: flex;
         justify-content: center;
         flex-direction: column;
-        .plan-container{
+
+        .plan-container {
             display: flex;
             flex-direction: column;
             justify-content: center;
