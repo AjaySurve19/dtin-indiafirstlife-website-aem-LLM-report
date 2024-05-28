@@ -43,7 +43,6 @@ import java.time.Period;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
-
 @SuppressWarnings("squid:S2221")
 @Component(service = NavUpdateService.class, immediate = true)
 public class NavUpdateImpl implements NavUpdateService {
@@ -97,7 +96,6 @@ public class NavUpdateImpl implements NavUpdateService {
 	}
 
 	public void contentFragmentUpdate(Session session, JsonElement navjson, String nav) {
-		logger.debug("Content Fragment Update");
 		JsonObject jsonObject = navjson.getAsJsonObject();
 		JsonObject cleanedJsonObject = new JsonObject();
 		for (String key: jsonObject.keySet()) {
@@ -117,18 +115,15 @@ public class NavUpdateImpl implements NavUpdateService {
 			}else if(nav.equals("navreturns")) {
 				stringBuffer.append("SELECT * FROM [nt:unstructured] AS s WHERE ISDESCENDANTNODE([/content/dam/ifliwebsite/in/en/content-fragment/fund-details]) and s.[fundcode]='" + cleanedJsonObject.get("fundcode").getAsString() +"'");
 			}
-
 			logger.debug("Fund Update QUERY {}", stringBuffer);
 			Query query = queryManager.createQuery(stringBuffer.toString(), Query.JCR_SQL2);
 			QueryResult queryResult = query.execute();
 			NodeIterator nodeIterator = queryResult.getNodes();
-			logger.debug("Fund Update QUERY {}",nodeIterator.getSize());
 			while (nodeIterator.hasNext()) {
+				boolean returnsflag=false;
 				Node node = nodeIterator.nextNode();
 				if (nav.equals("nav")) {
 					node.setProperty("fundnav", cleanedJsonObject.get("unitBarePrice").getAsString());
-					session.save();
-					logger.debug("Nav",cleanedJsonObject.get("unitBarePrice").getAsString());
 					LocalDate date = LocalDate.parse(cleanedJsonObject.get("effectiveDate").getAsString());
 
 					// Define a formatter to format the date
@@ -137,7 +132,6 @@ public class NavUpdateImpl implements NavUpdateService {
 					// Format the date using the defined formatter
 					String formattedDate = date.format(formatter);
 					node.setProperty("asOfDate", formattedDate);
-					logger.debug("formattedDate",formattedDate);
 					session.save();
 				}
 				if(nav.equals("navreturns")){
@@ -166,26 +160,121 @@ public class NavUpdateImpl implements NavUpdateService {
 //						node.setProperty("numberOfYearsRetur",years +" "+months);
 //					}
 //					node.setProperty("returnsPercentage", cleanedJsonObject.get("irr").getAsString());
-					node.setProperty("irrInception",cleanedJsonObject.has("irrInception") ? RoundToTwoDigits(cleanedJsonObject.get("irrInception").getAsString()):"");
+					node.setProperty("returnsPercentage","");
 					session.save();
-					node.setProperty("irrTenYears",cleanedJsonObject.has("irrTenYears") ?  RoundToTwoDigits(cleanedJsonObject.get("irrTenYears").getAsString()):"");
+					node.setProperty("numberOfYearsRetur","");
 					session.save();
-					node.setProperty("irrSevenYears",cleanedJsonObject.has("irrSevenYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrSevenYears").getAsString()) : "");
+
+					node.setProperty("irrTenYears",cleanedJsonObject.has("irrTenYears") ?  RoundToTwoDigits(cleanedJsonObject.get("irrTenYears").getAsString()):"0");
 					session.save();
-					node.setProperty("irrFiveYears",cleanedJsonObject.has("irrFiveYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrFiveYears").getAsString()): "");
+					if(returnsflag==false){
+						if(!node.getProperty("irrTenYears").getString().equals("0")){
+							node.setProperty("returnsPercentage",RoundToTwoDigits(cleanedJsonObject.get("irrTenYears").getAsString()));
+							session.save();
+							node.setProperty("numberOfYearsRetur","Ten Years Returns");
+							returnsflag=true;
+							session.save();
+						}
+					}
+					node.setProperty("irrSevenYears",cleanedJsonObject.has("irrSevenYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrSevenYears").getAsString()) : "0");
 					session.save();
-					node.setProperty("irrThreeYears",cleanedJsonObject.has("irrThreeYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrThreeYears").getAsString()): "");
+					if(returnsflag==false){
+						if(!node.getProperty("irrSevenYears").getString().equals("0")){
+							node.setProperty("returnsPercentage",RoundToTwoDigits(cleanedJsonObject.get("irrSevenYears").getAsString()));
+							session.save();
+							node.setProperty("numberOfYearsRetur","Ten Years Returns");
+							returnsflag=true;
+							session.save();
+						}
+					}
+					node.setProperty("irrFiveYears",cleanedJsonObject.has("irrFiveYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrFiveYears").getAsString()): "0");
 					session.save();
-					node.setProperty("irrTwoYears",cleanedJsonObject.has("irrTwoYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrTwoYears").getAsString()): "");
+					if(returnsflag==false){
+						if(!node.getProperty("irrFiveYears").getString().equals("0")){
+							node.setProperty("returnsPercentage",RoundToTwoDigits(cleanedJsonObject.get("irrFiveYears").getAsString()));
+							session.save();
+							node.setProperty("numberOfYearsRetur","Five Years Returns");
+							returnsflag=true;
+							session.save();
+						}
+					}
+					node.setProperty("irrThreeYears",cleanedJsonObject.has("irrThreeYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrThreeYears").getAsString()): "0");
 					session.save();
-					node.setProperty("irrOneYears",cleanedJsonObject.has("irrOneYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrOneYears").getAsString()): "");
+					if(returnsflag==false){
+						if(!node.getProperty("irrThreeYears").getString().equals("0")){
+							node.setProperty("returnsPercentage",RoundToTwoDigits(cleanedJsonObject.get("irrThreeYears").getAsString()));
+							session.save();
+							node.setProperty("numberOfYearsRetur","Three Years Returns");
+							returnsflag=true;
+							session.save();
+						}
+					}
+					node.setProperty("irrTwoYears",cleanedJsonObject.has("irrTwoYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrTwoYears").getAsString()): "0");
 					session.save();
-					node.setProperty("irrSixMonths",cleanedJsonObject.has("irrSixMonths") ? RoundToTwoDigits(cleanedJsonObject.get("irrSixMonths").getAsString()): "");
+					if(returnsflag==false){
+						if(!node.getProperty("irrTwoYears").getString().equals("0")){
+							node.setProperty("returnsPercentage",RoundToTwoDigits(cleanedJsonObject.get("irrTwoYears").getAsString()));
+							session.save();
+							node.setProperty("numberOfYearsRetur","Two Years Returns");
+							returnsflag=true;
+							session.save();
+						}
+					}
+					node.setProperty("irrOneYears",cleanedJsonObject.has("irrOneYears") ? RoundToTwoDigits(cleanedJsonObject.get("irrOneYears").getAsString()): "0");
 					session.save();
-					node.setProperty("irrThreeMonths",cleanedJsonObject.has("irrThreeMonths") ? RoundToTwoDigits(cleanedJsonObject.get("irrThreeMonths").getAsString()): "");
+					if(returnsflag==false){
+						if(!node.getProperty("irrOneYears").getString().equals("0")){
+							node.setProperty("returnsPercentage",RoundToTwoDigits(cleanedJsonObject.get("irrOneYears").getAsString()));
+							session.save();
+							node.setProperty("numberOfYearsRetur","One Year Returns");
+							returnsflag=true;
+							session.save();
+						}
+					}
+					node.setProperty("irrSixMonths",cleanedJsonObject.has("irrSixMonths") ? RoundToTwoDigits(cleanedJsonObject.get("irrSixMonths").getAsString()): "0");
 					session.save();
-					node.setProperty("irrOneMonth",cleanedJsonObject.has("irrOneMonth") ? RoundToTwoDigits(cleanedJsonObject.get("irrOneMonth").getAsString()): "");
+					if(returnsflag==false){
+						if(!node.getProperty("irrSixMonths").getString().equals("0")){
+							node.setProperty("returnsPercentage",RoundToTwoDigits(cleanedJsonObject.get("irrSixMonths").getAsString()));
+							session.save();
+							node.setProperty("numberOfYearsRetur","Six Months Returns");
+							returnsflag=true;
+							session.save();
+						}
+					}
+					node.setProperty("irrThreeMonths",cleanedJsonObject.has("irrThreeMonths") ? RoundToTwoDigits(cleanedJsonObject.get("irrThreeMonths").getAsString()): "0");
 					session.save();
+					if(returnsflag==false){
+						if(!node.getProperty("irrThreeMonths").getString().equals("0")){
+							node.setProperty("returnsPercentage",RoundToTwoDigits(cleanedJsonObject.get("irrThreeMonths").getAsString()));
+							session.save();
+							node.setProperty("numberOfYearsRetur","Three Months Returns");
+							returnsflag=true;
+							session.save();
+						}
+					}
+					node.setProperty("irrOneMonth",cleanedJsonObject.has("irrOneMonth") ? RoundToTwoDigits(cleanedJsonObject.get("irrOneMonth").getAsString()): "0");
+					session.save();
+					if(returnsflag==false){
+						if(!node.getProperty("irrOneMonth").getString().equals("0")){
+							node.setProperty("returnsPercentage",RoundToTwoDigits(cleanedJsonObject.get("irrOneMonth").getAsString()));
+							session.save();
+							node.setProperty("numberOfYearsRetur","One Month Returns");
+							returnsflag=true;
+							session.save();
+						}
+					}
+				}
+				node.setProperty("irrInception",cleanedJsonObject.has("irrInception") ? RoundToTwoDigits(cleanedJsonObject.get("irrInception").getAsString()):"0");
+				session.save();
+				if(returnsflag==false){
+					if(!node.getProperty("irrInception").getString().equals("0")){
+						node.setProperty("returnsPercentage",RoundToTwoDigits(cleanedJsonObject.get("irrInception").getAsString()));
+						session.save();
+						node.setProperty("numberOfYearsRetur","Since Inception");
+						returnsflag=true;
+						session.save();
+					}
 				}
 			}
 		} catch (RepositoryException e) {
@@ -193,7 +282,6 @@ public class NavUpdateImpl implements NavUpdateService {
 		}catch (Exception e){
 			logger.error("Exception", e.getMessage());
 		}
-
 	}
 	public String navdetails() {
 		try {
@@ -231,15 +319,15 @@ public class NavUpdateImpl implements NavUpdateService {
 			HttpPost navpost = new HttpPost(navConfigurationService.getNavDetailsApiUrl());
 			navpost.addHeader("Content-Type", "application/json");
 			navpost.addHeader("Authorization", "Bearer " + accessapi.get("access_token").getAsString());
-			navpost.addHeader("encryptedIsFalse", "true");
+			navpost.addHeader("EncryptedIsFalse", "true");
 			JsonObject jsonObject = new JsonObject();
 			LocalDate currentDate = LocalDate.now();
-			LocalDate previousDate = currentDate.minusDays(1);
+
 			// Define the desired date format
 			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
 
 			// Format the current date using the defined formatter
-			String formattedDate = previousDate.format(formatter);
+			String formattedDate = currentDate.format(formatter);
 			jsonObject.addProperty("effectiveDate", formattedDate);
 			String jsonString = jsonObject.toString();
 			navpost.setEntity(new StringEntity(jsonString));
@@ -262,16 +350,16 @@ public class NavUpdateImpl implements NavUpdateService {
 			}
 
 
-			logger.debug("Nav Details: "+ navresponseJsonString);
+			logger.debug("Nav Details: ", navresponseJsonString);
 			return navresponseJsonString;
 		} catch (UnsupportedEncodingException e) {
-			logger.error("UnsupportedEncodingException"+e.getMessage());
+			logger.error("UnsupportedEncodingException", e.getMessage());
 		} catch (ClientProtocolException e) {
-			logger.error("ClientProtocolException"+e.getMessage());
+			logger.error("ClientProtocolException", e.getMessage());
 		} catch (IOException e) {
-			logger.error("IOException"+e.getMessage());
+			logger.error("IOException", e.getMessage());
 		}
-		return "";
+		return  "";
 	}
 
 	public  String navreturn(){
@@ -330,16 +418,16 @@ public class NavUpdateImpl implements NavUpdateService {
 			}
 
 
-			logger.debug("Nav Returns Details: "+ navresponseJsonString);
+			logger.debug("Nav Returns Details: ", navresponseJsonString);
 			return navresponseJsonString;
 		} catch (UnsupportedEncodingException e) {
-			logger.error("UnsupportedEncodingException", e.getMessage());
+			logger.error("UnsupportedEncodingException"+e.getMessage());
 		} catch (ClientProtocolException e) {
-			logger.error("ClientProtocolException", e.getMessage());
+			logger.error("ClientProtocolException"+e.getMessage());
 		} catch (IOException e) {
-			logger.error("IOException", e.getMessage());
+			logger.error("IOException"+e.getMessage());
 		}
-		return  "";
+		return "";
 	}
 
 	public  String RoundToTwoDigits(String irr){
