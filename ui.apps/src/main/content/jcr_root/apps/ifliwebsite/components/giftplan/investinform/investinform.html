@@ -18,7 +18,24 @@
                 <label class="mobileno name-label" for="">${properties.mobilelabel}</label>
                 <div class="no-code-wrapper">
 
-                    <input type="text" class="country-code" placeholder="+91">
+                    <!-- <input type="text" class="country-code" placeholder="+91"> -->
+                    <div class="dropdown_container select-concern-catergory gender-select cout-code">
+                        <div class="dropdown_wrap">
+                            <p class="selectedText" data-default="Select" data-key="">+91</p>
+                            <ul class="dropdown-content dsp-none">
+                                <sly data-sly-list.variable="${resource.listChildren}">
+                                    <sly data-sly-test="${variable.name == 'coutrycodedropdown'}">
+                                        <sly data-sly-list.variablefive="${variable.children}">
+                                            <li data-value="male" class="active"><a>${variablefive.codevalue}</a>
+                                            </li>
+                                        </sly>
+                                </sly>
+                                </sly>
+
+                            </ul>
+                        </div>
+                    </div>
+
                     <div class="cont-wrap input_wrapper">
                         <input type="text" placeholder="${properties.mobileplaceholder}" class="mobnumber"
                             data-validation="${properties.mobilevalidation}">
@@ -36,7 +53,7 @@
                 <label for="" class="date-label">${properties.datelabel}</label>
                 <div class="dateinput-wrapper">
                     <input type="text" class="dateinput" placeholder="${properties.dateplaceholder}"
-                        data-validation="${properties.datevalidation}">
+                        data-validation="${properties.datevalidation}" id="bdate-js">
                     <span class="error-txt"></span>
 
                 </div>
@@ -139,7 +156,7 @@
         </div>
         <div class="submit-contact-wrapper">
             <a href="#" class="submit-btn">${properties.submittbnlabel}</a>
-            <a href="#" class="contact-btn">${properties.contactbtnlabel}</a>
+            <a href="#" data-sly-test="${properties.contactbtnlabel}" class="contact-btn" id="contact-js">${properties.contactbtnlabel}</a>
 
         </div>
     </div>
