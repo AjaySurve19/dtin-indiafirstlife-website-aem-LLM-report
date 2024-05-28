@@ -1,4 +1,4 @@
-import { ctaInteraction } from "../../../analytics/js/data-layer";
+import { ctaInteraction,fundperformancesinceinceptionSelection} from "../../../analytics/js/data-layer";
 import { dropdownitems, charttokenization } from "./api";
 import { individualfundDetails } from "./render"
 document.addEventListener('DOMContentLoaded', function () {
@@ -521,6 +521,12 @@ function charttabclick() {
   $(".chart-table .filters li").click(function (event) {
     $(".chart-table .filters li").removeClass("active");
     $(this).addClass("active")
+    fundperformancesinceinceptionSelection(document.querySelector(".ifl-fund-performance [data-dropdown-key='productuin'] .selectedText").innerHTML,
+      document.querySelector(".ifl-fund-performance [data-dropdown-key='fundname'] .selectedText").innerHTML,
+      document.querySelector(".ifl-fund-performance .individualcard [data-fundetails=riskcategory]").innerHTML,
+      document.querySelector(".chart-table .filters li.active p").innerHTML, 'fund performance',
+      document.querySelector(".ifl-fund-performance .individualcard [data-fundcode").getAttribute('data-fundcode')
+      )
     charttokenization($(this).attr("data-tabkey"));
   })
 }

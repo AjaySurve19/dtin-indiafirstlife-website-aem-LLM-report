@@ -358,3 +358,26 @@ function calenderInitialization() {
     }
 
 }
+
+
+
+// thank-popup-js-start
+
+document.getElementById("openPopupBtn").addEventListener("click", function() {
+    document.getElementById("thankYouPopup").style.display = "flex";
+  });
+
+  document.getElementById("closePopupBtn").addEventListener("click", function() {
+    document.getElementById("thankYouPopup").style.display = "none";
+  });
+
+  // Close the popup when clicking outside of it
+  window.addEventListener("click", function(event) {
+    var popup = document.getElementById("thankYouPopup");
+    if (event.target === popup) {
+      popup.style.display = "none";
+    }
+  });
+  
+
+//   thankyou-pop-js-end
