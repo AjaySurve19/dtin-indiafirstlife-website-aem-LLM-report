@@ -63,7 +63,7 @@
                     }
 
                     .dropdown-content {
-                        z-index: 1;
+                        z-index: 2;
                         max-height: 250px;
                         overflow-y: scroll;
 
@@ -590,7 +590,7 @@
                 opacity: 1;
                 height: 40px;
                 width: 40px;
-                z-index: -1;
+                z-index: 1;
 
                 &:hover {
                     opacity: 1;
@@ -630,7 +630,7 @@
                 right: 20px;
                 height: 40px;
                 width: 40px;
-                z-index: -1;
+                z-index: 1;
 
                 &::before {
                     content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');

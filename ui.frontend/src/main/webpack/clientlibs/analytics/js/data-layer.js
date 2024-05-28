@@ -1584,3 +1584,19 @@ export function sendotpClick(policyNo,dob,mobileNo,componentName,productId){
         }
     })
 }
+
+export function fundperformancesinceinceptionSelection(selectedProduct, selectedFund, riskCategory, inceptionPeriod, componentName, productId) {
+    window.adobeDataLayer.push({
+        "event": "fundperformancesinceinceptionSelection",
+        "data": {
+            "selectedProduct": selectedProduct,
+            "selectedFund": selectedFund,
+            "riskCategory": riskCategory,
+            "inceptionPeriod": inceptionPeriod,
+            "componentName": componentName
+        },
+        "product": {
+            "productId": productId
+        }
+    })
+}
