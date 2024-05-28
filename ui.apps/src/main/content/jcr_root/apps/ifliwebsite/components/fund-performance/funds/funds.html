@@ -1,4 +1,4 @@
-<div class="ifl-fund-performance">
+<div class="ifl-fund-performance" data-checkflag="${properties.checkreturns}">
     <sly data-sly-list.foldername="${properties.cfpath}">
         <sly data-sly-use.content="${'com.ifli.website.core.models.CFListModel' @ resourcePath=foldername}">
             <sly data-sly-set.dataMap="${content.data}">
