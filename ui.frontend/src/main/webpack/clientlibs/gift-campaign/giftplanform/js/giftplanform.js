@@ -1,4 +1,9 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
+import { callTokenizationApiIFLI } from "../js/api";
+import { requestData } from "../js/api";
+
+
+
 
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -9,6 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
     changeclrtoblue();
     submitbtnfunctionality();
     calenderInitialization();
+    requestData(firstName, lastName);
 
     const button = document.querySelector('.view-all-btn .cmp-button');
     const teasers = document.querySelectorAll('.wise-plan-teaser .cmp-teaser');
@@ -145,8 +151,25 @@ function submitbtnfunctionality() {
             var formValidation = isFormValid(form);
             if (formValidation) {
                 console.log("form is valid");
+                if (formValidation) {
+                    if (document.querySelector('.iflloader-section') != '' && document.querySelector('.iflloader-section') != null) {
+                        document.querySelector('.iflloader-section').style.display = "block";
 
-                formreset()
+                    }
+                }
+
+                var fullName = nameInput.value.trim();
+
+                // Split the full name into first name and last name
+                var names = fullName.split(' ');
+                var firstName = names[0];
+                var lastName = names.slice(1).join(' ');
+
+                // Output the first name and last name
+                console.log(firstName);
+                console.log(lastName);
+                callTokenizationApiIFLI();
+                // formreset()
             }
         });
     }
