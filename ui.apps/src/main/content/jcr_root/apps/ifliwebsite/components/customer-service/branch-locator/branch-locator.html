@@ -97,3 +97,31 @@
         </div>
     </div>
 </div>
+
+<!-- thankyou popup for bl card  -->
+<div class="popup-thankyou-bl">
+<sly data-sly-use.model="${'com.ifli.website.core.models.PopupThankYouModel'}">
+    <div class="popup-thankyou-section-bl">
+
+        <div class="popup-wrapper-bl">
+            <div class="mob-img-wrapper">
+                
+                <img src="${model.popupimgmob}" alt="" class="cross-img-popup  dsp-none mob-img "
+                id="close-thank-you">
+            </div>
+          
+            <div class="titile_img_wrapper-bl">
+                <div class="sub-imgtitle-wrapper">
+                    <img class="title-img" src="${model.popuptitleimg}" alt="">
+                    <p class="popup-title">${model.popuptitle}</p>
+                </div>
+                <div class="cross-img-wrapper-bl">
+                    <img src="${model.popupimg}" alt="" class="cross-img-popup-bl cross-img-none" id="close-thank-you">
+                  
+                </div>
+            </div>
+
+            <p class="popup-description-bl">${model.popupdescrip}</p>
+        </div>
+    </div>
+</sly>
