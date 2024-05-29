@@ -206,6 +206,8 @@ const thankYouPopupbl = document.querySelector('.popup-thankyou-bl');
 // Hide the popup when clicking the close button
 blpopupthank.addEventListener('click', function () {
   thankYouPopupbl.style.display = "none";
+  document.body.style.overflow = 'unset';
+  
 });
 
 // Hide the popup when clicking outside of it
@@ -213,6 +215,7 @@ window.addEventListener('click', function(event) {
   // Check if the click target is neither the popup nor the close button
   if (event.target !== thankYouPopupbl && event.target !== blpopupthank) {
     thankYouPopupbl.style.display = "none";
+    document.body.style.overflow = 'unset';
   }
 });
 
