@@ -340,8 +340,8 @@ function calenderInitialization() {
 
 // thank-popup-js-start
 
-document.getElementById("openPopupBtn").addEventListener("click", function() {
-    document.getElementById("thankYouPopup").style.display = "flex";
+document.getElementById("contact-js").addEventListener("click", function() {
+    document.getElementById("thankYouPopup").style.display = "block";
   });
 
   document.getElementById("closePopupBtn").addEventListener("click", function() {

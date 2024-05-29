@@ -1487,46 +1487,67 @@
 
 
 //  gift-plan-thankyou popup-css-start
-.thank-you-pop {
-    >.popOuter {
-        background: rgba(0, 0, 0, .7);
-        position: fixed;
-        top: 0;
-        bottom: 0;
-        right: 0;
-        left: 0;
-        z-index: 99;
-        display: none;
+.thank-you-pop.popOuter {
 
-        .popBox {
-            width: 500px;
-            padding: 20px 50px;
-            background: rgb(230, 248, 255);
-            border-radius: 20px;
-            background: linear-gradient(356deg, rgba(230, 248, 255, 1) 0%, rgba(255, 255, 255, 1) 82%);
-            margin-left: calc(50% - 250px);
-            margin-top: 200px;
+    background: rgba(0, 0, 0, .7);
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    z-index: 99;
+    display: none;
 
-            .closePop {
-                background: #E95A0C;
-                border-radius: 100px;
-                width: 40px;
-                height: 40px;
-                display: block;
-                float: right;
-                color: #fff;
-                text-align: center;
-                text-decoration: none;
-                padding: 7px 10px;
-                margin-right: -30px;
+    .popBox {
+        width: 540px;
+        padding: 20px 50px;
+        background: rgb(230, 248, 255);
+        border-radius: 20px;
+        background: linear-gradient(356deg, rgba(230, 248, 255, 1) 0%, rgba(255, 255, 255, 1) 82%);
+        margin-left: calc(50% - 250px);
+        margin-top: 200px;
+
+        @include mobile {
+            width: 90%;
+            margin-left: 5%;
+            padding: 20px;
+        }
+
+        .closePop {
+            background: #E95A0C;
+            border-radius: 100px;
+            width: 40px;
+            height: 40px;
+            display: block;
+            float: right;
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+            padding: 10px;
+            margin-right: -30px;
+
+            &:hover {
+                color: #0a58ca;
             }
+            @include mobile{
+                margin-right: initial;
+            }
+        }
 
-            p {
+        .popup-text {
+            color: #003F7A;
+            font-family: $gotham-pro;
+            font-size: rem(18px);
+            font-weight: map-get($font-weights, regular);
+            line-height: 27px;
+
+            a {
                 color: #003F7A;
-                font-size: 18px;
+                font-weight: map-get($font-weights, medium);
             }
         }
     }
+
 }
 
 
