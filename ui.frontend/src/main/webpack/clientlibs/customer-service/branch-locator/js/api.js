@@ -206,13 +206,18 @@ const thankYouPopupbl = document.querySelector('.popup-thankyou-bl');
 // Hide the popup when clicking the close button
 blpopupthank.addEventListener('click', function () {
   thankYouPopupbl.style.display = "none";
+  document.body.style.overflow = 'unset';
+
 });
 
 // Hide the popup when clicking outside of it
-window.addEventListener('click', function(event) {
+window.addEventListener('click', function (event) {
+  event.preventDefault
   // Check if the click target is neither the popup nor the close button
-  if (event.target !== thankYouPopupbl && event.target !== blpopupthank) {
+
+  if (!event.target.closest('.popup-wrapper-bl') || !event.target.closest('.popup-thankyou-bl')){
     thankYouPopupbl.style.display = "none";
+    document.body.style.overflow = 'unset';
   }
 });
 
