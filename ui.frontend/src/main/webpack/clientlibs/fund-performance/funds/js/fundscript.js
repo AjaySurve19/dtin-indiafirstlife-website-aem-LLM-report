@@ -521,9 +521,9 @@ function charttabclick() {
   $(".chart-table .filters li").click(function (event) {
     $(".chart-table .filters li").removeClass("active");
     $(this).addClass("active")
-    fundperformancesinceinceptionSelection(document.querySelector(".ifl-fund-performance [data-dropdown-key='productuin'] .selectedText").innerHTML,
-      document.querySelector(".ifl-fund-performance [data-dropdown-key='fundname'] .selectedText").innerHTML,
-      document.querySelector(".ifl-fund-performance .individualcard [data-fundetails=riskcategory]").innerHTML,
+    fundperformancesinceinceptionSelection(document.querySelector(".ifl-fund-performance [data-dropdown-key='productuin'] .selectedText").innerHTML.includes("Select") ? "" : document.querySelector(".ifl-fund-performance [data-dropdown-key='productuin'] .selectedText").innerHTML,
+      document.querySelector(".ifl-fund-performance [data-dropdown-key='fundname'] .selectedText").innerHTML.includes("Select") ? "" : document.querySelector(".ifl-fund-performance [data-dropdown-key='fundname'] .selectedText").innerHTML,
+      document.querySelector(".ifl-fund-performance .individualcard [data-fundetails=riskcategory]").innerHTML.includes("Select") ? "" :document.querySelector(".ifl-fund-performance .individualcard [data-fundetails=riskcategory]").innerHTML,
       document.querySelector(".chart-table .filters li.active p").innerHTML, 'fund performance',
       document.querySelector(".ifl-fund-performance .individualcard [data-fundcode").getAttribute('data-fundcode')
       )

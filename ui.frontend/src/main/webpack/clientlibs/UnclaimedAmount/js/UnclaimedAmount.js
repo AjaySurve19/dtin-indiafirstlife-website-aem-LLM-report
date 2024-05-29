@@ -171,13 +171,13 @@ function categoryDropdownClick() {
 
         /* change data validation */
         if (selectedDropdown.toLowerCase() == "group") {
-          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'groupPolicyNumber');
+          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'notEmpty');
         } else if(selectedDropdown.toLowerCase() == "retail") {
-          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'policyNumber');
+          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'notEmpty');
         } else if(selectedDropdown.toLowerCase() == "group-ani") {
-          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'groupPolicyNumber');
+          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'notEmpty');
         } else if(selectedDropdown.toLowerCase() == "retail-ani") {
-          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'policyNumber');
+          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'notEmpty');
         }
         document.querySelector('.unclaimed-amount-sec #policy').setAttribute("placeholder",dataSetVar.keyplaceholder);
         var spantext = "";
