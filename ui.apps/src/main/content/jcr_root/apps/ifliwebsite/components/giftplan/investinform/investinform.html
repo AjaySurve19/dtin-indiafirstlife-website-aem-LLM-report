@@ -3,10 +3,10 @@
     <div class="blueline"></div>
     <div class="investform">
         <div class="name-label-wrapper input_wrapper">
-            <label for="" class="name-label">Name :</label>
+            <label for="" class="name-label">${properties.namelabel}</label>
             <div class="name-wrapper">
-                <input type="text" placeholder="Full Name (First and Last)" class="name-input"
-                    data-validation="fullname" />
+                <input type="text" placeholder="Full Name (First and Last)" class="name-input" maxlength="{properties.namemaxlength}"
+                    data-validation="fullname">
                 <span class="error-txt"></span>
                 <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
                     class="right-icon-place" />
@@ -19,7 +19,7 @@
                     <!-- <input type="text" class="country-code" placeholder="+91"> -->
                     <div class="dropdown_container select-concern-catergory gender-select cout-code">
                         <div class="dropdown_wrap">
-                            <p class="selectedText" data-default="Select" data-key="">+91</p>
+                            <p class="selectedText" data-default="+91" data-key="">+91</p>
                             <ul class="dropdown-content dsp-none">
                                 <sly data-sly-list.variable="${resource.listChildren}">
                                     <sly data-sly-test="${variable.name == 'coutrycodedropdown'}">
@@ -36,9 +36,9 @@
 
                     <div class="cont-wrap input_wrapper">
                         <input type="text" placeholder="${properties.mobileplaceholder}" class="mobnumber"
-                            data-validation="${properties.mobilevalidation}" />
-                        <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
-                            alt="right-icon-placeholder" class="right-icon-place" />
+                            data-validation="${properties.mobilevalidation}" maxlength="${properties.mobilemaxlength}">
+                        <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" 
+                            alt="right-icon-placeholder"  class="right-icon-place">
                         <span class="error-txt"></span>
                     </div>
                 </div>
@@ -56,7 +56,7 @@
             <label for="" class="emaillabel">${properties.emaillabel}</label>
             <div class="emailip-wrapper">
                 <input type="text" class="email-input" placeholder="${properties.emailplaceholder}"
-                    data-validation="${properties.emailvalidation}" />
+                    data-validation="${properties.emailvalidation}" maxlength="${properties.emailmaxlength}" >
                 <span class="error-txt"></span>
                 <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
                     class="right-icon-place" />
@@ -132,27 +132,26 @@
         </div>
 
         <div class="check-container">
-            <input type="checkbox" class="checkboximg" />
+            <input type="checkbox" class="checkboximg"/>
             <p class="checktxt">${properties.checkboxtext}</p>
+            <span class="error-check">please Agree to checkbox</span>
         </div>
         <div class="submit-contact-wrapper">
-            <a href="#" class="submit-btn">${properties.submittbnlabel}</a>
-            <a href="#" data-sly-test="${properties.contactbtnlabel}" class="contact-btn"
-                id="contact-js">${properties.contactbtnlabel}</a>
+            <button class="submit-btn">${properties.submittbnlabel}</button>
+            <button  data-sly-test="${properties.contactbtnlabel}" class="contact-btn"
+                id="contact-js">${properties.contactbtnlabel}</button>
         </div>
     </div>
 </div>
+
+<p id="formredirect" hidden >${properties.thankyoupageRedirectionLink}</p>
 
 <!-- gift-plan-thankyou popup-start -->
 <div class="thank-you-pop popOuter" id="thankYouPopup">
     <div class="popBox">
         <a href="#" class="closePop" id="closePopupBtn">X</a>
         <div style="clear: both"></div>
-        <div class="popup-text">
-            <p> ${properties.connectus}</p>
-            <p>${properties.emailhd}: <a href="mailto:${properties.emailtxt}">${properties.emailtxt}</a></p>
-            <p>${properties.tollnohd} – <a href="tel:${properties.indtel}"> ${properties.indtel}</a> (India) </p>
-            <p> ${properties.forignhd}: <a href="tel:${properties.forntel}">${properties.forntel}</a></p>
+        <div class="popup-text" data-sly-resource="${'pop-text' @resourceType='ifliwebsite/components/text',decorationTagName='div'}">
         </div>
     </div>
 </div>
