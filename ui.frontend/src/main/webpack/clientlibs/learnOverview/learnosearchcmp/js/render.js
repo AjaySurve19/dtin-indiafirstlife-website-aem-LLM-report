@@ -89,7 +89,7 @@ function processCardObjects(cardObj, searchInputVal, identifier, sectionWrapper,
 function generateCardHTML(data, searchInputVal, isHidden) {
     const isSearchValueIncluded = includesSearchValue(data, searchInputVal);
     let featuredImage = data.featuredImage ? data.featuredImage : data.podcastimage ? data.podcastimage : '';
-    let pageUrl = data.hasOwnProperty('pageurl');
+    let pageUrl = data.hasOwnProperty('pageurl') ? data.pageurl :"";
     let title = data.blogtitle ? data.blogtitle : data.podcasttitle ? data.podcasttitle : '';
     let authorName = data.authorName ? data.authorName : data.poddesc ? data.poddesc : '';
     let blogDate = data.blog_date ? data.blog_date : data.podcastdate ? data.podcastdate : '';

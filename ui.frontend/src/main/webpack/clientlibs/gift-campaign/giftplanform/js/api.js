@@ -83,7 +83,7 @@ function getLeadCreationApi(access_token, autherizedMesg) {
         "middlename": "",
         "lastname": lastName,
         "mobileNumber": mobilevalue,
-        "income": incomevalue,
+        "income": "",
         "gender": genderValue,
         "AnnualSavingsRequiredforCRM": "",
         "applicationno": "",
@@ -111,7 +111,7 @@ function getLeadCreationApi(access_token, autherizedMesg) {
         "utm_content": searchParams.get("utm_content")!=null ? searchParams.get("utm_content") :"",
         "utm_medium": searchParams.get("utm_medium")!=null ? searchParams.get("utm_medium") :"",
         "VisitorID": "",
-        "comments": `${"Education:-"+educationvalue}, ${"Occupation:-"+Occupationvalue}, ${autherizedMesg}`,
+        "comments": `${"Education:-"+educationvalue},${"Income:-"+incomevalue}, ${"Occupation:-"+Occupationvalue}, ${autherizedMesg}`,
     }
    
 
