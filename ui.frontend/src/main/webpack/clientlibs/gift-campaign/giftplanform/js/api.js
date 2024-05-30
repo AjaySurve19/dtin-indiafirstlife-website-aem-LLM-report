@@ -76,7 +76,7 @@ function getLeadCreationApi(access_token, autherizedMesg) {
     console.log(educationvalue, Occupationvalue ,autherizedMesg);
   
     var requestData = {
-        "source": "Branch_SMS",
+        "source": searchParams.get("lead_source")!=null ? searchParams.get("lead_source") :"Gift_city",
         "DOB": datevalue,
         "emailid": emailid,
         "firstname": firstName,
@@ -94,7 +94,7 @@ function getLeadCreationApi(access_token, autherizedMesg) {
         "isCustomerOnPortal": false,
         "IsHNI": false,
         "IsNRI": false,
-        "leadForm": "Branch_SMS",
+        "leadForm":searchParams.get("lead_source")!=null ? searchParams.get("lead_source") :"Gift_city",
         "NetGapinRetirementCorpus": "",
         "Newsletter": false,
         "paymentfrequency": "",

@@ -168,9 +168,9 @@ function submitbtnfunctionality() {
             } else {
                 agreeCheckbox.style.display = "none";
             }
-
             
             if (!agreeCheckbox.checked) {
+
                autherizedMesg= 'Yes Not authorized';
             }
             else{
@@ -179,6 +179,11 @@ function submitbtnfunctionality() {
 
             var form = $(this).closest('.investform').find('.input_wrapper');
             var formValidation = isFormValid(form);
+
+            if (!checkbox.checked) {
+                formValidation = false;
+            }
+
             if (formValidation) {
                 console.log("form is valid");
                 if (formValidation) {
