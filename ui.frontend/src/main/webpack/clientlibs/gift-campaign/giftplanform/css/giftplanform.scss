@@ -622,7 +622,6 @@
                                             padding: 10px 6px;
 
                                             @include tab {
-                                                max-width: unset;
                                                 width: 100%;
                                             }
 
@@ -633,7 +632,7 @@
                                             }
 
                                             &::after {
-                                                content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                                content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
                                                 height: 16px;
                                                 width: 16px;
                                                 transform: rotate(0deg);
@@ -688,7 +687,7 @@
 
                                         .rotate_img {
                                             &::after {
-                                                content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                                content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
                                                 height: 16px;
                                                 width: 16px;
                                                 transform: rotate(180deg);
@@ -856,10 +855,14 @@
 
                                             @include tab {
                                                 padding: 7px 10px;
+                                                max-width: unset;
+                                                width: 100%;
                                             }
 
                                             @include mobile {
                                                 padding: 10px 12px;
+                                                max-width: unset;
+                                                width: 100%;
                                             }
                                         }
 
@@ -1021,7 +1024,7 @@
                                         }
 
                                         &::after {
-                                            content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                            content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
                                             height: 16px;
                                             width: 16px;
                                             transform: rotate(0deg);
@@ -1076,7 +1079,7 @@
 
                                     .rotate_img {
                                         &::after {
-                                            content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                            content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
                                             height: 16px;
                                             width: 16px;
                                             transform: rotate(180deg);
@@ -1093,7 +1096,7 @@
                                 .education-wrapper {
                                     display: flex;
                                     align-items: center;
-                                    gap: 5px;
+                                    gap: 12px;
                                     width: 100%;
                                     justify-content: flex-end;
 
@@ -1175,7 +1178,7 @@
                                         }
 
                                         &::after {
-                                            content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                            content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
                                             height: 16px;
                                             width: 16px;
                                             transform: rotate(0deg);
@@ -1232,7 +1235,7 @@
 
                                     .rotate_img {
                                         &::after {
-                                            content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                            content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
                                             height: 16px;
                                             width: 16px;
                                             transform: rotate(180deg);
@@ -1417,6 +1420,10 @@
                                     text-align: center;
                                     justify-content: center;
                                     border: none;
+                                    @include tab{
+                                        max-width: unset;
+                                        width: 100%;
+                                    }
 
 
                                     @include mobile {
@@ -1489,6 +1496,9 @@
         display: flex;
         justify-content: center;
         flex-direction: column;
+        @include mobile{
+            margin-bottom: 0px;
+        }
 
         .plan-container {
             display: flex;
@@ -1498,6 +1508,9 @@
             .cmp-container{
                 margin-bottom: 0px;
                 margin-top: -160px;
+                @include mobile{
+                    margin-top: 0px;
+                }
             }
         }
     }
