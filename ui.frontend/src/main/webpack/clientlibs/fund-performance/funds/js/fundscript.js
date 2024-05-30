@@ -4,7 +4,6 @@ import { individualfundDetails } from "./render"
 document.addEventListener('DOMContentLoaded', function () {
   slickcardsinit();
   productslick();
-  calenderinit();
   checkreturns();
   charttabclick();
   viewAllBtn();
@@ -477,6 +476,10 @@ export function viewAllBtn() {
     params.addEventListener("click", function (event) {
       event.stopImmediatePropagation();
       event.stopPropagation();
+      $('.calInput').each(function() {
+        $(this).val("");
+      })
+      calenderinit()
       let ctaText = event.target.innerText.trim();
       let ctaTitle = "";
       if (event.target.closest('.funddetails-cards') != null) {
