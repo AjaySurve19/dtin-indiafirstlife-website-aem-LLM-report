@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
     changeselectedtextcolor();
     changeclrtoblue();
     submitbtnfunctionality();
+    checkboxstyle();
 
     const button = document.querySelector('.view-all-btn .cmp-button');
     const teasers = document.querySelectorAll('.wise-plan-teaser .cmp-teaser');
@@ -30,6 +31,19 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
+function checkboxstyle(){
+    
+const agreeCheckbox = document.querySelector('.error-check');
+const checkbox = document.querySelector('.checkboximg');
+
+checkbox.addEventListener('input', function() {
+    if (!checkbox.checked) {
+        agreeCheckbox.style.display = "block";
+    } else {
+        agreeCheckbox.style.display = "none";
+    }
+});
+}
 
 // cross functionality
 
@@ -146,8 +160,16 @@ function submitbtnfunctionality() {
 
     if (submitBtn) {
         submitBtn.addEventListener('click', function (event) {
-            // Inside the event listener function, 'this' refers to the submit button element
-            var agreeCheckbox = document.querySelector('.checkboximg');
+            var agreeCheckbox = document.querySelector('.error-check');
+            var checkbox = document.querySelector('.checkboximg');
+
+            if (!checkbox.checked) {
+                agreeCheckbox.style.display = "block";
+            } else {
+                agreeCheckbox.style.display = "none";
+            }
+
+            
             if (!agreeCheckbox.checked) {
                autherizedMesg= 'Yes Not authorized';
             }
@@ -360,3 +382,25 @@ function calenderInitialization() {
 
 }
 
+
+
+// thank-popup-js-start
+
+document.getElementById("contact-js").addEventListener("click", function() {
+    document.getElementById("thankYouPopup").style.display = "block";
+  });
+
+  document.getElementById("closePopupBtn").addEventListener("click", function() {
+    document.getElementById("thankYouPopup").style.display = "none";
+  });
+
+  // Close the popup when clicking outside of it
+  window.addEventListener("click", function(event) {
+    var popup = document.getElementById("thankYouPopup");
+    if (event.target === popup) {
+      popup.style.display = "none";
+    }
+  });
+  
+
+//   thankyou-pop-js-end

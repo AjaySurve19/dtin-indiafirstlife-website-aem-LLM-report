@@ -9,15 +9,13 @@
                     data-validation="fullname">
                 <span class="error-txt"></span>
                 <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
-                    class="right-icon-place">
+                    class="right-icon-place" />
             </div>
-
         </div>
-        <div class="mobile-date-wrapper ">
+        <div class="mobile-date-wrapper">
             <div class="mobileno-wrapper">
                 <label class="mobileno name-label" for="">${properties.mobilelabel}</label>
                 <div class="no-code-wrapper">
-
                     <!-- <input type="text" class="country-code" placeholder="+91"> -->
                     <div class="dropdown_container select-concern-catergory gender-select cout-code">
                         <div class="dropdown_wrap">
@@ -26,12 +24,12 @@
                                 <sly data-sly-list.variable="${resource.listChildren}">
                                     <sly data-sly-test="${variable.name == 'coutrycodedropdown'}">
                                         <sly data-sly-list.variablefive="${variable.children}">
-                                            <li data-value="male" class="active"><a>${variablefive.codevalue}</a>
+                                            <li data-value="male" class="active">
+                                                <a>${variablefive.codevalue}</a>
                                             </li>
                                         </sly>
+                                    </sly>
                                 </sly>
-                                </sly>
-
                             </ul>
                         </div>
                     </div>
@@ -42,25 +40,17 @@
                         <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" 
                             alt="right-icon-placeholder"  class="right-icon-place">
                         <span class="error-txt"></span>
-
                     </div>
-
-
                 </div>
-
             </div>
             <div class="dob-wrapper input_wrapper">
                 <label for="" class="date-label">${properties.datelabel}</label>
                 <div class="dateinput-wrapper">
                     <input type="text" class="dateinput" placeholder="${properties.dateplaceholder}"
-                        data-validation="${properties.datevalidation}" id="bdate-js">
+                        data-validation="${properties.datevalidation}" id="bdate-js" />
                     <span class="error-txt"></span>
-
                 </div>
-
             </div>
-
-
         </div>
         <div class="email-wrapper input_wrapper">
             <label for="" class="emaillabel">${properties.emaillabel}</label>
@@ -69,11 +59,8 @@
                     data-validation="${properties.emailvalidation}" maxlength="${properties.emailmaxlength}" >
                 <span class="error-txt"></span>
                 <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
-                    class="right-icon-place">
-
-
+                    class="right-icon-place" />
             </div>
-
         </div>
         <div class="income-education-container">
             <div class="income-wrapper">
@@ -85,16 +72,15 @@
                             <sly data-sly-list.variable="${resource.listChildren}">
                                 <sly data-sly-test="${variable.name == 'incomemultidrop'}">
                                     <sly data-sly-list.variableone="${variable.children}">
-                                        <li data-value="male" class="active"><a>${variableone.Incomedropdownvalue}</a>
+                                        <li data-value="male" class="active">
+                                            <a>${variableone.Incomedropdownvalue}</a>
                                         </li>
                                     </sly>
                                 </sly>
                             </sly>
-
                         </ul>
                     </div>
                 </div>
-
             </div>
             <div class="education-wrapper income-wrapper">
                 <label for="" class="income-label">${properties.educationlabel}</label>
@@ -105,14 +91,15 @@
                             <sly data-sly-list.variable="${resource.listChildren}">
                                 <sly data-sly-test="${variable.name == 'educationmultidrop'}">
                                     <sly data-sly-list.variabletwo="${variable.children}">
-                                        <li data-value="" class="active"><a>${variabletwo.educationdropdown}</a></li>
+                                        <li data-value="" class="active">
+                                            <a>${variabletwo.educationdropdown}</a>
+                                        </li>
                                     </sly>
                                 </sly>
                             </sly>
                         </ul>
                     </div>
                 </div>
-
             </div>
         </div>
 
@@ -126,38 +113,33 @@
                             <sly data-sly-list.variable="${resource.listChildren}">
                                 <sly data-sly-test="${variable.name == 'occupationmultidrop'}">
                                     <sly data-sly-list.variablethree="${variable.children}">
-                                        <li data-value="male" class="active"><a>${variablethree.occupationdropdown}</a>
+                                        <li data-value="male" class="active">
+                                            <a>${variablethree.occupationdropdown}</a>
                                         </li>
                                     </sly>
                                 </sly>
                             </sly>
-
                         </ul>
                     </div>
                 </div>
-
             </div>
             <div class="gender-container">
                 <label for="" class="gen-label"> Gender :</label>
                 <div class="male-drop active">Male</div>
                 <div class="female-drop">female</div>
                 <div class="other-drop">other</div>
-
             </div>
-
-
         </div>
 
         <div class="check-container">
-            <input type="checkbox" class="checkboximg">
-            <p class="checktxt">
-                ${properties.checkboxtext}
-            </p>
+            <input type="checkbox" class="checkboximg" />
+            <p class="checktxt">${properties.checkboxtext}</p>
+            <span class="error-check">please Agree to checkbox</span>
         </div>
         <div class="submit-contact-wrapper">
-            <a href="#" class="submit-btn">${properties.submittbnlabel}</a>
-            <a href="#" data-sly-test="${properties.contactbtnlabel}" class="contact-btn" id="contact-js openPopupBtn">${properties.contactbtnlabel}</a>
-
+            <button class="submit-btn">${properties.submittbnlabel}</button>
+            <button  data-sly-test="${properties.contactbtnlabel}" class="contact-btn"
+                id="contact-js">${properties.contactbtnlabel}</button>
         </div>
     </div>
 </div>
@@ -165,19 +147,13 @@
 <p id="formredirect" hidden >${properties.thankyoupageRedirectionLink}</p>
 
 <!-- gift-plan-thankyou popup-start -->
-
 <div class="thank-you-pop popOuter" id="thankYouPopup">
     <div class="popBox">
-      <a href="#" class="closePop" id="closePopupBtn">X</a>
-      <div style="clear: both"></div>
-      <p>
-        For instant communication, connect with us at:<br />
-        Email: nri.services@indiafirstlife.com<br />Toll free No – 1800 209 8700
-        (India)<br />
-        International: +91 22-62749898
-      </p>
+        <a href="#" class="closePop" id="closePopupBtn">X</a>
+        <div style="clear: both"></div>
+        <div class="popup-text" data-sly-resource="${'pop-text' @resourceType='ifliwebsite/components/text',decorationTagName='div'}">
+        </div>
     </div>
-  </div>
-  
-  <!-- gift-plan-thankyou popup-End -->
-  
+</div>
+
+<!-- gift-plan-thankyou popup-End -->
