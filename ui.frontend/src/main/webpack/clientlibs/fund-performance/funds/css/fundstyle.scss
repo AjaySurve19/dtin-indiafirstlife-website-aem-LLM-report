@@ -63,7 +63,7 @@
                     }
 
                     .dropdown-content {
-                        z-index: 1;
+                        z-index: 2;
                         max-height: 250px;
                         overflow-y: scroll;
 
@@ -86,9 +86,18 @@
                             line-height: 25.6px;
                             letter-spacing: -0.3px;
                             font-weight: map-get($font-weights, regular);
+                            cursor: pointer;
 
+
+                            &.active {
+                                background: #FFEFE4;
+                            }
                             &:hover {
                                 background: #FFEFE4;
+                            }
+                            
+                            a {
+                                cursor: pointer;
                             }
                         }
 
@@ -269,7 +278,8 @@
                         // padding: 16px 24px;
                         border-top: 1px solid #DEDCDD;
                         border-bottom: 1px solid #DEDCDD;
-
+                        min-height: 201px;
+                        height: 100%;
                         .limit-data {
                             padding: 16px 24px;
                             display: none;
@@ -353,7 +363,9 @@
                                         align-items: center;
                                         border-bottom: 1px solid #DEDCDD;
                                         padding: 16px 0;
-
+                                        justify-content: space-between;
+                                        padding-right: 10px;
+                                        padding-left: 10px;
                                         &:first-child {
                                             background: #F4F3F4;
                                             border-bottom: none;
@@ -574,11 +586,11 @@
             }
 
             .slick-prev {
-
                 right: 84px;
                 opacity: 1;
                 height: 40px;
                 width: 40px;
+                z-index: 1;
 
                 &:hover {
                     opacity: 1;
@@ -618,6 +630,7 @@
                 right: 20px;
                 height: 40px;
                 width: 40px;
+                z-index: 1;
 
                 &::before {
                     content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');

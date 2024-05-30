@@ -35,7 +35,16 @@ export function fundsapiquery(event, dropitem) {
                 asOfDate,
                 numberOfYearsRetur,
                 returnsPercentage,
-                cust_type
+                cust_type,
+                irrInception,
+                irrTenYears,
+                irrSevenYears
+                irrFiveYears
+                irrTwoYears,
+                irrOneYears,
+                irrSixMonths,
+                irrThreeMonths,
+                irrOneMonth
               }
             }
           }

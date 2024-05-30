@@ -191,8 +191,9 @@ const cliArray = [
   {name: 'giftplanfooter', module:'giftcampaign'},
   {name: 'giftplanfaq', module:'giftcampaign'},
   {name: 'Investmentstrategies', module:'giftcampaign'},
-
-
+  {name: 'giftplanbanner', module:'giftcampaign'},
+  {name: 'giftplanform', module:'giftcampaign'},
+  {name: 'giftplanthankyou', module:'giftcampaign'},
 
 ]
 

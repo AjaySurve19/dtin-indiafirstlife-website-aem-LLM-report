@@ -44,8 +44,8 @@
                         align-items: center;
                         font-size: 25px;
                         text-transform: capitalize;
-                        line-height: normal;
-                        padding-bottom: 28px;
+                        line-height: 23.93px;
+                        padding-bottom: 23px;
                     }
 
                     .cmp-teaser__pretitle {
@@ -72,8 +72,10 @@
         }
 
         .gift-plan-faq-confg {
+            margin-top: 55px;
+
             @include mobile {
-                padding-top: 32px;
+                margin-top: 32px;
             }
 
             >.cmp-contentfragmentlist {
@@ -152,7 +154,7 @@
                                 font-size: rem(12px);
                                 font-style: normal;
                                 font-weight: map-get($font-weights, regular);
-                                line-height: normal;
+                                line-height: 12px;
                                 text-transform: capitalize;
                             }
                         }
@@ -163,11 +165,14 @@
 
         .gift-more-btn {
             width: 100%;
-            padding: 40px 0px 35px 0px;
+            padding: 44px 0px 35px 0px;
             text-align: center;
             display: flex;
             align-items: center;
             justify-content: center;
+            @include mobile{
+                padding: 35px 0px 59px 0px;
+            }
 
             .cmp-button {
                 border-radius: 100px;
@@ -177,13 +182,14 @@
                 font-family: $gotham-pro;
                 font-size: rem(28px);
                 font-weight: map-get($font-weights, bold);
-                line-height: normal;
-                padding: 9px 24px 10px 24px;
+                line-height: 26px;
+                padding: 12px 24px 12px 24px;
                 text-transform: capitalize;
 
                 @include mobile {
                     font-size: rem(20px);
                     line-height: 30px;
+                    padding: 3px 14px 3px 14px;
                 }
 
                 .cmp-button__text {
