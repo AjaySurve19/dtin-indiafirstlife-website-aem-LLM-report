@@ -526,8 +526,8 @@ function formatDateToYYYYMMDD(dateString) {
 
   // Rearrange the components to form the desired format
   var yyyy = parts[2];
-  var mm = parts[0].padStart(2, '0'); // Ensure two digits for month
-  var dd = parts[1].padStart(2, '0'); // Ensure two digits for day
+  var mm = parts[1].padStart(2, '0'); // Ensure two digits for month
+  var dd = parts[0].padStart(2, '0'); // Ensure two digits for day
 
   // Concatenate the components with no separator
   return yyyy + mm + dd;
@@ -610,7 +610,7 @@ function airDatePickerFn(element) {
       }
 
       let req = {
-        "StartDate": datepickerformat(datepicker.focusDate),
+        "StartDate": formatDateToYYYYMMDD(document.querySelector("#frm-cal").value),
         "EndDate": end,
         "calender": true
       }
