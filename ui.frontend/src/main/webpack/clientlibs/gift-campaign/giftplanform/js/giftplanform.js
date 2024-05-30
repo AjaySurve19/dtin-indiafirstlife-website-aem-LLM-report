@@ -1,20 +1,18 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { callTokenizationApiIFLI } from "../js/api";
-import { requestData } from "../js/api";
 
 
 
 
 
 document.addEventListener('DOMContentLoaded', function () {
+    calenderInitialization();
     crossIconFunctionalityEvents();
     genderdivfunctionality();
     showteasers();
     changeselectedtextcolor();
     changeclrtoblue();
     submitbtnfunctionality();
-    calenderInitialization();
-    requestData(firstName, lastName);
 
     const button = document.querySelector('.view-all-btn .cmp-button');
     const teasers = document.querySelectorAll('.wise-plan-teaser .cmp-teaser');
@@ -84,34 +82,35 @@ function genderdivfunctionality() {
 
 
 
-
 function showteasers() {
     const button = document.querySelector('.view-all-btn .cmp-button');
     const teasers = document.querySelectorAll('.wise-plan-teaser .cmp-teaser');
 
+    if (button) {
+        button.addEventListener('click', function () {
 
-    button.addEventListener('click', function () {
-
-        if (button.textContent.trim() === 'Show Less') {
-            teasers.forEach((teaser, index) => {
-                if (index < 3) {
+            if (button.textContent.trim() === 'Show Less') {
+                teasers.forEach((teaser, index) => {
+                    if (index < 3) {
+                        teaser.classList.remove('remove');
+                        teaser.classList.add('show');
+                    } else {
+                        teaser.classList.add('remove');
+                        teaser.classList.remove('show');
+                    }
+                });
+                button.textContent = 'View More';
+            } else {
+                teasers.forEach((teaser, index) => {
                     teaser.classList.remove('remove');
                     teaser.classList.add('show');
-                } else {
-                    teaser.classList.add('remove');
-                    teaser.classList.remove('show');
-                }
-            });
-            button.textContent = 'View More';
-        } else {
-            teasers.forEach((teaser, index) => {
-                teaser.classList.remove('remove');
-                teaser.classList.add('show');
-            });
-            button.textContent = 'Show Less';
-        }
+                });
+                button.textContent = 'Show Less';
+            }
 
-    });
+        });
+    }
+
 
 }
 
@@ -143,10 +142,19 @@ function changeclrtoblue() {
 
 function submitbtnfunctionality() {
     var submitBtn = document.querySelector('.submit-btn');
+    var autherizedMesg = "";
 
     if (submitBtn) {
         submitBtn.addEventListener('click', function (event) {
             // Inside the event listener function, 'this' refers to the submit button element
+            var agreeCheckbox = document.querySelector('.checkboximg');
+            if (!agreeCheckbox.checked) {
+               autherizedMesg= 'Yes Not authorized';
+            }
+            else{
+               autherizedMesg= 'Yes authorized';
+            }
+
             var form = $(this).closest('.investform').find('.input_wrapper');
             var formValidation = isFormValid(form);
             if (formValidation) {
@@ -158,18 +166,8 @@ function submitbtnfunctionality() {
                     }
                 }
 
-                var fullName = nameInput.value.trim();
-
-                // Split the full name into first name and last name
-                var names = fullName.split(' ');
-                var firstName = names[0];
-                var lastName = names.slice(1).join(' ');
-
-                // Output the first name and last name
-                console.log(firstName);
-                console.log(lastName);
-                callTokenizationApiIFLI();
-                // formreset()
+                callTokenizationApiIFLI(autherizedMesg);
+                //  formreset()
             }
         });
     }
@@ -177,7 +175,7 @@ function submitbtnfunctionality() {
 }
 
 
-function formreset() {
+export function formreset() {
     document.querySelector('.investform .name-input').value = '';
     document.querySelector('.investform .mobnumber').value = '';
     document.querySelector('.investform .dateinput').value = '';
@@ -226,55 +224,58 @@ function calenderInitialization() {
     var datePicker = airDatePickerFn(inputField);
 
     // Event listener for input changes
-    inputField.addEventListener('input', function (event) {
-        var inputValue = inputField.value;
+    if (inputField) {
+        inputField.addEventListener('input', function (event) {
+            var inputValue = inputField.value;
 
-        // Check if the input matches the format "dd/mm/yyyy" with slashes
-        if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
-            var dateParts = inputValue.split('/');
-            var selectedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
+            // Check if the input matches the format "dd/mm/yyyy" with slashes
+            if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
+                var dateParts = inputValue.split('/');
+                var selectedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
 
-            // Check if the entered date is valid
-            if (!isNaN(selectedDate.getTime())) {
-                // Destroy existing datepicker instance
-                datePicker.destroy();
+                // Check if the entered date is valid
+                if (!isNaN(selectedDate.getTime())) {
+                    // Destroy existing datepicker instance
+                    datePicker.destroy();
 
-                // Reinitialize datepicker with selected date
-                datePicker = airDatePickerFn(inputField);
-                datePicker.selectDate(selectedDate);
-                datePicker.show();
+                    // Reinitialize datepicker with selected date
+                    datePicker = airDatePickerFn(inputField);
+                    datePicker.selectDate(selectedDate);
+                    datePicker.show();
+                }
+            } else if (/^\d{1,2}$/.test(inputValue)) { // Check if input is one or two digits
+                if (parseInt(inputValue) > 31) return; // Prevent entering invalid day
+                if (inputValue.length === 2 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after day input
+            } else if (/^\d{2}\/\d{1,2}$/.test(inputValue)) { // Check if input is in format dd/m or dd/mm
+                var parts = inputValue.split('/');
+                if (parseInt(parts[1]) > 12) return; // Prevent entering invalid month
+                if (inputValue.length === 5 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after month input
+            } else if (/^\d{2}\/\d{2}\/\d{1,4}$/.test(inputValue)) { // Check if input is in format dd/mm/yyyy
+                if (inputValue.length === 10 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after year input
             }
-        } else if (/^\d{1,2}$/.test(inputValue)) { // Check if input is one or two digits
-            if (parseInt(inputValue) > 31) return; // Prevent entering invalid day
-            if (inputValue.length === 2 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after day input
-        } else if (/^\d{2}\/\d{1,2}$/.test(inputValue)) { // Check if input is in format dd/m or dd/mm
-            var parts = inputValue.split('/');
-            if (parseInt(parts[1]) > 12) return; // Prevent entering invalid month
-            if (inputValue.length === 5 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after month input
-        } else if (/^\d{2}\/\d{2}\/\d{1,4}$/.test(inputValue)) { // Check if input is in format dd/mm/yyyy
-            if (inputValue.length === 10 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after year input
-        }
 
-        // Remove slash if user deletes it with backspace
-        if (event.inputType === 'deleteContentBackward' && inputValue.length === 2) {
-            inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
-        } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 5) {
-            inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
-        } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 10) {
-            inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
-        }
-
-
-        // Update datepicker when the year is manually entered
-        if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
-            var dateParts = inputValue.split('/');
-            var selectedYear = parseInt(dateParts[2]);
-            if (selectedYear !== new Date().getFullYear()) {
-                var selectedDate = new Date(selectedYear, dateParts[1] - 1, dateParts[0]);
-                datePicker.selectDate(selectedDate);
+            // Remove slash if user deletes it with backspace
+            if (event.inputType === 'deleteContentBackward' && inputValue.length === 2) {
+                inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+            } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 5) {
+                inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+            } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 10) {
+                inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
             }
-        }
-    });
+
+
+            // Update datepicker when the year is manually entered
+            if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
+                var dateParts = inputValue.split('/');
+                var selectedYear = parseInt(dateParts[2]);
+                if (selectedYear !== new Date().getFullYear()) {
+                    var selectedDate = new Date(selectedYear, dateParts[1] - 1, dateParts[0]);
+                    datePicker.selectDate(selectedDate);
+                }
+            }
+        });
+    }
+
 
     // Event listener for date selection
     datePicker.on('selectDate', function (date, data) {
@@ -359,25 +360,3 @@ function calenderInitialization() {
 
 }
 
-
-
-// thank-popup-js-start
-
-document.getElementById("openPopupBtn").addEventListener("click", function() {
-    document.getElementById("thankYouPopup").style.display = "flex";
-  });
-
-  document.getElementById("closePopupBtn").addEventListener("click", function() {
-    document.getElementById("thankYouPopup").style.display = "none";
-  });
-
-  // Close the popup when clicking outside of it
-  window.addEventListener("click", function(event) {
-    var popup = document.getElementById("thankYouPopup");
-    if (event.target === popup) {
-      popup.style.display = "none";
-    }
-  });
-  
-
-//   thankyou-pop-js-end

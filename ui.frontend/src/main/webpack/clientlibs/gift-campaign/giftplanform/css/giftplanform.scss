@@ -1481,6 +1481,10 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            .cmp-container{
+                margin-bottom: 0px;
+                margin-top: -160px;
+            }
         }
     }
 }

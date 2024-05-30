@@ -3,9 +3,9 @@
     <div class="blueline"></div>
     <div class="investform">
         <div class="name-label-wrapper input_wrapper">
-            <label for="" class="name-label">Name :</label>
+            <label for="" class="name-label">${properties.namelabel}</label>
             <div class="name-wrapper">
-                <input type="text" placeholder="Full Name (First and Last)" class="name-input"
+                <input type="text" placeholder="Full Name (First and Last)" class="name-input" maxlength="{properties.namemaxlength}"
                     data-validation="fullname">
                 <span class="error-txt"></span>
                 <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
@@ -21,7 +21,7 @@
                     <!-- <input type="text" class="country-code" placeholder="+91"> -->
                     <div class="dropdown_container select-concern-catergory gender-select cout-code">
                         <div class="dropdown_wrap">
-                            <p class="selectedText" data-default="Select" data-key="">+91</p>
+                            <p class="selectedText" data-default="+91" data-key="">+91</p>
                             <ul class="dropdown-content dsp-none">
                                 <sly data-sly-list.variable="${resource.listChildren}">
                                     <sly data-sly-test="${variable.name == 'coutrycodedropdown'}">
@@ -38,9 +38,9 @@
 
                     <div class="cont-wrap input_wrapper">
                         <input type="text" placeholder="${properties.mobileplaceholder}" class="mobnumber"
-                            data-validation="${properties.mobilevalidation}">
-                        <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
-                            alt="right-icon-placeholder" class="right-icon-place">
+                            data-validation="${properties.mobilevalidation}" maxlength="${properties.mobilemaxlength}">
+                        <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" 
+                            alt="right-icon-placeholder"  class="right-icon-place">
                         <span class="error-txt"></span>
 
                     </div>
@@ -66,7 +66,7 @@
             <label for="" class="emaillabel">${properties.emaillabel}</label>
             <div class="emailip-wrapper">
                 <input type="text" class="email-input" placeholder="${properties.emailplaceholder}"
-                    data-validation="${properties.emailvalidation}">
+                    data-validation="${properties.emailvalidation}" maxlength="${properties.emailmaxlength}" >
                 <span class="error-txt"></span>
                 <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
                     class="right-icon-place">
@@ -162,6 +162,7 @@
     </div>
 </div>
 
+<p id="formredirect" hidden >${properties.thankyoupageRedirectionLink}</p>
 
 <!-- gift-plan-thankyou popup-start -->
 
