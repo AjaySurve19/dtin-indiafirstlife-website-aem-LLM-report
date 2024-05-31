@@ -9,20 +9,27 @@ document.addEventListener("DOMContentLoaded", function () {
         element.addEventListener("click", function (event) {
             event.preventDefault(); // Prevent default link behavior
             if (href === "#chatpopup") {
-                chatpopupcontainer.style.display = "block";
+              
+                if (chatpopupcontainer != null) {
+                    chatpopupcontainer.style.display = "block";
+                }
             }
         });
 
         chatpopupclosecross.addEventListener("click", function () {
-            chatpopupcontainer.style.display = "none";
+            if (chatpopupcontainer != null) {
+                chatpopupcontainer.style.display = "none";
+            }
         });
     });
 
     // Event listener to close the popup when clicking outside of it or on elements not triggering the popup
     window.addEventListener("click", function(event) {
         // Check if the click target is outside of the popup container and not a trigger element
-        if (chatpopupcontainer.contains(event.target)) {
-            chatpopupcontainer.style.display = "none";
+        if (chatpopupcontainer != null) {
+            if (chatpopupcontainer.contains(event.target)) {
+                chatpopupcontainer.style.display = "none";
+            }
         }
     });
 });
