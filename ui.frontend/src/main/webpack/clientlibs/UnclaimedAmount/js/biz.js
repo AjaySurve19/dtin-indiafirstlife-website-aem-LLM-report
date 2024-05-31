@@ -12,11 +12,11 @@ export function generateUnclaimAmountRequest(){
                     if(inputValue){
                         if(dataKey == 'category'){
                             unclaimAmountJson[dataKey] = input.querySelector('.active').getAttribute('data-category');
-                        }
-                        if(dataKey == 'dateOfBirth'){
+                        }else if(dataKey == 'dateOfBirth'){
                             var date = changeDateFormate(inputValue);
                             unclaimAmountJson[dataKey] = date;
-                        }else{
+                        }
+                        else {
                             unclaimAmountJson[dataKey] = inputValue;
                         }                        
                     }                     

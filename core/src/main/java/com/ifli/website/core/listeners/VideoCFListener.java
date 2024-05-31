@@ -144,7 +144,7 @@ public class VideoCFListener implements EventListener {
 						responseJsonString = responseJsonString + output;
 					}
 //                                System.out.println("ResponseString" + responseJsonString);
-					JsonObject updatedResponse = new JsonParser().parse(responseJsonString).getAsJsonObject();
+					JsonObject updatedResponse =JsonParser.parseString(responseJsonString).getAsJsonObject();
 					JsonArray itemsvideo = updatedResponse.getAsJsonArray("items");
 					videocf.setProperty("title",itemsvideo.get(0).getAsJsonObject().get("snippet").getAsJsonObject().get("localized").getAsJsonObject().get("title").getAsString());
 					videocf.setProperty("description",itemsvideo.get(0).getAsJsonObject().get("snippet").getAsJsonObject().get("localized").getAsJsonObject().get("description").getAsString().replaceAll("\"","\'").split("\n")[0]);

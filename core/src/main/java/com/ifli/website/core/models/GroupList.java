@@ -14,6 +14,7 @@ import javax.annotation.PostConstruct;
 import javax.inject.Inject;
 import java.util.*;
 
+@SuppressWarnings("squid:S2221")
 @Model(adaptables = { SlingHttpServletRequest.class }, resourceType = "", defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
 public class GroupList {
 

@@ -1,3 +1,5 @@
+import { replaceDomain } from "../../../common/common-style/js/replace-domain";
+
 export function podcastCardsHtmlTemplate(allCardsData, searchInputValue) {
     var podcastCardsWrapper = document.querySelector('.podcastlisting__cards_section .cards_wrapper');
     podcastCardsWrapper.innerHTML = "";
@@ -61,7 +63,7 @@ function renderPodcastCards(cardData) {
     }
 
 
-    var podcastCardHTML = '<a href="' + url + '.html" class="card">' +
+    var podcastCardHTML = '<a href="' + replaceDomain(url) + '" class="card">' +
         '       <div class="card_img-section card_video-section">' +
         '           <img src="' + podcastimage + '" alt="card-image" class="card-img">' +
         '       </div>' +

@@ -162,29 +162,34 @@ function categoryDropdownClick() {
   if (dropdownOptions.length > 0) {
     dropdownOptions.forEach(function (element) {
       element.addEventListener('click', function (event) {
-        var selectedDropdown = event.target.textContent;
+        let  dataSetVar = {...event.target.closest('li').dataset}
+        // console.log(dataSetVar);
+        var selectedDropdown = dataSetVar.category;
 
         /* clear inputs */
         clearInputValues();
 
         /* change data validation */
-        if (selectedDropdown == "Group") {
-          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'groupPolicyNumber');
+        if (selectedDropdown.toLowerCase() == "group") {
+          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'notEmpty');
+        } else if(selectedDropdown.toLowerCase() == "retail") {
+          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'notEmpty');
+        } else if(selectedDropdown.toLowerCase() == "group-ani") {
+          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'notEmpty');
+        } else if(selectedDropdown.toLowerCase() == "retail-ani") {
+          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'notEmpty');
         }
-        if (selectedDropdown == "Retail") {
-          document.querySelector('.unclaimed-amount-sec #policy').setAttribute('data-validation', 'policyNumber');
-        }
-        document.querySelector('.unclaimed-amount-sec #policy').setAttribute("placeholder",event.target.getAttribute("data-keyplaceholder"));
+        document.querySelector('.unclaimed-amount-sec #policy').setAttribute("placeholder",dataSetVar.keyplaceholder);
         var spantext = "";
         if(document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").querySelector("span") != null) {
           spantext=document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").querySelector("span").innerHTML;
         }
-        document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").innerHTML = event.target.getAttribute("data-keylabel") + "<span class='defaultSpan'>" + spantext + "</span>";
+        document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").innerHTML = dataSetVar.keylabel + "<span class='defaultSpan'>" + spantext + "</span>";
         var spantextdata = "";
         if(document.querySelector('.unclaimed-amount-sec #cal-inp').parentElement.previousElementSibling.querySelector("p").querySelector("span") != null) {
           spantextdata=document.querySelector('.unclaimed-amount-sec #policy').parentElement.previousElementSibling.querySelector("p").querySelector("span").innerHTML;
         }
-        document.querySelector('.unclaimed-amount-sec #cal-inp').parentElement.previousElementSibling.querySelector("p").innerHTML = event.target.getAttribute("data-dateplace")+"<span class='defaultSpan'>"+spantextdata+"</span>";
+        document.querySelector('.unclaimed-amount-sec #cal-inp').parentElement.previousElementSibling.querySelector("p").innerHTML = dataSetVar.dateplace+"<span class='defaultSpan'>"+spantextdata+"</span>";
       });
     });
   }

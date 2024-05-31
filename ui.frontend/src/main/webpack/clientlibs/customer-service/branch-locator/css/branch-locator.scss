@@ -54,6 +54,7 @@
                 line-height: 19.6px;
                 letter-spacing: -0.2px;
                 margin-bottom: 8px;
+
                 @include mobile {
                     margin-bottom: 16px;
                 }
@@ -228,6 +229,7 @@
         .slick-track {
             // margin-left: 11%;
         }
+
         .slick-next {
             right: 0px;
         }
@@ -260,15 +262,16 @@
             padding: 0;
             margin: 8px auto;
             height: 22px;
+
             // position: relative;
             @include mobile {
                 z-index: 13;
                 position: relative;
                 margin: auto;
             }
-          }
-          
-          .slick-dots-container > ul {
+        }
+
+        .slick-dots-container>ul {
             padding: 0;
             display: flex;
             transition: all 0.25s;
@@ -279,21 +282,22 @@
             align-items: center;
             bottom: unset;
             height: 100%;
+
             @include mobile {
                 bottom: 1px;
             }
-          }
-          
-          .slick-dots-container > ul li {
+        }
+
+        .slick-dots-container>ul li {
             width: 8px;
             height: 8px;
             margin: 5px;
             background-color: #efd5d5;
             border: none;
             border-radius: 50%;
-          }
-          
-          .slick-dots-container > ul li button {
+        }
+
+        .slick-dots-container>ul li button {
             font-size: 0;
             line-height: 0;
             display: block;
@@ -305,43 +309,43 @@
             border: 0;
             outline: 0;
             background: 0 0;
-          }
-          
-          .slick-dots-container > ul li.p-small-1,
-          .slick-dots-container > ul li.n-small-1 {
+        }
+
+        .slick-dots-container>ul li.p-small-1,
+        .slick-dots-container>ul li.n-small-1 {
             // transform: scale(0.8);
-          }
-          
-          .slick-dots-container > ul li.slick-active {
+        }
+
+        .slick-dots-container>ul li.slick-active {
             // transform: scale(1.3);
             transform-origin: center;
             background: #F26E10;
             width: 10px;
             height: 10px;
-          }
-          
-          .slick-dots li button:before {
+        }
+
+        .slick-dots li button:before {
             display: none;
-          }
+        }
 
-          .slick-dotted.slick-slider {
+        .slick-dotted.slick-slider {
             margin-bottom: 0px;
-          }
+        }
 
-          .slick-track{
+        .slick-track {
             display: flex !important;
             flex-direction: row !important;
             flex-wrap: nowrap !important;
             align-items: stretch !important;
             padding-bottom: 2px;
             margin: unset;
-     
-            .slick-slide{
-              height: auto !important;
-            }
-          }
 
-        
+            .slick-slide {
+                height: auto !important;
+            }
+        }
+
+
 
         .branchlocator-card {
             width: 35%;
@@ -422,13 +426,15 @@
                             div:nth-child(1) {
                                 display: flex;
                                 gap: 4px;
+
                                 @include mobile {
                                     flex-direction: column;
                                 }
 
-                                
+
                                 p:nth-child(1) {
                                     width: 22%;
+
                                     @include mobile {
                                         width: unset;
                                     }
@@ -452,29 +458,47 @@
                         display: flex;
                         justify-content: space-between;
                         width: 100%;
+                        align-items: center;
+
+                        @include mobile {
+                            gap: 21px;
+                        }
 
                         .img-phone {
                             display: flex;
                             align-items: center;
-                            gap: 8px;
+                            gap: 12px;
                             cursor: pointer;
 
                             span:nth-child(1) {
                                 img {
-                                    width: 28px;
-                                    height: 28px;
+                                    width: 32px;
+                                    height: 32px;
                                 }
                             }
 
                             span:nth-child(2) {
                                 p {
-                                    color: var(--IFL-Dark-blue, #00427E);
-                                    font-family: $gotham-pro;
-                                    font-size: rem(14px);
-                                    font-style: normal;
-                                    font-weight: map-get($font-weights, medium);
-                                    line-height: 16.24px;
-                                    text-decoration-line: underline;
+                                    a {
+                                        color: var(--IFL-Dark-blue, #00427E);
+                                        font-family: $gotham-pro;
+                                        font-size: rem(14px);
+                                        font-style: normal;
+                                        font-weight: map-get($font-weights, medium);
+                                        line-height: 16.24px;
+                                        text-decoration-line: underline;
+
+                                    }
+                                }
+                            }
+
+                            .sms-img {
+                                margin-left: 12px;
+
+                                img {
+
+                                    height: 32px;
+                                    width: 32px;
                                 }
                             }
                         }
@@ -528,11 +552,513 @@
     }
 }
 
-.air-datepicker-global-container{
-    &.z-index-max  {
-       
-            z-index: 16;
-        
-       
+.air-datepicker-global-container {
+    &.z-index-max {
+
+        z-index: 16;
+
+
     }
+}
+
+// sms popup after click the image css ...
+.bl-sms-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 16;
+
+    @include mobile {
+        align-items: end;
+    }
+
+    .bl-sms {
+        border-radius: 16px;
+        background: var(--Grays-White, #FFF);
+        max-width: 486px;
+        width: 100%;
+        padding: 32px 24px;
+
+        @include mobile {
+            padding: 14px 24px 24px 24px;
+            max-width: unset;
+            width: 100%;
+        }
+
+        .mob-close-wrapper {
+
+            @include mobile {
+                padding-bottom: 38px;
+
+                display: flex;
+                justify-content: center;
+
+            }
+
+            .smsmob-close {
+                display: none;
+                cursor: pointer;
+
+                @include mobile {
+                    display: block;
+                    width: 24px;
+                    height: 4px;
+                }
+            }
+
+
+
+        }
+
+        .desktop-close-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+
+            @include mobile {}
+
+            .mesg-para-wrapper {
+                display: flex;
+                align-items: center;
+
+
+                .mesg-img {
+                    height: 40px;
+                    width: 40px;
+                    cursor: pointer;
+
+                }
+
+                .ask-form-header {
+                    color: var(--Grays-Black, #221F20);
+                    font-family: $gotham-pro;
+                    font-size: rem(24px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 25.92px;
+                    margin-left: 16px;
+
+
+
+                }
+
+            }
+
+
+
+            .smsdesk-close-btn {
+                height: 32px;
+                width: 32px;
+                cursor: pointer;
+
+                @include mobile {
+                    display: none;
+                }
+
+            }
+        }
+
+        .form-mesg {
+            color: var(--Grays-Black, #221F20);
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-weight: map-get($font-weights, regular);
+            line-height: 19.6px;
+            letter-spacing: -0.2px;
+            margin-bottom: 16px;
+        }
+
+        .sms-formsection {
+            .smsname-wrapper {
+                margin-bottom: 19px;
+                display: flex;
+                flex-direction: column;
+                position: relative;
+
+                @include mobile {
+                    margin-bottom: 16px;
+                }
+
+                .smsname-label {
+                    color: var(--Grays-Black, #221F20);
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 19.6px;
+                    letter-spacing: -0.2px;
+                    width: 100%;
+                    margin-bottom: 8px;
+
+                }
+
+                .name-input {
+                    color: var(--Grays-Gray-500, #221F20);
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 16.24px;
+                    letter-spacing: -0.2px;
+                    width: 100%;
+                    border-radius: 8px;
+                    border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                    background: var(--Grays-White, #FFF);
+                    padding: 10px 12px;
+                    height: 44px;
+
+                    &::placeholder {
+                        color: var(--Grays-Gray-500, #898587);
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 16.24px;
+                        letter-spacing: -0.2px;
+                    }
+                }
+
+                .right-icon-place {
+                    display: none;
+                    height: 24px;
+                    width: 24px;
+                    height: 24px;
+                    position: absolute;
+                    right: 2.5%;
+                    top: 38px;
+                    cursor: pointer;
+                }
+            }
+        }
+
+        .gender-smsopt {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 24px;
+
+            @include mobile {
+                width: 100%;
+            }
+
+
+
+            label {
+                color: var(--Grays-Black, #221F20);
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-style: normal;
+                font-weight: 400;
+                line-height: 19.6px;
+                letter-spacing: -0.2px;
+            }
+
+
+
+            .smsgender {
+                display: flex;
+                padding: 4px;
+                justify-content: space-between;
+                align-items: center;
+                border-radius: 8px;
+                border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                background: var(--Grays-White, #FFF);
+
+                .selected {
+                    border-radius: 5px;
+                    background: var(--IFL-Dark-blue, #00427E);
+
+                    p {
+                        color: #FFF;
+                    }
+
+                }
+
+                .selected img.grey-img {
+                    display: none;
+                }
+
+                .selected img.white-img {
+                    display: block;
+                }
+
+                img.white-img {
+                    display: none;
+                }
+
+
+                div {
+                    display: flex;
+                    padding: 4px;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 4px;
+                    flex: 1 0 0;
+                    cursor: pointer;
+                    height: 36px;
+
+                    p {
+                        color: var(--Grays-Black, #221F20);
+                        text-align: center;
+                        font-family: $gotham-pro;
+                        font-size: rem(12px);
+                        font-style: normal;
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 23px;
+                        letter-spacing: -0.2px;
+                    }
+
+
+                    img {
+                        width: 24px;
+                        height: 24px;
+                    }
+                }
+
+            }
+        }
+
+        .sms-btn-wrapper {
+            display: flex;
+            gap: 24px;
+
+            .sms-btn {
+                width: 100%;
+                padding: 0px 24px;
+                color: var(--Brand-Dark-Blue-Dark-Blue-1000, #1C2945);
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 18.56px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: white;
+                border-radius: 100px;
+                border: 0.4px solid var(--Grays-Gray-600, #757172);
+                height: 48px;
+                outline: none;
+                cursor: pointer;
+
+            }
+        }
+
+    }
+
+}
+
+// thankyou popup for bl card
+.popup-thankyou-bl {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 16;
+
+    .popup-thankyou-section-bl {
+
+        top: 25%;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        position: fixed;
+        z-index: 6;
+
+        @include mobile {
+            width: 100%;
+            height: 168px;
+            top: 76%;
+        }
+
+        .stroke-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 24px;
+
+            .mob-stroke {
+                width: 24px;
+                height: 0px;
+                stroke-width: 4px;
+                stroke: #B3B0B1;
+            }
+
+        }
+
+        .popup-wrapper-bl {
+
+            width: 500px;
+            padding: 24px;
+            border-radius: 16px;
+            background: var(--Flowkit-White, #FFF);
+            border: 1px solid black;
+            z-index: 2;
+            margin: 0 auto;
+
+            @include mobile {
+                width: 100%;
+                border-radius: 24px 24px 0px 0px;
+                padding: 0px 0px 32px 0px;
+
+            }
+
+            .mob-img-wrapper {
+                .mob-img {
+
+                    @include mobile {
+                        display: block;
+                        height: 4px;
+                        width: 24px;
+                        margin-top: 22px;
+                        margin: auto;
+
+                    }
+                }
+
+                .cross-img-popup-bl {
+                    margin-top: -16px;
+                    height: 24px;
+
+
+                    @include mobile {
+                        margin-top: 22px;
+                        height: 4px;
+                        margin-bottom: 31px;
+
+                    }
+
+                }
+            }
+
+
+            .titile_img_wrapper-bl {
+                display: flex;
+                gap: 16px;
+                align-items: center;
+                justify-content: space-between;
+
+                @include mobile {
+                    gap: 0px;
+                    padding-left: 24px;
+                    padding-right: 24px;
+                }
+
+                .sub-imgtitle-wrapper {
+                    display: flex;
+                    gap: 16px;
+                    align-items: center;
+
+                    .title-img {
+                        height: 40px;
+                        width: 40px;
+
+                    }
+
+                    .popup-title {
+                        color: var(--Grays-Black, #221F20);
+                        font-family: $gotham-pro;
+                        font-size: rem(18px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 24px;
+
+                        text-align: center;
+
+                        @include mobile {
+
+                            font-size: rem(18px);
+                            line-height: 24px;
+                            text-align: unset;
+                            width: 80%;
+
+                        }
+                    }
+                }
+
+
+
+                .cross-img-wrapper-bl {
+
+                    display: flex;
+                    justify-content: end;
+                    cursor: pointer;
+                    height: 32px;
+                    width: 32px;
+
+                    @include mobile {
+                        justify-content: center;
+
+                    }
+
+                    .cross-img-popup {
+
+                        height: 32px;
+                        width: 32px;
+
+                        @include mobile {
+                            display: none;
+                        }
+
+                    }
+
+
+
+
+                    .cross-img-none {
+                        @include mobile {
+                            display: none;
+                        }
+                    }
+
+
+
+                    .mob-line {
+                        display: none;
+
+                        @include mobile {
+                            display: block;
+                            margin-top: 22px;
+
+                        }
+                    }
+                }
+
+            }
+
+            .popup-description-bl {
+                color: var(--Grays-Black, #221F20);
+
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: map-get($font-weights, regular);
+                line-height: 18.56px;
+                margin-top: 16px;
+
+                @include mobile {
+                    font-size: rem(14px);
+                    line-height: 19.6px;
+                    padding: 0px 24px;
+
+                }
+            }
+        }
+
+
+
+    }
+
+    // .black-backdrop {
+    //     background-color: rgba(0, 0, 0, 0.7);
+    //     position: fixed;
+    //     left: 0;
+    //     right: 0;
+    //     top: 0;
+    //     bottom: 0;
+    //     z-index: 1;
+    // }
 }

@@ -262,7 +262,7 @@
         align-items: flex-start;
         gap: 15px 12px;
         align-self: stretch;
-        // flex-wrap: wrap;
+        flex-wrap: wrap;
 
         @media screen and (max-width: 768px) {
             flex-direction: column;

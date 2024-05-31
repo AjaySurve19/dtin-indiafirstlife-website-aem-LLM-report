@@ -17,6 +17,8 @@ import org.apache.sling.models.annotations.injectorspecific.OSGiService;
 import org.apache.sling.models.annotations.injectorspecific.RequestAttribute;
 
 import java.util.*;
+
+@SuppressWarnings("squid:S2221")
 @Model(adaptables = { SlingHttpServletRequest.class }, resourceType = "", defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
 public class CFListModel {
 	Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -40,10 +42,8 @@ public class CFListModel {
 				return contentFragmentReaderService.getFragmentDataList(resource,new ArrayList<>(), 1);
 			} catch (LoginException e) {
 				logger.error("LoginException",e.getMessage());
-				return null;
 			}catch (Exception e){
 				logger.error("CFListModel Exception",e.getMessage());
-				return null;
 			}finally {
 				resourceResolver.close();
 			}

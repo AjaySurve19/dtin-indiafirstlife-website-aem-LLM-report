@@ -102,10 +102,16 @@ const commonComponents = {
   quickpayoption: SOURCE_ROOT + '/clientlibs/quickpay-option/main.ts',
   commonCoi : SOURCE_ROOT+'/clientlibs/customer-services/commoncoi/main.ts',
   fundperformanceDrop : SOURCE_ROOT + '/clientlibs/fund-performance/fund-perform-drop-table/main.ts',
-  // language 
-  hindicommon: SOURCE_ROOT + '/clientlibs/clientlib-hindi/common-hindi/main.ts',
-  gujraticommon: SOURCE_ROOT + '/clientlibs/clientlib-gujrati/common-gujrati/main.ts',
-  telugucommon: SOURCE_ROOT + '/clientlibs/clientlib-telugu/common-telugu/main.ts',
+  chatpoopupcore : SOURCE_ROOT + '/clientlibs/homepage/chat-popop-core/main.ts',
+  tenders: SOURCE_ROOT + '/clientlibs/tenders/main.ts',
+  giftplanfooter: SOURCE_ROOT + '/clientlibs/gift-campaign/gift-plan-footer/main.ts',
+  giftplanfaq: SOURCE_ROOT + '/clientlibs/gift-campaign/giftplan-faq/main.ts',
+  giftplanbanner:SOURCE_ROOT + '/clientlibs/gift-campaign/gift-plan-banner/main.ts',
+  giftplanform:SOURCE_ROOT + '/clientlibs/gift-campaign/giftplanform/main.ts',
+  giftplanthankyou:SOURCE_ROOT + '/clientlibs/gift-campaign/giftplan-thankyou/main.ts',
+  Investmentstrategies: SOURCE_ROOT + '/clientlibs/gift-campaign/Investment-strategies/main.ts',
+  globalequityfund: SOURCE_ROOT + '/clientlibs/gift-campaign/global-equity-fund/main.ts',
+
 }
 
 const learnOverviewComponents = {

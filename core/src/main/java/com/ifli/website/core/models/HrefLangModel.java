@@ -37,7 +37,7 @@ import javax.jcr.query.QueryManager;
 import javax.jcr.query.QueryResult;
 import java.util.*;
 
-@SuppressWarnings("squid:S2221")
+@SuppressWarnings({"squid:S2221","CQRules:AMSCORE-553","squid:CallToDeprecatedMethod"})
 @Model(adaptables = SlingHttpServletRequest.class, defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
 public class HrefLangModel{
 

@@ -1,0 +1,1598 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+
+.giftplan-components {
+    >.cmp-container {
+        display: grid;
+        padding-bottom: 100px;
+        grid-template-areas:
+            "first form"
+            "second form";
+        gap: 7%;
+
+        @include tab {
+            grid-template-areas:
+                "first"
+                "form"
+                "second";
+            gap: 0px;
+
+        }
+
+        @include mobile {
+            grid-template-areas:
+                "first"
+                "form"
+                "second";
+        }
+    }
+
+    .cmp-container {
+
+        .plan-container {
+            grid-area: first;
+
+            @include tab {
+                width: 100%;
+                height: auto;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                grid-area: first;
+                margin-top: -110px;
+            }
+
+            @include mobile {
+                width: 100%;
+                height: auto;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                grid-area: first;
+
+            }
+
+            >.cmp-container {
+                height: auto;
+                max-width: 340px;
+                border-radius: 25.833px;
+                box-shadow: 10px 8.333px 21.667px 0px rgba(0, 0, 0, 0.16);
+                padding: 15px 13px;
+                background: #ffffff;
+                position: relative;
+                margin-bottom: 37px;
+                margin-top: -238px;
+
+                @include tab {
+                    margin-top: 0px;
+                }
+
+                @include mobile {
+                    max-width: 172px;
+                    width: 100%;
+                    padding: 7px 8px;
+                    margin-top: 42px;
+
+
+                }
+
+
+                .giftplan-ifllogo {
+                    display: flex;
+                    justify-content: center;
+
+                    .cmp-image {
+                        .cmp-image__image {
+                            height: 59px;
+                            max-width: 288px;
+                            width: 100%;
+                            margin-bottom: 9px;
+
+                            @include mobile {
+                                max-width: 141px;
+                                width: 100%;
+                                height: 30px;
+                            }
+
+                        }
+                    }
+
+                }
+
+                .color-txt-wrapper {
+                    .cmp-text {
+                        margin-bottom: 7px;
+
+                        p {
+                            color: var(--IFL-orange, #E95A0C);
+                            font-family: $gotham-pro;
+                            font-size: rem(28px);
+                            font-style: normal;
+                            font-weight: map-get($font-weights, bold);
+                            line-height: normal;
+                            text-align: center;
+
+                            @include mobile {
+                                font-size: rem(14px);
+
+                            }
+
+                            .color-txt {
+                                color: var(--IFL-Blue, #003F7A);
+                                font-family: $gotham-pro;
+                                font-size: rem(28px);
+                                font-style: normal;
+                                font-weight: map-get($font-weights, bold);
+                                line-height: normal;
+
+                                @include mobile {
+                                    font-size: rem(14px);
+
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .design-txt {
+                    color: var(--IFL-Blue, #003F7A);
+                    text-align: center;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-style: normal;
+                    font-weight: map-get($font-weights, medium);
+
+                    line-height: normal;
+
+                    position: relative;
+
+                    @include mobile {
+                        font-size: rem(7px);
+                    }
+
+                    &:after {
+                        // content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/deshimg.svg');
+                        // content: "............................";
+                        content: "";
+                        border-bottom: 1px dashed black;
+                        position: absolute;
+                        height: 5px;
+                        max-width: 100px;
+                        width: 100%;
+                        right: 4px;
+                        top: 4px;
+
+                        @include mobile {
+                            width: 44px;
+                            right: 6px;
+                            top: 0px;
+                        }
+
+                    }
+
+                    &:before {
+                        // content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/deshimg.svg');
+                        content: "";
+                        border-bottom: 1px dashed black;
+                        position: absolute;
+                        height: 5px;
+                        max-width: 100px;
+                        width: 100%;
+                        left: 3px;
+                        top: 2px;
+
+                        @include mobile {
+                            width: 44px;
+                            left: 5px;
+                            top: 0px;
+                        }
+
+                    }
+                }
+
+            }
+        }
+
+
+        .wise-plan-container {
+            grid-area: second;
+
+
+            @include mobile {
+                padding: 0px;
+            }
+
+            >.cmp-container {
+                max-width: 578px;
+                width: 100%;
+                margin-top: -38px;
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+
+                @include tab {
+                    max-width: unset;
+                    width: 100%;
+                }
+
+                @include mobile {
+                    max-width: unset;
+                    width: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    margin-top: 46px;
+
+
+                }
+
+                .wise-plan-title {
+                    margin-bottom: 36px;
+
+                    @include mobile {
+                        margin-bottom: 16px;
+                    }
+
+                    .cmp-text {
+                        p {
+                            color: var(--IFL-orange, #E95A0C);
+                            font-family: $gotham-pro;
+                            font-size: rem(40px);
+                            font-weight: map-get($font-weights, bold);
+                            line-height: normal;
+                            max-width: 555px;
+                            width: 100%;
+
+                            @include mobile {
+                                font-size: rem(20.498px);
+                                text-align: center;
+
+                            }
+                        }
+                    }
+                }
+
+                .view-all-btn {
+                    .cmp-button {
+                        max-width: 124px;
+                        width: 100%;
+                        height: 33px;
+                        border-radius: 65.571px;
+                        background: #003F7A;
+                        padding: 5px 7px;
+                        color: #ffffff;
+                        border: none;
+                        font-size: 20px;
+                        font-weight: map-get($font-weights, bold);
+                        display: flex;
+                        align-items: center;
+
+                        @include mobile {
+                            height: 19px;
+                            font-size: rem(11px);
+                            line-height: 16px;
+                        }
+                    }
+                }
+
+                .giftplan-wrapper {
+                    .cmp-container {
+                        display: flex;
+                        column-gap: 22px;
+                        flex-wrap: wrap;
+                        padding-bottom: 32px;
+                        row-gap: 0px;
+
+
+                        @include mobile {
+                            gap: 14px;
+                            flex-direction: row;
+                        }
+
+                        .wise-plan-teaser {
+                            .cmp-teaser {
+                                display: flex;
+                                flex-direction: column-reverse;
+                                max-width: 176px;
+                                height: 100%;
+                                align-items: center;
+
+                                @include mobile {
+                                    min-width: 104px;
+                                    width: 100%;
+                                    gap: 15px;
+
+
+                                }
+
+                                .cmp-teaser__content {
+                                    @include mobile {
+                                        max-width: 104px;
+                                        width: 100%;
+                                    }
+
+                                    .cmp-teaser__pretitle {
+                                        color: #003F7A;
+                                        text-align: center;
+                                        font-family: $gotham-pro;
+                                        font-size: rem(18px);
+                                        font-weight: map-get($font-weights, bold);
+                                        text-transform: capitalize;
+                                        margin-bottom: 13px;
+
+                                        @include mobile {
+                                            font-size: rem(11.156px);
+
+                                        }
+                                    }
+
+                                    .cmp-teaser__title {
+                                        color: #003F7A;
+                                        text-align: center;
+                                        font-family: $gotham-pro;
+                                        font-size: rem(14px);
+                                        font-style: normal;
+                                        font-weight: map-get($font-weights, regular);
+                                        line-height: normal;
+
+                                        @include mobile {
+                                            font-size: rem(8.677px);
+
+                                        }
+
+
+                                    }
+                                }
+
+                                .cmp-teaser__image {
+                                    .cmp-image__image {
+                                        height: 141px;
+                                        max-width: 141px;
+                                        width: 100%;
+                                        margin-bottom: 26px;
+
+                                        @include mobile {
+                                            max-width: 87px;
+                                            width: 100%;
+                                            height: 87px;
+
+                                        }
+
+                                    }
+                                }
+                            }
+
+                            .show {
+                                display: flex;
+                                justify-content: flex-end;
+                            }
+
+                            .remove {
+                                display: none;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .investform {
+            grid-area: form;
+
+            .cmp-container {
+                .investinform {
+                    .investin-container {
+
+                        border-radius: 31px;
+                        background: #ffffff;
+                        box-shadow: 12px 10px 26px 0px rgba(0, 0, 0, 0.16);
+                        max-width: 609px;
+                        width: 100%;
+                        height: auto;
+                        padding: 37px 26px;
+                        position: relative;
+                        grid-area: form;
+                        margin-top: -238px;
+
+                        // background: linear-gradient(148deg, rgba(189, 237, 251, 0.96) -6.72%, rgba(236, 250, 254, 0.99) 10.78%, rgba(0, 184, 240, 0.85) -8.75%, #FFF 60.73%);
+                        @include tab {
+                            margin-top: 0px;
+                            max-width: unset;
+                            width: 100%;
+                        }
+
+                        @include mobile {
+                            max-width: unset;
+                            width: 100%;
+                            padding: 34px 27px;
+                            border-radius: 31px;
+                            margin-top: 0px;
+                        }
+
+                        .investin-title {
+                            color: var(--IFL-orange, #E95A0C);
+                            font-family: $gotham-pro;
+                            font-size: rem(32px);
+                            font-style: normal;
+                            font-weight: map-get($font-weights, bold);
+                            line-height: 24px;
+                            text-transform: capitalize;
+                            margin-bottom: 27px;
+
+                            @include mobile {
+                                font-size: rem(25px);
+                                line-height: 24px;
+                            }
+
+                        }
+
+                        .blueline {
+                            max-width: 552px;
+                            width: 100%;
+                            height: 2px;
+                            background: #009EE2;
+                            margin-bottom: 36px;
+
+                            @include tab {
+                                max-width: unset;
+                                width: 100%;
+                            }
+
+                            @include mobile {
+                                max-width: unset;
+                                width: 100%;
+                            }
+
+                        }
+
+                        .investform {
+                            .name-label-wrapper {
+                                display: flex;
+                                align-items: center;
+                                margin-bottom: 33px;
+                                gap: 7px;
+
+                                @include mobile {
+                                    display: block;
+                                    margin-bottom: 28px;
+                                }
+
+
+                                .name-label {
+                                    max-width: 63px;
+                                    width: 100%;
+                                    color: #003F7A;
+                                    font-family: $gotham-pro;
+                                    font-size: rem(18px);
+                                    font-style: normal;
+                                    font-weight: map-get($font-weights, regular);
+                                    line-height: normal;
+
+                                    @include mobile {}
+
+
+                                }
+
+                                .name-wrapper {
+                                    display: flex;
+                                    max-width: 482px;
+                                    width: 100%;
+
+                                    position: relative;
+
+                                    @include tab {
+                                        max-width: unset;
+                                        width: 100%;
+                                    }
+
+                                    @include mobile {
+                                        max-width: unset;
+                                        width: 100%;
+                                        margin-top: 15px;
+
+                                    }
+
+                                    .name-input {
+
+                                        width: 100%;
+                                        border-radius: 31px;
+                                        padding: 10px 12px;
+                                        height: 32px;
+                                        color: var(--IFL-Blue, #003F7A);
+                                        font-family: $gotham-pro;
+                                        font-size: rem(16px);
+                                        font-style: normal;
+                                        font-weight: map-get($font-weights, medium);
+                                        line-height: normal;
+                                        border-radius: 6.981px;
+                                        border: 0.997px solid #858585;
+
+                                        @include tab {
+                                            max-width: unset;
+                                            width: 100%;
+                                        }
+
+                                        @include mobile {
+                                            height: 32px;
+
+                                        }
+
+                                        &::placeholder {
+                                            color: #B2B2B2;
+                                            font-family: $gotham-pro;
+                                            font-size: rem(16px);
+                                            font-style: normal;
+                                            font-weight: map-get($font-weights, medium);
+                                            line-height: normal;
+                                        }
+
+                                    }
+
+                                    span {
+                                        position: absolute;
+                                        top: 33px;
+                                    }
+
+                                    .right-icon-place {
+                                        height: 24px;
+                                        width: 24px;
+                                        position: absolute;
+                                        right: 2%;
+                                        margin-left: 8px;
+                                        display: none;
+                                        cursor: pointer;
+                                        top: 5px;
+                                    }
+
+                                    span {
+                                        position: absolute;
+                                    }
+                                }
+                            }
+
+                            .mobile-date-wrapper {
+                                display: flex;
+                                align-items: center;
+                                gap: 11px;
+                                justify-content: space-between;
+                                margin-bottom: 33px;
+
+                                @include mobile {
+                                    display: block;
+                                    margin-bottom: 28px;
+                                }
+
+
+                                .mobileno-wrapper {
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 5px;
+
+                                    @include tab {
+                                        width: 100%;
+                                    }
+
+                                    @include mobile {
+                                        margin-bottom: 25px;
+                                        display: block;
+                                    }
+
+                                    .mobileno {
+                                        max-width: 105px;
+                                        width: 100%;
+                                        color: #003F7A;
+                                        font-family: $gotham-pro;
+                                        font-size: rem(18px);
+                                        font-style: normal;
+                                        font-weight: map-get($font-weights, regular);
+                                        line-height: normal;
+                                    }
+
+                                    span {
+                                        position: absolute;
+                                        top: 31px;
+                                    }
+
+                                    .no-code-wrapper {
+                                        display: flex;
+                                        gap: 5px;
+                                        position: relative;
+
+                                        @include tab {
+                                            max-width: unset;
+                                            width: 100%;
+                                        }
+
+                                        @include mobile {
+                                            width: 100%;
+                                            margin-top: 15px;
+                                        }
+
+                                        // .cout-code {}
+
+                                        .dropdown_container {
+                                            max-width: 66px;
+                                            width: 100%;
+                                            height: 32px;
+                                            display: flex;
+                                            justify-content: space-between;
+                                            border-radius: 6.328px;
+                                            border: 0.904px solid #858585;
+                                            padding: 10px 6px;
+
+                                            @include tab {
+                                                width: 100%;
+                                            }
+
+                                            @include mobile {
+                                                max-width: 75px;
+                                                width: 100%;
+                                                height: 32px;
+                                            }
+
+                                            &::after {
+                                                content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
+                                                height: 16px;
+                                                width: 16px;
+                                                transform: rotate(0deg);
+                                            }
+
+
+
+                                            .dropdown_wrap {
+                                                width: 100%;
+
+                                                .selectedText {
+                                                    text-align: left;
+                                                    color: var(--IFL-Blue, #B2B2B2);
+                                                    font-family: $gotham-pro;
+                                                    font-size: rem(16px);
+                                                    font-style: normal;
+                                                    font-weight: map-get($font-weights, medium);
+                                                    line-height: normal;
+
+
+
+                                                }
+
+                                                .blueclr {
+                                                    color: var(--IFL-Blue, #003F7A);
+
+                                                }
+
+                                                .clrwhite {
+                                                    color: #B2B2B2;
+                                                }
+
+                                                .dropdown-content {
+                                                    li {
+                                                        padding: 14px 16px;
+
+                                                        a {
+                                                            color: var(--IFL-Blue, #003F7A);
+                                                            font-family: $gotham-pro;
+                                                            font-size: rem(16px);
+                                                            font-style: normal;
+                                                            font-weight: map-get($font-weights, medium);
+                                                            line-height: normal;
+                                                        }
+                                                    }
+
+
+
+                                                }
+                                            }
+                                        }
+
+                                        .rotate_img {
+                                            &::after {
+                                                content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
+                                                height: 16px;
+                                                width: 16px;
+                                                transform: rotate(180deg);
+                                            }
+                                        }
+
+                                        .country-code {
+                                            max-width: 52px;
+                                            width: 100%;
+                                            padding: 5px 3px;
+                                            border-radius: 6.328px;
+                                            border: 0.904px solid #858585;
+                                            color: #003F7A;
+                                            font-family: $gotham-pro;
+                                            font-size: rem(16px);
+                                            font-style: normal;
+                                            font-weight: map-get($font-weights, medium);
+                                            line-height: normal;
+
+                                            @include mobile {
+                                                height: 32px;
+                                            }
+
+
+                                        }
+
+                                        .cont-wrap {
+                                            height: 32px;
+
+                                            @include tab {
+                                                width: 100%;
+                                            }
+
+                                            .mobnumber {
+                                                max-width: 160px;
+                                                width: 100%;
+                                                border-radius: 6.328px;
+                                                border: 0.904px solid #858585;
+                                                padding: 10px 12px;
+                                                color: #003F7A;
+                                                font-family: $gotham-pro;
+                                                font-size: rem(16px);
+                                                font-style: normal;
+                                                font-weight: map-get($font-weights, medium);
+                                                line-height: normal;
+                                                height: 100%;
+
+                                                @include tab {
+                                                    max-width: unset;
+                                                    width: 100%;
+                                                }
+
+                                                @include mobile {
+                                                    max-width: unset;
+                                                    width: 100%;
+                                                    height: 32px;
+                                                }
+
+
+                                            }
+                                        }
+
+
+                                        span {
+                                            position: absolute;
+                                            top: 34px;
+                                        }
+
+                                        .right-icon-place {
+                                            height: 24px;
+                                            width: 24px;
+                                            position: absolute;
+                                            right: 2%;
+                                            margin-left: 8px;
+                                            display: none;
+                                            cursor: pointer;
+                                            top: 5px;
+                                        }
+                                    }
+                                }
+
+                                .dob-wrapper {
+                                    display: flex;
+                                    gap: 5px;
+                                    align-items: center;
+
+                                    @include tab {
+                                        width: 100%;
+                                    }
+
+                                    .date-label {
+                                        color: #003F7A;
+                                        font-family: $gotham-pro;
+                                        font-size: rem(18px);
+                                        font-style: normal;
+                                        font-weight: map-get($font-weights, regular);
+                                        line-height: normal;
+                                        max-width: 54px;
+                                        width: 100%;
+                                    }
+
+                                    .dateinput-wrapper {
+
+                                        // max-width: 167px;
+                                        width: 100%;
+                                        color: var(--IFL-Blue, #003F7A);
+                                        font-family: $gotham-pro;
+                                        font-size: rem(16px);
+                                        font-style: normal;
+                                        font-weight: map-get($font-weights, medium);
+                                        line-height: normal;
+                                        position: relative;
+                                        height: 32px;
+
+                                        @include tab {
+                                            max-width: unset;
+                                            width: 100%;
+                                        }
+
+
+                                        @include mobile {
+                                            max-width: unset;
+                                            width: 100%;
+                                            height: 32px;
+                                        }
+
+                                        &::after {
+                                            content: url('/content/dam/ifliwebsite/icons/calender-24img.svg');
+                                            display: block;
+                                            height: 24px;
+                                            width: 24px;
+                                            right: 3%;
+                                            margin-left: 8px;
+                                            position: absolute;
+                                            cursor: pointer;
+                                            top: 3px;
+                                            opacity: 0.3;
+
+                                        }
+
+
+
+                                        .dateinput {
+                                            max-width: 160px;
+                                            width: 100%;
+                                            padding: 10px 12px;
+                                            border-radius: 6.328px;
+                                            border: 0.904px solid #858585;
+                                            color: var(--IFL-Blue, #003F7A);
+                                            font-family: $gotham-pro;
+                                            font-size: rem(16px);
+                                            font-style: normal;
+                                            font-weight: map-get($font-weights, medium);
+                                            line-height: normal;
+                                            height: 100%;
+
+                                            &::placeholder {
+                                                color: #B2B2B2;
+                                                font-family: $gotham-pro;
+                                                font-size: rem(16px);
+                                                font-style: normal;
+                                                font-weight: map-get($font-weights, medium);
+                                                line-height: normal;
+                                            }
+
+                                            @include tab {
+                                                padding: 7px 10px;
+                                                max-width: unset;
+                                                width: 100%;
+                                            }
+
+                                            @include mobile {
+                                                padding: 10px 12px;
+                                                max-width: unset;
+                                                width: 100%;
+                                            }
+                                        }
+
+                                        span {
+                                            position: absolute;
+                                            top: 33px;
+                                        }
+                                    }
+                                }
+
+
+
+
+                            }
+
+                            .email-wrapper {
+
+
+                                display: flex;
+                                gap: 5px;
+                                margin-bottom: 33px;
+                                align-items: center;
+                                justify-content: space-between;
+
+                                @include mobile {
+                                    margin-bottom: 28px;
+                                }
+
+
+                                .emaillabel {
+                                    color: #003F7A;
+                                    font-family: $gotham-pro;
+                                    font-size: rem(18px);
+                                    font-style: normal;
+                                    font-weight: map-get($font-weights, regular);
+                                    line-height: normal;
+                                    max-width: 83px;
+                                    width: 100%;
+
+
+                                }
+
+                                .emailip-wrapper {
+
+                                    max-width: 464px;
+                                    width: 100%;
+                                    align-items: center;
+                                    position: relative;
+
+                                    @include tab {
+                                        max-width: unset;
+                                        width: 100%;
+                                    }
+
+                                    @include mobile {
+                                        max-width: unset;
+                                        width: 100%;
+                                    }
+
+                                    .email-input {
+                                        border-radius: 6.328px;
+                                        border: 0.904px solid #858585;
+                                        width: 100%;
+                                        color: var(--IFL-Blue, #003F7A);
+                                        font-family: $gotham-pro;
+                                        font-size: rem(16px);
+                                        font-style: normal;
+                                        font-weight: map-get($font-weights, medium);
+                                        line-height: normal;
+                                        width: 100%;
+                                        padding: 10px 12px;
+                                        height: 32px;
+
+                                        &::placeholder {
+                                            color: #B2B2B2;
+                                        }
+
+                                        @include mobile {
+                                            height: 32px;
+                                        }
+                                    }
+
+                                    span {
+                                        position: absolute;
+                                    }
+
+                                    .right-icon-place {
+                                        height: 24px;
+                                        width: 24px;
+                                        position: absolute;
+                                        right: 2%;
+                                        margin-left: 8px;
+                                        display: none;
+                                        cursor: pointer;
+                                        top: 5px;
+                                    }
+                                }
+
+
+
+                            }
+
+                            .income-education-container {
+                                display: flex;
+                                align-items: center;
+                                gap: 25px;
+                                justify-content: space-between;
+                                margin-bottom: 33px;
+
+                                @include mobile {
+                                    display: block;
+                                    margin-bottom: 28px;
+                                }
+
+                                .income-wrapper {
+                                    display: flex;
+                                    gap: 5px;
+                                    width: 100%;
+                                    align-items: center;
+
+                                    .income-label {
+                                        color: #003F7A;
+                                        font-family: $gotham-pro;
+                                        font-size: rem(18px);
+                                        font-style: normal;
+                                        font-weight: map-get($font-weights, regular);
+                                        line-height: normal;
+
+                                        @include tab {
+                                            width: 27%;
+                                        }
+
+                                        @include mobile {
+                                            width: 100%;
+                                            max-width: 90px;
+                                        }
+                                    }
+
+
+                                    .dropdown_container {
+                                        max-width: 175px;
+                                        width: 100%;
+                                        height: 32px;
+                                        display: flex;
+                                        justify-content: space-between;
+                                        border-radius: 6.328px;
+                                        border: 0.904px solid #858585;
+                                        padding: 10px 12px;
+
+                                        @include tab {
+                                            max-width: unset;
+                                            width: 100%;
+                                        }
+
+                                        @include mobile {
+                                            max-width: unset;
+                                            width: 100%;
+                                            height: 32px;
+                                        }
+
+                                        &::after {
+                                            content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
+                                            height: 16px;
+                                            width: 16px;
+                                            transform: rotate(0deg);
+                                        }
+
+
+
+                                        .dropdown_wrap {
+                                            width: 100%;
+
+                                            .selectedText {
+                                                text-align: left;
+                                                color: var(--IFL-Blue, #B2B2B2);
+                                                font-family: $gotham-pro;
+                                                font-size: rem(16px);
+                                                font-style: normal;
+                                                font-weight: map-get($font-weights, medium);
+                                                line-height: normal;
+
+
+
+                                            }
+
+                                            .blueclr {
+                                                color: var(--IFL-Blue, #003F7A);
+
+                                            }
+
+                                            .clrwhite {
+                                                color: #B2B2B2;
+                                            }
+
+                                            .dropdown-content {
+                                                li {
+                                                    padding: 14px 16px;
+
+                                                    a {
+                                                        color: var(--IFL-Blue, #003F7A);
+                                                        font-family: $gotham-pro;
+                                                        font-size: rem(16px);
+                                                        font-style: normal;
+                                                        font-weight: map-get($font-weights, medium);
+                                                        line-height: normal;
+                                                    }
+                                                }
+
+
+
+                                            }
+                                        }
+                                    }
+
+                                    .rotate_img {
+                                        &::after {
+                                            content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
+                                            height: 16px;
+                                            width: 16px;
+                                            transform: rotate(180deg);
+                                        }
+                                    }
+
+
+                                }
+
+                                .occupation-cont {
+                                    width: 94%;
+                                }
+
+                                .education-wrapper {
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 12px;
+                                    width: 100%;
+                                    justify-content: flex-end;
+
+                                    @include mobile {
+                                        display: flex;
+                                        justify-content: unset;
+                                        margin-top: 25px;
+                                        gap: 10px;
+                                    }
+
+                                    .dropdown_container {
+                                        max-width: 151px;
+                                        width: 100%;
+                                        padding: 10px 12px;
+                                        height: 32px;
+
+                                        @include tab {
+                                            max-width: unset;
+                                            width: 100%;
+                                        }
+
+                                        @include mobile {
+                                            max-width: unset;
+                                            width: 100%;
+                                        }
+
+                                    }
+
+                                }
+                            }
+
+                            .occupation-gender-container {
+                                display: flex;
+                                align-items: center;
+                                gap: 5px;
+                                justify-content: space-between;
+                                margin-bottom: 27px;
+
+                                @include mobile {
+                                    display: block;
+                                }
+
+                                .income-wrapper {
+                                    display: flex;
+                                    gap: 5px;
+                                    width: 100%;
+                                    align-items: center;
+
+                                    .income-label {
+                                        color: #003F7A;
+                                        font-family: $gotham-pro;
+                                        font-size: rem(18px);
+                                        font-style: normal;
+                                        font-weight: map-get($font-weights, regular);
+                                        line-height: normal;
+                                        max-width: 113px;
+                                        width: 100%;
+                                    }
+
+
+                                    .dropdown_container {
+                                        max-width: 135px;
+                                        width: 100%;
+                                        height: 32px;
+                                        display: flex;
+                                        justify-content: space-between;
+                                        border-radius: 6.328px;
+                                        border: 0.904px solid #858585;
+                                        height: 32px;
+
+                                        @include tab {
+                                            max-width: unset;
+                                            width: 100%;
+                                        }
+
+                                        @include mobile {
+                                            max-width: unset;
+                                            width: 100%;
+                                        }
+
+                                        &::after {
+                                            content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
+                                            height: 16px;
+                                            width: 16px;
+                                            transform: rotate(0deg);
+                                        }
+
+                                        .dropdown_wrap {
+                                            width: 100%;
+
+                                            .selectedText {
+                                                color: var(--IFL-Blue, #B2B2B2);
+                                                font-family: $gotham-pro;
+                                                font-size: rem(16px);
+                                                font-style: normal;
+                                                font-weight: map-get($font-weights, medium);
+                                                line-height: normal;
+                                            }
+
+                                            .blueclr {
+                                                color: var(--IFL-Blue, #003F7A);
+
+                                            }
+
+                                            .clrwhite {
+                                                color: #B2B2B2;
+                                            }
+
+                                            .selectedText {
+                                                text-align: left;
+                                            }
+
+                                            .dropdown-content {
+                                                li {
+                                                    padding: 14px 16px;
+                                                    // background: #F4F4F4;
+                                                    // border-bottom: 2px solid #D1D1D1;
+
+                                                    a {
+
+                                                        color: var(--IFL-Blue, #003F7A);
+                                                        font-family: $gotham-pro;
+                                                        font-size: rem(16px);
+                                                        font-style: normal;
+                                                        font-weight: map-get($font-weights, medium);
+                                                        line-height: normal;
+                                                    }
+
+
+                                                }
+
+                                            }
+
+                                        }
+                                    }
+
+                                    .rotate_img {
+                                        &::after {
+                                            content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
+                                            height: 16px;
+                                            width: 16px;
+                                            transform: rotate(180deg);
+                                        }
+                                    }
+
+
+                                }
+
+                                .gender-container {
+                                    display: flex;
+                                    gap: 6px;
+                                    align-items: center;
+                                    width: 95%;
+
+                                    @include mobile {
+                                        margin-top: 27px;
+                                        width: 100%;
+                                    }
+
+                                    .gen-label {
+                                        color: #003F7A;
+                                        font-family: $gotham-pro;
+                                        font-size: rem(18px);
+                                        font-style: normal;
+                                        font-weight: map-get($font-weights, regular);
+                                        line-height: normal;
+                                        max-width: 80px;
+                                        width: 100%;
+
+                                        @include mobile {
+                                            min-width: 78px;
+                                            width: 100%;
+                                            margin-right: 5px;
+                                        }
+
+                                    }
+
+                                    .male-drop {
+                                        max-width: 50px;
+                                        width: 100%;
+                                        text-align: center;
+                                        font-family: $gotham-pro;
+                                        font-size: rem(16px);
+                                        font-style: normal;
+                                        font-weight: map-get($font-weights, medium);
+                                        line-height: normal;
+                                        padding: 7px 5px;
+                                        border-radius: 6.328px;
+                                        border: 0.904px solid #858585;
+                                        color: #B2B2B2;
+
+                                        @include tab {
+                                            max-width: 160px;
+                                            width: 100%;
+                                        }
+
+                                        @include mobile {
+                                            max-width: 160px;
+                                            width: 100%;
+                                        }
+                                    }
+
+                                    .female-drop {
+                                        padding: 7px 5px;
+                                        color: #B2B2B2;
+                                        text-align: center;
+                                        font-family: $gotham-pro;
+                                        font-size: rem(16px);
+                                        font-style: normal;
+                                        font-weight: map-get($font-weights, medium);
+                                        line-height: normal;
+                                        max-width: 66px;
+                                        width: 100%;
+                                        border-radius: 6.328px;
+                                        border: 0.904px solid #858585;
+
+
+                                        @include tab {
+                                            max-width: 160px;
+                                            width: 100%;
+                                        }
+
+                                        @include mobile {
+                                            max-width: 160px;
+                                            width: 100%;
+                                        }
+
+
+                                    }
+
+                                    .other-drop {
+                                        padding: 7px 5px;
+                                        color: #B2B2B2;
+                                        text-align: center;
+                                        font-family: $gotham-pro;
+                                        font-size: rem(16px);
+                                        font-style: normal;
+                                        font-weight: map-get($font-weights, medium);
+                                        line-height: normal;
+                                        max-width: 52px;
+                                        width: 100%;
+                                        border-radius: 6.328px;
+                                        border: 0.904px solid #858585;
+
+                                        @include tab {
+                                            max-width: 160px;
+                                            width: 100%;
+                                        }
+
+                                        @include mobile {
+                                            max-width: 160px;
+                                            width: 100%;
+                                        }
+
+                                    }
+
+                                    .active {
+                                        background: #E95A0C;
+                                        color: #ffffff;
+                                        border: none;
+
+                                    }
+
+                                }
+                            }
+
+                            .check-container {
+                                display: flex;
+                                gap: 10px;
+                                align-items: center;
+                                margin-bottom: 31px;
+                                position: relative;
+
+                                @include mobile {
+                                    justify-content: center;
+                                }
+
+                                // .checkboximg {}
+
+                                .checktxt {
+                                    color: #000;
+                                    font-family: $gotham-pro;
+                                    font-size: rem(12px);
+                                    font-style: normal;
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: normal;
+                                }
+
+                                .error-check {
+                                    font-size: 12px;
+                                    font-weight: 400;
+                                    line-height: 14px;
+                                    color: #ed1c24;
+                                    letter-spacing: -0.2px;
+                                    position: absolute;
+                                    top: 15px;
+                                    display: none;
+
+                                    @include mobile {
+                                        top: 30px;
+                                        left: 0;
+                                    }
+                                }
+                            }
+
+                            .submit-contact-wrapper {
+                                display: flex;
+                                justify-content: center;
+                                gap: 27px;
+
+                                .submit-btn {
+                                    border-radius: 65.571px;
+                                    background: #003F7A;
+                                    color: #FFF;
+                                    font-family: $gotham-pro;
+                                    font-size: rem(21px);
+                                    font-style: normal;
+                                    font-weight: map-get($font-weights, bold);
+                                    line-height: 24px;
+                                    text-transform: capitalize;
+                                    max-width: 158px;
+                                    width: 100%;
+                                    height: auto;
+                                    padding: 7px 12px;
+                                    display: flex;
+                                    align-items: center;
+                                    text-align: center;
+                                    justify-content: center;
+                                    border: none;
+
+                                    @include tab {
+                                        max-width: unset;
+                                        width: 100%;
+                                    }
+
+
+                                    @include mobile {
+                                        font-size: 16px;
+                                        line-height: 18px;
+                                        max-width: unset;
+                                        width: 100%;
+                                        height: 26px;
+                                        padding: 7px 12px;
+                                    }
+
+                                }
+
+                                .contact-btn {
+                                    max-width: 199px;
+                                    width: 100%;
+                                    padding: 7px 12px;
+                                    color: #FFF;
+                                    font-family: $gotham-pro;
+                                    font-size: rem(21px);
+                                    font-style: normal;
+                                    font-weight: map-get($font-weights, bold);
+                                    line-height: 24px;
+                                    background: #E95A0C;
+                                    border-radius: 65.571px;
+                                    text-align: center;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    border: none;
+
+
+                                    @include tab {
+                                        max-width: unset;
+                                        width: 100%;
+                                    }
+
+                                    @include mobile {
+                                        font-size: 16px;
+                                        line-height: 18px;
+                                        max-width: 153px;
+                                        width: 100%;
+                                        height: 26px;
+                                    }
+
+
+                                }
+                            }
+
+
+
+
+                        }
+                    }
+
+
+
+                }
+            }
+        }
+
+
+    }
+
+
+}
+
+.flex-center {
+    >.cmp-container {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+
+        @include mobile {
+            margin-bottom: 0px;
+        }
+
+        .plan-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            .cmp-container {
+                margin-bottom: 0px;
+                margin-top: -160px;
+
+                @include mobile {
+                    margin-top: 0px;
+                }
+            }
+        }
+    }
+}
+
+
+//  gift-plan-thankyou popup-css-start
+.thank-you-pop.popOuter {
+
+    background: rgba(0, 0, 0, .7);
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    z-index: 99;
+    display: none;
+
+    .popBox {
+        width: 540px;
+        padding: 20px 50px;
+        background: rgb(230, 248, 255);
+        border-radius: 20px;
+        background: linear-gradient(356deg, rgba(230, 248, 255, 1) 0%, rgba(255, 255, 255, 1) 82%);
+        margin-left: calc(50% - 250px);
+        margin-top: 200px;
+
+        @include mobile {
+            width: 90%;
+            margin-left: 5%;
+            padding: 20px;
+        }
+
+        .closePop {
+            background: #E95A0C;
+            border-radius: 100px;
+            width: 40px;
+            height: 40px;
+            display: block;
+            float: right;
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+            padding: 10px;
+            margin-right: -30px;
+
+            &:hover {
+                color: #0a58ca;
+            }
+
+            @include mobile {
+                margin-right: initial;
+            }
+        }
+
+        .popup-text {
+            color: #003F7A;
+            font-family: $gotham-pro;
+            font-size: rem(18px);
+            font-weight: map-get($font-weights, regular);
+            line-height: 27px;
+
+            a {
+                color: #003F7A;
+                font-weight: map-get($font-weights, medium);
+            }
+        }
+    }
+
+}
+
+
+//  gift-plan-thankyou popup-css-End

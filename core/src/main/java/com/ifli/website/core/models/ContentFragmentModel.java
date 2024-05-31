@@ -11,12 +11,12 @@ import org.apache.sling.models.annotations.injectorspecific.ValueMapValue;
 import org.apache.sling.api.resource.Resource;
 
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Model(adaptables = { Resource.class},defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
 public class ContentFragmentModel {
 	@ValueMapValue
-	@Optional
 	private String contentFragmentPath;
 
 	@OSGiService
@@ -28,6 +28,6 @@ public class ContentFragmentModel {
 		if (contentFragmentsList == null) {
 			contentFragmentsList = contentFragmentService.getContentFragments(contentFragmentPath);
 		}
-		return contentFragmentsList;
+		return new ArrayList<>(contentFragmentsList);
 	}
 }

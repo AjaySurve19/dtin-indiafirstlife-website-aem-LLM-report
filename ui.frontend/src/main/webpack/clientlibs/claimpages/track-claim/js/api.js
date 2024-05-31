@@ -1,3 +1,4 @@
+import { replaceDomain } from '../../../common/common-style/js/replace-domain.js';
 import {renderClaimDetails}  from './render.js'
 
 // document.addEventListener('DOMContentLoaded', function () {
@@ -47,7 +48,7 @@ function trackclaim(response) {
             if (resp.hasOwnProperty("getTrackClaimData")) {
                 if (resp.getTrackClaimData.length > 0) {
                     sessionStorage.setItem("trackdetails", this.responseText);
-                    window.location.href = document.querySelector(".claim-banner-form #trackButton").getAttribute("data-journey-page") + ".html";
+                    window.location.href =replaceDomain(document.querySelector(".claim-banner-form #trackButton").getAttribute("data-journey-page"));
                 }
             } else { 
                 document.querySelector(".claim-banner-form__main-container .apierror").innerHTML = resp.errorStatus;

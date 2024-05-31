@@ -182,7 +182,7 @@ function submitButtonClickEvent() {
                                 if (res.clientDetailsResponse.length > 0) {
                                     console.log(res);
                                     document.querySelector(".quick_pay_wapper .apierror").innerHTML = '';
-                                    let data = JSON.stringify({ "policyno": $('.policyNumber').val().trim(), "identifier": "CP" })
+                                    let data = JSON.stringify({ "policyno": $('.policyNumber').val().trim(), "identifier": "WEBSITE" })
                                     let encryptData = aes.encrypt(secretKey, data);
                                     let pathLink = $('.pathLink').val().trim();
                                     window.location.href = `${pathLink}.html?` + encryptData

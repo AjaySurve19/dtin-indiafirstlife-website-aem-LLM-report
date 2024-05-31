@@ -1,6 +1,7 @@
 import { isFormValid, isOtpFormValid } from "../../../navigationifl/header/js/validation";
 import { callTokenizationGetCustomerDetails, callOtpTokenApi, callValidateOtpApi, callTokenizationApiLeadCreation } from './api';
 import { showOtpErrorMessage } from './render';
+import { sendotpClick,verifyOTP } from "../../../analytics/js/data-layer";
 
 document.addEventListener("DOMContentLoaded", function () {
   sendOtpButtonClickEvent();
@@ -24,6 +25,7 @@ function sendOtpButtonClickEvent() {
       var formvaldation = isFormValid(form);
 
       if (formvaldation) {
+        sendotpClick(event.target.closest(".surrender-form").querySelector("[data-key=\"policyNumber\"]").value,event.target.closest(".surrender-form").querySelector("[data-key=\"dob\"]").value,event.target.closest(".surrender-form").querySelector("[data-key=\"MobileNo\"]").value,'download surrender form','');
         callTokenizationGetCustomerDetails()
           .then(function (resp) {
             console.log('Tokenization and customer details retrieval successful');
@@ -50,6 +52,7 @@ function verifyOtpPopupEvent() {
       if (formvaldation) {
         callValidateOtpApi()
           .then(function (resp) {
+            verifyOTP(document.querySelector("[data-key=\"MobileNo\"]").value,"Success",'verify otp popup','','');
             callTokenizationApiLeadCreation();
           })
           .catch(function (error) {

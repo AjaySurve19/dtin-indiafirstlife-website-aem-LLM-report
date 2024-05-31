@@ -6,12 +6,14 @@ import { inputfieldInteraction } from "../../../analytics/js/data-layer";
 var fundetails = null;
 /**Graphql  api to fetch the Data from fundPerformance content Fragment*/
 export function fundsapiquery(event, dropitem) {
+  let lang='_locale: "'+document.getElementsByTagName('html')[0].getAttribute('lang')+'"';
   var requestBody = {
     query: `
         {
-            fundPerformanceList{
+            fundPerformanceList(
+              ${lang}
+            ){
               items{
-                _path,
                 productuin,
                 productname,
                 productuinno,
@@ -32,7 +34,17 @@ export function fundsapiquery(event, dropitem) {
                 highperforming,
                 asOfDate,
                 numberOfYearsRetur,
-                returnsPercentage
+                returnsPercentage,
+                cust_type,
+                irrInception,
+                irrTenYears,
+                irrSevenYears
+                irrFiveYears
+                irrTwoYears,
+                irrOneYears,
+                irrSixMonths,
+                irrThreeMonths,
+                irrOneMonth
               }
             }
           }
@@ -56,8 +68,8 @@ export function dropdownitems(response) {
   document.querySelectorAll(".ifl-fund-performance .input_wrapper-drop").forEach(function (drop) {
     let dropitem = drop.getAttribute("data-dropdown-key").trim();
     drop.querySelector(".dropdown_wrap .dropdown-content").addEventListener("click", function (event) {
-      const fieldName = event.target.closest('li').dataset.productname;
-      const componentName = 'fund performance';
+      var fieldName = event.target.closest('.input_wrapper').querySelector(".input_label").innerText.trim();
+      var componentName = 'fund performance';
       inputfieldInteraction(fieldName, componentName, '');
       if (fundetails == null) {
         fundsapiquery(event, dropitem);

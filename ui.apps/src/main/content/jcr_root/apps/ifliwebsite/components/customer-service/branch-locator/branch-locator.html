@@ -2,42 +2,126 @@
     src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCAIwTPctnSM2PWcbK6cMdlZaSgEYIKp5U&callback=initMap"></script>
 <sly data-sly-use.model="${'com.ifli.website.core.models.BranchLocatorModel'}">
     <div class="bldropdown-title">
-    <div class="bl-title">
-        <h3>${model.title}</h3>
-    </div>
-    <div class="bl-dropdown">
-        <p class="select-location">${model.selectlocation}</p>
-        <div class="input-dropdown">
-            <div class="dropdown_container">
-                <div class="dropdown_wrap">
-                    <p class="selectedText">All States</p>
-                    <ul class="dropdown-content life-assured-dropdown dsp-none" id="states">
-                        <li  data-value="select"><a data-value="select">All State</a></li>
-                        <!-- <li data-value="maharashtra"><a data-value="maharashtra">Maharashtra</a></li>
+        <div class="bl-title">
+            <h3>${model.title}</h3>
+        </div>
+        <div class="bl-dropdown">
+            <p class="select-location">${model.selectlocation}</p>
+            <div class="input-dropdown">
+                <div class="dropdown_container">
+                    <div class="dropdown_wrap">
+                        <p class="selectedText">All States</p>
+                        <ul class="dropdown-content life-assured-dropdown dsp-none" id="states">
+                            <li data-value="select"><a data-value="select">All State</a></li>
+                            <!-- <li data-value="maharashtra"><a data-value="maharashtra">Maharashtra</a></li>
                         <li data-value="karnataka"><a data-value="karnataka">Karnataka</a></li> -->
-                    </ul>
+                        </ul>
+                    </div>
+                </div>
+                <div class="dropdown_container">
+                    <div class="dropdown_wrap">
+                        <p class="selectedText">All Cities</p>
+                        <ul class="dropdown-content life-assured-dropdown dsp-none" id="Cities">
+                            <!-- <li data-value="select"><a data-value="select">All Cities</a></li> -->
+                        </ul>
+                    </div>
+                </div>
+                <a class="locateme">${model.lctmebtn}</a>
+            </div>
+        </div>
+    </div>
+    <!-- card and map  -->
+    <div class="branchlocatorcard-map">
+        <div class="branchlocator-card">
+        </div>
+        <div class="branchlocator-map">
+            <div id="map-canvas"></div>
+
+        </div>
+    </div>
+    <input type="hidden" value="${model.radius}" id="radius">
+</sly>
+
+<!-- popuphtml structure after click the sms image  -->
+<div class="bl-sms-popup">
+    <div class="bl-sms">
+        <div class="mob-close-wrapper">
+            <img src="${properties.popupcrossiconmobile}" alt="" class="smsmob-close">
+        </div>
+        <div class="desktop-close-wrapper">
+            <div class="mesg-para-wrapper">
+                <img src="${properties.popupmesgimg}" alt="" class="mesg-img">
+                <p class="ask-form-header">${properties.popupheader}</p>
+            </div>
+            <img src="${properties.popupcrossicon}" alt="" class="smsdesk-close-btn">
+        </div>
+        <p class="form-mesg">${properties.popupdescription}</p>
+        <div class="sms-formsection">
+            <div class="smsname-wrapper">
+                <label for="" class="smsname-label">${properties.namelabel}</label>
+                <input type="text" placeholder="${properties.nameplaceholder}" class="name-input" id="nameinput"
+                    data-validation="${properties.namevalidation}" maxlength="${properties.namemax}">
+                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
+                    class="right-icon-place">
+                <span class="error-txt"></span>
+            </div>
+            <div class="smsname-wrapper">
+                <label for="" class="smsname-label">${properties.mobilelabel}</label>
+                <input type="text" placeholder="${properties.mobileplaceholder}" class="name-input" id="mobileinput"
+                    data-validation="${properties.mobilevalidation}" maxlength="${properties.mobilemax}">
+                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
+                    class="right-icon-place">
+                <span class="error-txt"></span>
+            </div>
+            <div class="gender-smsopt">
+                <label for="gender" data-key="gender">${properties.genderlabel}</label>
+                <div class="smsgender">
+                    <sly data-sly-list.variable="${resource.listChildren}">
+                        <sly data-sly-test="${variable.name == 'gendermulti'}">
+                            <sly data-sly-list.variableone="${variable.children}">
+                                <div data-class="cs-mobTab-" class="${variableone.gendercheck ? 'selected' : ''}">
+                                    <img class="grey-img" src="${variableone.greycolor}" alt="male">
+                                    <!--Grey Image -->
+                                    <img class="white-img" src="${variableone.whitecolor}"
+                                        alt="male"><!--White  Image -->
+                                    <p>${variableone.gendertext}</p>
+                                </div>
+                            </sly>
+                        </sly>
+                    </sly>
                 </div>
             </div>
-            <div class="dropdown_container">
-                <div class="dropdown_wrap">
-                    <p class="selectedText">All Cities</p>
-                    <ul class="dropdown-content life-assured-dropdown dsp-none" id="Cities">
-                        <!-- <li data-value="select"><a data-value="select">All Cities</a></li> -->
-                    </ul>
-                </div>
+            <div class="sms-btn-wrapper">
+                <button class="sms-btn"> ${properties.booknowbtn}</button>
             </div>
-            <a class="locateme">${model.lctmebtn}</a>
         </div>
     </div>
 </div>
-<!-- card and map  -->
-<div class="branchlocatorcard-map">
-    <div class="branchlocator-card">
+
+<!-- thankyou popup for bl card  -->
+<div class="popup-thankyou-bl">
+<sly data-sly-use.model="${'com.ifli.website.core.models.PopupThankYouModel'}">
+    <div class="popup-thankyou-section-bl">
+
+        <div class="popup-wrapper-bl">
+            <div class="mob-img-wrapper">
+                
+                <img src="${model.popupimgmob}" alt="" class="cross-img-popup  dsp-none mob-img "
+                id="close-thank-you">
+            </div>
+          
+            <div class="titile_img_wrapper-bl">
+                <div class="sub-imgtitle-wrapper">
+                    <img class="title-img" src="${model.popuptitleimg}" alt="">
+                    <p class="popup-title">${model.popuptitle}</p>
+                </div>
+                <div class="cross-img-wrapper-bl">
+                    <img src="${model.popupimg}" alt="" class="cross-img-popup-bl cross-img-none" id="close-thank-you">
+                  
+                </div>
+            </div>
+
+            <p class="popup-description-bl">${model.popupdescrip}</p>
+        </div>
     </div>
-    <div class="branchlocator-map">
-        <div id="map-canvas"></div>
-       
-    </div>
-</div>
-<input type="hidden" value="${model.radius}" id="radius">
 </sly>
