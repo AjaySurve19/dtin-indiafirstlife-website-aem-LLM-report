@@ -10,9 +10,11 @@ $(document).ready(function () {
         closeThankYouBtn.forEach(function (btn) {
             btn.addEventListener('click', function () {
                 thankYouPopup.style.display = "none";
-                document.querySelector(".pmjjby-banner-form #cal-inp").value = "";
-                document.querySelector(".pmjjby-banner-form .register-wrapper input").value = "";
-                document.body.style.overflow = 'auto';
+                if (document.querySelector(".pmjjby-banner-form") != null) {
+                    document.querySelector(".pmjjby-banner-form #cal-inp").value = "";
+                    document.querySelector(".pmjjby-banner-form .register-wrapper input").value = "";
+                    document.body.style.overflow = 'auto';
+                }
             })
         })
     } 
