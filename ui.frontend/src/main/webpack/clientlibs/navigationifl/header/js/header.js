@@ -1,7 +1,7 @@
 import { callGetSearchResultApi } from "./api";
 import { renderSearchResult } from "./render";
 import { getProductName } from "../../../customer-service/askexpert-form/js/biz";
-import { replaceDomain} from "../../../common/common-style/js/replace-domain"
+import { replaceDomain } from "../../../common/common-style/js/replace-domain"
 
 /* var header = document.querySelector('.header_container');
 
@@ -127,7 +127,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (inputValue.length >= 3) {
           if (window.location.href.includes("wcmmode=disabled")) {
             window.location.href = `${resultPagePath}.html?result=${inputValue}`; // Redirect to the result page
-          } else { 
+          } else {
             window.location.href = `${resultPagePath}?result=${inputValue}`;
           }
         }
@@ -149,34 +149,60 @@ document.addEventListener("DOMContentLoaded", function () {
   hoverItems.forEach(item => {
     const contentId = item.id + '-drop';
     const content = document.getElementById(contentId);
+    let addactive = ""
 
-    item.addEventListener('mouseover', function () {
-      item.classList.add('active');
-      content.classList.add('show');
-      navbarOverlay.classList.remove('dsp-none');
-      document.querySelector("body").style.overflow = "hidden";
-      // On hover of navbar the hambarburger closes.
-      if ($('.desktopHumburger').hasClass("hidden")) {
-        desktopHamburger.classList.remove("turnImg");
-        navbarOverlay.classList.add('dsp-none');
-        desktopHamburger.src = "/content/dam/ifliwebsite/header/menu.svg";
-        desktopHumburgerContent.classList.remove("hidden");
+    item.addEventListener('click', function () {
+      const isActive = item.classList.contains('active');
+      addactive = event.target.closest('li')
+      // Deactivate all other items
+      hoverItems.forEach(otherItem => {
+        const otherContentId = otherItem.id + '-drop';
+        const otherContent = document.getElementById(otherContentId);
+        const liactive = otherItem.closest('li');
+        if (liactive) {
+          liactive.classList.remove('active');
+        }
+        otherItem.classList.remove('active');
+        otherContent.classList.remove('show');
+
+      });
+      if (isActive) {
+        // Remove classes and revert changes
+        item.classList.remove('active');
+        content.classList.remove('show');
+        if (addactive) {
+          addactive.classList.remove('active');
+        }
         document.querySelector("body").style.overflow = "auto";
-      }
-    });
+        if (!document.querySelector('.menu-image').classList.contains('turnImg')) {
+          navbarOverlay.classList.add('dsp-none');
+        }
+      } else {
+        // Add classes and apply changes
+        item.classList.add('active');
+        content.classList.add('show');
+        if (addactive) {
+          addactive.classList.add('active');
+        }
+        navbarOverlay.classList.remove('dsp-none');
+        document.querySelector("body").style.overflow = "hidden";
 
-    item.addEventListener('mouseout', function () {
-      item.classList.remove('active');
-      content.classList.remove('show');
-      document.querySelector("body").style.overflow = "auto";
-      if (!$('.menu-image').hasClass('turnImg')) {
-        navbarOverlay.classList.add('dsp-none');
+        if ($('.desktopHumburger').hasClass("hidden")) {
+          desktopHamburger.classList.remove("turnImg");
+          navbarOverlay.classList.add('dsp-none');
+          desktopHamburger.src = "/content/dam/ifliwebsite/header/menu.svg";
+          desktopHumburgerContent.classList.remove("hidden");
+          document.querySelector("body").style.overflow = "auto";
+        }
       }
     });
 
     content.addEventListener('mouseover', function () {
       item.classList.add('active');
       content.classList.add('show');
+      if (addactive) {
+        addactive.classList.add('active');
+      }
       navbarOverlay.classList.remove('dsp-none');
       document.querySelector("body").style.overflow = "hidden";
     });
@@ -184,6 +210,9 @@ document.addEventListener("DOMContentLoaded", function () {
     content.addEventListener('mouseout', function () {
       item.classList.remove('active');
       content.classList.remove('show');
+      if (addactive) {
+        addactive.classList.remove('active');
+      }
       document.querySelector("body").style.overflow = "auto";
       if (!$('.menu-image').hasClass('turnImg')) {
         navbarOverlay.classList.add('dsp-none');
@@ -196,7 +225,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // desktop humburger after clicking of humburger show the drop down content start
   var desktopHamburger = document.querySelector(".header_desktop .top_header_wrapper .menu_sec .menu_wrap .menu-image");
   var desktopHumburgerContent = document.querySelector(".desktopHumburger");
-  if(desktopHamburger!=null){
+  if (desktopHamburger != null) {
     desktopHamburger.addEventListener('click', function () {
       // Toggle active class for the hamburger icon
       desktopHamburger.classList.toggle("turnImg");
@@ -214,32 +243,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // Toggle visibility of the desktopHumburgerContent
       desktopHumburgerContent.classList.toggle("hidden");
-    });}
+    });
+  }
   // desktop humburger after clicking of humburger show the drop down content end
 
   //Option open after opening the humburger start
   var dropdownBtn = document.getElementById("dropdown-btn");
   var dropdownContent = document.getElementById("dropdown-content");
-if(dropdownBtn!=null){
-  dropdownBtn.addEventListener("click", function () {
-    if (dropdownContent.classList.contains("show")) {
-      dropdownContent.classList.remove("show");
-      dropdownBtn.innerText = "+";
-    } else {
-      dropdownContent.classList.add("show");
-      dropdownBtn.innerText = "-";
-    }
-  });
-
-  // Close the dropdown if the user clicks outside of it
-  window.addEventListener("click", function (event) {
-    if (!event.target.matches('#dropdown-btn')) {
+  if (dropdownBtn != null) {
+    dropdownBtn.addEventListener("click", function () {
       if (dropdownContent.classList.contains("show")) {
         dropdownContent.classList.remove("show");
         dropdownBtn.innerText = "+";
+      } else {
+        dropdownContent.classList.add("show");
+        dropdownBtn.innerText = "-";
       }
-    }
-  });}
+    });
+
+    // Close the dropdown if the user clicks outside of it
+    window.addEventListener("click", function (event) {
+      if (!event.target.matches('#dropdown-btn')) {
+        if (dropdownContent.classList.contains("show")) {
+          dropdownContent.classList.remove("show");
+          dropdownBtn.innerText = "+";
+        }
+      }
+    });
+  }
   //Option open after opening the humburger end
 
 });
@@ -253,39 +284,39 @@ if(dropdownBtn!=null){
 
 // Initially open the first menu
 // $('.submenu-list-evt').first().parent().addClass('active').next('.deskhumb-drop-suboption-div').removeClass('dsp-none');
-if($('.submenu-list-evt').length > 0){
-$('.submenu-list-evt').on('click', function (e) {
-  e.preventDefault();
+if ($('.submenu-list-evt').length > 0) {
+  $('.submenu-list-evt').on('click', function (e) {
+    e.preventDefault();
 
-  // Check if the clicked parent is already active
-  var isActive = $(this).parent().hasClass('active');
+    // Check if the clicked parent is already active
+    var isActive = $(this).parent().hasClass('active');
 
-  // Remove 'active' class from all parent elements
-  $('.submenu-list-evt').parent().removeClass('active');
+    // Remove 'active' class from all parent elements
+    $('.submenu-list-evt').parent().removeClass('active');
 
-  // Hide all .deskhumb-drop-suboption-div elements
-  $('.deskhumb-drop-suboption-div').addClass('dsp-none');
+    // Hide all .deskhumb-drop-suboption-div elements
+    $('.deskhumb-drop-suboption-div').addClass('dsp-none');
 
-  // If the clicked parent is not active, toggle 'active' class and show corresponding .deskhumb-drop-suboption-div
-  if (!isActive) {
-    $(this).parent().addClass('active').next('.deskhumb-drop-suboption-div').removeClass('dsp-none');
-  }
-});
+    // If the clicked parent is not active, toggle 'active' class and show corresponding .deskhumb-drop-suboption-div
+    if (!isActive) {
+      $(this).parent().addClass('active').next('.deskhumb-drop-suboption-div').removeClass('dsp-none');
+    }
+  });
 }
 
-if($('.login-customer-evt').length > 0){
+if ($('.login-customer-evt').length > 0) {
   $('.login-customer-evt').on('click', function (e) {
     e.stopPropagation();
     $(this).toggleClass('open');
     $('.login-customer-submenu-evt').toggleClass('dsp-none');
   })
 }
-if($('.login-dropdwn-evt li').length > 0){
-$('.login-dropdwn-evt li').on('click', function (e) {
-  e.stopPropagation();
-})
+if ($('.login-dropdwn-evt li').length > 0) {
+  $('.login-dropdwn-evt li').on('click', function (e) {
+    e.stopPropagation();
+  })
 }
-if($('.toggle-mob-menu-evt').length > 0){
+if ($('.toggle-mob-menu-evt').length > 0) {
   $('.toggle-mob-menu-evt').on('click', function () {
     $('.mobile_menu_container').removeClass('dsp-none');
     $('.sticky-nav-footer-container').addClass('dsp-none');
@@ -293,15 +324,16 @@ if($('.toggle-mob-menu-evt').length > 0){
   })
 }
 
-if($('.mobile-menu-close-evt').length > 0){
-$('.mobile-menu-close-evt').on('click', function () {
-  $('.mobile_menu_container').addClass('dsp-none');
-  $('.sticky-nav-footer-container').removeClass('dsp-none');
-  $('body').css("overflow", "auto");
-  resetHam();
-})}
+if ($('.mobile-menu-close-evt').length > 0) {
+  $('.mobile-menu-close-evt').on('click', function () {
+    $('.mobile_menu_container').addClass('dsp-none');
+    $('.sticky-nav-footer-container').removeClass('dsp-none');
+    $('body').css("overflow", "auto");
+    resetHam();
+  })
+}
 
-if($('.mobile-menu-back-evt').length > 0){
+if ($('.mobile-menu-back-evt').length > 0) {
   $('.mobile-menu-back-evt').on('click', function () {
     $(this).parents('.mobile_menu_submenu-evt').addClass('dsp-none');
     if ($(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').find('ul').length > 0) {
@@ -312,81 +344,82 @@ if($('.mobile-menu-back-evt').length > 0){
   })
 }
 
-if($('.mobile_menu_submenu-toggle-evt').length > 0){
-$('.mobile_menu_submenu-toggle-evt').on('click', function (e) {
-  e.preventDefault();
-  if ($(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').find('ul').length > 0) {
-    $(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').toggleClass('dsp-none');
-    $(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').find('ul').toggleClass('dsp-none')
-  } else {
-    window.location.href = $(this).parent('.mobile_menu_submenu-evt')[0].getAttribute('href');
-  }
-})
+if ($('.mobile_menu_submenu-toggle-evt').length > 0) {
+  $('.mobile_menu_submenu-toggle-evt').on('click', function (e) {
+    e.preventDefault();
+    if ($(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').find('ul').length > 0) {
+      $(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').toggleClass('dsp-none');
+      $(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').find('ul').toggleClass('dsp-none')
+    } else {
+      window.location.href = $(this).parent('.mobile_menu_submenu-evt')[0].getAttribute('href');
+    }
+  })
 }
 
-if($('.mobile_more_submenu-toggle-evt').length > 0){
+if ($('.mobile_more_submenu-toggle-evt').length > 0) {
   $('.mobile_more_submenu-toggle-evt').on('click', function () {
     $(this).next('.mobile_menu_submenu-evt').toggleClass('dsp-none');
     $(this).next('.mobile_menu_submenu-evt').children('.menu-main_plans').removeClass("dsp-none");
   })
 }
 
-if($('#navbar-overlay-evt').length > 0){
-$('#navbar-overlay-evt').on('click', function () {
-  $(this).addClass('dsp-none');
-  $('.desktopHumburger').removeClass('hidden');
-  if ($('.turnImg').hasClass('turnImg')) {
-    $('.menu-image').attr('src', '/content/dam/ifliwebsite/header/menu.svg');
-    document.querySelector("body").style.overflow = "auto";
-    $('.menu-image').removeClass('turnImg');
-  } else {
-    $('.menu-image').attr('src', '/content/dam/ifliwebsite/header/discard-dark.png');
-    document.querySelector("body").style.overflow = "hidden";
-    resetHam();
-    $('.menu-image').addClass('turnImg');
-  }
-})
+if ($('#navbar-overlay-evt').length > 0) {
+  $('#navbar-overlay-evt').on('click', function () {
+    $(this).addClass('dsp-none');
+    $('.desktopHumburger').removeClass('hidden');
+    if ($('.turnImg').hasClass('turnImg')) {
+      $('.menu-image').attr('src', '/content/dam/ifliwebsite/header/menu.svg');
+      document.querySelector("body").style.overflow = "auto";
+      $('.menu-image').removeClass('turnImg');
+    } else {
+      $('.menu-image').attr('src', '/content/dam/ifliwebsite/header/discard-dark.png');
+      document.querySelector("body").style.overflow = "hidden";
+      resetHam();
+      $('.menu-image').addClass('turnImg');
+    }
+  })
 }
-if($('.notif_img_evt').length > 0){
-$('.notif_img_evt').on('click', function () {
-  $('.notificication_wrapper-evt').toggleClass('dsp-none')
-})
+if ($('.notif_img_evt').length > 0) {
+  $('.notif_img_evt').on('click', function () {
+    $('.notificication_wrapper-evt').toggleClass('dsp-none')
+  })
 }
 
-if($('.header-search-open-evt').length > 0){
-$('.header-search-open-evt').on('click', function () {
-  $('.search-search_wrapper_evt').removeClass('dsp-none');
-  $('#header-search-evt').focus();
-})}
+if ($('.header-search-open-evt').length > 0) {
+  $('.header-search-open-evt').on('click', function () {
+    $('.search-search_wrapper_evt').removeClass('dsp-none');
+    $('#header-search-evt').focus();
+  })
+}
 
-if($('.search_input_div-close_evt').length > 0){
-$('.search_input_div-close_evt').on('click', function () {
-  $('.search-search_wrapper_evt').addClass('dsp-none');
-  clearSearchResult();
-})
+if ($('.search_input_div-close_evt').length > 0) {
+  $('.search_input_div-close_evt').on('click', function () {
+    $('.search-search_wrapper_evt').addClass('dsp-none');
+    clearSearchResult();
+  })
 }
 // $('.main-mobile_heading_toggle_evt').on('click', function (e) {
 //   e.preventDefault();
 //   $(this).parent('.main-mobile_heading_evt').toggleClass('active').next('.menu-main_plans').toggleClass('dsp-none');
 // })
-if($('.main-mobile_heading_toggle_evt').length > 0){
-$('.main-mobile_heading_toggle_evt').on('click', function (e) {
-  e.preventDefault();
+if ($('.main-mobile_heading_toggle_evt').length > 0) {
+  $('.main-mobile_heading_toggle_evt').on('click', function (e) {
+    e.preventDefault();
 
-  // Check if the clicked parent is already active
-  var isActive = $(this).parent().hasClass('active');
+    // Check if the clicked parent is already active
+    var isActive = $(this).parent().hasClass('active');
 
-  // Remove 'active' class from all parent elements
-  $('.main-mobile_heading_toggle_evt').parent().removeClass('active');
+    // Remove 'active' class from all parent elements
+    $('.main-mobile_heading_toggle_evt').parent().removeClass('active');
 
-  // Hide all .deskhumb-drop-suboption-div elements
-  $('.menu-main_plans').addClass('dsp-none');
+    // Hide all .deskhumb-drop-suboption-div elements
+    $('.menu-main_plans').addClass('dsp-none');
 
-  // If the clicked parent is not active, toggle 'active' class and show corresponding .deskhumb-drop-suboption-div
-  if (!isActive) {
-    $(this).parent().addClass('active').next('.menu-main_plans').removeClass('dsp-none');
-  }
-});
+    // If the clicked parent is not active, toggle 'active' class and show corresponding .deskhumb-drop-suboption-div
+    if (!isActive) {
+      $(this).parent().addClass('active').next('.menu-main_plans').removeClass('dsp-none');
+    }
+  });
 }
 
 
@@ -395,25 +428,26 @@ $('.main-mobile_heading_toggle_evt').on('click', function (e) {
 //   $(this).parent('.more-submenu_list_evt').toggleClass('active').next('.more-submenu_list').toggleClass('dsp-none');
 // })
 
-if($('.more-submenu_list_toggle_evt').length > 0){
+if ($('.more-submenu_list_toggle_evt').length > 0) {
 
-$('.more-submenu_list_toggle_evt').on('click', function (e) {
-  e.preventDefault();
+  $('.more-submenu_list_toggle_evt').on('click', function (e) {
+    e.preventDefault();
 
-  // Check if the clicked parent is already active
-  var isActive = $(this).parent().hasClass('active');
+    // Check if the clicked parent is already active
+    var isActive = $(this).parent().hasClass('active');
 
-  // Remove 'active' class from all parent elements
-  $('.more-submenu_list_toggle_evt').parent().removeClass('active');
+    // Remove 'active' class from all parent elements
+    $('.more-submenu_list_toggle_evt').parent().removeClass('active');
 
-  // Hide all .deskhumb-drop-suboption-div elements
-  $('.more-submenu_list').addClass('dsp-none');
+    // Hide all .deskhumb-drop-suboption-div elements
+    $('.more-submenu_list').addClass('dsp-none');
 
-  // If the clicked parent is not active, toggle 'active' class and show corresponding .deskhumb-drop-suboption-div
-  if (!isActive) {
-    $(this).parent('.more-submenu_list_evt').addClass('active').next('.more-submenu_list').removeClass('dsp-none');
-  }
-});}
+    // If the clicked parent is not active, toggle 'active' class and show corresponding .deskhumb-drop-suboption-div
+    if (!isActive) {
+      $(this).parent('.more-submenu_list_evt').addClass('active').next('.more-submenu_list').removeClass('dsp-none');
+    }
+  });
+}
 
 
 
@@ -532,10 +566,11 @@ function startDictation() {
     }
   }
 }
-if($(".search_input_div-speak_evt").length > 0){
-$(".search_input_div-speak_evt").click(function () {
-  startDictation();
-});}
+if ($(".search_input_div-speak_evt").length > 0) {
+  $(".search_input_div-speak_evt").click(function () {
+    startDictation();
+  });
+}
 
 function searchResultFn(inputValue) {
   // Check if input value is at least 3 characters long and if result count exists
@@ -599,29 +634,30 @@ function searchResultFn(inputValue) {
 function clearSearchResult() {
   // Hide search wrapper and reset search input
   // $('.search-search_wrapper_evt').addClass('dsp-none');
-  if($('#header-search-evt').length > 0){
-  $('#header-search-evt').val('');
-  // Clear search results state for popular searches
-  $('.popular_searches_div-popular_searches .searchresultstate').html("");
+  if ($('#header-search-evt').length > 0) {
+    $('#header-search-evt').val('');
+    // Clear search results state for popular searches
+    $('.popular_searches_div-popular_searches .searchresultstate').html("");
 
-  // Show popular searches if hidden
-  $('.popular_searches_div-popular_searches .searchopenstate').removeClass("dsp-none").addClass("dsp-block");
+    // Show popular searches if hidden
+    $('.popular_searches_div-popular_searches .searchopenstate').removeClass("dsp-none").addClass("dsp-block");
 
-  // Show default search results if hidden
-  $('.search_result_div-default').removeClass("dsp-none").addClass("dsp-block");
+    // Show default search results if hidden
+    $('.search_result_div-default').removeClass("dsp-none").addClass("dsp-block");
 
-  // Hide typing state search results
-  $('.search_result_div-typing_state').addClass('dsp-none');
+    // Hide typing state search results
+    $('.search_result_div-typing_state').addClass('dsp-none');
 
-  // Hide search results state for popular searches
-  $('.popular_searches_div-popular_searches .searchresultstate').removeClass("dsp-block").addClass("dsp-none");
+    // Hide search results state for popular searches
+    $('.popular_searches_div-popular_searches .searchresultstate').removeClass("dsp-block").addClass("dsp-none");
 
-  // Hide no results message if shown
-  if ($('#header-search-evt').val().trim() === '') {
-    $('.search_result_div-no_results').addClass('dsp-none').removeClass('dsp-block');
-  } else {
-    $('.search_result_div-no_results').removeClass('dsp-block').addClass('dsp-none');
-  }}
+    // Hide no results message if shown
+    if ($('#header-search-evt').val().trim() === '') {
+      $('.search_result_div-no_results').addClass('dsp-none').removeClass('dsp-block');
+    } else {
+      $('.search_result_div-no_results').removeClass('dsp-block').addClass('dsp-none');
+    }
+  }
 }
 
 
