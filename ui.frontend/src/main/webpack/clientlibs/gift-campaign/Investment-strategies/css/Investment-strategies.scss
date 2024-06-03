@@ -211,18 +211,24 @@
 
                                     }
 
-                                    & li:last-child {
-                                        margin-top: 26px;
-                                        list-style: none;
-                                        border-radius: 22.074px;
-                                        border: 1.766px solid #2CC8FF;
-                                        background: var(--white, #FFF);
-                                        color: #E95A0C;
-                                        padding: 21px 29px 9px 24px;
+                                }
 
-                                        @include mobile {
-                                            padding: 16px 7px 16px 11px;
-                                        }
+                            }
+                        }
+
+                        .invest-strateg-text.invest-table-texts {
+                            .cmp-text {
+                                & li:last-child {
+                                    margin-top: 26px;
+                                    list-style: none;
+                                    border-radius: 22.074px;
+                                    border: 1.766px solid #2CC8FF;
+                                    background: var(--white, #FFF);
+                                    color: #E95A0C;
+                                    padding: 21px 29px 9px 24px;
+
+                                    @include mobile {
+                                        padding: 16px 7px 16px 11px;
                                     }
                                 }
 
@@ -287,6 +293,7 @@
                                 }
                             }
                         }
+
 
                         .invest-strateg-btn {
                             text-align: center;
