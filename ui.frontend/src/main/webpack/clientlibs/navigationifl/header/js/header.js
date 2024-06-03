@@ -317,7 +317,7 @@ $('.mobile_menu_submenu-toggle-evt').on('click', function (e) {
   e.preventDefault();
   if ($(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').find('ul').length > 0) {
     $(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').toggleClass('dsp-none');
-    $(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').find('ul').toggleClass('dsp-none')
+    $(this).parent('.mobile_menu_submenu-evt').next('.mobile_menu_submenu-evt').find('ul').removeClass('dsp-none')
   } else {
     window.location.href = $(this).parent('.mobile_menu_submenu-evt')[0].getAttribute('href');
   }
