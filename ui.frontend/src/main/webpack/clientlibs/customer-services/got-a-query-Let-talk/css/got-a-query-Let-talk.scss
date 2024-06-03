@@ -186,6 +186,22 @@
                             }
                         }
 
+                        .gotquery-flex {
+                            display: flex;
+                            
+                            
+                            .sms-img {
+                                margin-left: 12px;
+                                cursor: pointer;
+
+                                img {
+
+                                    height: 32px;
+                                    width: 32px;
+                                }
+                            }
+                        }
+
                         .underline {
                             text-decoration-line: underline;
                         }
