@@ -162,17 +162,19 @@ function submitbtnfunctionality() {
       var agreeCheckbox = document.querySelector(".error-check");
       var checkbox = document.querySelector(".checkboximg");
 
-      if (!checkbox.checked) {
-        agreeCheckbox.style.display = "block";
-      } else {
-        agreeCheckbox.style.display = "none";
-      }
+            if (!checkbox.checked) {
+                agreeCheckbox.style.display = "block";
+            } else {
+                agreeCheckbox.style.display = "none";
+            }
+            
+            if (!agreeCheckbox.checked) {
 
-      if (!agreeCheckbox.checked) {
-        autherizedMesg = "Yes Not authorized";
-      } else {
-        autherizedMesg = "Yes authorized";
-      }
+               autherizedMesg= 'Not Authorized';
+            }
+            else{
+               autherizedMesg= 'Authorized';
+            }
 
       var form = $(this).closest(".investform").find(".input_wrapper");
       var formValidation = isFormValid(form);
