@@ -1579,8 +1579,10 @@
             margin-left: 5%;
             padding: 20px;
         }
+        
 
         .closePop {
+            border: none;
             background: #E95A0C;
             border-radius: 100px;
             width: 40px;
@@ -1616,6 +1618,10 @@
         }
     }
 
+}
+
+.popup-open {
+    overflow: hidden;
 }
 
 
