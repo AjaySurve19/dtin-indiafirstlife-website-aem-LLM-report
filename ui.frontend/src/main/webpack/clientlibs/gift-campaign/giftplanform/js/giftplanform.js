@@ -171,10 +171,10 @@ function submitbtnfunctionality() {
             
             if (!agreeCheckbox.checked) {
 
-               autherizedMesg= 'Yes Not authorized';
+               autherizedMesg= 'Not Authorized';
             }
             else{
-               autherizedMesg= 'Yes authorized';
+               autherizedMesg= 'Authorized';
             }
 
             var form = $(this).closest('.investform').find('.input_wrapper');
