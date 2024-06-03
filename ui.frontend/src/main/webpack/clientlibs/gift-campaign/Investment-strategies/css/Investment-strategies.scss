@@ -211,80 +211,8 @@
 
                                     }
 
-                                    // & li:last-child {
-                                    //     margin-top: 26px;
-                                    //     list-style: none;
-                                    //     border-radius: 22.074px;
-                                    //     border: 1.766px solid #2CC8FF;
-                                    //     background: var(--white, #FFF);
-                                    //     color: #E95A0C;
-                                    //     padding: 21px 29px 9px 24px;
-
-                                    //     @include mobile {
-                                    //         padding: 16px 7px 16px 11px;
-                                    //     }
-                                    // }
                                 }
 
-                                // & table {
-                                //     tbody {
-                                //         tr {
-                                //             th {
-                                //                 color: #E95A0C;
-                                //                 font-family: $gotham-pro;
-                                //                 font-size: rem(26px);
-                                //                 font-weight: map-get($font-weights, bold);
-                                //                 line-height: 25px;
-                                //                 border-bottom: 2px dotted #2CC8FF;
-                                //                 padding: 8px;
-                                //                 border-right: 2px dotted #2CC8FF;
-
-                                //                 @include mobile {
-                                //                     font-size: 14px;
-                                //                     line-height: 13px;
-                                //                     padding: 9px;
-                                //                 }
-                                //             }
-
-                                //             & th:last-child {
-                                //                 border-right: none;
-                                //             }
-
-                                //             & td {
-                                //                 color: #E95A0C;
-                                //                 text-align: center;
-                                //                 font-family: $gotham-pro;
-                                //                 font-size: rem(18px);
-                                //                 font-weight: map-get($font-weights, medium);
-                                //                 line-height: 17px;
-                                //                 padding: 8px;
-                                //                 border-bottom: 2px dotted #2CC8FF;
-                                //                 border-right: 2px dotted #2CC8FF;
-
-                                //                 @include mobile {
-                                //                     font-size: 9px;
-                                //                     line-height: 9px;
-                                //                     padding: 9px;
-                                //                 }
-                                //             }
-
-                                //             & td:last-child {
-                                //                 border-right: none;
-                                //             }
-                                //         }
-
-                                //         & tr:last-child {
-
-                                //             td {
-                                //                 border: none;
-                                //             }
-
-                                //             td:first-child {
-                                //                 border-right: 2px dotted #2CC8FF;
-                                //             }
-                                //         }
-                                //     }
-                                // }
                             }
                         }
 
