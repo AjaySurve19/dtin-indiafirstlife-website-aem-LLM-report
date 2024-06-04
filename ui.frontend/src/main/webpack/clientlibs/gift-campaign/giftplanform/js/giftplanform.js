@@ -11,6 +11,8 @@ document.addEventListener("DOMContentLoaded", function () {
   submitbtnfunctionality();
   checkboxstyle();
 
+  document.querySelector('.checkboximg').checked=true
+
   const button = document.querySelector(".view-all-btn .cmp-button");
   const teasers = document.querySelectorAll(".wise-plan-teaser .cmp-teaser");
   teasers.forEach((teaser) => {
@@ -168,12 +170,12 @@ function submitbtnfunctionality() {
                 agreeCheckbox.style.display = "none";
             }
             
-            if (!agreeCheckbox.checked) {
+            if (checkbox.checked) {
 
-               autherizedMesg= 'Not Authorized';
+               autherizedMesg= ' Yes Authorized';
             }
             else{
-               autherizedMesg= 'Authorized';
+               autherizedMesg= 'Not Authorized';
             }
 
       var form = $(this).closest(".investform").find(".input_wrapper");

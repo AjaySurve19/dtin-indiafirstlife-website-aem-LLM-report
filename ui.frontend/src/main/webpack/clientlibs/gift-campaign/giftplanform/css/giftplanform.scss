@@ -224,8 +224,7 @@
                     display: flex;
                     flex-direction: column;
                     align-items: center;
-                    margin-top: 46px;
-
+                    margin-top: 53px;
 
                 }
 
@@ -234,6 +233,7 @@
 
                     @include mobile {
                         margin-bottom: 16px;
+                        padding: 0 26px;
                     }
 
                     .cmp-text {
@@ -425,6 +425,7 @@
                             @include mobile {
                                 font-size: rem(25px);
                                 line-height: 24px;
+                                max-width: 238.955px;
                             }
 
                         }
@@ -444,6 +445,7 @@
                             @include mobile {
                                 max-width: unset;
                                 width: 100%;
+                                margin-bottom: 27px;
                             }
 
                         }
