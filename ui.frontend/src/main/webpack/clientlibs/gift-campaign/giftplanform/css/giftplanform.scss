@@ -1614,6 +1614,7 @@
             a {
                 color: #003F7A;
                 font-weight: map-get($font-weights, medium);
+                display: inline-block;
             }
         }
     }
