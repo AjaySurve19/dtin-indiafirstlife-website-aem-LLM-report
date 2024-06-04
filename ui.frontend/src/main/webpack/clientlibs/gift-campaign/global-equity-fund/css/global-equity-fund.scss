@@ -223,6 +223,14 @@
 
                                 .euqlity-common-cards {
                                     >.cmp-teaser {
+                                        .cmp-teaser__content {
+                                            .cmp-teaser__description {
+                                                @include mobile {
+                                                    font-size: rem(10.551px);
+                                                }
+                                            }
+                                        }
+
                                         .cmp-teaser__image {
                                             display: none;
                                         }
