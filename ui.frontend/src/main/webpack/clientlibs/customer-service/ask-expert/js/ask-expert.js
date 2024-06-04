@@ -65,13 +65,13 @@ function bookTimePopupEvent() {
         $('#book-now-btn').removeAttr('disabled');
         $('#book-now-btn').css('opacity', '');
        
-        document.querySelectorAll('.gender div').forEach(function(element,index){
-          if (index == 0) {
-            element.classList.add('selected');
-          } else { 
-            element.classList.remove('selected');
-          }
-        });
+        // document.querySelectorAll('.gender div').forEach(function(element,index){
+        //   if (index == 0) {
+        //     element.classList.add('selected');
+        //   } else { 
+        //     element.classList.remove('selected');
+        //   }
+        // });
         resetDatepicker();
         if ($('#caldate-timeSlot').length > 0) {
           $('#caldate-timeSlot').val(formatDate(new Date()));
