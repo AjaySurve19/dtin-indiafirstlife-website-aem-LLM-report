@@ -511,6 +511,7 @@
                                         line-height: normal;
                                         border-radius: 6.981px;
                                         border: 0.997px solid #858585;
+                                        padding-right: 35px;
 
                                         @include tab {
                                             max-width: unset;
@@ -519,6 +520,8 @@
 
                                         @include mobile {
                                             height: 32px;
+                                        padding-right: 32px;
+
 
                                         }
 
@@ -728,7 +731,7 @@
                                             }
 
                                             .mobnumber {
-                                                max-width: 160px;
+                                                max-width: 187px;
                                                 width: 100%;
                                                 border-radius: 6.328px;
                                                 border: 0.904px solid #858585;
@@ -944,6 +947,7 @@
                                         width: 100%;
                                         padding: 10px 12px;
                                         height: 32px;
+                                        padding-right: 40px;
 
                                         &::placeholder {
                                             color: #B2B2B2;
@@ -951,6 +955,7 @@
 
                                         @include mobile {
                                             height: 32px;
+                                            padding-right: 33px;
                                         }
                                     }
 
