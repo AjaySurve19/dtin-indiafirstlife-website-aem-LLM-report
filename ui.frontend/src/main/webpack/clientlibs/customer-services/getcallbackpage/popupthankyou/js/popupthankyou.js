@@ -46,7 +46,9 @@ function resetFormAndSelectFirstGender() {
         $('#caldate-timeSlot').val(formatDate(new Date()));
       }
 }
-
+document.querySelector(".popup-thankyou").addEventListener('click', function (event) {
+    resetFormAndSelectFirstGender();
+})
 const closeThankYouBtn = document.querySelector('.cross-img-wrapper #close-thank-you');
 closeThankYouBtn.addEventListener('click', resetFormAndSelectFirstGender);
 
