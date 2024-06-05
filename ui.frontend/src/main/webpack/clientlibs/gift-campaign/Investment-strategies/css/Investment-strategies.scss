@@ -108,11 +108,37 @@
                     @include mobile {
                         padding: 0px 0px 39px 0px;
                         margin-right: -16px;
+
                     }
 
                     &::-webkit-scrollbar {
                         display: none;
                     }
+
+                    @include mobile {
+                        & li:first-child {
+                            padding: 20px;
+                            font-size: rem(20px);
+                            // line-height: 22px;
+                            max-width: initial;
+                            width: 169px;
+                            min-height: 114px;
+                            line-height: inherit;
+                            text-align: center;
+                        }
+
+                        & li:nth-child(2) {
+                            padding: 20px;
+                            font-size: rem(20px);
+                            // line-height: 22px;
+                            max-width: initial;
+                            width: 226px;
+                            min-height: 114px;
+                            line-height: initial;
+                        }
+                    }
+
+
 
                     .cmp-tabs__tab {
                         display: flex;
@@ -133,14 +159,14 @@
                         min-height: 117px;
                         padding: 35px;
 
-                        @include mobile {
-                            padding: 20px;
-                            font-size: 23px;
-                            line-height: 22px;
-                            max-width: initial;
-                            width: initial;
-                            min-height: 77px;
-                        }
+                        // @include mobile {
+                        //     padding: 20px;
+                        //     font-size: 23px;
+                        //     line-height: 22px;
+                        //     max-width: initial;
+                        //     width: initial;
+                        //     min-height: 77px;
+                        // }
 
                     }
 
@@ -152,23 +178,23 @@
                         background: var(--IFL-orange, #E95A0C);
                         box-shadow: 7px 6px 11px 0px rgba(0, 0, 0, 0.25);
                         color: var(--white, #FFF);
-                        max-width: 567px;
-                        width: 100%;
-                        min-height: 117px;
+                        // max-width: 567px;
+                        // width: 100%;
+                        // min-height: 117px;
                         flex-shrink: 0;
                         display: flex;
                         align-items: center;
                         justify-content: center;
-                        padding: 35px;
+                        // padding: 35px;
 
-                        @include mobile {
-                            padding: 20px;
-                            // font-size: 23px;
-                            // line-height: 22px;
-                            max-width: initial;
-                            width: initial;
-                            min-height: 77px;
-                        }
+                        // @include mobile {
+                        //     padding: 20px;
+                        //     // font-size: 23px;
+                        //     // line-height: 22px;
+                        //     max-width: initial;
+                        //     width: initial;
+                        //     min-height: inherit;
+                        // }
                     }
                 }
 
@@ -189,7 +215,7 @@
                                 padding: 44px 28px 24px 28px;
 
                                 @include mobile {
-                                    padding: 0px 5px 24px 8px;
+                                    padding: 0px 5px 30px 8px;
                                 }
 
                                 ol {
@@ -211,18 +237,24 @@
 
                                     }
 
-                                    & li:last-child {
-                                        margin-top: 26px;
-                                        list-style: none;
-                                        border-radius: 22.074px;
-                                        border: 1.766px solid #2CC8FF;
-                                        background: var(--white, #FFF);
-                                        color: #E95A0C;
-                                        padding: 21px 29px 9px 24px;
+                                }
 
-                                        @include mobile {
-                                            padding: 16px 7px 16px 11px;
-                                        }
+                            }
+                        }
+
+                        .invest-strateg-text.invest-table-texts {
+                            .cmp-text {
+                                & li:last-child {
+                                    margin-top: 26px;
+                                    list-style: none;
+                                    border-radius: 22.074px;
+                                    border: 1.766px solid #2CC8FF;
+                                    background: var(--white, #FFF);
+                                    color: #E95A0C;
+                                    padding: 21px 29px 9px 24px;
+
+                                    @include mobile {
+                                        padding: 16px 7px 16px 11px;
                                     }
                                 }
 
@@ -287,6 +319,7 @@
                                 }
                             }
                         }
+
 
                         .invest-strateg-btn {
                             text-align: center;

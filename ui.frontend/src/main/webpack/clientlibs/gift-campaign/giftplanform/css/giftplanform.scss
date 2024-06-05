@@ -224,8 +224,7 @@
                     display: flex;
                     flex-direction: column;
                     align-items: center;
-                    margin-top: 46px;
-
+                    margin-top: 53px;
 
                 }
 
@@ -234,6 +233,7 @@
 
                     @include mobile {
                         margin-bottom: 16px;
+                        padding: 0 26px;
                     }
 
                     .cmp-text {
@@ -396,8 +396,7 @@
                         position: relative;
                         grid-area: form;
                         margin-top: -238px;
-
-                        // background: linear-gradient(148deg, rgba(189, 237, 251, 0.96) -6.72%, rgba(236, 250, 254, 0.99) 10.78%, rgba(0, 184, 240, 0.85) -8.75%, #FFF 60.73%);
+                        background: linear-gradient(137deg, rgba(213, 243, 252, 1) 0%, rgba(255, 255, 255, 1) 60%);
                         @include tab {
                             margin-top: 0px;
                             max-width: unset;
@@ -425,6 +424,7 @@
                             @include mobile {
                                 font-size: rem(25px);
                                 line-height: 24px;
+                                max-width: 238.955px;
                             }
 
                         }
@@ -444,6 +444,7 @@
                             @include mobile {
                                 max-width: unset;
                                 width: 100%;
+                                margin-bottom: 27px;
                             }
 
                         }
@@ -509,6 +510,7 @@
                                         line-height: normal;
                                         border-radius: 6.981px;
                                         border: 0.997px solid #858585;
+                                        padding-right: 35px;
 
                                         @include tab {
                                             max-width: unset;
@@ -517,6 +519,8 @@
 
                                         @include mobile {
                                             height: 32px;
+                                        padding-right: 32px;
+
 
                                         }
 
@@ -562,7 +566,7 @@
 
                                 @include mobile {
                                     display: block;
-                                    margin-bottom: 28px;
+                                    margin-bottom: 31px;
                                 }
 
 
@@ -576,11 +580,12 @@
                                     }
 
                                     @include mobile {
-                                        margin-bottom: 25px;
+                                        margin-bottom: 28px;
+                                        display: block;
                                     }
 
                                     .mobileno {
-                                        max-width: 105px;
+                                        max-width: 96px;
                                         width: 100%;
                                         color: #003F7A;
                                         font-family: $gotham-pro;
@@ -607,6 +612,7 @@
 
                                         @include mobile {
                                             width: 100%;
+                                            margin-top: 15px;
                                         }
 
                                         // .cout-code {}
@@ -622,18 +628,17 @@
                                             padding: 10px 6px;
 
                                             @include tab {
-                                                max-width: unset;
                                                 width: 100%;
                                             }
 
                                             @include mobile {
-                                                max-width: unset;
+                                                max-width: 75px;
                                                 width: 100%;
                                                 height: 32px;
                                             }
 
                                             &::after {
-                                                content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                                content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
                                                 height: 16px;
                                                 width: 16px;
                                                 transform: rotate(0deg);
@@ -669,14 +674,16 @@
                                                 .dropdown-content {
                                                     li {
                                                         padding: 14px 16px;
+                                                        cursor: pointer;
 
                                                         a {
                                                             color: var(--IFL-Blue, #003F7A);
-                                                            font-family: $gotham-pro;
+                                                                font-family: $gotham-pro;
                                                             font-size: rem(16px);
                                                             font-style: normal;
                                                             font-weight: map-get($font-weights, medium);
                                                             line-height: normal;
+                                                            cursor: pointer;
                                                         }
                                                     }
 
@@ -688,7 +695,7 @@
 
                                         .rotate_img {
                                             &::after {
-                                                content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                                content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
                                                 height: 16px;
                                                 width: 16px;
                                                 transform: rotate(180deg);
@@ -723,7 +730,7 @@
                                             }
 
                                             .mobnumber {
-                                                max-width: 160px;
+                                                max-width: 187px;
                                                 width: 100%;
                                                 border-radius: 6.328px;
                                                 border: 0.904px solid #858585;
@@ -754,8 +761,8 @@
 
                                         span {
                                             position: absolute;
-                                            top: 34px;
-                                        }
+                                            top: 31px;
+                                        }   
 
                                         .right-icon-place {
                                             height: 24px;
@@ -844,11 +851,14 @@
                                             font-weight: map-get($font-weights, medium);
                                             line-height: normal;
                                             height: 100%;
+                                            z-index: 1;
+                                            position: relative;
+                                            background: transparent;
 
                                             &::placeholder {
                                                 color: #B2B2B2;
                                                 font-family: $gotham-pro;
-                                                font-size: rem(16px);
+                                                font-size: rem(14px);
                                                 font-style: normal;
                                                 font-weight: map-get($font-weights, medium);
                                                 line-height: normal;
@@ -856,10 +866,14 @@
 
                                             @include tab {
                                                 padding: 7px 10px;
+                                                max-width: unset;
+                                                width: 100%;
                                             }
 
                                             @include mobile {
                                                 padding: 10px 12px;
+                                                max-width: unset;
+                                                width: 100%;
                                             }
                                         }
 
@@ -932,6 +946,7 @@
                                         width: 100%;
                                         padding: 10px 12px;
                                         height: 32px;
+                                        padding-right: 40px;
 
                                         &::placeholder {
                                             color: #B2B2B2;
@@ -939,6 +954,7 @@
 
                                         @include mobile {
                                             height: 32px;
+                                            padding-right: 33px;
                                         }
                                     }
 
@@ -1021,7 +1037,7 @@
                                         }
 
                                         &::after {
-                                            content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                            content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
                                             height: 16px;
                                             width: 16px;
                                             transform: rotate(0deg);
@@ -1057,6 +1073,7 @@
                                             .dropdown-content {
                                                 li {
                                                     padding: 14px 16px;
+                                                    cursor: pointer;
 
                                                     a {
                                                         color: var(--IFL-Blue, #003F7A);
@@ -1065,6 +1082,7 @@
                                                         font-style: normal;
                                                         font-weight: map-get($font-weights, medium);
                                                         line-height: normal;
+                                                        cursor: pointer;
                                                     }
                                                 }
 
@@ -1076,7 +1094,7 @@
 
                                     .rotate_img {
                                         &::after {
-                                            content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                            content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
                                             height: 16px;
                                             width: 16px;
                                             transform: rotate(180deg);
@@ -1088,12 +1106,15 @@
 
                                 .occupation-cont {
                                     width: 94%;
+                                    .dropdown_container {
+                                        padding: 10px 12px;
+                                    }
                                 }
 
                                 .education-wrapper {
                                     display: flex;
                                     align-items: center;
-                                    gap: 5px;
+                                    gap: 12px;
                                     width: 100%;
                                     justify-content: flex-end;
 
@@ -1118,6 +1139,13 @@
                                         @include mobile {
                                             max-width: unset;
                                             width: 100%;
+                                        }
+                                        .dropdown_wrap{
+                                            li{cursor: pointer;
+                                                a{
+                                                    cursor: pointer;
+                                                }
+                                            }
                                         }
 
                                     }
@@ -1175,7 +1203,7 @@
                                         }
 
                                         &::after {
-                                            content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                            content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
                                             height: 16px;
                                             width: 16px;
                                             transform: rotate(0deg);
@@ -1209,8 +1237,10 @@
                                             .dropdown-content {
                                                 li {
                                                     padding: 14px 16px;
+                                                    cursor: pointer;
                                                     // background: #F4F4F4;
                                                     // border-bottom: 2px solid #D1D1D1;
+
 
                                                     a {
 
@@ -1220,6 +1250,7 @@
                                                         font-style: normal;
                                                         font-weight: map-get($font-weights, medium);
                                                         line-height: normal;
+                                                        cursor: pointer;
                                                     }
 
 
@@ -1232,7 +1263,7 @@
 
                                     .rotate_img {
                                         &::after {
-                                            content: url('/content/dam/ifliwebsite/in/en/gift-plan-campaign/downarrow.png');
+                                            content: url('/content/dam/ifliwebsite/gift-campaign/downarrow.png');
                                             height: 16px;
                                             width: 16px;
                                             transform: rotate(180deg);
@@ -1246,7 +1277,7 @@
                                     display: flex;
                                     gap: 6px;
                                     align-items: center;
-                                    width: 95%;
+                                    width: 100%;
 
                                     @include mobile {
                                         margin-top: 27px;
@@ -1284,6 +1315,7 @@
                                         border-radius: 6.328px;
                                         border: 0.904px solid #858585;
                                         color: #B2B2B2;
+                                        cursor: pointer;
 
                                         @include tab {
                                             max-width: 160px;
@@ -1305,10 +1337,11 @@
                                         font-style: normal;
                                         font-weight: map-get($font-weights, medium);
                                         line-height: normal;
-                                        max-width: 66px;
+                                        max-width: 70px;
                                         width: 100%;
                                         border-radius: 6.328px;
                                         border: 0.904px solid #858585;
+                                        cursor: pointer;
 
 
                                         @include tab {
@@ -1333,10 +1366,11 @@
                                         font-style: normal;
                                         font-weight: map-get($font-weights, medium);
                                         line-height: normal;
-                                        max-width: 52px;
+                                        max-width: 58px;
                                         width: 100%;
                                         border-radius: 6.328px;
                                         border: 0.904px solid #858585;
+                                        cursor: pointer;
 
                                         @include tab {
                                             max-width: 160px;
@@ -1371,7 +1405,9 @@
                                     justify-content: center;
                                 }
 
-                                // .checkboximg {}
+                                .checkboximg {
+                                    cursor: pointer;
+                                }
 
                                 .checktxt {
                                     color: #000;
@@ -1381,7 +1417,8 @@
                                     font-weight: map-get($font-weights, medium);
                                     line-height: normal;
                                 }
-                                .error-check{
+
+                                .error-check {
                                     font-size: 12px;
                                     font-weight: 400;
                                     line-height: 14px;
@@ -1390,6 +1427,11 @@
                                     position: absolute;
                                     top: 15px;
                                     display: none;
+
+                                    @include mobile {
+                                        top: 30px;
+                                        left: 0;
+                                    }
                                 }
                             }
 
@@ -1417,6 +1459,11 @@
                                     text-align: center;
                                     justify-content: center;
                                     border: none;
+
+                                    @include tab {
+                                        max-width: unset;
+                                        width: 100%;
+                                    }
 
 
                                     @include mobile {
@@ -1490,14 +1537,23 @@
         justify-content: center;
         flex-direction: column;
 
+        @include mobile {
+            margin-bottom: 0px;
+        }
+
         .plan-container {
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            .cmp-container{
+
+            .cmp-container {
                 margin-bottom: 0px;
                 margin-top: -160px;
+
+                @include mobile {
+                    margin-top: 0px;
+                }
             }
         }
     }
@@ -1530,8 +1586,10 @@
             margin-left: 5%;
             padding: 20px;
         }
+        
 
         .closePop {
+            border: none;
             background: #E95A0C;
             border-radius: 100px;
             width: 40px;
@@ -1547,7 +1605,8 @@
             &:hover {
                 color: #0a58ca;
             }
-            @include mobile{
+
+            @include mobile {
                 margin-right: initial;
             }
         }
@@ -1562,10 +1621,15 @@
             a {
                 color: #003F7A;
                 font-weight: map-get($font-weights, medium);
+                display: inline-block;
             }
         }
     }
 
+}
+
+.popup-open {
+    overflow: hidden;
 }
 
 

@@ -254,6 +254,13 @@
                                                 fieldDescription="Enter label for Contact Button"
                                                 fieldLabel="Enter label for Contact Button"
                                                 name="./contactbtnlabel" />
+
+                                            <thankyoupageRedirectionLink
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                fieldDescription="Enter Redirection Page Link"
+                                                fieldLabel="Enter Redirection Page Link "
+                                                name="./thankyoupageRedirectionLink" />
                                         </items>
                                     </column>
                                 </items>

@@ -11,6 +11,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+        position: relative;
         @include mobile{
             margin-top: 37px;
             margin-bottom: 33px;

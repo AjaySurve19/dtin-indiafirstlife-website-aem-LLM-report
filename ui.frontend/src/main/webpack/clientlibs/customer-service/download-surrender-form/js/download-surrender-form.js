@@ -57,6 +57,7 @@ function verifyOtpPopupEvent() {
           })
           .catch(function (error) {
             showOtpErrorMessage(error);
+            verifyOTP(document.querySelector("[data-key=\"MobileNo\"]").value,"Failure",'verify otp popup','','');
           });
       } else {
         showOtpErrorMessage("Please Enter OTP");

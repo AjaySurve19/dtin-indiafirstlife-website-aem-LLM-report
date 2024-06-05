@@ -43,6 +43,8 @@ function getLeadCreationApi(access_token, autherizedMesg) {
 
     let emailid = document.querySelector('.email-input').value.trim()
 
+    let countcode =document.querySelector('.cout-code .selectedText').textContent.trim()
+
     let incomevalue = document.querySelector('.income-education-container .selectedText').textContent.trim();
     if (incomevalue === "Select") {
         incomevalue = null;
@@ -82,8 +84,8 @@ function getLeadCreationApi(access_token, autherizedMesg) {
         "firstname": firstName,
         "middlename": "",
         "lastname": lastName,
-        "mobileNumber": mobilevalue,
-        "income": incomevalue,
+        "mobileNumber": countcode + mobilevalue,
+        "income": "",
         "gender": genderValue,
         "AnnualSavingsRequiredforCRM": "",
         "applicationno": "",
@@ -111,7 +113,7 @@ function getLeadCreationApi(access_token, autherizedMesg) {
         "utm_content": searchParams.get("utm_content")!=null ? searchParams.get("utm_content") :"",
         "utm_medium": searchParams.get("utm_medium")!=null ? searchParams.get("utm_medium") :"",
         "VisitorID": "",
-        "comments": `${"Education:-"+educationvalue}, ${"Occupation:-"+Occupationvalue}, ${autherizedMesg}`,
+        "comments": `${"Education:-"+educationvalue},${"Income:-"+incomevalue}, ${"Occupation:-"+Occupationvalue}, ${autherizedMesg}`,
     }
    
 

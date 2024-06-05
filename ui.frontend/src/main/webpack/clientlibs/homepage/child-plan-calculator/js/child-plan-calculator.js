@@ -894,6 +894,7 @@ document.addEventListener("DOMContentLoaded", function () {
     teasers.forEach((teaser, index) => {
         teaser.addEventListener("click", function (ele) {
             bannerCardAnalytics(ele);
+            document.body.style.overflow = "hidden";
             // Hide all popups
             popups.forEach((popup) => {
                 popup.style.display = "none";
@@ -920,6 +921,7 @@ function resetclose() {
         closeButtons.forEach((button) => {
             button.addEventListener("click", function () {
                 cookieObj = {};
+                document.body.style.overflow = "";
                 if (localStorage.hasOwnProperty('cookieObj')) {
                     localStorage.removeItem('cookieObj')
                 }
