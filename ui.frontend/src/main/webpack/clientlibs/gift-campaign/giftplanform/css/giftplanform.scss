@@ -396,8 +396,7 @@
                         position: relative;
                         grid-area: form;
                         margin-top: -238px;
-
-                        // background: linear-gradient(148deg, rgba(189, 237, 251, 0.96) -6.72%, rgba(236, 250, 254, 0.99) 10.78%, rgba(0, 184, 240, 0.85) -8.75%, #FFF 60.73%);
+                        background: linear-gradient(137deg, rgba(213, 243, 252, 1) 0%, rgba(255, 255, 255, 1) 60%);
                         @include tab {
                             margin-top: 0px;
                             max-width: unset;
@@ -586,7 +585,7 @@
                                     }
 
                                     .mobileno {
-                                        max-width: 105px;
+                                        max-width: 96px;
                                         width: 100%;
                                         color: #003F7A;
                                         font-family: $gotham-pro;
@@ -859,7 +858,7 @@
                                             &::placeholder {
                                                 color: #B2B2B2;
                                                 font-family: $gotham-pro;
-                                                font-size: rem(16px);
+                                                font-size: rem(14px);
                                                 font-style: normal;
                                                 font-weight: map-get($font-weights, medium);
                                                 line-height: normal;
@@ -1278,7 +1277,7 @@
                                     display: flex;
                                     gap: 6px;
                                     align-items: center;
-                                    width: 95%;
+                                    width: 100%;
 
                                     @include mobile {
                                         margin-top: 27px;
@@ -1338,7 +1337,7 @@
                                         font-style: normal;
                                         font-weight: map-get($font-weights, medium);
                                         line-height: normal;
-                                        max-width: 66px;
+                                        max-width: 70px;
                                         width: 100%;
                                         border-radius: 6.328px;
                                         border: 0.904px solid #858585;
@@ -1367,7 +1366,7 @@
                                         font-style: normal;
                                         font-weight: map-get($font-weights, medium);
                                         line-height: normal;
-                                        max-width: 52px;
+                                        max-width: 58px;
                                         width: 100%;
                                         border-radius: 6.328px;
                                         border: 0.904px solid #858585;

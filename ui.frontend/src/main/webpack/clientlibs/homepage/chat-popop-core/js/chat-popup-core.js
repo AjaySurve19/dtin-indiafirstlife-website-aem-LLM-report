@@ -11,25 +11,21 @@ document.addEventListener("DOMContentLoaded", function () {
             if (href === "#chatpopup") {
               
                 if (chatpopupcontainer != null) {
-                    chatpopupcontainer.style.display = "block";
+                   window.chatbot.open()
                 }
             }
         });
 
-        chatpopupclosecross.addEventListener("click", function () {
-            if (chatpopupcontainer != null) {
-                chatpopupcontainer.style.display = "none";
-            }
-        });
+       
     });
 
-    // Event listener to close the popup when clicking outside of it or on elements not triggering the popup
-    window.addEventListener("click", function(event) {
-        // Check if the click target is outside of the popup container and not a trigger element
-        if (chatpopupcontainer != null) {
-            if (chatpopupcontainer.contains(event.target)) {
-                chatpopupcontainer.style.display = "none";
-            }
-        }
-    });
+//     // Event listener to close the popup when clicking outside of it or on elements not triggering the popup
+//     window.addEventListener("click", function(event) {
+//         // Check if the click target is outside of the popup container and not a trigger element
+//         if (chatpopupcontainer != null) {
+//             if (chatpopupcontainer.contains(event.target)) {
+//                 chatpopupcontainer.style.display = "none";
+//             }
+//         }
+//     });
 });
