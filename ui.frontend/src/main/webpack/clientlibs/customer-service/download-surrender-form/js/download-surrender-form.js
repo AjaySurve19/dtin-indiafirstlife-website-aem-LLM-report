@@ -25,7 +25,7 @@ function sendOtpButtonClickEvent() {
       var formvaldation = isFormValid(form);
 
       if (formvaldation) {
-        sendotpClick(event.target.closest(".surrender-form").querySelector("[data-key=\"policyNumber\"]").value,event.target.closest(".surrender-form").querySelector("[data-key=\"dob\"]").value,event.target.closest(".surrender-form").querySelector("[data-key=\"MobileNo\"]").value,'download surrender form','');
+        sendotpClick("",event.target.closest(".surrender-form").querySelector("[data-key=\"dob\"]").value,event.target.closest(".surrender-form").querySelector("[data-key=\"MobileNo\"]").value,'download surrender form','');
         callTokenizationGetCustomerDetails()
           .then(function (resp) {
             console.log('Tokenization and customer details retrieval successful');
