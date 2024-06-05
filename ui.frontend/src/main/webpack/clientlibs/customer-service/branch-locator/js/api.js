@@ -200,16 +200,17 @@ function communication(access_token, userrequest) {
   })
 }
 
-const blpopupthank = document.querySelector('.cross-img-popup-bl');
+const blpopupthank = document.querySelectorAll('.cross-img-popup-bl');
 const thankYouPopupbl = document.querySelector('.popup-thankyou-bl');
 
 // Hide the popup when clicking the close button
 if (blpopupthank != null) {
-  blpopupthank.addEventListener('click', function () {
-    thankYouPopupbl.style.display = "none";
-    document.body.style.overflow = 'unset';
-
-  });
+  blpopupthank.forEach(function (blpopupthank) {
+    blpopupthank.addEventListener('click', function () {
+      thankYouPopupbl.style.display = "none";
+      document.body.style.overflow = 'unset';
+    });
+  })
 }
 document.querySelector('.branch-locator .bl-sms-popup .bl-sms .mob-close-wrapper').addEventListener('click', function () {
   smspopupop.style.display = "none";
@@ -221,7 +222,7 @@ window.addEventListener('click', function (event) {
   event.preventDefault
   // Check if the click target is neither the popup nor the close button
 
-  if (!event.target.closest('.popup-wrapper-bl') || !event.target.closest('.popup-thankyou-bl')){
+  if (!event.target.closest('.popup-wrapper-bl') || !event.target.closest('.popup-thankyou-bl')) {
     thankYouPopupbl.style.display = "none";
     document.body.style.overflow = 'unset';
   }
