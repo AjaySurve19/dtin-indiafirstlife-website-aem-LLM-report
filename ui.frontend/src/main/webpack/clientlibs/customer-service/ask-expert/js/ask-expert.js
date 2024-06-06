@@ -3,31 +3,31 @@ import { callTokenizationApiLeadCreation } from "../js/api";
 import { selectTimeSlotValidation } from "../../popup/js/popup"
 //select gender 
 document.addEventListener('DOMContentLoaded', function () {
-  genderSelectionEvent();
+ // genderSelectionEvent();
   bookTimePopupEvent();
   branchLocatorBookCallClick();
   airDateInit();
 });
 
-function genderSelectionEvent() {
-  const genderDivs = document.querySelectorAll('.gender div');
-  genderDivs.forEach(div => {
-    div.addEventListener('click', function () {
-      // Remove the 'selected' class from all elements
-      genderDivs.forEach(div => {
-        div.classList.remove('selected');
-      });
+// function genderSelectionEvent() {
+//   const genderDivs = document.querySelectorAll('.gender div');
+//   genderDivs.forEach(div => {
+//     div.addEventListener('click', function () {
+//       // Remove the 'selected' class from all elements
+//       genderDivs.forEach(div => {
+//         div.classList.remove('selected');
+//       });
 
-      // Add the 'selected' class to the clicked element's parent div
-      this.classList.add('selected');
+//       // Add the 'selected' class to the clicked element's parent div
+//       this.classList.add('selected');
 
-      // Retrieve the selected gender
-      const selectedGender = this.textContent.trim().toLowerCase();
-      console.log('Selected gender:', selectedGender);
-      // Add your logic here, like updating a form field or performing other actions
-    });
-  });
-}
+//       // Retrieve the selected gender
+//       const selectedGender = this.textContent.trim().toLowerCase();
+//       console.log('Selected gender:', selectedGender);
+//       // Add your logic here, like updating a form field or performing other actions
+//     });
+//   });
+// }
 
 function bookTimePopupEvent() {
   //popup
@@ -65,13 +65,13 @@ function bookTimePopupEvent() {
         $('#book-now-btn').removeAttr('disabled');
         $('#book-now-btn').css('opacity', '');
        
-        document.querySelectorAll('.gender div').forEach(function(element,index){
-          if (index == 0) {
-            element.classList.add('selected');
-          } else { 
-            element.classList.remove('selected');
-          }
-        });
+        // document.querySelectorAll('.gender div').forEach(function(element,index){
+        //   if (index == 0) {
+        //     element.classList.add('selected');
+        //   } else { 
+        //     element.classList.remove('selected');
+        //   }
+        // });
         resetDatepicker();
         if ($('#caldate-timeSlot').length > 0) {
           $('#caldate-timeSlot').val(formatDate(new Date()));

@@ -46,18 +46,24 @@ function resetFormAndSelectFirstGender() {
         $('#caldate-timeSlot').val(formatDate(new Date()));
       }
 }
-
+document.querySelector(".popup-thankyou").addEventListener('click', function (event) {
+    resetFormAndSelectFirstGender();
+})
 const closeThankYouBtn = document.querySelector('.cross-img-wrapper #close-thank-you');
 closeThankYouBtn.addEventListener('click', resetFormAndSelectFirstGender);
 
-const closePopup = document.querySelector('.popup-wrapper .close-popup-icon');0
-closePopup.addEventListener('click', resetFormAndSelectFirstGender);
+const closePopup = document.querySelectorAll('.popup-wrapper .close-popup-icon');
+closePopup.forEach(function(closePopup){
+    closePopup.addEventListener('click', resetFormAndSelectFirstGender);
+});
 
 const clospopupshadowline = document.querySelector('.mob-img-wrapper #close-thank-you');
 clospopupshadowline.addEventListener('click', resetFormAndSelectFirstGender);
 
-const clospopupssline = document.querySelector('.mobtab-img-wrapper .close-popup-icon');
-clospopupssline.addEventListener('click', resetFormAndSelectFirstGender);
+const clospopupssline = document.querySelectorAll('.mobtab-img-wrapper .close-popup-icon');
+clospopupssline.forEach(function(clospopupssline){
+    clospopupssline.addEventListener('click', resetFormAndSelectFirstGender);
+});
 
 function formatDate(date) {
     var day = date.getDate();

@@ -1,10 +1,10 @@
 import { callTokenizationCreateCaseApi } from "./api";
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { bookCallButtonHeader, getCallBackButtonsHeader } from "../js/analytics";
-import { resetDatepicker,formatDate} from "../../../customer-service/ask-expert/js//ask-expert"
+import { resetDatepicker, formatDate } from "../../../customer-service/ask-expert/js//ask-expert"
 
 document.addEventListener('DOMContentLoaded', function () {
-    genderSelectionEvent();
+    // genderSelectionEvent();
     crossIconFunctionalityEvents();
     togglePopupVisibility();
     timesslotbtnevent();
@@ -14,16 +14,16 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
-function genderSelectionEvent() {
-    const genderDivs = document.querySelectorAll('.gender div');
+function genderSelectionEvent(container) {
+    const genderDivs = container.querySelectorAll('.gender div');
     genderDivs.forEach(div => {
         div.addEventListener('click', function () {
-            // Remove the 'selected' class from all elements
+            // Remove the 'selected' class from all elements within the same container
             genderDivs.forEach(div => {
                 div.classList.remove('selected');
             });
 
-            // Add the 'selected' class to the clicked element's parent div
+            // Add the 'selected' class to the clicked element
             this.classList.add('selected');
 
             // Retrieve the selected gender
@@ -33,6 +33,13 @@ function genderSelectionEvent() {
         });
     });
 }
+
+// Usage example:
+// Assuming you have multiple containers with class 'gender-container' containing gender options
+document.querySelectorAll('.gender-opt').forEach(container => {
+    genderSelectionEvent(container);
+});
+
 
 
 // cross functionality
@@ -79,6 +86,7 @@ function togglePopupVisibility() {
         if (closeButton) {
             closeButton.addEventListener('click', function () {
                 togglePopup();
+
             });
         }
 
@@ -100,6 +108,14 @@ function togglePopupVisibility() {
     function togglePopup() {
         popupBackground.style.display = popupBackground.style.display === 'none' ? 'block' : 'none';
         document.querySelector('body').style.overflow = document.querySelector('body').style.overflow === 'hidden' ? 'auto' : 'hidden';
+        const firstGenderOption = document.querySelector('#myForm .gender-opt .gender div:first-child');
+        const selectedGenderOption = document.querySelector('#myForm .gender-opt .selected');
+        if (!selectedGenderOption || selectedGenderOption !== firstGenderOption) {
+            if (selectedGenderOption) {
+                selectedGenderOption.classList.remove('selected');
+            }
+            firstGenderOption.classList.add('selected');
+        }
     }
 }
 
@@ -108,12 +124,12 @@ function timesslotbtnevent() {
     const timeslotBtn = document.querySelector('.timeslot-btn');
     const askExpertPopup = document.querySelector('.askexpert-open');
     const askExpertFormbg = document.querySelector('.askexpert-formbg');
-   
+
     if (timeslotBtn) {
         timeslotBtn.addEventListener('click', function (e) {
             if ($('#caldate-timeSlot').length > 0) {
                 $('#caldate-timeSlot').val(formatDate(new Date()));
-              }
+            }
             e.preventDefault()
             // Check if askExpertPopup is initially hidden
             var form = $(event.target).closest('.askexpert-formsection');
@@ -156,7 +172,7 @@ function bookSlotButtonClickEvent() {
                 var lastName = nameParts.slice(1).join(' '); // Join the remaining parts as last name
                 var mobilevalue = document.querySelector("#mobileinput").value;
                 var gendervalue = document.querySelector('.gender-opt .gender .selected p').textContent;
-                bookCallButtonHeader(e.currentTarget.innerText.trim(),mobilevalue,gendervalue);
+                bookCallButtonHeader(e.currentTarget.innerText.trim(), mobilevalue, gendervalue);
                 console.log(namevalue, mobilevalue, gendervalue)
 
                 let clientData = {
@@ -208,7 +224,7 @@ function bookNowButtonClickEvent() {
                 }
 
                 let identifer = 'timeSlot';
-                getCallBackButtonsHeader(askdatevalue,timeSlotTime);
+                getCallBackButtonsHeader(askdatevalue, timeSlotTime);
                 callTokenizationCreateCaseApi(clientData, identifer);
             }
         });
@@ -254,64 +270,64 @@ function resetGenderHeader() {
     resetDatepicker();
     if ($('#caldate-timeSlot').length > 0) {
         $('#caldate-timeSlot').val(formatDate(new Date()));
-      }
+    }
 }
- // Function to update time slots based on date input
- function updateTimeSlots(inputValue) {
+// Function to update time slots based on date input
+function updateTimeSlots(inputValue) {
     if (inputValue != "") {
-      let dateParts = inputValue.split('/');
-      let formattedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
-      var currenttimestamp = new Date();
-      currenttimestamp.setHours(0, 0, 0, 0);
-      $('.book-slot input').each(function () {
-        let bookTime = $(this).attr('placeholder');
-        if (formattedDate <= currenttimestamp) {
-          if (addClassToTimeSlots(bookTime, formattedDate.toDateString())) {
-            // console.log(`${bookTime} has expired.`);
-            $(this).addClass('expired-time');
-            $(this).removeClass('select');
-            $(this).prop('disabled', true);
-            if (formattedDate < currenttimestamp) {
-              $('.datecal-wrapper .error-txt').html('select proper date');
-              if ($('.askexpert-open .datecal-wrapper .error-txt').text() != '') {
-                $('.askexpert-open .datecal-wrapper input').addClass("error-active")
-              }
+        let dateParts = inputValue.split('/');
+        let formattedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
+        var currenttimestamp = new Date();
+        currenttimestamp.setHours(0, 0, 0, 0);
+        $('.book-slot input').each(function () {
+            let bookTime = $(this).attr('placeholder');
+            if (formattedDate <= currenttimestamp) {
+                if (addClassToTimeSlots(bookTime, formattedDate.toDateString())) {
+                    // console.log(`${bookTime} has expired.`);
+                    $(this).addClass('expired-time');
+                    $(this).removeClass('select');
+                    $(this).prop('disabled', true);
+                    if (formattedDate < currenttimestamp) {
+                        $('.datecal-wrapper .error-txt').html('select proper date');
+                        if ($('.askexpert-open .datecal-wrapper .error-txt').text() != '') {
+                            $('.askexpert-open .datecal-wrapper input').addClass("error-active")
+                        }
+                    }
+                } else {
+                    // console.log(`${bookTime} is within the current hour.`);
+                    $(this).removeClass('expired-time');
+                    $(this).prop('disabled', false);
+                    // jQuery code to set inner HTML of error-txt class
+
+
+                }
+            } else {
+                $('.book-slot input').removeClass('expired-time');
+                $('.book-slot input').prop('disabled', false);
+                $('.datecal-wrapper .error-txt').html('');
+                $('.askexpert-open .datecal-wrapper input').removeClass("error-active");
             }
-          } else {
-            // console.log(`${bookTime} is within the current hour.`);
-            $(this).removeClass('expired-time');
-            $(this).prop('disabled', false);
-            // jQuery code to set inner HTML of error-txt class
-  
-  
-          }
-        } else {
-          $('.book-slot input').removeClass('expired-time');
-          $('.book-slot input').prop('disabled', false);
-          $('.datecal-wrapper .error-txt').html('');
-          $('.askexpert-open .datecal-wrapper input').removeClass("error-active");
-        }
-      })
-      let selectone = false;
-      $('.book-slot input').each(function () {
-        if (selectone == false) {
-          if (!$(this).hasClass('expired-time')) {
-            $(this).addClass('select');
-            selectone = true;
-          }
-        }
-      })
+        })
+        let selectone = false;
+        $('.book-slot input').each(function () {
+            if (selectone == false) {
+                if (!$(this).hasClass('expired-time')) {
+                    $(this).addClass('select');
+                    selectone = true;
+                }
+            }
+        })
     }
     else {
-      $('.book-slot input').addClass('expired-time');
-      $('.book-slot input').prop('disabled', true);
-      if($('.datecal-wrapper .error-txt').text()!=''){
-        $('.datecal-wrapper input').addClass("error-active")
-      }
-      $('#book-now-btn').removeAttr('disabled');
-      $('#book-now-btn').css('opacity', '');
+        $('.book-slot input').addClass('expired-time');
+        $('.book-slot input').prop('disabled', true);
+        if ($('.datecal-wrapper .error-txt').text() != '') {
+            $('.datecal-wrapper input').addClass("error-active")
+        }
+        $('#book-now-btn').removeAttr('disabled');
+        $('#book-now-btn').css('opacity', '');
     }
-  }
+}
 // Attach event listener to closeThankYouBtn elements   
 const closeThankYouBtns = document.querySelectorAll('.askexpert-form .askexpert-formbg .askexpert-form .desk-close-btn');
 closeThankYouBtns.forEach(button => {
