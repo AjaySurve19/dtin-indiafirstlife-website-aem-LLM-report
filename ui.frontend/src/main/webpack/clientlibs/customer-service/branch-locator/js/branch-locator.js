@@ -238,21 +238,25 @@ export function initializeSMSPopup() {
     smsicon.addEventListener('click', function () {
       smspopupop.style.display = "block";
       smspopupop.style.display = "flex";
+      document.body.style.overflow = "hidden";
     });
   });
 
   var crossiconclosepopup = document.querySelector('.branch-locator .bl-sms-popup .bl-sms .desktop-close-wrapper .smsdesk-close-btn');
   crossiconclosepopup.addEventListener('click', function () {
     smspopupop.style.display = "none";
+    document.body.style.overflow = "unset";
     smsresetForm();
   });
   document.querySelector('.branch-locator .bl-sms-popup .bl-sms .mob-close-wrapper').addEventListener('click', function () {
     smspopupop.style.display = "none";
+    document.body.style.overflow = "unset";
     smsresetForm();
   });
   window.addEventListener('click', function (event) {
     if (event.target === smspopupop) {
       smspopupop.style.display = "none";
+      document.body.style.overflow = "unset";
       smsresetForm();
     }
   });
