@@ -500,10 +500,10 @@
                     <sly data-sly-test="${hoverNavItems.name =='hoverNavItems'}">
                       <div data-sly-repeat.hoverNavItem="${hoverNavItems.children}"
                         class="nav-list${hoverNavItemList.count > 4 ? ' wrap-list' : ''}">
-                        <h3 class="${hoverNavItem.hoverNavtitleItemsTag ? 'show-new':''}"><a
+                        <p data-sly-element="${hoverNavItem.titletype}" class="${hoverNavItem.hoverNavtitleItemsTag ? 'show-new':''}"><a
                             href="${hoverNavItem.hoverNavItemsTitleLink}"
                             target="${hoverNavItem.titleItemsLinkTarget ? '_blank':''}">${hoverNavItem.hoverNavItemsTitle}</a>
-                        </h3>
+                        </p>
                         <sly data-sly-list.hoverNavContentItems="${hoverNavItem.children}">
                           <sly data-sly-test="${hoverNavContentItems.name =='hoverNavContent'}">
                             <ul data-sly-list.hoverNavContent="${hoverNavContentItems.children}">
