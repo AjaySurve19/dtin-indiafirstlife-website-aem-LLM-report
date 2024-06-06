@@ -43,7 +43,6 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/select"
                                                 fieldDescription="The heading HTML element used for the teaser's Pretitle type."
                                                 fieldLabel="Heading Element"
-                                                name="./pretitleType"
                                                 ordered="{Boolean}true"
                                                 wrapperClass="foundation-toggleable">
                                                 <datasource
