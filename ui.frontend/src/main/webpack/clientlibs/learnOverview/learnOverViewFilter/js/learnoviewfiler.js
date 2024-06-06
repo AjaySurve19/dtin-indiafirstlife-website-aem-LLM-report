@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function smoothScrollTabsContainer(targetScrollPosition) {
         const currentScrollPosition = tabsContainer.scrollLeft;
         const step = 10; // Adjust the step size based on desired smoothness
-        const duration = 500; // Adjust the duration of the scroll animation
+        const duration = 400; // Adjust the duration of the scroll animation
         const totalSteps = duration / step;
         const distance = targetScrollPosition - currentScrollPosition;
         let stepCount = 0;
