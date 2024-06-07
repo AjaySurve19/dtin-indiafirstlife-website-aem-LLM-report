@@ -396,7 +396,7 @@
                         position: relative;
                         grid-area: form;
                         margin-top: -238px;
-                        background: linear-gradient(137deg, rgba(213, 243, 252, 1) 0%, rgba(255, 255, 255, 1) 60%);
+                        background: linear-gradient(148deg, rgba(213, 243, 252, 1) 0%, rgba(255, 255, 255, 1) 60%);
                         @include tab {
                             margin-top: 0px;
                             max-width: unset;
@@ -409,6 +409,7 @@
                             padding: 34px 27px;
                             border-radius: 31px;
                             margin-top: 0px;
+
                         }
 
                         .investin-title {
@@ -784,6 +785,9 @@
 
                                     @include tab {
                                         width: 100%;
+                                    }
+                                    @include mobile{
+                                        gap: 23px;
                                     }
 
                                     .date-label {
