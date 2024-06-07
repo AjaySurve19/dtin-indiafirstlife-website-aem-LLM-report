@@ -152,6 +152,53 @@
                 }
             }
 
+
+
+        }
+
+        .custom-image-with-picture.image.image-object-contain {
+            .cmp-image {
+                .cmp-image__picture {
+                    img {
+                        object-fit: contain;
+                        border-radius: 16px;
+
+                        @include mobile {
+                            object-fit: unset;
+                        }
+                    }
+                }
+            }
+        }
+
+        .custom-image-with-picture.image.image-object-cover {
+            .cmp-image {
+                .cmp-image__picture {
+                    img {
+                        object-fit: cover;
+                        border-radius: 16px;
+
+                        @include mobile {
+                            object-fit: unset;
+                        }
+                    }
+                }
+            }
+        }
+
+        .custom-image-with-picture.image.image-object-unset {
+            .cmp-image {
+                .cmp-image__picture {
+                    img {
+                        object-fit: unset;
+                        border-radius: 16px;
+
+                        @include mobile {
+                            object-fit: unset;
+                        }
+                    }
+                }
+            }
         }
 
         .treasure-description-section {
@@ -479,6 +526,7 @@
 
         &.active {
             display: none;
+
             @include mobile {
                 display: block;
                 display: flex;
