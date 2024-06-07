@@ -64,6 +64,13 @@
                                                 fieldDescription="Enter Maxlength for Mobile"
                                                 fieldLabel="Enter Maxlength for Mobile"
                                                 name="./mobilemaxlength" />
+
+                                                <mobileminlength
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldDescription="Enter Minlength for Mobile"
+                                                fieldLabel="Enter Minlength for Mobile"
+                                                name="./mobileminlength" />
                                             <countrycodedrop
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="select concern category Multifield"

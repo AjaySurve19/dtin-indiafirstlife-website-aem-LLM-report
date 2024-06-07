@@ -84,7 +84,10 @@ export var validationobj = {
     onlynumeric: onlynumeric,
     /* otpValidation: otpValidation */
     dobValidation: dobValidation,
+    onlynumericMobile:onlynumericValidation,
 };
+
+
 
 // name validation
 
@@ -600,6 +603,36 @@ function numericValidation(event) {
         fvc.classList.remove("valid");
     }
 }
+function onlynumericValidation(event) {
+
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+  
+    // Remove non-numeric characters from the input value 
+    var numericValue = currentValue.replaceAll(/[^0-9]/g, '').replaceAll(/(\..*?)\..*/g, '$1');
+    event.currentTarget.value = numericValue;
+    if (currentValue !== "" && currentValue != undefined) {
+        if (currentValue.length < 3 ) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter valid mobile number");
+            fvc.querySelector("input").classList.add("error-active");
+            fvc.classList.remove("valid");
+        } else {
+            $(currentElement).find(".error-txt").text("");
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.querySelector("input").classList.remove("error-active");
+            fvc.classList.add("valid");
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Mobile number cannot be blank");
+        fvc.querySelector("input").classList.add("error-active");
+        fvc.classList.remove("valid");
+    }
+  }
 
 function coialphanumberic(event) {
     var _obj = returnValidationElements(event);
