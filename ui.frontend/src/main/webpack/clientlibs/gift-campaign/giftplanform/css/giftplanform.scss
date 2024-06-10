@@ -396,7 +396,7 @@
                         position: relative;
                         grid-area: form;
                         margin-top: -238px;
-                        background: linear-gradient(137deg, rgba(213, 243, 252, 1) 0%, rgba(255, 255, 255, 1) 60%);
+                        background: linear-gradient(148deg, rgba(213, 243, 252, 1) 0%, rgba(255, 255, 255, 1) 60%);
                         @include tab {
                             margin-top: 0px;
                             max-width: unset;
@@ -409,6 +409,7 @@
                             padding: 34px 27px;
                             border-radius: 31px;
                             margin-top: 0px;
+
                         }
 
                         .investin-title {
@@ -642,6 +643,8 @@
                                                 height: 16px;
                                                 width: 16px;
                                                 transform: rotate(0deg);
+                                                position: relative;
+                                                right: 6px;
                                             }
 
 
@@ -653,7 +656,7 @@
                                                     text-align: left;
                                                     color: var(--IFL-Blue, #B2B2B2);
                                                     font-family: $gotham-pro;
-                                                    font-size: rem(16px);
+                                                    font-size: rem(12px);
                                                     font-style: normal;
                                                     font-weight: map-get($font-weights, medium);
                                                     line-height: normal;
@@ -742,6 +745,7 @@
                                                 font-weight: map-get($font-weights, medium);
                                                 line-height: normal;
                                                 height: 100%;
+                                                padding-right: 34px;
 
                                                 @include tab {
                                                     max-width: unset;
@@ -784,6 +788,9 @@
 
                                     @include tab {
                                         width: 100%;
+                                    }
+                                    @include mobile{
+                                        gap: 23px;
                                     }
 
                                     .date-label {

@@ -25,9 +25,11 @@
     <meta data-sly-test="${page.robotsTags}" name="robots" content="${page.robotsTags @ join=', '}">
     <meta property="og:title" content=">${page.title}" />
     <meta property="og:site_name " content="IndiaFirst Life" />
-    <meta property="og:type" content="website" />
+    <sly data-sly-test="${!pageProperties.ogtype}"><meta property="og:type" content="website" /></sly>
+    <sly data-sly-test="${pageProperties.ogtype}"><meta property="og:type" content="${pageProperties.ogtype}" /></sly>
     <meta property="og:description" content="${page.description || properties['jcr:description']}" />
-    <meta property="og:image" content="/content/dam/ifliwebsite/header/Logo.png" />
+    <sly data-sly-test="${!pageProperties.ogimageurl}"><meta property="og:image" content="/content/dam/ifliwebsite/header/Logo.png" /></sly>
+    <sly data-sly-test="${pageProperties.ogimageurl}"><meta property="og:image" content="${pageProperties.ogimageurl}" /></sly>
     <meta property="og:url" content="${currentPage.path}" />
     <sly data-sly-test="${pwa.enabled}">
         <link rel="manifest" href="${pwa.manifestPath}" crossorigin="use-credentials"/>

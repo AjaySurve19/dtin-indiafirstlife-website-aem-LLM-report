@@ -7,7 +7,6 @@
   position: sticky;
   top: 111px;
   z-index: 14;
-
 }
 
 .learn-over-view-filter-cont.box-container.pd-16-32 {
@@ -28,7 +27,7 @@
   gap: 16px;
   position: relative;
   overflow: scroll;
-  &::-webkit-scrollbar{
+  &::-webkit-scrollbar {
     display: none;
   }
   @include tab {
@@ -111,9 +110,24 @@
     align-items: center;
   }
 }
+.nav-left-arrow{
+  margin-right: 10px;
+  @include mobile{
+    margin-right: 5px
+  }
+}
+.nav-right-arrow {
+  margin-left: 10px;
+  @include mobile{
+    margin-left: 5px;
+  }
+}
+.nav-left-arrow,
+.nav-right-arrow {
+  cursor: pointer;
+}
 
 @media screen and (-webkit-min-device-pixel-ratio: 0) {
-
   /* Safari and Chrome */
   .learno-filter-main-container {
     display: -webkit-box;
@@ -136,47 +150,56 @@
   &.learnbannerfilter {
     // padding-right: 0px;
     padding: 0;
+    display: flex;
+    // background: #edf4fd;
+    @include mobile{
+      background: #edf4fd;
+    }
   }
 }
 
 .tabs-with-redirection {
-  .learno-filter-main-container{
+  .learno-filter-main-container {
     display: flex;
-    @include mobile{
+    @include mobile {
       padding: 0;
     }
-    .learno-tabs{
-      &.active{
-        a{
+    .learno-tabs {
+      &.active {
+        a {
           display: block;
-    padding: 4px 0px 2px 0px;
-    border-bottom: 2px solid #19417A;
-    background: none;
-    border-radius: 0;
-    color: #19417A;
-    font-family:$gotham-pro;
-    font-size: rem(16px);
-    font-weight: 500;
-    line-height: 18.56px;
-    border-radius: 0;
-    &:before{
-      content: "";
-    }
-
+          padding: 4px 0px 2px 0px;
+          border-bottom: 2px solid #19417a;
+          background: none;
+          border-radius: 0;
+          color: #19417a;
+          font-family: $gotham-pro;
+          font-size: rem(16px);
+          font-weight: 500;
+          line-height: 18.56px;
+          border-radius: 0;
+          &:before {
+            content: "";
+          }
         }
       }
-      a{
+      a {
         display: block;
         padding: 4px 0px 2px 0px;
         background: none;
         border-radius: 0;
-        color: #3B3939;
+        color: #3b3939;
         font-family: "Gotham Pro", sans-serif;
         font-size: 1rem;
         font-weight: 400;
         line-height: 18.56px;
-  
       }
     }
   }
+}
+
+.disabled{
+  // display: none;
+  opacity: 0.5;
+  pointer-events: none;
 }

@@ -1,10 +1,23 @@
-<sly data-sly-use.model="${'com.ifli.website.core.models.LearnBannerFilterModel'}">
-        <ul class="learno-filter-main-container main-tab">
-            <sly data-sly-list.tabs="${model.getLearnTabs.learnTabList}">
-                <li class="learno-tabs ${tabs.checkbox?'active':''}">
-                    <a data-sly-attribute.href="${tabs.tab_btn_link @ extension='html'}" class="${tabs.checkbox?'active':''}">${tabs.tab}</a>
-                    <input type="hidden" class="tagTag" value="${tabs.tabTag}">
-                </li>
-            </sly>
-        </ul>
+<sly
+  data-sly-use.model="${'com.ifli.website.core.models.LearnBannerFilterModel'}"
+>
+  <img data-sly-test="${properties.imgLeftArr}" class="nav-left-arrow" src="${properties.imgLeftArr}" alt="left-arrow" />
+  <ul class="learno-filter-main-container main-tab">
+    <sly data-sly-list.tabs="${model.getLearnTabs.learnTabList}">
+      <li class="learno-tabs ${tabs.checkbox?'active':''}">
+        <a
+          data-sly-attribute.href="${tabs.tab_btn_link @ extension='html'}"
+          class="${tabs.checkbox?'active':''}"
+          >${tabs.tab}</a
+        >
+        <input type="hidden" class="tagTag" value="${tabs.tabTag}" />
+      </li>
+    </sly>
+  </ul>
+  <img
+    data-sly-test="${properties.imgRightArr}"
+    class="nav-right-arrow"
+    src="${properties.imgRightArr}"
+    alt="right-arrow"
+  />
 </sly>
