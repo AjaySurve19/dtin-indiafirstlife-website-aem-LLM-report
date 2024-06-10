@@ -228,20 +228,9 @@ function callLeadCreationApi(lead_access_token) {
     let apiUrl = apiConfig.leadCreation;
     let apiError = document.querySelector('.otp-validation .api-error');
     callPostAPI(apiUrl, requestJson).then(function (resp) {
-        if(  document.querySelector('.iflloader-section')!="")
-        {
-            document.querySelector('.iflloader-section').style.display="none";
-
-        }
+      
         if (resp.statusCode == 200 && resp.responseJson.IsSuccess == true) {
-            toDownloadPdf();
-            openThankyouPopup();
-            /* Close Book time Popup */
-            /* if(bookCallData){
-                closeBookTimePopup();
-            } */
-            /* clear inputs Book a time Popup */
-            /* clearBookTimePopupValues();  */
+            websitetoken();
             if(apiError.style.display == 'block'){
                 apiError.style.display = 'none';
             }
@@ -256,4 +245,107 @@ function callLeadCreationApi(lead_access_token) {
     }).catch(function (err) {
         console.error(err);
     });
+}
+
+/**After  OTP verify*/
+export function websitetoken() {
+    let apiUrl = apiConfig.tokenbasedapi;
+    var data = new FormData();
+    data.append("siteidentifier", "WebsiteToken");
+    var xhr = new XMLHttpRequest();
+
+    xhr.addEventListener("readystatechange", function () {
+        if (this.readyState === 4) {
+            var access_token = JSON.parse(this.responseText).access_token;
+            downloadsurrender_pdf(access_token)
+        }
+    });
+
+    xhr.open("POST", apiUrl);
+    xhr.send(data);
+}
+
+export function downloadsurrender_pdf(access_token) { 
+
+    var requestobj = {};
+    let policycode = JSON.parse(localStorage.getItem("customerPolicyData"));
+    let apiUrl;
+    if (policycode.getPolicySummaryResponse[0].productCode == 'T21') {
+        requestobj = {
+            "date": "",
+            "surrenderApplicationNo": "",
+            "policyNo": policycode.getPolicySummaryResponse[0].policyNumber,
+            "nationality": "",
+            "policyHolderName": policycode.clientDetailsResponse[0].firstName+" "+policycode.clientDetailsResponse[0].lastName,
+            "address":policycode.clientDetailsResponse[0].addressLine1+" "+policycode.clientDetailsResponse[0].addressLine2+" "+policycode.clientDetailsResponse[0].addressLine3+" "+policycode.clientDetailsResponse[0].state+" "+policycode.clientDetailsResponse[0].city,
+            "mobileNo":policycode.clientDetailsResponse[0].mobileNumber,
+            "residenceNo/officeNo": "",
+            "emailId": policycode.clientDetailsResponse[0].emailID,
+            "benefitPayoutOption": "",
+            "annuityOption": "",
+            "annuityFrequency": "",
+            "nomineeName": "",
+            "relationShip": "",
+            "dob": "",
+            "nomineeAddress": "",
+            "accountHolderName": "",
+            "ifscCode": "",
+            "accountNo": "",
+            "micrCode": "",
+            "bankName": "",
+            "branchName": "",
+            "place": "",
+            "vernacularLanguageName": "",
+            "nameOfDeclarant": "",
+            "signature": "",
+            "relationWithPolicyHolder": "",
+            "addressOfDeclarant": "",
+            "contactNo":""
+        }
+        apiUrl = apiConfig.grp_pdf;
+    } else { 
+        requestobj = {
+            "date":"",
+            "surrenderApplicationNo":"",
+            "policyNo":policycode.getPolicySummaryResponse[0].policyNumber,
+            "nationality":"",
+            "policyHolderName": policycode.clientDetailsResponse[0].firstName+" "+policycode.clientDetailsResponse[0].lastName,
+            "address":policycode.clientDetailsResponse[0].addressLine1+" "+policycode.clientDetailsResponse[0].addressLine2+" "+policycode.clientDetailsResponse[0].addressLine3+" "+policycode.clientDetailsResponse[0].state+" "+policycode.clientDetailsResponse[0].city,
+            "mobileNo":policycode.clientDetailsResponse[0].mobileNumber,
+            "residentNo":"",
+            "officeNo":"",
+            "customizedOption":"",
+            "accountHolderName": policycode.clientDetailsResponse[0].firstName+" "+policycode.clientDetailsResponse[0].lastName,
+            "ifscCode":"",
+            "accountNo":"",
+            "micrCode":"",
+            "bankName":"",
+            "branchName":"",
+            "vernacularLanguageName":"",
+            "nameOfDeclarant":"",
+            "signature":"",
+            "relationWithPolicyHolder":"",
+            "addressOfDeclarant":"",
+            "contactNo":""
+        }
+        apiUrl = apiConfig.nongrp_pdf;
+    }
+    var requestJson = {
+        "requestJson": { "data": aes.encrypt(secretKey, JSON.stringify(requestobj)) },
+        "headerJson": {
+            "Authorization": "Bearer " + access_token
+        }
+    }
+   
+    callPostAPI(apiUrl, requestJson).then(function (resp) {
+        if(document.querySelector('.iflloader-section')!="")
+        {
+            document.querySelector('.iflloader-section').style.display="none";
+        }
+        var response = JSON.parse(aes.decrypt(secretKey, resp.responseJson.response));
+        response = JSON.parse(response.Message);
+        console.log(response)
+        openThankyouPopup();
+
+    })
 }

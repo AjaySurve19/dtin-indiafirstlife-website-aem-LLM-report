@@ -49,7 +49,7 @@ function changeDobFormate(dob) {
 
 export function toGenerateOtpRequest(){
     var generateOtpRequest = {};
-    var MobileNo = document.querySelector('.surrender-form [data-key=MobileNo]').value;
+    var MobileNo =document.querySelector('.surrender-form [data-key=MobileNo]')!=null ? document.querySelector('.surrender-form [data-key=MobileNo]').value : JSON.parse(localStorage.getItem("customerPolicyData")).clientDetailsResponse[0].mobileNumber;
     generateOtpRequest = {
         "ESBOTP":{
             "generateOTP":{
@@ -67,7 +67,7 @@ export function toGenerateOtpRequest(){
 
 export function toGenerateValidateOtpRequest() {
     let otpValue = '';
-    var MobileNo = document.querySelector('.surrender-form [data-key=MobileNo]').value;
+    var MobileNo =document.querySelector('.surrender-form [data-key=MobileNo]')!=null ? document.querySelector('.surrender-form [data-key=MobileNo]').value : JSON.parse(localStorage.getItem("customerPolicyData")).clientDetailsResponse[0].mobileNumber;
     document.querySelectorAll('.otp-input-wrapper input').forEach(function (eachDigitInput) {
         otpValue += eachDigitInput.value;
     });
@@ -148,28 +148,28 @@ function changeDobFormateForLeadRequest(dob){
     return formattedDate;
 }
 
-export function toDownloadPdf() {
-    let policycode = JSON.parse(localStorage.getItem('customerPolicyData'));
+// export function toDownloadPdf() {
+//     let policycode = JSON.parse(localStorage.getItem('customerPolicyData'));
 
-    if (policycode.getPolicySummaryResponse[0].productCode == 'T21') {
-        const pdfUrl = document.querySelector('#download-surrender-pdf');
-        if (pdfUrl) {
-            const link = document.createElement('a');
-            link.href = pdfUrl.value;
-            link.setAttribute('download', 'download_surrender_form_GRP.pdf');
-            pdfUrl.appendChild(link);
-            link.click();
-            pdfUrl.removeChild(link);
-        }
-    } else { 
-        const pdfUrl = document.querySelector('#download-surrender-pdf-common');
-        if (pdfUrl) {
-            const link = document.createElement('a');
-            link.href = pdfUrl.value;
-            link.setAttribute('download', 'download_surrender_form.pdf');
-            pdfUrl.appendChild(link);
-            link.click();
-            pdfUrl.removeChild(link);
-        }
-    }
-}
+//     if (policycode.getPolicySummaryResponse[0].productCode == 'T21') {
+//         const pdfUrl = document.querySelector('#download-surrender-pdf');
+//         if (pdfUrl) {
+//             const link = document.createElement('a');
+//             link.href = pdfUrl.value;
+//             link.setAttribute('download', 'download_surrender_form_GRP.pdf');
+//             pdfUrl.appendChild(link);
+//             link.click();
+//             pdfUrl.removeChild(link);
+//         }
+//     } else { 
+//         const pdfUrl = document.querySelector('#download-surrender-pdf-common');
+//         if (pdfUrl) {
+//             const link = document.createElement('a');
+//             link.href = pdfUrl.value;
+//             link.setAttribute('download', 'download_surrender_form.pdf');
+//             pdfUrl.appendChild(link);
+//             link.click();
+//             pdfUrl.removeChild(link);
+//         }
+//     }
+// }

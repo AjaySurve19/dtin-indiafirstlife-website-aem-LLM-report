@@ -25,7 +25,9 @@ function sendOtpButtonClickEvent() {
       var formvaldation = isFormValid(form);
 
       if (formvaldation) {
-        sendotpClick(event.target.closest(".surrender-form").querySelector("[data-key=\"policyNumber\"]").value,event.target.closest(".surrender-form").querySelector("[data-key=\"dob\"]").value,event.target.closest(".surrender-form").querySelector("[data-key=\"MobileNo\"]").value,'download surrender form','');
+        sendotpClick(event.target.closest(".surrender-form").querySelector("[data-key=\"policyNumber\"]").value, event.target.closest(".surrender-form").querySelector("[data-key=\"dob\"]").value,
+        event.target.closest(".surrender-form").querySelector("[data-key=\"MobileNo\"]")!=null?event.target.closest(".surrender-form").querySelector("[data-key=\"MobileNo\"]").value:"",
+          'download surrender form', '');
         callTokenizationGetCustomerDetails()
           .then(function (resp) {
             console.log('Tokenization and customer details retrieval successful');
@@ -52,12 +54,12 @@ function verifyOtpPopupEvent() {
       if (formvaldation) {
         callValidateOtpApi()
           .then(function (resp) {
-            verifyOTP(document.querySelector("[data-key=\"MobileNo\"]").value,"Success",'verify otp popup','','');
+            verifyOTP(document.querySelector("[data-key=\"MobileNo\"]")==null ? JSON.parse(localStorage.getItem("customerPolicyData")).clientDetailsResponse[0].mobileNumber : document.querySelector("[data-key=\"MobileNo\"]").value,"Success",'verify otp popup','','');
             callTokenizationApiLeadCreation();
           })
           .catch(function (error) {
             showOtpErrorMessage(error);
-            verifyOTP(document.querySelector("[data-key=\"MobileNo\"]").value,"Failure",'verify otp popup','','');
+            verifyOTP(document.querySelector("[data-key=\"MobileNo\"]")==null ? JSON.parse(localStorage.getItem("customerPolicyData")).clientDetailsResponse[0].mobileNumber : document.querySelector("[data-key=\"MobileNo\"]").value,"Failure",'verify otp popup','','');
           });
       } else {
         showOtpErrorMessage("Please Enter OTP");
