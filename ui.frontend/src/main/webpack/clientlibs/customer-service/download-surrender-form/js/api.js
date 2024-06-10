@@ -16,6 +16,9 @@ export function callTokenizationGetCustomerDetails() {
         xhr.addEventListener("readystatechange", function () {
             if (this.readyState === 4) {
                 if (this.status >= 200 && this.status < 300) {
+                    if (document.querySelector('.iflloader-section') !== null) {
+                        document.querySelector('.iflloader-section').style.display = "block";
+                    }
                     var access_token = JSON.parse(this.responseText).access_token;
                     resolve(access_token); // Resolve the promise with access_token
                 } else {
@@ -57,16 +60,16 @@ function callGetCustomerDetailsApi(access_token) {
 
         callPostAPI(apiUrl, requestJson)
             .then(function (resp) {
-                if (document.querySelector('.iflloader-section') !== null) {
-                    document.querySelector('.iflloader-section').style.display = "none";
-                }
-
+        
                 if (resp.statusCode == 200) {
                     var resp =JSON.parse(dataAes.decrypt(resp.responseJson.data));
                     if (resp.success == 'true') {
                         if (!resp.getPolicySummaryResponse) {
                             apiError.textContent = resp.message;
                             apiError.style.display = 'block';
+                            if (document.querySelector('.iflloader-section') !== null) {
+                                document.querySelector('.iflloader-section').style.display = "none";
+                            }
                         } else {
                             // Call OTP token API here
                             apiError.style.display = 'none';
@@ -108,6 +111,9 @@ export function callOtpTokenApi() {
                     callGenerateOtpApi(otp_access_token)
                         .then(function (resp) {
                             toUpdateOtpPopup();
+                            if (document.querySelector('.iflloader-section') !== null) {
+                                document.querySelector('.iflloader-section').style.display = "none";
+                            }
                             openOtpPopup();
                             resolve(resp); // Resolve the promise here
                         })
@@ -338,14 +344,17 @@ export function downloadsurrender_pdf(access_token) {
     }
    
     callPostAPI(apiUrl, requestJson).then(function (resp) {
-        if(document.querySelector('.iflloader-section')!="")
-        {
-            document.querySelector('.iflloader-section').style.display="none";
+        var response = JSON.parse(aes.decrypt(secretKey,resp.responseJson.response));
+        if (resp.responseJson.header.statusCode == 200) {
+           
+            toDownloadPdf(response);
+            if (document.querySelector('.iflloader-section') !== null) {
+                document.querySelector('.iflloader-section').style.display = "none";
+              }
+            openThankyouPopup();
+        } else {
+            document.querySelector(".surrender-form-wrapper .surrender-form-api-error").innerHTML = response.errorMessage;
         }
-        var response = JSON.parse(aes.decrypt(secretKey, resp.responseJson.response));
-        response = JSON.parse(response.Message);
-        console.log(response)
-        openThankyouPopup();
 
     })
 }

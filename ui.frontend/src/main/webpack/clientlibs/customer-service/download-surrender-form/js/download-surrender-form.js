@@ -52,6 +52,9 @@ function verifyOtpPopupEvent() {
       var formvaldation = isOtpFormValid(form);
 
       if (formvaldation) {
+        if (document.querySelector('.iflloader-section') !== null) {
+          document.querySelector('.iflloader-section').style.display = "block";
+        }
         callValidateOtpApi()
           .then(function (resp) {
             verifyOTP(document.querySelector("[data-key=\"MobileNo\"]")==null ? JSON.parse(localStorage.getItem("customerPolicyData")).clientDetailsResponse[0].mobileNumber : document.querySelector("[data-key=\"MobileNo\"]").value,"Success",'verify otp popup','','');
