@@ -39,7 +39,7 @@
                     <span class="error-txt"></span>
                 </div>
             </div>
-            <div class="main-form-wrapper">
+            <div class="main-form-wrapper" data-sly-test="${properties.mobileDatakey}">
                 <label for="MobileInput-1" class="Mobilelabel policylabel">${properties.mobileLabel @ context='html'}</label>
                 <div class="input_wrapper img-input">
                     <input type="text" class="Mobilenm policynm" data-validation="${properties.mobileDatavalidation}" data-key="${properties.mobileDatakey}" placeholder="${properties.mobilePlaceholder}" maxlength="10"

@@ -27,6 +27,7 @@
     <meta property="og:description" content="${page.description || properties['jcr:description']}" />
     <sly data-sly-test="${!pageProperties.ogimageurl}"><meta property="og:image" content="/content/dam/ifliwebsite/header/Logo.png" /></sly>
     <sly data-sly-test="${pageProperties.ogimageurl}"><meta property="og:image" content="${pageProperties.ogimageurl}" /></sly>
+    <meta property="og:url" content="${currentPage.path}" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta data-sly-test="${page.robotsTags}" name="robots" content="${page.robotsTags @ join=', '}">
 
