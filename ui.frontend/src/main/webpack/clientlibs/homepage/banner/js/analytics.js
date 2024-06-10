@@ -24,7 +24,7 @@ if (bannerButtons.length > 0) {
             var bannerText = event.target.textContent.trim();
             var bannerPosition = document.querySelector('.banner__right .slick-active').getAttribute('data-slick-index');
 
-            bannerInteraction(bannerText,bannerTitle,bannerPosition,'home right slider banner',' ');
+            bannerInteraction(bannerText,bannerTitle,bannerPosition,'product page right banner',' ');
         });
     });
 }

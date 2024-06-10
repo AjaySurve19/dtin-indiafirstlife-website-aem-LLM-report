@@ -30,7 +30,7 @@ try{
         var planType = '';
         var componentName = "learn overview card";
         var productId='';
-        knowledgecenterInteraction(tabTitle,ctaText,blogTitle,planType,componentName,productId);
+        knowledgecenterInteraction(tabTitle,ctaText,blogTitle,planType,componentName,"");
         })
     })
 } catch(error){
