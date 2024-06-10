@@ -49,7 +49,7 @@ function changeDobFormate(dob) {
 
 export function toGenerateOtpRequest(){
     var generateOtpRequest = {};
-    var MobileNo = document.querySelector('.surrender-form [data-key=MobileNo]').value;
+    var MobileNo =document.querySelector('.surrender-form [data-key=MobileNo]')!=null ? document.querySelector('.surrender-form [data-key=MobileNo]').value : JSON.parse(localStorage.getItem("customerPolicyData")).clientDetailsResponse[0].mobileNumber;
     generateOtpRequest = {
         "ESBOTP":{
             "generateOTP":{
@@ -67,7 +67,7 @@ export function toGenerateOtpRequest(){
 
 export function toGenerateValidateOtpRequest() {
     let otpValue = '';
-    var MobileNo = document.querySelector('.surrender-form [data-key=MobileNo]').value;
+    var MobileNo =document.querySelector('.surrender-form [data-key=MobileNo]')!=null ? document.querySelector('.surrender-form [data-key=MobileNo]').value : JSON.parse(localStorage.getItem("customerPolicyData")).clientDetailsResponse[0].mobileNumber;
     document.querySelectorAll('.otp-input-wrapper input').forEach(function (eachDigitInput) {
         otpValue += eachDigitInput.value;
     });
@@ -148,28 +148,52 @@ function changeDobFormateForLeadRequest(dob){
     return formattedDate;
 }
 
-export function toDownloadPdf() {
-    let policycode = JSON.parse(localStorage.getItem('customerPolicyData'));
-
-    if (policycode.getPolicySummaryResponse[0].productCode == 'T21') {
-        const pdfUrl = document.querySelector('#download-surrender-pdf');
-        if (pdfUrl) {
-            const link = document.createElement('a');
-            link.href = pdfUrl.value;
-            link.setAttribute('download', 'download_surrender_form_GRP.pdf');
-            pdfUrl.appendChild(link);
-            link.click();
-            pdfUrl.removeChild(link);
+export function toDownloadPdf(base64String) {
+    // if (policycode.getPolicySummaryResponse[0].productCode == 'T21') {
+    //     const pdfUrl = document.querySelector('#download-surrender-pdf');
+    //     if (pdfUrl) {
+    //         const link = document.createElement('a');
+    //         link.href = pdfUrl.value;
+    //         link.setAttribute('download', 'download_surrender_form_GRP.pdf');
+    //         pdfUrl.appendChild(link);
+    //         link.click();
+    //         pdfUrl.removeChild(link);
+    //     }
+    // } else { 
+    //     const pdfUrl = document.querySelector('#download-surrender-pdf-common');
+    //     if (pdfUrl) {
+    //         const link = document.createElement('a');
+    //         link.href = pdfUrl.value;
+    //         link.setAttribute('download', 'download_surrender_form.pdf');
+    //         pdfUrl.appendChild(link);
+    //         link.click();
+    //         pdfUrl.removeChild(link);
+    //     }
+    // }
+    
+        // Convert Base64 string to Uint8Array
+        const byteCharacters = atob(base64String.pdfBase64);
+        const byteArray = new Uint8Array(byteCharacters.length);
+        for (let i = 0; i < byteCharacters.length; i++) {
+            byteArray[i] = byteCharacters.charCodeAt(i);
         }
-    } else { 
-        const pdfUrl = document.querySelector('#download-surrender-pdf-common');
-        if (pdfUrl) {
-            const link = document.createElement('a');
-            link.href = pdfUrl.value;
-            link.setAttribute('download', 'download_surrender_form.pdf');
-            pdfUrl.appendChild(link);
-            link.click();
-            pdfUrl.removeChild(link);
-        }
-    }
+    
+        // Create a Blob from the Uint8Array
+        const blob = new Blob([byteArray], { type: 'application/pdf' });
+    
+        // Create a URL representing the PDF
+        const pdfUrl = URL.createObjectURL(blob);
+    
+        // Create a temporary anchor element
+        const anchor = document.createElement('a');
+        anchor.href = pdfUrl;
+        anchor.download = JSON.parse(localStorage.getItem("customerPolicyData")).getPolicySummaryResponse[0].policyNumber;
+    
+        // Trigger a click event on the anchor element to initiate download
+        anchor.click();
+    
+        // Cleanup when URL is no longer needed
+        URL.revokeObjectURL(pdfUrl);
+        
+        localStorage.removeItem('customerPolicyData')
 }

@@ -25,7 +25,9 @@ function sendOtpButtonClickEvent() {
       var formvaldation = isFormValid(form);
 
       if (formvaldation) {
-        sendotpClick(event.target.closest(".surrender-form").querySelector("[data-key=\"policyNumber\"]").value,event.target.closest(".surrender-form").querySelector("[data-key=\"dob\"]").value,event.target.closest(".surrender-form").querySelector("[data-key=\"MobileNo\"]").value,'download surrender form','');
+        sendotpClick(event.target.closest(".surrender-form").querySelector("[data-key=\"policyNumber\"]").value, event.target.closest(".surrender-form").querySelector("[data-key=\"dob\"]").value,
+        event.target.closest(".surrender-form").querySelector("[data-key=\"MobileNo\"]")!=null?event.target.closest(".surrender-form").querySelector("[data-key=\"MobileNo\"]").value:"",
+          'download surrender form', '');
         callTokenizationGetCustomerDetails()
           .then(function (resp) {
             console.log('Tokenization and customer details retrieval successful');
@@ -50,14 +52,17 @@ function verifyOtpPopupEvent() {
       var formvaldation = isOtpFormValid(form);
 
       if (formvaldation) {
+        if (document.querySelector('.iflloader-section') !== null) {
+          document.querySelector('.iflloader-section').style.display = "block";
+        }
         callValidateOtpApi()
           .then(function (resp) {
-            verifyOTP(document.querySelector("[data-key=\"MobileNo\"]").value,"Success",'verify otp popup','','');
+            verifyOTP(document.querySelector("[data-key=\"MobileNo\"]")==null ? JSON.parse(localStorage.getItem("customerPolicyData")).clientDetailsResponse[0].mobileNumber : document.querySelector("[data-key=\"MobileNo\"]").value,"Success",'verify otp popup','','');
             callTokenizationApiLeadCreation();
           })
           .catch(function (error) {
             showOtpErrorMessage(error);
-            verifyOTP(document.querySelector("[data-key=\"MobileNo\"]").value,"Failure",'verify otp popup','','');
+            verifyOTP(document.querySelector("[data-key=\"MobileNo\"]")==null ? JSON.parse(localStorage.getItem("customerPolicyData")).clientDetailsResponse[0].mobileNumber : document.querySelector("[data-key=\"MobileNo\"]").value,"Failure",'verify otp popup','','');
           });
       } else {
         showOtpErrorMessage("Please Enter OTP");
@@ -90,6 +95,7 @@ const otpPopup = document.getElementById('popup');
 export function openOtpPopup() {
   if (otpPopup) {
     otpPopup.style.display = "block";
+    otpTimer();
     document.querySelector(".surrender-otp-popup #otpfirstfield").focus();
     document.body.style.overflow = "hidden";  /* Disable scrolling */
   }
@@ -412,4 +418,37 @@ function formatDate(date) {
   month = month < 10 ? '0' + month : month;
 
   return day + '/' + month + '/' + year;
+}
+
+export function otpTimer() {
+  // Get the timer element
+  var timerElementParent = document.querySelector('.otp-timer');
+  var timerElement = document.querySelector('.otp-timer .expired');
+  var resendElement = document.querySelector('.error-pop-mobn');
+
+  timerElementParent.classList.remove('dsp-none');
+  resendElement.classList.add('dsp-none');
+  resendElement.classList.remove('dsp-block');
+
+  // Set the initial time
+  var timeLeft = 60;
+
+  // Function to update the timer
+  function updateTimer() {
+    // Update the timer element with the current time left
+    timerElement.textContent = timeLeft;
+
+    // Reduce the time left by 1 second
+    timeLeft--;
+
+    // If timeLeft is less than 0, stop the timer
+    if (timeLeft < 0) {
+      clearInterval(timerInterval);
+      timerElementParent.classList.add('dsp-none');
+      resendElement.classList.add('dsp-block');
+    }
+  }
+
+  // Call updateTimer function every second
+  var timerInterval = setInterval(updateTimer, 1000);
 }
