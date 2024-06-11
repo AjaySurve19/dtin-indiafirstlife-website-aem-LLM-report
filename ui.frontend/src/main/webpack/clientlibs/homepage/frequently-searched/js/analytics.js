@@ -9,7 +9,7 @@ try {
             element.addEventListener('click', function (event) {
                 var ctaText = event.target.textContent.trim();
                 var ctaTitle = document.querySelector('.frequently-searched-main .cmp-teaser__pretitle').textContent.trim();
-                ctaInteraction(ctaText,ctaTitle,'frequently searched topics',' ');
+                ctaInteraction(ctaText,ctaTitle,'frequently searched topics',' ','');
             });
         });
     }
