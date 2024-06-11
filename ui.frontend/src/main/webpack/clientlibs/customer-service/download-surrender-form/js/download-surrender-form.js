@@ -236,7 +236,7 @@ function otpCursorShift() {
   if (otpInputs.length > 0) {
     otpInputs.forEach(function (eachOtpInput, index) {
       eachOtpInput.addEventListener('input', function () {
-        this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');
+        this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*?)\..*/g, '$1');
         var maxLength = parseInt(this.getAttribute('maxlength'));
         var currentLength = this.value.length;
         if (currentLength >= maxLength) {

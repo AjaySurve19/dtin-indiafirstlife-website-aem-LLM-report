@@ -42,6 +42,7 @@ const otpPopup = document.getElementById('popup');
 export function openOtpPopup() {
   if (otpPopup) {
     otpPopup.style.display = "block";
+    otpTimer();
     document.querySelector(".surrender-otp-popup #otpfirstfield").focus();
     document.body.style.overflow = "hidden";  /* Disable scrolling */
   }
@@ -202,4 +203,37 @@ function clearDownloadSurrenderForm(){
       eachIcon.style.display = 'none';  /* Hide the cross image if input is empty */
     })
   }
+}
+
+export function otpTimer() {
+  // Get the timer element
+  var timerElementParent = document.querySelector('.otp-timer');
+  var timerElement = document.querySelector('.otp-timer .expired');
+  var resendElement = document.querySelector('.error-pop-mob');
+
+  timerElementParent.classList.remove('dsp-none');
+  resendElement.classList.add('dsp-none');
+  resendElement.classList.remove('dsp-block');
+
+  // Set the initial time
+  var timeLeft = 60;
+
+  // Function to update the timer
+  function updateTimer() {
+    // Update the timer element with the current time left
+    timerElement.textContent = timeLeft;
+
+    // Reduce the time left by 1 second
+    timeLeft--;
+
+    // If timeLeft is less than 0, stop the timer
+    if (timeLeft < 0) {
+      clearInterval(timerInterval);
+      timerElementParent.classList.add('dsp-none');
+      resendElement.classList.add('dsp-block');
+    }
+  }
+
+  // Call updateTimer function every second
+  var timerInterval = setInterval(updateTimer, 1000);
 }

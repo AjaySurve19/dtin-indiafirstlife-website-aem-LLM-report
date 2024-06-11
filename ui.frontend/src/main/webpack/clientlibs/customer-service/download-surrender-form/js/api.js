@@ -187,6 +187,9 @@ export function callValidateOtpApi(){
                 } else {
                     apiError.textContent = resp.responseJson.ESBOTP.ResponseStatus;
                     apiError.style.display = 'block';
+                    if (document.querySelector('.iflloader-section') !== null) {
+                        document.querySelector('.iflloader-section').style.display = "none";
+                      }
                     reject(resp.responseJson.ESBOTP.ResponseStatus); /* Reject the promise here */
                 }
             })

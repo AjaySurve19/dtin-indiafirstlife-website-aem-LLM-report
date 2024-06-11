@@ -21,13 +21,22 @@
     <meta data-sly-test.keywords="${page.keywords}" name="keywords" content="${keywords}"/>
     <meta data-sly-test.description="${page.description || properties['jcr:description']}" name="description" content="${description}"/>
     <meta data-sly-test.templateName="${page.templateName}" name="template" content="${templateName}"/>
-    <meta property="og:title" content=">${page.title}" />
+    <meta property="og:title" content="${page.title}" />
     <meta property="og:site_name " content="IndiaFirst Life" />
     <sly data-sly-test="${!pageProperties.ogtype}"><meta property="og:type" content="website" /></sly><sly data-sly-test="${pageProperties.ogtype}"><meta property="og:type" content="${pageProperties.ogtype}" /></sly>
     <meta property="og:description" content="${page.description || properties['jcr:description']}" />
-    <sly data-sly-test="${!pageProperties.ogimageurl}"><meta property="og:image" content="/content/dam/ifliwebsite/header/Logo.png" /></sly>
-    <sly data-sly-test="${pageProperties.ogimageurl}"><meta property="og:image" content="${pageProperties.ogimageurl}" /></sly>
-    <meta property="og:url" content="${currentPage.path}" />
+    <sly data-sly-use.head="domain.js">
+      <sly data-sly-test="${pageProperties.domainpath}">
+        <meta property="og:url" content="${pageProperties.domainpath}${head.domainpath}" />
+        <sly data-sly-test="${!pageProperties.ogimageurl}"><meta property="og:image" content="${pageProperties.domainpath}/content/dam/ifliwebsite/header/Logo.png" /></sly>
+        <sly data-sly-test="${pageProperties.ogimageurl}"><meta property="og:image" content="${pageProperties.domainpath}${pageProperties.ogimageurl}" /></sly>
+      </sly>
+      <sly data-sly-test="${!pageProperties.domainpath}">
+        <meta property="og:url" content="${inheritedPageProperties.domainpath}${head.domainpath}" />
+        <sly data-sly-test="${!pageProperties.ogimageurl}"><meta property="og:image" content="${inheritedPageProperties.domainpath}/content/dam/ifliwebsite/header/Logo.png" /></sly>
+        <sly data-sly-test="${pageProperties.ogimageurl}"><meta property="og:image" content="${inheritedPageProperties.domainpath}${pageProperties.ogimageurl}" /></sly>
+      </sly>
+    </sly>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta data-sly-test="${page.robotsTags}" name="robots" content="${page.robotsTags @ join=', '}">
 
