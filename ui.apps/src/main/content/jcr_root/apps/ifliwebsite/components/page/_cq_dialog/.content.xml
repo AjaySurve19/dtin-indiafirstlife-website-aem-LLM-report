@@ -299,6 +299,19 @@
                                         sling:resourceType="granite/ui/components/foundation/form/textarea"
                                         fieldLabel="FinancialProduct  / Category Page Schema"
                                         name="./categoryschema"/>
+                                    <brandschema
+                                        jcr:primaryType="nt:unstructured"
+                                        jcr:title="Brand Schema"
+                                        sling:resourceType="granite/ui/components/foundation/form/textarea"
+                                        fieldLabel="Brand Schema"
+                                        name="./brandschema"/>
+                                    <scriptsjson
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
+                                        cols="{Long}15"
+                                        fieldLabel="Write JSON/LD scripts with tags"
+                                        name="./scriptsjson"
+                                        rows="{Long}15"/>
                                 </items>
                             </column>
                         </items>
