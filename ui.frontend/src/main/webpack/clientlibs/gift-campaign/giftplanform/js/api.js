@@ -1,3 +1,4 @@
+import { giftcitycampaignsubmitNow } from "../../../analytics/js/data-layer";
 import { replaceDomain } from "../../../common/common-style/js/replace-domain";
 import { formreset } from "./giftplanform";
 
@@ -132,14 +133,15 @@ function getLeadCreationApi(access_token, autherizedMesg) {
             document.querySelector('.iflloader-section').style.display = "none";
 
         }
-        window.location.href = replaceDomain(document.querySelector(".investinform #formredirect").textContent);
-        
-        let nameInput = document.querySelector('.name-input');
-        let fullName = nameInput.value.trim();
-       sessionStorage.setItem("city_username",fullName)
-        formreset();
+       
         if (resp.statusCode == 200 && resp.responseJson.IsSuccess == true) {
-
+            window.location.href = replaceDomain(document.querySelector(".investinform #formredirect").textContent);
+            let nameInput = document.querySelector('.name-input');
+            let fullName = nameInput.value.trim();
+            sessionStorage.setItem("city_username", fullName);
+            var leadid = resp.responseJson.Message.split(" ");
+            giftcitycampaignsubmitNow(leadid[leadid.length-1],requestData.mobileNumber,requestData.emailid,requestData.DOB,incomevalue,educationvalue,Occupationvalue,requestData.gender,'gift city campaign lead form','')
+            formreset();
         } else {
             if (resp.responseJson.error) {
                 apiError.textContent = resp.responseJson.error;

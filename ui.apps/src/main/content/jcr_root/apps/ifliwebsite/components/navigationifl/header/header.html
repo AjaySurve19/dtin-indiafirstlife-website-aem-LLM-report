@@ -465,12 +465,21 @@
           <sly data-sly-test="${lvlOneItems.name =='levelone'}">
             <ul data-sly-list.lvlOne="${lvlOneItems.children}">
               <sly data-sly-test.hoverId="${'{0}_{1}' @ format =[lvlOneItems.name, lvlOneList.count]}">
-                <li>
+                <!-- On click of Arrow 
+                  <li>
                   <a href="${lvlOne.level_link}" target="${lvlOne.checkbox ? '_blank' : ''}">
                     ${lvlOne.levelname}
                   </a>
                   <img data-sly-test="${lvlOne.children}" id="${lvlOne.children ? hoverId :''}" src="/content/dam/ifliwebsite/header/drop-down.svg"
                     class="drop-img ${lvlOne.children ?'hover-trigger':''}" width="24" height="24" alt="drop down">
+                </li> -->
+                <!-- Hover of Header -->
+                <li id="${lvlOne.children ? hoverId :''}" class="${lvlOne.children ?'hover-trigger':''}">
+                  <a href="${lvlOne.level_link}" target="${lvlOne.checkbox ? '_blank' : ''}">
+                    ${lvlOne.levelname}
+                  </a>
+                  <img data-sly-test="${lvlOne.children}" src="/content/dam/ifliwebsite/header/drop-down.svg"
+                  class="drop-img" width="24" height="24" alt="drop down">
                 </li>
               </sly>
             </ul>

@@ -25,7 +25,8 @@ try {
                 var ctaText = event.target.textContent.trim();
                 var ctaTitle = '';
                 if(document.querySelector(".faq-component .cmp-teaser__title"))
-                    ctaTitle = document.querySelector(".faq-component .cmp-teaser__title").textContent.trim();
+                    // ctaTitle = document.querySelector(".faq-component .cmp-teaser__title").textContent.trim();
+                    ctaTitle = event.target.parentElement.parentElement.parentElement.parentElement.querySelector('.teaser .cmp-teaser__title').textContent.trim();
                 if (event.currentTarget.closest(".tab-analytics-fix")) {
                     widgetInteraction(ctaText, ctaTitle, 'fund portfolio', ' ');
                 } else {
