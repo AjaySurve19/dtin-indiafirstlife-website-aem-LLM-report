@@ -7,9 +7,9 @@
   >.cmp-container {
     width: 100%;
 
-    // @include mobile {
-    //   margin-bottom: 74px;
-    // }
+    @include mobile {
+      padding-bottom: 30px;
+    }
 
     .details-page-container {
       padding: 16px 0px;
@@ -20,8 +20,9 @@
       gap: 24px;
 
       @include mobile {
-        flex-direction: column;
+        flex-direction: column-reverse;
         gap: 16px;
+        position: relative;
       }
 
       .accidental-details-container {
@@ -216,7 +217,7 @@
         background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
 
         @include mobile {
-          padding: 16px;
+          padding: 0;
           align-items: center;
           justify-content: center;
         }
@@ -263,8 +264,8 @@
 
       .stick-play-cntrl {
         @include mobile {
-          position: fixed;
-          bottom: 0px;
+          position: absolute;
+          bottom: -30px;
           left: 0;
           z-index: 16;
           border-radius: 24px 24px 0px 0px;
@@ -285,6 +286,10 @@
   .cmp-container {
     max-width: 1280px;
     margin: 0 auto;
+
+    @include mobile {
+      padding-bottom: 30px;
+    }
 
     .accidental-details-container {
       background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
@@ -326,10 +331,10 @@
         // background: rgba(237, 244, 253, 0.20);
         background: none;
 
-        @include mobile {
-          border-radius: 24px 24px 0px 0px;
-          background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
-        }
+        // @include mobile {
+        //   border-radius: 24px 24px 0px 0px;
+        //   background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
+        // }
       }
     }
   }
@@ -446,12 +451,49 @@
     max-width: 1280px;
     margin: 0 auto;
 
+    @include mobile {
+      padding-bottom: 30px;
+    }
+
     .accidental-details-container {
       background: var(--Brand-orange-Orange-500, #DE6000);
       padding: 32px 0px;
 
       @include mobile {
         padding: 16px 0px;
+      }
+
+      .details-links {
+        .accidental-t {
+          .dropdown_container {
+            background: transparent;
+            border: none;
+
+            &::after {
+              content: url('/content/dam/ifliwebsite/insurance-ki-kitab/arrow-down-icons.svg');
+            }
+
+            .dropdown_wrap {
+              p {
+                color: $primary-white;
+              }
+            }
+          }
+        }
+        .Download-link {
+          background: transparent;
+          border: none;
+        }
+
+        .share-link {
+          .share-link__button {
+            background: transparent;
+            border: none;
+            &::before{
+              content: url('/content/dam/ifliwebsite/insurance-ki-kitab/share_link_white.svg');
+            }
+          }
+        }
       }
 
       .accidental-tittle {
@@ -485,10 +527,10 @@
         // background: rgba(237, 244, 253, 0.20);
         background: none;
 
-        @include mobile {
-          border-radius: 24px 24px 0px 0px;
-          background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
-        }
+        // @include mobile {
+        //   border-radius: 24px 24px 0px 0px;
+        //   background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
+        // }
       }
     }
   }
