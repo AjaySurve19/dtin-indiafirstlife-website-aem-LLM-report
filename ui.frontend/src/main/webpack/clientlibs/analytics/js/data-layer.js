@@ -1600,3 +1600,23 @@ export function fundperformancesinceinceptionSelection(selectedProduct, selected
         }
     })
 }
+
+export function giftcitycampaignsubmitNow(leadId, mobileNo, emailId, dob, income, education, occupation, gender, componentName, productId) {
+    window.adobeDataLayer.push({
+        "event": "giftcitycampaignsubmitNow",
+        "data": {
+            "leadId": leadId,
+            "mobileNo": mobileNo,
+            "emailId": emailId,
+            "dob": dob,
+            "income": income,
+            "education": education,
+            "occupation": occupation,
+            "gender": gender,
+            "componentName": componentName
+        },
+        "product": {
+            "productId": productId
+        }
+    })
+}

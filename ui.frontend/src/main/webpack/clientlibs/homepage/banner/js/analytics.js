@@ -18,15 +18,15 @@ var bannerButtons = document.querySelectorAll(".banner__right .video-card .cmp-t
 
 if (bannerButtons.length > 0) {
     if(!document.querySelector(".banner__right.productPageAnalytics")){
-    bannerButtons.forEach(function (element) {
-        element.addEventListener('click', function (event) {
-            var bannerTitle = event.target.closest(".video-card").querySelector(".cmp-teaser .cmp-teaser__description").textContent.trim().replace(/\n/g, ' ');
-            var bannerText = event.target.textContent.trim();
-            var bannerPosition = document.querySelector('.banner__right .slick-active').getAttribute('data-slick-index');
+    // bannerButtons.forEach(function (element) {
+    //     element.addEventListener('click', function (event) {
+    //         var bannerTitle = event.target.closest(".video-card").querySelector(".cmp-teaser .cmp-teaser__description").textContent.trim().replace(/\n/g, ' ');
+    //         var bannerText = event.target.textContent.trim();
+    //         var bannerPosition = document.querySelector('.banner__right .slick-active').getAttribute('data-slick-index');
 
-            bannerInteraction(bannerText,bannerTitle,bannerPosition,'home right slider banner',' ');
-        });
-    });
+    //         bannerInteraction(bannerText,bannerTitle,bannerPosition,'product page right banner',' ');
+    //     });
+    // });
 }
 }
 }catch(err){

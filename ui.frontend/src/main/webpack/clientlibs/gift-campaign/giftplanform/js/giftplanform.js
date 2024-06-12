@@ -1,3 +1,4 @@
+import { ctaInteraction } from "../../../analytics/js/data-layer";
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { callTokenizationApiIFLI } from "../js/api";
 
@@ -10,8 +11,9 @@ document.addEventListener("DOMContentLoaded", function () {
   changeclrtoblue();
   submitbtnfunctionality();
   checkboxstyle();
+  Countrycodematch();
 
-  document.querySelector('.checkboximg').checked=true
+  document.querySelector('.checkboximg').checked = true
 
   const button = document.querySelector(".view-all-btn .cmp-button");
   const teasers = document.querySelectorAll(".wise-plan-teaser .cmp-teaser");
@@ -104,6 +106,7 @@ function showteasers() {
 
   if (button) {
     button.addEventListener("click", function () {
+      ctaInteraction(document.querySelector('.wise-plan-container .view-all-btn').innerText.trim(), document.querySelector('.wise-plan-container .wise-plan-title').innerText.trim(), 'Open a world of ambitions with one wise plan!', '');
       if (button.textContent.trim() === "Show Less") {
         teasers.forEach((teaser, index) => {
           if (index < 3) {
@@ -164,19 +167,19 @@ function submitbtnfunctionality() {
       var agreeCheckbox = document.querySelector(".error-check");
       var checkbox = document.querySelector(".checkboximg");
 
-            if (!checkbox.checked) {
-                agreeCheckbox.style.display = "block";
-            } else {
-                agreeCheckbox.style.display = "none";
-            }
-            
-            if (checkbox.checked) {
+      if (!checkbox.checked) {
+        agreeCheckbox.style.display = "block";
+      } else {
+        agreeCheckbox.style.display = "none";
+      }
 
-               autherizedMesg= ' Yes Authorized';
-            }
-            else{
-               autherizedMesg= 'Not Authorized';
-            }
+      if (checkbox.checked) {
+
+        autherizedMesg = ' Yes Authorized';
+      }
+      else {
+        autherizedMesg = 'Not Authorized';
+      }
 
       var form = $(this).closest(".investform").find(".input_wrapper");
       var formValidation = isFormValid(form);
@@ -462,13 +465,14 @@ function calenderInitialization() {
 // thank-popup-js-start
 
 document.getElementById("contact-js").addEventListener("click", function () {
+  ctaInteraction(document.querySelector('.investin-container .contact-btn').innerText.trim(), document.querySelector('.investin-container .investin-title').innerText.trim(), "gift city campaign lead form", '', '');
   document.getElementById("thankYouPopup").style.display = "block";
   document.body.classList.add("popup-open");
 });
 
 document.getElementById("closePopupBtn").addEventListener("click", function () {
   document.getElementById("thankYouPopup").style.display = "none";
-  document.body.classList.remove("popup-open"); 
+  document.body.classList.remove("popup-open");
 });
 
 window.addEventListener("click", function (event) {
@@ -481,3 +485,36 @@ window.addEventListener("click", function (event) {
 
 
 //   thankyou-pop-js-end
+
+
+// countrycode and mobile no functionality start //
+
+function Countrycodematch() {
+
+  const selectedText = document.querySelector('.mobile-date-wrapper .no-code-wrapper .selectedText');
+  const clickcontainer = document.querySelector('.cout-code')
+  const mobNumberInput = document.querySelector('.mobile-date-wrapper .no-code-wrapper .mobnumber ');
+
+  clickcontainer.addEventListener('click', function () {
+    mobNumberInput.value = '';
+    const selectedValue = selectedText.textContent.trim();
+    mobNumberInput.classList.remove('error-active');
+    document.querySelector('.cont-wrap  span').textContent=''
+
+    if (selectedValue === '+91') {
+      mobNumberInput.setAttribute('minlength', '');
+      mobNumberInput.setAttribute('maxlength', '10');
+      mobNumberInput.setAttribute('data-validation', 'mobileNo');
+
+    } else {
+      mobNumberInput.setAttribute('minlength', '3');
+      mobNumberInput.setAttribute('maxlength', '15');
+      mobNumberInput.setAttribute('data-validation', 'onlynumericMobile');
+
+    }
+  });
+}
+
+// countrycode and mobile no functionality end //
+
+

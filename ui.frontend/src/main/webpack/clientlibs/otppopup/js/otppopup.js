@@ -42,6 +42,7 @@ const otpPopup = document.getElementById('popup');
 export function openOtpPopup() {
   if (otpPopup) {
     otpPopup.style.display = "block";
+    resetTimer();
     document.querySelector(".surrender-otp-popup #otpfirstfield").focus();
     document.body.style.overflow = "hidden";  /* Disable scrolling */
   }
@@ -87,6 +88,7 @@ function closeOtpPopup() {
 
   document.querySelector(".surrender-otp-popup .otp-btn .cancel-btn").addEventListener('click', function (event) {
     clearOtpPopup();
+    resetTimer();
     otpPopup.style.display = 'none';
     document.body.style.overflow = 'auto';
     clearDownloadSurrenderForm();
@@ -94,6 +96,7 @@ function closeOtpPopup() {
   document.querySelector(".surrender-otp-popup .close-pop .close-btn").addEventListener('click', function (event) {
 
     clearOtpPopup();
+    resetTimer();
     otpPopup.style.display = 'none';
     document.body.style.overflow = 'auto';
     clearDownloadSurrenderForm();
@@ -101,6 +104,7 @@ function closeOtpPopup() {
 document.querySelector(".surrender-otp-popup .mobile-wrap span").addEventListener('click', function (event) {
    
   clearOtpPopup();
+  resetTimer();
   otpPopup.style.display = 'none';
   document.body.style.overflow = 'auto';
   clearDownloadSurrenderForm();
@@ -186,9 +190,11 @@ function clearDownloadSurrenderForm(){
   var crossIcons = document.querySelectorAll('.loan-policy-data-form.cross-icon');
   if (inputs.length > 0) {
     inputs.forEach(function (eachInput) {
-      eachInput.value = '';
-      if (eachInput.classList.contains("error-active")) {
-        eachInput.classList.remove('error-active');
+      if (!eachInput.parentElement.parentElement.parentElement.classList.contains('loan-policy-data-form') && eachInput.id!='placelap') {
+        eachInput.value = '';
+        if (eachInput.classList.contains("error-active")) {
+          eachInput.classList.remove('error-active');
+        }
       }
       // if (eachInput.closest('.input_wrapper').querySelector('.error-txt') && (eachInput.closest('.input_wrapper').querySelector('.error-txt')).innerText != '') {
       //   (eachInput.closest('.input_wrapper').querySelector('.error-txt')).innerText = '';
@@ -202,4 +208,65 @@ function clearDownloadSurrenderForm(){
       eachIcon.style.display = 'none';  /* Hide the cross image if input is empty */
     })
   }
+}
+
+// Global variable to store timer interval
+let timerInterval;
+
+// Function to handle OTP timer
+export function startOTPTimer() {
+  const timerContainer = document.querySelector('.otp-timer');
+  const timerDisplay = document.querySelector('.otp-timer .expired');
+  const resendButton = document.querySelector('.error-pop-mob');
+
+  // Show the timer container and hide the resend button
+  showElement(timerContainer);
+  hideElement(resendButton);
+
+  // Set initial time for the timer
+  let remainingTime = 60;
+
+  // Update the timer display every second
+  timerInterval = setInterval(() => {
+    updateTimerDisplay(timerDisplay, remainingTime);
+    remainingTime--;
+
+    // If time is up, stop the timer and show the resend button
+    if (remainingTime < 0) {
+      stopTimer();
+      hideElement(timerContainer);
+      showElement(resendButton);
+    }
+  }, 1000);
+}
+
+// Function to stop the timer
+export function stopTimer() {
+  clearInterval(timerInterval);
+}
+
+// Function to reset the timer
+export function resetTimer() {
+  stopTimer(); // Stop the timer if running
+  const timerDisplay = document.querySelector('.otp-timer .expired');
+  
+  // Reset timer display and start a new timer
+  timerDisplay.textContent = 60;
+  startOTPTimer();
+}
+
+// Function to update the timer display
+function updateTimerDisplay(timerDisplay, timeLeft) {
+  timerDisplay.textContent = timeLeft;
+  console.log(timerInterval);
+}
+
+// Function to show an element
+function showElement(element) {
+  element.classList.remove('dsp-none');
+}
+
+// Function to hide an element
+function hideElement(element) {
+  element.classList.add('dsp-none');
 }
