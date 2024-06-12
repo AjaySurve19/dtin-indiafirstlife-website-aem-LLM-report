@@ -190,9 +190,11 @@ function clearDownloadSurrenderForm(){
   var crossIcons = document.querySelectorAll('.loan-policy-data-form.cross-icon');
   if (inputs.length > 0) {
     inputs.forEach(function (eachInput) {
-      eachInput.value = '';
-      if (eachInput.classList.contains("error-active")) {
-        eachInput.classList.remove('error-active');
+      if (!eachInput.parentElement.parentElement.parentElement.classList.contains('loan-policy-data-form') && eachInput.id!='placelap') {
+        eachInput.value = '';
+        if (eachInput.classList.contains("error-active")) {
+          eachInput.classList.remove('error-active');
+        }
       }
       // if (eachInput.closest('.input_wrapper').querySelector('.error-txt') && (eachInput.closest('.input_wrapper').querySelector('.error-txt')).innerText != '') {
       //   (eachInput.closest('.input_wrapper').querySelector('.error-txt')).innerText = '';
