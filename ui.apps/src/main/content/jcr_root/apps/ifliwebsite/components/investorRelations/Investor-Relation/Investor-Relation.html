@@ -2,7 +2,7 @@
 <div class="invester-relation" data-sectionpathname="${model.folderpath}">
     <div class="financial-year">
         <sly data-sly-list.card="${model.getCardOptions.cardOptionsList}">
-            <div class="medi-addr" data-dropdown-key="${card.key}" data-click="${card.drop?'true':'false'}">
+            <div class="medi-addr" data-dropdown-key="${card.key}" data-click="${card.drop?'true':'false'}" data-dropdown-search="${card.searchDrop?'true':'false'}">
                         <label class="add-label" for="hraId">${card.cardheading @context='html'}</label>
                         <div class="dropdown_cont">
                             <div class="dropdown_wep">
