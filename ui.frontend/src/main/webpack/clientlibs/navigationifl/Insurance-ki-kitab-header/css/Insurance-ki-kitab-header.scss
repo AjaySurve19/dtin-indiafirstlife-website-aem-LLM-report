@@ -184,15 +184,87 @@
 
 // Insurance ki kitab blue background start
 
+// .insurance-kitab-header-blue-bg.box-container {
+//     max-width: inherit;
+//     padding: 16px 0;
+// }
+
+// .insurance-kitab-header-blue-bg {
+//     width: 100%;
+//     background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+//     position: relative;
+
+//     >.cmp-container {
+//         max-width: 1280px;
+//         margin: 0 auto;
+
+//         .Inkitab-header-container {
+//             width: 100%;
+//             display: flex;
+//             height: auto;
+//             justify-content: space-between;
+//             align-items: center;
+//             align-self: stretch;
+//         }
+
+//         .header-logo {
+//             .header-logo-href {
+//                 position: absolute;
+//                 top: 16px;
+//                 left: 0;
+
+//                 img {
+//                     width: 100%;
+//                     // max-width: 366px;
+//                     height: auto;
+//                 }
+//             }
+//         }
+
+//         .menu-wrap-header {
+//             // display: flex;
+//             // // width: 48px;
+//             // // height: 48px;
+//             // // padding: 12px;
+//             // justify-content: center;
+//             // align-items: center;
+//             // border-radius: 100px;
+//             // border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+//             // background: var(--Grays-White, #FFF);
+
+//             .menu-img {
+//                 // width: 24px;
+//                 // height: 24px;
+//                 // flex-shrink: 0;
+//             }
+//         }
+//     }
+// }
+
+// Insurance ki kitab blue background end
+
+
 .insurance-kitab-header-blue-bg.box-container {
     max-width: inherit;
     padding: 16px 0;
+
+    @include laptop {
+        padding: 16px;
+    }
+
+    @include mobile {
+        padding: 16px;
+    }
 }
 
 .insurance-kitab-header-blue-bg {
     width: 100%;
     background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
     position: relative;
+
+    @include mobile {
+        background-color: $primary-white;
+    }
 
     >.cmp-container {
         max-width: 1280px;
@@ -213,35 +285,33 @@
                 top: 16px;
                 left: 0;
 
-                img {
-                    width: 100%;
-                    // max-width: 366px;
-                    height: auto;
+                @include mobile {
+                    position: unset;
+                }
+
+                .logo-img {
+                    @include mobile {
+                        display: none;
+                    }
+                }
+
+                .logo-img-mobile {
+                    display: none;
+
+                    @include mobile {
+                        display: block;
+                    }
                 }
             }
         }
 
         .menu-wrap-header {
-            // display: flex;
-            // // width: 48px;
-            // // height: 48px;
-            // // padding: 12px;
-            // justify-content: center;
-            // align-items: center;
-            // border-radius: 100px;
-            // border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-            // background: var(--Grays-White, #FFF);
-
-            .menu-img {
-                // width: 24px;
-                // height: 24px;
-                // flex-shrink: 0;
+            @include mobile {
+                display: none;
             }
         }
     }
 }
-
-// Insurance ki kitab blue background end
 
 
 // Insurance ki kitab orange background start
@@ -268,19 +338,8 @@
         max-width: 1280px;
         margin: 0 auto;
 
-        .insu-kitab-teaser {
-            display: none;
-
-            @include mobile {
-                display: block;
-                padding-top: 16px;
-            }
-
-            >.cmp-teaser {
-                display: flex;
-                align-items: flex-start;
-                gap: 14px;
-            }
+        @include laptop {
+            padding: 16px;
         }
 
         .Inkitab-header-container {
