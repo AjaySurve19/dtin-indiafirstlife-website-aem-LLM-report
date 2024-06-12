@@ -152,8 +152,8 @@ document.addEventListener("DOMContentLoaded", function () {
   // Search Result logic
 
   const hoverItems = document.querySelectorAll('.hover-trigger');
-  navbarOverlay = document.getElementById('navbar-overlay-evt');
-
+  const navbarOverlay = document.getElementById('navbar-overlay-evt');
+  /** On click Arrow Js Start
   hoverItems.forEach(item => {
     const contentId = item.id + '-drop';
     const content = document.getElementById(contentId);
@@ -232,8 +232,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   });
-
-  // Add an event listener to the document to remove active class when clicking outside
   document.addEventListener('click', function (event) {
     let isClickInside = false;
 
@@ -266,8 +264,53 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   });
-  // hover navbar js end
+  On click Arrow Js End */
+  // hover navbar js Start
+  hoverItems.forEach(item => {
+    const contentId = item.id + '-drop';
+    const content = document.getElementById(contentId);
 
+    item.addEventListener('mouseover', function () {
+      item.classList.add('active');
+      content.classList.add('show');
+      navbarOverlay.classList.remove('dsp-none');
+      document.querySelector("body").style.overflow = "hidden";
+      // On hover of navbar the hambarburger closes.
+      if ($('.desktopHumburger').hasClass("hidden")) {
+        desktopHamburger.classList.remove("turnImg");
+        navbarOverlay.classList.add('dsp-none');
+        desktopHamburger.src = "/content/dam/ifliwebsite/header/menu.svg";
+        desktopHumburgerContent.classList.remove("hidden");
+        document.querySelector("body").style.overflow = "auto";
+      }
+    });
+
+    item.addEventListener('mouseout', function () {
+      item.classList.remove('active');
+      content.classList.remove('show');
+      document.querySelector("body").style.overflow = "auto";
+      if (!$('.menu-image').hasClass('turnImg')) {
+        navbarOverlay.classList.add('dsp-none');
+      }
+    });
+
+    content.addEventListener('mouseover', function () {
+      item.classList.add('active');
+      content.classList.add('show');
+      navbarOverlay.classList.remove('dsp-none');
+      document.querySelector("body").style.overflow = "hidden";
+    });
+
+    content.addEventListener('mouseout', function () {
+      item.classList.remove('active');
+      content.classList.remove('show');
+      document.querySelector("body").style.overflow = "auto";
+      if (!$('.menu-image').hasClass('turnImg')) {
+        navbarOverlay.classList.add('dsp-none');
+      }
+    });
+  });
+  // hover navbar js End
 
   // desktop humburger after clicking of humburger show the drop down content start
   var desktopHamburger = document.querySelector(".header_desktop .top_header_wrapper .menu_sec .menu_wrap .menu-image");
