@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const hoverItems = document.querySelectorAll('.hover-trigger');
   const navbarOverlay = document.getElementById('navbar-overlay-evt');
-  /** On click Arrow Js Start
+  /** On click Arrow Js Start*/
   hoverItems.forEach(item => {
     const contentId = item.id + '-drop';
     const content = document.getElementById(contentId);
@@ -264,8 +264,8 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   });
-  On click Arrow Js End */
-  // hover navbar js Start
+  /**On click Arrow Js End */
+  /**  hover navbar js Start
   hoverItems.forEach(item => {
     const contentId = item.id + '-drop';
     const content = document.getElementById(contentId);
@@ -310,7 +310,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   });
-  // hover navbar js End
+   hover navbar js End*/
 
   // desktop humburger after clicking of humburger show the drop down content start
   var desktopHamburger = document.querySelector(".header_desktop .top_header_wrapper .menu_sec .menu_wrap .menu-image");
