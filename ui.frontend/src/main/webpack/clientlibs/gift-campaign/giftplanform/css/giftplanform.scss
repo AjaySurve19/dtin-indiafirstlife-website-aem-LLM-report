@@ -643,6 +643,8 @@
                                                 height: 16px;
                                                 width: 16px;
                                                 transform: rotate(0deg);
+                                                position: relative;
+                                                right: 6px;
                                             }
 
 
@@ -654,7 +656,7 @@
                                                     text-align: left;
                                                     color: var(--IFL-Blue, #B2B2B2);
                                                     font-family: $gotham-pro;
-                                                    font-size: rem(16px);
+                                                    font-size: rem(12px);
                                                     font-style: normal;
                                                     font-weight: map-get($font-weights, medium);
                                                     line-height: normal;
@@ -743,6 +745,7 @@
                                                 font-weight: map-get($font-weights, medium);
                                                 line-height: normal;
                                                 height: 100%;
+                                                padding-right: 34px;
 
                                                 @include tab {
                                                     max-width: unset;

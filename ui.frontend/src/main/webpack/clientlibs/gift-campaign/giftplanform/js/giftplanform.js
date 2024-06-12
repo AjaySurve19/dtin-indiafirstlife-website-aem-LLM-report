@@ -10,8 +10,9 @@ document.addEventListener("DOMContentLoaded", function () {
   changeclrtoblue();
   submitbtnfunctionality();
   checkboxstyle();
+  Countrycodematch();
 
-  document.querySelector('.checkboximg').checked=true
+  document.querySelector('.checkboximg').checked = true
 
   const button = document.querySelector(".view-all-btn .cmp-button");
   const teasers = document.querySelectorAll(".wise-plan-teaser .cmp-teaser");
@@ -164,19 +165,19 @@ function submitbtnfunctionality() {
       var agreeCheckbox = document.querySelector(".error-check");
       var checkbox = document.querySelector(".checkboximg");
 
-            if (!checkbox.checked) {
-                agreeCheckbox.style.display = "block";
-            } else {
-                agreeCheckbox.style.display = "none";
-            }
-            
-            if (checkbox.checked) {
+      if (!checkbox.checked) {
+        agreeCheckbox.style.display = "block";
+      } else {
+        agreeCheckbox.style.display = "none";
+      }
 
-               autherizedMesg= ' Yes Authorized';
-            }
-            else{
-               autherizedMesg= 'Not Authorized';
-            }
+      if (checkbox.checked) {
+
+        autherizedMesg = ' Yes Authorized';
+      }
+      else {
+        autherizedMesg = 'Not Authorized';
+      }
 
       var form = $(this).closest(".investform").find(".input_wrapper");
       var formValidation = isFormValid(form);
@@ -468,7 +469,7 @@ document.getElementById("contact-js").addEventListener("click", function () {
 
 document.getElementById("closePopupBtn").addEventListener("click", function () {
   document.getElementById("thankYouPopup").style.display = "none";
-  document.body.classList.remove("popup-open"); 
+  document.body.classList.remove("popup-open");
 });
 
 window.addEventListener("click", function (event) {
@@ -481,3 +482,36 @@ window.addEventListener("click", function (event) {
 
 
 //   thankyou-pop-js-end
+
+
+// countrycode and mobile no functionality start //
+
+function Countrycodematch() {
+
+  const selectedText = document.querySelector('.mobile-date-wrapper .no-code-wrapper .selectedText');
+  const clickcontainer = document.querySelector('.cout-code')
+  const mobNumberInput = document.querySelector('.mobile-date-wrapper .no-code-wrapper .mobnumber ');
+
+  clickcontainer.addEventListener('click', function () {
+    mobNumberInput.value = '';
+    const selectedValue = selectedText.textContent.trim();
+    mobNumberInput.classList.remove('error-active');
+    document.querySelector('.cont-wrap  span').textContent=''
+
+    if (selectedValue === '+91') {
+      mobNumberInput.setAttribute('minlength', '');
+      mobNumberInput.setAttribute('maxlength', '10');
+      mobNumberInput.setAttribute('data-validation', 'mobileNo');
+
+    } else {
+      mobNumberInput.setAttribute('minlength', '3');
+      mobNumberInput.setAttribute('maxlength', '15');
+      mobNumberInput.setAttribute('data-validation', 'onlynumericMobile');
+
+    }
+  });
+}
+
+// countrycode and mobile no functionality end //
+
+

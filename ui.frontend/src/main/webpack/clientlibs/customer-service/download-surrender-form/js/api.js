@@ -16,6 +16,9 @@ export function callTokenizationGetCustomerDetails() {
         xhr.addEventListener("readystatechange", function () {
             if (this.readyState === 4) {
                 if (this.status >= 200 && this.status < 300) {
+                    if (document.querySelector('.iflloader-section') !== null) {
+                        document.querySelector('.iflloader-section').style.display = "block";
+                    }
                     var access_token = JSON.parse(this.responseText).access_token;
                     resolve(access_token); // Resolve the promise with access_token
                 } else {
@@ -57,16 +60,16 @@ function callGetCustomerDetailsApi(access_token) {
 
         callPostAPI(apiUrl, requestJson)
             .then(function (resp) {
-                if (document.querySelector('.iflloader-section') !== null) {
-                    document.querySelector('.iflloader-section').style.display = "none";
-                }
-
+        
                 if (resp.statusCode == 200) {
                     var resp =JSON.parse(dataAes.decrypt(resp.responseJson.data));
                     if (resp.success == 'true') {
                         if (!resp.getPolicySummaryResponse) {
                             apiError.textContent = resp.message;
                             apiError.style.display = 'block';
+                            if (document.querySelector('.iflloader-section') !== null) {
+                                document.querySelector('.iflloader-section').style.display = "none";
+                            }
                         } else {
                             // Call OTP token API here
                             apiError.style.display = 'none';
@@ -108,6 +111,9 @@ export function callOtpTokenApi() {
                     callGenerateOtpApi(otp_access_token)
                         .then(function (resp) {
                             toUpdateOtpPopup();
+                            if (document.querySelector('.iflloader-section') !== null) {
+                                document.querySelector('.iflloader-section').style.display = "none";
+                            }
                             openOtpPopup();
                             resolve(resp); // Resolve the promise here
                         })
@@ -181,6 +187,9 @@ export function callValidateOtpApi(){
                 } else {
                     apiError.textContent = resp.responseJson.ESBOTP.ResponseStatus;
                     apiError.style.display = 'block';
+                    if (document.querySelector('.iflloader-section') !== null) {
+                        document.querySelector('.iflloader-section').style.display = "none";
+                      }
                     reject(resp.responseJson.ESBOTP.ResponseStatus); /* Reject the promise here */
                 }
             })
@@ -228,20 +237,9 @@ function callLeadCreationApi(lead_access_token) {
     let apiUrl = apiConfig.leadCreation;
     let apiError = document.querySelector('.otp-validation .api-error');
     callPostAPI(apiUrl, requestJson).then(function (resp) {
-        if(  document.querySelector('.iflloader-section')!="")
-        {
-            document.querySelector('.iflloader-section').style.display="none";
-
-        }
+      
         if (resp.statusCode == 200 && resp.responseJson.IsSuccess == true) {
-            toDownloadPdf();
-            openThankyouPopup();
-            /* Close Book time Popup */
-            /* if(bookCallData){
-                closeBookTimePopup();
-            } */
-            /* clear inputs Book a time Popup */
-            /* clearBookTimePopupValues();  */
+            websitetoken();
             if(apiError.style.display == 'block'){
                 apiError.style.display = 'none';
             }
@@ -256,4 +254,110 @@ function callLeadCreationApi(lead_access_token) {
     }).catch(function (err) {
         console.error(err);
     });
+}
+
+/**After  OTP verify*/
+export function websitetoken() {
+    let apiUrl = apiConfig.tokenbasedapi;
+    var data = new FormData();
+    data.append("siteidentifier", "WebsiteToken");
+    var xhr = new XMLHttpRequest();
+
+    xhr.addEventListener("readystatechange", function () {
+        if (this.readyState === 4) {
+            var access_token = JSON.parse(this.responseText).access_token;
+            downloadsurrender_pdf(access_token)
+        }
+    });
+
+    xhr.open("POST", apiUrl);
+    xhr.send(data);
+}
+
+export function downloadsurrender_pdf(access_token) { 
+
+    var requestobj = {};
+    let policycode = JSON.parse(localStorage.getItem("customerPolicyData"));
+    let apiUrl;
+    if (policycode.getPolicySummaryResponse[0].productCode == 'T21') {
+        requestobj = {
+            "date": "",
+            "surrenderApplicationNo": "",
+            "policyNo": policycode.getPolicySummaryResponse[0].policyNumber,
+            "nationality": "",
+            "policyHolderName": policycode.clientDetailsResponse[0].firstName+" "+policycode.clientDetailsResponse[0].lastName,
+            "address":policycode.clientDetailsResponse[0].addressLine1+" "+policycode.clientDetailsResponse[0].addressLine2+" "+policycode.clientDetailsResponse[0].addressLine3+" "+policycode.clientDetailsResponse[0].state+" "+policycode.clientDetailsResponse[0].city,
+            "mobileNo":policycode.clientDetailsResponse[0].mobileNumber,
+            "residenceNo/officeNo": "",
+            "emailId": policycode.clientDetailsResponse[0].emailID,
+            "benefitPayoutOption": "",
+            "annuityOption": "",
+            "annuityFrequency": "",
+            "nomineeName": "",
+            "relationShip": "",
+            "dob": "",
+            "nomineeAddress": "",
+            "accountHolderName": "",
+            "ifscCode": "",
+            "accountNo": "",
+            "micrCode": "",
+            "bankName": "",
+            "branchName": "",
+            "place": "",
+            "vernacularLanguageName": "",
+            "nameOfDeclarant": "",
+            "signature": "",
+            "relationWithPolicyHolder": "",
+            "addressOfDeclarant": "",
+            "contactNo":""
+        }
+        apiUrl = apiConfig.grp_pdf;
+    } else { 
+        requestobj = {
+            "date":"",
+            "surrenderApplicationNo":"",
+            "policyNo":policycode.getPolicySummaryResponse[0].policyNumber,
+            "nationality":"",
+            "policyHolderName": policycode.clientDetailsResponse[0].firstName+" "+policycode.clientDetailsResponse[0].lastName,
+            "address":policycode.clientDetailsResponse[0].addressLine1+" "+policycode.clientDetailsResponse[0].addressLine2+" "+policycode.clientDetailsResponse[0].addressLine3+" "+policycode.clientDetailsResponse[0].state+" "+policycode.clientDetailsResponse[0].city,
+            "mobileNo":policycode.clientDetailsResponse[0].mobileNumber,
+            "residentNo":"",
+            "officeNo":"",
+            "customizedOption":"",
+            "accountHolderName": policycode.clientDetailsResponse[0].firstName+" "+policycode.clientDetailsResponse[0].lastName,
+            "ifscCode":"",
+            "accountNo":"",
+            "micrCode":"",
+            "bankName":"",
+            "branchName":"",
+            "vernacularLanguageName":"",
+            "nameOfDeclarant":"",
+            "signature":"",
+            "relationWithPolicyHolder":"",
+            "addressOfDeclarant":"",
+            "contactNo":""
+        }
+        apiUrl = apiConfig.nongrp_pdf;
+    }
+    var requestJson = {
+        "requestJson": { "data": aes.encrypt(secretKey, JSON.stringify(requestobj)) },
+        "headerJson": {
+            "Authorization": "Bearer " + access_token
+        }
+    }
+   
+    callPostAPI(apiUrl, requestJson).then(function (resp) {
+        var response = JSON.parse(aes.decrypt(secretKey,resp.responseJson.response));
+        if (resp.responseJson.header.statusCode == 200) {
+           
+            toDownloadPdf(response);
+            if (document.querySelector('.iflloader-section') !== null) {
+                document.querySelector('.iflloader-section').style.display = "none";
+              }
+            openThankyouPopup();
+        } else {
+            document.querySelector(".surrender-form-wrapper .surrender-form-api-error").innerHTML = response.errorMessage;
+        }
+
+    })
 }

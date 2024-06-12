@@ -25,7 +25,9 @@ function sendOtpButtonClickEvent() {
       var formvaldation = isFormValid(form);
 
       if (formvaldation) {
-        sendotpClick(event.target.closest(".surrender-form").querySelector("[data-key=\"policyNumber\"]").value,event.target.closest(".surrender-form").querySelector("[data-key=\"dob\"]").value,event.target.closest(".surrender-form").querySelector("[data-key=\"MobileNo\"]").value,'download surrender form','');
+        sendotpClick(event.target.closest(".surrender-form").querySelector("[data-key=\"policyNumber\"]").value, event.target.closest(".surrender-form").querySelector("[data-key=\"dob\"]").value,
+        event.target.closest(".surrender-form").querySelector("[data-key=\"MobileNo\"]")!=null?event.target.closest(".surrender-form").querySelector("[data-key=\"MobileNo\"]").value:"",
+          'download surrender form', '');
         callTokenizationGetCustomerDetails()
           .then(function (resp) {
             console.log('Tokenization and customer details retrieval successful');
@@ -50,14 +52,17 @@ function verifyOtpPopupEvent() {
       var formvaldation = isOtpFormValid(form);
 
       if (formvaldation) {
+        if (document.querySelector('.iflloader-section') !== null) {
+          document.querySelector('.iflloader-section').style.display = "block";
+        }
         callValidateOtpApi()
           .then(function (resp) {
-            verifyOTP(document.querySelector("[data-key=\"MobileNo\"]").value,"Success",'verify otp popup','','');
+            verifyOTP(document.querySelector("[data-key=\"MobileNo\"]")==null ? JSON.parse(localStorage.getItem("customerPolicyData")).clientDetailsResponse[0].mobileNumber : document.querySelector("[data-key=\"MobileNo\"]").value,"Success",'verify otp popup','','');
             callTokenizationApiLeadCreation();
           })
           .catch(function (error) {
             showOtpErrorMessage(error);
-            verifyOTP(document.querySelector("[data-key=\"MobileNo\"]").value,"Failure",'verify otp popup','','');
+            verifyOTP(document.querySelector("[data-key=\"MobileNo\"]")==null ? JSON.parse(localStorage.getItem("customerPolicyData")).clientDetailsResponse[0].mobileNumber : document.querySelector("[data-key=\"MobileNo\"]").value,"Failure",'verify otp popup','','');
           });
       } else {
         showOtpErrorMessage("Please Enter OTP");
@@ -90,6 +95,7 @@ const otpPopup = document.getElementById('popup');
 export function openOtpPopup() {
   if (otpPopup) {
     otpPopup.style.display = "block";
+    resetTimer();
     document.querySelector(".surrender-otp-popup #otpfirstfield").focus();
     document.body.style.overflow = "hidden";  /* Disable scrolling */
   }
@@ -132,6 +138,7 @@ function closeOtpPopup() {
   document.querySelector(".surrender-otp-popup .close-pop .close-btn").addEventListener('click', function (event) {
 
     clearOtpPopup();
+    resetTimer();
     otpPopup.style.display = 'none';
     document.body.style.overflow = 'auto';
     clearDownloadSurrenderForm();
@@ -230,7 +237,7 @@ function otpCursorShift() {
   if (otpInputs.length > 0) {
     otpInputs.forEach(function (eachOtpInput, index) {
       eachOtpInput.addEventListener('input', function () {
-        this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');
+        this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*?)\..*/g, '$1');
         var maxLength = parseInt(this.getAttribute('maxlength'));
         var currentLength = this.value.length;
         if (currentLength >= maxLength) {
@@ -412,4 +419,65 @@ function formatDate(date) {
   month = month < 10 ? '0' + month : month;
 
   return day + '/' + month + '/' + year;
+}
+
+// Global variable to store timer interval
+let timerInterval;
+
+// Function to handle OTP timer
+export function startOTPTimer() {
+  const timerContainer = document.querySelector('.otp-timer');
+  const timerDisplay = document.querySelector('.otp-timer .expired');
+  const resendButton = document.querySelector('.error-pop-mobn');
+
+  // Show the timer container and hide the resend button
+  showElement(timerContainer);
+  hideElement(resendButton);
+
+  // Set initial time for the timer
+  let remainingTime = 60;
+
+  // Update the timer display every second
+  timerInterval = setInterval(() => {
+    updateTimerDisplay(timerDisplay, remainingTime);
+    remainingTime--;
+
+    // If time is up, stop the timer and show the resend button
+    if (remainingTime < 0) {
+      stopTimer();
+      hideElement(timerContainer);
+      showElement(resendButton);
+    }
+  }, 1000);
+}
+
+// Function to stop the timer
+export function stopTimer() {
+  clearInterval(timerInterval);
+}
+
+// Function to reset the timer
+export function resetTimer() {
+  stopTimer(); // Stop the timer if running
+  const timerDisplay = document.querySelector('.otp-timer .expired');
+  
+  // Reset timer display and start a new timer
+  timerDisplay.textContent = 60;
+  startOTPTimer();
+}
+
+// Function to update the timer display
+function updateTimerDisplay(timerDisplay, timeLeft) {
+  timerDisplay.textContent = timeLeft;
+  console.log(timerInterval);
+}
+
+// Function to show an element
+function showElement(element) {
+  element.classList.remove('dsp-none');
+}
+
+// Function to hide an element
+function hideElement(element) {
+  element.classList.add('dsp-none');
 }
