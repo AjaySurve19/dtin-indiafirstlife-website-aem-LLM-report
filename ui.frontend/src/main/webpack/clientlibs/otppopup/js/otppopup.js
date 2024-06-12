@@ -215,7 +215,7 @@ let timerInterval;
 export function startOTPTimer() {
   const timerContainer = document.querySelector('.otp-timer');
   const timerDisplay = document.querySelector('.otp-timer .expired');
-  const resendButton = document.querySelector('.error-pop-mobn');
+  const resendButton = document.querySelector('.error-pop-mob');
 
   // Show the timer container and hide the resend button
   showElement(timerContainer);
