@@ -24,7 +24,7 @@
     <meta property="og:title" content="${page.title}" />
     <meta property="og:site_name " content="IndiaFirst Life" />
     <sly data-sly-test="${!pageProperties.ogtype}"><meta property="og:type" content="website" /></sly><sly data-sly-test="${pageProperties.ogtype}"><meta property="og:type" content="${pageProperties.ogtype}" /></sly>
-    <meta property="og:description" content="${page.description || properties['jcr:description']}" />
+    <meta data-sly-test.description="${page.description || properties['jcr:description']}" property="og:description" content="${page.description || properties['jcr:description']}" />
     <sly data-sly-use.head="domain.js">
       <sly data-sly-test="${pageProperties.domainpath}">
         <meta property="og:url" content="${pageProperties.domainpath}${head.domainpath}" />
