@@ -1,3 +1,4 @@
+import { ctaInteraction, giftcitycampaignsubmitNow } from "../../../analytics/js/data-layer";
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { callTokenizationApiIFLI } from "../js/api";
 
@@ -105,6 +106,7 @@ function showteasers() {
 
   if (button) {
     button.addEventListener("click", function () {
+      ctaInteraction(document.querySelector('.wise-plan-container .view-all-btn').innerText.trim(), document.querySelector('.wise-plan-container .wise-plan-title').innerText.trim(), 'Open a world of ambitions with one wise plan!', '', '');
       if (button.textContent.trim() === "Show Less") {
         teasers.forEach((teaser, index) => {
           if (index < 3) {
@@ -162,6 +164,7 @@ function submitbtnfunctionality() {
 
   if (submitBtn) {
     submitBtn.addEventListener("click", function (event) {
+      giftcitycampaignsubmitNow('',document.querySelector('.investin-container .mobnumber').value.trim(),document.querySelector('.investin-container .email-input').value.trim(),document.querySelector('.investin-container .dateinput').value.trim(),document.querySelector('.income-education-container .income-wrapper .selectedText ').textContent.trim(),document.querySelector('.education-wrapper  .selectedText ').textContent.trim(),document.querySelector('.occupation-cont  .selectedText ').textContent.trim(),document.querySelector('.gender-container  .active ').textContent.trim(),'gift city campaign lead form','')
       var agreeCheckbox = document.querySelector(".error-check");
       var checkbox = document.querySelector(".checkboximg");
 
@@ -463,6 +466,7 @@ function calenderInitialization() {
 // thank-popup-js-start
 
 document.getElementById("contact-js").addEventListener("click", function () {
+  ctaInteraction(document.querySelector('.investin-container .contact-btn').innerText.trim(), document.querySelector('.investin-container .investin-title').innerText.trim(), "gift city campaign lead form", '', '');
   document.getElementById("thankYouPopup").style.display = "block";
   document.body.classList.add("popup-open");
 });
@@ -470,6 +474,7 @@ document.getElementById("contact-js").addEventListener("click", function () {
 document.getElementById("closePopupBtn").addEventListener("click", function () {
   document.getElementById("thankYouPopup").style.display = "none";
   document.body.classList.remove("popup-open");
+  ctaInteraction('close button',document.querySelector('#closePopupBtn').innerText.trim(), "gift city campaign lead form", '','');
 });
 
 window.addEventListener("click", function (event) {
