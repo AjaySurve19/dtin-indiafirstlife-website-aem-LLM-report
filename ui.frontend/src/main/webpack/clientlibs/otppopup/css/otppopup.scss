@@ -241,7 +241,7 @@
 
                 .error-pop-mob {
                     @include mobile {
-                        display: flex;
+                        // display: flex;
                         color: var(--Grays-Black, #221F20);
                         font-family: $gotham-pro;
                         font-size: rem(12px);
