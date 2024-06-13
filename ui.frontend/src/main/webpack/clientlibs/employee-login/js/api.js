@@ -15,7 +15,15 @@ export function loginapi() {
     xhr.addEventListener("readystatechange", function () {
         if (this.readyState === 4) {
             console.log(this.responseText);
+            var resp = JSON.parse(this.responseText);
+            if (resp.hasOwnProperty('ADResponse')) {
+                if (resp.ADResponse.response == true) {
 
+                    window.location.href = document.querySelector(".loginformcomponent .loginformcomponent__getotpbutton input").getAttribute('data-login-redirect');
+                } else {
+                    document.querySelector(".loginformcomponent .loginformcomponent__rightsection .employeelogin-form-api-error").textContent = resp.ADResponse.value;
+                }
+            }
         }
     });
 

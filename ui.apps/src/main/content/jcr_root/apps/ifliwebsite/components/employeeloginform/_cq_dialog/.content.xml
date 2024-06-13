@@ -21,242 +21,76 @@
                                 jcr:title="Login Form"
                                 sling:resourceType="granite/ui/components/coral/foundation/container">
                                 <items jcr:primaryType="nt:unstructured">
-                                    <loginformaccordian
+                                    <heading
                                         jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/accordion">
-                                        <items jcr:primaryType="nt:unstructured">
-                                            <column
-                                                jcr:primaryType="nt:unstructured"
-                                                jcr:title="Login Form Fields"
-                                                sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                <items jcr:primaryType="nt:unstructured">
-                                                    <heading
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Heading (Individual Login)"
-                                                        name="./heading"/>
-                                                    <subheading
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Description (Individual Login)"
-                                                        name="./subHead"/>
-                                                    <headingnonindividual
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Heading (Non-Individual Login)"
-                                                        name="./headingNonIndividual"/>
-                                                    <subheadingnonindividual
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Description (Non-Individual Login)"
-                                                        name="./subHeadNonIndividual"/>
-                                                    <cross-icon
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                        fieldLabel="Image path (cross icon in input)"
-                                                        name="./crossIcon"
-                                                        rootPath="/content/dam/IFLcustomerportal"/>
-                                                    <dateFieldLabel
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Label text (Date Input)"
-                                                        name="./dateFieldTxt"/>
-                                                    <datePlaceholder
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Placeholder text (Date Input)"
-                                                        name="./placeHolderTxtDate"/>
-                                                    <policyfieldLabel
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Label text (Policy Input)"
-                                                        name="./policyFieldTxt"/>
-                                                    <policyplaceholder
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Placeholder text (Policy Input)"
-                                                        name="./placeHolderTxtPolicy"/>
-                                                    <passwordFieldLabel
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Password Field Text"
-                                                        name="./passwordFieldTxt"/>
-                                                    <passwordplaceholder
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Password Placeholder"
-                                                        name="./passwordplaceholder"/>
-                                                    <policytooltip
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Tooltip (Policy)"
-                                                        name="./policyTooltip"/>
-                                                    <otpText
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Title (Get OTP Button)"
-                                                        name="./otpTxt"/>
-                                                    <loginBtnRedirection
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                        fieldLabel="Login Button Redirection Path"
-                                                        name="./loginBtnRedirection"
-                                                        rootPath="\0"/>
-                                                    <bannerImg
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                        fieldLabel="Image Path (Banner)"
-                                                        name="./bannerImg"
-                                                        rootPath="/content/dam/IFLcustomerportal"/>
-                                                    <bannerImgDocDownload
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                        fieldLabel="Document name (Banner Image)"
-                                                        name="./bannerImgDocDownload"
-                                                        rootPath="/content/dam/IFLcustomerportal"/>
-                                                    <bannerImgRedirection
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                        fieldLabel="Document path (Banner Image)"
-                                                        name="./bannerImgRedirection"
-                                                        rootPath="\0"/>
-                                                </items>
-                                            </column>
-                                        </items>
-                                    </loginformaccordian>
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Heading (Individual Login)"
+                                        name="./heading"/>
+                                    <subheading
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Description (Individual Login)"
+                                        name="./subHead"/>
+                                    <headingnonindividual
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Heading (Non-Individual Login)"
+                                        name="./headingNonIndividual"/>
+                                    <subheadingnonindividual
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Description (Non-Individual Login)"
+                                        name="./subHeadNonIndividual"/>
+                                    <cross-icon
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                        fieldLabel="Image path (cross icon in input)"
+                                        name="./crossIcon"
+                                        rootPath="/content/dam/IFLcustomerportal"/>
+                                    <policyfieldLabel
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Label text (Policy Input)"
+                                        name="./policyFieldTxt"/>
+                                    <policyplaceholder
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Placeholder text (Policy Input)"
+                                        name="./placeHolderTxtPolicy"/>
+                                    <policytooltip
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Tooltip (Policy)"
+                                        name="./policyTooltip"/>
+                                    <passwordFieldLabel
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Password Field Text"
+                                        name="./passwordFieldTxt"/>
+                                    <passwordplaceholder
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Password Placeholder"
+                                        name="./passwordplaceholder"/>
+                                    <loginBtn
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Title (Get OTP Button)"
+                                        name="./otpTxt"/>
+                                    <loginBtnRedirection
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                        fieldLabel="Login Button Redirection Path"
+                                        name="./loginBtnRedirection"
+                                        rootPath="\0"/>
+                                    <bannerImg
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                        fieldLabel="Image Path (Banner)"
+                                        name="./bannerImg"
+                                        rootPath="/content/dam/IFLcustomerportal"/>
                                 </items>
                             </loginForm>
-                            <loginVia
-                                jcr:primaryType="nt:unstructured"
-                                jcr:title="Login via Biometric"
-                                sling:resourceType="granite/ui/components/coral/foundation/container">
-                                <items jcr:primaryType="nt:unstructured">
-                                    <tabs
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/tabs">
-                                        <items jcr:primaryType="nt:unstructured">
-                                            <faceId
-                                                jcr:primaryType="nt:unstructured"
-                                                jcr:title="Face ID"
-                                                sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                <items jcr:primaryType="nt:unstructured">
-                                                    <faceIdTxt
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Title (IOS device)"
-                                                        name="./faceIdTxt"/>
-                                                    <faceIdImg
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                        fieldLabel="Image Path (IOS device)"
-                                                        name="./faceIdImg"
-                                                        rootPath="/content/dam/IFLcustomerportal"/>
-                                                    <altTxt
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Image Path Alternate Text (IOS device)"
-                                                        name="./faceIdAltTxt"/>
-                                                </items>
-                                            </faceId>
-                                            <biometric
-                                                jcr:primaryType="nt:unstructured"
-                                                jcr:title="Fingerprint"
-                                                sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                <items jcr:primaryType="nt:unstructured">
-                                                    <biometricTxt
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Title"
-                                                        name="./biometricTxt"/>
-                                                    <biometricImg
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                        fieldLabel="Image Path"
-                                                        name="./biometricImg"
-                                                        rootPath="/content/dam/IFLcustomerportal"/>
-                                                    <altTxt
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Image Path Alternate Text"
-                                                        name="./biometricAltTxt"/>
-                                                    <backButtonText
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Back Button Text"
-                                                        name="./backButtonText"/>
-                                                    <backButtonImage
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                        fieldLabel="Back Button Text"
-                                                        name="./backButtonImage"/>
-                                                </items>
-                                            </biometric>
-                                        </items>
-                                    </tabs>
-                                    <biometricHeading
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                        fieldLabel="Heading"
-                                        name="./biometricHeading"/>
-                                    <biometricSubheading
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                        fieldLabel="Description"
-                                        name="./biometricSubheading"/>
-                                    <usernameLabel
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                        fieldLabel="Label (User Id)"
-                                        name="./usernameLabel"/>
-                                    <inputPlaceholder
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                        fieldLabel="Placeholder (User Id)"
-                                        name="./inputPlaceholder"/>
-                                    <blueBtn
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                        fieldLabel="Button Title (Continue via biometric)"
-                                        name="./blueBtn"/>
-                                </items>
-                            </loginVia>
-                            <verifyOtp
-                                jcr:primaryType="nt:unstructured"
-                                jcr:title="Verify OTP"
-                                sling:resourceType="granite/ui/components/coral/foundation/container">
-                                <items jcr:primaryType="nt:unstructured">
-                                    <verifyOtpHeading
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                        fieldLabel="Heading"
-                                        name="./verifyOtpHeading"/>
-                                    <messageSent
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                        fieldLabel="Title (Message sent text)"
-                                        name="./messageSent"/>
-                                    <enterotpLabel
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                        fieldLabel="Label (Enter OTP)"
-                                        name="./enterotpLabel"/>
-                                    <otpexpiredtxt
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                        fieldLabel="Description (OTP Expired)"
-                                        name="./otpexpiredtxt"/>
-                                    <otpNotReceivedText
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                        fieldLabel="Description (Resend OTP)"
-                                        name="./otpNotReceivedText"/>
-                                    <verifyOtpBtn
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                        fieldLabel="Button Title (Verify OTp)"
-                                        name="./verifyOtpBtn"/>
-                                </items>
-                            </verifyOtp>
                             <facingIssue
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="Facing Issue"
