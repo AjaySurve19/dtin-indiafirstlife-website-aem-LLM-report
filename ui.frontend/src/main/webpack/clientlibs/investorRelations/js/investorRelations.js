@@ -11,7 +11,7 @@ if (dropdown.length > 0) {
         selectContainer &&
         selectContainer.classList.contains("dropdown-contnt")
       ) {
-        if (selectContainer.classList.contains("dsp-block")) {
+        if (selectContainer.classList.contains("dsp-block") && event.target.id != "searchDropItem") {
           selectContainer.classList.add("dsp-none");
           selectContainer.classList.remove("dsp-block");
           event.target.closest(".dropdown_cont").classList.remove("rotate_img");
@@ -53,10 +53,16 @@ if (dropdownOptions.length > 0) {
         event.target.parentNode.parentNode.classList.remove("dsp-block");
         event.target.parentNode.parentNode.classList.add("dsp-none");
       } else {
-        event.target.parentNode.classList.remove("dsp-block");
-        event.target.parentNode.classList.add("dsp-none");
+        if(event.target.tagName != "INPUT")
+        {
+          event.target.parentNode.classList.remove("dsp-block");
+          event.target.parentNode.classList.add("dsp-none");
+        }
       }
-      event.target.closest(".dropdown_cont").classList.remove("rotate_img");
+      if(event.target.tagName != "INPUT")
+      {
+        event.target.closest(".dropdown_cont").classList.remove("rotate_img");
+      }
     });
   });
 }
