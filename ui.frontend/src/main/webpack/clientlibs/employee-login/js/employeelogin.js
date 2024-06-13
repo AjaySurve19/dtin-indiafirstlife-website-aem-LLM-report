@@ -39,6 +39,7 @@ function crossIconFunctionalityEvents() {
 function employeeLoginFormValidation() {
     var employeeLoginBtn = document.querySelector(".loginformcomponent #get-otp-btn");
     employeeLoginBtn.addEventListener('click', function (event) {
+        document.querySelector(".loginformcomponent .loginformcomponent__rightsection .employeelogin-form-api-error").textContent = ' ';
         event.preventDefault(); // Prevent the default form submission behavior
         var form = $(event.target).closest('.loginformcomponent .loginformcomponent__rightsection');
         var formValidation = isFormValid(form);
