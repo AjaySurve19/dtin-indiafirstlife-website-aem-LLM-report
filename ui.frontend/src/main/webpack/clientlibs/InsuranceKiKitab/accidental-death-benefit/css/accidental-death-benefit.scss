@@ -4,10 +4,12 @@
 
 
 .insurance-ki-kitab-breadcrumb.box-container {
-  padding: 20px 0;
+  >.cmp-breadcrumb {
+    padding: 20px 0;
 
-  @include mobile {
-    padding: 8px 16px;
+    @include tab {
+      padding: 0;
+    }
   }
 }
 
@@ -236,7 +238,7 @@
         background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
 
         @include mobile {
-          padding: 0;
+          // padding: 0;
           align-items: center;
           justify-content: center;
         }

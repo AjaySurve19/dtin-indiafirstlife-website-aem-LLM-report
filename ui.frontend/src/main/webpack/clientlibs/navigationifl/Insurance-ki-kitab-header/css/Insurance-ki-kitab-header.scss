@@ -62,7 +62,7 @@
                 .header-logo {
 
                     .header-logo-href {
-                        .logo-img {
+                        .index-logo-img {
                             width: 100%;
                             max-width: 366px;
                             height: 47px;
@@ -73,6 +73,10 @@
                                 height: 32px;
                                 flex-shrink: 0;
                             }
+                        }
+
+                        .logo-img {
+                            display: none;
                         }
 
                         .logo-img-mobile {
@@ -237,6 +241,9 @@
                 @include mobile {
                     position: unset;
                 }
+                .index-logo-img{
+                    display: none;
+                }
 
                 .logo-img {
                     @include mobile {
@@ -313,6 +320,10 @@
 
                 @include mobile {
                     position: unset;
+                }
+
+                .index-logo-img{
+                    display: none;
                 }
 
                 .logo-img {
