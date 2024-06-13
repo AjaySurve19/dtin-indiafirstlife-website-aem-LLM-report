@@ -58,7 +58,7 @@ public class PageViewCountApi extends SlingAllMethodsServlet {
 				if (jsonObject!=null){
 					jsonObject= JsonParser.parseString(requestBody.toString()).getAsJsonObject();
 				}
-				String path=jsonObject.get("path").toString();
+				String path=jsonObject.get("path").getAsString();
 				String page_title = path.substring(path.lastIndexOf("/")).replaceAll("/", "");
 				if (page_title.equals("")) {
 					String[] pageTitles = path.split("/");
