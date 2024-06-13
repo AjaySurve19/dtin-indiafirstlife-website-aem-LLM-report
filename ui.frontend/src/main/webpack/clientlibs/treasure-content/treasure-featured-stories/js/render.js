@@ -43,7 +43,7 @@ function rendertreasurehtml(resp) {
         innerHTMLdiv += '  <img src="'+resp[i].treasureimage+'" alt="card-image">';
         innerHTMLdiv += '<div class="feature-description">';
         innerHTMLdiv += ' <h3  class="heading-featured-story">'+resp[i].treasuretitle+'</h3>';
-        innerHTMLdiv += '<div class="featured-para" data-fullText="' + resp[i].treasuredescription + '">' + resp[i].treasuredescription + '<div class="featured-stories-readmore">Read More</div></div>';
+        // innerHTMLdiv += '<div class="featured-para" data-fullText="' + resp[i].treasuredescription + '">' + resp[i].treasuredescription + '<div class="featured-stories-readmore">Read More</div></div>';
         innerHTMLdiv += '</div>';
         innerHTMLdiv += '</a>';
         innerHTMLdiv += '</div>';
