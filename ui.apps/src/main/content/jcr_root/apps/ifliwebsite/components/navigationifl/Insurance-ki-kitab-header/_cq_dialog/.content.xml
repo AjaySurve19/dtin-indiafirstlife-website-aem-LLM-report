@@ -32,6 +32,12 @@
                                                 fieldLabel="Insurance ki kitab logo desktop"
                                                 name="./logodesk"
                                                 rootPath="/content/dam/ifliwebsite/"/>
+                                            <indexlogo
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                fieldLabel="Insurance ki kitab index page logo"
+                                                name="./indexlogo"
+                                                rootPath="/content/dam/ifliwebsite/"/>
                                             <logoMobile
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"

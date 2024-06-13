@@ -205,6 +205,16 @@
                                     font-weight: map-get($font-weights, medium);
                                     background: #ffefe4;
                                 }
+                                .dropdown-search{
+                                    width: 100%;
+                                    padding: 13px 15px;
+                                    border: 1px ridge #ffefe4;
+                                    &::placeholder{
+                                        font-size: rem(16px);
+                                        font-weight: map-get($font-weights, medium);
+                                        font-family: $gotham-pro;
+                                    }
+                                }
                             }
                         }
                     }

@@ -5,22 +5,21 @@
                 <div class="loginformcomponent__loginformbannerpr" data-sly-test="${properties.bannerImg}">
                     <a href="${properties.bannerImgRedirection}" download="${properties.bannerImgDocDownload}">
                     <img src="${properties.bannerImg}" alt="login-form-banner" class="loginformcomponent__loginformbannerimg img-wh img-contain">
-                    <!-- <img src="/content/dam/IFLcustomerportal/login-page/Login-banner-image.png" alt="login-form-banner" class="loginformcomponent__loginformbannerimg img-wh img-contain"> -->
                 </a>
                 </div>    
             </div>
 
             <div class="loginformcomponent__rightsection loginyouracc loginbiomatric" >
                 <div class="loginformcomponent__headingsection" data-id-login="individual">
-                    <!-- <h1 class="loginformcomponent__loginformheading">Login to your account</h1> -->
                     <h1 class="loginformcomponent__loginformheading">${properties.heading}</h1>
-                    <!-- <h2 class="loginformcomponent__loginformsubheading">Swiftly and easily manage your insurance policy right here.</h2> -->
                     <h2 class="loginformcomponent__loginformsubheading">${properties.subHead}</h2>
                 </div>
                 <div class="loginformcomponent__headingsection dsp-none" data-id-login="non-individual">
                     <h1 class="loginformcomponent__loginformheading">${properties.headingNonIndividual}</h1>
                     <h2 class="loginformcomponent__loginformsubheading">${properties.subHeadNonIndividual}</h2>
                 </div>
+                
+                <span class="error-txt employeelogin-form-api-error"></span>
 
                 <!-- POLICY NUMBER -->
                 <div class="loginformcomponent__mobilenumbersection policy-employee-login er-pnt"   data-otpshow="Mobile number +91">
@@ -49,224 +48,22 @@
                     </div>
                 </div>
                 <!-- END PASSWORD -->
-                
-                <!-- BIRTH DATE -->
-                <!-- <div class="loginformcomponent__dateofbirthsection er-pnt">
-                    <label class="ifl-cp-inp-label dobLabelText" for="dob">${properties.dateFieldTxt}</label>
-                    <div class="loginformcomponent__gateofbirthinputcomponent cg-valid " data-validation="dobValidation">
-                        <input inputmode="numeric" type="text" maxlength="10" class="loginformcomponent__dateofbirthinput calender-input " placeholder="${properties.placeHolderTxtDate}"   id="cal-inp-new"  data-validation="dobValidation"  autocomplete="off">
-                        <span class="error-txt"></span>
-                    </div>
-
-                </div> -->
-                <!-- END BIRTH DATE -->
+              
 
                 <div class="loginformcomponent__getotpbutton">
                     <button class="loginformcomponent__getotpbun ifl-cp-btn-default  get-otp-btn_analytics" id="get-otp-btn" data-sly-test="${properties.otpTxt}">${properties.otpTxt}</button> 
                     <input type="hidden" data-login-redirect="${properties.loginBtnRedirection}">         
                 </div>
 
-
-
                 <div class="loginformcomponent__facingissuse dsp-flex align-center">
                     <span class="loginformcomponent__facingissusesubitile">${properties.facingIssuesTxt}</span>
                     <a href="javascript:void(0)" class="loginformcomponent__facingissuseclickhere facingIssue_analytics" data-layer="true">${properties.facingIssuesAnchorTxt}</a>
-                </div>
-
-                
+                </div>               
             </div>  
             
-            <div class="loginformcomponent__rightsection  dsp-none veryfyotp">
-                <div class="loginformcomponent__headingsection">
-                    <h1 class="loginformcomponent__loginformheading">${properties.verifyOtpHeading}</h1>
-                    <h2 class="loginformcomponent__loginformsubheading">${properties.messageSent} <span class="ifl-cp-user-mob" id="otpscreen-data"></span></h2>
-                </div>
-
-                <div class="loginformcomponent__enterotp er-pnt">
-                    <span class="loginformcomponent__enterotpsubheading">${properties.enterotpLabel}</span>
-                      
-                    <form action="" class="loginformcomponent__inputcomponent inputoptfiled" id="login-otp-inputs">
-                        <input class="otp onlynumberinput" inputmode="numeric" type="text" maxlength=1 >
-                        <input class="otp onlynumberinput" inputmode="numeric" type="text" maxlength=1 >
-                        <input class="otp onlynumberinput" inputmode="numeric" type="text" maxlength=1 >
-                        <input class="otp onlynumberinput" inputmode="numeric" type="text" maxlength=1 >
-                        <input class="otp onlynumberinput" inputmode="numeric" type="text" maxlength=1 >
-                        <input class="otp onlynumberinput"  inputmode="numeric" type="text" maxlength=1 >
-                    </form>
-                    <span class="loginformcomponent__otpincorrect"></span>
-                </div> 
-
-                <div class="loginformcomponent__otpexpired">
-                    <p class="loginformcomponent__otpexpiredheading">${properties.otpexpiredtxt} <span class="expired"></span></p>
-                </div>
-`
-                <div class="loginformcomponent__getotpbutton ifl-cp-btn-default">
-                    <button class="loginformcomponent__getotpbun login-otp-verify-btn_analytics" id="validate-otp" data-sly-test="${properties.verifyOtpBtn}">${properties.verifyOtpBtn}</button>
-                </div> 
-
-                <div class="loginformcomponent__facingissuse dsp-flex align-center">
-                    <span class="loginformcomponent__facingissusesubitile">${properties.facingIssuesTxt}</span>
-                    <a href="javascript:void(0)" class="loginformcomponent__facingissuseclickhere facingIssue_analytics" data-layer="true">${properties.facingIssuesAnchorTxt}</a>
-                </div>     
-            </div>
-
-            <div class="loginformcomponent__rightsection dsp-none loginbio login_biometric">
-                <div data-sly-test="${properties.backButtonText}" class="back-button">
-                    <div class="back-btn-img">
-                        <img src="${properties.backButtonImage}" alt="back-btn" class="back-btn">
-                    </div>
-                    <span class="back">${properties.backButtonText}</span>
-                </div>
-                <div class="loginformcomponent__headingsection">
-                    <h1 class="loginformcomponent__loginformheading">${properties.biometricHeading}</h1>
-                    <h2 class="loginformcomponent__loginformsubheading">${properties.biometricSubheading}</h2>
-                </div>
-
-                <div class="loginformcomponent__dateofbirthsection er-pnt">
-                    <label class="ifl-cp-inp-label" for="biometric-input">${properties.usernameLabel}</label>
-                    <div class="loginformcomponent__gateofbirthinputcomponent dsp-flex align-center cg-valid">
-                        <input type="email" class="loginformcomponent__dateofbirthinput login-biometric-inp" data-validation="validateEmailId" placeholder="${properties.inputPlaceholder}" id="biometric-input">
-                        <div class="loginformcomponent__righticonplaceholder inp-rm visiblity-hdn" data-sly-test="${properties.crossIcon}">
-                            <img src="${properties.crossIcon}" alt="right-icon-placeholder">
-                            <!-- <img src="/content/dam/IFLcustomerportal/login-page/Right-Icon-Placeholder.svg" alt="right-icon-placeholder"> -->
-                        </div>
-                    </div>
-                    <div class="loginformcomponent__errormsg er-chld visiblity-hdn">
-                        <span class="loginformcomponent__otpincorrect">Please enter valid user</span>
-                    </div>
-                </div>
-
-                <div class="loginformcomponent__getotpbutton ifl-cp-btn-default" data-sly-test="${properties.blueBtn}">
-                    <button class="loginformcomponent__getotpbun continueviabiometric btn-disable"  disabled="true">${properties.blueBtn}</button>
-                </div>
-
-                <div class="loginformcomponent__facingissuse dsp-flex align-center">
-                    <span class="loginformcomponent__facingissusesubitile">${properties.facingIssuesTxt}</span>
-                    <a href="javascript:void(0)" class="loginformcomponent__facingissuseclickhere facingIssue_analytics" data-layer="true">${properties.facingIssuesAnchorTxt}</a>
-                </div>                
-            </div>
-
-            <div class="loginformcomponent__rightsection dsp-none loginbio Authentication login-bio-success biometric-status-popup body-no-scroll">
-                <div class="loginformcomponent__Authenticationsection">
-                    <div class="loginformcomponent__images">
-                        <img src="/content/dam/IFLcustomerportal/login-page/check.svg" alt="check" class="loginformcomponent__checkimg">
-                    </div>
-
-                    <div class="loginformcomponent__Authenticationsuccessful">
-                        <div class="loginformcomponent__heading">Authentication successful</div>
-                        <div class="loginformcomponent__subheading">Please press continue to login</div>
-                    </div> 
-                </div>
-                <div class="loginformcomponent__getotpbutton ifl-cp-btn-default Authenticatbtn login-bio-failure">
-                    <button class="loginformcomponent__getotpbun login-bio-suc-con" id="continue-log"> Continue</button>
-                </div>
-
-            </div>
-
-            <div class="loginformcomponent__rightsection loginbio Authentication dsp-none login-bio-failed biometric-status-popup body-no-scroll">
-                <div class="loginformcomponent__Authenticationsection">
-                    <div class="loginformcomponent__images">
-                        <img src="/content/dam/IFLcustomerportal/login-page/unsucessfull.svg" alt="check" class="loginformcomponent__checkimg">
-                    </div>
-
-                    <div class="loginformcomponent__Authenticationsuccessful">
-                        <div class="loginformcomponent__heading">Authentication Failed</div>
-                        <div class="loginformcomponent__subheading">Your Biometric Authentication is Failed, Please login via OTP!</div>
-                    </div> 
-                </div>
-                <div class="loginformcomponent__getotpbutton ifl-cp-btn-default Authenticatbtn">
-                    <a href="javascript:void(0)" class="loginformcomponent__getotpbun" id="bio-try-again">Try Again</a>
-                </div>
-            </div>
         </div>
 
-        <div class="loginformcomponent__loginviabiomatric">
-            <div class="dsp-none" data-id-check="device-and" data-sly-test="${properties.biometricImg}">
-                <div class="loginformcomponent__biomatric">
-                    <img src="${properties.biometricImg}" alt="${properties.biometricAltTxt}" class="loginformcomponent__biomatricimg">
-                </div>
-                <p class="loginformcomponent__biomatricsubheading">${properties.biometricTxt}</p>
-            </div>
-            <div class="dsp-none" data-id-check="device-ios" data-sly-test="${properties.faceIdImg}">
-                <div class="loginformcomponent__biomatric">
-                    <img src="${properties.faceIdImg}" alt="${properties.faceIdAltTxt}" class="loginformcomponent__biomatricimg">
-                </div>
-                <p class="loginformcomponent__biomatricsubheading">${properties.faceIdTxt}</p>
-            </div>
-        </div>
-        <!--pop show-->
-        <div class="continueandrevokpopup revoke dsp-none" id="login-error-popup">
-
-        </div>
-        <!-- facing eshu popup start-->
-        <div id="formoverlay" class="formoverlay"></div>
-
-        <!-- <div class="facingIssuesModal" id="loginFormFacingIssuesModal">
-          <div class="facingIssuesModalContent">
-            <div
-              class="facingIssuesModalContent__crossicon dsp-flex dsp-flex-just-end"
-            >
-              <img
-                class="facingIssuesModalContent__crossimg"
-                id="closeModal"
-                src="/content/dam/IFLcustomerportal/login-page/CrossIcon.svg"
-                alt=""
-              />
-            </div>
-            <div class="facingIssuesModalContent__details">
-              <h4 class="facingIssuesModalContent__title">
-                Facing issues with signing in?
-              </h4>
-              <p class="facingIssuesModalContent__para">
-                We're here to help you get back on track. If you're facing issues with
-                signing in to your account, don't worry, you're not alone. We
-                understand that technology can be tricky sometimes. Please have a look
-                at the following suggestions to resolve the issue:
-              </p>
-              <div class="facingIssuesModalContent__suggestioncontent">
-                <p class="facingIssuesModalContent__suggestiontitle">
-                  Double-check your email:
-                </p>
-                <p class="facingIssuesModalContent__suggestionpara">
-                  Ensure that you've entered the correct email address associated with
-                  your account. Typos happen to the best of us.
-                </p>
-                <p class="facingIssuesModalContent__suggestiontitle">
-                    Account Locked: 
-                </p>
-                <p class="facingIssuesModalContent__suggestionpara">
-                    If you've entered the wrong password multiple times, your account may be temporarily locked for security reasons. 
-                </p>
-                <p class="facingIssuesModalContent__suggestiontitle">
-                    Clear Cookies and Cache: 
-                </p>
-                <p class="facingIssuesModalContent__suggestionpara">
-                    If you're still having trouble, clearing your browser's cookies and cache might help.
-                </p>
-              </div>
-              <div class="facingIssuesModalContent__socialcontent dsp-flex center">
-                <div class="facingIssuesModalContent__whatsapp">
-                  <a href="#"
-                    ><img
-                      class="whatsappimg"
-                      src="/content/dam/IFLcustomerportal/login-page/Whatsapp.svg"
-                      alt="whatsapp"
-                  /></a>
-                </div>
-                <div class="facingIssuesModalContent__iris dsp-flex center">
-                  <div class="facingIssuesModalContent__irisicon">
-                    <img
-                      class="facingIssuesModalContent__irisimg"
-                      src="/content/dam/IFLcustomerportal/login-page/iris-icon.svg"
-                      alt="iris"
-                    />
-                  </div>
-                  <p class="facingIssuesModalContent__iristxt">Talk to IRIS</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div> -->
+        <!-- Facing Issues Popup -->
         <div class="facingIssuesModal" id="loginFormFacingIssuesModal">
             <div class="facingIssuesModalContent">
               <div class="facingIssuesModalContent__crossicon dsp-flex dsp-flex-just-end">
@@ -276,10 +73,7 @@
               <div class="facingIssuesModalContent__details">
                 <h4 class="facingIssuesModalContent__title">${properties.facingPopupTitle}</h4>
                 <p class="facingIssuesModalContent__para">
-                  <!-- We're here to help you get back on track. If you're facing issues with
-                  signing in to your account, don't worry, you're not alone. We
-                  understand that technology can be tricky sometimes. Please have a look
-                  at the following suggestions to resolve the issue: -->
+                  
                   ${properties.facingPopupRte @context='html'}
                 </p>
                 <div class="facingIssuesModalContent__suggestioncontent">
@@ -291,23 +85,9 @@
                           ${listItem.popupDetailsTitle}
                         </p>
                         <p class="facingIssuesModalContent__suggestionpara">
-                          <!-- Ensure that you've entered the correct email address associated with
-                          your account. Typos happen to the best of us. -->
                           ${listItem.popupDetailsRte @context='html'}
                         </p>
-                        <!-- <p class="facingIssuesModalContent__suggestiontitle">
-                          Account Locked:
-                        </p>
-                        <p class="facingIssuesModalContent__suggestionpara">
-                          If you've entered the wrong password multiple times, your account may be temporarily locked for security
-                          reasons.
-                        </p>
-                        <p class="facingIssuesModalContent__suggestiontitle">
-                          Clear Cookies and Cache:
-                        </p>
-                        <p class="facingIssuesModalContent__suggestionpara">
-                          If you're still having trouble, clearing your browser's cookies and cache might help.
-                        </p> -->
+                        
                 </div>
                 <div class="facingIssuesModalContent__socialcontent dsp-flex center">
                   <div class="facingIssuesModalContent__whatsapp" data-sly-test="${properties.popupWhatsappIcon}">
