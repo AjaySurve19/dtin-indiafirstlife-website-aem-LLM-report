@@ -7,7 +7,7 @@ export function treasureapi(identifier) {
             "data":
             {
                 "data": {
-                    "path": "/content/ifliwebsite/in/en/treasure-content/science-and-wellbeing",
+                    "path": document.querySelector(".treasure-featured-card .pagepath").getAttribute("name"),
                     "isCategory": true,
                     "isNameAscending": "",
                     "isNameDescending": "",
