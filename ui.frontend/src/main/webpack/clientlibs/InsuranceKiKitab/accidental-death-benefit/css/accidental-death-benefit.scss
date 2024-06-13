@@ -2,6 +2,15 @@
 @import "../../../common/common-style/css/fonts";
 @import "../../../common/common-style/css/responsive";
 
+
+.insurance-ki-kitab-breadcrumb.box-container {
+  padding: 20px 0;
+
+  @include mobile {
+    padding: 8px 16px;
+  }
+}
+
 .accidental-death-benefit-container {
 
   >.cmp-container {
@@ -9,6 +18,10 @@
 
     @include mobile {
       padding-bottom: 30px;
+    }
+
+    .insu-kitab-teaser {
+      display: none;
     }
 
     .details-page-container {
@@ -106,6 +119,12 @@
               img {
                 width: 100%;
                 height: 100%;
+              }
+
+              .arrow-orange-img,
+              .arrow-blue-img,
+              .arrow-white-img {
+                display: none;
               }
             }
           }
@@ -296,6 +315,10 @@
       padding: 0 16px;
     }
 
+    @include tab {
+      padding: 0;
+    }
+
     @include mobile {
       padding-bottom: 30px;
     }
@@ -440,6 +463,7 @@
       .play-controls {
         border-radius: 24px;
         background: none;
+        padding: 8px 24px;
 
         &.stick-play-cntrl {
           @include mobile {
@@ -574,7 +598,6 @@
   max-width: initial;
   background: var(--Brand-orange-Orange-500, #DE6000);
 
-
   @include mobile {
     padding-bottom: 32px;
   }
@@ -587,6 +610,9 @@
       padding: 0 16px;
     }
 
+    @include tab {
+      padding: 0;
+    }
 
     @include mobile {
       padding-bottom: 30px;
@@ -606,7 +632,6 @@
         gap: 14px;
       }
     }
-
 
     .accidental-details-container {
       background: var(--Brand-orange-Orange-500, #DE6000);
@@ -733,6 +758,7 @@
       .play-controls {
         border-radius: 24px;
         background: none;
+        padding: 8px 24px;
 
         &.stick-play-cntrl {
           @include mobile {
@@ -757,6 +783,10 @@
       padding: 0 16px;
     }
 
+    @include tab {
+      padding: 0;
+    }
+
     .cmp-breadcrumb__item-link span {
       color: var(--Brand-orange-Orange-900, #6C1F00);
 
@@ -778,7 +808,6 @@
 
   @include mobile {
     margin-bottom: 71px;
-
   }
 
   .cmp-container {
@@ -787,6 +816,10 @@
 
     @include laptop {
       padding: 0 16px;
+    }
+
+    @include tab {
+      padding: 0;
     }
 
     .knowledgecenter-heading {
