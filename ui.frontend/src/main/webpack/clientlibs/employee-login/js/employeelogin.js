@@ -44,6 +44,10 @@ function employeeLoginFormValidation() {
         var form = $(event.target).closest('.loginformcomponent .loginformcomponent__rightsection');
         var formValidation = isFormValid(form);
         if (formValidation) {
+            if (document.querySelector('.iflloader-section') != "") {
+                document.querySelector('.iflloader-section').style.display = "block";
+
+            }
             console.log(`VALID FORM!!!`);
             loginapi();
         }
