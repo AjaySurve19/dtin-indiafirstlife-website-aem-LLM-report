@@ -1,5 +1,6 @@
 import { treasureapi } from "./api"
-import { toggleParagraphs,featuredreadpara} from "./treasure-featured-stories";
+import { toggleParagraphs, featuredreadpara } from "./treasure-featured-stories";
+import { replaceDomain } from '../../../common/common-style/js/replace-domain.js';
 
 $('.treasure-featured-card .dropdown_section .dropdown-content li').click(function (element) { 
 
