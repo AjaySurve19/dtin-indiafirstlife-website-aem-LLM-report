@@ -1,5 +1,6 @@
 import { treasureapi } from "./api"
-import { toggleParagraphs,featuredreadpara} from "./treasure-featured-stories";
+import { toggleParagraphs, featuredreadpara } from "./treasure-featured-stories";
+import { replaceDomain } from '../../../common/common-style/js/replace-domain.js';
 
 $('.treasure-featured-card .dropdown_section .dropdown-content li').click(function (element) { 
 
@@ -39,11 +40,11 @@ function rendertreasurehtml(resp) {
     var innerHTMLdiv = '';
     for (var i = 0; i < resp.length; i++) { 
         innerHTMLdiv += ' <div class="featured-stories-card-show">';
-        innerHTMLdiv += ' <a href="'+resp[i].pagepath+'.html" class="featured-stories-card">';
+        innerHTMLdiv += ' <a href="'+replaceDomain(resp[i].pagepath)+'" class="featured-stories-card">';
         innerHTMLdiv += '  <img src="'+resp[i].treasureimage+'" alt="card-image">';
         innerHTMLdiv += '<div class="feature-description">';
         innerHTMLdiv += ' <h3  class="heading-featured-story">'+resp[i].treasuretitle+'</h3>';
-        innerHTMLdiv += '<div class="featured-para" data-fullText="' + resp[i].treasuredescription + '">' + resp[i].treasuredescription + '<div class="featured-stories-readmore">Read More</div></div>';
+        // innerHTMLdiv += '<div class="featured-para" data-fullText="' + resp[i].treasuredescription + '">' + resp[i].treasuredescription + '<div class="featured-stories-readmore">Read More</div></div>';
         innerHTMLdiv += '</div>';
         innerHTMLdiv += '</a>';
         innerHTMLdiv += '</div>';
