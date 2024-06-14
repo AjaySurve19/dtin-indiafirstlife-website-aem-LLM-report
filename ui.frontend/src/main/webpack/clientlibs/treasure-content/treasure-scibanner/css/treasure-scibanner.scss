@@ -179,6 +179,10 @@
                             mask-image: url("/content/dam/ifliwebsite/banner/treasurebg.png");
                             mask-repeat: no-repeat;
                             mask-size: 100% 100%;
+                            @include mobile{
+                            mask-image: url("/content/dam/ifliwebsite/banner/mobtresure.png");
+
+                            }
                         }
                     }
                 }
