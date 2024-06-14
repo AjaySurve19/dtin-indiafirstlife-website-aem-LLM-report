@@ -17,10 +17,17 @@
         .treasure-title {
             color: #FFFFFF;
             font-family: $gotham-pro;
-            font-size: rem(72px);
+            font-size: rem(48px);
             font-weight: map-get($font-weights, medium);
-            line-height: 77px;
-            margin: 48px 0px;
+            line-height: 57px;
+            margin: 22px 0;
+
+            @media screen and (max-width:1366px) {
+                font-size: 48px;
+                font-weight: 500;
+                line-height: 57px;
+                margin: 22px 0;
+            }
 
             @include mobile {
                 font-size: rem(40px);
@@ -158,13 +165,18 @@
 
         .custom-image-with-picture.image.image-object-contain {
             .cmp-image {
+                border-radius: 16px;
+                display: inline-block;
+
                 .cmp-image__picture {
                     img {
                         object-fit: contain;
+                        display: block;
                         border-radius: 16px;
 
                         @include mobile {
                             object-fit: unset;
+                            display: unset;
                         }
                     }
                 }
@@ -338,7 +350,7 @@
             @include mobile {
                 overflow-x: scroll;
                 display: -webkit-box;
-                height: 50px;
+                height: 56px;
                 scrollbar-color: #ffff white;
             }
 
