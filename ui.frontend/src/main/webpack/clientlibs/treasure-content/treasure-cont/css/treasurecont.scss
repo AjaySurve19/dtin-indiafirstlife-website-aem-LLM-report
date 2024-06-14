@@ -22,13 +22,6 @@
             line-height: 57px;
             margin: 22px 0;
 
-            @media screen and (max-width:1366px) {
-                font-size: 48px;
-                font-weight: 500;
-                line-height: 57px;
-                margin: 22px 0;
-            }
-
             @include mobile {
                 font-size: rem(40px);
                 line-height: 43px;
