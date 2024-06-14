@@ -241,7 +241,8 @@
                 @include mobile {
                     position: unset;
                 }
-                .index-logo-img{
+
+                .index-logo-img {
                     display: none;
                 }
 
@@ -275,9 +276,9 @@
 
 .insurance-kitab-header-orange-bg.box-container {
     max-width: inherit;
-    // padding: 16px 0;
+    padding: 16px 0;
 
-    @include mobile {
+    @include laptop {
         padding: 16px;
     }
 }
@@ -294,14 +295,15 @@
     >.cmp-container {
         max-width: 1280px;
         margin: 0 auto;
+        // padding: 16px 0;
 
-        @include laptop {
-            padding: 16px;
-        }
+        // @include laptop {
+        //     padding: 16px;
+        // }
 
-        @include mobile {
-            padding: 0;
-        }
+        // @include mobile {
+        //     padding: 0;
+        // }
 
         .Inkitab-header-container {
             width: 100%;
@@ -322,7 +324,7 @@
                     position: unset;
                 }
 
-                .index-logo-img{
+                .index-logo-img {
                     display: none;
                 }
 
