@@ -300,7 +300,8 @@
   }
 }
 
-// background-blue-css-start
+// background-bluebackground-css-start
+
 .accidental-death-benefit-container.box-container.accidental-blue-bg {
   max-width: initial;
   background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
@@ -467,6 +468,10 @@
         background: none;
         padding: 8px 24px;
 
+        @include mobile {
+          padding: 0;
+        }
+
         &.stick-play-cntrl {
           @include mobile {
             position: absolute;
@@ -505,96 +510,63 @@
   }
 }
 
-.related-blog-blue-bg.box-container {
-  max-width: initial;
+.related-blogs-bluebg-page {
   background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
 
-  @include mobile {
-    margin-bottom: 71px;
+  >.cmp-container {
+    .frequently-searched-main {
+      .teaser {
+        margin-bottom: 24px;
 
-  }
-
-  .cmp-container {
-    max-width: 1280px;
-    margin: 0 auto;
-
-    @include laptop {
-      padding: 0 16px;
-    }
-
-    .knowledgecenter-heading {
-      gap: 0;
-    }
-
-    .knowledgecenter-main {
-      .kldc-body {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 16px;
-      }
-
-      .kldc-lhs p {
-        color: var(--Grays-White, #FFF);
-      }
-
-      .kldc-card {
-        max-width: initial;
-        width: initial;
-        display: flex;
-        padding: 8px 16px;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        border-radius: 45px;
-        background: var(--Brand-Dark-Blue-Dark-Blue-50, #F1F3FC);
-
-        @include mobile {
-          margin-left: 0;
+        .cmp-teaser__content {
+          .cmp-teaser__pretitle {
+            color: var(--Grays-White, #FFF);
+          }
         }
       }
 
-      .adp-view {
-        display: flex;
-        align-items: flex-start;
-        margin-top: 24px;
-
-        .adv-click {
-          .adp-view-body {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 4px;
-
-            p {
-              color: var(--Grays-White, #FFF);
-              font-family: $gotham-pro;
-              font-size: rem(16px);
-              font-weight: map-get($font-weights, regular);
-              line-height: 18.56px;
-            }
-
-            img {
-              width: 24px;
-              height: 24px;
+      .bluebg-fs-main {
+        >.cmp-container {
+          .bluebg-fs-links {
+            a {
+              color: var(--Brand-Light-Blue-Light-Blue-800, #00517F);
+              background: var(--Brand-Dark-Blue-Dark-Blue-50, #F1F3FC);
+              border: none;
             }
           }
         }
       }
 
-      .kldc-card-title {
-        color: var(--Brand-Light-Blue-Light-Blue-800, #00517F);
+      .bluebg-view-all {
+        >.cmp-button {
+          .cmp-button__text {
+            color: var(--Grays-White, #FFF);
+
+            &::after {
+              background: url('/content/dam/ifliwebsite/icons/blue-arrow.svg');
+            }
+          }
+
+          .cmp-button-less {
+            color: var(--Grays-White, #FFF);
+
+            &::after {
+              background: url('/content/dam/ifliwebsite/icons/blue-arrow.svg');
+              transform: rotate(180deg);
+            }
+          }
+        }
       }
     }
   }
-
 }
 
-// background-blue-css-end
+// background-bluebackground-css-end
+
+/* <<<<<<<<<<<<//////////////////////////////////>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>*/
 
 
-
-
-// background-orange-css-start
+// background-orangebackground-css-start
 
 .accidental-death-benefit-container.box-container.accidental-contian-orange-bg {
   max-width: initial;
@@ -762,6 +734,10 @@
         background: none;
         padding: 8px 24px;
 
+        @include mobile {
+          padding: 0;
+        }
+
         &.stick-play-cntrl {
           @include mobile {
             position: absolute;
@@ -804,91 +780,55 @@
   }
 }
 
-.related-contian-orange-bg.box-container {
-  max-width: initial;
+.related-blogs-orange-page {
   background: var(--Brand-orange-Orange-500, #DE6000);
 
-  @include mobile {
-    margin-bottom: 71px;
-  }
+  >.cmp-container {
+    .frequently-searched-main {
+      .teaser {
+        margin-bottom: 24px;
 
-  .cmp-container {
-    max-width: 1280px;
-    margin: 0 auto;
-
-    @include laptop {
-      padding: 0 16px;
-    }
-
-    @include tab {
-      padding: 0;
-    }
-
-    .knowledgecenter-heading {
-      gap: 0;
-    }
-
-    .knowledgecenter-main {
-      .kldc-body {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 16px;
-      }
-
-      .kldc-lhs p {
-        color: var(--Grays-White, #FFF);
-      }
-
-      .kldc-card {
-        max-width: initial;
-        width: initial;
-        display: flex;
-        padding: 8px 16px;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        border-radius: 45px;
-        background: var(--Brand-Dark-Blue-Dark-Blue-50, #F1F3FC);
-
-        @include mobile {
-          margin-left: 0;
+        .cmp-teaser__content {
+          .cmp-teaser__pretitle {
+            color: var(--Grays-White, #FFF);
+          }
         }
       }
 
-      .adp-view {
-        display: flex;
-        align-items: flex-start;
-        margin-top: 24px;
-
-        .adv-click {
-          .adp-view-body {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 4px;
-
-            p {
-              color: var(--Grays-White, #FFF);
-              font-family: $gotham-pro;
-              font-size: rem(16px);
-              font-weight: map-get($font-weights, regular);
-              line-height: 18.56px;
-            }
-
-            img {
-              width: 24px;
-              height: 24px;
+      .orangebg-fs-main {
+        >.cmp-container {
+          .orangebg-fs-links {
+            a {
+              color: var(--Brand-orange-Orange-600, #C64A00);
+              background: var(--Brand-orange-Orange-50, #FFEFE4);
+              border: none;
             }
           }
         }
       }
 
-      .kldc-card-title {
-        color: var(--Brand-orange-Orange-600, #C64A00);
+      .orangebg-view-all {
+        >.cmp-button {
+          .cmp-button__text {
+            color: var(--Brand-orange-Orange-50, #FFEFE4);
+
+            &::after {
+              background: url('/content/dam/ifliwebsite/icons/orange-arrow.svg');
+            }
+          }
+
+          .cmp-button-less {
+            color: var(--Brand-orange-Orange-50, #FFEFE4);
+
+            &::after {
+              background: url('/content/dam/ifliwebsite/icons/orange-arrow.svg');
+              transform: rotate(180deg);
+            }
+          }
+        }
       }
     }
   }
-
 }
 
-// background-orange-css-start
+// background-orangebackground-css-start

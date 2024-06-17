@@ -30,7 +30,7 @@
       <picture data-sly-test="${properties.renderPicture}" class="cmp-image__picture" data-video-link="${properties.videoLink}">
         <source media="(min-width: 768px)" srcset="${properties.fileReference}">
         <source media="(max-width: 767px)" srcset="${properties.mobileImage}">
-        <img src="${properties.fileReference}" alt="${properties.alt}"  width="${image.width}" height="${image.height}">
+        <img src="${properties.fileReference}" title="${image.displayPopupTitle && image.title}" alt="${image.alt || true}"  width="${image.width}" height="${image.height}">
       </picture>
   </a>
   <span class="cmp-image__title" itemprop="caption" data-sly-test="${!image.displayPopupTitle && image.title}">${image.title}</span>

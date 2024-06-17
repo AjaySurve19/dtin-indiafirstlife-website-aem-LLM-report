@@ -1,0 +1,109 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+.ti-popup-main {
+    display: none;
+    background-color: rgba(0, 0, 0, .5);
+    height: 100%;
+    justify-content: center;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 16;
+    align-items: center;
+
+    .cmp-container {
+        width: 100%;
+        background: #F4F3F4;
+        padding: 28px 32px;
+        max-width: 554px;
+        margin: 0 auto;
+        border-radius: 16px;
+        @include mobile {
+            padding: 24px 20px;
+            margin: 24px;
+        }
+        .cross-close-ticontainer {
+            text-align: end;
+            margin-bottom: 13px;
+            @include mobile {
+                margin-bottom: 24px;
+            }
+            .cmp-image {
+               img {
+                width: 18px;
+                height: 18px;
+               } 
+            }
+        }
+
+        .target-invest-popup {
+
+            .cmp-teaser {
+                display: flex;
+                gap: 24px;
+
+                @include mobile {
+                    flex-direction: column-reverse;
+                }
+
+                .cmp-teaser__content {
+                    .cmp-teaser__title {
+                        font-family: $gotham-pro;
+                        color: #221F20;
+                        font-size: 24px;
+                        font-weight: 500;
+                        line-height: 25.92px;
+                    }
+
+                    .cmp-teaser__description {
+                        p {
+                            font-family: $gotham-pro;
+                            color: #221F20;
+                            font-size: 14px;
+                            font-weight: 400;
+                            line-height: 19.6px;
+                            letter-spacing: -0.2px;
+                            margin-top: 8px;
+                            margin-right: 10px;
+                        }
+                    }
+
+                    .cmp-teaser__action-container {
+                        padding: 16px 24px 16px 24px;
+                        background: #B81E20;
+                        border-radius: 100px;
+                        margin-top: 44px;
+                        text-align: center;
+                        width: 82.8%;
+
+                        @include mobile {
+                            width: 100%;
+                        }
+
+                        a {
+                            font-family: $gotham-pro;
+                            font-size: 14px;
+                            color: #FFFFFF;
+                        }
+                    }
+                }
+            }
+
+            .cmp-teaser__image {
+                .cmp-image {
+                    width: 100%;
+                }
+
+                .cmp-image__image {
+                    max-width: 279px;
+                    max-height: 220px;
+                    width: unset;
+                }
+            }
+        }
+    }
+
+}
