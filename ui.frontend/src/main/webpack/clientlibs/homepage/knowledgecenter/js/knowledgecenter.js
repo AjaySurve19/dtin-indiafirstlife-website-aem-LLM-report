@@ -1,15 +1,5 @@
 $(document).ready(function () {
-  if (window.innerWidth > 319 && window.innerWidth < 767) {
-    $(".kldc-body-slick").slick({
-      arrows: false,
-      autoplay: false,
-      slidesToShow: 1.3,
-      slidesToScroll: 1,
-      infinite: false
-    });
-  } else {
-    console.log("Desktop View!!");
-  }
+  slickInit();
 });
 
 $(document).ready(function() {
@@ -27,6 +17,24 @@ $(document).ready(function() {
     var newactiveTab = $(this).attr("data-tab");
     $("#" + newactiveTab).addClass("active");
     $(this).addClass("active");
-    $(".kldc-body").slick('refresh');
+    // $(".kldc-body").slick('refresh');
+    $('.kldc-body').slick('unslick');
+    slickInit();
+    // $("#" + newactiveTab + ".kldc-body").slick('refresh');
   });
 });
+
+
+function slickInit() {
+  if (window.innerWidth > 319 && window.innerWidth < 767) {
+    $(".kldc-body-slick").slick({
+      arrows: false,
+      autoplay: false,
+      slidesToShow: 1.3,
+      slidesToScroll: 1,
+      infinite: false
+    });
+  } else {
+    console.log("Desktop View!!");
+  }
+}

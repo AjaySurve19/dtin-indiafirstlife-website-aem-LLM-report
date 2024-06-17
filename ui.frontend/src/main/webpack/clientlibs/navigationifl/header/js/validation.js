@@ -84,7 +84,7 @@ export var validationobj = {
     onlynumeric: onlynumeric,
     /* otpValidation: otpValidation */
     dobValidation: dobValidation,
-    onlynumericMobile:onlynumericValidation,
+    onlynumericMobile: onlynumericValidation,
 };
 
 
@@ -322,6 +322,8 @@ function notEmptyValidation(event) {
     var _obj = returnValidationElements(event);
     var currentElement = _obj.ele;
     var currentValue = _obj.value;
+    currentValue = currentValue.replace(/\s/g, "");
+    event.currentTarget.value = currentValue;
     var fvc = _obj.fvc;
     if (currentValue) {
         $(currentElement).find(".error-txt").text("");
@@ -609,12 +611,12 @@ function onlynumericValidation(event) {
     var currentElement = _obj.ele;
     var currentValue = _obj.value;
     var fvc = _obj.fvc;
-  
+
     // Remove non-numeric characters from the input value 
     var numericValue = currentValue.replaceAll(/[^0-9]/g, '').replaceAll(/(\..*?)\..*/g, '$1');
     event.currentTarget.value = numericValue;
     if (currentValue !== "" && currentValue != undefined) {
-        if (currentValue.length < 3 ) {
+        if (currentValue.length < 3) {
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").removeClass("d-none");
             $(currentElement).find(".error-txt").text("Please enter valid mobile number");
@@ -632,7 +634,7 @@ function onlynumericValidation(event) {
         fvc.querySelector("input").classList.add("error-active");
         fvc.classList.remove("valid");
     }
-  }
+}
 
 function coialphanumberic(event) {
     var _obj = returnValidationElements(event);
@@ -883,7 +885,7 @@ function dobValidation(event) {
     if (currentValue != "" && currentValue != undefined) {
         if (!pattern.test(currentValue)) {
             $(currentElement).find(".error-txt").addClass("d-block");
-            $(currentElement).find(".error-txt").css("display","block");
+            $(currentElement).find(".error-txt").css("display", "block");
             $(currentElement).find(".error-txt").removeClass("d-none");
             $(currentElement).find(".error-txt").text("Please Enter Valid Date of Birth (dd/mm/yyyy)");
             fvc.classList.remove("valid");
@@ -900,7 +902,7 @@ function dobValidation(event) {
             if (isNaN(dobDate.getTime()) || dobDate > new Date()) {
                 // Invalid date or future date
                 $(currentElement).find(".error-txt").addClass("d-block");
-                $(currentElement).find(".error-txt").css("display","block");
+                $(currentElement).find(".error-txt").css("display", "block");
                 $(currentElement).find(".error-txt").removeClass("d-none");
                 $(currentElement).find(".error-txt").text("Please Enter Valid Date of Birth");
                 fvc.classList.remove("valid");
@@ -917,13 +919,13 @@ function dobValidation(event) {
         if ($(currentElement).find('input').data('key') == 'childValidation') {
             if (isOlderThan18(currentValue)) {
                 $(currentElement).find(".error-txt").removeClass("d-block");
-                $(currentElement).find(".error-txt").css("display","none");
+                $(currentElement).find(".error-txt").css("display", "none");
                 $(currentElement).find(".error-txt").addClass("d-none");
                 $(currentElement).find(".error-txt").text("");
                 event.currentTarget.classList.remove("error-active");
             } else {
                 $(currentElement).find(".error-txt").addClass("d-block");
-                $(currentElement).find(".error-txt").css("display","block");
+                $(currentElement).find(".error-txt").css("display", "block");
                 $(currentElement).find(".error-txt").removeClass("d-none");
                 $(currentElement).find(".error-txt").text("DOB Should be 18 Above");
                 event.currentTarget.classList.add("error-active");
@@ -932,7 +934,7 @@ function dobValidation(event) {
 
     } else {
         $(currentElement).find(".error-txt").addClass("d-block");
-        $(currentElement).find(".error-txt").css("display","block");
+        $(currentElement).find(".error-txt").css("display", "block");
         $(currentElement).find(".error-txt").removeClass("d-none");
         $(currentElement).find(".error-txt").text("Please Enter Date of Birth");
         fvc.classList.remove("valid");
