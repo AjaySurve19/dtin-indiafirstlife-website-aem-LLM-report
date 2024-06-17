@@ -14,11 +14,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 listItems[i].style.display = (listItems[i].style.display === "none") ? "list-item" : "none";
             }
             if (button.textContent === "Read Less") {
+                ctaInteraction(document.querySelector('.cmp-tabs__tabpanel--active .invest-strateg-tab-contnr .invest-strateg-btn  .cmp-button').innerText.trim(), document.querySelector('.investment-strategies-contnr .invest-strateg-tabs .cmp-tabs__tablist .cmp-tabs__tab--active').innerText.trim(), document.querySelector('.investment-strategies-contnr .invest-strateg-teaser .cmp-teaser__content').innerText.trim(),'','');
                 button.textContent = "Read More";
-                ctaInteraction(document.querySelector('.cmp-tabs__tabpanel--active .invest-strateg-tab-contnr .invest-strateg-btn  .cmp-button').innerText.trim(), document.querySelector('.investment-strategies-contnr .invest-strateg-tabs .cmp-tabs__tablist .cmp-tabs__tab--active').innerText.trim(), document.querySelector('.investment-strategies-contnr .invest-strateg-teaser .cmp-teaser__content').innerText.trim(),'','');
             } else {
-                button.textContent = "Read Less";
                 ctaInteraction(document.querySelector('.cmp-tabs__tabpanel--active .invest-strateg-tab-contnr .invest-strateg-btn  .cmp-button').innerText.trim(), document.querySelector('.investment-strategies-contnr .invest-strateg-tabs .cmp-tabs__tablist .cmp-tabs__tab--active').innerText.trim(), document.querySelector('.investment-strategies-contnr .invest-strateg-teaser .cmp-teaser__content').innerText.trim(),'','');
+                button.textContent = "Read Less";
             }
             
         });
