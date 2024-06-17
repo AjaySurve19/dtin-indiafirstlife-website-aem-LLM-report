@@ -214,6 +214,15 @@
                                         font-weight: map-get($font-weights, medium);
                                         font-family: $gotham-pro;
                                     }
+                                    &__wrap{
+                                        position: relative;
+                                        display: flex;
+                                        align-items: center;
+                                    }
+                                    &__close{
+                                        position: absolute;
+                                        right: 14px;
+                                    }
                                 }
                             }
                         }

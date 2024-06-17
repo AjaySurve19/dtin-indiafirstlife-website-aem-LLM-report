@@ -53,13 +53,13 @@ if (dropdownOptions.length > 0) {
         event.target.parentNode.parentNode.classList.remove("dsp-block");
         event.target.parentNode.parentNode.classList.add("dsp-none");
       } else {
-        if(event.target.tagName != "INPUT")
+        if(!event.target.closest(".dropdown-search__wrap"))
         {
           event.target.parentNode.classList.remove("dsp-block");
           event.target.parentNode.classList.add("dsp-none");
         }
       }
-      if(event.target.tagName != "INPUT")
+      if(!event.target.closest(".dropdown-search__wrap"))
       {
         event.target.closest(".dropdown_cont").classList.remove("rotate_img");
       }
@@ -80,6 +80,13 @@ function closeDropdown(selectContainer) {
       dropdownContent.classList.remove("dsp-block");
       dropdownContent.classList.add("dsp-none");
       dropdownContent.closest(".dropdown_cont").classList.remove("rotate_img");
+      if(dropdownContent.closest(".medi-addr").dataset.dropdownSearch == "true"){
+        dropdownContent.querySelector(".dropdown-search").value = "";
+        dropdownContent.querySelector(".dropdown-search__close").style.display = "none";
+        dropdownContent.querySelectorAll("li").forEach(function(dropElems) {
+          dropElems.style.display = "";
+        });
+      }
     }
     });
 }
