@@ -36,11 +36,13 @@ function initializeFAQ() {
         faqItems[i].classList.toggle("hidden");
       }
       if (loadMoreButton.textContent === "Load less") {
+        ctaInteraction(document.querySelector(".faq-main-container .cmp-container .gift-more-btn .cmp-button").textContent.trim(),
+          document.querySelector(".faq-teaser-mn .cmp-teaser .cmp-teaser__title").textContent.trim(), 'FAQs Informed Decisions Start Here', '', '')
         loadMoreButton.textContent = "Load more";
-        ctaInteraction(document.querySelector(".faq-main-container .cmp-container .gift-more-btn .cmp-button").textContent.trim(),document.querySelector(".faq-teaser-mn .cmp-teaser .cmp-teaser__title").textContent.trim(),'','faqs')
       } else {
+        ctaInteraction(document.querySelector(".faq-main-container .cmp-container .gift-more-btn .cmp-button").textContent.trim(),
+        document.querySelector(".faq-teaser-mn .cmp-teaser .cmp-teaser__title").textContent.trim(), 'FAQs Informed Decisions Start Here', '', '')
         loadMoreButton.textContent = "Load less";
-        ctaInteraction(document.querySelector(".faq-main-container .cmp-container .gift-more-btn .cmp-button").textContent.trim(),document.querySelector(".faq-teaser-mn .cmp-teaser .cmp-teaser__title").textContent.trim(),'','faqs')
 
 
       }

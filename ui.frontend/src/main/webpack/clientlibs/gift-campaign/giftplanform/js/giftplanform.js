@@ -474,7 +474,7 @@ document.getElementById("contact-js").addEventListener("click", function () {
 document.getElementById("closePopupBtn").addEventListener("click", function () {
   document.getElementById("thankYouPopup").style.display = "none";
   document.body.classList.remove("popup-open");
-  ctaInteraction('close button',document.querySelector('#closePopupBtn').innerText.trim(), "gift city campaign lead form", '','');
+  ctaInteraction('close button',  '', "gift city campaign lead form", '','');
 });
 
 window.addEventListener("click", function (event) {
