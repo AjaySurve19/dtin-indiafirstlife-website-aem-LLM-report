@@ -697,44 +697,54 @@
                                 gap: 13px;
                                 width: 100%;
                                 max-width: 282px;
+                                .cmp-teaser__link{
+                                    display: flex;
+                                    flex-direction: column-reverse;
+                                    gap: 13px;
+                                    .cmp-teaser__content {
 
-                                .cmp-teaser__content {
-                                    .cmp-teaser__title {
-                                        font-family: $gotham-pro;
-                                        font-size: rem(16px);
-                                        font-weight: map-get($font-weights, medium);
-                                        line-height: 19px;
-                                        letter-spacing: -0.20000000298023224px;
-                                        text-align: center;
-
-                                        @include mobile {
-                                            font-size: rem(10px);
-                                            line-height: 11px;
+                                       
+                                        .cmp-teaser__title {
+                                            font-family: $gotham-pro;
+                                            font-size: rem(16px);
+                                            font-weight: map-get($font-weights, medium);
+                                            line-height: 19px;
+                                            letter-spacing: -0.20000000298023224px;
+                                            text-align: center;
+                                            color: #000000;
+    
+                                            @include mobile {
+                                                font-size: rem(10px);
+                                                line-height: 11px;
+                                            }
                                         }
                                     }
-                                }
-
-                                .cmp-teaser__image {
-                                    .cmp-image {
-                                        width: 100%;
-                                        height: 100%;
-
-                                        img {
-                                            max-width: 282px;
-                                            max-height: 282px;
+                                    .cmp-teaser__image {
+                                        .cmp-image {
                                             width: 100%;
                                             height: 100%;
-
-                                            @include mobile {
-                                                min-width: 71.75px;
-                                                min-height: 73.51px;
-
+    
+                                            img {
+                                                max-width: 282px;
+                                                max-height: 282px;
+                                                width: 100%;
+                                                height: 100%;
+    
+                                                @include mobile {
+                                                    min-width: 71.75px;
+                                                    min-height: 73.51px;
+    
+                                                }
+    
+    
                                             }
-
-
                                         }
                                     }
                                 }
+
+                             
+
+                              
                             }
                         }
 
