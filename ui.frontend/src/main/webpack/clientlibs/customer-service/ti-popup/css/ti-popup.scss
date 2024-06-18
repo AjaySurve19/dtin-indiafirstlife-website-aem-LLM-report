@@ -21,21 +21,25 @@
         max-width: 554px;
         margin: 0 auto;
         border-radius: 16px;
+
         @include mobile {
             padding: 24px 20px;
             margin: 24px;
         }
+
         .cross-close-ticontainer {
             text-align: end;
             margin-bottom: 13px;
+
             @include mobile {
                 margin-bottom: 24px;
             }
+
             .cmp-image {
-               img {
-                width: 18px;
-                height: 18px;
-               } 
+                img {
+                    width: 18px;
+                    height: 18px;
+                }
             }
         }
 
@@ -106,4 +110,177 @@
         }
     }
 
+}
+
+
+.ti-cgol-main-cont {
+    display: none;
+    
+    >.cmp-container {
+        width: 100%;
+        background: #F4F3F4;
+        padding: 32px;
+        max-width: 640px;
+        margin: 0 auto;
+        border-radius: 16px;
+
+        .textimag-choosegoal-teaser {
+            .cmp-teaser {
+                display: flex;
+                flex-direction: column-reverse;
+                margin-bottom: 32px;
+                gap: 20px;
+
+                .cmp-teaser__content {
+                    .cmp-teaser__title {
+                        font-size: 48px;
+                        font-weight: 500;
+                        font-family: $gotham-pro;
+                        line-height: 55.68px;
+                        color: #DE6000;
+                    }
+
+                    .cmp-teaser__description {
+                        p {
+                            font-size: 16px;
+                            font-weight: 400;
+                            font-family: $gotham-pro;
+                            line-height: 19px;
+                            color: #DE6000;
+                        }
+                    }
+                }
+
+                .cmp-teaser__image {
+                    .cmp-image {
+                        text-align: end;
+
+                        .cmp-image__image {
+                            width: 18px;
+                            height: 19px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .ti-choose-goal {
+            >.cmp-container {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 15px 12px;
+
+                .ti-choosegoal-teaser {
+                    position: relative;
+                    width: 48.4%;
+
+
+                    @include tab {
+                        min-height: 64px;
+                    }
+
+                    @include mobile {
+                        width: 31.6%;
+                        min-height: initial;
+                    }
+
+                    .cmp-teaser {
+                        height: 100%;
+
+                        &__link {
+                            height: 100%;
+                            display: flex;
+                            flex-direction: row-reverse;
+                            justify-content: flex-end;
+                            text-decoration: none;
+                            gap: 10px;
+                            border-radius: 16px;
+                            background: #003E61;
+                            padding: 12px 16px;
+                            align-items: center;
+
+                            @include laptop {
+                                padding: 8px 16px;
+                            }
+
+                            &::after {
+                                content: url('/content/dam/ifliwebsite/icons/banner-arrow.png');
+                                position: absolute;
+                                display: block;
+                                width: 24px;
+                                height: 24px;
+                                right: 16px;
+                                top: 33%;
+
+                                @include laptop {
+                                    right: 8px;
+                                }
+
+                                @include mobile {
+                                    display: none;
+                                }
+                            }
+
+                            @include tab {
+                                align-items: center;
+                            }
+
+                            @include mobile {
+                                gap: 12px;
+                                flex-direction: column-reverse;
+                                align-items: center;
+                                padding: 12px 16px;
+                            }
+                        }
+
+                        &__content {
+                            display: flex;
+                            align-items: center;
+                            width: 66%;
+
+                            @include mobile {
+                                width: auto;
+                            }
+                        }
+
+                        &__title {
+                            color: #FFFFFF;
+                            font-family: $gotham-pro;
+                            font-size: rem(14px);
+                            font-style: normal;
+                            font-weight: map-get($font-weights, medium); //Figma : 400
+                            line-height: 16.24px;
+                            letter-spacing: -0.28px;
+
+                            @include tab {
+                                line-height: 24px;
+                            }
+
+                            @include mobile {
+                                text-align: center;
+                                letter-spacing: -0.1px;
+                                line-height: 16px;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 20.72px;
+                            }
+                        }
+
+                        &__image {
+                            width: 40px;
+                            height: 40px;
+
+                            @include tab {
+                                width: 32px;
+                                height: 32px;
+                                display: flex;
+                                align-items: center;
+                            }
+                        }
+                    }
+
+                }
+            }
+        }
+    }
 }
