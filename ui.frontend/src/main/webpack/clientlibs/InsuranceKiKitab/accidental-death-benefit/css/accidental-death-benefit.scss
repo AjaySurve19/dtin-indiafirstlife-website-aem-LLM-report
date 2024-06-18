@@ -475,6 +475,11 @@
       .accidl-img {
         max-width: 466px;
         min-height: 350px;
+
+        @include mobile {
+          max-width: 343px;
+          min-height: 269px;
+        }
       }
 
       .play-controls {
@@ -758,6 +763,11 @@
       .accidl-img {
         max-width: 466px;
         min-height: 350px;
+
+        @include mobile {
+          max-width: 343px;
+          min-height: 269px;
+        }
       }
 
       .play-controls {
