@@ -358,15 +358,19 @@
 
         .loginformcomponent__mobilenumbersection{
 
-            // min-width: rem(519px);
-
-            // margin-bottom: rem(32px);
-
             margin-bottom: rem(18px);
 
-            // display: none;
-
-
+            &.policy-employee-login{
+                margin-top: 10px;
+            }
+            .ifl-cp-inp-label{
+                &::after {
+                    content: "*";
+                    color: red; /* Change color as needed */
+                }
+            }
+                
+              
 
             .loginformcomponent__mobilenumbersubheading{
 
@@ -615,6 +619,7 @@
                             position: absolute;
                             right: 14px;
                             top: 8px;
+                            cursor: pointer;
                         }
                         .loginformcomponent__inputnumberfield{
 
@@ -622,7 +627,7 @@
 
                             font-family: "Gotham Pro";
 
-                            padding: 0 15px;
+                            padding: 0 43px 0 15px;
 
                             font-size: rem(16px);
 
@@ -707,7 +712,7 @@
             }
 
         }
-
+        
 
 
         .active-tab{
