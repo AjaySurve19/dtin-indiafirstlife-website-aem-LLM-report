@@ -301,10 +301,13 @@
 }
 
 // background-bluebackground-css-start
+.accidental-container-bluebg{
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+}
 
 .accidental-death-benefit-container.box-container.accidental-blue-bg {
   max-width: initial;
-  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  // background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
 
 
   @include mobile {
@@ -504,7 +507,7 @@
 
 .breadcrumb.page-breadcrumb.box-container.accidental-blue-dbbg {
   max-width: initial;
-  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  // background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
 
   .cmp-breadcrumb {
     max-width: 1280px;
@@ -530,7 +533,7 @@
 }
 
 .related-blogs-bluebg-page {
-  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  // background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
 
   >.cmp-container {
     .frequently-searched-main {
@@ -588,10 +591,13 @@
 
 
 // background-orangebackground-css-start
+.accidental-container-orangebg{
+  background: var(--Brand-orange-Orange-500, #DE6000);
+}
 
 .accidental-death-benefit-container.box-container.accidental-contian-orange-bg {
   max-width: initial;
-  background: var(--Brand-orange-Orange-500, #DE6000);
+  // background: var(--Brand-orange-Orange-500, #DE6000);
 
   @include mobile {
     padding-bottom: 32px;
@@ -792,7 +798,7 @@
 
 .breadcrumb.page-breadcrumb.box-container.accidental-Breadcrumb-orange-bg {
   max-width: initial;
-  background: var(--Brand-orange-Orange-500, #DE6000);
+  // background: var(--Brand-orange-Orange-500, #DE6000);
 
   .cmp-breadcrumb {
     max-width: 1280px;
@@ -822,7 +828,7 @@
 }
 
 .related-blogs-orange-page {
-  background: var(--Brand-orange-Orange-500, #DE6000);
+  // background: var(--Brand-orange-Orange-500, #DE6000);
 
   >.cmp-container {
     .frequently-searched-main {
