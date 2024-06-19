@@ -8,18 +8,20 @@ $(document).ready(function() {
   // $(".tab-content:first").addClass("active");
 
   // Handle tab clicks
-  $(".d-tabs").click(function() {
-    // Remove the 'active' class from all tabs and tab contents
-    $(".d-tabs").removeClass("active");
-    $(".klc-body-main .kldc-body").removeClass("active");
+  $(".d-tabs").click(function () {
+    if ($(".d-tabs").length > 1) {
+      // Remove the 'active' class from all tabs and tab contents
+      $(".d-tabs").removeClass("active");
+      $(".klc-body-main .kldc-body").removeClass("active");
 
-    // Add the 'active' class to the clicked tab and corresponding tab content
-    var newactiveTab = $(this).attr("data-tab");
-    $("#" + newactiveTab).addClass("active");
-    $(this).addClass("active");
-    // $(".kldc-body").slick('refresh');
-    $('.kldc-body').slick('unslick');
-    slickInit();
+      // Add the 'active' class to the clicked tab and corresponding tab content
+      var newactiveTab = $(this).attr("data-tab");
+      $("#" + newactiveTab).addClass("active");
+      $(this).addClass("active");
+      // $(".kldc-body").slick('refresh');
+      $('.kldc-body').slick('unslick');
+      slickInit();
+    }
     // $("#" + newactiveTab + ".kldc-body").slick('refresh');
   });
 });
