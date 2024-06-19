@@ -1,3 +1,5 @@
+import { ctaInteraction } from "../../../analytics/js/data-layer";
+
 function initializeFAQ() {
   var acc = document.querySelectorAll(".gift-plan-faq-confg .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements .cmp-contentfragment__element--faqQuestion");
 
@@ -34,9 +36,15 @@ function initializeFAQ() {
         faqItems[i].classList.toggle("hidden");
       }
       if (loadMoreButton.textContent === "Load less") {
+        ctaInteraction(document.querySelector(".faq-main-container .cmp-container .gift-more-btn .cmp-button").textContent.trim(),
+          document.querySelector(".faq-teaser-mn .cmp-teaser .cmp-teaser__title").textContent.trim(), 'FAQs Informed Decisions Start Here', '', '')
         loadMoreButton.textContent = "Load more";
       } else {
+        ctaInteraction(document.querySelector(".faq-main-container .cmp-container .gift-more-btn .cmp-button").textContent.trim(),
+        document.querySelector(".faq-teaser-mn .cmp-teaser .cmp-teaser__title").textContent.trim(), 'FAQs Informed Decisions Start Here', '', '')
         loadMoreButton.textContent = "Load less";
+
+
       }
     });
   });

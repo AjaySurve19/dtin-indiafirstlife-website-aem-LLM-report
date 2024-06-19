@@ -2,14 +2,29 @@
 @import "../../../common/common-style/css/fonts";
 @import "../../../common/common-style/css/responsive";
 
+
+.insurance-ki-kitab-breadcrumb.box-container {
+  >.cmp-breadcrumb {
+    padding: 20px 0;
+
+    @include tab {
+      padding: 0;
+    }
+  }
+}
+
 .accidental-death-benefit-container {
 
   >.cmp-container {
     width: 100%;
 
-    // @include mobile {
-    //   margin-bottom: 74px;
-    // }
+    @include mobile {
+      padding-bottom: 30px;
+    }
+
+    .insu-kitab-teaser {
+      display: none;
+    }
 
     .details-page-container {
       padding: 16px 0px;
@@ -20,8 +35,9 @@
       gap: 24px;
 
       @include mobile {
-        flex-direction: column;
+        flex-direction: column-reverse;
         gap: 16px;
+        position: relative;
       }
 
       .accidental-details-container {
@@ -105,6 +121,12 @@
               img {
                 width: 100%;
                 height: 100%;
+              }
+
+              .arrow-orange-img,
+              .arrow-blue-img,
+              .arrow-white-img {
+                display: none;
               }
             }
           }
@@ -216,7 +238,7 @@
         background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
 
         @include mobile {
-          padding: 16px;
+          // padding: 0;
           align-items: center;
           justify-content: center;
         }
@@ -264,7 +286,7 @@
       .stick-play-cntrl {
         @include mobile {
           position: fixed;
-          bottom: 0px;
+          bottom: 0;
           left: 0;
           z-index: 16;
           border-radius: 24px 24px 0px 0px;
@@ -278,20 +300,150 @@
   }
 }
 
+// background-bluebackground-css-start
+.accidental-container-bluebg{
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+}
+
 .accidental-death-benefit-container.box-container.accidental-blue-bg {
   max-width: initial;
-  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  // background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+
+
+  @include mobile {
+    padding-bottom: 32px;
+  }
 
   .cmp-container {
     max-width: 1280px;
     margin: 0 auto;
 
+    @include laptop {
+      padding: 0 16px;
+    }
+
+    @include tab {
+      padding: 0;
+    }
+
+    @include mobile {
+      padding-bottom: 30px;
+    }
+
+    .insu-kitab-teaser {
+      display: none;
+
+      @include mobile {
+        display: block;
+        padding-top: 16px;
+      }
+
+      >.cmp-teaser {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+
+
     .accidental-details-container {
       background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
       padding: 32px 0px;
+      max-width: 674px;
 
       @include mobile {
-        padding: 16px 0px;
+        padding: 0;
+        padding-top: 16px;
+        gap: 8px;
+      }
+
+      .details-links {
+        border-bottom: 1px solid #5571AF;
+
+        @include mobile {
+          padding-bottom: 8px;
+        }
+
+        .accidental-t {
+          .dropdown_container {
+            width: 84px;
+
+            &::after {
+              content: url('/content/dam/ifliwebsite/insurance-ki-kitab/blue-down-img.svg');
+            }
+
+            @include mobile {
+              background: transparent;
+              border: none;
+
+              &::after {
+                content: url('/content/dam/ifliwebsite/insurance-ki-kitab/arrow-down-icons.svg');
+              }
+            }
+
+            .dropdown_wrap {
+
+              p {
+                color: #19417A;
+                font-family: "Devanagari MT";
+                font-size: rem(18px);
+                font-weight: map-get($font-weights, bold);
+
+                @include mobile {
+                  color: $primary-white;
+                }
+              }
+            }
+          }
+        }
+
+        .Download-link {
+          @include mobile {
+            background: transparent;
+            border: none;
+          }
+
+          .arrow-black-img {
+            display: none;
+          }
+
+          .arrow-white-img {
+            display: none;
+
+            @include mobile {
+              display: block;
+            }
+          }
+
+          .arrow-orange-img {
+            display: none;
+          }
+
+          .arrow-blue-img {
+            display: block;
+
+            @include mobile {
+              display: none;
+            }
+          }
+        }
+
+        .share-link {
+          .share-link__button {
+            &::before {
+              content: url('/content/dam/ifliwebsite/insurance-ki-kitab/blue-share-img.svg');
+            }
+
+            @include mobile {
+              background: transparent;
+              border: none;
+
+              &::before {
+                content: url('/content/dam/ifliwebsite/insurance-ki-kitab/share_link_white.svg');
+              }
+            }
+          }
+        }
       }
 
       .accidental-tittle {
@@ -316,18 +468,37 @@
     }
 
     .details-links {
-      border-bottom: 1px solid #849AD6;
-      ;
+      border-bottom: 1px solid #FFEFE4;
     }
 
     .accidental-picture {
-      .play-controls {
-        border-radius: 24px;
-        background: rgba(237, 244, 253, 0.20);
+      max-width: 582px;
+      align-items: center;
+
+      .accidl-img {
+        max-width: 466px;
+        min-height: 350px;
 
         @include mobile {
-          border-radius: 24px 24px 0px 0px;
-          background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
+          max-width: 343px;
+          min-height: 269px;
+        }
+      }
+
+      .play-controls {
+        border-radius: 24px;
+        background: none;
+        padding: 8px 24px;
+
+        @include mobile {
+          padding: 0;
+        }
+
+        &.stick-play-cntrl {
+          @include mobile {
+            position: absolute;
+            bottom: -40px;
+          }
         }
       }
     }
@@ -336,102 +507,377 @@
 
 .breadcrumb.page-breadcrumb.box-container.accidental-blue-dbbg {
   max-width: initial;
-  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  // background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
 
   .cmp-breadcrumb {
     max-width: 1280px;
     margin: 0 auto;
+
+    @include laptop {
+      padding: 0 16px;
+    }
 
     .cmp-breadcrumb__item-link span {
       color: var(--Grays-White, #FFF);
 
       &::after {
         content: url('/content/dam/ifliwebsite/icons/white-arrow-bd.svg');
+        // color: var(--Brand-orange-Orange-900, #6C1F00);
       }
     }
 
     .cmp-breadcrumb__item--active span {
-      color: var(--Grays-Gray-400, #9E9A9B);
+      color: var(--Grays-White, #9E9A9B);
     }
   }
 }
 
-.related-blog-blue-bg.box-container {
+.related-blogs-bluebg-page {
+  // background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+
+  >.cmp-container {
+    .frequently-searched-main {
+      .teaser {
+        margin-bottom: 24px;
+
+        .cmp-teaser__content {
+          .cmp-teaser__pretitle {
+            color: var(--Grays-White, #FFF);
+            // font-weight: map-get($font-weights, regular);
+          }
+        }
+      }
+
+      .bluebg-fs-main {
+        >.cmp-container {
+          .bluebg-fs-links {
+            a {
+              color: var(--Brand-Light-Blue-Light-Blue-800, #00517F);
+              background: var(--Brand-Dark-Blue-Dark-Blue-50, #F1F3FC);
+              border: none;
+              // font-weight: map-get($font-weights, regular);
+            }
+          }
+        }
+      }
+
+      .bluebg-view-all {
+        >.cmp-button {
+          .cmp-button__text {
+            color: var(--Grays-White, #FFF);
+
+            &::after {
+              background: url('/content/dam/ifliwebsite/icons/blue-arrow.svg');
+            }
+          }
+
+          .cmp-button-less {
+            color: var(--Grays-White, #FFF);
+
+            &::after {
+              background: url('/content/dam/ifliwebsite/icons/blue-arrow.svg');
+              transform: rotate(180deg);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// background-bluebackground-css-end
+
+/* <<<<<<<<<<<<//////////////////////////////////>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>*/
+
+
+// background-orangebackground-css-start
+.accidental-container-orangebg{
+  background: var(--Brand-orange-Orange-500, #DE6000);
+}
+
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg {
   max-width: initial;
-  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  // background: var(--Brand-orange-Orange-500, #DE6000);
 
   @include mobile {
-    margin-bottom: 71px;
-
+    padding-bottom: 32px;
   }
 
   .cmp-container {
     max-width: 1280px;
     margin: 0 auto;
 
-    .knowledgecenter-heading {
-      gap: 0;
+    @include laptop {
+      padding: 0 16px;
     }
 
-    .knowledgecenter-main {
-      .kldc-body {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 16px;
+    @include tab {
+      padding: 0;
+    }
+
+    @include mobile {
+      padding-bottom: 30px;
+    }
+
+    .insu-kitab-teaser {
+      display: none;
+
+      @include mobile {
+        display: block;
+        padding-top: 16px;
       }
 
-      .kldc-lhs p {
-        color: var(--Grays-White, #FFF);
-      }
-
-      .kldc-card {
-        max-width: initial;
-        width: initial;
-        display: flex;
-        padding: 8px 16px;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        border-radius: 45px;
-        background: var(--Brand-Dark-Blue-Dark-Blue-50, #F1F3FC);
-
-        @include mobile {
-          margin-left: 0;
-        }
-      }
-
-      .adp-view {
+      >.cmp-teaser {
         display: flex;
         align-items: flex-start;
-        margin-top: 24px;
+        gap: 14px;
+      }
+    }
 
-        .adv-click {
-          .adp-view-body {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 4px;
+    .accidental-details-container {
+      background: var(--Brand-orange-Orange-500, #DE6000);
+      padding: 32px 0px;
+      max-width: 674px;
 
-            p {
-              color: var(--Grays-White, #FFF);
-              font-family: $gotham-pro;
-              font-size: rem(16px);
-              font-weight: map-get($font-weights, regular);
-              line-height: 18.56px;
+      @include mobile {
+        padding: 0;
+        padding-top: 16px;
+        gap: 8px;
+      }
+
+      .details-links {
+        border-bottom: 1px solid #FFEFE4;
+
+        @include mobile {
+          padding-bottom: 8px;
+          border-bottom: 1px solid #FFB17E;
+        }
+
+        .accidental-t {
+          .dropdown_container {
+            width: 84px;
+
+            &::after {
+              content: url('/content/dam/ifliwebsite/insurance-ki-kitab/orange-down-img.svg');
             }
 
-            img {
-              width: 24px;
-              height: 24px;
+            @include mobile {
+              background: transparent;
+              border: none;
+              width: 56px;
+
+              &::after {
+                content: url('/content/dam/ifliwebsite/insurance-ki-kitab/arrow-down-icons.svg');
+              }
+            }
+
+            .dropdown_wrap {
+
+              p {
+                color: #C64A00;
+                font-family: "Devanagari MT";
+                font-size: rem(18px);
+                font-weight: map-get($font-weights, bold);
+
+                @include mobile {
+                  color: $primary-white;
+
+                }
+              }
+            }
+          }
+        }
+
+        .Download-link {
+          @include mobile {
+            background: transparent;
+            border: none;
+          }
+
+          .arrow-black-img {
+            display: none;
+          }
+
+          .arrow-white-img {
+            display: none;
+
+            @include mobile {
+              display: block;
+            }
+          }
+
+          .arrow-orange-img {
+            display: block;
+
+            @include mobile {
+              display: none;
+            }
+          }
+
+          .arrow-blue-img {
+            display: none;
+          }
+        }
+
+        .share-link {
+          .share-link__button {
+            &::before {
+              content: url('/content/dam/ifliwebsite/insurance-ki-kitab/orange-share-img.svg');
+            }
+
+            @include mobile {
+              background: transparent;
+              border: none;
+
+              &::before {
+                content: url('/content/dam/ifliwebsite/insurance-ki-kitab/share_link_white.svg');
+              }
             }
           }
         }
       }
 
-      .kldc-card-title {
-        color: var(--Brand-Light-Blue-Light-Blue-800, #00517F);
+      .accidental-tittle {
+        .heading {
+          .cmp-text p {
+            color: var(--Grays-White, #FFF);
+          }
+        }
+      }
+
+      .accidental-texts {
+        .text {
+          .cmp-text p {
+            color: var(--Grays-White, #FFF);
+          }
+        }
+      }
+
+      .play-controls {
+        background: var(--Brand-orange-Orange-500, #DE6000);
+      }
+    }
+
+    .details-links {
+      border-bottom: 1px solid #FFEFE4;
+    }
+
+    .accidental-picture {
+      max-width: 582px;
+      align-items: center;
+
+      .accidl-img {
+        max-width: 466px;
+        min-height: 350px;
+
+        @include mobile {
+          max-width: 343px;
+          min-height: 269px;
+        }
+      }
+
+      .play-controls {
+        border-radius: 24px;
+        background: none;
+        padding: 8px 24px;
+
+        @include mobile {
+          padding: 0;
+        }
+
+        &.stick-play-cntrl {
+          @include mobile {
+            position: absolute;
+            bottom: -40px;
+          }
+        }
       }
     }
   }
-
 }
+
+.breadcrumb.page-breadcrumb.box-container.accidental-Breadcrumb-orange-bg {
+  max-width: initial;
+  // background: var(--Brand-orange-Orange-500, #DE6000);
+
+  .cmp-breadcrumb {
+    max-width: 1280px;
+    margin: 0 auto;
+
+    @include laptop {
+      padding: 0 16px;
+    }
+
+    @include tab {
+      padding: 0;
+    }
+
+    .cmp-breadcrumb__item-link span {
+      color: var(--Brand-orange-Orange-900, #6C1F00);
+
+      &::after {
+        content: url('/content/dam/ifliwebsite/icons/arrow-orange.svg');
+        // color: var(--Brand-orange-Orange-900, #6C1F00);
+      }
+    }
+
+    .cmp-breadcrumb__item--active span {
+      color: var(--Grays-White, #FFF);
+    }
+  }
+}
+
+.related-blogs-orange-page {
+  // background: var(--Brand-orange-Orange-500, #DE6000);
+
+  >.cmp-container {
+    .frequently-searched-main {
+      .teaser {
+        margin-bottom: 24px;
+
+        .cmp-teaser__content {
+          .cmp-teaser__pretitle {
+            color: var(--Grays-White, #FFF);
+            // font-weight: map-get($font-weights, regular);
+          }
+        }
+      }
+
+      .orangebg-fs-main {
+        >.cmp-container {
+          .orangebg-fs-links {
+            a {
+              color: var(--Brand-orange-Orange-600, #C64A00);
+              background: var(--Brand-orange-Orange-50, #FFEFE4);
+              border: none;
+              // font-weight: map-get($font-weights, regular);
+            }
+          }
+        }
+      }
+
+      .orangebg-view-all {
+        >.cmp-button {
+          .cmp-button__text {
+            color: var(--Brand-orange-Orange-50, #FFEFE4);
+
+            &::after {
+              background: url('/content/dam/ifliwebsite/icons/orange-arrow.svg');
+            }
+          }
+
+          .cmp-button-less {
+            color: var(--Brand-orange-Orange-50, #FFEFE4);
+
+            &::after {
+              background: url('/content/dam/ifliwebsite/icons/orange-arrow.svg');
+              transform: rotate(180deg);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// background-orangebackground-css-start

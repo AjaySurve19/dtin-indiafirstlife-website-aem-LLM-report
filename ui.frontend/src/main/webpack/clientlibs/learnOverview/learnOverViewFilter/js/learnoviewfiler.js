@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
     const tabsContainer = document.querySelector(".learn-over-view-filter-cont .learno-filter-main-container");
-    const tabs = document.querySelectorAll(".learno-tabs");
+    const tabs = document.querySelectorAll(".learno-tabs a");
+    const tabForLeftRightScroll = document.querySelectorAll(".learno-tabs ");
     const leftArrowButton = document.querySelector(".nav-left-arrow");
     const rightArrowButton = document.querySelector(".nav-right-arrow");
 
@@ -8,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Function to calculate the width of a single tab
     function getTabWidth() {
-        const tab = tabs[0].querySelector("a");
+        const tab = tabForLeftRightScroll[0].querySelector("a");
         const tabStyle = getComputedStyle(tab);
         const tabWidth =
             tab.offsetWidth +
@@ -139,7 +140,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    let container = document.querySelectorAll(".learno-tabs");
+    let container = document.querySelectorAll(".learnoview-maincontainer .learno-filter-main-container .learno-tabs");
     for (const element of container) {
         if (element) {
             if (element.querySelector("a").hasAttribute("href")) {

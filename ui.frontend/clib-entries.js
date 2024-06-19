@@ -1,7 +1,7 @@
 const SOURCE_ROOT = __dirname + '/src/main/webpack';
 
 const adobeAnalyticsTracking = {
-    analytics: SOURCE_ROOT + '/clientlibs/analytics/main.ts',
+  analytics: SOURCE_ROOT + '/clientlibs/analytics/main.ts',
 }
 
 const commonComponents = {
@@ -37,13 +37,13 @@ const commonComponents = {
   termpolicywork: SOURCE_ROOT + '/clientlibs/product/category/term-policy-work/main.ts',
   pagebreadcrumb: SOURCE_ROOT + '/clientlibs/common/pages-breadcrumb/main.ts',
   footerbeware: SOURCE_ROOT + '/clientlibs/homepage/footer-beware/main.ts',
-  header: SOURCE_ROOT + '/clientlibs/navigationifl/header/main.ts',  
+  header: SOURCE_ROOT + '/clientlibs/navigationifl/header/main.ts',
   keyfeatures: SOURCE_ROOT + '/clientlibs/product/details/key-features/main.ts',
   calcbanner: SOURCE_ROOT + '/clientlibs/tools-and-calculators/calc-banner/main.ts',
   //customnavservices: SOURCE_ROOT + '/clientlibs/navigation/custom-nav-services/main.ts',
   taxcalcbanner: SOURCE_ROOT + '/clientlibs/toolsandcalculators/tax-calc-banner/main.ts',
-  incometax:SOURCE_ROOT+'/clientlibs/tools-and-calculators/income-tax/main.ts',
-  allyouneedtoknow:SOURCE_ROOT+'/clientlibs/homepage/all-you-need-to-know/main.ts',
+  incometax: SOURCE_ROOT + '/clientlibs/tools-and-calculators/income-tax/main.ts',
+  allyouneedtoknow: SOURCE_ROOT + '/clientlibs/homepage/all-you-need-to-know/main.ts',
   proddeatailleftban: SOURCE_ROOT + '/clientlibs/product/details/prod-detailleft-ban/main.ts',
   claimbannerform: SOURCE_ROOT + '/clientlibs/claimpages/claim-banner-form/main.ts',
   stickyfooter: SOURCE_ROOT + '/clientlibs/navigationifl/sticky-footer/main.ts',
@@ -66,8 +66,8 @@ const commonComponents = {
   investorRelations: SOURCE_ROOT + '/clientlibs/investorRelations/main.ts',
   UnclaimedAmount: SOURCE_ROOT + '/clientlibs/UnclaimedAmount/main.ts',
   UnclaimedAmountPolicy: SOURCE_ROOT + '/clientlibs/UnclaimedAmountPolicy/main.ts',
-  ceoprofile : SOURCE_ROOT + '/clientlibs/invetment/ceo-profile/main.ts',
-  faqcards : SOURCE_ROOT + '/clientlibs/invetment/faq-cards/main.ts',
+  ceoprofile: SOURCE_ROOT + '/clientlibs/invetment/ceo-profile/main.ts',
+  faqcards: SOURCE_ROOT + '/clientlibs/invetment/faq-cards/main.ts',
   careersCards: SOURCE_ROOT + '/clientlibs/aboutUs/careersCards/main.ts',
   discription: SOURCE_ROOT + '/clientlibs/invetment/discription/main.ts',
   careersGreatPlaceToWork: SOURCE_ROOT + '/clientlibs/aboutUs/careersGreatPlaceToWork/main.ts',
@@ -79,11 +79,11 @@ const commonComponents = {
   InsurancekiKitabcomp: SOURCE_ROOT + '/clientlibs/InsuranceKiKitab/Insurance-ki-Kitab-comp/main.ts',
   indexpage: SOURCE_ROOT + '/clientlibs/InsuranceKiKitab/index-page/main.ts',
   accidentaldeathbenefit: SOURCE_ROOT + '/clientlibs/InsuranceKiKitab/accidental-death-benefit/main.ts',
-  searchResultPage: SOURCE_ROOT+'/clientlibs/searchResultPage/search-result-page/main.ts',
+  searchResultPage: SOURCE_ROOT + '/clientlibs/searchResultPage/search-result-page/main.ts',
   viewCount: SOURCE_ROOT + '/clientlibs/view_count/main.ts',
   IncometaxforFY: SOURCE_ROOT + '/clientlibs/tools-and-calculators/Income-tax-for-FY/main.ts',
-  viewCount:SOURCE_ROOT+'/clientlibs/view_count/main.ts',
-  pmjjbyBannerForm : SOURCE_ROOT+'/clientlibs/customer-services/pmjjby-banner-form/main.ts',
+  viewCount: SOURCE_ROOT + '/clientlibs/view_count/main.ts',
+  pmjjbyBannerForm: SOURCE_ROOT + '/clientlibs/customer-services/pmjjby-banner-form/main.ts',
   treasurecontent: SOURCE_ROOT + '/clientlibs/treasure-content/treasure-cont/main.ts',
   bmiCalulatorWorking: SOURCE_ROOT + '/clientlibs/tools-and-calculators/bmi-calculator-working/main.ts',
   healthProbsWithBeing: SOURCE_ROOT + '/clientlibs/tools-and-calculators/health-probs-with-being/main.ts',
@@ -100,17 +100,19 @@ const commonComponents = {
   childplancalculator: SOURCE_ROOT + '/clientlibs/homepage/child-plan-calculator/main.ts',
   quickpaycomponent: SOURCE_ROOT + '/clientlibs/quickpay-component/main.ts',
   quickpayoption: SOURCE_ROOT + '/clientlibs/quickpay-option/main.ts',
-  commonCoi : SOURCE_ROOT+'/clientlibs/customer-services/commoncoi/main.ts',
-  fundperformanceDrop : SOURCE_ROOT + '/clientlibs/fund-performance/fund-perform-drop-table/main.ts',
-  chatpoopupcore : SOURCE_ROOT + '/clientlibs/homepage/chat-popop-core/main.ts',
+  commonCoi: SOURCE_ROOT + '/clientlibs/customer-services/commoncoi/main.ts',
+  fundperformanceDrop: SOURCE_ROOT + '/clientlibs/fund-performance/fund-perform-drop-table/main.ts',
+  chatpoopupcore: SOURCE_ROOT + '/clientlibs/homepage/chat-popop-core/main.ts',
   tenders: SOURCE_ROOT + '/clientlibs/tenders/main.ts',
   giftplanfooter: SOURCE_ROOT + '/clientlibs/gift-campaign/gift-plan-footer/main.ts',
   giftplanfaq: SOURCE_ROOT + '/clientlibs/gift-campaign/giftplan-faq/main.ts',
-  giftplanbanner:SOURCE_ROOT + '/clientlibs/gift-campaign/gift-plan-banner/main.ts',
-  giftplanform:SOURCE_ROOT + '/clientlibs/gift-campaign/giftplanform/main.ts',
-  giftplanthankyou:SOURCE_ROOT + '/clientlibs/gift-campaign/giftplan-thankyou/main.ts',
+  giftplanbanner: SOURCE_ROOT + '/clientlibs/gift-campaign/gift-plan-banner/main.ts',
+  giftplanform: SOURCE_ROOT + '/clientlibs/gift-campaign/giftplanform/main.ts',
+  giftplanthankyou: SOURCE_ROOT + '/clientlibs/gift-campaign/giftplan-thankyou/main.ts',
   Investmentstrategies: SOURCE_ROOT + '/clientlibs/gift-campaign/Investment-strategies/main.ts',
   globalequityfund: SOURCE_ROOT + '/clientlibs/gift-campaign/global-equity-fund/main.ts',
+  employeelogin: SOURCE_ROOT + '/clientlibs/employee-login/main.ts',
+  taregetinvestigationpopup: SOURCE_ROOT + '/clientlibs/customer-service/ti-popup/main.ts'
 
 }
 
@@ -136,8 +138,8 @@ const aboutUsComponent = {
   awardsCardComponent: SOURCE_ROOT + '/clientlibs/aboutUs/awardsCardComponent/main.ts',
   whyChooseComponent: SOURCE_ROOT + '/clientlibs/aboutUs/whyChooseComponent/main.ts',
   iconWithText: SOURCE_ROOT + '/clientlibs/aboutUs/iconWithText/main.ts',
-  halfImageHalfContent : SOURCE_ROOT + '/clientlibs/aboutUs/halfImageHalfContent/main.ts',
-  otppopup: SOURCE_ROOT+ '/clientlibs/otppopup/main.ts',
+  halfImageHalfContent: SOURCE_ROOT + '/clientlibs/aboutUs/halfImageHalfContent/main.ts',
+  otppopup: SOURCE_ROOT + '/clientlibs/otppopup/main.ts',
 }
 
 const podcastComponent = {
@@ -146,15 +148,14 @@ const podcastComponent = {
 }
 
 const customerServiceComponent = {
-  quickPay: SOURCE_ROOT + '/clientlibs/customer-service/quick-pay/main.ts'  
+  quickPay: SOURCE_ROOT + '/clientlibs/customer-service/quick-pay/main.ts'
 }
 const blogdetailscomponent = {
-  customblogbanner: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/customblogbanner/main.ts' ,
+  customblogbanner: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/customblogbanner/main.ts',
   newsletterinfo: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/newsletter-info/main.ts',
   blogquote: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/blogdetailsquote/main.ts',
 
 
-                                   
 }
 const trackapplication = {
   trackyourlife: SOURCE_ROOT + '/clientlibs/trackapplication/trackyourlife/main.ts',
@@ -162,15 +163,15 @@ const trackapplication = {
   uploaddocuments: SOURCE_ROOT + '/clientlibs/trackapplication/uploaddocuments/main.ts',
   applicationprogress: SOURCE_ROOT + '/clientlibs/trackapplication/applicationprogress/main.ts',
 
- 
 
 
- 
-                                   
+
+
+
 }
 
 const sitemapComponent = {
-  sitemap: SOURCE_ROOT + '/clientlibs/sitemap/main.ts' ,
+  sitemap: SOURCE_ROOT + '/clientlibs/sitemap/main.ts',
 }
 
 const templateEntries = {

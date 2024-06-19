@@ -4,6 +4,7 @@ import { showOtpErrorMessage } from './render';
 import { sendotpClick,verifyOTP } from "../../../analytics/js/data-layer";
 
 document.addEventListener("DOMContentLoaded", function () {
+  surrenderformcalendar();
   sendOtpButtonClickEvent();
   resendOtpClickEvent();
   closeOtpPopup();
@@ -13,6 +14,18 @@ document.addEventListener("DOMContentLoaded", function () {
   crossIconFunctionalityEvents();
 });
 
+
+function surrenderformcalreset() {
+  var inputField = document.getElementById('cal-inp-download');
+  if (inputField.datePicker) {
+    inputField.datePicker.destroy(); // Destroy existing date picker instance
+    inputField.datePicker = null; // Clear the reference
+  }
+
+  var datePicker = airDatePickerFn(inputField); // Initialize new date picker
+  inputField.datePicker = datePicker; // Store reference to the new date picker instance
+  surrenderformcalendar(); // Re-apply the calendar and event listeners
+}
 
 /* Click Events */
 function sendOtpButtonClickEvent() {
@@ -50,7 +63,7 @@ function verifyOtpPopupEvent() {
 
       var form = $(this).closest(".sur-frm-wrps");
       var formvaldation = isOtpFormValid(form);
-
+      surrenderformcalreset();
       if (formvaldation) {
         if (document.querySelector('.iflloader-section') !== null) {
           document.querySelector('.iflloader-section').style.display = "block";
@@ -75,6 +88,7 @@ function verifyOtpPopupEvent() {
     closethankuPopupBtn.addEventListener("click", function () {
       thankYouPopup.style.display = "none";
       clearDownloadSurrenderForm();
+      surrenderformcalreset();
     });
   }
 
@@ -95,7 +109,7 @@ const otpPopup = document.getElementById('popup');
 export function openOtpPopup() {
   if (otpPopup) {
     otpPopup.style.display = "block";
-    otpTimer();
+    resetTimer();
     document.querySelector(".surrender-otp-popup #otpfirstfield").focus();
     document.body.style.overflow = "hidden";  /* Disable scrolling */
   }
@@ -138,6 +152,7 @@ function closeOtpPopup() {
   document.querySelector(".surrender-otp-popup .close-pop .close-btn").addEventListener('click', function (event) {
 
     clearOtpPopup();
+    resetTimer();
     otpPopup.style.display = 'none';
     document.body.style.overflow = 'auto';
     clearDownloadSurrenderForm();
@@ -284,9 +299,12 @@ function clearDownloadSurrenderForm() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', function () {
+function surrenderformcalendar() {
   var inputField = document.getElementById('cal-inp-download');
+
+  // Initialize the date picker and store it on the input field
   var datePicker = airDatePickerFn(inputField);
+  inputField.datePicker = datePicker;
 
   // Event listener for input changes
   inputField.addEventListener('input', function (event) {
@@ -300,12 +318,14 @@ document.addEventListener('DOMContentLoaded', function () {
       // Check if the entered date is valid
       if (!isNaN(selectedDate.getTime())) {
         // Destroy existing datepicker instance
-        datePicker.destroy();
+        if (inputField.datePicker) {
+          inputField.datePicker.destroy();
+        }
 
         // Reinitialize datepicker with selected date
-        datePicker = airDatePickerFn(inputField);
-        datePicker.selectDate(selectedDate);
-        datePicker.show();
+        inputField.datePicker = airDatePickerFn(inputField);
+        inputField.datePicker.selectDate(selectedDate);
+        inputField.datePicker.show();
       }
     } else if (/^\d{1,2}$/.test(inputValue)) { // Check if input is one or two digits
       if (parseInt(inputValue) > 31) return; // Prevent entering invalid day
@@ -319,14 +339,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Remove slash if user deletes it with backspace
-    if (event.inputType === 'deleteContentBackward' && inputValue.length === 2) {
-      inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
-    } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 5) {
-      inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
-    } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 10) {
+    if (event.inputType === 'deleteContentBackward' && (inputValue.length === 2 || inputValue.length === 5 || inputValue.length === 10)) {
       inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
     }
-
 
     // Update datepicker when the year is manually entered
     if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
@@ -334,7 +349,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var selectedYear = parseInt(dateParts[2]);
       if (selectedYear !== new Date().getFullYear()) {
         var selectedDate = new Date(selectedYear, dateParts[1] - 1, dateParts[0]);
-        datePicker.selectDate(selectedDate);
+        inputField.datePicker.selectDate(selectedDate);
       }
     }
   });
@@ -357,7 +372,7 @@ document.addEventListener('DOMContentLoaded', function () {
       event.preventDefault(); // Prevent typing more than 4 digits for year
     }
   });
-});
+}
 
 function airDatePickerFn(element) {
   var airDatepicker = new AirDatepicker(element, {
@@ -420,35 +435,63 @@ function formatDate(date) {
   return day + '/' + month + '/' + year;
 }
 
-export function otpTimer() {
-  // Get the timer element
-  var timerElementParent = document.querySelector('.otp-timer');
-  var timerElement = document.querySelector('.otp-timer .expired');
-  var resendElement = document.querySelector('.error-pop-mobn');
+// Global variable to store timer interval
+let timerInterval;
 
-  timerElementParent.classList.remove('dsp-none');
-  resendElement.classList.add('dsp-none');
-  resendElement.classList.remove('dsp-block');
+// Function to handle OTP timer
+export function startOTPTimer() {
+  const timerContainer = document.querySelector('.otp-timer');
+  const timerDisplay = document.querySelector('.otp-timer .expired');
+  const resendButton = document.querySelector('.error-pop-mobn');
 
-  // Set the initial time
-  var timeLeft = 60;
+  // Show the timer container and hide the resend button
+  showElement(timerContainer);
+  hideElement(resendButton);
 
-  // Function to update the timer
-  function updateTimer() {
-    // Update the timer element with the current time left
-    timerElement.textContent = timeLeft;
+  // Set initial time for the timer
+  let remainingTime = 60;
 
-    // Reduce the time left by 1 second
-    timeLeft--;
+  // Update the timer display every second
+  timerInterval = setInterval(() => {
+    updateTimerDisplay(timerDisplay, remainingTime);
+    remainingTime--;
 
-    // If timeLeft is less than 0, stop the timer
-    if (timeLeft < 0) {
-      clearInterval(timerInterval);
-      timerElementParent.classList.add('dsp-none');
-      resendElement.classList.add('dsp-block');
+    // If time is up, stop the timer and show the resend button
+    if (remainingTime < 0) {
+      stopTimer();
+      hideElement(timerContainer);
+      showElement(resendButton);
     }
-  }
+  }, 1000);
+}
 
-  // Call updateTimer function every second
-  var timerInterval = setInterval(updateTimer, 1000);
+// Function to stop the timer
+export function stopTimer() {
+  clearInterval(timerInterval);
+}
+
+// Function to reset the timer
+export function resetTimer() {
+  stopTimer(); // Stop the timer if running
+  const timerDisplay = document.querySelector('.otp-timer .expired');
+  
+  // Reset timer display and start a new timer
+  timerDisplay.textContent = 60;
+  startOTPTimer();
+}
+
+// Function to update the timer display
+function updateTimerDisplay(timerDisplay, timeLeft) {
+  timerDisplay.textContent = timeLeft;
+  console.log(timerInterval);
+}
+
+// Function to show an element
+function showElement(element) {
+  element.classList.remove('dsp-none');
+}
+
+// Function to hide an element
+function hideElement(element) {
+  element.classList.add('dsp-none');
 }

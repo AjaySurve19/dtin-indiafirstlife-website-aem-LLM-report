@@ -21,9 +21,42 @@ export function renderddropdown(resp,path) {
         });
         sortRenderdropdown(currentFolderNamesArray,drop);
         drop.querySelector(".dropdown_wep .dropdown-contnt").addEventListener("click", function (event) {
-            rendercards(event, dropitem,path);
-            if(filterClickFlag){
-                downloadPdfFilterAnalytics(event);
+            if(event.target.closest(".dropdown-search__wrap"))
+            {
+                // event.target.stopImmediatePropagation();
+                event.target.addEventListener("keyup",function(e) {
+                    if(e.currentTarget.value == "")
+                    {
+                        e.currentTarget.closest(".dropdown-search__wrap").querySelector(".dropdown-search__close").style.display = "none";
+                    }
+                    else{
+                        e.currentTarget.closest(".dropdown-search__wrap").querySelector(".dropdown-search__close").style.display = "block";
+                    }
+                    let dropValues = e.currentTarget.closest("ul").querySelectorAll("li");
+                    for (let i = 0; i < dropValues.length; i++) {
+                        let txtValue = dropValues[i].innerText.toLowerCase();
+                        if (txtValue.indexOf(e.currentTarget.value.toLowerCase()) > -1) {
+                            dropValues[i].style.display = "";
+                        } else {
+                            dropValues[i].style.display = "none";
+                        }
+                        }
+                });
+                document.querySelectorAll(".dropdown-search__close").forEach(function(btn){
+                    btn.addEventListener("click",function(elem){
+                        elem.currentTarget.previousElementSibling.value = "";
+                        elem.currentTarget.closest("ul").querySelectorAll("li").forEach(function(dropElems) {
+                            dropElems.style.display = "";
+                        });
+                    });
+                });
+            }
+            else
+            {
+                rendercards(event, dropitem,path);
+                if(filterClickFlag){
+                    downloadPdfFilterAnalytics(event);
+                }
             }
         });
     });
@@ -81,26 +114,37 @@ function rendercards(event, dropitem,path) {
                 const headingB = b.heading || ""; // Default to an empty string if "heading" is undefined
                 return headingA.localeCompare(headingB);
             })
-            event.target.closest(".medi-addr").nextElementSibling .querySelector(".selectedTex").innerHTML = event.target.closest(".medi-addr").nextElementSibling.querySelector(".add-label").innerHTML;
+            // event.target.closest(".medi-addr").nextElementSibling .querySelector(".selectedTex").innerHTML = event.target.closest(".medi-addr").nextElementSibling.querySelector(".add-label").innerHTML;
+            event.target.closest(".medi-addr").nextElementSibling .querySelector(".selectedTex").innerText = event.target.closest(".medi-addr").nextElementSibling .querySelector(".selectedTex").innerText = event.target.closest(".medi-addr").nextElementSibling.querySelector(".dropdown_wep .dropdown-contnt li").innerText.trim();
             sortRenderdropdown(currentFolder, event.target.closest(".medi-addr").nextElementSibling);
+            event.target.closest(".medi-addr").nextElementSibling.querySelector(".dropdown_wep .dropdown-contnt li").classList.add("active");
             for (let i = 0; i < cards.length; i++) {
-                let currentdrop = event.target.closest("a");
+                let currentdrop = event.target.closest("a")==null?event.target.querySelector("a").innerHTML:event.target.closest("a").innerHTML;
                 if (currentdrop == null) {
                     currentdrop = event.target.innerHTML;
                 } else {
-                    currentdrop = event.target.closest("a").innerHTML;
+                    currentdrop = event.target.closest("a")==null?event.target.querySelector("a").innerHTML:event.target.closest("a").innerHTML;
                 }
-                if (currentdrop.toLowerCase().trim().toLowerCase().replaceAll(" ","-") == cards[i][event.target.closest(".medi-addr").getAttribute("data-dropdown-key").trim()]) {
+                if (currentdrop.toLowerCase().trim().toLowerCase().replaceAll(" ","-") == cards[i][event.target.closest(".medi-addr").getAttribute("data-dropdown-key").trim()] && event.target.closest(".medi-addr").nextElementSibling.querySelector(".dropdown_wep .dropdown-contnt li ").innerText.toLowerCase().trim().toLowerCase().replaceAll(" ","-") == cards[i][nextelement]) {
                     rendercardsHTML(cards[i],path);
                 }
             }
             
             event.target.closest(".medi-addr").nextElementSibling.querySelector(".dropdown_wep .dropdown-contnt").addEventListener("click", function (event) {
-                rendercards(event, dropitem,path);
+                if (!event.target.closest(".dropdown-search__wrap")) {
+                    rendercards(event, dropitem,path);
+                    if(event.target.closest(".medi-addr").dataset.dropdownSearch == "true"){
+                        event.target.closest(".dropdown-contnt").querySelector(".dropdown-search").value = "";
+                        event.target.closest(".dropdown-contnt").querySelector(".dropdown-search__close").style.display = "none";
+                        event.target.closest(".dropdown-contnt").querySelectorAll("li").forEach(function(dropElems) {
+                            dropElems.style.display = "";
+                        });
+                    }
+                }
             });
         } else {
             for (let i = 0; i < cards.length; i++) {
-                let currentdrop = event.target.closest("a")==null?event.target.querySelector("a").innerHTML:event.target.closest("a").innerHTM;
+                let currentdrop = event.target.closest("a")==null?event.target.querySelector("a").innerHTML:event.target.closest("a").innerHTML;
                 if (currentdrop == null) {
                     currentdrop = event.target.innerHTML;
                 } else {
@@ -187,6 +231,10 @@ function sortRenderdropdown(currentFolderNamesArray,drop) {
     });
 
     drop.querySelector(".dropdown_wep .dropdown-contnt").innerHTML = '';
+    if(drop.dataset.dropdownKey == "currentfolder_name" && drop.dataset.dropdownSearch == "true")
+    {
+        drop.querySelector(".dropdown_wep .dropdown-contnt").innerHTML += '<div class="dropdown-search__wrap"><input class="dropdown-search" type="text" placeholder="Search.." id="searchDropItem"><img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="dropdown-search__close custom-close-btn" style="display: none;"></div>';
+    }
 
     // Render HTML For Dropdown on basis of data-dropdown-key attribute
     camelCaseArray.forEach((currentValue, index) => {
