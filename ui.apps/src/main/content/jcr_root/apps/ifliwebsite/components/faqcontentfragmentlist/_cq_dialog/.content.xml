@@ -95,6 +95,10 @@
                                                             jcr:primaryType="nt:unstructured"
                                                             text="H6"
                                                             value="h6"/>
+                                                         <p
+                                                            jcr:primaryType="nt:unstructured"
+                                                            text="Paragraph"
+                                                            value="p"/>
                                                     </items>
                                                 </type>
                                             </items>
@@ -134,6 +138,10 @@
                                                 jcr:primaryType="nt:unstructured"
                                                 text="H6"
                                                 value="h6"/>
+                                            <p
+                                                jcr:primaryType="nt:unstructured"
+                                                text="Paragraph"
+                                                value="p"/>
                                         </items>
                                     </titletype>
                                 </items>

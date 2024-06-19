@@ -126,6 +126,23 @@
                         }
                     }
                 }
+                .followus-text{
+                    .cmp-text{
+                        p{
+                            &:first-child{
+                                font-family:$gotham-pro;
+                                font-size: rem(16px);
+                                font-style: normal;
+                                font-weight: bold;
+                                line-height: 18.56px;
+                                letter-spacing: -0.2px;
+                                @include mobile{
+                                    
+                                }
+                            }
+                        }
+                    }
+                }
 
             }
         }
@@ -149,13 +166,17 @@
                 width: 100%;
             }
             .cmp-text{
-                span {
-                    color: #00427E;
-                    font-size: rem(14px);
-                    font-family: $gotham-pro;
-                    font-style: normal;
-                    font-weight: map-get($font-weights, bold);
-                    line-height: 24px;
+                p {
+                   
+
+                    &:first-child{
+                        color: #00427E;
+                        font-size: rem(14px);
+                        font-family: $gotham-pro;
+                        font-style: normal;
+                        font-weight: map-get($font-weights, bold);
+                        line-height: 24px;
+                    }
                 }
     
                 p {
