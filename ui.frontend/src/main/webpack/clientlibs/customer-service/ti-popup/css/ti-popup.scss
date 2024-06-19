@@ -115,7 +115,8 @@
 
 .ti-cgol-main-cont {
     display: none;
-    
+
+
     >.cmp-container {
         width: 100%;
         background: #F4F3F4;
@@ -173,6 +174,7 @@
                 .ti-choosegoal-teaser {
                     position: relative;
                     width: 48.4%;
+                    height: 100%;
 
 
                     @include tab {
@@ -186,51 +188,47 @@
 
                     .cmp-teaser {
                         height: 100%;
+                        display: flex;
+                        flex-direction: row-reverse;
+                        justify-content: flex-end;
+                        text-decoration: none;
+                        gap: 10px;
+                        border-radius: 16px;
+                        background: #003E61;
+                        padding: 12px 16px;
+                        align-items: center;
 
-                        &__link {
-                            height: 100%;
-                            display: flex;
-                            flex-direction: row-reverse;
-                            justify-content: flex-end;
-                            text-decoration: none;
-                            gap: 10px;
-                            border-radius: 16px;
-                            background: #003E61;
-                            padding: 12px 16px;
-                            align-items: center;
+                        @include laptop {
+                            padding: 8px 16px;
+                        }
+
+                        &::after {
+                            content: url('/content/dam/ifliwebsite/target-popup/ti-arrow.svg');
+                            position: absolute;
+                            display: block;
+                            width: 24px;
+                            height: 24px;
+                            right: 16px;
+                            top: 33%;
 
                             @include laptop {
-                                padding: 8px 16px;
-                            }
-
-                            &::after {
-                                content: url('/content/dam/ifliwebsite/icons/banner-arrow.png');
-                                position: absolute;
-                                display: block;
-                                width: 24px;
-                                height: 24px;
-                                right: 16px;
-                                top: 33%;
-
-                                @include laptop {
-                                    right: 8px;
-                                }
-
-                                @include mobile {
-                                    display: none;
-                                }
-                            }
-
-                            @include tab {
-                                align-items: center;
+                                right: 8px;
                             }
 
                             @include mobile {
-                                gap: 12px;
-                                flex-direction: column-reverse;
-                                align-items: center;
-                                padding: 12px 16px;
+                                display: none;
                             }
+                        }
+
+                        @include tab {
+                            align-items: center;
+                        }
+
+                        @include mobile {
+                            gap: 12px;
+                            flex-direction: column-reverse;
+                            align-items: center;
+                            padding: 12px 16px;
                         }
 
                         &__content {
@@ -246,10 +244,10 @@
                         &__title {
                             color: #FFFFFF;
                             font-family: $gotham-pro;
-                            font-size: rem(14px);
+                            font-size: rem(12px);
                             font-style: normal;
                             font-weight: map-get($font-weights, medium); //Figma : 400
-                            line-height: 16.24px;
+                            line-height: 13.92px;
                             letter-spacing: -0.28px;
 
                             @include tab {

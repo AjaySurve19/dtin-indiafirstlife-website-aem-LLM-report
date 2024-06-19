@@ -1,18 +1,18 @@
-// document.addEventListener('DOMContentLoaded', function () {
-//     let openticonatiner = document.querySelector(".conCard");
-//     let targetinvestcontainer = document.querySelector(".ti-popup-main");
-//     let crosscloseticontainer = document.querySelector(".ti-popup-main .cross-close-ticontainer");
+document.addEventListener('DOMContentLoaded', function () {
+    let openticonatiner = document.querySelector(".conCard");
+    let targetinvestcontainer = document.querySelector(".ti-popup-main");
+    let crosscloseticontainer = document.querySelector(".ti-popup-main .cross-close-ticontainer");
 
-//     openticonatiner.addEventListener('click', function(){
-//         targetinvestcontainer.style.display = "flex";
-//         document.querySelector("body").style.overflow = "hidden";
-//     });
+    openticonatiner.addEventListener('click', function(){
+        targetinvestcontainer.style.display = "flex";
+        document.querySelector("body").style.overflow = "hidden";
+    });
 
-//     crosscloseticontainer.addEventListener('click', function(){
-//         targetinvestcontainer.style.display = "none";
-//         document.querySelector("body").style.overflow = "auto";
-//     });
-// })
+    crosscloseticontainer.addEventListener('click', function(){
+        targetinvestcontainer.style.display = "none";
+        document.querySelector("body").style.overflow = "auto";
+    });
+})
 
 document.addEventListener("DOMContentLoaded", function () {
     const teasers = document.querySelectorAll(".ti-cgol-main-cont .ti-choose-goal .ti-choosegoal-teaser");
