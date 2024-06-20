@@ -257,11 +257,14 @@ document.addEventListener("DOMContentLoaded", function () {
         content.classList.remove('show');
       });
 
-      // document.querySelector("body").style.overflow = "auto";
+      if(!document.querySelector(".header_desktop .desktopHumburger").classList.contains('hidden')){
+        document.querySelector("body").style.overflow = "auto";
+      }
+      
       // console.log("say hello three")
-      // if (!document.querySelector('.menu-image').classList.contains('turnImg')) {
-      //   navbarOverlay.classList.add('dsp-none');
-      // }
+      if (!document.querySelector('.menu-image').classList.contains('turnImg')) {
+        navbarOverlay.classList.add('dsp-none');
+      }
     }
   });
   /**On click Arrow Js End */
