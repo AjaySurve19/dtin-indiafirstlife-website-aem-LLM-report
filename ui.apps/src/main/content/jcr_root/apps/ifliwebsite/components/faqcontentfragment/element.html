@@ -1,13 +1,44 @@
 <template data-sly-template.element="${@ element='The content fragment element'}">
-    <div class="cmp-contentfragment__element cmp-contentfragment__element--${element.name}" data-cmp-contentfragment-element-type="${element.dataType}">
+    <sly data-sly-test="${resource.hasChildren}">
+        <sly data-sly-list.headingactions="${resource.children}">
+            <sly data-sly-test="${headingactions.name=='headingactions'}">
+                <sly data-sly-list.heading="${headingactions.children}">
+                        <div class="cmp-contentfragment__element cmp-contentfragment__element--${element.name}"
+                            data-cmp-contentfragment-element-type="${element.dataType}">
+                            <sly data-sly-test="${element.title=='Answer'}">
+                                <dt class="cmp-contentfragment__element-title">${element.title}</dt>
+                                <dd   data-sly-element="${heading.type}" class="cmp-contentfragment__element-value" itemprop="text">
+                                    <sly data-sly-test="${element.dataType == 'calendar'}"
+                                        data-sly-use.tpl="core/wcm/components/contentfragment/v1/contentfragment/calendar.html"
+                                        data-sly-call="${tpl.element @ date = element.value}"></sly>
+                                    <sly data-sly-test="${element.dataType == 'boolean'}">${element.value ? "true" :
+                                        "false"}</sly>
+                                    <sly
+                                        data-sly-test="${element.dataType != 'calendar' && element.dataType != 'boolean'}">
+                                        ${(element.value) @join='<br />', context='html'}</sly>
+                                </dd>
+                            </sly>
+                        </div>    
+                </sly>
+            </sly>
+        </sly>
+    </sly>
+    <sly data-sly-test="${!resource.hasChildren}">
+        <div class="cmp-contentfragment__element cmp-contentfragment__element--${element.name}"
+        data-cmp-contentfragment-element-type="${element.dataType}">
         <sly data-sly-test="${element.title=='Answer'}">
             <dt class="cmp-contentfragment__element-title">${element.title}</dt>
             <dd class="cmp-contentfragment__element-value" itemprop="text">
-                <sly data-sly-test="${element.dataType == 'calendar'}" data-sly-use.tpl="core/wcm/components/contentfragment/v1/contentfragment/calendar.html"
+                <sly data-sly-test="${element.dataType == 'calendar'}"
+                    data-sly-use.tpl="core/wcm/components/contentfragment/v1/contentfragment/calendar.html"
                     data-sly-call="${tpl.element @ date = element.value}"></sly>
-                <sly data-sly-test="${element.dataType == 'boolean'}">${element.value ? "true" : "false"}</sly>
-                <sly data-sly-test="${element.dataType != 'calendar' && element.dataType != 'boolean'}">${(element.value) @join='<br/>', context='html'}</sly>
+                <sly data-sly-test="${element.dataType == 'boolean'}">${element.value ? "true" :
+                    "false"}</sly>
+                <sly
+                    data-sly-test="${element.dataType != 'calendar' && element.dataType != 'boolean'}">
+                    ${(element.value) @join='<br />', context='html'}</sly>
             </dd>
         </sly>
     </div>
+    </sly>
 </template>

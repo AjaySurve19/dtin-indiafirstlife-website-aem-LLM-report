@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:granite="http://www.adobe.com/jcr/granite/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Content Fragment List"
+    sling:resourceType="cq/gui/components/authoring/dialog"
+    extraClientlibs="[core.wcm.components.contentfragmentlist.v1.editor]"
+    helpPath="https://www.adobe.com/go/aem_cmp_cflist_v2"
+    trackingFeature="core-components:contentfragmentlist:v2">
+    <content
+        granite:class="cmp-contentfragmentlist__editor"
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <granite:data
+            jcr:primaryType="nt:unstructured"
+            component-path="${requestPathInfo.suffix}"/>
+        <items jcr:primaryType="nt:unstructured">
+            <tabs
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/tabs"
+                maximized="{Boolean}true">
+                <items jcr:primaryType="nt:unstructured">
+                    <heading
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Heading Tag"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        margin="{Boolean}true">
+                        <items jcr:primaryType="nt:unstructured">
+                            <column
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <headingtype
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                        composite="{Boolean}true"
+                                        fieldDescription="Select the property name and heading tag to applied to that field"
+                                        fieldLabel="Heading Tag for field name">
+                                        <field
+                                            granite:class="cmp-teaser__editor-action"
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/container"
+                                            name="./headingactions">
+                                            <items jcr:primaryType="nt:unstructured">
+                                                <field
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                                    emptyText="Select"
+                                                    fieldLabel="Element"
+                                                    name="./headingelement">
+                                                    <datasource
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="core/wcm/components/contentfragmentlist/v1/datasource/elements"
+                                                        componentPath="${requestPathInfo.suffix}"
+                                                        fragmentPath="${param.fragmentPath}"/>
+                                                </field>
+                                                <granite:data
+                                                    jcr:primaryType="nt:unstructured"
+                                                    field-path="${requestPathInfo.resourcePath}"/>
+                                                <granite:rendercondition
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="core/wcm/components/contentfragment/v1/renderconditions/elementnames"
+                                                    componentPath="${empty requestPathInfo.suffix ? param.componentPath : requestPathInfo.suffix}"
+                                                    displayMode="multi"/>
+                                                <type
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                                    fieldLabel="Type / Size"
+                                                    name="./type">
+                                                    <items jcr:primaryType="nt:unstructured">
+                                                        <def
+                                                            jcr:primaryType="nt:unstructured"
+                                                            text="(default)"
+                                                            value="\0"/>
+                                                        <h1
+                                                            jcr:primaryType="nt:unstructured"
+                                                            text="H1"
+                                                            value="h1"/>
+                                                        <h2
+                                                            jcr:primaryType="nt:unstructured"
+                                                            text="H2"
+                                                            value="h2"/>
+                                                        <h3
+                                                            jcr:primaryType="nt:unstructured"
+                                                            text="H3"
+                                                            value="h3"/>
+                                                        <h4
+                                                            jcr:primaryType="nt:unstructured"
+                                                            text="H4"
+                                                            value="h4"/>
+                                                        <h5
+                                                            jcr:primaryType="nt:unstructured"
+                                                            text="H5"
+                                                            value="h5"/>
+                                                        <h6
+                                                            jcr:primaryType="nt:unstructured"
+                                                            text="H6"
+                                                            value="h6"/>
+                                                         <p
+                                                            jcr:primaryType="nt:unstructured"
+                                                            text="Paragraph"
+                                                            value="p"/>
+                                                    </items>
+                                                </type>
+                                            </items>
+                                        </field>
+                                    </headingtype>
+                                    <titletype
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                        fieldLabel="Title(Label) Type / Size"
+                                        name="./titletype">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <def
+                                                jcr:primaryType="nt:unstructured"
+                                                text="(default)"
+                                                value="\0"/>
+                                            <h1
+                                                jcr:primaryType="nt:unstructured"
+                                                text="H1"
+                                                value="h1"/>
+                                            <h2
+                                                jcr:primaryType="nt:unstructured"
+                                                text="H2"
+                                                value="h2"/>
+                                            <h3
+                                                jcr:primaryType="nt:unstructured"
+                                                text="H3"
+                                                value="h3"/>
+                                            <h4
+                                                jcr:primaryType="nt:unstructured"
+                                                text="H4"
+                                                value="h4"/>
+                                            <h5
+                                                jcr:primaryType="nt:unstructured"
+                                                text="H5"
+                                                value="h5"/>
+                                            <h6
+                                                jcr:primaryType="nt:unstructured"
+                                                text="H6"
+                                                value="h6"/>
+                                            <p
+                                                jcr:primaryType="nt:unstructured"
+                                                text="Paragraph"
+                                                value="p"/>
+                                        </items>
+                                    </titletype>
+                                </items>
+                            </column>
+                        </items>
+                    </heading>
+                </items>
+            </tabs>
+        </items>
+    </content>
+</jcr:root>
