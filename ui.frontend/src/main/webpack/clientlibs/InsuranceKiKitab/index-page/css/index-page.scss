@@ -43,7 +43,7 @@
             color: var(--Grays-Black, #221F20);
             font-family: $gotham-pro;
             font-size: rem(32px);
-            font-weight: map-get($font-weights, regular);
+            font-weight: map-get($font-weights, medium);
             line-height: 34.56px;
           }
 
