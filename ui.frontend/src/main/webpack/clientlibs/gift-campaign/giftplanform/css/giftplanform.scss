@@ -293,10 +293,12 @@
                         }
 
                         .wise-plan-teaser {
+                            width: 29%;
                             .cmp-teaser {
                                 display: flex;
                                 flex-direction: column-reverse;
-                                max-width: 176px;
+                                // max-width: 176px;
+                                width: 100%;
                                 height: 100%;
                                 align-items: center;
 
@@ -1002,6 +1004,7 @@
                                     gap: 5px;
                                     width: 100%;
                                     align-items: center;
+                                    position: relative;
 
                                     .income-label {
                                         color: #003F7A;
@@ -1019,6 +1022,45 @@
                                             width: 100%;
                                             max-width: 90px;
                                         }
+                                    }
+                                    .incomeip{
+                                        border-radius: 6.328px;
+                                        border: 0.904px solid #858585;
+                                        width: 100%;
+                                        color: var(--IFL-Blue, #003F7A);
+                                        font-family: $gotham-pro;
+                                        font-size: rem(16px);
+                                        font-style: normal;
+                                        font-weight: map-get($font-weights, medium);
+                                        line-height: normal;
+                                        width: 100%;
+                                        padding: 10px 12px;
+                                        height: 32px;
+                                        padding-right: 40px;
+
+                                        &::placeholder {
+                                            color: #B2B2B2;
+                                        }
+
+                                        @include mobile {
+                                            height: 32px;
+                                            padding-right: 33px;
+                                        }
+                                    }
+                                     .right-icon-place {
+                                        height: 24px;
+                                        width: 24px;
+                                        position: absolute;
+                                        right: 3%;
+                                        margin-left: 8px;
+                                        display: none;
+                                        cursor: pointer;
+                                        top: 4px;
+                                    }
+
+                                    span{
+                                        position: absolute;
+                                        top: 39px;
                                     }
 
 
