@@ -387,6 +387,9 @@ export function callPolicyApi(access_token) {
     const currentUrl = window.location.href;
     const searchParams = new URLSearchParams(new URL(currentUrl).search);
     let resultValue = searchParams.get('policy');
+    if (resultValue.includes(" ")) {
+        resultValue.replace(' ', '+');
+    }
     resultValue=dataAes.decrypt(resultValue)
     var requestData = {
         "applicationNumber":"",
