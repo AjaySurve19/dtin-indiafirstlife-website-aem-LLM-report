@@ -5,8 +5,10 @@ import java.util.Locale;
 import java.util.Optional;
 
 import com.adobe.aem.wcm.seo.sitemap.PageTreeSitemapGenerator;
+import com.day.cq.wcm.api.constants.NameConstants;
 import com.drew.lang.annotations.NotNull;
 import org.apache.sling.api.resource.Resource;
+import org.apache.sling.jcr.resource.api.JcrResourceConstants;
 import org.apache.sling.sitemap.SitemapException;
 import org.apache.sling.sitemap.builder.Sitemap;
 import org.apache.sling.sitemap.builder.Url;
@@ -54,23 +56,57 @@ public class IFLSitemapGenerator extends ResourceTreeSitemapGenerator {
 							.get(JcrConstants.JCR_CREATED, Calendar.class));
 			Node node = resource.getChild(JcrConstants.JCR_CONTENT).adaptTo(Node.class);
 			logger.debug("Page Path: "+url.toString());
+			/**
+			 * Category pages (e.g. Term-insurance-plans, life-insurance-plans etc.) – Priority : 1.0, Change freq: Daily.
+			 * Product/Calculator Pages: Priority : 1.0, Change freq: Weekly.
+			 * About us/ buyonline/claim/forms: Priority: 0.8, Change freq: weekly
+			 * Knowledge Center/blog/insurance ki kitab/ India Firsts - Priority : 0.9, Change freq: Weekly
+			 * PDF Sitemap – Priority: 0.5, Change freq: Monthly
+			 * Default: Priority: 0.8, Change freq: weekly
+			 * **/
 			if (lastmod != null) {
+				url.setLastModified(lastmod.toInstant());
+
 				if (node.hasProperty("freq")) {
 					String freq = node.getProperty("freq").getString();
-					logger.debug("freq"+freq);
 					url.setChangeFrequency(Url.ChangeFrequency.valueOf(freq.toUpperCase(Locale.ROOT)));
-					logger.debug("freq set for page from propertries"+url.setChangeFrequency(Url.ChangeFrequency.valueOf(freq.toUpperCase(Locale.ROOT))).toString());
-				} else {
+					Double prio = node.getProperty("priority").getDouble();
+					url.setPriority(prio);
+				} else if (node.getProperty(NameConstants.PN_TEMPLATE).getString().equals("/conf/ifliwebsite/settings/wcm/templates/product-category-")) {
+					url.setChangeFrequency(Url.ChangeFrequency.DAILY);
+					url.setPriority(1.0);
+				} else if (node.getProperty(NameConstants.PN_TEMPLATE).getString().equals("/conf/ifliwebsite/settings/wcm/templates/product-detail-page")) {
+					url.setChangeFrequency(Url.ChangeFrequency.WEEKLY);
+					url.setPriority(1.0);
+				}else if (node.getProperty(NameConstants.PN_TEMPLATE).getString().equals("/conf/ifliwebsite/settings/wcm/templates/calculator-category-")) {
+					url.setChangeFrequency(Url.ChangeFrequency.WEEKLY);
+					url.setPriority(1.0);
+				}else if (node.getProperty(NameConstants.PN_TEMPLATE).getString().equals("/conf/ifliwebsite/settings/wcm/templates/calculator-category-")) {
+					url.setChangeFrequency(Url.ChangeFrequency.WEEKLY);
+					url.setPriority(1.0);
+				}else if (node.getProperty(NameConstants.PN_TEMPLATE).getString().equals("/conf/ifliwebsite/settings/wcm/templates/calculator-detail")) {
+					url.setChangeFrequency(Url.ChangeFrequency.WEEKLY);
+					url.setPriority(1.0);
+				} else if (node.getProperty(NameConstants.PN_TEMPLATE).getString().equals("/conf/ifliwebsite/settings/wcm/templates/blog---detail---learn")) {
+					url.setChangeFrequency(Url.ChangeFrequency.WEEKLY);
+					url.setPriority(0.9);
+				} else if (node.getProperty(NameConstants.PN_TEMPLATE).getString().equals("/conf/ifliwebsite/settings/wcm/templates/insurance-ki-kitab-mini-site")) {
+					url.setChangeFrequency(Url.ChangeFrequency.WEEKLY);
+					url.setPriority(0.9);
+				} else if (node.getProperty(NameConstants.PN_TEMPLATE).getString().equals("/conf/ifliwebsite/settings/wcm/templates/insurance-ki-kitab-mini-orange-site")) {
+					url.setChangeFrequency(Url.ChangeFrequency.WEEKLY);
+					url.setPriority(0.9);
+				}else if (node.getProperty(NameConstants.PN_TEMPLATE).getString().equals("/conf/ifliwebsite/settings/wcm/templates/treasure-content-detail-page")) {
+					url.setChangeFrequency(Url.ChangeFrequency.WEEKLY);
+					url.setPriority(0.9);
+				} else if (node.getProperty(NameConstants.PN_TEMPLATE).getString().equals("/conf/ifliwebsite/settings/wcm/templates/treasure-content")) {
+					url.setChangeFrequency(Url.ChangeFrequency.WEEKLY);
+					url.setPriority(0.9);
+				}else {
 						url.setChangeFrequency(Url.ChangeFrequency.WEEKLY);
+						url.setPriority(0.8);
 				}
 
-				if (node.hasProperty("priority")){
-					Double prio = node.getProperty("priority").getDouble();
-					logger.debug("priority"+prio);
-					url.setPriority(prio);
-				}else {
-						url.setPriority(0.9);
-				}
 			}
 
 		}  catch (ValueFormatException e) {
