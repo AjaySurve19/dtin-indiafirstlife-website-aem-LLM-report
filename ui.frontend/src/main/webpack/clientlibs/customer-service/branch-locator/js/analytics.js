@@ -49,18 +49,18 @@ export function branchLocatorCardAnalytics(e,forwardBtn){
 
 //Branch Locator Locate Me Button Analytics Start
 
-try{
-    var branchLocatorLocateMe=document.querySelector(".branch-locator .bldropdown-title .bl-dropdown .input-dropdown .locateme");
-    branchLocatorLocateMe.addEventListener( "click" , function(e){
-        var ctaText=e.currentTarget.innerText.trim();
-        var ctaTitle=e.currentTarget.closest(".bl-dropdown").querySelector(".select-location").innerText.trim();
-        var componentName="branch locator";
-        var applicationId="";
-        var productId="";
-        ctaInteraction(ctaText,ctaTitle,componentName,applicationId,productId);
-    });
-}catch(e){
-    console.log(e);
-}
+// try{
+//     var branchLocatorLocateMe=document.querySelector(".branch-locator .bldropdown-title .bl-dropdown .input-dropdown .locateme");
+//     branchLocatorLocateMe.addEventListener( "click" , function(e){
+//         var ctaText=e.currentTarget.innerText.trim();
+//         var ctaTitle=e.currentTarget.closest(".bl-dropdown").querySelector(".select-location").innerText.trim();
+//         var componentName="branch locator";
+//         var applicationId="";
+//         var productId="";
+//         ctaInteraction(ctaText,ctaTitle,componentName,applicationId,productId);
+//     });
+// }catch(e){
+//     console.log(e);
+// }
 
 //Branch Locator Locate Me Button Analytics End
