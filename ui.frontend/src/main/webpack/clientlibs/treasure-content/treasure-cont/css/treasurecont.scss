@@ -442,7 +442,6 @@
 
             .anchor-img-patch {
                 position: relative;
-                width: 50%;
 
                 @include mobile {
                     width: 100%;
@@ -450,21 +449,25 @@
 
                 .anchor-card-img {
                     min-width: 302px;
-                    max-height: 200px;
+                    // max-height: 200px;
+                    // max-height: 200px;
+                    // max-height: 302px;
                     width: 100%;
-                    height: 100%;
+                    height: 302px;
                     border-radius: 24px;
-
+                    
                     @include mobile {
                         max-width: 343px;
                         max-height: 200px;
+                        width: 100%;
+                        height: 100%;
                     }
 
                 }
 
                 .anchor-card-patch {
                     position: absolute;
-                    width: 142px;
+                    // width: 142px;
                     // height: 32px;
                     padding: 8px 16px 8px 16px;
                     border-radius: 45px;
@@ -474,7 +477,7 @@
                     font-size: rem(12px);
                     font-weight: map-get($font-weights, bold);
                     line-height: 16px;
-                    width: 144px;
+                    // width: 144px;
                     top: 12px;
                     left: 9px;
 
@@ -485,7 +488,6 @@
                 display: flex;
                 flex-direction: column;
                 gap: 16px;
-                width: 50%;
 
                 @include mobile {
                     width: 100%;
