@@ -408,6 +408,7 @@ export function callPolicyApi(access_token) {
         var resp = JSON.parse(dataAes.decrypt(resp.responseJson.data))
         if (resp.statusCode == 200 && !resp.errorMessage) {
             document.querySelector(".loan-against-policy-form-cont .getpolicydetails-error").innerHTML = "";
+            document.querySelector(".loan-policy-data-cont .getpolicyDetails").innerHTML = "";
             if (document.querySelector('.iflloader-section') != "") {
                 document.querySelector('.iflloader-section').style.display = "none";
             }
@@ -431,10 +432,12 @@ export function callPolicyApi(access_token) {
                     webSiteTokenApi();
                 } else {
                     document.querySelector(".loan-against-policy-form-cont .getpolicydetails-error").innerHTML = resp.message;
+                    document.querySelector(".loan-policy-data-cont .getpolicyDetails").innerHTML = resp.message;
                 }
                 
             } else {
                 document.querySelector(".loan-against-policy-form-cont .getpolicydetails-error").innerHTML = resp.message;
+                document.querySelector(".loan-policy-data-cont .getpolicyDetails").innerHTML = resp.message;
             }
         }
     }).catch(function (err) {
