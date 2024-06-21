@@ -385,9 +385,10 @@ export function callTokenizationpolicyDetails() {
 export function callPolicyApi(access_token) {
    
     const currentUrl = window.location.href;
-    const searchParams = new URLSearchParams(new URL(currentUrl).search.replace("+","+".charCodeAt()));
+    const searchParams = new URLSearchParams(new URL(currentUrl).search.replace("+",'$'+"+".charCodeAt()+'$'));
     let resultValue = searchParams.get('policy');
-    resultValue=dataAes.decrypt(resultValue.replace('+'.charCodeAt(),'+'))
+    let replaceVar = resultValue.replace('$'+'+'.charCodeAt()+'$','+')
+    resultValue=dataAes.decrypt(replaceVar);
     var requestData = {
         "applicationNumber":"",
         "policyNumber": resultValue,
@@ -474,7 +475,7 @@ function saveAmtDatabase(access_token) {
     let loandata = {}
 
     const currentUrl = window.location.href;
-    const searchParams = new URLSearchParams(new URL(currentUrl).search.replace("+","+".charCodeAt()));
+    const searchParams = new URLSearchParams(new URL(currentUrl).search.replace("+",'$'+"+".charCodeAt()+'$'));
     const resultValue = searchParams.get('policy');
     if (resultValue != null) {
         loandata = {
