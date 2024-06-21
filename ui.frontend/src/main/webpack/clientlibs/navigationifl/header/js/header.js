@@ -227,9 +227,7 @@ document.addEventListener("DOMContentLoaded", function () {
         addactive.classList.remove('active');
       }
       document.querySelector("body").style.overflow = "auto";
-      if (!$('.menu-image').hasClass('turnImg')) {
-        navbarOverlay.classList.add('dsp-none');
-      }
+      navbarOverlay.classList.add('dsp-none');
     });
   });
   document.addEventListener('click', function (event) {
@@ -255,16 +253,24 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         item.classList.remove('active');
         content.classList.remove('show');
+        if (document.querySelector('.desktopHumburger').classList.contains('hidden')) {
+          navbarOverlay.classList.remove('dsp-none');
+        } else if (document.querySelector('.header-search-open-evt').classList.contains('search-active')) {
+          navbarOverlay.classList.remove('dsp-none');
+        } else {
+          navbarOverlay.classList.add('dsp-none');
+
+        }
       });
 
-      if(!document.querySelector(".header_desktop .desktopHumburger").classList.contains('hidden')){
-        document.querySelector("body").style.overflow = "auto";
-      }
-      
+      // if (!document.querySelector(".header_desktop .desktopHumburger").classList.contains('hidden')) {
+      //   document.querySelector("body").style.overflow = "auto";
+      // }
+
       // console.log("say hello three")
-      if (!document.querySelector('.menu-image').classList.contains('turnImg')) {
-        navbarOverlay.classList.add('dsp-none');
-      }
+      // if (!document.querySelector('.menu-image').classList.contains('turnImg')) {
+      //   navbarOverlay.classList.add('dsp-none');
+      // }
     }
   });
   /**On click Arrow Js End */
@@ -462,7 +468,10 @@ if ($('.mobile_more_submenu-toggle-evt').length > 0) {
 
 if ($('#navbar-overlay-evt').length > 0) {
   $('#navbar-overlay-evt').on('click', function () {
-    $(this).addClass('dsp-none');
+    if (document.querySelector('.header-search-open-evt').classList.contains('search-active')) {
+      document.querySelector('.header-search-open-evt').classList.remove('search-active')
+      $(this).addClass('dsp-none');
+    } else { $(this).addClass('dsp-none'); }
     resetHam();
     $('.desktopHumburger').removeClass('hidden');
     if ($('.turnImg').hasClass('turnImg')) {
@@ -494,19 +503,32 @@ if ($('.notif_img_evt').length > 0) {
 if ($('.header-search-open-evt').length > 0) {
   $('.header-search-open-evt').on('click', function () {
     $('.search-search_wrapper_evt').removeClass('dsp-none');
+    $('.header-search-open-evt').addClass('search-active');
+    if (document.querySelector('.header-search-open-evt').classList.contains('search-active')) {
+      document.getElementById('navbar-overlay-evt').classList.remove('dsp-none');
+      document.body.style.overflow = "hidden";
+      // Add the condition check and termination logic here
+      if (!document.querySelector('.menu-image').classList.contains('turnImg')) {
+        document.getElementById('navbar-overlay-evt').classList.remove('dsp-none');
+      }
+    }
     $('#header-search-evt').focus();
-    document.querySelector(".desktopHumburger").classList.remove("hidden");
     if (document.querySelector('.menu-image').classList.contains('turnImg')) {
+      document.querySelector('.menu-image').src = '/content/dam/ifliwebsite/header/menu.svg';
+      document.querySelector(".desktopHumburger").classList.remove("hidden");
       document.querySelector('.turnImg').classList.remove('turnImg')
-    } 
-    document.getElementById('navbar-overlay-evt').classList.remove('dsp-none');
+      document.getElementById('navbar-overlay-evt').classList.add('dsp-none');
+    }
   })
 }
 
 if ($('.search_input_div-close_evt').length > 0) {
   $('.search_input_div-close_evt').on('click', function () {
     $('.search-search_wrapper_evt').addClass('dsp-none');
-    document.getElementById('navbar-overlay-evt').classList.add('dsp-none');
+    if (document.querySelector('.header-search-open-evt').classList.contains('search-active')) {
+      document.querySelector('.header-search-open-evt').classList.remove('search-active')
+      document.getElementById('navbar-overlay-evt').classList.add('dsp-none');
+    }
     document.querySelector('.menu-image').src = '/content/dam/ifliwebsite/header/menu.svg';
     document.querySelector("body").style.overflow = "auto";
     clearSearchResult();
