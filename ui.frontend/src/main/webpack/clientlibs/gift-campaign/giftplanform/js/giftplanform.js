@@ -12,6 +12,13 @@ document.addEventListener("DOMContentLoaded", function () {
   submitbtnfunctionality();
   checkboxstyle();
   Countrycodematch();
+  const amountin = document.querySelector('.incomeip[data-validation="onlynumeric"]');
+
+  if (amountin) {
+    amountin.addEventListener('input', function (event) {
+      formatAndValidateAmountInput(event.currentTarget);
+    });
+  }
 
   document.querySelector('.checkboximg').checked = true
 
@@ -49,15 +56,15 @@ function checkboxstyle() {
 /* Input cross icon funtionality */
 function crossIconFunctionalityEvents() {
   var crossIcons = $(
-    ".investform .no-code-wrapper .right-icon-place, .investform .name-wrapper .right-icon-place,.investform .emailip-wrapper .right-icon-place, .investform .mobile-date-wrapper .mobileno-wrapper .cont-wrap .right-icon-place"
+    ".investform .no-code-wrapper .right-icon-place, .investform .name-wrapper .right-icon-place,.investform .emailip-wrapper .right-icon-place, .investform .mobile-date-wrapper .mobileno-wrapper .cont-wrap .right-icon-place,.investform .income-education-container .income-wrapper .right-icon-place"
   );
   var inputFields = $(
-    ".investform .name-wrapper input,.investform .no-code-wrapper input, .investform .emailip-wrapper input ,.investform .mobile-date-wrapper .mobileno-wrapper .cont-wrap input"
+    ".investform .name-wrapper input,.investform .no-code-wrapper input, .investform .emailip-wrapper input ,.investform .mobile-date-wrapper .mobileno-wrapper .cont-wrap input , .income-education-container .income-wrapper input"
   );
 
   crossIcons.on("click", function (event) {
     var inputWrapper = $(event.target).closest(
-      ".name-wrapper ,.mobnumber,.emailip-wrapper,.cont-wrap"
+      ".name-wrapper ,.mobnumber,.emailip-wrapper,.cont-wrap ,.income-wrapper"
     );
     inputWrapper.find("input").val("");
     inputWrapper.find("input").removeClass("error-active");
@@ -67,7 +74,7 @@ function crossIconFunctionalityEvents() {
 
   inputFields.on("input", function (event) {
     var crossIcon = $(event.target)
-      .closest(".input_wrapper")
+      .closest(".input_wrapper,.income-wrapper ")
       .find(".right-icon-place");
     if (crossIcon.length) {
       if ($(event.target).val().trim() !== "") {
@@ -164,7 +171,7 @@ function submitbtnfunctionality() {
 
   if (submitBtn) {
     submitBtn.addEventListener("click", function (event) {
-      giftcitycampaignsubmitNow('',document.querySelector('.investin-container .mobnumber').value.trim(),document.querySelector('.investin-container .email-input').value.trim(),document.querySelector('.investin-container .dateinput').value.trim(),document.querySelector('.income-education-container .income-wrapper .selectedText ').textContent.trim(),document.querySelector('.education-wrapper  .selectedText ').textContent.trim(),document.querySelector('.occupation-cont  .selectedText ').textContent.trim(),document.querySelector('.gender-container  .active ').textContent.trim(),'gift city campaign lead form','')
+      giftcitycampaignsubmitNow('', document.querySelector('.investin-container .mobnumber').value.trim(), document.querySelector('.investin-container .email-input').value.trim(), document.querySelector('.investin-container .dateinput').value.trim(), document.querySelector('.income-education-container .income-wrapper .selectedText ').textContent.trim(), document.querySelector('.education-wrapper  .selectedText ').textContent.trim(), document.querySelector('.occupation-cont  .selectedText ').textContent.trim(), document.querySelector('.gender-container  .active ').textContent.trim(), 'gift city campaign lead form', '')
       var agreeCheckbox = document.querySelector(".error-check");
       var checkbox = document.querySelector(".checkboximg");
 
@@ -213,6 +220,9 @@ export function formreset() {
   document.querySelector(".investform .mobnumber").value = "";
   document.querySelector(".investform .dateinput").value = "";
   document.querySelector(".investform .email-input").value = "";
+  document.querySelector(".investform .incomeip").value = "";
+
+
   var defaultOptions = document.querySelectorAll(".selectedText");
   defaultOptions.forEach(function (defaultOption) {
     defaultOption.textContent = defaultOption.getAttribute("data-default");
@@ -474,7 +484,7 @@ document.getElementById("contact-js").addEventListener("click", function () {
 document.getElementById("closePopupBtn").addEventListener("click", function () {
   document.getElementById("thankYouPopup").style.display = "none";
   document.body.classList.remove("popup-open");
-  ctaInteraction('close button',  '', "gift city campaign lead form", '','');
+  ctaInteraction('close button', '', "gift city campaign lead form", '', '');
 });
 
 window.addEventListener("click", function (event) {
@@ -501,7 +511,7 @@ function Countrycodematch() {
     mobNumberInput.value = '';
     const selectedValue = selectedText.textContent.trim();
     mobNumberInput.classList.remove('error-active');
-    document.querySelector('.cont-wrap  span').textContent=''
+    document.querySelector('.cont-wrap  span').textContent = ''
 
     if (selectedValue === '+91') {
       mobNumberInput.setAttribute('minlength', '');
@@ -520,3 +530,19 @@ function Countrycodematch() {
 // countrycode and mobile no functionality end //
 
 
+
+function formatAndValidateAmountInput(input) {
+  // Remove all non-numeric characters
+  let value = input.value.replace(/[^\d]/g, '');
+
+  // Remove leading zeros
+  value = value.replace(/^0+/, '');
+
+  // Convert the value to a number and format it with INR commas
+  value = Number(value).toLocaleString('en-IN');
+  if (value == '0') {
+    value = '';
+  }
+  // Update the input value
+  input.value = value;
+}

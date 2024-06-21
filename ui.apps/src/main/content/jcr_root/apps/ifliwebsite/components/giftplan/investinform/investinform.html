@@ -1,5 +1,5 @@
 <div class="investin-container">
-    <p class="investin-title">${properties.investintitle}</p>
+    <h2 class="investin-title">${properties.investintitle}</h2>
     <div class="blueline"></div>
     <div class="investform">
         <div class="name-label-wrapper input_wrapper">
@@ -64,8 +64,8 @@
         </div>
         <div class="income-education-container">
             <div class="income-wrapper">
-                <label for="" class="income-label">${properties.incomelabel}</label>
-                <div class="dropdown_container select-concern-catergory gender-select incomedrop">
+               <label for="" class="income-label">${properties.incomelabel}</label>
+                  <!--<div class="dropdown_container select-concern-catergory gender-select incomedrop">
                     <div class="dropdown_wrap">
                         <p class="selectedText" data-default="Select" data-key="">Select</p>
                         <ul class="dropdown-content dsp-none">
@@ -80,7 +80,12 @@
                             </sly>
                         </ul>
                     </div>
-                </div>
+                </div> -->
+                <input type="text" placeholder="Enter Amount" class="incomeip" data-validation="onlynumeric">
+                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
+                class="right-icon-place" />
+                <span class="error-txt"></span>
+
             </div>
             <div class="education-wrapper income-wrapper">
                 <label for="" class="income-label">${properties.educationlabel}</label>
