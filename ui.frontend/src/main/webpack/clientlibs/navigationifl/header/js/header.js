@@ -111,6 +111,7 @@ document.addEventListener('click', function (e) {
     if (headerSearchElement.classList.contains('search-active')) {
       headerSearchElement.classList.remove('search-active');
       navbarOverlayElement.classList.remove('dsp-none');
+      document.body.style.overflow = 'auto'
     }
   }
 });
@@ -278,7 +279,7 @@ document.addEventListener("DOMContentLoaded", function () {
           navbarOverlay.classList.remove('dsp-none');
         } else {
           navbarOverlay.classList.add('dsp-none');
-
+          document.body.style.overflow = 'auto'
         }
       });
 
