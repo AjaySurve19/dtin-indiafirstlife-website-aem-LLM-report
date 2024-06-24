@@ -102,6 +102,26 @@ document.addEventListener('click', function (event) {
   }
 });
 
+document.addEventListener('click', function (e) {
+  if (e.target && e.target.classList.contains('avaamo__icon')) {
+    console.log(e);
+    var headerSearchElement = document.querySelector('.header-search-open-evt');
+    var navbarOverlayElement = document.getElementById('navbar-overlay-evt');
+
+    if (headerSearchElement.classList.contains('search-active')) {
+      headerSearchElement.classList.remove('search-active');
+      navbarOverlayElement.classList.remove('dsp-none');
+      document.body.style.overflow = 'auto'
+    }
+  }
+});
+
+
+if (document.querySelector('.header-search-open-evt').classList.contains('search-active')) {
+  document.querySelector('.header-search-open-evt').classList.remove('search-active')
+  $(this).addClass('dsp-none');
+}
+
 function closeDropdown(selectContainer) {
   document.querySelectorAll('.dropdown-content').forEach(function (dropdownContent) {
     if (dropdownContent != selectContainer) {
@@ -259,7 +279,7 @@ document.addEventListener("DOMContentLoaded", function () {
           navbarOverlay.classList.remove('dsp-none');
         } else {
           navbarOverlay.classList.add('dsp-none');
-
+          document.body.style.overflow = 'auto'
         }
       });
 

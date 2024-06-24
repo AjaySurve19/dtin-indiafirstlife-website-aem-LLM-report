@@ -388,6 +388,12 @@
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                     fieldLabel="Notification Date"
                                                                                                     name="./notiDate"/>
+                                                                                                <notification-image
+                                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                                    fieldLabel="Notification image"
+                                                                                                    rootPath="/content/dam/ifliwebsite/"
+                                                                                                    name="./notiImage"/>
                                                                                                 <notification-time
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
