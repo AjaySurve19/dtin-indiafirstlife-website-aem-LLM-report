@@ -38,7 +38,7 @@ public class IFLPdfSitemapGenerator implements PdfSitemapService {
 	IflWebsiteConfigService iflWebsiteConfigService;
 	private transient  final Logger logger = LoggerFactory.getLogger(this.getClass());
 	@Override
-	public boolean createdImageSitemap(String resourcePath, String category) {
+	public boolean createdPdfSitemap(String resourcePath, String category) {
 		ResourceResolver resourceResolver = null;
 		Session session = null;
 		urlMap=new HashMap<>();

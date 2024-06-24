@@ -50,7 +50,7 @@ public class PdfSitemapServlet  extends SlingAllMethodsServlet {
 				}
 			else {
 				boolean resultImages = pdfSitemapService
-						.createdImageSitemap("/content/ifliwebsite/in/pdfdatasitemap", "pdf");
+						.createdPdfSitemap("/content/ifliwebsite/in/pdfdatasitemap", "pdf");
 					if (resultImages == true) {
 					logger.debug("Updated Images Sitemap Successful" + " Date : "
 							+ new SimpleDateFormat("dd-MM-yyyy").format(new Date()));
