@@ -237,20 +237,18 @@
                     }
 
                     .cmp-text {
-                        p {
-                            color: var(--IFL-orange, #E95A0C);
-                            font-family: $gotham-pro;
-                            font-size: rem(40px);
-                            font-weight: map-get($font-weights, bold);
-                            line-height: normal;
-                            max-width: 555px;
-                            width: 100%;
+                        color: var(--IFL-orange, #E95A0C);
+                        font-family: $gotham-pro;
+                        font-size: rem(40px);
+                        font-weight: map-get($font-weights, bold);
+                        line-height: normal;
+                        max-width: 555px;
+                        width: 100%;
 
-                            @include mobile {
-                                font-size: rem(20.498px);
-                                text-align: center;
+                        @include mobile {
+                            font-size: rem(20.498px);
+                            text-align: center;
 
-                            }
                         }
                     }
                 }
@@ -397,6 +395,7 @@
                         grid-area: form;
                         margin-top: -238px;
                         background: linear-gradient(148deg, rgba(213, 243, 252, 1) 0%, rgba(255, 255, 255, 1) 60%);
+
                         @include tab {
                             margin-top: 0px;
                             max-width: unset;
@@ -520,7 +519,7 @@
 
                                         @include mobile {
                                             height: 32px;
-                                        padding-right: 32px;
+                                            padding-right: 32px;
 
 
                                         }
@@ -681,7 +680,7 @@
 
                                                         a {
                                                             color: var(--IFL-Blue, #003F7A);
-                                                                font-family: $gotham-pro;
+                                                            font-family: $gotham-pro;
                                                             font-size: rem(16px);
                                                             font-style: normal;
                                                             font-weight: map-get($font-weights, medium);
@@ -766,7 +765,7 @@
                                         span {
                                             position: absolute;
                                             top: 31px;
-                                        }   
+                                        }
 
                                         .right-icon-place {
                                             height: 24px;
@@ -789,7 +788,8 @@
                                     @include tab {
                                         width: 100%;
                                     }
-                                    @include mobile{
+
+                                    @include mobile {
                                         gap: 23px;
                                     }
 
@@ -1113,6 +1113,7 @@
 
                                 .occupation-cont {
                                     width: 94%;
+
                                     .dropdown_container {
                                         padding: 10px 12px;
                                     }
@@ -1147,9 +1148,12 @@
                                             max-width: unset;
                                             width: 100%;
                                         }
-                                        .dropdown_wrap{
-                                            li{cursor: pointer;
-                                                a{
+
+                                        .dropdown_wrap {
+                                            li {
+                                                cursor: pointer;
+
+                                                a {
                                                     cursor: pointer;
                                                 }
                                             }
@@ -1593,7 +1597,7 @@
             margin-left: 5%;
             padding: 20px;
         }
-        
+
 
         .closePop {
             border: none;
