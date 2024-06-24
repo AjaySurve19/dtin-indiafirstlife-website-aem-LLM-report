@@ -549,6 +549,7 @@ if ($('.search_input_div-close_evt').length > 0) {
       document.querySelector('.header-search-open-evt').classList.remove('search-active')
       document.getElementById('navbar-overlay-evt').classList.add('dsp-none');
     }
+    resetHam();
     document.querySelector('.menu-image').src = '/content/dam/ifliwebsite/header/menu.svg';
     document.querySelector("body").style.overflow = "auto";
     clearSearchResult();
