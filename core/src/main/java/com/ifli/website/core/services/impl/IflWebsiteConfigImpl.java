@@ -23,6 +23,9 @@ public class IflWebsiteConfigImpl implements IflWebsiteConfigService {
 
 		@AttributeDefinition(name = "Analytics Script",required = false,description = "Analytics Script",type = AttributeType.STRING)
 		String anlaytics();
+
+		@AttributeDefinition(name = "Website Domain",required = false,description = "Website Domain",type = AttributeType.STRING)
+		String websiteDomain();
 	}
 
 	@Activate
@@ -30,6 +33,7 @@ public class IflWebsiteConfigImpl implements IflWebsiteConfigService {
 		this.configMap = new LinkedHashMap<>();
 		this.configMap.put("tyk_ndp_apiDomain", config.tyk_ndp_apiDomain());
 		this.configMap.put("anlaytics",config.anlaytics());
+		this.configMap.put("websiteDomain",config.websiteDomain());
 
 	}
 

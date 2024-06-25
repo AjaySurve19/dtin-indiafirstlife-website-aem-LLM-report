@@ -1,5 +1,9 @@
 package com.ifli.website.core.services.impl;
 
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.Calendar;
 import java.util.Locale;
 import java.util.Optional;
@@ -65,7 +69,8 @@ public class IFLSitemapGenerator extends ResourceTreeSitemapGenerator {
 			 * Default: Priority: 0.8, Change freq: weekly
 			 * **/
 			if (lastmod != null) {
-				url.setLastModified(lastmod.toInstant());
+				Instant instant = lastmod.toInstant().atZone(ZoneOffset.UTC).toInstant();
+				url.setLastModified(instant);
 
 				if (node.hasProperty("freq")) {
 					String freq = node.getProperty("freq").getString();
