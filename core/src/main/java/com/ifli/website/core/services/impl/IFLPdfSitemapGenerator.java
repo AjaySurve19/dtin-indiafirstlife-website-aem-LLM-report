@@ -20,6 +20,7 @@ import javax.jcr.query.InvalidQueryException;
 import javax.jcr.query.Query;
 import javax.jcr.query.QueryManager;
 import javax.jcr.query.QueryResult;
+import java.time.ZoneOffset;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
@@ -103,7 +104,7 @@ public class IFLPdfSitemapGenerator implements PdfSitemapService {
 													if (!urlMap.containsKey((asset.getPath().toString()))) {
 														xmlStringBuffer.append(" <url>");
 														xmlStringBuffer.append("<loc>").append(iflWebsiteConfigService.getConfig().get("websiteDomain")).append(asset.getPath()).append("</loc>");
-														xmlStringBuffer.append("<lastmod>").append(lastModified.toInstant()).append("</lastmod>");
+														xmlStringBuffer.append("<lastmod>").append(lastModified.toInstant().atZone(ZoneOffset.UTC).toInstant()).append("</lastmod>");
 														xmlStringBuffer.append("<changefreq>Monthly</changefreq>");
 														xmlStringBuffer.append("<priority>0.5</priority>");
 														xmlStringBuffer.append("</url>");
