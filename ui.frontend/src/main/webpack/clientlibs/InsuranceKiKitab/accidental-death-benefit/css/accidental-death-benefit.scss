@@ -100,6 +100,11 @@
               border: 0.4px solid var(--Grays-Gray-300, #B3B0B1);
               background: var(--Grays-White, #FFF);
               height: 40px;
+
+              .lang_dropdown {
+                left: 0;
+                width: 150px;
+              }
             }
           }
 
@@ -156,16 +161,10 @@
           }
 
         }
-
       }
 
       .accidental-texts {
         width: 100%;
-        // min-height: 386px;
-
-        // @include tab {
-        //   min-height: initial;
-        // }
 
         .text {
           .cmp-text {
@@ -203,8 +202,6 @@
 
       .accidl-img {
         width: 100%;
-        // max-width: 650px;
-        // height: 488px;
         border-radius: 24px;
 
         @include mobile {
@@ -212,19 +209,10 @@
         }
 
         .accidl-vdo {
-          // max-width: 650px;
           width: 100%;
-          // max-height: 488px;
           border-radius: 24px;
-          // background: lightgray -68.446px -113.563px / 110.53% 137.936% no-repeat;
           cursor: pointer;
         }
-
-        // img {
-        //   width: 100%;
-        //   border-radius: 24px;
-        //   max-height: 488px;
-        // }
 
       }
 
@@ -238,7 +226,6 @@
         background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
 
         @include mobile {
-          // padding: 0;
           align-items: center;
           justify-content: center;
         }
@@ -301,7 +288,7 @@
 }
 
 // background-bluebackground-css-start
-.accidental-container-bluebg{
+.accidental-container-bluebg {
   background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
 }
 
@@ -477,11 +464,15 @@
 
       .accidl-img {
         max-width: 466px;
-        min-height: 350px;
+        height: 350px;
 
         @include mobile {
           max-width: 343px;
-          min-height: 269px;
+          height: 269px;
+        }
+
+        .accidl-vdo {
+          height: 100%;
         }
       }
 
@@ -591,7 +582,7 @@
 
 
 // background-orangebackground-css-start
-.accidental-container-orangebg{
+.accidental-container-orangebg {
   background: var(--Brand-orange-Orange-500, #DE6000);
 }
 
@@ -768,11 +759,15 @@
 
       .accidl-img {
         max-width: 466px;
-        min-height: 350px;
+        height: 350px;
 
         @include mobile {
           max-width: 343px;
-          min-height: 269px;
+          height: 269px;
+        }
+
+        .accidl-vdo {
+          height: 100%;
         }
       }
 

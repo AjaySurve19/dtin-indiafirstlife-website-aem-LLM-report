@@ -217,8 +217,14 @@
 
                   <div class="notification_div-img">
                     <img class="img-notif-grey" src="/content/dam/ifliwebsite/header/notif-icon-grey.svg" alt="icon">
-                    <img class="img-notif-blue dsp-none" src="/content/dam/ifliwebsite/header/notif-icon-blue.svg"
+                    <sly data-sly-test="${notification.notiImage}">
+                    <img class="img-notif-blue dsp-none" src="${notification.notiImage}"
                       alt="icon">
+                    </sly>
+                    <sly data-sly-test="${!notification.notiImage}">
+                      <img class="img-notif-blue dsp-none" src="/content/dam/ifliwebsite/header/notif-icon-blue.svg"
+                        alt="icon">
+                      </sly>
                   </div>
                   <div class="notification_div-notif_content">
                     <p class="notif_content-heading">${notification.notiTitle}</p>
@@ -359,7 +365,7 @@
     <!-- desktop click humburger start -->
     <div class="desktopHumburger">
       <div class="deskHumbMenu">
-        <h3>${properties.hamTitle}</h3>
+        <p>${properties.hamTitle}</p>
         <sly data-sly-list.HamLinks="${resource.children}">
           <sly data-sly-test="${HamLinks.name =='hamLvl1'}">
             <ul data-sly-list.hamlvl1="${HamLinks.children}" class="deskHumbList">
@@ -509,10 +515,10 @@
                     <sly data-sly-test="${hoverNavItems.name =='hoverNavItems'}">
                       <div data-sly-repeat.hoverNavItem="${hoverNavItems.children}"
                         class="nav-list${hoverNavItemList.count > 4 ? ' wrap-list' : ''}">
-                        <h3 class="${hoverNavItem.hoverNavtitleItemsTag ? 'show-new':''}"><a
+                        <p data-sly-element="${hoverNavItem.titletype}" class="${hoverNavItem.hoverNavtitleItemsTag ? 'show-new':''}"><a
                             href="${hoverNavItem.hoverNavItemsTitleLink}"
                             target="${hoverNavItem.titleItemsLinkTarget ? '_blank':''}">${hoverNavItem.hoverNavItemsTitle}</a>
-                        </h3>
+                        </p>
                         <sly data-sly-list.hoverNavContentItems="${hoverNavItem.children}">
                           <sly data-sly-test="${hoverNavContentItems.name =='hoverNavContent'}">
                             <ul data-sly-list.hoverNavContent="${hoverNavContentItems.children}">

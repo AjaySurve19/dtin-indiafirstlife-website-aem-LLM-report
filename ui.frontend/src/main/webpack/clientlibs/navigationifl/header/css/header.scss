@@ -194,7 +194,7 @@
                     background-color: $primary-white;
                 }
 
-                h3 {
+                p {
                     color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(20px);
@@ -441,7 +441,7 @@
                             width: 158px;
                         }
 
-                        h3 {
+                        h1,h2,h3,h4,h5,h6,p {
                             margin-bottom: 8px;
 
                             a {
@@ -550,19 +550,19 @@
                             }
                         }
 
-                        &.wrap-list {
-                            // width: 400px;
-                            // ul {
-                            //     display: flex;
-                            //     flex-direction: row;
-                            //     // flex-wrap: wrap;
-                            //     column-gap: 58px;
-                            //     li {
-                            //         max-width: 168px;
-                            //         min-width: 168px;
-                            //     }
-                            // }
-                        }
+                        // &.wrap-list {
+                        //     // width: 400px;
+                        //     // ul {
+                        //     //     display: flex;
+                        //     //     flex-direction: row;
+                        //     //     // flex-wrap: wrap;
+                        //     //     column-gap: 58px;
+                        //     //     li {
+                        //     //         max-width: 168px;
+                        //     //         min-width: 168px;
+                        //     //     }
+                        //     // }
+                        // }
                     }
                 }
 
@@ -1350,10 +1350,10 @@
         >li:hover {
             background-color: #FFEFE4;
 
-            a {
-                // font-weight: map-get($font-weights, bold);
-                // line-height: 18.56px;
-            }
+            // a {
+            //     // font-weight: map-get($font-weights, bold);
+            //     // line-height: 18.56px;
+            // }
         }
 
         li {

@@ -38,11 +38,11 @@
                         line-height: 38px;
                         text-transform: capitalize;
 
-                        & p:first-child {
+                        &>:first-child {
                             color: #E95A0C;
                         }
 
-                        & p:last-child {
+                        &>:last-child {
                             color: var(--IFL-Blue, #003F7A);
                             padding-bottom: 14px;
                             border-bottom: 3px solid var(--IFL-orange, #E95A0C);
