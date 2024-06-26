@@ -38,42 +38,24 @@ public class PdfSitemapServlet  extends SlingAllMethodsServlet {
 	@Override
 	protected void doGet(SlingHttpServletRequest request, SlingHttpServletResponse response)
 			throws ServletException, IOException {
-		ResourceResolver resourceResolver;
+		ResourceResolver resourceResolver = null;
 		String xmlStringBuffer = "";
 		try {
 			resourceResolver = resourceHelper.getResourceResolver();
-			Node imagedatanode = resourceResolver.getResource("/content/ifliwebsite/in/pdfdatasitemap")
-					.adaptTo(Node.class);
-			if (imagedatanode != null) {
-				if (imagedatanode.hasProperty("xmlList")) {
-					xmlStringBuffer = imagedatanode.getProperty("xmlList").getString();
-				}
-			else {
-				boolean resultImages = pdfSitemapService
-						.createdPdfSitemap("/content/ifliwebsite/in/pdfdatasitemap", "pdf");
-					if (resultImages == true) {
-					logger.debug("Updated Images Sitemap Successful" + " Date : "
-							+ new SimpleDateFormat("dd-MM-yyyy").format(new Date()));
-					imagedatanode = resourceResolver.getResource("/content/ifliwebsite/in/en/pdfdatasitemap")
-							.adaptTo(Node.class);
-					if (imagedatanode != null) {
-						if (imagedatanode.hasProperty("xmlList")) {
-							xmlStringBuffer = imagedatanode.getProperty("xmlList").getString();
-						}
-					}
-				} else {
-					logger.debug("FAILURE IN Updation of Sitemap");
-				}}
-			}
+			boolean resultImages = pdfSitemapService
+					.createdPdfSitemap("/content/ifliwebsite/in/pdfdatasitemap", "pdf");
+			logger.debug("PDF Sitemap Generated:" + resultImages);
+
 		} catch (LoginException e) {
 			throw new RuntimeException(e);
-		} catch (RepositoryException e) {
-			throw new RuntimeException(e);
+		} finally {
+			if (resourceResolver.isLive() && resourceResolver!=null){
+				resourceResolver.close();
+			}
 		}
 
-		PrintWriter out = response.getWriter();
-		response.setContentType("application/xml");
-		logger.debug("Image Sitemap Generated:" + xmlStringBuffer);
-		out.println(xmlStringBuffer);
+//		PrintWriter out = response.getWriter();
+//		response.setContentType("application/xml")
+		//out.println(xmlStringBuffer);
 	}
 }

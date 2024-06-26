@@ -1,6 +1,7 @@
 package com.ifli.website.core.services.impl;
 import com.day.cq.commons.jcr.JcrConstants;
 import com.day.cq.dam.api.Asset;
+import com.day.cq.dam.api.AssetManager;
 import com.ifli.website.core.services.IflWebsiteConfigService;
 import com.ifli.website.core.services.PdfSitemapService;
 import com.ifli.website.core.services.ResourceHelper;
@@ -20,6 +21,9 @@ import javax.jcr.query.InvalidQueryException;
 import javax.jcr.query.Query;
 import javax.jcr.query.QueryManager;
 import javax.jcr.query.QueryResult;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
 import java.time.ZoneOffset;
 import java.util.Calendar;
 import java.util.HashMap;
@@ -55,7 +59,7 @@ public class IFLPdfSitemapGenerator implements PdfSitemapService {
 			/**Query Generation to identify pages Start**/
 			QueryManager pagequeryManager = session.getWorkspace().getQueryManager();
 			StringBuffer pagestringBuffer = new StringBuffer();
-			pagestringBuffer.append("SELECT * FROM [cq:PageContent] AS s WHERE ISDESCENDANTNODE([/content/ifliwebsite/in/en/download-forms])AND (NOT s.[cq:robotsTags]='nofollow' AND NOT s.[cq:robotsTags]='noindex')  AND (NOT s.[cq:lastReplicationAction]='Deactivate' OR s.[cq:lastReplicationAction] is null) order by LENGTH(s.[jcr:path]) asc");
+			pagestringBuffer.append("SELECT * FROM [dam:Asset] AS s WHERE ISDESCENDANTNODE([/content/dam/ifliwebsite/in/en]) AND NAME(s)  LIKE '%.pdf'  order by LENGTH(s.[jcr:path]) asc");
 			logger.debug("Page stringBuffer " + pagestringBuffer.toString());
 			Query pagequery = pagequeryManager.createQuery(pagestringBuffer.toString(),Query.JCR_SQL2);
 			QueryResult pagequeryResult = pagequery.execute();
@@ -64,72 +68,22 @@ public class IFLPdfSitemapGenerator implements PdfSitemapService {
 			logger.debug("Number of Pages:"+nodeIterator.getSize());
 			while (nodeIterator.hasNext()){
 				try {
-					/**Query Generation to identify DAM path on pageStart**/
-					QueryManager pdfqueryManager = session.getWorkspace().getQueryManager();
 					Node node = nodeIterator.nextNode();
-					StringBuffer pdfstringBuffer = new StringBuffer();
-					pdfstringBuffer.append("SELECT * FROM [nt:unstructured] AS s WHERE ISDESCENDANTNODE([" +node.getPath() + "]) AND  (CONTAINS(s.*, '/content/dam/ifliwebsite')) order by LENGTH(s.[jcr:path]) asc");
-					logger.debug("PDF stringBuffer " + pdfstringBuffer.toString());
-					Query imagequery = pdfqueryManager.createQuery(pdfstringBuffer.toString(), Query.JCR_SQL2);
-					QueryResult pdfqueryResult = imagequery.execute();
-					NodeIterator pdfnodeIterator = pdfqueryResult.getNodes();
-					/**Query Generation to identify DAM path on pageStart**/
-					while (pdfnodeIterator.hasNext()) {
+					//Node pdf=node.getNode("jcr:content");
+					//if(pdf.hasProperty("cq:lastReplicationAction") && pdf.getProperty("cq:lastReplicationAction").equals("Activate")){
+						Resource folderResource = resourceResolver.getResource(node.getPath());
+						processAsset(folderResource);
 
-						Node pdfnode = pdfnodeIterator.nextNode();
-						PropertyIterator propertyIterator = pdfnode.getProperties();
+					//}
 
-						while (propertyIterator.hasNext()) {
-							Property property = propertyIterator.nextProperty();
-
-
-							if (!property.isMultiple()) {
-								if (property.getValue().getString().contains("/content/dam/ifliwebsite/")){
-									String pdf=property.getValue().getString();
-									logger.debug("Path of : "+pdf);
-
-									Resource resource=resourceResolver.getResource(property.getValue().getString());
-									if(resource!=null) {
-										Node n=resourceResolver.getResource(property.getValue().getString()).adaptTo(Node.class);
-
-										if (n.getPrimaryNodeType().isNodeType(JcrResourceConstants.NT_SLING_FOLDER)) {
-											findPDFAssets(n.getPath(),resourceResolver);
-										} else {
-											Asset asset = resourceResolver.getResource(property.getValue().getString()).adaptTo(Asset.class);
-											if(asset!=null){
-												if (asset.getMimeType().equals("application/pdf")) {
-													long lastModifiedTimestamp = asset.getLastModified();
-													Calendar lastModified = Calendar.getInstance();
-													lastModified.setTimeInMillis(lastModifiedTimestamp);
-													if (!urlMap.containsKey((asset.getPath().toString()))) {
-														xmlStringBuffer.append(" <url>");
-														xmlStringBuffer.append("<loc>").append(iflWebsiteConfigService.getConfig().get("websiteDomain")).append(asset.getPath()).append("</loc>");
-														xmlStringBuffer.append("<lastmod>").append(lastModified.toInstant().atZone(ZoneOffset.UTC).toInstant()).append("</lastmod>");
-														xmlStringBuffer.append("<changefreq>Monthly</changefreq>");
-														xmlStringBuffer.append("<priority>0.5</priority>");
-														xmlStringBuffer.append("</url>");
-														urlMap.put(asset.getPath(),true);
-													}
-												}
-											}
-										}
-									}
-								}
-							}
-
-						}
-
-					}
 				}catch (Exception e){}
 			}
 			xmlStringBuffer.append("</urlset>");
-			Node imagexmlnode= JcrUtils.getOrCreateByPath(resourcePath, JcrConstants.NT_UNSTRUCTURED,session);
-			if(imagexmlnode.hasProperty("xmlList")){
-				imagexmlnode.getProperty("xmlList").setValue("");
-				imagexmlnode.getProperty("xmlList").setValue(xmlStringBuffer.toString());
-			}else {
-				imagexmlnode.setProperty("xmlList",xmlStringBuffer.toString());
-			}
+			byte[] bytes = xmlStringBuffer.toString().getBytes();
+			InputStream inputStream = new ByteArrayInputStream(bytes);
+			AssetManager assetManager = resourceResolver.adaptTo(AssetManager.class);
+			Asset imageAsset = assetManager.createAsset("/content/dam/ifliwebsite/sitemap/pdf-sitemap.xml",inputStream, "", true);
+
 			session.save();
 			return  true;
 		} catch (AccessDeniedException exception) {
@@ -142,7 +96,7 @@ public class IFLPdfSitemapGenerator implements PdfSitemapService {
 			logger.error("RepositoryException Ex:" +exception);
 		} catch (LoginException e) {
 			logger.error("LoginException Ex :"+e);
-		}finally {
+		} finally {
 			if (resourceResolver.isLive() && resourceResolver!=null){
 				resourceResolver.close();
 			}
