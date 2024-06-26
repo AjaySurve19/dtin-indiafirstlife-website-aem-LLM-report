@@ -217,8 +217,14 @@
 
                   <div class="notification_div-img">
                     <img class="img-notif-grey" src="/content/dam/ifliwebsite/header/notif-icon-grey.svg" alt="icon">
-                    <img class="img-notif-blue dsp-none" src="/content/dam/ifliwebsite/header/notif-icon-blue.svg"
+                    <sly data-sly-test="${notification.notiImage}">
+                    <img class="img-notif-blue dsp-none" src="${notification.notiImage}"
                       alt="icon">
+                    </sly>
+                    <sly data-sly-test="${!notification.notiImage}">
+                      <img class="img-notif-blue dsp-none" src="/content/dam/ifliwebsite/header/notif-icon-blue.svg"
+                        alt="icon">
+                      </sly>
                   </div>
                   <div class="notification_div-notif_content">
                     <p class="notif_content-heading">${notification.notiTitle}</p>
@@ -645,7 +651,7 @@
                   class="notificication_wrapper-notification_div ${notification.activeNoti? ' active': ''}">
                   <div class="notification_div-img">
                     <img class="img-notif-grey" src="/content/dam/ifliwebsite/header/notif-icon-grey.svg" alt="icon">
-                    <img class="img-notif-blue dsp-none" src="${notification.notiImage}"
+                    <img class="img-notif-blue dsp-none" src="/content/dam/ifliwebsite/header/notif-icon-blue.svg"
                       alt="icon">
                   </div>
                   <div class="notification_div-notif_content">
