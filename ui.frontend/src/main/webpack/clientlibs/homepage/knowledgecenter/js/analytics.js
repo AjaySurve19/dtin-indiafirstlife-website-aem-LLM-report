@@ -17,7 +17,7 @@ try {
             }
             var ctaTitle = document.querySelector(".knowledgecenter-main .knowledgecenter-heading .kldc-title").textContent.trim();
             
-            ctaInteraction(ctaText, ctaTitle, 'knowledge center', ' ')
+            ctaInteraction(ctaText, ctaTitle, 'knowledge center', ' ','');
         });
     }
 
