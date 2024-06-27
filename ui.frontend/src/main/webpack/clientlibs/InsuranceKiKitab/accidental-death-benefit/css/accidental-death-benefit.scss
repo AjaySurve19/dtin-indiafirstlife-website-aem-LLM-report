@@ -290,6 +290,14 @@
 // background-bluebackground-css-start
 .accidental-container-bluebg {
   background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  .details-page-container{
+    .accidental-texts{
+      a{
+        color: #de6000;
+        text-decoration: underline;
+      }
+    }
+  } 
 }
 
 .accidental-death-benefit-container.box-container.accidental-blue-bg {
@@ -584,6 +592,14 @@
 // background-orangebackground-css-start
 .accidental-container-orangebg {
   background: var(--Brand-orange-Orange-500, #DE6000);
+  .details-page-container{
+    .accidental-texts{
+      a{
+        color: #19417a;
+        text-decoration: underline;
+      }
+    }
+  } 
 }
 
 .accidental-death-benefit-container.box-container.accidental-contian-orange-bg {
