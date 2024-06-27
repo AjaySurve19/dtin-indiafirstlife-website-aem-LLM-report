@@ -42,9 +42,16 @@ public class PdfSitemapServlet  extends SlingAllMethodsServlet {
 		String xmlStringBuffer = "";
 		try {
 			resourceResolver = resourceHelper.getResourceResolver();
-			boolean resultImages = pdfSitemapService
-					.createdPdfSitemap("/content/ifliwebsite/in/pdfdatasitemap", "pdf");
-			logger.debug("PDF Sitemap Generated:" + resultImages);
+
+			if(resourceResolver.getResource("/content/dam/ifliwebsite/sitemap/pdf-sitemap.xml")==null){
+				boolean resultImages = pdfSitemapService
+						.createdPdfSitemap("/content/dam/ifliwebsite/sitemap/pdf-sitemap.xml", "pdf");
+				logger.debug("PDF Sitemap Generated:" + resultImages+ " Date : "
+						+ new SimpleDateFormat("dd-MM-yyyy").format(new Date()));
+			}else {
+				logger.debug("PDF Sitemap already exist in DAM Date : "
+						+ new SimpleDateFormat("dd-MM-yyyy").format(new Date()));
+			}
 
 		} catch (LoginException e) {
 			throw new RuntimeException(e);
