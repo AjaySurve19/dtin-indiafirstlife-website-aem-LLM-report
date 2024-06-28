@@ -5,6 +5,7 @@ import { menuInteraction } from '../../../analytics/js/data-layer';
 import { selectLanguage } from '../../../analytics/js/data-layer';
 import { loginlogoutSelect } from '../../../analytics/js/data-layer';
 import { ctaInteraction } from '../../../analytics/js/data-layer';
+import { searchboxbannerClick } from '../../../analytics/js/data-layer';
 
 try {
     var logoImage = document.querySelector(".top_header_wrapper .header-logo");
@@ -26,6 +27,7 @@ try {
     var hamLinks = document.querySelectorAll(".desktopHumburger .deskHumbMenu .deskHumbList a");
     var hamLinksMob = document.querySelectorAll(".menu-main_more-wrapper .more-wrapper_list-div.mobile_menu_submenu-evt .menu-main_plans a");
     var headerCardCta = document.querySelectorAll("header .hover-show-content .navbar-image-section .navbar-image__quest-div .quest-div__btns a");
+    var searchCards = document.querySelectorAll(".search-search_wrapper .search_result_div-default .search_result_div-popular_image_div .popular_image_div-popular_image");
 
     if (logoImage) {
         logoImage.addEventListener('click', function () {
@@ -199,6 +201,18 @@ try {
                 var applicationId = '';
                 var productId = '';
                 ctaInteraction(ctaText,ctaTitle, "header" ,applicationId,productId);
+            });
+        });
+    }
+
+    if (searchCards.length > 0) {
+        searchCards.forEach(function (element) {
+            element.addEventListener('click', function (event) {
+                var bannerTitle = event.currentTarget.querySelector("span").innerText;
+                var bannerPosition = event.currentTarget.dataset.analyticsSearchcardcounts;
+                var componentName = 'header search';
+                var productId = '';
+                searchboxbannerClick(bannerTitle,bannerPosition,componentName,productId);
             });
         });
     }

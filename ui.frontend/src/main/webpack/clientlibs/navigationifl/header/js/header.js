@@ -1,7 +1,8 @@
 import { callGetSearchResultApi } from "./api";
 import { renderSearchResult } from "./render";
 import { getProductName } from "../../../customer-service/askexpert-form/js/biz";
-import { replaceDomain } from "../../../common/common-style/js/replace-domain"
+import { replaceDomain } from "../../../common/common-style/js/replace-domain";
+import { miciconClick , headerinternalSearch } from "../../../analytics/js/data-layer";
 
 /* var header = document.querySelector('.header_container');
 
@@ -159,6 +160,7 @@ document.addEventListener("DOMContentLoaded", function () {
             window.location.href = `${resultPagePath}?result=${inputValue}`;
           }
         }
+        headerinternalSearch(inputValue,'header search','');
       } else {
         searchResultFn(inputValue);
       }
@@ -707,7 +709,7 @@ function startDictation() {
       for (var i = 0; i < id.length; i++) {
         id[i].value = e.results[0][0].transcript;
         id[i].placeholder = originalPlaceholder;
-        searchResultFn(id[0].value);
+        searchResultFn(id[0].value,true);
       }
       //document.getElementById('transcript').value = e.results[0][0].transcript;
       $(".search_input_div-speak_evt").prev().removeClass("pulse-ring");
@@ -726,10 +728,11 @@ function startDictation() {
 if ($(".search_input_div-speak_evt").length > 0) {
   $(".search_input_div-speak_evt").click(function () {
     startDictation();
+    miciconClick("header search","");
   });
 }
 
-function searchResultFn(inputValue) {
+function searchResultFn(inputValue,usedVoiceSearch) {
   // Check if input value is at least 3 characters long and if result count exists
   if (inputValue.length >= 3) {
     var count = $('.resultCount').map(function () {
@@ -746,6 +749,12 @@ function searchResultFn(inputValue) {
         if (resultData.length > 0 || assetData.length > 0 || cfResult.length > 0) {
           // Render search results and return true
           renderSearchResult(resultData, assetData, cfResult, parseInt(count[0]));
+          // document.querySelectorAll(".searchresultstate h3 a").addEventListener("click",function(event){
+          if(usedVoiceSearch == true)
+          {
+            speechtotextSearch(inputValue,resultData.length,'header search',productId);
+          }
+          // });
           return true;
         } else {
           // If no results found, return false
