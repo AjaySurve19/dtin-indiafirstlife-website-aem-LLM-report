@@ -73,7 +73,7 @@ public class PdfSitemapServlet  extends SlingAllMethodsServlet {
 			}
 
 		} catch (LoginException e) {
-			throw new RuntimeException(e);
+			logger.error("Login Exception : "+e.getMessage());
 		} finally {
 			if (resourceResolver.isLive() && resourceResolver!=null){
 				resourceResolver.close();
