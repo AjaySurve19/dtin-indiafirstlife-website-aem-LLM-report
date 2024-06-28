@@ -1,10 +1,12 @@
 package com.ifli.website.core.servlets;
 
+import com.day.cq.dam.api.Asset;
 import com.ifli.website.core.services.PdfSitemapService;
 import com.ifli.website.core.services.ResourceHelper;
 import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.SlingHttpServletResponse;
 import org.apache.sling.api.resource.LoginException;
+import org.apache.sling.api.resource.Resource;
 import org.apache.sling.api.resource.ResourceResolver;
 import org.apache.sling.api.servlets.HttpConstants;
 import org.apache.sling.api.servlets.SlingAllMethodsServlet;
@@ -18,8 +20,8 @@ import javax.jcr.Node;
 import javax.jcr.RepositoryException;
 import javax.servlet.Servlet;
 import javax.servlet.ServletException;
-import java.io.IOException;
-import java.io.PrintWriter;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
@@ -49,8 +51,25 @@ public class PdfSitemapServlet  extends SlingAllMethodsServlet {
 				logger.debug("PDF Sitemap Generated:" + resultImages+ " Date : "
 						+ new SimpleDateFormat("dd-MM-yyyy").format(new Date()));
 			}else {
+
 				logger.debug("PDF Sitemap already exist in DAM Date : "
 						+ new SimpleDateFormat("dd-MM-yyyy").format(new Date()));
+			}
+			if(resourceResolver.getResource("/content/dam/ifliwebsite/sitemap/pdf-sitemap.xml")!=null){
+				Asset asset=resourceResolver.getResource("/content/dam/ifliwebsite/sitemap/pdf-sitemap.xml").adaptTo(Asset.class);
+				Resource original = asset.getOriginal();
+				InputStream content = original.adaptTo(InputStream.class);
+				StringBuilder sb = new StringBuilder();
+				String line;
+				BufferedReader br = new BufferedReader(new InputStreamReader(
+						content, StandardCharsets.UTF_8));
+
+				while ((line = br.readLine()) != null) {
+					sb.append(line);
+				}
+				PrintWriter out = response.getWriter();
+				response.setContentType("application/xml");
+				out.println(sb);
 			}
 
 		} catch (LoginException e) {
@@ -61,8 +80,5 @@ public class PdfSitemapServlet  extends SlingAllMethodsServlet {
 			}
 		}
 
-//		PrintWriter out = response.getWriter();
-//		response.setContentType("application/xml")
-		//out.println(xmlStringBuffer);
 	}
 }
