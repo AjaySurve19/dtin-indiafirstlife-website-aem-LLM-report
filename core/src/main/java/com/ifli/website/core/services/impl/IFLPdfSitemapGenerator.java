@@ -59,7 +59,7 @@ public class IFLPdfSitemapGenerator implements PdfSitemapService {
 			/**Query Generation to identify pages Start**/
 			QueryManager pagequeryManager = session.getWorkspace().getQueryManager();
 			StringBuffer pagestringBuffer = new StringBuffer();
-			pagestringBuffer.append("SELECT * FROM [dam:Asset] AS s WHERE ISDESCENDANTNODE([/content/dam/ifliwebsite/in]) AND NAME(s)  LIKE '%.pdf'  order by LENGTH(s.[jcr:path]) asc");
+			pagestringBuffer.append("SELECT * FROM [dam:Asset] AS s WHERE ISDESCENDANTNODE([/content/dam/ifliwebsite/in/en]) AND NAME(s)  LIKE '%.pdf'  order by LENGTH(s.[jcr:path]) asc");
 			logger.debug("Page stringBuffer " + pagestringBuffer.toString());
 			Query pagequery = pagequeryManager.createQuery(pagestringBuffer.toString(),Query.JCR_SQL2);
 			QueryResult pagequeryResult = pagequery.execute();
