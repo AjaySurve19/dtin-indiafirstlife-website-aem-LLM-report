@@ -194,6 +194,13 @@
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                     fieldLabel="TItle"
                                                                                                     name="./searchCardTitle"/>
+                                                                                                <search-card-title-hide
+                                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                    name="./hideSearchCardTitle"
+                                                                                                    text="Check to Hide Title?"
+                                                                                                    uncheckedValue="false"
+                                                                                                    value="true"/>
                                                                                                 <search-card-image
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
