@@ -5,6 +5,8 @@ $('.banner .jsBannerSlider > .cmp-container').slick({
     dots: false,
     arrows: true,
     fade: true,
+    autoplay: true,
+    autoplaySpeed: 10000,
     responsive: [
         {
             breakpoint: 768,
