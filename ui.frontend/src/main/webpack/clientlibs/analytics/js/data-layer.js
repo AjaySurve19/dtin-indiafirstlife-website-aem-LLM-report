@@ -1620,3 +1620,75 @@ export function giftcitycampaignsubmitNow(leadId, mobileNo, emailId, dob, income
         }
     })
 }
+
+//this function will fire when user click on mic icon on search box
+export function miciconClick(componentName,productId){
+    window.adobeDataLayer.push({
+        "event": "miciconClick",
+            "data":{
+                "componentName":componentName
+            },
+            "product":{
+                "productId":productId
+            }
+    });
+}
+
+//this function will fire when user searches any product through voice after clicking on mic icon
+export function speechtotextSearch(searchTerm,noofitemsCaptured,componentName,productId){
+    window.adobeDataLayer.push({
+        "event": "speechtotextSearch",
+            "data":{
+                "searchTerm":searchTerm,
+                "noofitemsCaptured":noofitemsCaptured,
+                "componentName":componentName
+            },
+            "product":{
+                "productId":productId
+            }
+    });
+}
+
+//when user enter any search term and press enter
+export function headerinternalSearch(searchTerm,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"headerinternalSearch",
+        "data":{
+            "searchTerm":searchTerm,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user enters any search term and click on any suggested item
+export function suggestedsearchClick(searchTerm,suggestedsearchTerm,componentName,productId){
+    window.adobeDataLayer.push({
+        "event": "suggestedsearchClick",
+            "data":{
+                "searchTerm":searchTerm,
+                "suggestedsearchTerm":suggestedsearchTerm,
+                "componentName":componentName
+            },
+            "product":{
+                "productId":productId
+            }
+    });
+}
+
+//this function will fire when user click on any trending search item
+export function searchboxbannerClick(bannerTitle,bannerPosition,componentName,productId){
+    window.adobeDataLayer.push({
+        "event": "searchboxbannerClick",
+            "data":{
+                "bannerTitle":bannerTitle,
+                "bannerPosition":bannerPosition,
+                "componentName":componentName
+            },
+            "product":{
+                "productId":productId
+            }
+    });
+}
