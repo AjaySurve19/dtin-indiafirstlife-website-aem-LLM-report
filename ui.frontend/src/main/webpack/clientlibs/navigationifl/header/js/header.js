@@ -2,7 +2,7 @@ import { callGetSearchResultApi } from "./api";
 import { renderSearchResult } from "./render";
 import { getProductName } from "../../../customer-service/askexpert-form/js/biz";
 import { replaceDomain } from "../../../common/common-style/js/replace-domain";
-import { miciconClick , headerinternalSearch } from "../../../analytics/js/data-layer";
+import { miciconClick , headerinternalSearch,speechtotextSearch} from "../../../analytics/js/data-layer";
 
 /* var header = document.querySelector('.header_container');
 
@@ -752,7 +752,7 @@ function searchResultFn(inputValue,usedVoiceSearch) {
           // document.querySelectorAll(".searchresultstate h3 a").addEventListener("click",function(event){
           if(usedVoiceSearch == true)
           {
-            speechtotextSearch(inputValue,resultData.length,'header search',productId);
+            speechtotextSearch(inputValue,document.querySelectorAll(".search-search_wrapper .searchresultstate  h3").length,'header search','');
           }
           // });
           return true;
