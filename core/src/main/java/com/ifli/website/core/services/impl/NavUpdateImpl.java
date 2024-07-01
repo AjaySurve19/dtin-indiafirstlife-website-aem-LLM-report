@@ -43,7 +43,7 @@ import java.time.Period;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
-@SuppressWarnings("squid:S2221")
+@SuppressWarnings({"squid:S2221","squid:S1854"})
 @Component(service = NavUpdateService.class, immediate = true)
 public class NavUpdateImpl implements NavUpdateService {
 

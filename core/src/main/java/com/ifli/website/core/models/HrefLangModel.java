@@ -1,27 +1,16 @@
 package com.ifli.website.core.models;
 
-import com.adobe.aem.wcm.seo.SeoTags;
-import com.adobe.aem.wcm.seo.sitemap.PageTreeSitemapGenerator;
 import com.day.cq.commons.inherit.HierarchyNodeInheritanceValueMap;
 import com.day.cq.commons.inherit.InheritanceValueMap;
 import com.day.cq.commons.jcr.JcrConstants;
 import com.day.cq.wcm.api.Page;
-import com.day.cq.wcm.api.PageManager;
-import com.ifli.website.core.services.CommonConfigService;
-import com.ifli.website.core.services.ResourceHelper;
-import org.apache.commons.lang3.StringUtils;
 import org.apache.sling.api.SlingHttpServletRequest;
-import org.apache.sling.api.resource.LoginException;
-import org.apache.sling.api.resource.Resource;
 import org.apache.sling.api.resource.ResourceResolver;
-import org.apache.sling.engine.SlingSettingsService;
 import org.apache.sling.models.annotations.DefaultInjectionStrategy;
 import org.apache.sling.models.annotations.Model;
 import org.apache.sling.models.annotations.Source;
-import org.apache.sling.models.annotations.injectorspecific.OSGiService;
 import org.apache.sling.models.annotations.injectorspecific.ScriptVariable;
-import org.apache.sling.models.annotations.injectorspecific.Self;
-import org.osgi.service.component.annotations.Reference;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -46,8 +35,6 @@ public class HrefLangModel{
 
 	@ScriptVariable
 	private Page currentPage;
-	@OSGiService
-	private SlingSettingsService settingService;
 
 	@Inject
 	@Source("sling-object")

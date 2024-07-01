@@ -1,6 +1,7 @@
 package com.ifli.website.core.servlets;
 
 import com.day.cq.dam.api.Asset;
+import com.ifli.website.core.constants.IFLConstants;
 import com.ifli.website.core.services.PdfSitemapService;
 import com.ifli.website.core.services.ResourceHelper;
 import org.apache.sling.api.SlingHttpServletRequest;
@@ -24,17 +25,18 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Objects;
 
 @Component(service = Servlet.class, property = {
 		Constants.SERVICE_DESCRIPTION + "=IFL PDF Sitemap Endpoint Servlet",
 		"sling.servlet.methods=" + HttpConstants.METHOD_GET, "sling.servlet.methods=" + HttpConstants.METHOD_POST,
-		"sling.servlet.resourceTypes=" + "/apps/ifl/pdfRenderSitemap", "sling.servlet.extensions=" + "xml" })
+		"sling.servlet.resourceTypes=" + IFLConstants.pdfsitemap, "sling.servlet.extensions=" + "xml" })
 public class PdfSitemapServlet  extends SlingAllMethodsServlet {
 
 	@Reference
-	ResourceHelper resourceHelper;
+	transient  ResourceHelper resourceHelper;
 	@Reference
-	PdfSitemapService pdfSitemapService;
+	transient   PdfSitemapService pdfSitemapService;
 	private transient  final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Override
@@ -75,7 +77,7 @@ public class PdfSitemapServlet  extends SlingAllMethodsServlet {
 		} catch (LoginException e) {
 			logger.error("Login Exception : "+e.getMessage());
 		} finally {
-			if (resourceResolver.isLive() && resourceResolver!=null){
+			if (Objects.nonNull(resourceResolver) && resourceResolver.isLive()){
 				resourceResolver.close();
 			}
 		}
