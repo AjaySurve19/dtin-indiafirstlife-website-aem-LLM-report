@@ -23,16 +23,19 @@ if (dropdown.length > 0) {
       //closeDropdown();
       var selectContainer = event.target.querySelector('.dropdown-content')
       selectContainer = selectContainer != null ? selectContainer : event.target.nextElementSibling;
+
       if (selectContainer && selectContainer.classList.contains("dropdown-content")) {
         if (selectContainer.classList.contains("dsp-block")) {
           selectContainer.classList.add("dsp-none");
           selectContainer.classList.remove("dsp-block");
           event.target.closest(".dropdown_container").classList.remove("rotate_img");
-          closeDropdown();
+          closeDropdown(selectContainer);
         } else {
           selectContainer.classList.add("dsp-block");
-          document.querySelector(".desktopHumburger").classList.remove("hidden");
-          if (document.querySelector('.menu-image').classList.contains('turnImg')) {
+          if (document.querySelector(".desktopHumburger") && document.querySelector(".desktopHumburger").classList.contains('hidden')) {
+            document.querySelector(".desktopHumburger").classList.remove("hidden");
+          }
+          if (document.querySelector('.menu-image') && document.querySelector('.menu-image').classList.contains('turnImg')) {
             document.querySelector('.menu-image').src = '/content/dam/ifliwebsite/header/menu.svg';
             document.querySelector('.turnImg').classList.remove('turnImg')
           }
@@ -125,7 +128,7 @@ if (document.querySelector('.header-search-open-evt').classList.contains('search
 
 function closeDropdown(selectContainer) {
   document.querySelectorAll('.dropdown-content').forEach(function (dropdownContent) {
-    if (dropdownContent != selectContainer) {
+    if (dropdownContent !== selectContainer) {
       dropdownContent.classList.remove("dsp-block");
       dropdownContent.classList.add("dsp-none");
       dropdownContent.closest(".dropdown_container").classList.remove("rotate_img");

@@ -22,7 +22,7 @@
              data-sly-attribute.data-cmp-contentfragment-path="${fragmentPath}"
              data-json="${!wcmmode.disabled && fragment.editorJSON}"
              data-cmp-data-layer="${fragment.data.json}">
-        <h3 class="cmp-contentfragment__title">${fragment.title}</h3>
+        <h3 data-sly-element="${properties.titletype}" class="cmp-contentfragment__title">${fragment.title}</h3>
         <sly data-sly-test="${fragment.description}">
             <p class="cmp-contentfragment__description">${fragment.description}</p>
         </sly>
