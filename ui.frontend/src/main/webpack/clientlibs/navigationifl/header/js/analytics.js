@@ -209,7 +209,7 @@ try {
         searchCards.forEach(function (element) {
             element.addEventListener('click', function (event) {
                 var bannerTitle = event.currentTarget.querySelector("span").innerText;
-                var bannerPosition = event.currentTarget.dataset.analyticsSearchcardcounts;
+                var bannerPosition = event.currentTarget.dataset.analyticsSearchcardcount;
                 var componentName = 'header search';
                 var productId = '';
                 searchboxbannerClick(bannerTitle,bannerPosition,componentName,productId);
