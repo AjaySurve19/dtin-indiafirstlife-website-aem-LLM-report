@@ -732,6 +732,20 @@
         display: block;
         cursor: pointer;
     }
+    .bellicon{
+        height: 20px;
+        width: 20px;
+        position: absolute;
+        border: 1px solid black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        top: -8px;
+        right: -6px;
+        color: white;
+        background-color: black;
+    }
 
     .notificication_wrapper {
         position: absolute;
