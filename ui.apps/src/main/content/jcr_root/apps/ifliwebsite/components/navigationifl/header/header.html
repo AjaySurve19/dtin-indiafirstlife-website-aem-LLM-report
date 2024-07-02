@@ -207,6 +207,15 @@
       <div data-sly-test="${!properties.disableNoti}" class="menu_sec-notificication_wrapper">
         <img src="/content/dam/ifliwebsite/header/alert.svg" class="alert-image notif_img_evt" width="24" height="24"
           alt="bell">
+          <div class="bellicon">
+            <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
+              <sly data-sly-test="${headerLevelZeroNoti.name=='headerNotification'}">
+                <sly data-sly-list.notifications="${headerLevelZeroNoti.children}">
+                    ${notificationsList.count}
+                </sly>
+              </sly>
+            </sly>
+          </div>
         <div class="notificication_wrapper notificication_wrapper-evt dsp-none">
           <div class="notificication_wrapper-inner">
             <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
@@ -642,6 +651,17 @@
       <div data-sly-test="${!properties.disableNoti}" class="menu_sec-notificication_wrapper">
         <img src="/content/dam/ifliwebsite/header/alert.svg" class="alert-image notif_img_evt" width="24" height="24"
           alt="bell">
+          <div class="bellicon">
+            <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
+              <sly data-sly-test="${headerLevelZeroNoti.name=='headerNotification'}">
+                <sly data-sly-list.notifications="${headerLevelZeroNoti.children}">
+                    ${notificationsList.count}
+                </sly>
+              </sly>
+            </sly>
+          </div>
+        
+
         <div class="notificication_wrapper notificication_wrapper-evt dsp-none">
           <div class="notificication_wrapper-inner">
             <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
