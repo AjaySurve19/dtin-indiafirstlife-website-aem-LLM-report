@@ -102,7 +102,7 @@
 
         .big_title {
           .cmp-text {
-            p {
+            p,h2,h1,h3,h4,h6 {
               color: $Aubergine;
               font-family: $gotham-pro;
               font-size: rem(40px);

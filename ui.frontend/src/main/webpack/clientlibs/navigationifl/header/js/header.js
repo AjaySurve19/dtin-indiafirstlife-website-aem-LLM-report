@@ -2,7 +2,7 @@ import { callGetSearchResultApi } from "./api";
 import { renderSearchResult } from "./render";
 import { getProductName } from "../../../customer-service/askexpert-form/js/biz";
 import { replaceDomain } from "../../../common/common-style/js/replace-domain";
-import { miciconClick , headerinternalSearch,speechtotextSearch} from "../../../analytics/js/data-layer";
+import { miciconClick, headerinternalSearch, speechtotextSearch } from "../../../analytics/js/data-layer";
 
 /* var header = document.querySelector('.header_container');
 
@@ -40,6 +40,7 @@ if (dropdown.length > 0) {
             document.querySelector('.turnImg').classList.remove('turnImg')
           }
           resetHam();
+          document.getElementById('navbar-overlay-evt').classList.add('dsp-none')
           document.querySelector("body").style.overflow = "auto";
           selectContainer.classList.remove("dsp-none");
           event.target.closest(".dropdown_container").classList.add("rotate_img");
@@ -99,9 +100,9 @@ document.addEventListener('click', function (event) {
   }
 
   if ($(event.target).hasClass("header-search-open-evt") || $(event.target).parents().hasClass("search-search_wrapper_evt")) {
+    // document.body.style.overflow = "hidden";
     console.log('');
   } else {
-    $('.search-search_wrapper_evt').addClass('dsp-none');
     clearSearchResult();
   }
 });
@@ -111,10 +112,10 @@ document.addEventListener('click', function (e) {
     console.log(e);
     var headerSearchElement = document.querySelector('.header-search-open-evt');
     var navbarOverlayElement = document.getElementById('navbar-overlay-evt');
-
     if (headerSearchElement.classList.contains('search-active')) {
       headerSearchElement.classList.remove('search-active');
-      navbarOverlayElement.classList.remove('dsp-none');
+      navbarOverlayElement.classList.add('dsp-none');
+      $('.search-search_wrapper_evt').addClass('dsp-none');
       document.body.style.overflow = 'auto'
     }
   }
@@ -163,14 +164,12 @@ document.addEventListener("DOMContentLoaded", function () {
             window.location.href = `${resultPagePath}?result=${inputValue}`;
           }
         }
-        headerinternalSearch(inputValue,'header search','');
+        headerinternalSearch(inputValue, 'header search', '');
       } else {
         searchResultFn(inputValue);
       }
     } else {
       clearSearchResult();
-      // $('.search_result_div-typing_state').addClass('dsp-none');
-      // $('.search_result_div-popular_searches_div').removeClass('dsp-none');
     }
   });
 
@@ -277,25 +276,18 @@ document.addEventListener("DOMContentLoaded", function () {
           liactive.classList.remove('active');
         }
         item.classList.remove('active');
-        content.classList.remove('show');
         if (document.querySelector('.desktopHumburger').classList.contains('hidden')) {
           navbarOverlay.classList.remove('dsp-none');
-        } else if (document.querySelector('.header-search-open-evt').classList.contains('search-active')) {
-          navbarOverlay.classList.remove('dsp-none');
-        } else {
+        }
+        else if (content.classList.contains('show')) {  // Corrected this condition
+          content.classList.remove('show');
+          document.querySelector("body").style.overflow = "auto";
           navbarOverlay.classList.add('dsp-none');
-          document.body.style.overflow = 'auto'
+        }
+        else if (document.querySelector('.header-search-open-evt').classList.contains('search-active')) {
+          navbarOverlay.classList.remove('dsp-none');
         }
       });
-
-      // if (!document.querySelector(".header_desktop .desktopHumburger").classList.contains('hidden')) {
-      //   document.querySelector("body").style.overflow = "auto";
-      // }
-
-      // console.log("say hello three")
-      // if (!document.querySelector('.menu-image').classList.contains('turnImg')) {
-      //   navbarOverlay.classList.add('dsp-none');
-      // }
     }
   });
   /**On click Arrow Js End */
@@ -303,7 +295,7 @@ document.addEventListener("DOMContentLoaded", function () {
   hoverItems.forEach(item => {
     const contentId = item.id + '-drop';
     const content = document.getElementById(contentId);
-
+  
     item.addEventListener('mouseover', function () {
       item.classList.add('active');
       content.classList.add('show');
@@ -318,7 +310,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.querySelector("body").style.overflow = "auto";
       }
     });
-
+  
     item.addEventListener('mouseout', function () {
       item.classList.remove('active');
       content.classList.remove('show');
@@ -327,14 +319,14 @@ document.addEventListener("DOMContentLoaded", function () {
         navbarOverlay.classList.add('dsp-none');
       }
     });
-
+  
     content.addEventListener('mouseover', function () {
       item.classList.add('active');
       content.classList.add('show');
       navbarOverlay.classList.remove('dsp-none');
       document.querySelector("body").style.overflow = "hidden";
     });
-
+  
     content.addEventListener('mouseout', function () {
       item.classList.remove('active');
       content.classList.remove('show');
@@ -366,10 +358,23 @@ document.addEventListener("DOMContentLoaded", function () {
         desktopHumburgerContent.classList.add("hidden");
         navbarOverlay.classList.remove('dsp-none');
         document.querySelector('body').style.overflow = "hidden";
+        const contents = document.querySelectorAll('.hover-show-content');
+        let showClassFound = false;
+  
+        contents.forEach(content => {
+          if (content.classList.contains('show')) {
+            content.classList.remove('show');
+            showClassFound = true;
+          }
+        });
+  
+        if (showClassFound) {
+          document.querySelector("body").style.overflow = "hidden";
+          navbarOverlay.classList.remove('dsp-none');
+        } else {
+          document.body.style.overflow = "hidden";
+        }
       }
-
-      // Toggle visibility of the desktopHumburgerContent
-      // desktopHumburgerContent.classList.toggle("hidden");
     });
   }
 
@@ -496,6 +501,8 @@ if ($('#navbar-overlay-evt').length > 0) {
     if (document.querySelector('.header-search-open-evt').classList.contains('search-active')) {
       document.querySelector('.header-search-open-evt').classList.remove('search-active')
       $(this).addClass('dsp-none');
+      document.querySelector("body").style.overflow = "auto";
+      $('.search-search_wrapper_evt').addClass('dsp-none');
     } else { $(this).addClass('dsp-none'); }
     resetHam();
     $('.desktopHumburger').removeClass('hidden');
@@ -503,12 +510,6 @@ if ($('#navbar-overlay-evt').length > 0) {
       $('.menu-image').attr('src', '/content/dam/ifliwebsite/header/menu.svg');
       document.querySelector("body").style.overflow = "auto";
       $('.menu-image').removeClass('turnImg');
-    } else {
-      // $('.menu-image').attr('src', '/content/dam/ifliwebsite/header/discard-dark.png');
-      $('.menu-image').attr('src', '/content/dam/ifliwebsite/header/menu.svg');
-      document.querySelector("body").style.overflow = "hidden";
-      resetHam();
-      $('.menu-image').addClass('turnImg');
     }
   })
 }
@@ -516,6 +517,7 @@ if ($('.notif_img_evt').length > 0) {
   $('.notif_img_evt').on('click', function () {
     $('.notificication_wrapper-evt').toggleClass('dsp-none');
     $("body").css("overflow", "auto");
+    document.getElementById('navbar-overlay-evt').classList.add('dsp-none');
     resetHam();
     document.querySelector(".desktopHumburger").classList.remove("hidden");
     if (document.querySelector('.menu-image').classList.contains('turnImg')) {
@@ -531,7 +533,22 @@ if ($('.header-search-open-evt').length > 0) {
     $('.header-search-open-evt').addClass('search-active');
     if (document.querySelector('.header-search-open-evt').classList.contains('search-active')) {
       document.getElementById('navbar-overlay-evt').classList.remove('dsp-none');
-      document.body.style.overflow = "hidden";
+      const contents = document.querySelectorAll('.hover-show-content');
+      let showClassFound = false;
+
+      contents.forEach(content => {
+        if (content.classList.contains('show')) {
+          content.classList.remove('show');
+          showClassFound = true;
+        }
+      });
+
+      if (showClassFound) {
+        document.querySelector("body").style.overflow = "hidden";
+        navbarOverlay.classList.add('dsp-none');
+      } else {
+        document.body.style.overflow = "hidden";
+      }
       // Add the condition check and termination logic here
       if (!document.querySelector('.menu-image').classList.contains('turnImg')) {
         document.getElementById('navbar-overlay-evt').classList.remove('dsp-none');
@@ -705,16 +722,12 @@ function startDictation() {
     $(".search_input_div-speak_evt").prev().addClass("pulse-ring");
     recognition.start();
     recognition.onresult = function (e) {
-      //document.getElementById('test').style.display = 'block';
-      //document.getElementById('image').style.display = 'none';
-      //document.getElementById('loader').style.display = 'block';
       var id = document.querySelectorAll('#header-search-evt');
       for (var i = 0; i < id.length; i++) {
         id[i].value = e.results[0][0].transcript;
         id[i].placeholder = originalPlaceholder;
-        searchResultFn(id[0].value,true);
+        searchResultFn(id[0].value, true);
       }
-      //document.getElementById('transcript').value = e.results[0][0].transcript;
       $(".search_input_div-speak_evt").prev().removeClass("pulse-ring");
       recognition.stop();
       // searchRedirect(e.results[0][0].transcript+"&voicesearch=true");
@@ -731,11 +744,11 @@ function startDictation() {
 if ($(".search_input_div-speak_evt").length > 0) {
   $(".search_input_div-speak_evt").click(function () {
     startDictation();
-    miciconClick("header search","");
+    miciconClick("header search", "");
   });
 }
 
-function searchResultFn(inputValue,usedVoiceSearch) {
+function searchResultFn(inputValue, usedVoiceSearch) {
   // Check if input value is at least 3 characters long and if result count exists
   if (inputValue.length >= 3) {
     var count = $('.resultCount').map(function () {
@@ -753,9 +766,8 @@ function searchResultFn(inputValue,usedVoiceSearch) {
           // Render search results and return true
           renderSearchResult(resultData, assetData, cfResult, parseInt(count[0]));
           // document.querySelectorAll(".searchresultstate h3 a").addEventListener("click",function(event){
-          if(usedVoiceSearch == true)
-          {
-            speechtotextSearch(inputValue,document.querySelectorAll(".search-search_wrapper .searchresultstate  h3").length,'header search','');
+          if (usedVoiceSearch == true) {
+            speechtotextSearch(inputValue, document.querySelectorAll(".search-search_wrapper .searchresultstate  h3").length, 'header search', '');
           }
           // });
           return true;
