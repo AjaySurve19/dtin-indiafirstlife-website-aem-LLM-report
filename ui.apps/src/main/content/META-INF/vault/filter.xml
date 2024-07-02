@@ -6,5 +6,4 @@
     <filter root="/apps/ifliwebsite/config"/>
     <filter root="/apps/sling" />
     <filter root="/apps/dam" />
-    <filter root="/oak:index/cqPageLucene-custom-1"/>
 </workspaceFilter>
