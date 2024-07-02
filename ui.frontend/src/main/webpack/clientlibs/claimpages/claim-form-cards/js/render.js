@@ -59,7 +59,7 @@ function renderCenterPdfCard(pdfData) {
         '                       <a href="' + pdfLink + '.coredownload.inline.pdf" target="_blank">' +
         '                           <div class="card">' +
         '                               <div class="card_heading_download">' +
-        '                                   <h2>' + (pdfData.properties.metadata.hasOwnProperty('heading') ? pdfData.properties.metadata.heading : "") + '</h2>' +
+        '                                   <h3>' + (pdfData.properties.metadata.hasOwnProperty('heading') ? pdfData.properties.metadata.heading : "") + '</h3>' +
         '                                   <div class="img_wrap">' +
         '                                       <img src="/content/dam/ifliwebsite/customer-service/icons/download-icon.svg" alt="">' +
         '                                   </div>' +
