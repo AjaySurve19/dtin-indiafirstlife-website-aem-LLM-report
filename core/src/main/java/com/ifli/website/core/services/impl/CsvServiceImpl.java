@@ -3,15 +3,12 @@ package com.ifli.website.core.services.impl;
 import com.adobe.cq.dam.cfm.ContentFragment;
 import com.adobe.cq.dam.cfm.ContentFragmentException;
 import com.adobe.cq.dam.cfm.FragmentTemplate;
-import com.day.cq.dam.api.Asset;
-import com.day.cq.dam.api.AssetManager;
 import com.ifli.website.core.services.CsvService;
 import com.ifli.website.core.services.ResourceHelper;
 import com.opencsv.CSVReader;
 import org.apache.jackrabbit.JcrConstants;
 import org.apache.jackrabbit.commons.JcrUtils;
 import org.apache.sling.api.resource.LoginException;
-import org.apache.sling.api.resource.ModifiableValueMap;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.api.resource.ResourceResolver;
 import org.apache.sling.jcr.resource.api.JcrResourceConstants;
@@ -266,6 +263,107 @@ public class CsvServiceImpl implements CsvService {
 							n.getNode(JcrConstants.JCR_CONTENT).getNode("metadata").setProperty("dc:title",record[altText]);
 							session.save();
 							n.getNode(JcrConstants.JCR_CONTENT).getNode("metadata").setProperty("dc:description",record[imageTitle]);
+
+						}
+						rowNo++;
+						resourceResolver.commit();
+					}
+					return true;
+				}
+			} catch (LoginException| IOException e) {
+				logger.error("Exception in the ProcessCSV() {}",e.getMessage());
+			} catch (PathNotFoundException e) {
+				logger.error("PathNotFoundException in the ProcessCSV() {}",e.getMessage());
+			} catch (RepositoryException e) {
+				logger.error("RepositoryException in the ProcessCSV() {}",e.getMessage());
+			} finally {
+				if (Objects.nonNull(resourceResolver)){
+					if (resourceResolver.isLive()){
+						resourceResolver.close();
+					}
+				}
+				if (Objects.nonNull(session)){
+					if (session.isLive()){
+						session.logout();
+					}
+				}
+			}
+		}
+		return false;
+	}
+
+	@Override
+	public boolean metaCSV(Map<String, Object> separationConfigMap) {
+		ResourceResolver resourceResolver=null;
+		Session session=null;
+		if (Objects.nonNull(separationConfigMap)){
+			try {
+				logger.debug("Inside Asset CSV");
+				resourceResolver=resourceHelper.getResourceResolver();
+				session=resourceResolver.adaptTo(Session.class);
+
+				InputStream csvStream = (InputStream) separationConfigMap.get("csvInputStream");
+				char separator = (char) separationConfigMap.get("separator");
+				char quote = (char) separationConfigMap.get("quote");
+				char escape = (char) separationConfigMap.get("escape");
+				int line = (int) separationConfigMap.get("line");
+				boolean strictQuotes = (boolean) separationConfigMap.get("strictQuotes");
+				boolean ignoreLeadingWhiteSpace = (boolean) separationConfigMap.get("ignoreLeadingWhiteSpace");
+				boolean keepCR = (boolean) separationConfigMap.get("keepCR");
+
+				CSVReader csvReader = new CSVReader(new InputStreamReader(csvStream,"UTF-8"), separator, quote, escape, line, strictQuotes, ignoreLeadingWhiteSpace,keepCR);
+				String[] header=csvReader.readNext();
+				List<String> columnList = new ArrayList<>();
+				for (String column : header) {
+					String columnName = column.trim().toLowerCase().replaceAll("\\s+", "");
+					columnList.add(columnName);
+				}
+				logger.debug("Inside header CSV");
+				if (Objects.nonNull(header)){
+					List<String> headerList = Arrays.asList(header);
+					String[] record;
+					int rowNo=1;
+					while ((record=csvReader.readNext())!=null){
+						if(Objects.nonNull(resourceResolver.getResource(record[headerList.indexOf("Page URL")]))){
+							Node n=resourceResolver.getResource(record[headerList.indexOf("Page URL")]).adaptTo(Node.class);
+							logger.debug("Inside PATH CSV"+record[headerList.indexOf("Page URL")]);
+							if(record[headerList.indexOf("Title")]!=""){
+								n.getNode(JcrConstants.JCR_CONTENT).setProperty("pageTitle",record[headerList.indexOf("Title")]);
+								session.save();
+							}
+							if(record[headerList.indexOf("Title")]!=""){
+								n.getNode(JcrConstants.JCR_CONTENT).setProperty("jcr:title",record[headerList.indexOf("Title")]);
+								session.save();
+							}
+							if(record[headerList.indexOf("Description")]!=""){
+								n.getNode(JcrConstants.JCR_CONTENT).setProperty("jcr:description",record[headerList.indexOf("Description")]);
+								session.save();
+							}
+							if(record[headerList.indexOf("og:type")]!=""){
+								n.getNode(JcrConstants.JCR_CONTENT).setProperty("ogtype",record[headerList.indexOf("og:type")]);
+								session.save();
+							}
+							if(record[headerList.indexOf("og:image")]!=""){
+								n.getNode(JcrConstants.JCR_CONTENT).setProperty("ogimageurl",record[headerList.indexOf("og:image")]);
+								session.save();
+							}
+
+							if(!n.getNode(JcrConstants.JCR_CONTENT).hasNode("metaTags")){
+								n.getNode(JcrConstants.JCR_CONTENT).addNode("metaTags", JcrConstants.NT_UNSTRUCTURED);
+								session.save();
+							}
+							for (int i = 0; i < headerList.size(); i++) {
+								if(headerList.get(i).contains("twitter")){
+									if(!n.getNode(JcrConstants.JCR_CONTENT).getNode("metaTags").hasNode("item"+i)){
+										n.getNode(JcrConstants.JCR_CONTENT).getNode("metaTags").addNode("item"+i, JcrConstants.NT_UNSTRUCTURED);
+										session.save();
+										n.getNode(JcrConstants.JCR_CONTENT).getNode("metaTags").getNode("item"+i).setProperty("metaContent",record[headerList.indexOf(headerList.get(i))]);
+										session.save();
+										n.getNode(JcrConstants.JCR_CONTENT).getNode("metaTags").getNode("item"+i).setProperty("metaName",headerList.get(i));
+										session.save();
+									}
+								}
+							}
 
 						}
 						rowNo++;

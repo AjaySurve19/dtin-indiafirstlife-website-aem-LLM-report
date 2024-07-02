@@ -7,4 +7,6 @@ public interface CsvService {
 	public boolean processCSV(Map<String, Object> separationConfigMap);
 
 	public boolean assetsCSV(Map<String, Object> separationConfigMap);
+
+	public boolean metaCSV(Map<String, Object> separationConfigMap);
 }
