@@ -8,7 +8,7 @@
     .cmp-container {
         .bmi-title {
             .cmp-text {
-                h3 {
+                h3,h2,h1,h4,h5,h6,p{
                     color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(32px);
