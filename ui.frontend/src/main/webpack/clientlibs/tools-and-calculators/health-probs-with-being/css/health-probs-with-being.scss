@@ -17,7 +17,7 @@
                 flex-direction: column;
                 .text{
                     .cmp-text{
-                        p{
+                        p,h1,h2,h3,h4,h5,h6{
                             color:  #221F20;
                             font-family: $gotham-pro;
                             font-size: rem(32px);
