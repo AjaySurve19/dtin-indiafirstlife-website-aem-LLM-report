@@ -117,6 +117,7 @@ document.addEventListener('click', function (e) {
       navbarOverlayElement.classList.add('dsp-none');
       $('.search-search_wrapper_evt').addClass('dsp-none');
       document.body.style.overflow = 'auto'
+      resetHam();
     }
   }
 });
