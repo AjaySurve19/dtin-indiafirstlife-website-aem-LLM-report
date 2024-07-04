@@ -156,8 +156,8 @@ export function omnidocs(access_token,requestobj) {
         "mobileNumber":  document.querySelector(".loan-policy-data-form .mobileNumber").innerHTML,
         "emailID": document.querySelector(".loan-policy-data-form .lapEmailID").innerHTML,
         "TRUE": "true",
-        "premiumDueAmount": document.querySelector(".loan-policy-data-form #eligibleLoanAmt").innerHTML,
-        "premiumDueAmountWords": toWords(Number(document.querySelector(".loan-policy-data-form #eligibleLoanAmt").innerHTML)),
+        "premiumDueAmount": document.querySelector(".loan-policy-data-form #requiredLoanAmt").value,
+        "premiumDueAmountWords": toWords(Number(document.querySelector(".loan-policy-data-form #requiredLoanAmt").value.replaceAll(",",""))),
         "Verified by OTP (Default Text)": "Verified OTP",
         "pincode": document.querySelector(".loan-policy-data-form #placelap").value
     }

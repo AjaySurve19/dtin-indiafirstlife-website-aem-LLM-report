@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:granite="http://www.adobe.com/jcr/granite/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    xmlns:granite="http://www.adobe.com/jcr/granite/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
+    xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
     jcr:primaryType="nt:unstructured"
     jcr:title="Tabs"
     sling:resourceType="cq/gui/components/authoring/dialog"
@@ -37,31 +39,36 @@
                                                     <def
                                                         jcr:primaryType="nt:unstructured"
                                                         text="(default)"
-                                                        value="\0"/>
+                                                        value="\0" />
                                                     <h1
                                                         jcr:primaryType="nt:unstructured"
                                                         text="H1"
-                                                        value="h1"/>
+                                                        value="h1" />
                                                     <h2
                                                         jcr:primaryType="nt:unstructured"
                                                         text="H2"
-                                                        value="h2"/>
+                                                        value="h2" />
                                                     <h3
                                                         jcr:primaryType="nt:unstructured"
                                                         text="H3"
-                                                        value="h3"/>
+                                                        value="h3" />
                                                     <h4
                                                         jcr:primaryType="nt:unstructured"
                                                         text="H4"
-                                                        value="h4"/>
+                                                        value="h4" />
                                                     <h5
                                                         jcr:primaryType="nt:unstructured"
                                                         text="H5"
-                                                        value="h5"/>
+                                                        value="h5" />
                                                     <h6
                                                         jcr:primaryType="nt:unstructured"
                                                         text="H6"
-                                                        value="h6"/>
+                                                        value="h6" />
+                                                    <Paragraph
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="P"
+                                                        value="p" />
+
                                                 </items>
                                             </type>
                                         </items>

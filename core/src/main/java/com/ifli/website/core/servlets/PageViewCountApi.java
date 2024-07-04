@@ -27,6 +27,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.util.Objects;
 
+@SuppressWarnings("squid:S2221")
 @Component(service = Servlet.class, property ={
 		Constants.SERVICE_DESCRIPTION + "=View Count Servlet",
 		"sling.servlet.methods=" + HttpConstants.METHOD_POST,

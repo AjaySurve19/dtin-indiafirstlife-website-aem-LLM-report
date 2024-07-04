@@ -205,8 +205,17 @@
       <img data-sly-test="${!properties.disableSearch}" src="/content/dam/ifliwebsite/header/search.svg"
         class="search-image header-search-open-evt" width="24" height="24" alt="search">
       <div data-sly-test="${!properties.disableNoti}" class="menu_sec-notificication_wrapper">
-        <img src="/content/dam/ifliwebsite/header/alert.svg" class="alert-image notif_img_evt" width="24" height="24"
+        <img src="${properties.notificationicon}" class="alert-image notif_img_evt" width="24" height="24"
           alt="bell">
+          <div class="bellicon">
+            <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
+              <sly data-sly-test="${headerLevelZeroNoti.name=='headerNotification'}">
+                <sly data-sly-list.notifications="${headerLevelZeroNoti.children}">
+                    ${notificationsList.count}
+                </sly>
+              </sly>
+            </sly>
+          </div>
         <div class="notificication_wrapper notificication_wrapper-evt dsp-none">
           <div class="notificication_wrapper-inner">
             <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
@@ -640,8 +649,19 @@
       <img data-sly-test="${!properties.disableSearch}" src="/content/dam/ifliwebsite/header/search.svg"
         class="search-image header-search-open-evt" width="24" height="24" alt="search">
       <div data-sly-test="${!properties.disableNoti}" class="menu_sec-notificication_wrapper">
-        <img src="/content/dam/ifliwebsite/header/alert.svg" class="alert-image notif_img_evt" width="24" height="24"
+        <img src="${properties.notificationicon}" class="alert-image notif_img_evt" width="24" height="24"
           alt="bell">
+          <div class="bellicon">
+            <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
+              <sly data-sly-test="${headerLevelZeroNoti.name=='headerNotification'}">
+                <sly data-sly-list.notifications="${headerLevelZeroNoti.children}">
+                    ${notificationsList.count}
+                </sly>
+              </sly>
+            </sly>
+          </div>
+        
+
         <div class="notificication_wrapper notificication_wrapper-evt dsp-none">
           <div class="notificication_wrapper-inner">
             <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
@@ -1243,10 +1263,11 @@
       <sly data-sly-list.searchCardElement="${resource.children}">
         <sly data-sly-test="${searchCardElement.name=='searchCard'}">
           <div data-sly-list.searchCard="${searchCardElement.children}" class="search_result_div-popular_image_div">
-            <a href="${searchCard.searchCardLink}" target="${searchCard.searchCardTarget ? '_blank' : ''}"
+            <a href="${searchCard.searchCardLink}" target="${searchCard.searchCardTarget ? '_blank' : ''}" data-analytics-searchCardCount = "${searchCardList.count}"
               class="popular_image_div-popular_image">
               <img src="${searchCard.searchCardImage}" alt="image">
-              <span>${searchCard.searchCardTitle}</span>
+              <span data-sly-test="${searchCard.hideSearchCardTitle}" style="display: none;">${searchCard.searchCardTitle}</span>
+              <span data-sly-test="${!searchCard.hideSearchCardTitle}">${searchCard.searchCardTitle}</span>
             </a>
           </div>
         </sly>

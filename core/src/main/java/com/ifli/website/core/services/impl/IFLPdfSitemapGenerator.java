@@ -30,6 +30,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
+@SuppressWarnings({"squid:S2221","squid:CallToDeprecatedMethod"})
 @Component(service = PdfSitemapService.class,immediate = true)
 public class IFLPdfSitemapGenerator implements PdfSitemapService {
 
@@ -76,7 +77,9 @@ public class IFLPdfSitemapGenerator implements PdfSitemapService {
 
 					//}
 
-				}catch (Exception e){}
+				}catch (Exception e){
+					logger.error("Inside while loop : "+e.getMessage());
+				}
 			}
 			xmlStringBuffer.append("</urlset>");
 			byte[] bytes = xmlStringBuffer.toString().getBytes();
@@ -97,7 +100,7 @@ public class IFLPdfSitemapGenerator implements PdfSitemapService {
 		} catch (LoginException e) {
 			logger.error("LoginException Ex :"+e);
 		} finally {
-			if (resourceResolver.isLive() && resourceResolver!=null){
+			if (Objects.nonNull(resourceResolver)&& resourceResolver.isLive()){
 				resourceResolver.close();
 			}
 		}
@@ -107,7 +110,7 @@ public class IFLPdfSitemapGenerator implements PdfSitemapService {
 	public void findPDFAssets(String path,ResourceResolver resourceResolver) {
 		Resource folderResource = resourceResolver.getResource(path);
 		if (folderResource != null) {
-			if(folderResource.isResourceType("sling:Folder") || folderResource.isResourceType("sling:OrderedFolder")){
+			if(folderResource.isResourceType(JcrResourceConstants.NT_SLING_FOLDER) || folderResource.isResourceType(JcrResourceConstants.NT_SLING_ORDERED_FOLDER)){
 				processFolder(folderResource);
 			}else {
 				processAsset(folderResource);
@@ -119,7 +122,7 @@ public class IFLPdfSitemapGenerator implements PdfSitemapService {
 	private void processFolder(Resource folderResource) {
 		Iterable<Resource> children = folderResource.getChildren();
 		for (Resource child : children) {
-			if (child.isResourceType("sling:Folder") || child.isResourceType("sling:OrderedFolder")) {
+			if (child.isResourceType(JcrResourceConstants.NT_SLING_FOLDER) || child.isResourceType(JcrResourceConstants.NT_SLING_ORDERED_FOLDER)) {
 				// Recursive call to process sub-folder
 				processFolder(child);
 			} else {

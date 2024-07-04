@@ -5,4 +5,5 @@
     <filter root="/apps/ifliwebsite/i18n"/>
     <filter root="/apps/ifliwebsite/config"/>
     <filter root="/apps/sling" />
+    <filter root="/apps/dam" />
 </workspaceFilter>
