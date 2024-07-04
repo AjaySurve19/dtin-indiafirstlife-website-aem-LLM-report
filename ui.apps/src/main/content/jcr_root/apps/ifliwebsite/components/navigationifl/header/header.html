@@ -205,7 +205,7 @@
       <img data-sly-test="${!properties.disableSearch}" src="/content/dam/ifliwebsite/header/search.svg"
         class="search-image header-search-open-evt" width="24" height="24" alt="search">
       <div data-sly-test="${!properties.disableNoti}" class="menu_sec-notificication_wrapper">
-        <img src="/content/dam/ifliwebsite/header/alert.svg" class="alert-image notif_img_evt" width="24" height="24"
+        <img src="${properties.notificationicon}" class="alert-image notif_img_evt" width="24" height="24"
           alt="bell">
           <div class="bellicon">
             <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
@@ -649,7 +649,7 @@
       <img data-sly-test="${!properties.disableSearch}" src="/content/dam/ifliwebsite/header/search.svg"
         class="search-image header-search-open-evt" width="24" height="24" alt="search">
       <div data-sly-test="${!properties.disableNoti}" class="menu_sec-notificication_wrapper">
-        <img src="/content/dam/ifliwebsite/header/alert.svg" class="alert-image notif_img_evt" width="24" height="24"
+        <img src="${properties.notificationicon}" class="alert-image notif_img_evt" width="24" height="24"
           alt="bell">
           <div class="bellicon">
             <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
