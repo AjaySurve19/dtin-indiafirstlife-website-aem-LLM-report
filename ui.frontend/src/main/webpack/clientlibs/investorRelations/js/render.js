@@ -196,7 +196,7 @@ export function rendercardsHTML(card,path) {
     let cardsinnerHTML = '';
     cardsinnerHTML = '<a href="' + card.url + '.coredownload.inline.pdf" class="Report-card" target="_blank">'
     cardsinnerHTML += '<div class="Report-par">'
-    cardsinnerHTML += '<p>' + card.heading + '</p>'
+    cardsinnerHTML += '<h3>' + card.heading + '</h3>'
     cardsinnerHTML += '</div>'
     cardsinnerHTML += '<div class="Rpt-img">'
     cardsinnerHTML += '<img src="/content/dam/ifliwebsite/icons/investor-relation-icons.svg" alt="invester-rel">'

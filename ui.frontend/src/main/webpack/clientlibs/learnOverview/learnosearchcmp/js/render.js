@@ -122,11 +122,10 @@ function generateCardHTML(data, searchInputVal, isHidden) {
                         <span>• ${blogDate}</span>
                         <span> ${viewcount} Views</span>
                     </div>
-                    <div class="card-description">
-                        <p>${blogDesc}</p>
-                    </div>
+                   
                 </div>
             </a>`;
+        // <div class="card-description"><p>${blogDesc}</p></div>
     } else {
         return "";
     }

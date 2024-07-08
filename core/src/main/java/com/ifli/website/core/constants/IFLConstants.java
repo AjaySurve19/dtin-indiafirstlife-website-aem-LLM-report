@@ -16,4 +16,7 @@ public class IFLConstants {
 	public static final String blog_Node="/apps/ifli/blogs";
 
 	public static final String assets_Node="/apps/asset/pdf";
+
+	public static  final  String indexsitemap="/apps/ifl/indexSitemap";
+	public static final  String pdfsitemap="/apps/ifl/pdfRenderSitemap";
 }

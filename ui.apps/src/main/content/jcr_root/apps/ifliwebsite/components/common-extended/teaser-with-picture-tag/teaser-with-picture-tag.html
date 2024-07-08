@@ -20,12 +20,14 @@
       <sly data-sly-call="${actionsTemplate.actions @ teaser=teaser}"></sly>
     </div>
     <div class="cmp-teaser__picture-wrap">
-    <picture class="cmp-teaser__picture" data-video-link="${properties.videoLink}">
-      <source media="(min-width: 1024px)" srcset="${properties.fileReference}">
-      <source media="(min-width: 768px) and (max-width: 1023px)" srcset="${properties.tabImage}">
-      <source media="(max-width: 767px)" srcset="${properties.mobileImage}">
-      <img src="${properties.fileReference}" alt="${properties.alt}">
-    </picture>
+      <div class="cmp-teaser__image" data-sly-use.image="com.adobe.cq.wcm.core.components.models.Image">
+        <picture class="cmp-teaser__picture" data-video-link="${properties.videoLink}">
+          <source media="(min-width: 1024px)" srcset="${properties.fileReference}">
+          <source media="(min-width: 768px) and (max-width: 1023px)" srcset="${properties.tabImage}">
+          <source media="(max-width: 767px)" srcset="${properties.mobileImage}">
+          <img src="${properties.fileReference}" alt="${image.alt || true}" title="${image.displayPopupTitle && image.title}">
+        </picture>
+      </div>
     <div class="picture-rte" data-sly-test.para="${properties.rte}">${properties.rte @ context='html'}</div>
     </div>
   </a>

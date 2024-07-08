@@ -45,7 +45,9 @@ public class CFListModel {
 			}catch (Exception e){
 				logger.error("CFListModel Exception",e.getMessage());
 			}finally {
-				resourceResolver.close();
+				if (Objects.nonNull(resourceResolver) && resourceResolver.isLive()){
+					resourceResolver.close();
+				}
 			}
 		}
 		return null;

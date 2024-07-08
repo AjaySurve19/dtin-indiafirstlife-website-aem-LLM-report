@@ -16,6 +16,7 @@ import javax.jcr.Session;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+@SuppressWarnings("squid:S2221")
 @Component(service = Runnable.class,immediate = true)
 @Designate(ocd = PdfSitemapSyncSchedules.Config.class)
 public class PdfSitemapSyncSchedules implements Runnable{
