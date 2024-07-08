@@ -993,6 +993,7 @@
                                 gap: 25px;
                                 justify-content: space-between;
                                 margin-bottom: 33px;
+                                flex-direction: column;
 
                                 @include mobile {
                                     display: block;
@@ -1033,13 +1034,17 @@
                                         font-style: normal;
                                         font-weight: map-get($font-weights, medium);
                                         line-height: normal;
-                                        width: 100%;
+                                        width: 68%;
                                         padding: 10px 12px;
                                         height: 32px;
                                         padding-right: 40px;
 
                                         &::placeholder {
                                             color: #B2B2B2;
+                                        }
+
+                                        @include laptop{
+                                            width: 73%;
                                         }
 
                                         @include mobile {
@@ -1166,7 +1171,7 @@
                                     align-items: center;
                                     gap: 12px;
                                     width: 100%;
-                                    justify-content: flex-end;
+                                    // justify-content: flex-end;
 
                                     @include mobile {
                                         display: flex;
@@ -1176,7 +1181,8 @@
                                     }
 
                                     .dropdown_container {
-                                        max-width: 151px;
+                                        max-width: unset;
+                                        // max-width: 151px;
                                         width: 100%;
                                         padding: 10px 12px;
                                         height: 32px;

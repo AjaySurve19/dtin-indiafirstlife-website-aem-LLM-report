@@ -199,15 +199,19 @@
                                         color: var(--IFL-Blue, #003F7A);
                                         font-family: $gotham-pro;
                                         font-size: rem(24px);
-                                        font-weight: map-get($font-weights, medium);
-                                        line-height: 23px;
+                                        font-weight: map-get($font-weights, regular);
+                                        line-height: 34px;
                                         text-transform: capitalize;
                                         list-style: inherit;
                                         padding-bottom: 12px;
 
+                                        &::marker {
+                                            font-weight: map-get($font-weights, medium);
+                                        }
+
                                         @include mobile {
                                             font-size: 18px;
-                                            line-height: 18px;
+                                            line-height: 22px;
                                         }
                                     }
                                 }
