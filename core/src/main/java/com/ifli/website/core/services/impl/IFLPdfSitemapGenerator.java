@@ -38,11 +38,10 @@ public class IFLPdfSitemapGenerator implements PdfSitemapService {
 	transient ResourceHelper resourceHelper;
 	StringBuilder xmlStringBuffer;
 	private Map<String, Boolean> urlMap;
-
+	private final Logger logger = LoggerFactory.getLogger(IFLPdfSitemapGenerator.class);
 
 	@Reference
 	IflWebsiteConfigService iflWebsiteConfigService;
-	private transient  final Logger logger = LoggerFactory.getLogger(this.getClass());
 	@Override
 	public boolean createdPdfSitemap(String resourcePath, String category) {
 		ResourceResolver resourceResolver = null;
@@ -50,6 +49,7 @@ public class IFLPdfSitemapGenerator implements PdfSitemapService {
 		urlMap=new HashMap<>();
 		xmlStringBuffer = new StringBuilder();
 		try {
+			logger.info("Inside createdPdfSitemap method:");
 
 			xmlStringBuffer.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>");
 			xmlStringBuffer.append("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">");
@@ -62,11 +62,13 @@ public class IFLPdfSitemapGenerator implements PdfSitemapService {
 			StringBuffer pagestringBuffer = new StringBuffer();
 			pagestringBuffer.append("SELECT * FROM [dam:Asset] AS s WHERE ISDESCENDANTNODE([/content/dam/ifliwebsite/in/en]) AND NAME(s)  LIKE '%.pdf'  order by LENGTH(s.[jcr:path]) asc");
 			logger.debug("Page stringBuffer " + pagestringBuffer.toString());
+			logger.info("Page stringBuffer " + pagestringBuffer.toString());
 			Query pagequery = pagequeryManager.createQuery(pagestringBuffer.toString(),Query.JCR_SQL2);
 			QueryResult pagequeryResult = pagequery.execute();
 			/**Query Generation to identify pages End**/
 			NodeIterator nodeIterator = pagequeryResult.getNodes();
 			logger.debug("Number of Pages:"+nodeIterator.getSize());
+			logger.info("Number of Pages:"+nodeIterator.getSize());
 			while (nodeIterator.hasNext()){
 				try {
 					Node node = nodeIterator.nextNode();
@@ -88,6 +90,7 @@ public class IFLPdfSitemapGenerator implements PdfSitemapService {
 			Asset imageAsset = assetManager.createAsset("/content/dam/ifliwebsite/sitemap/pdf-sitemap.xml",inputStream, "", true);
 
 			session.save();
+			logger.info("Update Sitemap");
 			return  true;
 		} catch (AccessDeniedException exception) {
 			logger.error("AccessDeniedException Ex:" +exception);
