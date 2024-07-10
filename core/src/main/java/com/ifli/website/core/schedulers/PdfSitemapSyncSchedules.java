@@ -42,6 +42,7 @@ public class PdfSitemapSyncSchedules implements Runnable{
 	@Override
 	public void run() {
 		logger.info("into the RUN Method");
+
 		Session session= null;
 		ResourceResolver resourceResolver = null;
 		try{
@@ -50,6 +51,7 @@ public class PdfSitemapSyncSchedules implements Runnable{
 			boolean resultImages=pdfSitemapService
 					.createdPdfSitemap("/content/ifliwebsite/in/pdfdatasitemap", "pdf");;
 			if(resultImages==true){
+				logger.info("Updated PDF Sitemap Successful"+" Date : "+new SimpleDateFormat("dd-MM-yyyy").format(new Date()));
 				logger.debug("Updated PDF Sitemap Successful"+" Date : "+new SimpleDateFormat("dd-MM-yyyy").format(new Date()));
 			}else{
 				logger.debug("FAILURE IN Updation of Sitemap");
