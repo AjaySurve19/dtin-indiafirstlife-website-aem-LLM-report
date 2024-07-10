@@ -127,7 +127,7 @@ public class NavUpdateImpl implements NavUpdateService {
 					LocalDate date = LocalDate.parse(cleanedJsonObject.get("effectiveDate").getAsString());
 
 					// Define a formatter to format the date
-					DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH);
+					DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy", Locale.ENGLISH);
 
 					// Format the date using the defined formatter
 					String formattedDate = date.format(formatter);
@@ -328,7 +328,7 @@ public class NavUpdateImpl implements NavUpdateService {
 
 			// Format the current date using the defined formatter
 			String formattedDate = currentDate.format(formatter);
-			jsonObject.addProperty("effectiveDate", formattedDate);
+			jsonObject.addProperty("effectiveDate", "20240709");
 			String jsonString = jsonObject.toString();
 			navpost.setEntity(new StringEntity(jsonString));
 			HttpResponse navresp = client.execute(navpost);
