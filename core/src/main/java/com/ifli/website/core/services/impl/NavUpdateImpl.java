@@ -69,12 +69,14 @@ public class NavUpdateImpl implements NavUpdateService {
 
 			resourceResolver = resourceResolverFactory.getServiceResourceResolver(map);
 			session = resourceResolver.adaptTo(Session.class);
+			logger.info("navdetails Method call");
 			String navdetails = navdetails();
 			JsonObject navobj = JsonParser.parseString(navdetails).getAsJsonObject();
 			JsonArray navjson = navobj.getAsJsonArray("getFundNavDetails");
 			for (JsonElement element: navjson) {
 				contentFragmentUpdate(session, element, "nav");
 			}
+			logger.info("navreturn Method call:");
 			String navreturns=navreturn();
 			JsonObject navReturnsObj = JsonParser.parseString(navreturns).getAsJsonObject();
 			JsonArray navreturnsjson = navReturnsObj.getAsJsonArray("getFundIrrDetails");
@@ -134,7 +136,7 @@ public class NavUpdateImpl implements NavUpdateService {
 
 					// Format the date using the defined formatter
 					String formattedDate = date.format(formatter);
-					node.setProperty("asOfDate", formattedDate);
+					node.setProperty("asOfDate", "20240710");
 					logger.info("Update Date", formattedDate);
 					session.save();
 				}
@@ -299,18 +301,21 @@ public class NavUpdateImpl implements NavUpdateService {
 			post.addHeader("Content-Type", "application/x-www-form-urlencoded");
 			post.addHeader("Authorization", navConfigurationService.getNavauthHeader());
 			String param = "grant_type=" + URLEncoder.encode(navConfigurationService.getNavGrant_type(), "UTF-8");
-
+			logger.info("Inside navdetails method:");
 			post.setEntity(new StringEntity(param));
 			HttpResponse httpResponse = client.execute(post);
+			logger.info("Inside navdetails Request:"+post);
 			int statusCode = httpResponse.getStatusLine().getStatusCode();
 			BufferedReader br = new BufferedReader(new InputStreamReader((httpResponse.getEntity().getContent())));
 			String output;
 			String responseJsonString = "";
-
+			logger.info("Status Code "+statusCode);
 			if (statusCode != 200 && statusCode != 201) {
 				if (httpResponse.getStatusLine().getStatusCode() == 401) {
 					logger.debug("Authorization Failed");
+					logger.info("Authorization Failed");
 				} else {
+					logger.info("Authorization Success");
 					//throw new ServiceException(" Failed HTTP Resonse: " + httpResponse.toString());
 				}
 			}
@@ -318,7 +323,7 @@ public class NavUpdateImpl implements NavUpdateService {
 			while ((output = br.readLine()) != null) {
 				responseJsonString = responseJsonString + output;
 			}
-
+			logger.info("Access Token api:" + JsonParser.parseString(responseJsonString).getAsJsonObject());
 			JsonObject accessapi = JsonParser.parseString(responseJsonString).getAsJsonObject();
 			logger.debug("Access Token:" + accessapi);
 			logger.info("Access Token:" + accessapi);;
