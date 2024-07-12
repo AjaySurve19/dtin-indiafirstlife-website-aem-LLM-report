@@ -24,7 +24,8 @@
                                 <sly data-sly-list.variable="${resource.listChildren}">
                                     <sly data-sly-test="${variable.name == 'coutrycodedropdown'}">
                                         <sly data-sly-list.variablefive="${variable.children}">
-                                            <li data-value="male" class="active">
+                                            <li data-value="male" class="active flag-num">
+                                                <img data-sly-test="${variablefive.flagnumber}" src="${variablefive.flagnumber}" alt="flag">
                                                 <a>${variablefive.codevalue}</a>
                                             </li>
                                         </sly>
@@ -81,10 +82,13 @@
                         </ul>
                     </div>
                 </div> -->
+                <div class="amount-wrapper">
                 <input type="text" placeholder="Enter Amount ($)" class="incomeip" data-validation="onlynumeric">
+                <span class="error-txt"></span>
                 <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
                 class="right-icon-place" />
-                <span class="error-txt"></span>
+                </div>
+               
 
             </div>
             <div class="education-wrapper income-wrapper">

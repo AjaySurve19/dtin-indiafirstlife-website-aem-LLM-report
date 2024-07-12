@@ -16,11 +16,11 @@ document.addEventListener("DOMContentLoaded", function () {
     if (videoPlayer.muted) {
       muteButton.querySelector("img").src =
         "/content/dam/ifliwebsite/insurance-ki-kitab/accidental_death_benefit/volume-unmute-outline-rounded.svg";
-      muteButton.querySelector(".controls-text").textContent = "Unmute";
+      muteButton.querySelector(".controls-text").textContent = muteButton.querySelector(".controls-text").dataset.unmuteText;
     } else {
       muteButton.querySelector("img").src =
         "/content/dam/ifliwebsite/insurance-ki-kitab/accidental_death_benefit/volume-up-outline-rounded.svg";
-      muteButton.querySelector(".controls-text").textContent = "Mute";
+      muteButton.querySelector(".controls-text").textContent = muteButton.querySelector(".controls-text").dataset.muteText;
     }
   }
 
