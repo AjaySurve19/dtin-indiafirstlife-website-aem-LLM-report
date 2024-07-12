@@ -86,9 +86,11 @@ public class CsvServlet extends SlingAllMethodsServlet {
 							case  "assetsCSV":
 								status=csvService.assetsCSV(separationConfigMap);
 								response.getWriter().println(status);
+								break;
 							case  "metaCSV":
 								status=csvService.metaCSV(separationConfigMap);
 								response.getWriter().println(status);
+								break;
 							default:
 								response.getWriter().println(false);
 						}
