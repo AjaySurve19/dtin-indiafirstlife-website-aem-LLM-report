@@ -85,6 +85,13 @@
                                                             jcr:primaryType="nt:unstructured"
                                                             sling:resourceType="granite/ui/components/coral/foundation/container">
                                                             <items jcr:primaryType="nt:unstructured">
+                                                                <flagnumber
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                    fieldDescription="Select the flag as per the code"
+                                                                    fieldLabel="Select the flag as per the code"
+                                                                    rootPath="/content/dam/ifliwebsite/"
+                                                                    name="./flagnumber" />
                                                                 <codevalue
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
