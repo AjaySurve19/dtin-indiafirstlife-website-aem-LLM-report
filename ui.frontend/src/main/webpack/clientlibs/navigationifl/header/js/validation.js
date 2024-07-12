@@ -685,9 +685,9 @@ function onlynumeric(event) {
     // Define the pattern to match only numeric characters
     var pattern = /^[0-9,]+$/;
 
-    if (currentValue !== "" && currentValue !== undefined) {
+    if (numericValue !== "" && numericValue !== undefined) {
         // Check if the input value matches the numeric pattern
-        if (!pattern.test(currentValue)) {
+        if (!pattern.test(numericValue)) {
             // Display error message and mark input as invalid
             $(currentElement).find(".error-txt").addClass("d-block").text("Please enter a valid amount");
             fvc.querySelector("input").classList.add("error-active");
