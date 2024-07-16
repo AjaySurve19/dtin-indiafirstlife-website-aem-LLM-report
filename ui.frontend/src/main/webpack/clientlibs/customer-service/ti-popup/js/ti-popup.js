@@ -48,6 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 popups[index].querySelector('form').reset();
 
                 popups[index].style.display = "block";
+                document.querySelector(".ti-cgol-main-cont").style.display = "none";
                 popups[index].querySelector('#previousBtn').classList.add('dsp-none');
 
                 document.querySelector('body').style.overflow = 'hidden';
