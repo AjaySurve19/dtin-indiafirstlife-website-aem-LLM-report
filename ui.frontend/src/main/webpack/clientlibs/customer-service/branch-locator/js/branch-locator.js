@@ -111,7 +111,9 @@ export function dropdownclick(event, citiesByState) {
   const selectedState = event.target.getAttribute("data-value").toLowerCase();
   citiesDropdown.innerHTML = ""; // Reset cities dropdown
   const selectedText = document.querySelector(".branch-locator .bldropdown-title .bl-dropdown .input-dropdown > .dropdown_container:nth-child(2) .selectedText");
-  selectedText.textContent = "All Cities"; // Reset placeholder text
+  if (selectedText) {
+    selectedText.textContent = document.querySelector('.citiebl').value; // Reset placeholder text
+  }
 
   if (selectedState !== "select") {
     const cities = citiesByState[selectedState];
@@ -314,12 +316,12 @@ export function smsresetForm() {
   const myform = document.querySelector('.branch-locator .bl-sms-popup .sms-formsection');
   const firstGenderOption = document.querySelector('.sms-formsection .gender-smsopt .smsgender div:first-child');
   const selectedGenderOption = document.querySelector('.sms-formsection .gender-smsopt .selected');
-  if (myform != null)  {
+  if (myform != null) {
     // Reset the input fields
     myform.querySelectorAll('input').forEach(input => input.value = '');
 
     // Reset gender selection
-    if (selectedGenderOption!=null) {
+    if (selectedGenderOption != null) {
       if (selectedGenderOption) {
         selectedGenderOption.classList.remove('selected');
       }
@@ -358,7 +360,7 @@ export function smsbookSlotButtonClickEvent() {
         }
 
         callTokenizationApiIFLI(userrequest);
-        
+
       }
 
     });

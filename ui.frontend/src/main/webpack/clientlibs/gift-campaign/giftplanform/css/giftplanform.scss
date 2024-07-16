@@ -977,9 +977,9 @@
                   }
 
                   .amount-wrapper {
-                    width: 75%;
+                    width: 73%;
                     @include tab {
-                      width: 80%;
+                      width: 83%;
                     }
                     @include mobile {
                       width: 100%;
@@ -1018,7 +1018,7 @@
                       height: 24px;
                       width: 24px;
                       position: absolute;
-                      right: 3%;
+                      right: 2%;
                       margin-left: 8px;
                       display: none;
                       cursor: pointer;
