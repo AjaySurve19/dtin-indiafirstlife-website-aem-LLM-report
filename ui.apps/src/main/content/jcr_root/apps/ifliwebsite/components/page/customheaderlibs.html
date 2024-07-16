@@ -1,73 +1,237 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <sly data-sly-test="${pageProperties['cq:template'] =='/conf/ifliwebsite/settings/wcm/templates/blog---detail---learn'}">
-    <meta name="robots" content="max-image-preview:large">
+<meta name="robots" content="max-image-preview:large">
 </sly>
+
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/content/dam/ifliwebsite/icons/favicon.png" />
 <link rel="shortcut icon" href="/content/dam/ifliwebsite/icons/favicon.png" type="image/x-icon" />
 <sly data-sly-test="${pageProperties.facebookver}"><meta name="facebook-domain-verification" content="${pageProperties.facebookver}" /></sly><sly data-sly-test="${!pageProperties.facebookver}"><meta name="facebook-domain-verification" content="${inheritedPageProperties.facebookver}" /></sly>
 <sly data-sly-test="${pageProperties.gsc}"><meta name="google-site-verification" content="${pageProperties.gsc}" /></sly><sly data-sly-test="${!pageProperties.gsc}"><meta name="google-site-verification" content="${inheritedPageProperties.gsc}" /></sly>
 <!-- <sly data-sly-test="${!wcmmode.edit}">
-    <sly data-sly-use.obj="${'com.ifli.website.core.models.HrefLangModel'}"><sly data-sly-test="${obj.getAlternateLanguageLinks}"><sly data-sly-list.item="${obj.getAlternateLanguageLinks}"><link rel="alternate" href="${item.contentPath}" hreflang="${item.langCode}"/></sly></sly><link rel="alternate" href="${currentPage.path}" hreflang="x-default"/></sly>
-    </sly> -->
+<sly data-sly-use.obj="${'com.ifli.website.core.models.HrefLangModel'}"><sly data-sly-test="${obj.getAlternateLanguageLinks}"><sly data-sly-list.item="${obj.getAlternateLanguageLinks}"><link rel="alternate" href="${item.contentPath}" hreflang="${item.langCode}"/></sly></sly><link rel="alternate" href="${currentPage.path}" hreflang="x-default"/></sly>
+</sly> -->
 <!--OG Tags Start here -->
 <sly data-sly-test="${ogTags.name=='ogTags'}"><sly data-sly-list="${ogTags.children}"><meta property="${item.propertyName}" content="${item.ogContent}" /></sly></sly>
 <!--OG Tags Ends here -->
 <!--Meta Tags Start here -->
 <sly data-sly-list.metaTags="${resource.children}"><sly data-sly-test="${metaTags.name=='metaTags'}"><sly data-sly-list="${metaTags.children}"><meta name="${item.metaName}" content="${item.metaContent}" /></sly></sly></sly>
 <!--Meta Tags Ends here -->
-<link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Black.woff2" rel="preload"
-    type="font/woff2">
-<link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Bold.woff2" rel="preload"
-    type="font/woff2">
-<link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Light.woff2" rel="preload"
-    type="font/woff2">
-<link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Medium.woff2" rel="preload"
-    type="font/woff2">
-<link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-regular.woff2" rel="preload"
-    type="font/woff2">
+<!-- English fonts  -->
+<sly data-sly-test="${'/content/ifliwebsite/in/en' in currentPage.path}">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Black.woff2" rel="preload"
+        type="font/woff2">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Bold.woff2" rel="preload"
+        type="font/woff2">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Light.woff2" rel="preload"
+        type="font/woff2">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Medium.woff2" rel="preload"
+        type="font/woff2">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-regular.woff2" rel="preload"
+        type="font/woff2">
 
-<style>
-    @font-face {
-        font-family: 'Gotham Pro';
-        src: url('/content/ifliwebsite/resource/fonts/GothamPro-Light.woff2') format('woff2');
-        font-weight: 300;
-        font-style: normal;
-        font-display: swap;
-    }
+    <style>
+        @font-face {
+            font-family: 'Gotham Pro';
+            src: url('/content/ifliwebsite/resource/fonts/GothamPro-Light.woff2') format('woff2');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
 
-    @font-face {
-        font-family: 'Gotham Pro';
-        src: url('/content/ifliwebsite/resource/fonts/GothamPro-regular.woff2') format('woff2');
-        font-weight: normal;
-        font-style: normal;
-        font-display: swap;
-    }
+        @font-face {
+            font-family: 'Gotham Pro';
+            src: url('/content/ifliwebsite/resource/fonts/GothamPro-regular.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
 
-    @font-face {
-        font-family: 'Gotham Pro';
-        src: url('/content/ifliwebsite/resource/fonts/GothamPro-Medium.woff2') format('woff2');
-        font-weight: 500;
-        font-style: normal;
-        font-display: swap;
-    }
+        @font-face {
+            font-family: 'Gotham Pro';
+            src: url('/content/ifliwebsite/resource/fonts/GothamPro-Medium.woff2') format('woff2');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
 
-    @font-face {
-        font-family: 'Gotham Pro';
-        src: url('/content/ifliwebsite/resource/fonts/GothamPro-Bold.woff2') format('woff2');
-        font-weight: bold;
-        font-style: normal;
-        font-display: swap;
-    }
+        @font-face {
+            font-family: 'Gotham Pro';
+            src: url('/content/ifliwebsite/resource/fonts/GothamPro-Bold.woff2') format('woff2');
+            font-weight: bold;
+            font-style: normal;
+            font-display: swap;
+        }
 
-    @font-face {
-        font-family: 'Gotham Pro';
-        src: url('/content/ifliwebsite/resource/fonts/GothamPro-Black.woff2') format('woff2');
-        font-weight: 900;
-        font-style: normal;
-        font-display: swap;
-    }
-</style>
+        @font-face {
+            font-family: 'Gotham Pro';
+            src: url('/content/ifliwebsite/resource/fonts/GothamPro-Black.woff2') format('woff2');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+</sly>
+<!-- gujrati fonts  -->
+<sly data-sly-test="${'/content/ifliwebsite/in/gu' in currentPage.path}">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-Light.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-Regular.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-Medium.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-SemiBold.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-Bold.woff2" rel="preload">
+    <style>
+        /* gujarati fonts  */
+        @font-face {
+            font-family: 'Noto Sans Gujarati';
+            font-style: normal;
+            font-weight: 300;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-Light.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Noto Sans Gujarati';
+            font-style: normal;
+            font-weight: 400;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-Regular.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Noto Sans Gujarati';
+            font-style: normal;
+            font-weight: 500;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-Medium.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Noto Sans Gujarati';
+            font-style: normal;
+            font-weight: 600;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-SemiBold.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Noto Sans Gujarati';
+            font-style: normal;
+            font-weight: 700;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-Bold.woff2') format('woff2');
+        }
+    </style>
+</sly>
+<!-- Hindi fonts  -->
+<sly data-sly-test="${'/content/ifliwebsite/in/hi' in currentPage.path}">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-Light.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-Regular.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-Medium.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-SemiBold.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-Bold.woff2" rel="preload">
+    <style>
+        /* hindi fonts  */
+        @font-face {
+            font-family: 'Noto Sans Devanagari';
+            src: url('/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-Medium.woff2') format('woff2');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Noto Sans Devanagari';
+            src: url('/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-Bold.woff2') format('woff2');
+            font-weight: bold;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Noto Sans Devanagari';
+            src: url('/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-Light.woff2') format('woff2');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Noto Sans Devanagari';
+            src: url('/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-Regular.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Noto Sans Devanagari';
+            src: url('/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-SemiBold.woff2') format('woff2');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+</sly>
+<!--Telugu fonts  -->
+<sly data-sly-test="${'/content/ifliwebsite/in/te' in currentPage.path}">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-Light.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-Regular.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-Medium.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-SemiBold.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-Bold.woff2" rel="preload">
+    <style>
+        /* telugu fonts  */
+        @font-face {
+            font-family: "Noto Sans Telugu";
+            font-style: normal;
+            font-weight: 300;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-Light.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: "Noto Sans Telugu";
+            font-style: normal;
+            font-weight: 400;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-Regular.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: "Noto Sans Telugu";
+            font-style: normal;
+            font-weight: 500;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-Medium.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: "Noto Sans Telugu";
+            font-style: normal;
+            font-weight: 600;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-SemiBold.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: "Noto Sans Telugu";
+            font-style: normal;
+            font-weight: 700;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-Bold.woff2') format('woff2');
+        }
+    </style>
+</sly>
 
 <!-- Analytics Page Data Call Start -->
 <sly data-sly-use.data="${'com.ifli.website.core.models.AnalyticsModel'}"><input type="hidden" id="name" value="${data.name}"><input type="hidden" id="siteSection" value="${data.siteSection}"><input type="hidden" id="pageType" value="${data.pagetype}"><input type="hidden" id="siteSubSection" value="${data.siteSubSection}"><input type="hidden" id="pageURL" value="${data.pageURL}"><input type="hidden" id="pathName" value="${data.pathName}"></sly>
@@ -77,6 +241,7 @@
 <!-- Brand Schema Start--><sly data-sly-test="${pageProperties.brandschema}"><script type="application/ld+json">${pageProperties.brandschema @context="scriptComment"} </script></sly><sly data-sly-test="${!pageProperties.brandschema}"><script type="application/ld+json">${inheritedPageProperties.brandschema @context="scriptComment"} </script></sly> <!-- Brand Schema End-->
 <!-- Website Schema Start--><sly data-sly-test="${pageProperties.webschema}"><script type="application/ld+json">${pageProperties.webschema @context="scriptComment"} </script></sly><sly data-sly-test="${!pageProperties.webschema}"><script type="application/ld+json">${inheritedPageProperties.webschema @context="scriptComment"} </script></sly> <!-- Website Schema End-->
 <!-- Category Schema Start--><sly data-sly-test="${pageProperties.categoryschema}"><script type="application/ld+json">${pageProperties.categoryschema @context="scriptComment"} </script></sly><!-- Category Schema End-->
+
 <sly data-sly-include="ocd.html"></sly>
 <script>
     window.adobeDataLayer = window.adobeDataLayer || [];
@@ -89,6 +254,7 @@
         </sly>  
     </sly>
 </sly>
+
 <sly data-sly-test="${pageProperties.scriptsjson}">${pageProperties.scriptsjson @context = 'unsafe'}</sly>
 <sly data-sly-test="${pageProperties.domainpath}"><input type="hidden" data-domain="${pageProperties.domainpath}" data-contentroot="${pageProperties.rootpath}" id="doaminroot"></sly>
 <sly data-sly-test="${!pageProperties.domainpath}"><input type="hidden" data-domain="${inheritedPageProperties.domainpath}" data-contentroot="${inheritedPageProperties.rootpath}" id="doaminroot"></sly>

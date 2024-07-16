@@ -170,7 +170,12 @@ const trackapplication = {
 
 }
 
-
+const languages = {
+  hindicommon: SOURCE_ROOT + '/clientlibs/clientlib-hindi/common-hindi/main.ts',
+  gujraticommon: SOURCE_ROOT + '/clientlibs/clientlib-gujrati/common-gujrati/main.ts',
+  telugucommon: SOURCE_ROOT + '/clientlibs/clientlib-telugu/common-telugu/main.ts',
+}
+ 
 const sitemapComponent = {
   sitemap: SOURCE_ROOT + '/clientlibs/sitemap/main.ts',
 }
@@ -185,8 +190,8 @@ const templateEntries = {
   ...customerServiceComponent,
   ...blogdetailscomponent,
   ...sitemapComponent,
-  ...trackapplication
-
+  ...trackapplication,
+  ...languages
 }
 
 module.exports = { templateEntries };
