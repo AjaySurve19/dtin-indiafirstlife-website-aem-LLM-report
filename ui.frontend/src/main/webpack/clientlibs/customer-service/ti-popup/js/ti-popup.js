@@ -18,11 +18,12 @@ document.addEventListener('DOMContentLoaded', function () {
     let openticonatiner = document.querySelector('.frequently-searched-main .cmp-teaser__content')
     let targetinvestcontainer = document.querySelector(".ti-cgol-main-cont");
     let crosscloseticontainer = document.querySelector(".ti-cgol-main-cont .cmp-container .textimag-choosegoal-teaser .cmp-teaser__image .cmp-image__image");
-
-    openticonatiner.addEventListener('click', function () {
-        targetinvestcontainer.style.display = "flex ";
-        document.querySelector("body").style.overflow = "hidden";
-    });
+    if (openticonatiner) {
+        openticonatiner.addEventListener('click', function () {
+            targetinvestcontainer.style.display = "flex ";
+            document.querySelector("body").style.overflow = "hidden";
+        });
+    }
 
     crosscloseticontainer.addEventListener('click', function () {
         targetinvestcontainer.style.display = "none";
