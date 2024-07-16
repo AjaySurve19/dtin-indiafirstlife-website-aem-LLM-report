@@ -1692,3 +1692,21 @@ export function searchboxbannerClick(bannerTitle,bannerPosition,componentName,pr
             }
     });
 }
+
+//this function will fire when user click on proceed button of pay premium
+
+export function paypremiumproceedClick(policyNo,dob,componentName,mobileNo,emailId,productId){
+    window.adobeDataLayer.push({
+        "event":"paypremiumproceedClick",
+        "data":{
+            "policyNo":policyNo,
+            "dob":dob,
+            "mobileNo":mobileNo,
+            "emailId":emailId,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
