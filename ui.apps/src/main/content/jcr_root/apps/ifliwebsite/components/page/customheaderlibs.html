@@ -1,4 +1,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<sly data-sly-test="${pageProperties['cq:template'] =='/conf/ifliwebsite/settings/wcm/templates/blog---detail---learn'}">
+    <meta name="robots" content="max-image-preview:large">
+</sly>
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/content/dam/ifliwebsite/icons/favicon.png" />
 <link rel="shortcut icon" href="/content/dam/ifliwebsite/icons/favicon.png" type="image/x-icon" />
@@ -7,6 +10,9 @@
 <!-- <sly data-sly-test="${!wcmmode.edit}">
     <sly data-sly-use.obj="${'com.ifli.website.core.models.HrefLangModel'}"><sly data-sly-test="${obj.getAlternateLanguageLinks}"><sly data-sly-list.item="${obj.getAlternateLanguageLinks}"><link rel="alternate" href="${item.contentPath}" hreflang="${item.langCode}"/></sly></sly><link rel="alternate" href="${currentPage.path}" hreflang="x-default"/></sly>
     </sly> -->
+<!--OG Tags Start here -->
+<sly data-sly-test="${ogTags.name=='ogTags'}"><sly data-sly-list="${ogTags.children}"><meta property="${item.propertyName}" content="${item.ogContent}" /></sly></sly>
+<!--OG Tags Ends here -->
 <!--Meta Tags Start here -->
 <sly data-sly-list.metaTags="${resource.children}"><sly data-sly-test="${metaTags.name=='metaTags'}"><sly data-sly-list="${metaTags.children}"><meta name="${item.metaName}" content="${item.metaContent}" /></sly></sly></sly>
 <!--Meta Tags Ends here -->
@@ -68,6 +74,7 @@
   <!-- Analytics Page Data Call End -->
 <!-- Google Tag Manager --><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TLMJHJ');</script><!-- End Google Tag Manager -->
 <!-- Organization Schema Start--><sly data-sly-test="${pageProperties.orgschema}"><script type="application/ld+json">${pageProperties.orgschema @context="scriptComment"} </script></sly><sly data-sly-test="${!pageProperties.orgschema}"><script type="application/ld+json">${inheritedPageProperties.orgschema @context="scriptComment"} </script></sly> <!-- Organization Schema End-->
+<!-- Brand Schema Start--><sly data-sly-test="${pageProperties.brandschema}"><script type="application/ld+json">${pageProperties.brandschema @context="scriptComment"} </script></sly><sly data-sly-test="${!pageProperties.brandschema}"><script type="application/ld+json">${inheritedPageProperties.brandschema @context="scriptComment"} </script></sly> <!-- Brand Schema End-->
 <!-- Website Schema Start--><sly data-sly-test="${pageProperties.webschema}"><script type="application/ld+json">${pageProperties.webschema @context="scriptComment"} </script></sly><sly data-sly-test="${!pageProperties.webschema}"><script type="application/ld+json">${inheritedPageProperties.webschema @context="scriptComment"} </script></sly> <!-- Website Schema End-->
 <!-- Category Schema Start--><sly data-sly-test="${pageProperties.categoryschema}"><script type="application/ld+json">${pageProperties.categoryschema @context="scriptComment"} </script></sly><!-- Category Schema End-->
 <sly data-sly-include="ocd.html"></sly>
@@ -82,5 +89,6 @@
         </sly>  
     </sly>
 </sly>
+<sly data-sly-test="${pageProperties.scriptsjson}">${pageProperties.scriptsjson @context = 'unsafe'}</sly>
 <sly data-sly-test="${pageProperties.domainpath}"><input type="hidden" data-domain="${pageProperties.domainpath}" data-contentroot="${pageProperties.rootpath}" id="doaminroot"></sly>
 <sly data-sly-test="${!pageProperties.domainpath}"><input type="hidden" data-domain="${inheritedPageProperties.domainpath}" data-contentroot="${inheritedPageProperties.rootpath}" id="doaminroot"></sly>

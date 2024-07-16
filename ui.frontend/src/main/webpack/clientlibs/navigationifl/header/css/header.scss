@@ -194,7 +194,7 @@
                     background-color: $primary-white;
                 }
 
-                h3 {
+                p {
                     color: $Aubergine;
                     font-family: $gotham-pro;
                     font-size: rem(20px);
@@ -352,6 +352,9 @@
                             z-index: 9;
                             left: 0px;
                         }
+                        img.active{
+                            transform: rotate(181deg);
+                        }
                     }
                 }
 
@@ -438,7 +441,7 @@
                             width: 158px;
                         }
 
-                        h3 {
+                        h1,h2,h3,h4,h5,h6,p {
                             margin-bottom: 8px;
 
                             a {
@@ -547,19 +550,19 @@
                             }
                         }
 
-                        &.wrap-list {
-                            // width: 400px;
-                            // ul {
-                            //     display: flex;
-                            //     flex-direction: row;
-                            //     // flex-wrap: wrap;
-                            //     column-gap: 58px;
-                            //     li {
-                            //         max-width: 168px;
-                            //         min-width: 168px;
-                            //     }
-                            // }
-                        }
+                        // &.wrap-list {
+                        //     // width: 400px;
+                        //     // ul {
+                        //     //     display: flex;
+                        //     //     flex-direction: row;
+                        //     //     // flex-wrap: wrap;
+                        //     //     column-gap: 58px;
+                        //     //     li {
+                        //     //         max-width: 168px;
+                        //     //         min-width: 168px;
+                        //     //     }
+                        //     // }
+                        // }
                     }
                 }
 
@@ -728,6 +731,22 @@
     >img {
         display: block;
         cursor: pointer;
+    }
+    .bellicon{
+        height: 13px;
+        width: 13px;
+        position: absolute;
+        border: 1px solid black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        top: -3px;
+        right: -1px;
+        color: #FFF;
+        background-color: #19417A;
+        font-size: rem(10px);
+        line-height: normal;
     }
 
     .notificication_wrapper {
@@ -1347,10 +1366,10 @@
         >li:hover {
             background-color: #FFEFE4;
 
-            a {
-                // font-weight: map-get($font-weights, bold);
-                // line-height: 18.56px;
-            }
+            // a {
+            //     // font-weight: map-get($font-weights, bold);
+            //     // line-height: 18.56px;
+            // }
         }
 
         li {

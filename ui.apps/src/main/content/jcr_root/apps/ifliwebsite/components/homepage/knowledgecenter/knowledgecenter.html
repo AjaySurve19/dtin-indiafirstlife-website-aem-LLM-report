@@ -2,7 +2,7 @@
     <div class="knowledgecenter-main" itemscope  itemtype="https://schema.org/ItemList">
         <div class="knowledgecenter-heading">
             <div class="kldc-lhs">
-                <p class="kldc-title" itemprop="name">${model.text}</p>
+                <p data-sly-element="${properties.titletype}" class="kldc-title" itemprop="name">${model.text}</p>
             </div>
             <div class="kldc-rhs">
                 <div class="kldc-type">
@@ -62,8 +62,8 @@
                                                             dataListitem.authorName}
                                                             • ${dataListitem.podcastdate || dataListitem.blog_date} 
                                                             <sly data-sly-test="${dataListitem.viewcount}"> • ${dataListitem.viewcount} Views</sly></p>
-                                                        <p class="kldc-card-desc" data-sly-test="${card.identifier!='videos'}">${dataListitem.blog_desc}</p>
-                                                        <!-- <a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read more</a> -->
+                                                      <!--/*  <p class="kldc-card-desc" data-sly-test="${card.identifier!='videos'}">${dataListitem.blog_desc}</p>
+                                                         <a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read more</a> */-->
                                                     </div>
                                                 </a>
                                             </div>
@@ -110,8 +110,8 @@
                                                                         • ${dataListitem.podcastdate ||
                                                                         dataListitem.blog_date} 
                                                                         <sly data-sly-test="${dataListitem.viewcount}"> • ${dataListitem.viewcount} Views</sly></p>
-                                                                    <p class="kldc-card-desc" data-sly-test="${card.identifier!='videos'}">${dataListitem.blog_desc}
-                                                                    </p>
+                                                                    <!--/*<p class="kldc-card-desc" data-sly-test="${card.identifier!='videos'}">${dataListitem.blog_desc}
+                                                                    </p>*/-->
                                                                     <!-- <a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read
                                                                 more</a> -->
                                                                 </div>
@@ -159,7 +159,7 @@
                                                 • ${dataListitem.podcastdate ||
                                                 dataListitem.blog_date} 
                                                 <sly data-sly-test="${dataListitem.viewcount}"> • ${dataListitem.viewcount} Views</sly></p>
-                                            <p class="kldc-card-desc">${dataListitem.blog_desc}</p>
+                                            <!--/*<p class="kldc-card-desc">${dataListitem.blog_desc}</p>*/-->
                                             <!-- <a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read
                                         more</a> -->
                                         </div>

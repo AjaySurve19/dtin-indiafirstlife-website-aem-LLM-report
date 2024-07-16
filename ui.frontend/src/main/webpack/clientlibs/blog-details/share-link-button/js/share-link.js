@@ -1,15 +1,34 @@
 $('.share-link__wrapper .share-link__button').click(function (btn) {
     btn.stopPropagation();
     $(btn.currentTarget.nextElementSibling).toggleClass('d-none-popup');
+    document.querySelector('.accidental-t .dropdown-content ').classList.remove("dsp-block")
+
+
 });
 
 
 window.addEventListener('click', (function () {
-    if(document.querySelector(".share-link__popup")!=null){
+    // if (document.querySelector('.share-link__popup').classList.contains('d-none-popup')) {
+    //     document.querySelector('.accidental-t .dropdown-content ').classList.remove('dsp-block')
+
+    // }
+    if (document.querySelector(".share-link__popup") != null) {
         if (document.querySelector(".share-link__popup").classList.contains("d-none-popup") == "") {
             $('.share-link__popup').toggleClass('d-none-popup');
         }
- }
+
+
+
+
+    }
+    // alert("hello")
+  
+   
+    // else {
+    //     document.querySelector('.accidental-t .dropdown-content ').classList.add('dsp-block')
+    // }
+
+
 }))
 var shareUrlObj = {
     facebook(url, text = '') {
@@ -55,13 +74,13 @@ sharelinks.forEach(function (element) {
             title = document.querySelector(".podcast_details-title .podcast-title__wrap .podcast_titleDesc .podcast_title").innerHTML;
         } else if (document.querySelector(".accidental-death-benefit .accidental-tittle p")) {
             title = document.querySelector(".accidental-death-benefit .accidental-tittle p").innerHTML;
-        } else if (document.querySelector(".treasure-content .treasure-title")) { 
+        } else if (document.querySelector(".treasure-content .treasure-title")) {
             title = document.querySelector(".treasure-content .treasure-title").innerHTML;
         }
         var urlToRedirect;
         if (iconclicked == "copylink") {
-            if ( event.currentTarget.querySelector("p").innerText!= "Copied!") {
-                event.currentTarget.querySelector("p").innerText="Copied!"
+            if (event.currentTarget.querySelector("p").innerText != "Copied!") {
+                event.currentTarget.querySelector("p").innerText = "Copied!"
                 urlToRedirect = getCleanUrl(window.location.href);
                 navigator.clipboard.writeText(urlToRedirect);
             }
@@ -71,7 +90,7 @@ sharelinks.forEach(function (element) {
                 window.open(urlToRedirect);
             }
         }
-        
+
     })
 })
 

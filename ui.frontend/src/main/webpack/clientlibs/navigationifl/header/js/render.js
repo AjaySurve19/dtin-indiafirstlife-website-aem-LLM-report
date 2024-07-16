@@ -1,4 +1,5 @@
-import {replaceDomain} from "../../../common/common-style/js/replace-domain"
+import {replaceDomain} from "../../../common/common-style/js/replace-domain";
+import {suggestedsearchClick} from "../../../analytics/js/data-layer";
 export function renderSearchResult(resultData, assetData, cfResult, count) {
     const $popularSearches = $('.popular_searches_div-popular_searches .searchresultstate');
     $popularSearches.empty(); // Clear existing content
@@ -22,6 +23,9 @@ export function renderSearchResult(resultData, assetData, cfResult, count) {
         }
         i++;
     }
+    $('.popular_searches_div-popular_searches .searchresultstate h3 a').click(function(element){
+        suggestedsearchClick($("#header-search-evt").val(),element.currentTarget.innerText,'header search','');
+    });
 }
 
 function generateResultHTML(data) {

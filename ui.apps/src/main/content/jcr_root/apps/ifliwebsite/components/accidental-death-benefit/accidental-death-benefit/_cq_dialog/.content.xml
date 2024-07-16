@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:granite="http://www.adobe.com/jcr/granite/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    xmlns:granite="http://www.adobe.com/jcr/granite/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
+    xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
     jcr:primaryType="nt:unstructured"
     jcr:title="accidental-death-benefit"
     sling:resourceType="cq/gui/components/authoring/dialog"
@@ -46,12 +48,13 @@
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                     fieldLabel="language Heading"
-                                                                    name="./type"/>
+                                                                    name="./type" />
                                                                 <key
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                     fieldLabel=" language path"
-                                                                    name="./key"/>
+                                                                    name="./key" />
+                                                              
                                                             </items>
                                                         </columns>
                                                     </items>
@@ -61,7 +64,7 @@
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                 fieldLabel="Accidental Death Benefit video link"
-                                                name="./benefitgif"/>
+                                                name="./benefitgif" />
                                             <!-- <audiofiles
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
@@ -73,7 +76,32 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                 fieldDescription="Base page Path"
                                                 fieldLabel="Base page Path"
-                                                name="./basepage"/>
+                                                name="./basepage" />
+                                            <downloadpath
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                fieldLabel=" Download path"
+                                                name="./downloadpath" />
+                                            <next-button-text
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel=" Next Button Text"
+                                                name="./nextButtonText"/>
+                                            <prev-button-text
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel=" Previous Button Text"
+                                                name="./prevButtonText"/>
+                                            <mute-text
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel=" Mute Button Text"
+                                                name="./muteText"/>
+                                            <unmute-text
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel=" Unmute Button Text"
+                                                name="./unmuteText"/>
                                         </items>
                                     </column>
                                 </items>

@@ -205,8 +205,17 @@
       <img data-sly-test="${!properties.disableSearch}" src="/content/dam/ifliwebsite/header/search.svg"
         class="search-image header-search-open-evt" width="24" height="24" alt="search">
       <div data-sly-test="${!properties.disableNoti}" class="menu_sec-notificication_wrapper">
-        <img src="/content/dam/ifliwebsite/header/alert.svg" class="alert-image notif_img_evt" width="24" height="24"
+        <img src="${properties.notificationicon}" class="alert-image notif_img_evt" width="24" height="24"
           alt="bell">
+          <div class="bellicon">
+            <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
+              <sly data-sly-test="${headerLevelZeroNoti.name=='headerNotification'}">
+                <sly data-sly-list.notifications="${headerLevelZeroNoti.children}">
+                    ${notificationsList.count}
+                </sly>
+              </sly>
+            </sly>
+          </div>
         <div class="notificication_wrapper notificication_wrapper-evt dsp-none">
           <div class="notificication_wrapper-inner">
             <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
@@ -217,8 +226,14 @@
 
                   <div class="notification_div-img">
                     <img class="img-notif-grey" src="/content/dam/ifliwebsite/header/notif-icon-grey.svg" alt="icon">
-                    <img class="img-notif-blue dsp-none" src="/content/dam/ifliwebsite/header/notif-icon-blue.svg"
+                    <sly data-sly-test="${notification.notiImage}">
+                    <img class="img-notif-blue dsp-none" src="${notification.notiImage}"
                       alt="icon">
+                    </sly>
+                    <sly data-sly-test="${!notification.notiImage}">
+                      <img class="img-notif-blue dsp-none" src="/content/dam/ifliwebsite/header/notif-icon-blue.svg"
+                        alt="icon">
+                      </sly>
                   </div>
                   <div class="notification_div-notif_content">
                     <p class="notif_content-heading">${notification.notiTitle}</p>
@@ -359,7 +374,7 @@
     <!-- desktop click humburger start -->
     <div class="desktopHumburger">
       <div class="deskHumbMenu">
-        <h3>${properties.hamTitle}</h3>
+        <p>${properties.hamTitle}</p>
         <sly data-sly-list.HamLinks="${resource.children}">
           <sly data-sly-test="${HamLinks.name =='hamLvl1'}">
             <ul data-sly-list.hamlvl1="${HamLinks.children}" class="deskHumbList">
@@ -465,13 +480,22 @@
           <sly data-sly-test="${lvlOneItems.name =='levelone'}">
             <ul data-sly-list.lvlOne="${lvlOneItems.children}">
               <sly data-sly-test.hoverId="${'{0}_{1}' @ format =[lvlOneItems.name, lvlOneList.count]}">
+                <!--/* On click of Arrow */-->
+                  <li>
+                  <a href="${lvlOne.level_link}" target="${lvlOne.checkbox ? '_blank' : ''}">
+                    ${lvlOne.levelname}
+                  </a>
+                  <img data-sly-test="${lvlOne.children}" id="${lvlOne.children ? hoverId :''}" src="/content/dam/ifliwebsite/header/drop-down.svg"
+                    class="drop-img ${lvlOne.children ?'hover-trigger':''}" width="24" height="24" alt="drop down">
+                </li> 
+                <!--/* Hover of Header 
                 <li id="${lvlOne.children ? hoverId :''}" class="${lvlOne.children ?'hover-trigger':''}">
                   <a href="${lvlOne.level_link}" target="${lvlOne.checkbox ? '_blank' : ''}">
                     ${lvlOne.levelname}
                   </a>
                   <img data-sly-test="${lvlOne.children}" src="/content/dam/ifliwebsite/header/drop-down.svg"
-                    class="drop-img" width="24" height="24" alt="drop down">
-                </li>
+                  class="drop-img" width="24" height="24" alt="drop down">
+                </li>*/-->
               </sly>
             </ul>
           </sly>
@@ -500,10 +524,10 @@
                     <sly data-sly-test="${hoverNavItems.name =='hoverNavItems'}">
                       <div data-sly-repeat.hoverNavItem="${hoverNavItems.children}"
                         class="nav-list${hoverNavItemList.count > 4 ? ' wrap-list' : ''}">
-                        <h3 class="${hoverNavItem.hoverNavtitleItemsTag ? 'show-new':''}"><a
+                        <p data-sly-element="${hoverNavItem.titletype}" class="${hoverNavItem.hoverNavtitleItemsTag ? 'show-new':''}"><a
                             href="${hoverNavItem.hoverNavItemsTitleLink}"
                             target="${hoverNavItem.titleItemsLinkTarget ? '_blank':''}">${hoverNavItem.hoverNavItemsTitle}</a>
-                        </h3>
+                        </p>
                         <sly data-sly-list.hoverNavContentItems="${hoverNavItem.children}">
                           <sly data-sly-test="${hoverNavContentItems.name =='hoverNavContent'}">
                             <ul data-sly-list.hoverNavContent="${hoverNavContentItems.children}">
@@ -625,8 +649,19 @@
       <img data-sly-test="${!properties.disableSearch}" src="/content/dam/ifliwebsite/header/search.svg"
         class="search-image header-search-open-evt" width="24" height="24" alt="search">
       <div data-sly-test="${!properties.disableNoti}" class="menu_sec-notificication_wrapper">
-        <img src="/content/dam/ifliwebsite/header/alert.svg" class="alert-image notif_img_evt" width="24" height="24"
+        <img src="${properties.notificationicon}" class="alert-image notif_img_evt" width="24" height="24"
           alt="bell">
+          <div class="bellicon">
+            <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
+              <sly data-sly-test="${headerLevelZeroNoti.name=='headerNotification'}">
+                <sly data-sly-list.notifications="${headerLevelZeroNoti.children}">
+                    ${notificationsList.count}
+                </sly>
+              </sly>
+            </sly>
+          </div>
+        
+
         <div class="notificication_wrapper notificication_wrapper-evt dsp-none">
           <div class="notificication_wrapper-inner">
             <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
@@ -1228,10 +1263,11 @@
       <sly data-sly-list.searchCardElement="${resource.children}">
         <sly data-sly-test="${searchCardElement.name=='searchCard'}">
           <div data-sly-list.searchCard="${searchCardElement.children}" class="search_result_div-popular_image_div">
-            <a href="${searchCard.searchCardLink}" target="${searchCard.searchCardTarget ? '_blank' : ''}"
+            <a href="${searchCard.searchCardLink}" target="${searchCard.searchCardTarget ? '_blank' : ''}" data-analytics-searchCardCount = "${searchCardList.count}"
               class="popular_image_div-popular_image">
               <img src="${searchCard.searchCardImage}" alt="image">
-              <span>${searchCard.searchCardTitle}</span>
+              <span data-sly-test="${searchCard.hideSearchCardTitle}" style="display: none;">${searchCard.searchCardTitle}</span>
+              <span data-sly-test="${!searchCard.hideSearchCardTitle}">${searchCard.searchCardTitle}</span>
             </a>
           </div>
         </sly>

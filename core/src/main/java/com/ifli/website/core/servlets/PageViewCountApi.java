@@ -27,6 +27,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.util.Objects;
 
+@SuppressWarnings("squid:S2221")
 @Component(service = Servlet.class, property ={
 		Constants.SERVICE_DESCRIPTION + "=View Count Servlet",
 		"sling.servlet.methods=" + HttpConstants.METHOD_POST,
@@ -58,7 +59,7 @@ public class PageViewCountApi extends SlingAllMethodsServlet {
 				if (jsonObject!=null){
 					jsonObject= JsonParser.parseString(requestBody.toString()).getAsJsonObject();
 				}
-				String path=jsonObject.get("path").toString();
+				String path=jsonObject.get("path").getAsString();
 				String page_title = path.substring(path.lastIndexOf("/")).replaceAll("/", "");
 				if (page_title.equals("")) {
 					String[] pageTitles = path.split("/");

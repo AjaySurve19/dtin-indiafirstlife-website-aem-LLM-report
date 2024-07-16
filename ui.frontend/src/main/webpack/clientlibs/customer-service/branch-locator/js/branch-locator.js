@@ -111,7 +111,9 @@ export function dropdownclick(event, citiesByState) {
   const selectedState = event.target.getAttribute("data-value").toLowerCase();
   citiesDropdown.innerHTML = ""; // Reset cities dropdown
   const selectedText = document.querySelector(".branch-locator .bldropdown-title .bl-dropdown .input-dropdown > .dropdown_container:nth-child(2) .selectedText");
-  selectedText.textContent = "All Cities"; // Reset placeholder text
+  if (selectedText) {
+    selectedText.textContent = document.querySelector('.citiebl').value; // Reset placeholder text
+  }
 
   if (selectedState !== "select") {
     const cities = citiesByState[selectedState];
@@ -238,21 +240,25 @@ export function initializeSMSPopup() {
     smsicon.addEventListener('click', function () {
       smspopupop.style.display = "block";
       smspopupop.style.display = "flex";
+      document.body.style.overflow = "hidden";
     });
   });
 
   var crossiconclosepopup = document.querySelector('.branch-locator .bl-sms-popup .bl-sms .desktop-close-wrapper .smsdesk-close-btn');
   crossiconclosepopup.addEventListener('click', function () {
     smspopupop.style.display = "none";
+    document.body.style.overflow = "unset";
     smsresetForm();
   });
   document.querySelector('.branch-locator .bl-sms-popup .bl-sms .mob-close-wrapper').addEventListener('click', function () {
     smspopupop.style.display = "none";
+    document.body.style.overflow = "unset";
     smsresetForm();
   });
   window.addEventListener('click', function (event) {
     if (event.target === smspopupop) {
       smspopupop.style.display = "none";
+      document.body.style.overflow = "unset";
       smsresetForm();
     }
   });
@@ -310,12 +316,12 @@ export function smsresetForm() {
   const myform = document.querySelector('.branch-locator .bl-sms-popup .sms-formsection');
   const firstGenderOption = document.querySelector('.sms-formsection .gender-smsopt .smsgender div:first-child');
   const selectedGenderOption = document.querySelector('.sms-formsection .gender-smsopt .selected');
-  if (myform != null)  {
+  if (myform != null) {
     // Reset the input fields
     myform.querySelectorAll('input').forEach(input => input.value = '');
 
     // Reset gender selection
-    if (selectedGenderOption!=null) {
+    if (selectedGenderOption != null) {
       if (selectedGenderOption) {
         selectedGenderOption.classList.remove('selected');
       }
@@ -354,7 +360,7 @@ export function smsbookSlotButtonClickEvent() {
         }
 
         callTokenizationApiIFLI(userrequest);
-        
+
       }
 
     });

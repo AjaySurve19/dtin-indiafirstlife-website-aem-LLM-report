@@ -5,7 +5,7 @@
             <p class="child-plan-tittle">${properties.childplantittle}</p>
             <div class="child-plan-step popup1">
                 <div class="child-plan-content">
-                    <h6 class="child-plan-heading">${properties.childplanheading}</h6>
+                    <p class="child-plan-heading">${properties.childplanheading}</p>
                     <p class="child-plan-text">${properties.pratext}</p>
                 </div>
                 <form action="/" class="child-plan-form">
@@ -40,7 +40,7 @@
 
                             <div class="popup-wrapper">
                                 <div class="child-plan-content">
-                                    <h6 class="child-plan-heading">${popup2.childplnheading @ context='html'}</h6>
+                                    <div class="child-plan-heading">${popup2.childplnheading @ context='html'}</div>
                                     <p class="child-plan-text">${popup2.pragtext}</p>
                                 </div>
                                 <form action="/" class="child-plan-form">
@@ -68,7 +68,7 @@
             </sly>
             <div class="child-plan-step popup3">
                 <div class="child-plan-content">
-                    <h6 class="child-plan-heading" data-label="${properties.crmcommentgender}">${properties.childplheading @context='html'}</h6>
+                    <div class="child-plan-heading" data-label="${properties.crmcommentgender}">${properties.childplheading @context='html'}</div>
                     <p class="child-plan-text">${properties.pragphtext}</p>
                 </div>
                 <form action="/" class="child-plan-form">
@@ -103,7 +103,7 @@
             </div>
             <div class="child-plan-step popup4">
                 <div class="child-plan-content">
-                    <h6 class="child-plan-heading">${properties.childplanhead}</h6>
+                    <p class="child-plan-heading">${properties.childplanhead}</p>
                     <p class="child-plan-text">${properties.pragraphtext}</p>
                 </div>
                 <form action="/" class="child-plan-form">
@@ -136,7 +136,7 @@
                         <div class="child-plan-step popups-list popup5${popup5List.count}">
                             <div class="popup-wrapper">
                                 <div class="child-plan-content">
-                                    <h6 class="child-plan-heading"  data-label="${popup5.crmcomment}">${popup5.childplanhd}</h6>
+                                    <p class="child-plan-heading"  data-label="${popup5.crmcomment}">${popup5.childplanhd}</p>
                                     <p class="child-plan-text">${popup5.pgtext}</p>
                                 </div>
                                 <form action="/" class="child-plan-form ">
@@ -178,7 +178,7 @@
                                         style="display: none;">
                                         <div class="popup-wrapper">
                                             <div class="child-plan-content">
-                                                <h6 class="child-plan-heading" data-label="${subquestion.crmcomment}">${subquestion.questionin}</h6>
+                                                <p class="child-plan-heading" data-label="${subquestion.crmcomment}">${subquestion.questionin}</p>
                                                 <!-- <p class="child-plan-text">${subquestion.questionin}</p> -->
                                             </div>
                                             <form action="/" class="child-plan-form ">
@@ -226,7 +226,7 @@
                         <sly data-sly-list.popup6="${item.children}">
                             <div class="popup-wrapper">
                                 <div class="child-plan-content">
-                                    <h6 class="child-plan-heading" data-label="${popup6.crmcomment}">${popup6.cldplanhead @context='html'}</h6>
+                                    <div class="child-plan-heading" data-label="${popup6.crmcomment}">${popup6.cldplanhead @context='html'}</div>
                                     <p class="child-plan-text">${popup6.pgtexts}</p>
                                 </div>
                                 <form action="/" class="child-plan-form">
@@ -258,7 +258,7 @@
                         <sly data-sly-list.popup7="${item.children}">
                             <div class="popup-wrapper">
                                 <div class="child-plan-content">
-                                    <h6 class="child-plan-heading">${popup7.cldplanhd @context='html'}</h6>
+                                    <p class="child-plan-heading">${popup7.cldplanhd @context='html'}</p>
                                     <p class="child-plan-text">${popup7.prtexts}</p>
                                 </div>
                                 <form action="/" class="child-plan-form">

@@ -208,6 +208,25 @@
                         margin-bottom: 24px;
                         line-height: 25.92px;
                     }
+                    h1,h2,h3,h4,h5,h6{
+                        color: $Aubergine;
+                        font-family: $gotham-pro;
+                        font-size: rem(32px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 34.56px;
+                        max-width: 687px;
+                        margin-bottom: 8px;
+                        @include tab{
+                            max-width: none;
+                        }
+    
+                        @include mobile {
+                            text-align: center;
+                            font-size: rem(24px);
+                            margin-bottom: 24px;
+                            line-height: 25.92px;
+                        }
+                    }
                 }
                 .reallife-description {
                     color: $Aubergine;

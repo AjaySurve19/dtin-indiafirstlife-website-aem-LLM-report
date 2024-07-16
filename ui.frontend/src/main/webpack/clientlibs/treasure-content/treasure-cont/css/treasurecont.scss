@@ -17,10 +17,10 @@
         .treasure-title {
             color: #FFFFFF;
             font-family: $gotham-pro;
-            font-size: rem(72px);
+            font-size: rem(48px);
             font-weight: map-get($font-weights, medium);
-            line-height: 77px;
-            margin: 48px 0px;
+            line-height: 57px;
+            margin: 22px 0;
 
             @include mobile {
                 font-size: rem(40px);
@@ -152,6 +152,58 @@
                 }
             }
 
+
+
+        }
+
+        .custom-image-with-picture.image.image-object-contain {
+            .cmp-image {
+                border-radius: 16px;
+                display: inline-block;
+
+                .cmp-image__picture {
+                    img {
+                        object-fit: contain;
+                        display: block;
+                        border-radius: 16px;
+
+                        @include mobile {
+                            object-fit: unset;
+                            display: unset;
+                        }
+                    }
+                }
+            }
+        }
+
+        .custom-image-with-picture.image.image-object-cover {
+            .cmp-image {
+                .cmp-image__picture {
+                    img {
+                        object-fit: cover;
+                        border-radius: 16px;
+
+                        @include mobile {
+                            object-fit: unset;
+                        }
+                    }
+                }
+            }
+        }
+
+        .custom-image-with-picture.image.image-object-unset {
+            .cmp-image {
+                .cmp-image__picture {
+                    img {
+                        object-fit: unset;
+                        border-radius: 16px;
+
+                        @include mobile {
+                            object-fit: unset;
+                        }
+                    }
+                }
+            }
         }
 
         .treasure-description-section {
@@ -188,7 +240,7 @@
 
                         .big_title {
                             .cmp-text {
-                                p {
+                                p,h1,h2,h3,h4,h5,h6 {
                                     font-family: $gotham-pro;
                                     font-weight: map-get($font-weights, regular);
                                     font-family: $gotham-pro;
@@ -291,7 +343,7 @@
             @include mobile {
                 overflow-x: scroll;
                 display: -webkit-box;
-                height: 50px;
+                height: 56px;
                 scrollbar-color: #ffff white;
             }
 
@@ -390,7 +442,6 @@
 
             .anchor-img-patch {
                 position: relative;
-                width: 50%;
 
                 @include mobile {
                     width: 100%;
@@ -398,21 +449,25 @@
 
                 .anchor-card-img {
                     min-width: 302px;
-                    max-height: 200px;
+                    // max-height: 200px;
+                    // max-height: 200px;
+                    // max-height: 302px;
                     width: 100%;
-                    height: 100%;
+                    height: 302px;
                     border-radius: 24px;
-
+                    
                     @include mobile {
                         max-width: 343px;
                         max-height: 200px;
+                        width: 100%;
+                        height: 100%;
                     }
 
                 }
 
                 .anchor-card-patch {
                     position: absolute;
-                    width: 142px;
+                    // width: 142px;
                     // height: 32px;
                     padding: 8px 16px 8px 16px;
                     border-radius: 45px;
@@ -422,7 +477,7 @@
                     font-size: rem(12px);
                     font-weight: map-get($font-weights, bold);
                     line-height: 16px;
-                    width: 144px;
+                    // width: 144px;
                     top: 12px;
                     left: 9px;
 
@@ -433,7 +488,6 @@
                 display: flex;
                 flex-direction: column;
                 gap: 16px;
-                width: 50%;
 
                 @include mobile {
                     width: 100%;
@@ -479,6 +533,7 @@
 
         &.active {
             display: none;
+
             @include mobile {
                 display: block;
                 display: flex;
@@ -644,44 +699,58 @@
                                 gap: 13px;
                                 width: 100%;
                                 max-width: 282px;
+                                .cmp-teaser__link{
+                                    display: flex;
+                                    flex-direction: column-reverse;
+                                    gap: 13px;
+                                    .cmp-teaser__content {
 
-                                .cmp-teaser__content {
-                                    .cmp-teaser__title {
-                                        font-family: $gotham-pro;
-                                        font-size: rem(16px);
-                                        font-weight: map-get($font-weights, medium);
-                                        line-height: 19px;
-                                        letter-spacing: -0.20000000298023224px;
-                                        text-align: center;
-
-                                        @include mobile {
-                                            font-size: rem(10px);
-                                            line-height: 11px;
+                                       
+                                        .cmp-teaser__title {
+                                            font-family: $gotham-pro;
+                                            font-size: rem(16px);
+                                            font-weight: map-get($font-weights, medium);
+                                            line-height: 19px;
+                                            letter-spacing: -0.20000000298023224px;
+                                            text-align: center;
+                                            color: #000000;
+    
+                                            @include mobile {
+                                                font-size: rem(10px);
+                                                line-height: 11px;
+                                            }
                                         }
                                     }
-                                }
-
-                                .cmp-teaser__image {
-                                    .cmp-image {
-                                        width: 100%;
-                                        height: 100%;
-
-                                        img {
-                                            max-width: 282px;
-                                            max-height: 282px;
+                                    .cmp-teaser__image {
+                                        .cmp-image {
                                             width: 100%;
                                             height: 100%;
+    
+                                            img {
+                                                max-width: 282px;
+                                                max-height: 282px;
+                                                width: 100%;
+                                                height: 100%;
+                                                border-radius: 24px;
 
-                                            @include mobile {
-                                                min-width: 71.75px;
-                                                min-height: 73.51px;
-
+                                                
+    
+                                                @include mobile {
+                                                    min-width: 71.75px;
+                                                    min-height: 73.51px;
+                                                    border-radius: 12px;
+                                                    
+                                                }
+    
+    
                                             }
-
-
                                         }
                                     }
                                 }
+
+                             
+
+                              
                             }
                         }
 

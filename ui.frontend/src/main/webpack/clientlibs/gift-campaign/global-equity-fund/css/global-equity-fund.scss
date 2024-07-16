@@ -38,11 +38,11 @@
                         line-height: 38px;
                         text-transform: capitalize;
 
-                        & p:first-child {
+                        &>:first-child {
                             color: #E95A0C;
                         }
 
-                        & p:last-child {
+                        &>:last-child {
                             color: var(--IFL-Blue, #003F7A);
                             padding-bottom: 14px;
                             border-bottom: 3px solid var(--IFL-orange, #E95A0C);
@@ -100,6 +100,7 @@
                         border-radius: 32px;
                         // background: linear-gradient(148deg, rgba(189, 237, 251, 0.96) -6.72%, rgba(236, 250, 254, 0.99) 10.78%, rgba(0, 184, 240, 0.85) -8.75%, #FFF 60.73%);
                         box-shadow: 12.538px 10.449px 27.166px 0px rgb(241 233 233 / 20%);
+                        background: linear-gradient(130deg, rgba(176, 244, 255, 0.6867121848739496) 0%, rgba(255, 255, 255, 1) 40%, rgba(255, 255, 255, 1) 100%);
                     }
 
                     >.cmp-container {
@@ -165,7 +166,7 @@
                                         display: flex;
                                         flex-direction: row-reverse;
                                         gap: 15px;
-                                        align-items: center;
+                                        // align-items: center;
                                         height: 100%;
 
                                         @include mobile {
@@ -186,7 +187,7 @@
                                                 font-family: $gotham-pro;
                                                 font-size: rem(24px);
                                                 font-style: normal;
-                                                font-weight: map-get($font-weights, bold);
+                                                font-weight: map-get($font-weights, medium);
                                                 line-height: 19.08px;
 
                                                 @include mobile {
@@ -200,8 +201,8 @@
                                                 font-family: $gotham-pro;
                                                 font-size: rem(18px);
                                                 font-style: normal;
-                                                font-weight: map-get($font-weights, medium);
-                                                line-height: 17px;
+                                                font-weight: map-get($font-weights, regular);
+                                                line-height: 22px;
 
                                                 @include mobile {
                                                     font-size: rem(12px);
@@ -223,6 +224,14 @@
 
                                 .euqlity-common-cards {
                                     >.cmp-teaser {
+                                        .cmp-teaser__content {
+                                            .cmp-teaser__description {
+                                                @include mobile {
+                                                    font-size: rem(10.551px);
+                                                }
+                                            }
+                                        }
+
                                         .cmp-teaser__image {
                                             display: none;
                                         }
@@ -416,6 +425,16 @@
                     height: 57px;
                     background-repeat: no-repeat;
                     position: absolute;
+                    
+                    @include laptop{
+                        left: 42px;
+                    }
+
+                    @include mobile {
+                        background-image: url('/content/dam/ifliwebsite/gift-campign/border-slicks.svg'), url('/content/dam/ifliwebsite/gift-campign/arrow-sr-angle-left.svg');
+                        opacity: 1;
+                        background-position: center;
+                    }
                 }
 
                 .slick-next:before {
@@ -425,6 +444,16 @@
                     height: 57px;
                     background-repeat: no-repeat;
                     position: absolute;
+
+                    @include laptop{
+                        right: 0px
+                    }
+
+                    @include mobile {
+                        background-image: url('/content/dam/ifliwebsite/gift-campign/border-slicks.svg'), url('/content/dam/ifliwebsite/gift-campign/arrow-sr-angle-right.svg');
+                        opacity: 1;
+                        background-position: center;
+                    }
                 }
             }
         }

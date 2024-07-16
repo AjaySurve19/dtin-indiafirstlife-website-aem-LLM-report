@@ -60,7 +60,7 @@
                             }
                         }
 
-                        &>p:last-child {
+                        >h2 {
                             color: var(--IFL-orange, #E95A0C);
                             padding-bottom: 14px;
                             border-bottom: 3px solid var(--IFL-orange, #E95A0C);
@@ -107,12 +107,36 @@
 
                     @include mobile {
                         padding: 0px 0px 39px 0px;
-                        margin-right: -16px;
+                        // margin-right: -14px;
+
                     }
 
                     &::-webkit-scrollbar {
                         display: none;
                     }
+
+                    @include mobile {
+                        & li:first-child {
+                            padding: 20px;
+                            font-size: rem(20px);
+                            max-width: initial;
+                            width: 169px;
+                            min-height: 114px;
+                            line-height: inherit;
+                            text-align: center;
+                        }
+
+                        & li:nth-child(2) {
+                            padding: 20px;
+                            font-size: rem(20px);
+                            max-width: initial;
+                            width: 226px;
+                            min-height: 114px;
+                            line-height: initial;
+                        }
+                    }
+
+
 
                     .cmp-tabs__tab {
                         display: flex;
@@ -132,43 +156,19 @@
                         width: 100%;
                         min-height: 117px;
                         padding: 35px;
-
-                        @include mobile {
-                            padding: 20px;
-                            font-size: 23px;
-                            line-height: 22px;
-                            max-width: initial;
-                            width: initial;
-                            min-height: 77px;
-                        }
-
                     }
 
                     .cmp-tabs__tab.cmp-tabs__tab--active {
-                        // font-size: rem(32px);
-                        // line-height: 30px;
                         border-radius: 21px;
                         border: 1px solid #E95A0C;
                         background: var(--IFL-orange, #E95A0C);
                         box-shadow: 7px 6px 11px 0px rgba(0, 0, 0, 0.25);
-                        color: var(--white, #FFF);
-                        max-width: 567px;
-                        width: 100%;
-                        min-height: 117px;
+                        color: $primary-white;
                         flex-shrink: 0;
                         display: flex;
                         align-items: center;
                         justify-content: center;
-                        padding: 35px;
 
-                        @include mobile {
-                            padding: 20px;
-                            // font-size: 23px;
-                            // line-height: 22px;
-                            max-width: initial;
-                            width: initial;
-                            min-height: 77px;
-                        }
                     }
                 }
 
@@ -189,7 +189,7 @@
                                 padding: 44px 28px 24px 28px;
 
                                 @include mobile {
-                                    padding: 0px 5px 24px 8px;
+                                    padding: 0px 5px 30px 8px;
                                 }
 
                                 ol {
@@ -199,30 +199,38 @@
                                         color: var(--IFL-Blue, #003F7A);
                                         font-family: $gotham-pro;
                                         font-size: rem(24px);
-                                        font-weight: map-get($font-weights, medium);
-                                        line-height: 23px;
+                                        font-weight: map-get($font-weights, regular);
+                                        line-height: 34px;
                                         text-transform: capitalize;
                                         list-style: inherit;
+                                        padding-bottom: 12px;
 
-                                        @include mobile {
-                                            font-size: 19px;
-                                            line-height: 24px;
+                                        &::marker {
+                                            font-weight: map-get($font-weights, medium);
                                         }
 
+                                        @include mobile {
+                                            font-size: 18px;
+                                            line-height: 22px;
+                                        }
                                     }
+                                }
+                            }
+                        }
 
-                                    & li:last-child {
-                                        margin-top: 26px;
-                                        list-style: none;
-                                        border-radius: 22.074px;
-                                        border: 1.766px solid #2CC8FF;
-                                        background: var(--white, #FFF);
-                                        color: #E95A0C;
-                                        padding: 21px 29px 9px 24px;
+                        .invest-strateg-text.invest-table-texts {
+                            .cmp-text {
+                                & li:last-child {
+                                    margin-top: 26px;
+                                    list-style: none;
+                                    border-radius: 22.074px;
+                                    border: 1.766px solid #2CC8FF;
+                                    background: var(--white, #FFF);
+                                    color: #E95A0C;
+                                    padding: 21px 29px 9px 24px;
 
-                                        @include mobile {
-                                            padding: 16px 7px 16px 11px;
-                                        }
+                                    @include mobile {
+                                        padding: 16px 7px 16px 11px;
                                     }
                                 }
 
@@ -288,6 +296,7 @@
                             }
                         }
 
+
                         .invest-strateg-btn {
                             text-align: center;
 
@@ -296,8 +305,8 @@
                                 background-color: #003F7A;
                                 padding: 4px 22px 4px 22px;
                                 border: none;
-                                color: #FFF;
-                                font-family: "Gotham Pro", sans-serif;
+                                color:$primary-white;
+                                font-family: $gotham-pro;
                                 font-size: 26.061px;
                                 font-weight: 700;
                                 line-height: 35.864px;

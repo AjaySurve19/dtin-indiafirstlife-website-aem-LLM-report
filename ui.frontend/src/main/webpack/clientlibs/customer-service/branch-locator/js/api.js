@@ -169,7 +169,7 @@ function communication(access_token, userrequest) {
       "EmailSubject": "",
       "Source": "Osource",
       "Templates": {
-        "SMS_text": "Thank you for contacting us, please find the branch closest to you. Branch Name : " + branchobj.name + ", Branch Address :" + branchobj.address + ", Contact No :" + branchobj.contact_no + ", Timings :" + branchobj.timing + ", Whatsapp Bot: 022-62749898 IndiaFirst Life Toll Free No 18002098700, Customer Care email customer.first@indiafirstlife.com",
+        "SMS_text": removeHTMLTags("Thank you for contacting us, please find the branch closest to you. Branch Name : " + branchobj.name + ", Branch Address :" + branchobj.address + ", Contact No :" + branchobj.contact_no + ", Timings :" + branchobj.timing + ", Whatsapp Bot: 022-62749898 IndiaFirst Life Toll Free No 18002098700, Customer Care email customer.first@indiafirstlife.com"),
         "WhatsApp_text": "",
         "EmailContent": ""
       }
@@ -200,14 +200,21 @@ function communication(access_token, userrequest) {
   })
 }
 
-const blpopupthank = document.querySelector('.cross-img-popup-bl');
+const blpopupthank = document.querySelectorAll('.cross-img-popup-bl');
 const thankYouPopupbl = document.querySelector('.popup-thankyou-bl');
 
 // Hide the popup when clicking the close button
-blpopupthank.addEventListener('click', function () {
-  thankYouPopupbl.style.display = "none";
+if (blpopupthank != null) {
+  blpopupthank.forEach(function (blpopupthank) {
+    blpopupthank.addEventListener('click', function () {
+      thankYouPopupbl.style.display = "none";
+      document.body.style.overflow = 'unset';
+    });
+  })
+}
+document.querySelector('.branch-locator .bl-sms-popup .bl-sms .mob-close-wrapper').addEventListener('click', function () {
+  smspopupop.style.display = "none";
   document.body.style.overflow = 'unset';
-
 });
 
 // Hide the popup when clicking outside of it
@@ -215,9 +222,19 @@ window.addEventListener('click', function (event) {
   event.preventDefault
   // Check if the click target is neither the popup nor the close button
 
-  if (!event.target.closest('.popup-wrapper-bl') || !event.target.closest('.popup-thankyou-bl')){
+  if (event.target.closest('.popup-wrapper-bl') || event.target.closest('.popup-thankyou-bl')) {
     thankYouPopupbl.style.display = "none";
     document.body.style.overflow = 'unset';
   }
 });
 
+
+function removeHTMLTags(htmlString) {
+  // Create a new DOMParser instance
+  const parser = new DOMParser();
+  // Parse the HTML string into a DOM document
+  const doc = parser.parseFromString(htmlString, 'text/html');
+  // Extract the text content from the parsed document
+  const textContent = doc.body.textContent || "";
+  return textContent.trim(); // Trim any leading or trailing whitespace
+}

@@ -1,5 +1,5 @@
 <div class="investin-container">
-    <p class="investin-title">${properties.investintitle}</p>
+    <h2 class="investin-title">${properties.investintitle}</h2>
     <div class="blueline"></div>
     <div class="investform">
         <div class="name-label-wrapper input_wrapper">
@@ -24,7 +24,8 @@
                                 <sly data-sly-list.variable="${resource.listChildren}">
                                     <sly data-sly-test="${variable.name == 'coutrycodedropdown'}">
                                         <sly data-sly-list.variablefive="${variable.children}">
-                                            <li data-value="male" class="active">
+                                            <li data-value="male" class="active flag-num">
+                                                <img data-sly-test="${variablefive.flagnumber}" src="${variablefive.flagnumber}" alt="flag">
                                                 <a>${variablefive.codevalue}</a>
                                             </li>
                                         </sly>
@@ -35,7 +36,7 @@
                     </div>
 
                     <div class="cont-wrap input_wrapper">
-                        <input type="text" placeholder="${properties.mobileplaceholder}" class="mobnumber"
+                        <input type="text" placeholder="${properties.mobileplaceholder}" class="mobnumber" minlength="${properties.mobileminlength}"
                             data-validation="${properties.mobilevalidation}" maxlength="${properties.mobilemaxlength}">
                         <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" 
                             alt="right-icon-placeholder"  class="right-icon-place">
@@ -64,8 +65,8 @@
         </div>
         <div class="income-education-container">
             <div class="income-wrapper">
-                <label for="" class="income-label">${properties.incomelabel}</label>
-                <div class="dropdown_container select-concern-catergory gender-select incomedrop">
+               <label for="" class="income-label">${properties.incomelabel}</label>
+                  <!--<div class="dropdown_container select-concern-catergory gender-select incomedrop">
                     <div class="dropdown_wrap">
                         <p class="selectedText" data-default="Select" data-key="">Select</p>
                         <ul class="dropdown-content dsp-none">
@@ -80,7 +81,15 @@
                             </sly>
                         </ul>
                     </div>
+                </div> -->
+                <div class="amount-wrapper">
+                <input type="text" placeholder="Enter Amount ($)" class="incomeip" data-validation="onlynumeric">
+                <span class="error-txt"></span>
+                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
+                class="right-icon-place" />
                 </div>
+               
+
             </div>
             <div class="education-wrapper income-wrapper">
                 <label for="" class="income-label">${properties.educationlabel}</label>
@@ -126,8 +135,8 @@
             <div class="gender-container">
                 <label for="" class="gen-label"> Gender :</label>
                 <div class="male-drop active">Male</div>
-                <div class="female-drop">female</div>
-                <div class="other-drop">other</div>
+                <div class="female-drop">Female</div>
+                <div class="other-drop">Other</div>
             </div>
         </div>
 
@@ -149,11 +158,12 @@
 <!-- gift-plan-thankyou popup-start -->
 <div class="thank-you-pop popOuter" id="thankYouPopup">
     <div class="popBox">
-        <a href="#" class="closePop" id="closePopupBtn">X</a>
+        <button class="closePop" id="closePopupBtn">X</button>
         <div style="clear: both"></div>
         <div class="popup-text" data-sly-resource="${'pop-text' @resourceType='ifliwebsite/components/text',decorationTagName='div'}">
         </div>
     </div>
 </div>
+
 
 <!-- gift-plan-thankyou popup-End -->

@@ -17,7 +17,7 @@ try {
             }
             var ctaTitle = document.querySelector(".knowledgecenter-main .knowledgecenter-heading .kldc-title").textContent.trim();
             
-            ctaInteraction(ctaText, ctaTitle, 'knowledge center', ' ')
+            ctaInteraction(ctaText, ctaTitle, 'knowledge center', ' ','');
         });
     }
 
@@ -44,7 +44,7 @@ try {
                 var ctaTitle = event.target.closest('.kldc-card').querySelector('.kldc-card-title').textContent.trim();
                 var knowledgecentercbtn = Array.from(event.target.closest(".kldc-card").querySelectorAll(".kldc-card-body .chip-text"),function(el){return(el.innerText)}).join(", ");
                 var componentName = 'knowledge center';
-                knowledgecenterInteraction(tabTitle,ctaText,ctaTitle,knowledgecentercbtn,componentName);
+                knowledgecenterInteraction(tabTitle,ctaText,ctaTitle,knowledgecentercbtn,componentName,"");
             });
         });
     }

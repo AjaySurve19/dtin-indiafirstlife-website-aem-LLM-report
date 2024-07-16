@@ -10,9 +10,9 @@
             <div class="input-dropdown">
                 <div class="dropdown_container">
                     <div class="dropdown_wrap">
-                        <p class="selectedText">All States</p>
+                        <p class="selectedText">${properties.stateAuthor}</p>
                         <ul class="dropdown-content life-assured-dropdown dsp-none" id="states">
-                            <li data-value="select"><a data-value="select">All State</a></li>
+                            <li data-value="select"><a data-value="select">${properties.stateAuthor}</a></li>
                             <!-- <li data-value="maharashtra"><a data-value="maharashtra">Maharashtra</a></li>
                         <li data-value="karnataka"><a data-value="karnataka">Karnataka</a></li> -->
                         </ul>
@@ -20,7 +20,7 @@
                 </div>
                 <div class="dropdown_container">
                     <div class="dropdown_wrap">
-                        <p class="selectedText">All Cities</p>
+                        <p class="selectedText">${properties.citiesAuthor}</p>
                         <ul class="dropdown-content life-assured-dropdown dsp-none" id="Cities">
                             <!-- <li data-value="select"><a data-value="select">All Cities</a></li> -->
                         </ul>
@@ -106,7 +106,7 @@
         <div class="popup-wrapper-bl">
             <div class="mob-img-wrapper">
                 
-                <img src="${model.popupimgmob}" alt="" class="cross-img-popup  dsp-none mob-img "
+                <img src="${model.popupimgmob}" alt="" class="cross-img-popup-bl  dsp-none mob-img "
                 id="close-thank-you">
             </div>
           
@@ -125,3 +125,4 @@
         </div>
     </div>
 </sly>
+<input type="hidden" name="" class="citiebl" value="${properties.citiesAuthor}" >

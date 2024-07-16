@@ -205,6 +205,25 @@
                                     font-weight: map-get($font-weights, medium);
                                     background: #ffefe4;
                                 }
+                                .dropdown-search{
+                                    width: 100%;
+                                    padding: 13px 15px;
+                                    border: 1px ridge #ffefe4;
+                                    &::placeholder{
+                                        font-size: rem(16px);
+                                        font-weight: map-get($font-weights, medium);
+                                        font-family: $gotham-pro;
+                                    }
+                                    &__wrap{
+                                        position: relative;
+                                        display: flex;
+                                        align-items: center;
+                                    }
+                                    &__close{
+                                        position: absolute;
+                                        right: 14px;
+                                    }
+                                }
                             }
                         }
                     }
@@ -262,7 +281,7 @@
                             min-width: initial;
                         }
 
-                        p {
+                        h3 {
                             color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
                             font-family: $gotham-pro;
                             font-size: rem(16px);

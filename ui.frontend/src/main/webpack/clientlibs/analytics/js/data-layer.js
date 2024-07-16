@@ -1600,3 +1600,113 @@ export function fundperformancesinceinceptionSelection(selectedProduct, selected
         }
     })
 }
+
+export function giftcitycampaignsubmitNow(leadId, mobileNo, emailId, dob, income, education, occupation, gender, componentName, productId) {
+    window.adobeDataLayer.push({
+        "event": "giftcitycampaignsubmitNow",
+        "data": {
+            "leadId": leadId,
+            "mobileNo": mobileNo,
+            "emailId": emailId,
+            "dob": dob,
+            "income": income,
+            "education": education,
+            "occupation": occupation,
+            "gender": gender,
+            "componentName": componentName
+        },
+        "product": {
+            "productId": productId
+        }
+    })
+}
+
+//this function will fire when user click on mic icon on search box
+export function miciconClick(componentName,productId){
+    window.adobeDataLayer.push({
+        "event": "miciconClick",
+            "data":{
+                "componentName":componentName
+            },
+            "product":{
+                "productId":productId
+            }
+    });
+}
+
+//this function will fire when user searches any product through voice after clicking on mic icon
+export function speechtotextSearch(searchTerm,noofitemsCaptured,componentName,productId){
+    window.adobeDataLayer.push({
+        "event": "speechtotextSearch",
+            "data":{
+                "searchTerm":searchTerm,
+                "noofitemsCaptured":noofitemsCaptured,
+                "componentName":componentName
+            },
+            "product":{
+                "productId":productId
+            }
+    });
+}
+
+//when user enter any search term and press enter
+export function headerinternalSearch(searchTerm,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"headerinternalSearch",
+        "data":{
+            "searchTerm":searchTerm,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//this function will fire when user enters any search term and click on any suggested item
+export function suggestedsearchClick(searchTerm,suggestedsearchTerm,componentName,productId){
+    window.adobeDataLayer.push({
+        "event": "suggestedsearchClick",
+            "data":{
+                "searchTerm":searchTerm,
+                "suggestedsearchTerm":suggestedsearchTerm,
+                "componentName":componentName
+            },
+            "product":{
+                "productId":productId
+            }
+    });
+}
+
+//this function will fire when user click on any trending search item
+export function searchboxbannerClick(bannerTitle,bannerPosition,componentName,productId){
+    window.adobeDataLayer.push({
+        "event": "searchboxbannerClick",
+            "data":{
+                "bannerTitle":bannerTitle,
+                "bannerPosition":bannerPosition,
+                "componentName":componentName
+            },
+            "product":{
+                "productId":productId
+            }
+    });
+}
+
+//this function will fire when user click on proceed button of pay premium
+
+export function paypremiumproceedClick(policyNo,dob,componentName,mobileNo,emailId,productId){
+    window.adobeDataLayer.push({
+        "event":"paypremiumproceedClick",
+        "data":{
+            "policyNo":policyNo,
+            "dob":dob,
+            "mobileNo":mobileNo,
+            "emailId":emailId,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}

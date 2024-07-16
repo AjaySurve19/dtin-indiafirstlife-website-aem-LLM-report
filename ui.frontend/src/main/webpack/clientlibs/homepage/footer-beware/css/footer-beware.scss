@@ -90,7 +90,7 @@
                             row-gap: 24px;
                         }
 
-                        h4 {
+                        span {
                             color: #19417A;
                             font-family: $gotham-pro;
                             font-size: rem(16px);
@@ -126,6 +126,26 @@
                         }
                     }
                 }
+                .followus-text{
+                    .cmp-text{
+                        p{
+                            &:first-child{
+                                color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-weight: bold;
+                                line-height:18.56px;
+                                letter-spacing: -0.2px;
+                                display: flex;
+                                justify-content: left;
+                                @include mobile{
+
+                                    
+                                }
+                            }
+                        }
+                    }
+                }
 
             }
         }
@@ -148,24 +168,30 @@
             @include mobile {
                 width: 100%;
             }
+            .cmp-text{
+                p {
+                   
 
-            h3 {
-                color: #00427E;
-                font-size: rem(14px);
-                font-family: $gotham-pro;
-                font-style: normal;
-                font-weight: map-get($font-weights, bold);
-                line-height: 24px;
+                    &:first-child{
+                        color: #00427E;
+                        font-size: rem(14px);
+                        font-family: $gotham-pro;
+                        font-style: normal;
+                        font-weight: map-get($font-weights, bold);
+                        line-height: 24px;
+                    }
+                }
+    
+                p {
+                    color: var(--ifl-dark-blue, #00427E);
+                    font-family: $gotham-pro;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 20px;
+                }
             }
-
-            p {
-                color: var(--ifl-dark-blue, #00427E);
-                font-family: $gotham-pro;
-                font-size: 14px;
-                font-style: normal;
-                font-weight: map-get($font-weights, regular);
-                line-height: 20px;
-            }
+           
 
         }
     }

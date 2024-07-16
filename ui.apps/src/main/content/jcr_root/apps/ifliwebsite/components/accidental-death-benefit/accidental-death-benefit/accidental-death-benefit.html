@@ -29,9 +29,12 @@
                     </div>
                 </div>
             </div>
-            <div class="Download-link">
-                <a class="Download-cont" href="#">
-                    <img src="/content/dam/ifliwebsite/icons/download-pdf.svg" alt="Download-link">
+            <div class="Download-link" data-sly-test="${properties.downloadpath}">
+                <a class="Download-cont" href="${properties.downloadpath}">
+                    <img class="arrow-black-img" src="/content/dam/ifliwebsite/icons/download-pdf.svg" alt="Download-link">
+                    <img class="arrow-white-img" src="/content/dam/ifliwebsite/insurance-ki-kitab/white-download-img.svg" alt="Download-link">
+                    <img class="arrow-blue-img " src="/content/dam/ifliwebsite/insurance-ki-kitab/blue-download-img.svg" alt="Download-link">
+                    <img class="arrow-orange-img" src="/content/dam/ifliwebsite/insurance-ki-kitab/orange-download-img.svg" alt="Download-link">
                 </a>
             </div>
             <div class="share-link"
@@ -52,19 +55,19 @@
                 <sly data-sly-use.indexcontent="${'com.ifli.website.core.models.PrevNextModel' @ searchPage=currentPage.path,basepage=basepagepath}">
                     <sly data-sly-list.card="${indexcontent.getGalleryPrevNextModel}">
                         <sly data-sly-test="${cardList.count==1}">
-                            <a href="${card.url @ extension='html'}" class="controls-btn" id="prevButton"><span class="controls-text">Prev</span>
+                            <a href="${card.url @ extension='html'}" class="controls-btn" id="prevButton"><span class="controls-text">${properties.prevButtonText? properties.prevButtonText : 'Prev'}</span>
                                 <img src="/content/dam/ifliwebsite/insurance-ki-kitab/accidental_death_benefit/previous-outline-rounded.svg" alt="prev">
                             </a>
                         </sly>
                     </sly>
                 </sly>
-                <button class="controls-btn" id="muteButton"><span class="controls-text">Mute</span>
+                <button class="controls-btn" id="muteButton"><span class="controls-text" data-mute-text="${properties.muteText? properties.muteText : 'Mute'}" data-unmute-text="${properties.unmuteText? properties.unmuteText : 'Unmute'}">${properties.muteText? properties.muteText : 'Mute'}</span>
                     <img src="/content/dam/ifliwebsite/insurance-ki-kitab/accidental_death_benefit/volume-up-outline-rounded.svg" alt="volume">
                 </button>
                 <sly data-sly-use.indexcontent="${'com.ifli.website.core.models.PrevNextModel' @ searchPage=currentPage.path,basepage=basepagepath}">
                     <sly data-sly-list.card="${indexcontent.getGalleryPrevNextModel}">
                         <sly data-sly-test="${cardList.count==2}">
-                            <a href="${card.url @ extension='html'}" class="controls-btn" id="nextButton"><span class="controls-text">Next</span>
+                            <a href="${card.url @ extension='html'}" class="controls-btn" id="nextButton"><span class="controls-text">${properties.nextButtonText? properties.nextButtonText : 'Next'}</span>
                                 <img src="/content/dam/ifliwebsite/insurance-ki-kitab/accidental_death_benefit/next-outline-rounded.svg" alt="next">
                             </a>
                         </sly>

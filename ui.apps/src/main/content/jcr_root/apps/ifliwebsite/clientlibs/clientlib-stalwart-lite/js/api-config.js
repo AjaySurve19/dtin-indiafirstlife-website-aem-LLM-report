@@ -41,7 +41,10 @@
             "commoncoi": "https://apig.indiafirstlife.com/api_coi_generic/",
             "getPolicyDetailsNDP": ocdObj['tyk_ndp_apiDomain'] + "/getpolicydetail/",
             "loanAgianstPolicy": ocdObj['tyk_ndp_apiDomain'] + "/website_data/loan-agianst-policy",
-            "genericCommunication": ocdObj['tyk_ndp_apiDomain'] + "/website_data/genericCommunication"
+            "genericCommunication": ocdObj['tyk_ndp_apiDomain'] + "/website_data/genericCommunication",
+            "grp_pdf": ocdObj['tyk_ndp_apiDomain'] + "/website_data/uploadGrpSurrenderForm",
+            "nongrp_pdf": ocdObj['tyk_ndp_apiDomain'] + "/website_data/uploadSurrenderForm"
+            
 
         }
         return {
