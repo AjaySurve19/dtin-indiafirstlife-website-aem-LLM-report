@@ -182,7 +182,7 @@ function submitButtonClickEvent() {
                             if (res.hasOwnProperty("clientDetailsResponse")) {
                                 if (res.clientDetailsResponse.length > 0) {
                                     console.log(res);
-                                    paypremiumproceedClick($('.policyNumber').val().trim(),$('.datecal').val().trim(),'quick pay',$('.mobileip').val().trim(),$('.emailip').val().trim(),'');
+                                    paypremiumproceedClick($('.policyNumber').val().trim(),$('.quick_pay_wapper .datecal').val().trim(),'quick pay',$('.mobileip').val().trim(),$('.emailip').val().trim(),'');
                                     document.querySelector(".quick_pay_wapper .apierror").innerHTML = '';
                                     let data = JSON.stringify({ "policyno": $('.policyNumber').val().trim(), "identifier": "WEBSITE" })
                                     let encryptData = aes.encrypt(secretKey, data);
