@@ -77,12 +77,31 @@
                                                 fieldDescription="Base page Path"
                                                 fieldLabel="Base page Path"
                                                 name="./basepage" />
-                                                <downloadpath
+                                            <downloadpath
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                 fieldLabel=" Download path"
                                                 name="./downloadpath" />
-
+                                            <next-button-text
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel=" Next Button Text"
+                                                name="./nextButtonText"/>
+                                            <prev-button-text
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel=" Previous Button Text"
+                                                name="./prevButtonText"/>
+                                            <mute-text
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel=" Mute Button Text"
+                                                name="./muteText"/>
+                                            <unmute-text
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel=" Unmute Button Text"
+                                                name="./unmuteText"/>
                                         </items>
                                     </column>
                                 </items>

@@ -3,7 +3,7 @@
 @import "./../../../common/common-style/css/color";
 
 .giftplan-components {
-  > .cmp-container {
+  >.cmp-container {
     display: grid;
     padding-bottom: 100px;
     grid-template-areas:
@@ -50,7 +50,7 @@
         grid-area: first;
       }
 
-      > .cmp-container {
+      >.cmp-container {
         height: auto;
         max-width: 340px;
         border-radius: 25.833px;
@@ -188,7 +188,7 @@
         padding: 0px;
       }
 
-      > .cmp-container {
+      >.cmp-container {
         max-width: 578px;
         width: 100%;
         margin-top: -38px;
@@ -273,6 +273,7 @@
 
             .wise-plan-teaser {
               width: 29%;
+
               .cmp-teaser {
                 display: flex;
                 flex-direction: column-reverse;
@@ -368,11 +369,9 @@
             position: relative;
             grid-area: form;
             margin-top: -238px;
-            background: linear-gradient(
-              148deg,
-              rgba(213, 243, 252, 1) 0%,
-              rgba(255, 255, 255, 1) 60%
-            );
+            background: linear-gradient(148deg,
+                rgba(213, 243, 252, 1) 0%,
+                rgba(255, 255, 255, 1) 60%);
 
             @include tab {
               margin-top: 0px;
@@ -446,8 +445,7 @@
                   font-weight: map-get($font-weights, regular);
                   line-height: normal;
 
-                  @include mobile {
-                  }
+                  @include mobile {}
                 }
 
                 .name-wrapper {
@@ -635,9 +633,24 @@
                         }
 
                         .dropdown-content {
+                          width: unset;
+                          height: 137px;
+                          overflow-y: auto;
+
                           li {
-                            padding: 14px 16px;
+                            padding: 10px 5px;
                             cursor: pointer;
+
+                            &.flag-num {
+                              display: flex;
+                              gap: 7px;
+
+                              // width: 100%;
+                              img {
+                                width: 20px;
+                                height: 15px;
+                              }
+                            }
 
                             a {
                               color: var(--IFL-Blue, #003f7a);
@@ -935,10 +948,15 @@
 
                 .income-wrapper {
                   display: flex;
-                  gap: 5px;
+                  gap: 8px;
                   width: 100%;
                   align-items: center;
                   position: relative;
+                  justify-content: flex-start;
+
+                  @include mobile {
+                    gap: unset;
+                  }
 
                   .income-label {
                     color: #003f7a;
@@ -949,56 +967,68 @@
                     line-height: normal;
 
                     @include tab {
-                      width: 27%;
+                      // width: 27%;
                     }
 
+                    @include mobile {
+                      // width: 100%;
+                      // max-width: 90px;
+                    }
+                  }
+
+                  .amount-wrapper {
+                    width: 73%;
+                    @include tab {
+                      width: 83%;
+                    }
                     @include mobile {
                       width: 100%;
-                      max-width: 90px;
-                    }
-                  }
-                  .incomeip {
-                    border-radius: 6.328px;
-                    border: 0.904px solid #858585;
-                    width: 100%;
-                    color: var(--IFL-Blue, #003f7a);
-                    font-family: $gotham-pro;
-                    font-size: rem(16px);
-                    font-style: normal;
-                    font-weight: map-get($font-weights, medium);
-                    line-height: normal;
-                    width: 68%;
-                    padding: 10px 12px;
-                    height: 32px;
-                    padding-right: 40px;
-
-                    &::placeholder {
-                      color: #b2b2b2;
                     }
 
-                    @include laptop {
-                      width: 73%;
-                    }
-
-                    @include mobile {
+                    .incomeip {
+                      border-radius: 6.328px;
+                      border: 0.904px solid #858585;
+                      width: 100%;
+                      color: var(--IFL-Blue, #003f7a);
+                      font-family: $gotham-pro;
+                      font-size: rem(16px);
+                      font-style: normal;
+                      font-weight: map-get($font-weights, medium);
+                      line-height: normal;
+                      // width: 68%;
+                      padding: 10px 12px;
                       height: 32px;
-                      padding-right: 33px;
-                    }
-                  }
-                  .right-icon-place {
-                    height: 24px;
-                    width: 24px;
-                    position: absolute;
-                    right: 3%;
-                    margin-left: 8px;
-                    display: none;
-                    cursor: pointer;
-                    top: 4px;
-                  }
+                      padding-right: 40px;
 
-                  span {
-                    position: absolute;
-                    top: 39px;
+                      &::placeholder {
+                        color: #b2b2b2;
+                      }
+
+                      @include laptop {
+                        // width: 73%;
+                      }
+
+                      @include mobile {
+                        height: 32px;
+                        padding-right: 33px;
+                      }
+                    }
+
+                    .right-icon-place {
+                      height: 24px;
+                      width: 24px;
+                      position: absolute;
+                      right: 2%;
+                      margin-left: 8px;
+                      display: none;
+                      cursor: pointer;
+                      top: 4px;
+                    }
+
+                    span {
+                      position: absolute;
+                      top: 39px;
+                    }
                   }
 
                   .dropdown_container {
@@ -1481,7 +1511,7 @@
 }
 
 .flex-center {
-  > .cmp-container {
+  >.cmp-container {
     display: flex;
     justify-content: center;
     flex-direction: column;
@@ -1524,11 +1554,9 @@
     padding: 20px 50px;
     background: rgb(230, 248, 255);
     border-radius: 20px;
-    background: linear-gradient(
-      356deg,
-      rgba(230, 248, 255, 1) 0%,
-      rgba(255, 255, 255, 1) 82%
-    );
+    background: linear-gradient(356deg,
+        rgba(230, 248, 255, 1) 0%,
+        rgba(255, 255, 255, 1) 82%);
     margin-left: calc(50% - 250px);
     margin-top: 200px;
 

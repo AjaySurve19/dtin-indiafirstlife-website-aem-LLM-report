@@ -73,8 +73,10 @@ public class NavUpdateImpl implements NavUpdateService {
 			String navdetails = navdetails();
 			JsonObject navobj = JsonParser.parseString(navdetails).getAsJsonObject();
 			JsonArray navjson = navobj.getAsJsonArray("getFundNavDetails");
-			for (JsonElement element: navjson) {
-				contentFragmentUpdate(session, element, "nav");
+			if(navjson.size() > 0){
+				for (JsonElement element: navjson) {
+					contentFragmentUpdate(session, element, "nav");
+				}
 			}
 			logger.info("navreturn Method call:");
 			String navreturns=navreturn();
@@ -84,7 +86,7 @@ public class NavUpdateImpl implements NavUpdateService {
 				contentFragmentUpdate(session, element, "navreturns");
 			}
 
-			return false;
+			return true;
 		} catch (LoginException e) {
 			logger.error("LoginException",e.getMessage());
 		} finally {
@@ -136,7 +138,7 @@ public class NavUpdateImpl implements NavUpdateService {
 
 					// Format the date using the defined formatter
 					String formattedDate = date.format(formatter);
-					node.setProperty("asOfDate", "20240710");
+					node.setProperty("asOfDate", formattedDate);
 					logger.info("Update Date", formattedDate);
 					session.save();
 				}
@@ -333,13 +335,15 @@ public class NavUpdateImpl implements NavUpdateService {
 			navpost.addHeader("EncryptedIsFalse", "true");
 			JsonObject jsonObject = new JsonObject();
 			LocalDate currentDate = LocalDate.now();
-
+			LocalDate previousDate = currentDate.minusDays(1);
 			// Define the desired date format
 			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
 
 			// Format the current date using the defined formatter
-			String formattedDate = currentDate.format(formatter);
+			String formattedDate = previousDate.format(formatter);
 			jsonObject.addProperty("effectiveDate", formattedDate);
+			logger.info("Effective Date Request :"+jsonObject.toString());
+			logger.debug("Effective Date Request :"+jsonObject.toString());
 			String jsonString = jsonObject.toString();
 			navpost.setEntity(new StringEntity(jsonString));
 			HttpResponse navresp = client.execute(navpost);
