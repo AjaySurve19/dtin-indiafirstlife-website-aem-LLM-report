@@ -164,10 +164,11 @@ const trackapplication = {
   applicationprogress: SOURCE_ROOT + '/clientlibs/trackapplication/applicationprogress/main.ts',
 
 
+}
 
-
-
-
+const campaign = {
+  campaigndisclaimer: SOURCE_ROOT + '/clientlibs/campaign/campaign-disclaimer/main.ts',
+  campaignplantable: SOURCE_ROOT + '/clientlibs/campaign/plan-table/main.ts',
 }
 
 const languages = {
@@ -175,7 +176,7 @@ const languages = {
   gujraticommon: SOURCE_ROOT + '/clientlibs/clientlib-gujrati/common-gujrati/main.ts',
   telugucommon: SOURCE_ROOT + '/clientlibs/clientlib-telugu/common-telugu/main.ts',
 }
- 
+
 const sitemapComponent = {
   sitemap: SOURCE_ROOT + '/clientlibs/sitemap/main.ts',
 }
@@ -191,6 +192,7 @@ const templateEntries = {
   ...blogdetailscomponent,
   ...sitemapComponent,
   ...trackapplication,
+  ...campaign,
   ...languages
 }
 
