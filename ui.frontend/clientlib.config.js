@@ -200,6 +200,7 @@ const cliArray = [
   {name: 'hindicommon', module:'hindi'},
   {name: 'gujraticommon', module:'gujrati'},
   {name: 'telugucommon', module:'telugu'},
+  { name: 'commoncoiHospicare', module: 'customer-services' },
 
 
 ]
