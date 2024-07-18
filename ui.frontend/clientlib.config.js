@@ -197,6 +197,11 @@ const cliArray = [
   { name: 'employeelogin', module: 'common' },
   { name: 'taregetinvestigationpopup', module: 'customerService' },
 
+  {name: 'hindicommon', module:'hindi'},
+  {name: 'gujraticommon', module:'gujrati'},
+  {name: 'telugucommon', module:'telugu'},
+
+
 ]
 
 const libsArr = []
