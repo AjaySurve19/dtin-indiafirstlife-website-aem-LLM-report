@@ -1,8 +1,8 @@
 import { generateSurrenderFormRequest } from "./biz";
 
-export function callGetFSurrenderForm() {
+export function callGetFSurrenderForm(queryReq) {
     return new Promise(function (resolve, reject) {
-        var requestData = generateSurrenderFormRequest();
+        var requestData = generateSurrenderFormRequest(queryReq);
 
         if (document.querySelector('.iflloader-section') != "") {
             document.querySelector('.iflloader-section').style.display = "block";

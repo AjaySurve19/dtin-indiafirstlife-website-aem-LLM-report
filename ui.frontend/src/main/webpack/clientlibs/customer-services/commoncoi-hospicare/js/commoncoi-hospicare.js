@@ -3,6 +3,65 @@ import { callGetFSurrenderForm } from './api'
 
 $(document).ready(function () {
 
+    // Get query param
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+
+    const productType = urlParams.get('param1');
+    const filterType = urlParams.get('param2');
+    const applicationNumber = urlParams.get('param3');
+    console.log('param1',productType);
+    console.log('param2',filterType);
+    console.log('param3',applicationNumber);
+
+    let queryReq = {
+        "productType": productType,
+        "filterType": filterType,
+        "applicationNumber": applicationNumber,
+    }
+
+    if (productType !== "" && filterType !== "" && applicationNumber !== "") {
+        callGetFSurrenderForm(queryReq).then(function (res) {
+            // console.log(res);
+            if (res.esb_COI_Generic_Resp.code == 200 && res.esb_COI_Generic_Resp.message.toLowerCase() == "success") {
+                const base64String = res.esb_COI_Generic_Resp.byteStream; // Assuming x.byteStream contains the Base64 string representing the PDF data
+                $('.error2-txt').remove();
+                if (document.querySelector('.iflloader-section') != "") {
+                    document.querySelector('.iflloader-section').style.display = "none";
+
+                }
+                document.querySelector('.popup-thankyou').style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                let pdfName = $('.colNumberLabel').hasClass('dsp-none') ? $('.register-wrapper #registerLabel').val() : $('.register-wrapper #colNumberLabel').val();
+                downloadPdf(base64String, `${pdfName}.pdf`);
+                $('.input_wrapper').find('input').val('');
+                $('.input_wrapper').find('.right-icon-place').css('display','none')
+            } else {
+                console.log('Error');
+                if (document.querySelector('.iflloader-section') != "") {
+                    document.querySelector('.iflloader-section').style.display = "none";
+
+                }
+                document.querySelector('.popup-thankyou').style.display = 'none';
+                // Check if any error messages with class 'error2-txt' exist
+                var existingErrorMessages = document.querySelectorAll('.pmjjby-banner-right .error2-txt');
+                if (existingErrorMessages.length >= 1) {
+                    // If more than one error message exists, remove all except one
+                    existingErrorMessages.forEach(function (error) {
+                        error.remove();
+                     })
+                } else if (existingErrorMessages.length === 0) {
+                    // If no error messages exist, append the error message
+                    $('.pmjjby-banner-subheading').after(`<span class="error2-txt">${res.esb_COI_Generic_Resp.msg}</span>`);
+                 }
+            }
+        }).catch(function (error) {
+            console.error(error);
+        });
+    }
+
+    // Get query param
+
     const closeThankYouBtn = document.querySelectorAll('.cross-img-popup');
     const thankYouPopup = document.querySelector('.popup-thankyou');
     if (closeThankYouBtn) {

@@ -1,5 +1,5 @@
 /* generateUnclaimAount request */
-export function generateSurrenderFormRequest() {
+export function generateSurrenderFormRequest(queryReq) {
 
     let surrenderFormRequest = {};
 
@@ -13,7 +13,7 @@ export function generateSurrenderFormRequest() {
         dropdownObj[text] = $(this).attr('data-value');
     });
 
-    // console.log(dropdownObj);
+    console.log('dropdownObj',dropdownObj);
 
 
     let productName = dropdownObj[$('#productName:visible').find('.selectedText').text().toLowerCase().trim()];
@@ -34,109 +34,35 @@ export function generateSurrenderFormRequest() {
             numbertype = numbertypes.value;
         }
     })
-    surrenderFormRequest = {
-        "esb_COI_Generic_Req": {
-            "Product_Type": productName,
-            "Master_Policy_Number": $('#masterPolicy').val(),
-            "filter_type": $('.colNumberLabel').hasClass('dsp-none') ? 'Application_number' : 'Member ID',
-            "filter_value": $('.colNumberLabel').hasClass('dsp-none') ? $('.register-wrapper #registerLabel').val() : $('.register-wrapper #colNumberLabel').val(),
-            "Cover_Period_start_date": "",
-            "Cover_Period_end_date": "",
-            "Product_Code": productName
+
+    if (queryReq.productType !== "" && queryReq.filterType !== "" && queryReq.applicationNumber !== "") {
+
+        surrenderFormRequest = {
+            "esb_COI_Generic_Req": {
+                "Product_Type": queryReq.productType,
+                "Master_Policy_Number": "",
+                "filter_type": queryReq.filterType,
+                "filter_value": queryReq.applicationNumber,
+                "Cover_Period_start_date": "",
+                "Cover_Period_end_date": "",
+                "Product_Code": queryReq.productType
+            }
+        }
+    } else {
+
+        surrenderFormRequest = {
+            "esb_COI_Generic_Req": {
+                "Product_Type": productName,
+                "Master_Policy_Number": $('#masterPolicy').val(),
+                "filter_type": $('.colNumberLabel').hasClass('dsp-none') ? 'Application_number' : 'Member ID',
+                "filter_value": $('.colNumberLabel').hasClass('dsp-none') ? $('.register-wrapper #registerLabel').val() : $('.register-wrapper #colNumberLabel').val(),
+                "Cover_Period_start_date": "",
+                "Cover_Period_end_date": "",
+                "Product_Code": productName
+            }
         }
     }
 
     return surrenderFormRequest;
-}
-
-// Function to convert date format
-function convertDateFormat(dateString) {
-    // Parse the date string into a Date object
-    var dateParts = dateString.split('/');
-    var dateObject = new Date(dateParts[2], parseInt(dateParts[1]) - 1, dateParts[0]); // Assuming the date string is in dd/mm/yyyy format
-
-    // Format the Date object into the desired format
-    var formattedDate = dateObject.getFullYear() + '-' + ('0' + (dateObject.getMonth() + 1)).slice(-2) + '-' + ('0' + dateObject.getDate()).slice(-2) + ' 00:00:00.000';
-
-    return formattedDate;
-}
-
-function getFinancialYearDatesBetween(startYear, endYear) {
-    const financialYearDates = {};
-
-    // Financial year starts on April 1st of the startYear
-    const financialYearStart = new Date(startYear, 3, 1); // April is represented by 3
-    // Financial year ends on March 31st of the endYear
-    const financialYearEnd = new Date(endYear, 2, 31); // March is represented by 2
-
-    financialYearDates[startYear] = {
-        start: financialYearStart,
-        end: financialYearEnd
-    };
-
-    return financialYearDates;
-}
-
-function formatDate(inputDate) {
-    // Parse the input date string
-    const date = new Date(inputDate);
-
-    // Extract year, month, and day from the parsed date
-    const year = date.getFullYear();
-    // Months are zero-based, so we add 1 to get the correct month
-    const month = ('0' + (date.getMonth() + 1)).slice(-2);
-    const day = ('0' + date.getDate()).slice(-2);
-
-    // Construct the formatted date string
-    const formattedDate = `${year}-${month}-${day}`;
-
-    return formattedDate;
-}
-
-function findPreviousYear(year1, year2) {
-    // Convert the inputs to numbers
-    year1 = parseInt(year1);
-    year2 = parseInt(year2);
-
-    // Check if the inputs are valid numbers
-    if (isNaN(year1) || isNaN(year2)) {
-        return "Invalid input. Please provide valid years.";
-    }
-
-    // Find the smaller of the two years
-    var smallerYear = Math.min(year1, year2);
-
-    // Calculate the previous year
-    var previousYear = smallerYear;
-
-    // Return the previous year
-    return previousYear;
-}
-
-function assignYearsToVariables(year1, year2) {
-    // Convert the inputs to numbers
-    year1 = parseInt(year1);
-    year2 = parseInt(year2);
-
-    // Check if the inputs are valid numbers
-    if (isNaN(year1) || isNaN(year2)) {
-        return "Invalid input. Please provide valid years.";
-    }
-
-    // Initialize variables to hold startYear and endYear
-    let startYear, endYear;
-
-    // Compare the years and assign them accordingly
-    if (year1 < year2) {
-        startYear = year1;
-        endYear = year2;
-    } else if (year2 < year1) {
-        startYear = year2;
-        endYear = year1;
-    } else {
-        return "Both years are equal.";
-    }
-
-    return { startYear, endYear };
 }
 
