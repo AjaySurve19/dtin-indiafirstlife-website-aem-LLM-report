@@ -80,10 +80,10 @@
                 }
 
                 .teaser {
-                    flex: 1; 
-                    // @include mobile {
-                    //     width: calc((100% / 2) - 4px);
-                    // }
+                    width: 23%; 
+                    @include mobile {
+                        width: calc((100% / 2) - 4px);
+                    }
 
 
                     .cmp-teaser {
