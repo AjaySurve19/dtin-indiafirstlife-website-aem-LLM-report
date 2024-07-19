@@ -168,7 +168,7 @@ const trackapplication = {
 
 const campaign = {
   campaigndisclaimer: SOURCE_ROOT + '/clientlibs/campaign/campaign-disclaimer/main.ts',
-  campaignplantable: SOURCE_ROOT + '/clientlibs/campaign/plan-table/main.ts',
+  campaignfooter: SOURCE_ROOT + '/clientlibs/campaign/campaign-footer/main.ts',
 }
 
 const languages = {
