@@ -19,6 +19,7 @@ import javax.jcr.query.InvalidQueryException;
 import javax.jcr.query.Query;
 import javax.jcr.query.QueryManager;
 import javax.jcr.query.QueryResult;
+import java.text.Collator;
 import java.util.*;
 
 @Component(service = InsuranceKiKitabIndexModelService.class,immediate = true)
@@ -60,8 +61,25 @@ public class InsuranceKiKitabIndexImpl implements InsuranceKiKitabIndexModelServ
 
 			}
 
-			//Map<String, List<Object>> groupedMap = groupItems(objectList);
-			mainMap.putAll(groupItems(objectList));
+			if(currentPage.contains("/hi/")){
+				// Sort the list based on keys using Collator for Hindi alphabetical order
+				Collator collator = Collator.getInstance(new Locale("hi"));
+				Collections.sort(objectList, (o1, o2) -> {
+					String title1 = ((Map<String, String>) o1).get("title");
+					String title2 = ((Map<String, String>) o2).get("title");
+					return collator.compare(title1, title2);
+				});
+				List<Map.Entry<String, List<Object>>> entries = new ArrayList<>(groupItems(objectList).entrySet());
+
+				entries.sort((entry1, entry2) -> collator.compare(entry1.getKey(), entry2.getKey()));
+				Map<String, List<Object>> sortedMap = new LinkedHashMap<>();
+				for (Map.Entry<String, List<Object>> entry : entries) {
+					sortedMap.put(entry.getKey(), entry.getValue());
+				}
+				mainMap.putAll(sortedMap);
+			}else {
+				mainMap.putAll(groupItems(objectList));
+			}
 		}
 		catch (LoginException e) {
 			LOGGER.error("Login Exception"+e.getMessage());
@@ -180,6 +198,7 @@ public class InsuranceKiKitabIndexImpl implements InsuranceKiKitabIndexModelServ
 
 			//objectList = new ArrayList<>();
 			Map<String, Object> map = new HashMap<>();
+			List<Object> objectList = new ArrayList<>();
 			map.put(ResourceResolverFactory.SUBSERVICE, UserManagementConstants.SUB_SERVICE);
 			LOGGER.debug("SERVICE MAP {}", map);
 			resourceResolver = resResolverFactory.getServiceResourceResolver(map);
@@ -201,50 +220,53 @@ public class InsuranceKiKitabIndexImpl implements InsuranceKiKitabIndexModelServ
 			boolean flag = false;
 			 newobjectList=new ArrayList<>();
 			while (nodeIterator.hasNext()) {
-				Node currentNode = nodeIterator.nextNode();
-				if (searchpath.equalsIgnoreCase(currentNode.getPath().replace("/jcr:content",""))){
-					if (nodeIterator.hasNext()){
-						flag = true;
-					}
-				}else {
-					if (!flag){
-						prevNode = currentNode;
-					}else {
-						if (nextNode == null){
-							nextNode = currentNode;
-						}
-					}
-				}
-				if(prevNode == null){
-					if(!nodeIterator.hasNext()){
-						prevNode = currentNode;
-					}
-				}
+				Map<String, String> titles = new HashMap<>();
+				Node node = nodeIterator.nextNode();
+				String title=recursivelySearchNodes(node, "ifliwebsite/components/accidental-death-benefit/accidental-death-benefit");
+				titles.put("title",title);
+				titles.put("url",node.getParent().getPath());
+				objectList.add(titles);
 
 			}
-			if (!flag){
-				NodeIterator nodeIterator1 = queryResult.getNodes();
-				nextNode = nodeIterator1.nextNode();
+
+			if(basepage.contains("/hi/")){
+				// Sort the list based on keys using Collator for Hindi alphabetical order
+				Collator collator = Collator.getInstance(new Locale("hi"));
+				Collections.sort(objectList, (o1, o2) -> {
+					String title1 = ((Map<String, String>) o1).get("title");
+					String title2 = ((Map<String, String>) o2).get("title");
+					return collator.compare(title1, title2);
+				});
 			}
-			if (Objects.nonNull(prevNode)){
-				if (!prevNode.getPath().toString().equals(searchpath+"/"+ JcrConstants.JCR_CONTENT)){
-					Map<String, String> prevtitle = new HashMap<>();
-					String title=recursivelySearchNodes(prevNode, "ifliwebsite/components/accidental-death-benefit/accidental-death-benefit");
-					prevtitle.put("title",title);
-					prevtitle.put("url",prevNode.getParent().getPath());
-					newobjectList.add(prevtitle);
+
+			int index = -1;
+			for (int i = 0; i < objectList.size(); i++) {
+				Object obj = objectList.get(i);
+
+				if (obj instanceof Map) {
+					Map<?, ?> maps = (Map<?, ?>) obj;
+
+					// Check if the map contains the 'url' key and if its value matches urlToFind
+					if (maps.containsKey("url") && maps.get("url").equals(searchpath)) {
+						index = i;
+						break;
+					}
 				}
 			}
-			if (Objects.nonNull(nextNode)){
-				if (!nextNode.getPath().toString().equals(searchpath+"/"+ JcrConstants.JCR_CONTENT)){
-					Map<String, String> nexttile = new HashMap<>();
-					String ntitle=recursivelySearchNodes(nextNode, "ifliwebsite/components/accidental-death-benefit/accidental-death-benefit");
-					nexttile.put("title",ntitle);
-					nexttile.put("url",nextNode.getParent().getPath());
-					newobjectList.add(nexttile);
+
+			if(index!=0){
+				newobjectList.add(objectList.get(index-1));
+				if(index==(objectList.size()-1)){
+					newobjectList.add(objectList.get(0));
+				}else {
+					newobjectList.add(objectList.get(index+1));
 				}
+			}else {
+				newobjectList.add(objectList.get(objectList.size()-1));
+				newobjectList.add(objectList.get(index+1));
 			}
-			//objectList.add(newobjectList);
+
+
 		} catch (LoginException e) {
 			LOGGER.error("LoginException"+e.getMessage());
 		} catch (InvalidQueryException e) {
