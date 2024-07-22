@@ -197,10 +197,14 @@ const cliArray = [
   { name: 'employeelogin', module: 'common' },
   { name: 'taregetinvestigationpopup', module: 'customerService' },
 
-  {name: 'hindicommon', module:'hindi'},
-  {name: 'gujraticommon', module:'gujrati'},
-  {name: 'telugucommon', module:'telugu'},
-  { name: 'commoncoiHospicare', module: 'customer-services' },
+  { name: 'hindicommon', module: 'hindi' },
+  { name: 'gujraticommon', module: 'gujrati' },
+  { name: 'telugucommon', module: 'telugu' },
+
+
+  { name: 'campaigndisclaimer', module: 'campaign' },
+  { name: 'campaignfooter', module: 'campaign' },
+
 
 
 ]
