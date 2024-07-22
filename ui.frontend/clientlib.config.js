@@ -203,7 +203,7 @@ const cliArray = [
 
 
   { name: 'campaigndisclaimer', module: 'campaign' },
-  { name: 'campaignplantable', module: 'campaign' },
+  { name: 'campaignfooter', module: 'campaign' },
 
 
 

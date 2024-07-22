@@ -1,8 +1,92 @@
 @import "../../../common/common-style/css/responsive";
 @import "../../../common/common-style/css/fonts";
 @import "../../../common/common-style/css/color";
+@import "../../../common/common-style/css/common";
 
 .campaign-disclaimer {
   .cmp-container {
+    border: 0.4px solid #b3b0b1;
+    border-radius: 24px;
+    padding: 14px 16px;
+    margin-top: 24px;
+    margin-bottom: 44px;
+    @include mobile {
+      padding: 16px 12px;
+      border-radius: 18px;
+    }
+    .teaser {
+      .cmp-teaser {
+        .cmp-teaser__content {
+          .cmp-teaser__title {
+            position: relative;
+            font-family: $gotham-pro;
+            font-size: rem(20px);
+            font-weight: map-get($font-weights, medium);
+            line-height: 23.2px;
+            color: #1c2945;
+            height: 40px;
+            width: 94%;
+            margin-bottom: 24px;
+            cursor: pointer;
+            left: 56px;
+            @include mobile {
+              width: 90%;
+              height: 28px;
+              font-size: rem(14px);
+              font-weight: map-get($font-weights, regular);
+              line-height: 20.72px;
+              margin-bottom: 27.5px;
+              left: 40px;
+            }
+            &::before {
+              content: "";
+              background-image: url("/content/dam/ifliwebsite/icons/disclaimer-img.svg");
+              background-repeat: no-repeat;
+              height: 40px;
+              width: 40px;
+              position: absolute;
+              left: -56px;
+              @include mobile {
+                height: 24px;
+                width: 24px;
+                background-image: url("/content/dam/ifliwebsite/icons/disclaimer-img-mob.svg");
+                left: -40px;
+              }
+            }
+            &::after {
+              content: "";
+              background-image: url("/content/dam/ifliwebsite/icons/minus-campaign-disclaimer.svg");
+              background-repeat: no-repeat;
+              height: 28px;
+              width: 28px;
+              position: absolute;
+              right: 0;
+            }
+            &.active-icon {
+              margin-bottom: 0px;
+              &::after {
+                content: "";
+                background-image: url("/content/dam/ifliwebsite/icons/add-campaign-disclaimer.svg");
+              }
+            }
+          }
+          .cmp-teaser__description {
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            font-weight: map-get($font-weights, regular);
+            line-height: 24px;
+            color: #262626;
+            @include mobile {
+              font-size: rem(12px);
+              font-weight: map-get($font-weights, regular);
+              line-height: 13.92px;
+            }
+          }
+        }
+        .cmp-teaser__image {
+          display: none;
+        }
+      }
+    }
   }
 }
