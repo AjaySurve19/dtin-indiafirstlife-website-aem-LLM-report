@@ -48,7 +48,8 @@ function trackclaim(response) {
             if (resp.hasOwnProperty("getTrackClaimData")) {
                 if (resp.getTrackClaimData.length > 0) {
                     sessionStorage.setItem("trackdetails", this.responseText);
-                    window.location.href =replaceDomain(document.querySelector(".claim-banner-form #trackButton").getAttribute("data-journey-page"));
+                    // window.location.href =replaceDomain(document.querySelector(".claim-banner-form #trackButton").getAttribute("data-journey-page"));
+                    window.location.href =document.querySelector(".claim-banner-form #trackButton").getAttribute("data-journey-page");
                 }
             } else { 
                 document.querySelector(".claim-banner-form__main-container .apierror").innerHTML = resp.errorStatus;
@@ -87,38 +88,50 @@ export function uploadomnidocs(access_token,element) {
     var inputElements = element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input");
     inputElements.forEach(function (inputElement) {
         if (inputElement.previousElementSibling.previousElementSibling.classList.contains('active-state')) {
-            var file = inputElement.files[0];
-            let base64file = "";
+            let file = inputElement.files[0];
+            
             if (file) {
-                var reader = new FileReader();
+                let reader = new FileReader();
+    
                 reader.onload = function () {
-                    base64file = reader.result.split(',')[1]; // Extract base64 data
+                    let base64file = reader.result.split(',')[1]; // Extract base64 data
+                    console.log('base64file', base64file);
+    
+                    let appno = inputElement.getAttribute("data-appno");
+                    let omniJson = {
+                        "esbOmniReq": {
+                            "templateName": "Claims",
+                            "fieldName": "Application_number,FPC_Code ",
+                            "fieldValue": appno + ",STH01",
+                            "documentList": "D:/OmniDocs/generic_omni/" + file.name,
+                            "docList": inputElement.getAttribute("data-filetype")
+                        },
+                        "doc": base64file
+                    };
+    
+                    let requestJson = {
+                        "requestJson": { "data": omniJson },
+                        "headerJson": {
+                            "Authorization": "Bearer " + access_token
+                        }
+                    };
+    
+                    let apiUrl = apiConfig.omniupload;
+                    callPostAPI(apiUrl, requestJson).then(function (resp) {
+                        inputfieldsubmitted = true;
+                    }).catch(function (error) {
+                        console.error('Error uploading file:', error);
+                    });
                 };
+    
+                reader.onerror = function (error) {
+                    console.error('Error reading file:', error);
+                };
+    
                 reader.readAsDataURL(file); // Read file as data URL
             }
-            var appno = inputElement.getAttribute("data-appno");
-            let omniJson = {
-                "esbOmniReq": {
-                    "templateName": "Claims",
-                    "fieldName": "Application_number,FPC_Code ",
-                    "fieldValue": appno + ",STH01",
-                    "documentList": "D:/OmniDocs/generic_omni/" + inputElement.value.split("\\").pop(),
-                    "docList": inputElement.getAttribute("data-filetype")
-                },
-                "doc": base64file
-            }
-            var requestJson = {
-                "requestJson": { "data": omniJson },
-                "headerJson": {
-                    "Authorization": "Bearer " + access_token
-                }
-            }
-            let apiUrl = apiConfig.omniupload;
-            callPostAPI(apiUrl, requestJson).then(function (resp) {
-                inputfieldsubmitted = true;
-            })
         }
-    })
+    });    
     if (inputfieldsubmitted == true) { 
         element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector(".submit-button__button").innerHTML="Submitted"
     }
