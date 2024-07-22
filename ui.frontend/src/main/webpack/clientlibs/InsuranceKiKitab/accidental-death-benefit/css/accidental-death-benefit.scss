@@ -104,6 +104,16 @@
               .lang_dropdown {
                 left: 0;
                 width: 150px;
+
+                li {
+                  padding: 0;
+
+                  a {
+                    padding: 12px 16px;
+                    width: 100%;
+                    display: block;
+                  }
+                }
               }
             }
           }
