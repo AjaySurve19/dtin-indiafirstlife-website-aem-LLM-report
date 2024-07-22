@@ -204,6 +204,7 @@ const cliArray = [
 
   { name: 'campaigndisclaimer', module: 'campaign' },
   { name: 'campaignfooter', module: 'campaign' },
+  { name: 'commoncoiHospicare', module: 'customer-services' },
 
 
 
