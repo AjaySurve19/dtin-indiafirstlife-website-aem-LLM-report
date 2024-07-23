@@ -36,6 +36,23 @@
           margin-bottom: 0;
         }
 
+        &.city-zipcode-wrapper {
+          .city-zipcode {
+            display: flex;
+            max-width: 222px;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+
+            .city {
+              max-width: 125px;
+            }
+            .zipcode {
+              max-width: 89px;
+            }
+          }
+        }
+
         .input-div {
           display: flex;
           flex-direction: column;
@@ -98,6 +115,103 @@
             border: 0.4px solid $Lily;
             background: $white-1;
             justify-content: space-between;
+
+            .rotate_img {
+              &::after {
+                height: 24px;
+              }
+            }
+
+            &.cityDrop {
+              .selectedText {
+                max-width: 70px;
+                display: block;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+              }
+            }
+          }
+        }
+      }
+
+      .checkbox-wrapper {
+        margin-top: 42.5px;
+
+        /* Hide the default checkbox */
+        input[type="checkbox"] {
+          position: absolute;
+          opacity: 0;
+        }
+
+        /* Style for the custom checkbox container */
+        .checkbox-div {
+          display: flex;
+          align-items: center;
+        }
+
+        /* Style for the custom checkbox */
+        .checkbox {
+          display: inline-block;
+          width: 20px; /* Adjust size of checkbox */
+          height: 20px; /* Adjust size of checkbox */
+          border: 1px solid #999;
+          border-radius: 3px;
+          position: relative;
+          margin-right: 10px; /* Adjust spacing between checkbox and text */
+          cursor: pointer;
+        }
+
+        /* Checked state style for the custom checkbox */
+        input[type="checkbox"]:checked + .checkbox {
+          background-color: #2196f3; /* Change background color when checked */
+          border-color: #2196f3; /* Change border color when checked */
+        }
+
+        /* Checkmark inside the custom checkbox */
+        .checkbox::after {
+          content: "";
+          position: absolute;
+          display: none;
+          left: 6px; /* Position checkmark horizontally */
+          top: 2px; /* Position checkmark vertically */
+          width: 5px;
+          height: 10px;
+          border: solid white;
+          border-width: 0 2px 2px 0;
+          transform: rotate(45deg);
+        }
+
+        /* Show checkmark when checkbox is checked */
+        input[type="checkbox"]:checked + .checkbox::after {
+          display: block;
+        }
+
+        /* Text next to the custom checkbox */
+        .checkbox + span {
+          font-size: 14px;
+          line-height: 1.5;
+        }
+
+        /* Label styles */
+        label {
+          display: flex;
+          align-items: center;
+          cursor: pointer;
+
+          .checkbox-label {
+            color: #4d4b4c;
+            font-family: $gotham-pro;
+            font-size: rem(8px);
+            font-weight: map-get($font-weights, regular);
+            line-height: 11.2px;
+            letter-spacing: -0.2px;
+
+            @include mobile {
+              font-size: rem(10px);
+              line-height: 14px;
+              letter-spacing: -0.2px;
+            }
           }
         }
       }
