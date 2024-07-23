@@ -54,8 +54,10 @@
                 display: flex;
                 align-items: flex-start;
                 gap: 16px;
+                max-width: 508.3px;
+                width: 100%;
                 .banner-cards__item {
-                  width: 46.2%;
+                  // width: 46.2%;
 
                   > .cmp-teaser {
                     .cmp-teaser__link {
@@ -93,6 +95,7 @@
           }
         }
         .banner__right {
+              width: 39.7%;
           > .cmp-container {
           }
         }

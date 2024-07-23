@@ -203,6 +203,7 @@ const cliArray = [
 
 
   { name: 'InvestPlan', module: 'campaign' },
+  { name: 'campaignForm', module: 'campaign' },
 
 
 

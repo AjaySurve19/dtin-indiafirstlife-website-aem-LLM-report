@@ -168,6 +168,7 @@ const trackapplication = {
 
 const campaign = {
   investPlan: SOURCE_ROOT + '/clientlibs/campaign/campaignHero/investPlan/main.ts',
+  campaignForm: SOURCE_ROOT + '/clientlibs/campaign/campaignHero/campaignForm/main.ts',
 }
 
 const languages = {
