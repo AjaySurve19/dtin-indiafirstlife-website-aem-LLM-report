@@ -10,15 +10,15 @@
         .cmp-container {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 77px;
+            // margin-bottom: 77px;
 
             @include mobile {
                 flex-direction: column;
                 gap: 12px;
-                margin-bottom: 32px;
+                // margin-bottom: 32px;
             }
 
-            .plan-tab {
+            .tab {
                 ul {
                     display: inline-flex;
                     align-items: center;
@@ -57,7 +57,10 @@
     }
 
     .plan-option {
-        
+    margin-top: 77px;    
+    @include mobile{
+        margin-top: 32px;
+    }
         .cmp-container {
             display: flex;
             gap: 32px;
