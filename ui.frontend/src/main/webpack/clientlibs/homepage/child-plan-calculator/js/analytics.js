@@ -6,7 +6,7 @@ var selectedBannerCard;
 export function bannerCardAnalytics(event) {
     var ctaTitle = document.querySelector('.banner .banner__left .banner__left-text').textContent.trim().replace(/\n/g, ' ');
     selectedBannerCard = event.currentTarget.textContent.trim();
-    ctaInteraction(selectedBannerCard,ctaTitle,'home page banner left','');
+    ctaInteraction(selectedBannerCard,ctaTitle,'home page banner left','','');
 }
 
 //plan Continue Analytics Start
