@@ -24,6 +24,19 @@
                         fieldDescription="Select location"
                         fieldLabel="Select location"
                         name="./selectlocation" />
+                    <stateAuthor
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Write State name"
+                        fieldLabel="Write State name"
+                        name="./stateAuthor" />
+                    <citiesAuthor
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Write Cities name"
+                        fieldLabel="Write Cities name"
+                        name="./citiesAuthor" />
+                    
                     <lctmebtn
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"

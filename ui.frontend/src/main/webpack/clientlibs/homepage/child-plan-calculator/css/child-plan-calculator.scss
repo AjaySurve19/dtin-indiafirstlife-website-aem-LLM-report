@@ -5,6 +5,8 @@
 
 .child-plan-calculator {
     display: none;
+    z-index: 95;
+    position: relative;
 
     .air-datepicker-global-container {
         min-height: 350px;

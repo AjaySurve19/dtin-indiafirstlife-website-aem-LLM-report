@@ -17,58 +17,221 @@
 <!--Meta Tags Start here -->
 <sly data-sly-list.metaTags="${resource.children}"><sly data-sly-test="${metaTags.name=='metaTags'}"><sly data-sly-list="${metaTags.children}"><meta name="${item.metaName}" content="${item.metaContent}" /></sly></sly></sly>
 <!--Meta Tags Ends here -->
-<link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Black.woff2" rel="preload"
-    type="font/woff2">
-<link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Bold.woff2" rel="preload"
-    type="font/woff2">
-<link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Light.woff2" rel="preload"
-    type="font/woff2">
-<link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Medium.woff2" rel="preload"
-    type="font/woff2">
-<link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-regular.woff2" rel="preload"
-    type="font/woff2">
+<!-- English fonts  -->
+<sly data-sly-test="${'/content/ifliwebsite/in/en' in currentPage.path}">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Black.woff2" rel="preload"
+        type="font/woff2">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Bold.woff2" rel="preload"
+        type="font/woff2">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Light.woff2" rel="preload"
+        type="font/woff2">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Medium.woff2" rel="preload"
+        type="font/woff2">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-regular.woff2" rel="preload"
+        type="font/woff2">
 
-<style>
-    @font-face {
-        font-family: 'Gotham Pro';
-        src: url('/content/ifliwebsite/resource/fonts/GothamPro-Light.woff2') format('woff2');
-        font-weight: 300;
-        font-style: normal;
-        font-display: swap;
-    }
+    <style>
+        @font-face {
+            font-family: 'Gotham Pro';
+            src: url('/content/ifliwebsite/resource/fonts/GothamPro-Light.woff2') format('woff2');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
 
-    @font-face {
-        font-family: 'Gotham Pro';
-        src: url('/content/ifliwebsite/resource/fonts/GothamPro-regular.woff2') format('woff2');
-        font-weight: normal;
-        font-style: normal;
-        font-display: swap;
-    }
+        @font-face {
+            font-family: 'Gotham Pro';
+            src: url('/content/ifliwebsite/resource/fonts/GothamPro-regular.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
 
-    @font-face {
-        font-family: 'Gotham Pro';
-        src: url('/content/ifliwebsite/resource/fonts/GothamPro-Medium.woff2') format('woff2');
-        font-weight: 500;
-        font-style: normal;
-        font-display: swap;
-    }
+        @font-face {
+            font-family: 'Gotham Pro';
+            src: url('/content/ifliwebsite/resource/fonts/GothamPro-Medium.woff2') format('woff2');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
 
-    @font-face {
-        font-family: 'Gotham Pro';
-        src: url('/content/ifliwebsite/resource/fonts/GothamPro-Bold.woff2') format('woff2');
-        font-weight: bold;
-        font-style: normal;
-        font-display: swap;
-    }
+        @font-face {
+            font-family: 'Gotham Pro';
+            src: url('/content/ifliwebsite/resource/fonts/GothamPro-Bold.woff2') format('woff2');
+            font-weight: bold;
+            font-style: normal;
+            font-display: swap;
+        }
 
-    @font-face {
-        font-family: 'Gotham Pro';
-        src: url('/content/ifliwebsite/resource/fonts/GothamPro-Black.woff2') format('woff2');
-        font-weight: 900;
-        font-style: normal;
-        font-display: swap;
-    }
-</style>
+        @font-face {
+            font-family: 'Gotham Pro';
+            src: url('/content/ifliwebsite/resource/fonts/GothamPro-Black.woff2') format('woff2');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+</sly>
+<!-- gujrati fonts  -->
+<sly data-sly-test="${'/content/ifliwebsite/in/gu' in currentPage.path}">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-Light.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-Regular.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-Medium.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-SemiBold.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-Bold.woff2" rel="preload">
+    <style>
+        /* gujarati fonts  */
+        @font-face {
+            font-family: 'Noto Sans Gujarati';
+            font-style: normal;
+            font-weight: 300;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-Light.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Noto Sans Gujarati';
+            font-style: normal;
+            font-weight: 400;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-Regular.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Noto Sans Gujarati';
+            font-style: normal;
+            font-weight: 500;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-Medium.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Noto Sans Gujarati';
+            font-style: normal;
+            font-weight: 600;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-SemiBold.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Noto Sans Gujarati';
+            font-style: normal;
+            font-weight: 700;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/gujarati/NotoSansGujarati-Bold.woff2') format('woff2');
+        }
+    </style>
+</sly>
+<!-- Hindi fonts  -->
+<sly data-sly-test="${'/content/ifliwebsite/in/hi' in currentPage.path}">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-Light.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-Regular.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-Medium.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-SemiBold.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-Bold.woff2" rel="preload">
+    <style>
+        /* hindi fonts  */
+        @font-face {
+            font-family: 'Noto Sans Devanagari';
+            src: url('/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-Medium.woff2') format('woff2');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Noto Sans Devanagari';
+            src: url('/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-Bold.woff2') format('woff2');
+            font-weight: bold;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Noto Sans Devanagari';
+            src: url('/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-Light.woff2') format('woff2');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Noto Sans Devanagari';
+            src: url('/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-Regular.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Noto Sans Devanagari';
+            src: url('/content/ifliwebsite/resource/fonts/hindi/NotoSansDevanagari-SemiBold.woff2') format('woff2');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+</sly>
+<!--Telugu fonts  -->
+<sly data-sly-test="${'/content/ifliwebsite/in/te' in currentPage.path}">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-Light.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-Regular.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-Medium.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-SemiBold.woff2" rel="preload">
+    <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-Bold.woff2" rel="preload">
+    <style>
+        /* telugu fonts  */
+        @font-face {
+            font-family: "Noto Sans Telugu";
+            font-style: normal;
+            font-weight: 300;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-Light.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: "Noto Sans Telugu";
+            font-style: normal;
+            font-weight: 400;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-Regular.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: "Noto Sans Telugu";
+            font-style: normal;
+            font-weight: 500;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-Medium.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: "Noto Sans Telugu";
+            font-style: normal;
+            font-weight: 600;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-SemiBold.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: "Noto Sans Telugu";
+            font-style: normal;
+            font-weight: 700;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url('/content/ifliwebsite/resource/fonts/telgu/NotoSansTelugu-Bold.woff2') format('woff2');
+        }
+    </style>
+</sly>
 
 <!-- Analytics Page Data Call Start -->
 <sly data-sly-use.data="${'com.ifli.website.core.models.AnalyticsModel'}"><input type="hidden" id="name" value="${data.name}"><input type="hidden" id="siteSection" value="${data.siteSection}"><input type="hidden" id="pageType" value="${data.pagetype}"><input type="hidden" id="siteSubSection" value="${data.siteSubSection}"><input type="hidden" id="pageURL" value="${data.pageURL}"><input type="hidden" id="pathName" value="${data.pathName}"></sly>

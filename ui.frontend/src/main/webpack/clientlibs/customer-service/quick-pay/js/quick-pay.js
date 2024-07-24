@@ -1,5 +1,6 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { callTokenizationGetCustomerDetails, callGetCustomerDetailsApi } from './api';
+import { ctaInteraction, paypremiumproceedClick } from './../../../analytics/js/data-layer';
 document.addEventListener('DOMContentLoaded', function () {
 
     crossIconFunctionalityEvents();
@@ -181,6 +182,7 @@ function submitButtonClickEvent() {
                             if (res.hasOwnProperty("clientDetailsResponse")) {
                                 if (res.clientDetailsResponse.length > 0) {
                                     console.log(res);
+                                    paypremiumproceedClick($('.policyNumber').val().trim(),$('.quick_pay_wapper .datecal').val().trim(),'quick pay',$('.mobileip').val().trim(),$('.emailip').val().trim(),'');
                                     document.querySelector(".quick_pay_wapper .apierror").innerHTML = '';
                                     let data = JSON.stringify({ "policyno": $('.policyNumber').val().trim(), "identifier": "WEBSITE" })
                                     let encryptData = aes.encrypt(secretKey, data);
@@ -213,3 +215,23 @@ document.addEventListener('DOMContentLoaded', function () {
         mobileNumberInput.value = inputValue;
     });
 });
+
+// quick pay banner cta click analytics start
+
+
+try{
+    var quickpayCTA = document.querySelectorAll('.quick_pay_wapper .left_side_container .left_side_wrapper .click_section a');
+    if(quickpayCTA){
+        quickpayCTA.forEach(function(element){
+            element.addEventListener('click', function(e){
+                var ctaText = e.currentTarget.textContent.trim();
+                var ctaTitle = e.currentTarget.closest(".left_side_container").querySelector(".headings_warpper h2").innerText.trim();
+                ctaInteraction(ctaText,ctaTitle,'quick pay','','');
+            });
+        });
+    }
+} catch(error){
+    console.log('Element not found', error);
+}
+
+// quick pay banner cta click analytics end
