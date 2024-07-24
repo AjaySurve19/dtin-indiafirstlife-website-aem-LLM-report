@@ -26,10 +26,10 @@
                     border: 1px solid #DEDCDD;
                     background: #FFF;
                     padding: 4px;
-                    gap: 16px;
+                    // gap: 16px;
 
                     @include mobile {
-                        padding: 4px 16px 4px 4px;
+                        // padding: 4px 16px 4px 4px;
                     }
 
                     li {
@@ -38,9 +38,9 @@
                         font-weight: 500;
                         line-height: 16.24px;
                         cursor: pointer;
-                        @include mobile{
+                        // @include mobile{
                             padding: 8px 16px;
-                        }
+                        // }
 
                         /* 16.24px */
                         &.active {
@@ -160,7 +160,7 @@
                         padding: 0;
     
                         .cmp-teaser__image {
-                            padding: 0 24px 24px;
+                            padding: 0 24px 12px;
                         }
     
                         .picture-rte {
