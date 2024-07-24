@@ -33,7 +33,7 @@
 //         if ($(".p-tab").length > 1) {
 //             // Remove the 'active' class from all tabs and tab contents
 //             $(".p-tab").removeClass("active");
-//             $(".plan-maincontainer c-tab").removeClass("active");
+//             $(".plan-maincontainer .c-tab").removeClass("active");
 
 //             // Add the 'active' class to the clicked tab and corresponding tab content
 //             var newactiveTab = $(this).attr("data-id");
@@ -49,13 +49,16 @@
 //         }
 //         // $("#" + newactiveTab + "c-tab").slick('refresh');
 //     });
+
+//     if (window.matchMedia("(max-width: 767px)").matches) {
+
+//         initializeSlick();
+//     }
+
 // });
 
-
-
-
 function initializeSlick(slickContainer) {
-    console.log(slickContainer);
+    console.log("Initializing slick for:", slickContainer);
     $(slickContainer).slick({
         slidesToShow: 4,
         slidesToScroll: 1,
@@ -84,7 +87,6 @@ function initializeSlick(slickContainer) {
 }
 
 $(document).ready(function () {
-
     // Handle tab clicks
     $(".p-tab").click(function () {
         var newActiveTab = $(this).attr("data-id");
@@ -96,10 +98,10 @@ $(document).ready(function () {
 
         // Add the 'active' class to the clicked tab and corresponding tab content
         $(this).addClass("active");
-        $(tabID).addClass("active");
+        $(tabID).parent().addClass("active");
 
         // Unslick the carousel if it's already initialized
-        $(tabID + ' .c-tab').slick('unslick');
+        $('.c-tab ' + activeTabId).slick('unslick');
 
         // Initialize slick for the new tab if on mobile (max-width: 767px)
         if (window.matchMedia("(max-width: 767px)").matches) {
@@ -109,7 +111,9 @@ $(document).ready(function () {
 
     // Initialize slick on page load for the active tab if on mobile (max-width: 767px)
     if (window.matchMedia("(max-width: 767px)").matches) {
-        var activeTabId = "#" + $('.plan-tab .p-tab.active').attr('data-id');
-        initializeSlick('.c-tab ' +activeTabId);
+        var activeTabId = "#" + $('.p-tab.active').attr('data-id');
+        if (activeTabId) {
+            initializeSlick('.c-tab ' + activeTabId);
+        }
     }
 });
