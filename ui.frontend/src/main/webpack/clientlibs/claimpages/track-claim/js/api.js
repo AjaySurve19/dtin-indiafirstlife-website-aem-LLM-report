@@ -88,8 +88,8 @@ export function uploadomnidocstoken(element) {
     var params = "grant_type=client_credentials&client_id=6b38e6bd72b940459b92af04d4efcfa9&client_secret=MGY4ZDUzYTYtOWUyZS00NDVlLWFkN2MtNTA4NWNmYWIwZDE0";
 
     xhr.open("POST", url);
-    xhr.setRequestHeader("Accept", "application/json, text/plain, */*");
     xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhr.setRequestHeader("Authorization", "Basic NmIzOGU2YmQ3MmI5NDA0NTliOTJhZjA0ZDRlZmNmYTk6TUdZNFpEVXpZVFl0T1dVeVpTMDBORFZsTFdGa04yTXROVEE0TldObVlXSXdaREUw");
 
     xhr.onreadystatechange = function () {
         if (xhr.readyState === XMLHttpRequest.DONE) {
@@ -104,7 +104,6 @@ export function uploadomnidocstoken(element) {
         }
     };
 
-    var params = "grant_type=client_credentials&client_id=6b38e6bd72b940459b92af04d4efcfa9&client_secret=MGY4ZDUzYTYtOWUyZS00NDVlLWFkN2MtNTA4NWNmYWIwZDE0";
     xhr.send(params);
 }
 
