@@ -111,6 +111,7 @@ export function uploadomnidocstoken(element) {
 export function uploadomnidocs(access_token, element) {
 
     var inputfieldsubmitted = false;
+    var responseObj = "";
     var inputElements = element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input");
     inputElements.forEach(function (inputElement) {
         if (inputElement.previousElementSibling.previousElementSibling.classList.contains('active-state')) {
@@ -135,7 +136,7 @@ export function uploadomnidocs(access_token, element) {
                         "doc": base64file
                     };
 
-                    let encryptReqjson = aes.decrypt(secretKey, omniJson)
+                    let encryptReqjson = aes.encrypt(secretKey,JSON.stringify(omniJson));
                     console.log(encryptReqjson);
 
                     let requestJson = {
@@ -149,6 +150,7 @@ export function uploadomnidocs(access_token, element) {
                     callPostAPI(apiUrl, requestJson).then(function (resp) {
                         inputfieldsubmitted = true;
                         console.log(resp);
+                        responseObj = resp;
                     }).catch(function (error) {
                         console.error('Error uploading file:', error);
                     });
@@ -164,6 +166,17 @@ export function uploadomnidocs(access_token, element) {
     });
     if (inputfieldsubmitted == true) {
         element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector(".submit-button__button").innerHTML = "Submitted"
+        console.log(responseObj);
+        if (element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector('.success-msg')) {
+            element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector('.success-msg').remove();
+        }
+        let decryptedMsg = JSON.parse(aes.decrypt(secretKey,responseObj.response));
+        let successDiv = document.createElement('div');
+        successDiv.className = 'success-msg'; // Add a class name if needed
+        successDiv.textContent = decryptedMsg.Omni_Response; // Set the text content to the decrypted message
+        if (responseObj.header.statusCode == 200 && responseObj.header.responseMessage.toLowerCase() == "success") {
+            element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.appendChild(successDiv);
+        }
     }
 
 }
