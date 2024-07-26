@@ -135,16 +135,20 @@ export function uploadomnidocs(access_token, element) {
                         "doc": base64file
                     };
 
+                    let encryptReqjson = aes.decrypt(secretKey, omniJson)
+                    console.log(encryptReqjson);
+
                     let requestJson = {
-                        "requestJson": { "data": omniJson },
+                        "requestJson": { "data": encryptReqjson },
                         "headerJson": {
                             "Authorization": "Bearer " + access_token
                         }
                     };
 
-                    let apiUrl = apiConfig.omniupload;
+                    let apiUrl = apiConfig.omiuploadDoc;
                     callPostAPI(apiUrl, requestJson).then(function (resp) {
                         inputfieldsubmitted = true;
+                        console.log(resp);
                     }).catch(function (error) {
                         console.error('Error uploading file:', error);
                     });
