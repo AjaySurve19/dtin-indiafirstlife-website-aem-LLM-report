@@ -1,34 +1,39 @@
 <div class="campaign-header-wrapper">
     <div class="header-inner-container box-container">
-        <div class="header-logo">
-            <a href="/content/ifliwebsite/in/en.html" class="logo-href">
-                <img src="/content/dam/ifliwebsite/icons/Complete-Logo-Horizontal_Top.png" class="logo-image"
-                    width="366" height="47" alt="IFL Logo">
+        <div class="header-logo" data-sly-test="${properties.logoDesktopCampaign}">
+            <a href="${properties.logolinkCampaign}" class="logo-href">
+                <img src="${properties.logoDesktopCampaign}" class="logo-image" width="366" height="47" alt="IFL Logo">
             </a>
         </div>
         <div class="menu_sec">
             <div class="buttons white-btn">
-                <a href="/content/ifliwebsite/in/en/track-application.html" class="logo-href">
-                    Track application
+                <a href="${properties.prodcutButtonLink}" class="logo-href">
+                    <img src="${properties.productLogo}" alt="" class="button-img" data-sly-test="${properties.productLogo}">
+                    <span data-sly-test="${properties.ProductButtonText}">${properties.ProductButtonText}</span>
                 </a>
             </div>
             <div class="dropdown_section">
-
-                <div class="dropdown_container login-dropdwn-evt rotate_img">
+                <div class="dropdown_container login-dropdwn-evt rotate_img" data-sly-test="${properties.activeLang}">
                     <div class="dropdown_wrap">
-                        <p class="selectedText">हिं</p>
-                        <ul class="dropdown-content lang-dropdown dsp-none">
-                            <li>
-                                <a href="https://customer.indiafirstlife.com/">English </a>
-                            </li>
-                        </ul>
+                        <p class="selectedText">${properties.activeLang}</p>
+                        <sly data-sly-list.languageDropdown="${resource.children}">
+                            <sly data-sly-test="${languageDropdown.name=='lang'}">
+                                <ul data-sly-list.langItem="${languageDropdown.children}"
+                                    class="dropdown-content dsp-none lang_dropdown">
+                                    <li data-value="${langItem.langattr}"><a href="${langItem.langLink}"
+                                            target="${langItem.langTarget ? '_blank' : ''}">${langItem.langname}</a>
+                                    </li>
+                                    <!-- <li data-value="hin"><a href="#"></a></li> -->
+                                </ul>
+                            </sly>
+                        </sly>
                     </div>
                 </div>
             </div>
-            <div class="buttons white-btn">
-                <img src="/" alt="">
-                <a href="/content/ifliwebsite/in/en/track-application.html" class="logo-href">
-                    Track application
+            <div class="buttons white-btn ${properties.showIconInMobile ? 'without-text' : ''}">
+                <a href="${properties.HelpButtonLink}" class="logo-href">
+                    <img src="${properties.helpLogo}" alt="" class="button-img" data-sly-test="${properties.helpLogo}">
+                    <span data-sly-test="${properties.HelpButtonText}" class="${properties.showIconInMobile ? 'mobile-dsp-none' : ''}">${properties.HelpButtonText}</span>
                 </a>
             </div>
         </div>
