@@ -2,12 +2,14 @@
     data-sly-use.model="${'com.ifli.website.core.models.TreasureContentModel' @ path=currentPage.path,isCat='',byNameAscending='',byNameDescending='',count=''}">
     <sly data-sly-list.keysetmap="${model.treasureContentList.keySet}">
         <sly data-sly-list.dataListitem="${model.treasureContentList[keysetmap]}">
+            <div class="box-container treasure-content-wrapper">
 
-            <div class="treasure-content-container box-container">
-                <p class="treasure-date">${dataListitem.treasuredate}</p>
-                <h2 class="treasure-title">${dataListitem.treasuretitle}</h2>
-                <div class="lang-download-share-btn">
-                    <!-- <div class="lang-drop">
+
+                <div class="treasure-content-container">
+                    <p class="treasure-date">${dataListitem.treasuredate}</p>
+                    <h2 class="treasure-title">${dataListitem.treasuretitle}</h2>
+                    <div class="lang-download-share-btn">
+                        <!-- <div class="lang-drop">
                         <div class="dropdown_container dropdown_section-language">
                             <div class="dropdown_wrap">
                                 <sly data-sly-list.item="${resource.children}">
@@ -33,30 +35,42 @@
                             </div>
                         </div>
                     </div> -->
-                    <div class="down-load" data-sly-test="${properties.pdfpath}">
-                        <a href="${properties.pdfpath}">
-                            <img src="/content/dam/ifliwebsite/icons/download-pdf.svg" alt="download-btn">
-                        </a>
+                        <div class="down-load" data-sly-test="${properties.pdfpath}">
+                            <a href="${properties.pdfpath}">
+                                <img src="/content/dam/ifliwebsite/icons/download-pdf.svg" alt="download-btn">
+                            </a>
+                        </div>
+                        <sly
+                            data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}" />
                     </div>
-                    <sly data-sly-resource="${'Container' @resourceType='/apps/ifliwebsite/components/common-custom/share-link'}" />
+                    <div class="line"></div>
+                    <div class="author">
+                        <div class="author-detail">
+                            <div class="author-title">Written by</div>
+                            <div class="author-name">${dataListitem.writtenby}</div>
+                        </div>
+                        <div class="author-detail">
+                            <div class="author-title">Category</div>
+                            <sly data-sly-list.tagging="${dataListitem.treasuretagging}">
+                                <div class="author-name">${tagging}</div>
+                            </sly>
+                        </div>
+                        <div class="author-detail viewcounts">
+                            <div class="author-title">Views</div>
+                            <div class="author-name">${dataListitem.viewcount}</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="line"></div>
-                <div class="author">
-                    <div class="author-detail">
-                        <div class="author-title">Written by</div>
-                        <div class="author-name">${dataListitem.writtenby}</div>
-                    </div>
-                    <div class="author-detail">
-                        <div class="author-title">Category</div>
-                        <sly data-sly-list.tagging="${dataListitem.treasuretagging}">
-                            <div class="author-name">${tagging}</div>
-                        </sly>
-                    </div>
-                    <div class="author-detail viewcounts">
-                        <div class="author-title">Views</div>
-                        <div class="author-name">${dataListitem.viewcount}</div>
-                    </div>
-                </div>
+
+                <picture class="cmp-teaser__picture picture-treasure-cont">
+                    <source media="(min-width: 1024px)"
+                        srcset="/content/dam/ifliwebsite/banner/shop-life-insurance-category.jpg">
+                    <source media="(min-width: 768px) and (max-width: 1023px)">
+                    <source media="(max-width: 767px)"
+                        srcset="/content/dam/ifliwebsite/banner/shop-life-insurance-category.jpg">
+                    <img src="/content/dam/ifliwebsite/banner/shop-life-insurance-category.jpg"
+                        alt="Guaranteed Pension Plan">
+                </picture>
             </div>
         </sly>
     </sly>
