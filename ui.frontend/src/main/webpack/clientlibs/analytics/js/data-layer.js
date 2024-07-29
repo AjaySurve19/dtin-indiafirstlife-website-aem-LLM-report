@@ -1483,13 +1483,14 @@ export function plansteppreviousClick(planName,stageName,componentName,productId
 }
 
 //when user click on continue button on plan journey lead form
-export function planstepleadCreated(planName,stageName,leadId,mobileNo,emailId,gender,optformarketlinkedPlan,suggestedProduct,componentName,productId){
+export function planstepleadCreated(planName,stageName,leadId,leadSource,mobileNo,emailId,gender,optformarketlinkedPlan,suggestedProduct,componentName,productId){
     window.adobeDataLayer.push({
         "event":"planstepleadCreated",
         "data":{
             "planName":planName,
             "stageName":stageName,
             "leadId":leadId,
+            "leadSource":leadSource,
             "mobileNo":mobileNo,
             "emailId":emailId,
             "gender":gender,
@@ -1601,11 +1602,12 @@ export function fundperformancesinceinceptionSelection(selectedProduct, selected
     })
 }
 
-export function giftcitycampaignsubmitNow(leadId, mobileNo, emailId, dob, income, education, occupation, gender, componentName, productId) {
+export function giftcitycampaignsubmitNow(leadId,leadSource, mobileNo, emailId, dob, income, education, occupation, gender, componentName, productId) {
     window.adobeDataLayer.push({
         "event": "giftcitycampaignsubmitNow",
         "data": {
             "leadId": leadId,
+            "leadSource":leadSource,
             "mobileNo": mobileNo,
             "emailId": emailId,
             "dob": dob,
