@@ -121,8 +121,9 @@ export function rendercardsHTML(card) {
     let investorName = card.name || '';
     let cardUrl = card.url || '';
     let cardHeading = card.heading || '';
+    const openPdfNewTab = document.querySelector('.openPdfNewTab').value === 'true';
 
-    cardsinnerHTML = '<a href="' + (cardUrl || '#') + '" class="pdfCard_redirect '+(cardHeading ? '' : 'dsp-none')+'">' +
+    cardsinnerHTML = '<a href="' + (cardUrl || '#') + '" class="pdfCard_redirect '+(cardHeading ? '' : 'dsp-none')+'" '+ (openPdfNewTab ? ' target="_blank"' : '') + '>' +
         '       <div class="pdfCards">' +
         '           <div class="pdfCard_title ' + (cardHeading ? '' : 'dsp-none') + '">' +
         '               <span>' + cardHeading + '</span>' +
