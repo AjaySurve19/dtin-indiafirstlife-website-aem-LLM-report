@@ -1,3 +1,5 @@
+import { uploadomnidocstoken } from "./api";
+
 export function fileupload() { 
     var fileInputs = document.querySelectorAll(".jsFileInput");
     if(fileInputs){

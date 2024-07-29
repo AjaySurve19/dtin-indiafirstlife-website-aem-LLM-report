@@ -10,15 +10,15 @@
         .cmp-container {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 77px;
+            // margin-bottom: 77px;
 
             @include mobile {
                 flex-direction: column;
                 gap: 12px;
-                margin-bottom: 32px;
+                // margin-bottom: 32px;
             }
 
-            .plan-tab {
+            .tab {
                 ul {
                     display: inline-flex;
                     align-items: center;
@@ -57,7 +57,10 @@
     }
 
     .plan-option {
-        
+    margin-top: 77px;    
+    @include mobile{
+        margin-top: 32px;
+    }
         .cmp-container {
             display: flex;
             gap: 32px;
@@ -68,6 +71,18 @@
 
             .slick-track {
                 padding-top: 48px;
+            }
+            .slick-track {
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                align-items: stretch !important;
+                padding-bottom: 2px;
+                margin: unset;
+
+                .slick-slide {
+                    height: auto !important;
+                }
             }
 
             .teaser {
@@ -199,7 +214,7 @@
         }
 
         .slick-dots {
-            bottom: -16px;
+            bottom: -32px;
 
             li.slick-active button:before {
                 background: #F26522;
