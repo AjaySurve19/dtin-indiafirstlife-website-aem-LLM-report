@@ -101,7 +101,7 @@ export function uploadomnidocs(access_token, element) {
                     let omniJson = {
                         "esbOmniReq": {
                             "templateName": "Claims",
-                            "fieldName": "Application_number,FPC_Code ",
+                            "fieldName": "Application_number,FPC_Code",
                             "fieldValue": appno + ",STH01",
                             "documentList": "D:/OmniDocs/generic_omni/" + file.name,
                             "docList": inputElement.getAttribute("data-filetype")
@@ -133,7 +133,11 @@ export function uploadomnidocs(access_token, element) {
                             let decryptedMsg = JSON.parse(aes.decrypt(secretKey,responseObj.responseJson.response));
                             let successDiv = document.createElement('div');
                             successDiv.className = 'success-msg'; // Add a class name if needed
-                            successDiv.textContent = decryptedMsg.Omni_Response; // Set the text content to the decrypted message
+                            if (decryptedMsg.Doc_Status.includes('success')) {
+                                successDiv.textContent = decryptedMsg.Omni_Response; // Set the text content to the decrypted message
+                            } else {
+                                successDiv.textContent = decryptedMsg.Doc_Status; // Set the text content to the decrypted message
+                            }
                             if (responseObj.responseJson.header.statusCode == 200 && responseObj.responseJson.header.responseMessage.toLowerCase() == "success") {
                                 element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.appendChild(successDiv);
                             }
