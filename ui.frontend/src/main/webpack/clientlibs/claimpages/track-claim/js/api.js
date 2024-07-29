@@ -48,8 +48,7 @@ function trackclaim(response) {
             if (resp.hasOwnProperty("getTrackClaimData")) {
                 if (resp.getTrackClaimData.length > 0) {
                     sessionStorage.setItem("trackdetails", this.responseText);
-                    // window.location.href =replaceDomain(document.querySelector(".claim-banner-form #trackButton").getAttribute("data-journey-page"));
-                    window.location.href = document.querySelector(".claim-banner-form #trackButton").getAttribute("data-journey-page");
+                    window.location.href =replaceDomain(document.querySelector(".claim-banner-form #trackButton").getAttribute("data-journey-page"));
                 }
             } else {
                 document.querySelector(".claim-banner-form__main-container .apierror").innerHTML = resp.errorStatus;
@@ -131,11 +130,11 @@ export function uploadomnidocs(access_token, element) {
                             if (element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector('.success-msg')) {
                                 element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector('.success-msg').remove();
                             }
-                            let decryptedMsg = JSON.parse(aes.decrypt(secretKey,responseObj.response));
+                            let decryptedMsg = JSON.parse(aes.decrypt(secretKey,responseObj.responseJson.response));
                             let successDiv = document.createElement('div');
                             successDiv.className = 'success-msg'; // Add a class name if needed
                             successDiv.textContent = decryptedMsg.Omni_Response; // Set the text content to the decrypted message
-                            if (responseObj.header.statusCode == 200 && responseObj.header.responseMessage.toLowerCase() == "success") {
+                            if (responseObj.responseJson.header.statusCode == 200 && responseObj.responseJson.header.responseMessage.toLowerCase() == "success") {
                                 element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.appendChild(successDiv);
                             }
                         }
@@ -154,15 +153,15 @@ export function uploadomnidocs(access_token, element) {
     });
     if (inputfieldsubmitted == true) {
         element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector(".submit-button__button").innerHTML = "Submitted"
-        console.log(responseObj);
+        // console.log(responseObj);
         if (element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector('.success-msg')) {
             element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector('.success-msg').remove();
         }
-        let decryptedMsg = JSON.parse(aes.decrypt(secretKey,responseObj.response));
+        let decryptedMsg = JSON.parse(aes.decrypt(secretKey,responseObj.responseJson.response));
         let successDiv = document.createElement('div');
         successDiv.className = 'success-msg'; // Add a class name if needed
         successDiv.textContent = decryptedMsg.Omni_Response; // Set the text content to the decrypted message
-        if (responseObj.header.statusCode == 200 && responseObj.header.responseMessage.toLowerCase() == "success") {
+        if (responseObj.responseJson.header.statusCode == 200 && responseObj.responseJson.header.responseMessage.toLowerCase() == "success") {
             element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.appendChild(successDiv);
         }
     }
