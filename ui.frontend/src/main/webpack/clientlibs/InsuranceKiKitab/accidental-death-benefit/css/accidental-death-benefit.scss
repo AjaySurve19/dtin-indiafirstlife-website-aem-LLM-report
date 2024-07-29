@@ -2,9 +2,8 @@
 @import "../../../common/common-style/css/fonts";
 @import "../../../common/common-style/css/responsive";
 
-
 .insurance-ki-kitab-breadcrumb.box-container {
-  >.cmp-breadcrumb {
+  > .cmp-breadcrumb {
     padding: 20px 0;
 
     @include tab {
@@ -14,8 +13,7 @@
 }
 
 .accidental-death-benefit-container {
-
-  >.cmp-container {
+  > .cmp-container {
     width: 100%;
 
     @include mobile {
@@ -51,8 +49,7 @@
         flex: 1 0 0;
         align-self: stretch;
         border-radius: 24px;
-        background: var(--Brand-orange-Orange-50, #FFEFE4);
-
+        background: var(--Brand-orange-Orange-50, #ffefe4);
 
         @include mobile {
           max-width: inherit;
@@ -75,7 +72,6 @@
                   font-size: rem(24px);
                   line-height: 25px;
                 }
-
               }
             }
           }
@@ -87,7 +83,7 @@
           align-items: flex-start;
           gap: 8px;
           padding-bottom: 24px;
-          border-bottom: 1px solid #B3B0B1;
+          border-bottom: 1px solid #b3b0b1;
 
           .accidental-t {
             .dropdown_container {
@@ -97,8 +93,8 @@
               align-items: center;
               gap: 10px;
               border-radius: 24px;
-              border: 0.4px solid var(--Grays-Gray-300, #B3B0B1);
-              background: var(--Grays-White, #FFF);
+              border: 0.4px solid var(--Grays-Gray-300, #b3b0b1);
+              background: var(--Grays-White, #fff);
               height: 40px;
 
               .lang_dropdown {
@@ -125,8 +121,8 @@
             align-items: center;
             gap: 16px;
             border-radius: 100px;
-            border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-            background: var(--Grays-White, #FFF);
+            border: 1px solid var(--Grays-Gray-100, #dedcdd);
+            background: var(--Grays-White, #fff);
             height: 40px;
 
             .Download-cont {
@@ -155,8 +151,8 @@
               gap: 7px;
               font-weight: map-get($font-weights, bold);
               border-radius: 100px;
-              border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-              background: var(--Grays-White, #FFF);
+              border: 1px solid var(--Grays-Gray-100, #dedcdd);
+              background: var(--Grays-White, #fff);
               height: 40px;
             }
 
@@ -169,7 +165,6 @@
               left: 0px;
             }
           }
-
         }
       }
 
@@ -191,12 +186,10 @@
                 line-height: 19.6px;
                 letter-spacing: -0.2px;
               }
-
             }
           }
         }
       }
-
     }
 
     .accidental-picture {
@@ -223,7 +216,6 @@
           border-radius: 24px;
           cursor: pointer;
         }
-
       }
 
       .play-controls {
@@ -233,7 +225,7 @@
         align-items: flex-start;
         padding: 24px;
         border-radius: 24px;
-        background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
+        background: var(--Brand-Light-Blue-Light-Blue-50, #edf4fd);
 
         @include mobile {
           align-items: center;
@@ -249,8 +241,8 @@
           gap: 16px;
           flex: 1 0 0;
           border-radius: 100px;
-          border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-          background: var(--Grays-White, #FFF);
+          border: 1px solid var(--Grays-Gray-100, #dedcdd);
+          background: var(--Grays-White, #fff);
 
           @include mobile {
             padding: 12px;
@@ -259,7 +251,7 @@
           }
 
           .controls-text {
-            color: #221F20;
+            color: #221f20;
             font-family: $gotham-pro;
             font-size: rem(16px);
             font-weight: map-get($font-weights, medium);
@@ -299,21 +291,20 @@
 
 // background-bluebackground-css-start
 .accidental-container-bluebg {
-  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-  .details-page-container{
-    .accidental-texts{
-      a{
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
+  .details-page-container {
+    .accidental-texts {
+      a {
         color: #de6000;
         text-decoration: underline;
       }
     }
-  } 
+  }
 }
 
 .accidental-death-benefit-container.box-container.accidental-blue-bg {
   max-width: initial;
   // background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-
 
   @include mobile {
     padding-bottom: 32px;
@@ -343,16 +334,15 @@
         padding-top: 16px;
       }
 
-      >.cmp-teaser {
+      > .cmp-teaser {
         display: flex;
         align-items: flex-start;
         gap: 14px;
       }
     }
 
-
     .accidental-details-container {
-      background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+      background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
       padding: 32px 0px;
       max-width: 674px;
 
@@ -363,7 +353,7 @@
       }
 
       .details-links {
-        border-bottom: 1px solid #5571AF;
+        border-bottom: 1px solid #5571af;
 
         @include mobile {
           padding-bottom: 8px;
@@ -374,7 +364,7 @@
             width: 84px;
 
             &::after {
-              content: url('/content/dam/ifliwebsite/insurance-ki-kitab/blue-down-img.svg');
+              content: url("/content/dam/ifliwebsite/insurance-ki-kitab/blue-down-img.svg");
             }
 
             @include mobile {
@@ -382,14 +372,13 @@
               border: none;
 
               &::after {
-                content: url('/content/dam/ifliwebsite/insurance-ki-kitab/arrow-down-icons.svg');
+                content: url("/content/dam/ifliwebsite/insurance-ki-kitab/arrow-down-icons.svg");
               }
             }
 
             .dropdown_wrap {
-
               p {
-                color: #19417A;
+                color: #19417a;
                 // font-family: "Devanagari MT";
                 font-size: rem(18px);
                 font-weight: map-get($font-weights, bold);
@@ -436,7 +425,7 @@
         .share-link {
           .share-link__button {
             &::before {
-              content: url('/content/dam/ifliwebsite/insurance-ki-kitab/blue-share-img.svg');
+              content: url("/content/dam/ifliwebsite/insurance-ki-kitab/blue-share-img.svg");
             }
 
             @include mobile {
@@ -444,7 +433,7 @@
               border: none;
 
               &::before {
-                content: url('/content/dam/ifliwebsite/insurance-ki-kitab/share_link_white.svg');
+                content: url("/content/dam/ifliwebsite/insurance-ki-kitab/share_link_white.svg");
               }
             }
           }
@@ -454,7 +443,7 @@
       .accidental-tittle {
         .heading {
           .cmp-text p {
-            color: var(--Grays-White, #FFF);
+            color: var(--Grays-White, #fff);
           }
         }
       }
@@ -462,18 +451,18 @@
       .accidental-texts {
         .text {
           .cmp-text p {
-            color: var(--Grays-White, #FFF);
+            color: var(--Grays-White, #fff);
           }
         }
       }
 
       .play-controls {
-        background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+        background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
       }
     }
 
     .details-links {
-      border-bottom: 1px solid #FFEFE4;
+      border-bottom: 1px solid #ffefe4;
     }
 
     .accidental-picture {
@@ -527,16 +516,17 @@
     }
 
     .cmp-breadcrumb__item-link span {
-      color: var(--Grays-White, #FFF);
+      color: var(--Grays-White, #fff);
 
       &::after {
-        content: url('/content/dam/ifliwebsite/icons/white-arrow-bd.svg');
+        content: url("/content/dam/ifliwebsite/icons/white-arrow-bd.svg");
         // color: var(--Brand-orange-Orange-900, #6C1F00);
       }
     }
 
     .cmp-breadcrumb__item--active span {
-      color: var(--Grays-White, #9E9A9B);
+      // color: var(--Grays-White, #9E9A9B);
+      color: var(--Grays-White, #fff);
     }
   }
 }
@@ -544,25 +534,25 @@
 .related-blogs-bluebg-page {
   // background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
 
-  >.cmp-container {
+  > .cmp-container {
     .frequently-searched-main {
       .teaser {
         margin-bottom: 24px;
 
         .cmp-teaser__content {
           .cmp-teaser__pretitle {
-            color: var(--Grays-White, #FFF);
+            color: var(--Grays-White, #fff);
             // font-weight: map-get($font-weights, regular);
           }
         }
       }
 
       .bluebg-fs-main {
-        >.cmp-container {
+        > .cmp-container {
           .bluebg-fs-links {
             a {
-              color: var(--Brand-Light-Blue-Light-Blue-800, #00517F);
-              background: var(--Brand-Dark-Blue-Dark-Blue-50, #F1F3FC);
+              color: var(--Brand-Light-Blue-Light-Blue-800, #00517f);
+              background: var(--Brand-Dark-Blue-Dark-Blue-50, #f1f3fc);
               border: none;
               // font-weight: map-get($font-weights, regular);
             }
@@ -571,20 +561,20 @@
       }
 
       .bluebg-view-all {
-        >.cmp-button {
+        > .cmp-button {
           .cmp-button__text {
-            color: var(--Grays-White, #FFF);
+            color: var(--Grays-White, #fff);
 
             &::after {
-              background: url('/content/dam/ifliwebsite/icons/blue-arrow.svg');
+              background: url("/content/dam/ifliwebsite/icons/blue-arrow.svg");
             }
           }
 
           .cmp-button-less {
-            color: var(--Grays-White, #FFF);
+            color: var(--Grays-White, #fff);
 
             &::after {
-              background: url('/content/dam/ifliwebsite/icons/blue-arrow.svg');
+              background: url("/content/dam/ifliwebsite/icons/blue-arrow.svg");
               transform: rotate(180deg);
             }
           }
@@ -598,18 +588,17 @@
 
 /* <<<<<<<<<<<<//////////////////////////////////>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>*/
 
-
 // background-orangebackground-css-start
 .accidental-container-orangebg {
-  background: var(--Brand-orange-Orange-500, #DE6000);
-  .details-page-container{
-    .accidental-texts{
-      a{
+  background: var(--Brand-orange-Orange-500, #de6000);
+  .details-page-container {
+    .accidental-texts {
+      a {
         color: #19417a;
         text-decoration: underline;
       }
     }
-  } 
+  }
 }
 
 .accidental-death-benefit-container.box-container.accidental-contian-orange-bg {
@@ -644,7 +633,7 @@
         padding-top: 16px;
       }
 
-      >.cmp-teaser {
+      > .cmp-teaser {
         display: flex;
         align-items: flex-start;
         gap: 14px;
@@ -652,7 +641,7 @@
     }
 
     .accidental-details-container {
-      background: var(--Brand-orange-Orange-500, #DE6000);
+      background: var(--Brand-orange-Orange-500, #de6000);
       padding: 32px 0px;
       max-width: 674px;
 
@@ -663,11 +652,11 @@
       }
 
       .details-links {
-        border-bottom: 1px solid #FFEFE4;
+        border-bottom: 1px solid #ffefe4;
 
         @include mobile {
           padding-bottom: 8px;
-          border-bottom: 1px solid #FFB17E;
+          border-bottom: 1px solid #ffb17e;
         }
 
         .accidental-t {
@@ -675,7 +664,7 @@
             width: 84px;
 
             &::after {
-              content: url('/content/dam/ifliwebsite/insurance-ki-kitab/orange-down-img.svg');
+              content: url("/content/dam/ifliwebsite/insurance-ki-kitab/orange-down-img.svg");
             }
 
             @include mobile {
@@ -684,21 +673,19 @@
               width: 56px;
 
               &::after {
-                content: url('/content/dam/ifliwebsite/insurance-ki-kitab/arrow-down-icons.svg');
+                content: url("/content/dam/ifliwebsite/insurance-ki-kitab/arrow-down-icons.svg");
               }
             }
 
             .dropdown_wrap {
-
               p {
-                color: #C64A00;
+                color: #c64a00;
                 font-family: "Devanagari MT";
                 font-size: rem(18px);
                 font-weight: map-get($font-weights, bold);
 
                 @include mobile {
                   color: $primary-white;
-
                 }
               }
             }
@@ -739,7 +726,7 @@
         .share-link {
           .share-link__button {
             &::before {
-              content: url('/content/dam/ifliwebsite/insurance-ki-kitab/orange-share-img.svg');
+              content: url("/content/dam/ifliwebsite/insurance-ki-kitab/orange-share-img.svg");
             }
 
             @include mobile {
@@ -747,7 +734,7 @@
               border: none;
 
               &::before {
-                content: url('/content/dam/ifliwebsite/insurance-ki-kitab/share_link_white.svg');
+                content: url("/content/dam/ifliwebsite/insurance-ki-kitab/share_link_white.svg");
               }
             }
           }
@@ -757,7 +744,7 @@
       .accidental-tittle {
         .heading {
           .cmp-text p {
-            color: var(--Grays-White, #FFF);
+            color: var(--Grays-White, #fff);
           }
         }
       }
@@ -765,18 +752,18 @@
       .accidental-texts {
         .text {
           .cmp-text p {
-            color: var(--Grays-White, #FFF);
+            color: var(--Grays-White, #fff);
           }
         }
       }
 
       .play-controls {
-        background: var(--Brand-orange-Orange-500, #DE6000);
+        background: var(--Brand-orange-Orange-500, #de6000);
       }
     }
 
     .details-links {
-      border-bottom: 1px solid #FFEFE4;
+      border-bottom: 1px solid #ffefe4;
     }
 
     .accidental-picture {
@@ -834,16 +821,16 @@
     }
 
     .cmp-breadcrumb__item-link span {
-      color: var(--Brand-orange-Orange-900, #6C1F00);
+      color: white;
 
       &::after {
-        content: url('/content/dam/ifliwebsite/icons/arrow-orange.svg');
+        content: url("/content/dam/ifliwebsite/icons/white-arrow-bd.svg");
         // color: var(--Brand-orange-Orange-900, #6C1F00);
       }
     }
 
     .cmp-breadcrumb__item--active span {
-      color: var(--Grays-White, #FFF);
+      color: var(--Grays-White, #fff);
     }
   }
 }
@@ -851,25 +838,25 @@
 .related-blogs-orange-page {
   // background: var(--Brand-orange-Orange-500, #DE6000);
 
-  >.cmp-container {
+  > .cmp-container {
     .frequently-searched-main {
       .teaser {
         margin-bottom: 24px;
 
         .cmp-teaser__content {
           .cmp-teaser__pretitle {
-            color: var(--Grays-White, #FFF);
+            color: var(--Grays-White, #fff);
             // font-weight: map-get($font-weights, regular);
           }
         }
       }
 
       .orangebg-fs-main {
-        >.cmp-container {
+        > .cmp-container {
           .orangebg-fs-links {
             a {
-              color: var(--Brand-orange-Orange-600, #C64A00);
-              background: var(--Brand-orange-Orange-50, #FFEFE4);
+              color: var(--Brand-orange-Orange-600, #c64a00);
+              background: var(--Brand-orange-Orange-50, #ffefe4);
               border: none;
               // font-weight: map-get($font-weights, regular);
             }
@@ -878,20 +865,20 @@
       }
 
       .orangebg-view-all {
-        >.cmp-button {
+        > .cmp-button {
           .cmp-button__text {
-            color: var(--Brand-orange-Orange-50, #FFEFE4);
+            color: var(--Brand-orange-Orange-50, #ffefe4);
 
             &::after {
-              background: url('/content/dam/ifliwebsite/icons/orange-arrow.svg');
+              background: url("/content/dam/ifliwebsite/icons/orange-arrow.svg");
             }
           }
 
           .cmp-button-less {
-            color: var(--Brand-orange-Orange-50, #FFEFE4);
+            color: var(--Brand-orange-Orange-50, #ffefe4);
 
             &::after {
-              background: url('/content/dam/ifliwebsite/icons/orange-arrow.svg');
+              background: url("/content/dam/ifliwebsite/icons/orange-arrow.svg");
               transform: rotate(180deg);
             }
           }
