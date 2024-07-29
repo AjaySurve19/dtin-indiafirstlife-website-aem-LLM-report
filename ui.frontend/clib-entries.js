@@ -167,8 +167,13 @@ const trackapplication = {
 }
 
 const campaign = {
+  investPlan: SOURCE_ROOT + '/clientlibs/campaign/campaignHero/investPlan/main.ts',
+  campaignForm: SOURCE_ROOT + '/clientlibs/campaign/campaignHero/campaignForm/main.ts',
   campaigndisclaimer: SOURCE_ROOT + '/clientlibs/campaign/campaign-disclaimer/main.ts',
   campaignfooter: SOURCE_ROOT + '/clientlibs/campaign/campaign-footer/main.ts',
+  campaignplantable: SOURCE_ROOT + '/clientlibs/campaign/campaign-plan-table/main.ts',
+  campaignplan: SOURCE_ROOT + '/clientlibs/campaign/campaign-plan/main.ts',
+  campaignHeader: SOURCE_ROOT + '/clientlibs/navigationifl/campaignHeader/main.ts',
 }
 
 const languages = {

@@ -6,7 +6,7 @@ var selectedBannerCard;
 export function bannerCardAnalytics(event) {
     var ctaTitle = document.querySelector('.banner .banner__left .banner__left-text').textContent.trim().replace(/\n/g, ' ');
     selectedBannerCard = event.currentTarget.textContent.trim();
-    ctaInteraction(selectedBannerCard,ctaTitle,'home page banner left','');
+    ctaInteraction(selectedBannerCard,ctaTitle,'home page banner left','','');
 }
 
 //plan Continue Analytics Start
@@ -51,7 +51,7 @@ export function planCreatedAnalytics(e, leadId, suggestedProduct){
     var stageName = popupElems.filter(function (ele) {
         return getComputedStyle(ele).getPropertyValue('display') == 'block';
     });
-    stageName = stageName[0].querySelector(".child-plan-content .child-plan-heading").innerText.trim();
+    stageName = stageName[0].querySelector(".child-plan-content").innerText.trim();
     var mobileNo=e.target.closest(".chid-plan-section").querySelector(".popup7 [data-key='MobileNo']").value;
     var emailId=e.target.closest(".chid-plan-section").querySelector(".popup7 [data-key='emailaddressValidation']").value;
     var gender = e.target.closest(".chid-plan-section").querySelector(".popup3 .step1-gender .gender-tab.active").innerText.trim();
@@ -59,9 +59,9 @@ export function planCreatedAnalytics(e, leadId, suggestedProduct){
     if (e.target.closest(".chid-plan-section").querySelector(".popup7 .tab-section .tab-content .chosenBtn.active")) {
         optformarketlinkedPlan = e.target.closest(".chid-plan-section").querySelector(".popup7 .tab-section .tab-content .chosenBtn.active").innerText.trim();
     }
-    var componentName = stageName;
+    var componentName = e.target.closest(".chid-plan-section").querySelector(".child-plan-tittle").innerText.trim();
     var productId='';
-    planstepleadCreated(planName,stageName,leadId,mobileNo,emailId,gender,optformarketlinkedPlan,suggestedProduct.split("/").pop(),componentName,productId);
+    planstepleadCreated(planName,stageName,leadId,"Homepage Goals",mobileNo,emailId,gender,optformarketlinkedPlan,suggestedProduct.split("/").pop(),componentName,productId);
 }
 
 //plan Created Analytics End

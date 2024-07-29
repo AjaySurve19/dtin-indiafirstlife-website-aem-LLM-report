@@ -57,3 +57,22 @@ try{
 }
 
 //customer Service Right CTA Analytics End
+
+//Banner Blue Box CTA Analytics Start
+
+try{
+    var bannerBlueBox = document.querySelector('.banner .banner__left  .banner-desclaimer .cmp-teaser__link');
+    if(bannerBlueBox != null)
+    {
+        bannerBlueBox.addEventListener('click', function(e){
+            var ctaText = e.currentTarget.querySelector(".cmp-teaser__description p b").innerText.trim();
+            var ctaTitle = e.currentTarget.querySelector(".cmp-teaser__description p").innerText.replace(ctaText,"").trim();
+                ctaInteraction(ctaText,ctaTitle,"homepage banner left",'','');
+        });
+    }
+   
+} catch(error){
+    console.log('Element not found', error);
+}
+
+//Banner Blue Box CTA Analytics End

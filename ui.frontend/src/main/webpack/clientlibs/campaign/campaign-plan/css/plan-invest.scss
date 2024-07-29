@@ -1,0 +1,111 @@
+@import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+@import "../../../common/common-style/css/reset";
+
+.plan-investment {
+    margin-top: 32px;
+
+    .cmp-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+
+        @include mobile {
+            margin-right: -16px;
+        }
+        .slick-track {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: stretch !important;
+            padding-bottom: 2px;
+            margin: unset;
+
+            .slick-slide {
+                height: auto !important;
+            }
+        }
+
+        .teaser {
+            border-radius: 16px;
+            background: #FFEFE4;
+            width: 31.6%;
+            padding: 32px 18px;
+            height: 100%;
+
+            @include mobile {
+                width: 100%;
+                margin-right: 16px;
+            }
+
+            .cmp-teaser {
+                display: flex;
+                flex-direction: row-reverse;
+                gap: 10px;
+                color: #221F20;
+
+                .cmp-teaser__image {
+                    img {
+                        width: 40px;
+                        height: 40px;
+                    }
+
+                }
+
+                .cmp-teaser__title {
+
+                    font-size: rem(18px);
+                    font-weight: 500;
+                    line-height: 24px;
+                    margin-bottom: 20px;
+                }
+
+                .cmp-teaser__description {
+                    p {
+                        font-size: 12px;
+                        font-weight: 400;
+                        line-height: 13.92px;
+                    }
+                }
+            }
+
+            
+
+
+
+        }
+    }
+
+    .slick-dots {
+        bottom: -32px;
+
+        li.slick-active button:before {
+            background: #F26522;
+            height: 10px;
+            width: 10px;
+            content: "";
+
+        }
+
+        li {
+            width: 10px;
+            height: 10px;
+
+            button {
+                height: 0px;
+                width: 0px;
+
+                &:before {
+                    background: #D0D0D0;
+                    border-radius: 50%;
+                    content: "";
+                    width: 8px;
+                    height: 8px;
+                }
+            }
+
+
+        }
+    }
+}
