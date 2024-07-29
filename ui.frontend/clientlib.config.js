@@ -202,10 +202,13 @@ const cliArray = [
   { name: 'telugucommon', module: 'telugu' },
 
 
+  { name: 'InvestPlan', module: 'campaign' },
+  { name: 'campaignForm', module: 'campaign' },
   { name: 'campaigndisclaimer', module: 'campaign' },
   { name: 'campaignfooter', module: 'campaign' },
   { name: 'campaignplantable', module: 'campaign' },
   { name: 'campaignplan', module: 'campaign' },
+  { name: 'campaignHeader', module: 'campaign' },
 
 
 
