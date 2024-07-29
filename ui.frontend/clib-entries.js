@@ -112,8 +112,8 @@ const commonComponents = {
   Investmentstrategies: SOURCE_ROOT + '/clientlibs/gift-campaign/Investment-strategies/main.ts',
   globalequityfund: SOURCE_ROOT + '/clientlibs/gift-campaign/global-equity-fund/main.ts',
   employeelogin: SOURCE_ROOT + '/clientlibs/employee-login/main.ts',
-  taregetinvestigationpopup: SOURCE_ROOT + '/clientlibs/customer-service/ti-popup/main.ts'
-
+  taregetinvestigationpopup: SOURCE_ROOT + '/clientlibs/customer-service/ti-popup/main.ts',
+  commoncoiHospicare: SOURCE_ROOT + '/clientlibs/customer-services/commoncoi-hospicare/main.ts',
 }
 
 const learnOverviewComponents = {
