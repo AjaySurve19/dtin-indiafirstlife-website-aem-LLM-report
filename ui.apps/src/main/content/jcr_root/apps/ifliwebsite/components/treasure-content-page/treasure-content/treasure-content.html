@@ -4,7 +4,6 @@
         <sly data-sly-list.dataListitem="${model.treasureContentList[keysetmap]}">
             <div class="box-container treasure-content-wrapper">
 
-
                 <div class="treasure-content-container">
                     <p class="treasure-date">${dataListitem.treasuredate}</p>
                     <h2 class="treasure-title">${dataListitem.treasuretitle}</h2>
@@ -62,15 +61,18 @@
                     </div>
                 </div>
 
-                <picture class="cmp-teaser__picture picture-treasure-cont">
-                    <source media="(min-width: 1024px)"
-                        srcset="/content/dam/ifliwebsite/banner/shop-life-insurance-category.jpg">
-                    <source media="(min-width: 768px) and (max-width: 1023px)">
-                    <source media="(max-width: 767px)"
-                        srcset="/content/dam/ifliwebsite/banner/shop-life-insurance-category.jpg">
-                    <img src="/content/dam/ifliwebsite/banner/shop-life-insurance-category.jpg"
-                        alt="Guaranteed Pension Plan">
-                </picture>
+                <div class=" picture-treasure-cont">
+                    <picture class="cmp-teaser__picture">
+                        <source media="(min-width: 1024px)"
+                            srcset="${dataListitem.desktopImg}">
+                        <source media="(min-width: 768px) and (max-width: 1023px)">
+                        <source media="(max-width: 767px)"
+                            srcset="${dataListitem.mobileImg}">
+                        <img src="${dataListitem.desktopImg}"
+                            alt="Guaranteed Pension Plan">
+                    </picture>
+
+                </div>
             </div>
         </sly>
     </sly>
