@@ -140,7 +140,8 @@ function getLeadCreationApi(access_token, autherizedMesg) {
             let fullName = nameInput.value.trim();
             sessionStorage.setItem("city_username", fullName);
             var leadid = resp.responseJson.Message.split(" ");
-            giftcitycampaignsubmitNow(leadid[leadid.length-1],requestData.mobileNumber,requestData.emailid,requestData.DOB,incomevalue,educationvalue,Occupationvalue,requestData.gender,'gift city campaign lead form','')
+            var leadSource = requestData.source;
+            giftcitycampaignsubmitNow(leadid[leadid.length-1], leadSource ,requestData.mobileNumber,requestData.emailid,requestData.DOB,incomevalue,educationvalue,Occupationvalue,requestData.gender,'gift city campaign lead form','')
             formreset();
         } else {
             if (resp.responseJson.error) {

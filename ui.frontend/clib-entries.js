@@ -112,8 +112,8 @@ const commonComponents = {
   Investmentstrategies: SOURCE_ROOT + '/clientlibs/gift-campaign/Investment-strategies/main.ts',
   globalequityfund: SOURCE_ROOT + '/clientlibs/gift-campaign/global-equity-fund/main.ts',
   employeelogin: SOURCE_ROOT + '/clientlibs/employee-login/main.ts',
-  taregetinvestigationpopup: SOURCE_ROOT + '/clientlibs/customer-service/ti-popup/main.ts'
-
+  taregetinvestigationpopup: SOURCE_ROOT + '/clientlibs/customer-service/ti-popup/main.ts',
+  commoncoiHospicare: SOURCE_ROOT + '/clientlibs/customer-services/commoncoi-hospicare/main.ts',
 }
 
 const learnOverviewComponents = {
@@ -167,10 +167,13 @@ const trackapplication = {
 }
 
 const campaign = {
+  investPlan: SOURCE_ROOT + '/clientlibs/campaign/campaignHero/investPlan/main.ts',
+  campaignForm: SOURCE_ROOT + '/clientlibs/campaign/campaignHero/campaignForm/main.ts',
   campaigndisclaimer: SOURCE_ROOT + '/clientlibs/campaign/campaign-disclaimer/main.ts',
   campaignfooter: SOURCE_ROOT + '/clientlibs/campaign/campaign-footer/main.ts',
   campaignplantable: SOURCE_ROOT + '/clientlibs/campaign/campaign-plan-table/main.ts',
   campaignplan: SOURCE_ROOT + '/clientlibs/campaign/campaign-plan/main.ts',
+  campaignHeader: SOURCE_ROOT + '/clientlibs/navigationifl/campaignHeader/main.ts',
 }
 
 const languages = {
