@@ -98,15 +98,27 @@ export function uploadomnidocs(access_token, element) {
                     // console.log('base64file', base64file);
 
                     let appno = inputElement.getAttribute("data-appno");
+                    // let omniJson = {
+                    //     "esbOmniReq": {
+                    //         "templateName": "Claims",
+                    //         "fieldName": "Application_number,FPC_Code",
+                    //         "fieldValue": appno + ",STH01",
+                    //         "documentList": "D:/OmniDocs/generic_omni/" + file.name,
+                    //         "docList": inputElement.getAttribute("data-filetype")
+                    //     },
+                    //     "doc": base64file
+                    // };
+
                     let omniJson = {
-                        "esbOmniReq": {
-                            "templateName": "Claims",
-                            "fieldName": "Application_number,FPC_Code",
-                            "fieldValue": appno + ",STH01",
-                            "documentList": "D:/OmniDocs/generic_omni/" + file.name,
-                            "docList": inputElement.getAttribute("data-filetype")
+                        esbOmniReq: {
+                            templateName: "Claims_CMS",
+                            fieldName: "Document_Purpose,Policy_Number,Document_Category,Policy_Type,ID_Type,ID_Value",
+                            fieldValue: fieldvalue,
+                            fieldValue:"AttachDocument,G0001580,Customer_Requirement,PMJJBY,Member ID,WEF67",
+                            documentList: `D:/OmniDocs/generic_omni/${file.name}`,
+                            docList: inputElement.getAttribute("data-filetype") || "Others",
                         },
-                        "doc": base64file
+                        doc: base64file,
                     };
 
                     let encryptReqjson = aes.encrypt(secretKey,JSON.stringify(omniJson));
