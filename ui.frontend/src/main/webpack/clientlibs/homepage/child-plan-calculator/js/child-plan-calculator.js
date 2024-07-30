@@ -334,6 +334,7 @@ chidPlanSections.forEach((section) => {
                 currentPopupIndex++;
                 showPopup(currentPopupIndex);
             }
+            planContinueAnalytics(e);
         }
         else {
 
@@ -671,7 +672,7 @@ chidPlanSections.forEach((section) => {
                         }
                     })
                 }
-                planContinueAnalytics(e);
+                // planContinueAnalytics(e);
                 nextPopup(e);
                 $('span.name').text(cookieObj.childsName ? cookieObj.childsName : cookieObj.yourName);
                 document.querySelectorAll(".namelabel").forEach((popup) => {
