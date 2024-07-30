@@ -61,7 +61,7 @@ export function planCreatedAnalytics(e, leadId, suggestedProduct){
     }
     var componentName = e.target.closest(".chid-plan-section").querySelector(".child-plan-tittle").innerText.trim();
     var productId='';
-    planstepleadCreated(planName,stageName,leadId,mobileNo,emailId,gender,optformarketlinkedPlan,suggestedProduct.split("/").pop(),componentName,productId);
+    planstepleadCreated(planName,stageName,leadId,"Homepage Goals",mobileNo,emailId,gender,optformarketlinkedPlan,suggestedProduct.split("/").pop(),componentName,productId);
 }
 
 //plan Created Analytics End

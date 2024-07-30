@@ -119,10 +119,11 @@ export function rendercardsHTML(card) {
     let publishDate = card.date ? toChangeDateFormate(card.date) : "";
     let investorImage = card.investorImage || card.default || '';
     let investorName = card.name || '';
-    let cardUrl = card.url || '';
+    let cardUrl = card.url + '.coredownload.inline.pdf' || '';
     let cardHeading = card.heading || '';
+    const openPdfNewTab = document.querySelector('.openPdfNewTab').value === 'true' ? ' target="_blank"' : '';
 
-    cardsinnerHTML = '<a href="' + (cardUrl || '#') + '" class="pdfCard_redirect '+(cardHeading ? '' : 'dsp-none')+'">' +
+    cardsinnerHTML = '<a href="' + (cardUrl || '#') + '" class="pdfCard_redirect '+(cardHeading ? '' : 'dsp-none')+'" '+ (openPdfNewTab) + '>' +
         '       <div class="pdfCards">' +
         '           <div class="pdfCard_title ' + (cardHeading ? '' : 'dsp-none') + '">' +
         '               <span>' + cardHeading + '</span>' +
