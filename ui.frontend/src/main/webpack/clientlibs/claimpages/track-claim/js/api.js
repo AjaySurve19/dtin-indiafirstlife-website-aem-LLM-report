@@ -98,15 +98,18 @@ export function uploadomnidocs(access_token, element) {
                     // console.log('base64file', base64file);
 
                     let appno = inputElement.getAttribute("data-appno");
+                    let policyNumber = $('.track-claim-card__top-info').attr('data-policynumber')
+                    let claimType = $('.type-of-claim .type-of-claimNumber').text();
+                    let memberID = $('.track-claim-card__top-info').attr('data-memberId');
                     let omniJson = {
-                        "esbOmniReq": {
-                            "templateName": "Claims",
-                            "fieldName": "Application_number,FPC_Code",
-                            "fieldValue": appno + ",STH01",
-                            "documentList": "D:/OmniDocs/generic_omni/" + file.name,
-                            "docList": inputElement.getAttribute("data-filetype")
+                        esbOmniReq: {
+                            templateName: "Claims_CMS",
+                            fieldName: "Document_Purpose,Policy_Number,Document_Category,Policy_Type,ID_Type,ID_Value",
+                            fieldValue:"AttachDocument,"+policyNumber+",Customer_Requirement,"+claimType+",Member ID,"+memberID,
+                            documentList: `D:/OmniDocs/generic_omni/${file.name}`,
+                            docList: inputElement.getAttribute("data-filetype") || "Others",
                         },
-                        "doc": base64file
+                        doc: base64file,
                     };
 
                     let encryptReqjson = aes.encrypt(secretKey,JSON.stringify(omniJson));
@@ -124,24 +127,7 @@ export function uploadomnidocs(access_token, element) {
                         inputfieldsubmitted = true;
                         // console.log(resp);
                         responseObj = resp;
-                        if (inputfieldsubmitted == true) {
-                            element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector(".submit-button__button").innerHTML = "Submitted"
-                            // console.log(responseObj);
-                            if (element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector('.success-msg')) {
-                                element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector('.success-msg').remove();
-                            }
-                            let decryptedMsg = JSON.parse(aes.decrypt(secretKey,responseObj.responseJson.response));
-                            let successDiv = document.createElement('div');
-                            successDiv.className = 'success-msg'; // Add a class name if needed
-                            if (decryptedMsg.Doc_Status.includes('success')) {
-                                successDiv.textContent = decryptedMsg.Omni_Response; // Set the text content to the decrypted message
-                            } else {
-                                successDiv.textContent = decryptedMsg.Doc_Status; // Set the text content to the decrypted message
-                            }
-                            if (responseObj.responseJson.header.statusCode == 200 && responseObj.responseJson.header.responseMessage.toLowerCase() == "success") {
-                                element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.appendChild(successDiv);
-                            }
-                        }
+                        submitFn(responseObj, inputfieldsubmitted);
                     }).catch(function (error) {
                         console.error('Error uploading file:', error);
                     });
@@ -155,19 +141,33 @@ export function uploadomnidocs(access_token, element) {
             }
         }
     });
+}
+
+function submitFn(responseObj, inputfieldsubmitted) {
     if (inputfieldsubmitted == true) {
         element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector(".submit-button__button").innerHTML = "Submitted"
         // console.log(responseObj);
         if (element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector('.success-msg')) {
             element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector('.success-msg').remove();
         }
-        let decryptedMsg = JSON.parse(aes.decrypt(secretKey,responseObj.responseJson.response));
+        let decryptedMsg = JSON.parse(aes.decrypt(secretKey, responseObj.responseJson.response));
         let successDiv = document.createElement('div');
         successDiv.className = 'success-msg'; // Add a class name if needed
-        successDiv.textContent = decryptedMsg.Omni_Response; // Set the text content to the decrypted message
+        if (decryptedMsg.Omni_Response.hasOwnProperty('Doc_Status')) {
+            if (decryptedMsg.Omni_Response.Doc_Status.hasOwnProperty('nil')) {
+                if (decryptedMsg.Omni_Response.Doc_Status.nil.includes('true')) {
+                    successDiv.textContent = "Document Successfully Submitted"; // Set the text content to the decrypted message
+                } else {
+                    successDiv.textContent = "document Not sent"; // Set the text content to the decrypted message
+                }
+            } else {
+                console.log('Nil not exist');
+            }
+        } else {
+            console.log('Failed');
+        }
         if (responseObj.responseJson.header.statusCode == 200 && responseObj.responseJson.header.responseMessage.toLowerCase() == "success") {
             element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.appendChild(successDiv);
         }
     }
-
 }
