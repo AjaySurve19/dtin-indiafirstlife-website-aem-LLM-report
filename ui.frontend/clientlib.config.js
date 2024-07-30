@@ -209,6 +209,7 @@ const cliArray = [
   { name: 'campaignplantable', module: 'campaign' },
   { name: 'campaignplan', module: 'campaign' },
   { name: 'campaignHeader', module: 'campaign' },
+  { name: 'commoncoiHospicare', module: 'customer-services' },
 
 
 
