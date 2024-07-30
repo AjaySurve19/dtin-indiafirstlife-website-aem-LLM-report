@@ -44,7 +44,7 @@
             "genericCommunication": ocdObj['tyk_ndp_apiDomain'] + "/website_data/genericCommunication",
             "grp_pdf": ocdObj['tyk_ndp_apiDomain'] + "/website_data/uploadGrpSurrenderForm",
             "nongrp_pdf": ocdObj['tyk_ndp_apiDomain'] + "/website_data/uploadSurrenderForm",
-            "omiuploadDoc": ocdObj['tyk_ndp_apiDomain'] + "/buyonlineoauth/service/upload-omnidoc"
+            "omiuploadDoc": ocdObj['tyk_ndp_apiDomain'] + "/buyonlineoauth/service/bpm-upload-omnidoc"
 
         }
         return {
