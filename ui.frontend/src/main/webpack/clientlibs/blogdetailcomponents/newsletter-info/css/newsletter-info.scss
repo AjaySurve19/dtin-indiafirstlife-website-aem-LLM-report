@@ -1,529 +1,527 @@
-@import "./../../../common/common-style/css/responsive";
-@import "./../../../common/common-style/css/fonts";
-@import "./../../../common/common-style/css/color";
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
 
 .blogcontainer {
-  .cmp-container {
-    > .aem-Grid {
-      display: flex;
-
-      @include mobile {
-        flex-direction: column;
-        flex-direction: column-reverse;
-      }
-
-      .newsletter-left-section {
-        max-width: 411px;
-        width: 100%;
-
-        @include mobile {
-          max-width: unset;
-          width: 100%;
-        }
-
-        .cmp-container {
-          position: sticky;
-          top: 108px;
-
-          .newsletter-head {
-            width: 100%;
-            max-height: 164px;
-            height: 100%;
-            padding: 24px;
-            border-radius: 16px;
-            background: #ffefe4;
+    .cmp-container {
+        >.aem-Grid {
+            display: flex;
 
             @include mobile {
-              margin-top: 24px;
-              max-height: unset;
-              height: auto;
-            }
-
-            .newsinfo-title {
-              color: $Aubergine;
-              text-align: center;
-              font-family: $gotham-pro;
-              font-size: rem(18px);
-              font-weight: map-get($font-weights, medium);
-              line-height: 24px;
-              margin-bottom: 24px;
-
-              @include mobile {
-                font-size: 16px;
-                line-height: 22px;
-              }
-            }
-
-            .input-btn-wrapper {
-              display: flex;
-              gap: 8px;
-              align-items: center;
-
-              @include mobile {
                 flex-direction: column;
-                gap: 8px;
-              }
+                flex-direction: column-reverse;
+            }
 
-              .input-wrapper {
-                max-width: 237px;
+            .newsletter-left-section {
+                max-width: 411px;
                 width: 100%;
-                position: relative;
 
                 @include mobile {
-                  max-width: unset;
-                  width: 100%;
-                }
-
-                .emailid-input {
-                  padding: 14px 12px;
-                  border-radius: 8px;
-                  border: 1px solid var(--Grays-Gray-100, #dedcdd);
-                  width: 100%;
-                  color: var(--Grays-Gray-500, #221f20);
-                  font-family: $gotham-pro;
-                  font-size: rem(14px);
-                  font-weight: map-get($font-weights, medium);
-                  line-height: 16.24px;
-                  letter-spacing: -0.2px;
-
-                  @include mobile {
+                    max-width: unset;
                     width: 100%;
-                  }
-
-                  &::placeholder {
-                    color: var(--Grays-Gray-500, #898587);
-                    font-family: $gotham-pro;
-                    font-size: rem(14px);
-                    font-weight: map-get($font-weights, medium);
-                    line-height: 16.24px;
-                    letter-spacing: -0.2px;
-                  }
                 }
 
-                .right-icon-place {
-                  display: none;
-                  position: absolute;
-                  top: 11px;
-                  right: 10px;
-                }
+                .cmp-container {
+                    position: sticky;
+                    top: 108px;
 
-                span {
-                  position: absolute;
-                }
-              }
+                    .newsletter-head {
 
-              .subscribe-btn {
-                max-width: 118px;
-                width: 100%;
-                height: 40px;
-                border-radius: 100px;
-                background: #19417a;
-                padding: 0px 24px;
-                border: none;
-                color: #fff;
-                font-family: $gotham-pro;
-                font-size: rem(14px);
-                font-weight: map-get($font-weights, medium);
-                line-height: 16.24px;
+                        width: 100%;
+                        max-height: 164px;
+                        height: 100%;
+                        padding: 24px;
+                        border-radius: 16px;
+                        background: #FFEFE4;
 
-                @include mobile {
-                  max-width: unset;
-                  width: 100%;
-                }
-              }
-            }
-
-            .validatespan {
-              color: green;
-            }
-          }
-        }
-      }
-
-      .newsletter-right-section {
-        margin-left: 23px;
-        max-width: 864px;
-        width: 100%;
-
-        @include mobile {
-          max-width: unset;
-          width: 100%;
-          margin-left: 0px;
-        }
-
-        .cmp-container {
-          .text {
-            .cmp-text {
-              h2 {
-                color: var(--Grays-Black, #221f20);
-                font-family: $gotham-pro;
-                font-size: rem(32px);
-                font-weight: map-get($font-weights, medium);
-                line-height: 34.56px;
-                margin-bottom: 32px;
-
-                @include mobile {
-                  font-size: rem(24px);
-                  line-height: 25.92px;
-                }
-              }
-
-              p {
-                color: var(--Brand-Dark-Blue-True-Dark-Blue, #221f20);
-                font-family: "Gotham Pro";
-                font-weight: map-get($font-weights, regular);
-                line-height: 25.6px;
-                font-size: rem(16px);
-                margin-bottom: 25px;
-
-                @include mobile {
-                  font-size: rem(14px);
-                  line-height: 22.4px;
-                }
-
-                a {
-                  color: #19417a;
-                  text-decoration-line: underline;
-                  cursor: pointer;
-                  word-wrap: break-word; //for wrapping the link on the next line
-
-                  @include mobile {
-                    font-size: rem(14px);
-                    line-height: 22.4px;
-                  }
-                }
-
-                b {
-                  color: #221f20;
-                  font-family: $gotham-pro;
-                  font-size: rem(28px);
-                  font-weight: map-get($font-weights, medium);
-                  line-height: 30.24px;
-                  margin-bottom: 25px;
-
-                  display: block;
-
-                  @include mobile {
-                    font-size: rem(20px);
-                    line-height: 21.6px;
-                  }
-                }
-              }
-
-              ul {
-                padding-left: 24px;
-
-                li {
-                  color: #221f20;
-                  font-family: "Gotham Pro";
-                  font-weight: map-get($font-weights, regular);
-                  line-height: 25.6px;
-                  font-size: rem(16px);
-                  list-style-type: disc;
-
-                  @include mobile {
-                    font-size: rem(14px);
-                    line-height: 22.4px;
-                  }
-
-                  &::marker {
-                    margin-left: 10px;
-                  }
-                }
-              }
-
-              h3 {
-                color: #221f20;
-                font-family: $gotham-pro;
-                font-size: rem(18px);
-                font-weight: map-get($font-weights, medium);
-                line-height: 24px;
-
-                @include mobile {
-                  font-size: 16px;
-                  line-height: 22px;
-                }
-              }
-            }
-
-            .tax-rate-table {
-              //   border-radius: 24px;
-              //   border: 2px solid #19417a;
-              //   overflow: hidden;
-              //   margin-bottom: 25px;
-              //   @include mobile {
-              //     min-width: 600px;
-              //     overflow: unset;
-              //     overflow-x: auto;
-              //   }
-              table {
-                width: 100%;
-                border-collapse: separate;
-                border-spacing: 0;
-                display: block;
-                overflow-x: auto;
-                padding-bottom: 10px;
-
-                // @include mobile {
-                //   display: block;
-                //   overflow-x: auto;
-                // }
-
-                tbody {
-                  tr:first-child {
-                    background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
-
-                    th {
-                      color: var(--Grays-White, #fff);
-                      font-family: $gotham-pro;
-                      font-size: rem(18px);
-                      font-weight: map-get($font-weights, medium);
-                      line-height: 24px;
-                      background: var(
-                        --Brand-Dark-Blue-True-Dark-Blue,
-                        #19417a
-                      );
-                      padding: 24px 16px;
-                      white-space: nowrap;
-
-                      @include mobile {
-                        font-size: rem(16px);
-                      }
-                    }
-                  }
-
-                  tr {
-                    // background: var(--Grays-White, #fff);
-
-                    th {
-                      border: 1px solid;
-
-                      &:first-child {
-                        border-top-left-radius: 23px;
-                      }
-
-                      &:last-child {
-                        border-top-right-radius: 23px;
-                      }
-                    }
-
-                    td {
-                      border: 1px solid;
-                      padding: 24px 16px;
-                      color: var(--Grays-Black, #221f20);
-                      text-align: center;
-                      font-family: $gotham-pro;
-                      font-size: rem(16px);
-                      font-weight: map-get($font-weights, regular);
-                      line-height: 24px;
-                      vertical-align: middle;
-                      border-bottom: 2px solid #19417a;
-                      white-space: nowrap;
-                      &:first-child {
-                        border-left: 2px solid #19417a;
-                        border-bottom-left-radius: 23px;
-                      }
-                      &:last-child {
-                        border-right: 2px solid #19417a;
-                        border-bottom-right-radius: 23px;
-                      }
-
-                      @include mobile {
-                        font-size: rem(14px);
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-
-          .custom-blog-bannerbg {
-            .cmp-image {
-              .cmp-image__picture {
-                img {
-                  max-width: 846px;
-                  width: 100%;
-                  margin: 32px 0px 40px 0px;
-
-                  @include mobile {
-                  }
-                }
-              }
-            }
-          }
-
-          .rightbold-text {
-            .cmp-text {
-              p {
-                padding-left: 40px;
-                border-left: 4px solid #221f20;
-                color: var(--Grays-Black, #221f20);
-                font-family: $gotham-pro;
-                font-size: rem(20px);
-                font-weight: map-get($font-weights, medium);
-                line-height: 41.2px;
-
-                @include mobile {
-                  font-size: rem(16px);
-                  line-height: 25.6px;
-                  padding-left: 24px;
-                }
-              }
-            }
-          }
-
-          .typesoftax-section {
-            .cmp-container {
-              > .aem-Grid {
-                .tax-section {
-                  .cmp-container {
-                    display: flex;
-                    gap: 24px;
-                    padding: 40px 24px;
-
-                    @include mobile {
-                      flex-direction: column;
-                    }
-
-                    .left-content {
-                      max-width: 387px;
-                      width: 100%;
-
-                      .cmp-text {
-                        h2 {
-                          margin: 0px;
-                          margin-bottom: 24px;
-                          color: var(--Grays-Black, #221f20);
-                          font-family: $gotham-pro;
-                          font-size: rem(32px);
-                          font-weight: map-get($font-weights, medium);
-                          line-height: 34.56px;
-
-                          @include mobile {
-                            font-size: rem(24);
-                            line-height: 25.92px;
-                          }
-                        }
-
-                        p {
-                          margin: 0px;
-                        }
-                      }
-                    }
-
-                    .right-content {
-                      max-width: 387px;
-                      width: 100%;
-
-                      .cmp-text {
-                        .directtax-text {
-                          margin: 21px 0px;
-                          color: var(--Grays-Black, #221f20);
-                          font-family: $gotham-pro;
-                          font-size: rem(20px);
-                          font-weight: map-get($font-weights, medium);
-                          line-height: 23.2px;
-                          letter-spacing: -0.2px;
-
-                          @include mobile {
-                            font-size: rem(14px);
-                            line-height: 16.14px;
-                          }
-                        }
-
-                        .tax-para {
-                          margin: 0px;
-                          padding-bottom: 24px;
-
-                          &:last-child {
-                            padding: 0px;
-                          }
-                        }
-
-                        .indirecttax-text {
-                          margin-top: 45px;
-                          margin-bottom: 21px;
-                          color: var(--Grays-Black, #221f20);
-                          font-family: $gotham-pro;
-                          font-size: rem(20px);
-                          font-weight: map-get($font-weights, medium);
-                          line-height: 23.2px;
-                          letter-spacing: -0.2px;
-
-                          @include mobile {
-                            font-size: rem(14px);
-                            line-height: 16.14px;
+                        @include mobile {
                             margin-top: 24px;
+                            max-height: unset;
+                            height: auto;
+                        }
+
+                        .newsinfo-title {
+
+                            color: $Aubergine;
+                            text-align: center;
+                            font-family: $gotham-pro;
+                            font-size: rem(18px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 24px;
                             margin-bottom: 24px;
-                          }
+
+                            @include mobile {
+                                font-size: 16px;
+                                line-height: 22px;
+                            }
                         }
 
-                        .horizontal-line {
-                          border-bottom: 1px solid
-                            var(--Grays-Gray-100, #dedcdd);
+                        .input-btn-wrapper {
+                            display: flex;
+                            gap: 8px;
+                            align-items: center;
 
-                          height: 1px;
+                            @include mobile {
+                                flex-direction: column;
+                                gap: 8px;
+
+                            }
+
+                            .input-wrapper {
+                                max-width: 237px;
+                                width: 100%;
+                                position: relative;
+
+                                @include mobile {
+                                    max-width: unset;
+                                    width: 100%;
+                                }
+
+                                .emailid-input {
+                                    padding: 14px 12px;
+                                    border-radius: 8px;
+                                    border: 1px solid var(--Grays-Gray-100, #DEDCDD);
+                                    width: 100%;
+                                    color: var(--Grays-Gray-500, #221F20);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(14px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 16.24px;
+                                    letter-spacing: -0.2px;
+
+                                    @include mobile {
+
+                                        width: 100%;
+                                    }
+
+                                    &::placeholder {
+                                        color: var(--Grays-Gray-500, #898587);
+                                        font-family: $gotham-pro;
+                                        font-size: rem(14px);
+                                        font-weight: map-get($font-weights, medium);
+                                        line-height: 16.24px;
+                                        letter-spacing: -0.2px;
+                                    }
+
+
+                                }
+
+                                .right-icon-place {
+                                    display: none;
+                                    position: absolute;
+                                    top: 11px;
+                                    right: 10px;
+
+                                }
+
+                                span {
+                                    position: absolute;
+                                }
+                            }
+
+
+
+                            .subscribe-btn {
+                                max-width: 118px;
+                                width: 100%;
+                                height: 40px;
+                                border-radius: 100px;
+                                background: #19417A;
+                                padding: 0px 24px;
+                                border: none;
+                                color: #FFF;
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 16.24px;
+
+                                @include mobile {
+                                    max-width: unset;
+                                    width: 100%;
+                                }
+
+                            }
                         }
-                      }
+
+                        .validatespan {
+                            color: green;
+                        }
                     }
-                  }
                 }
-              }
+
+
+
             }
-          }
+
+            .newsletter-right-section {
+                margin-left: 23px;
+                max-width: 864px;
+                width: 100%;
+
+                @include mobile {
+                    max-width: unset;
+                    width: 100%;
+                    margin-left: 0px;
+                }
+
+                .cmp-container {
+                    .text {
+                        .cmp-text {
+                            h2 {
+                                color: var(--Grays-Black, #221F20);
+                                font-family: $gotham-pro;
+                                font-size: rem(32px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 34.56px;
+                                margin-bottom: 32px;
+
+                                @include mobile {
+                                    font-size: rem(24px);
+                                    line-height: 25.92px;
+                                }
+
+
+                            }
+
+                            p {
+                                color: var(--Brand-Dark-Blue-True-Dark-Blue, #221F20);
+                                font-family: "Gotham Pro";
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 25.6px;
+                                font-size: rem(16px);
+                                margin-bottom: 25px;
+
+                                @include mobile {
+                                    font-size: rem(14px);
+                                    line-height: 22.4px;
+                                }
+
+
+                                a {
+                                    color: #19417A;
+                                    text-decoration-line: underline;
+                                    cursor: pointer;
+                                    word-wrap: break-word; //for wrapping the link on the next line
+
+                                    @include mobile {
+                                        font-size: rem(14px);
+                                        line-height: 22.4px;
+                                    }
+
+                                }
+
+                                b {
+                                    color: #221F20;
+                                    font-family: $gotham-pro;
+                                    font-size: rem(28px);
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 30.24px;
+                                    margin-bottom: 25px;
+
+                                    display: block;
+
+                                    @include mobile {
+                                        font-size: rem(20px);
+                                        line-height: 21.6px;
+                                    }
+                                }
+
+
+
+                            }
+
+
+
+
+                            ul {
+                                padding-left: 24px;
+
+                                li {
+
+                                    color: #221F20;
+                                    font-family: "Gotham Pro";
+                                    font-weight: map-get($font-weights, regular);
+                                    line-height: 25.6px;
+                                    font-size: rem(16px);
+                                    list-style-type: disc;
+
+                                    @include mobile {
+                                        font-size: rem(14px);
+                                        line-height: 22.4px;
+                                    }
+
+                                    &::marker {
+                                        margin-left: 10px;
+                                    }
+                                }
+                            }
+
+                            h3 {
+                                color: #221F20;
+                                font-family: $gotham-pro;
+                                font-size: rem(18px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 24px;
+
+                                @include mobile {
+                                    font-size: 16px;
+                                    line-height: 22px;
+                                }
+                            }
+
+                        }
+
+                        .tax-rate-table {
+                            border-radius: 24px;
+                            border: 2px solid #19417A;
+                            overflow: hidden;
+                            margin-bottom: 25px;
+                            @include mobile{
+                                min-width: 600px;
+                                overflow: unset;
+                                overflow-x: auto;
+                            }
+                            table {
+                                tbody {
+
+                                    tr {
+
+                                       
+
+                                        border-radius: 24px;
+                                        border-bottom: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #1C2945);
+                                        &:first-child {
+                                            background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+                                            border-radius: 24px;
+                                            border: none;
+                                            p{
+                                                color: #fff;
+                                                text-align: center;
+                                            }
+                                            td{
+                                              
+                                            }
+                                        }
+
+                                        td{
+                                            margin-left: 4px;
+                                            margin-right: 4px;
+                                            vertical-align: middle;
+                                            padding: 24px 16px;  
+                                            border: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #1C2945);
+                                            @include mobile{
+                                             
+                                            }
+                                            p{
+                                                margin: 0px;
+                                                &:first-child{
+                                                    
+                                                }
+                                            }
+
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    .custom-blog-bannerbg {
+                        .cmp-image {
+                            .cmp-image__picture {
+                                img {
+                                    max-width: 846px;
+                                    width: 100%;
+                                    margin: 32px 0px 40px 0px;
+
+                                    @include mobile {}
+                                }
+                            }
+                        }
+                    }
+
+                    .rightbold-text {
+                        .cmp-text {
+                            p {
+                                padding-left: 40px;
+                                border-left: 4px solid #221F20;
+                                color: var(--Grays-Black, #221F20);
+                                font-family: $gotham-pro;
+                                font-size: rem(20px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 41.2px;
+
+                                @include mobile {
+                                    font-size: rem(16px);
+                                    line-height: 25.6px;
+                                    padding-left: 24px;
+                                }
+                            }
+                        }
+                    }
+
+                    .typesoftax-section {
+                        .cmp-container {
+
+                            >.aem-Grid {
+                                .tax-section {
+                                    .cmp-container {
+                                        display: flex;
+                                        gap: 24px;
+                                        padding: 40px 24px;
+
+                                        @include mobile {
+                                            flex-direction: column;
+                                        }
+
+                                        .left-content {
+                                            max-width: 387px;
+                                            width: 100%;
+
+                                            .cmp-text {
+                                                h2 {
+                                                    margin: 0px;
+                                                    margin-bottom: 24px;
+                                                    color: var(--Grays-Black, #221F20);
+                                                    font-family: $gotham-pro;
+                                                    font-size: rem(32px);
+                                                    font-weight: map-get($font-weights, medium);
+                                                    line-height: 34.56px;
+
+                                                    @include mobile {
+                                                        font-size: rem(24);
+                                                        line-height: 25.92px;
+                                                    }
+                                                }
+
+                                                p {
+                                                    margin: 0px;
+                                                }
+                                            }
+
+
+                                        }
+
+                                        .right-content {
+                                            max-width: 387px;
+                                            width: 100%;
+
+                                            .cmp-text {
+
+                                                .directtax-text {
+                                                    margin: 21px 0px;
+                                                    color: var(--Grays-Black, #221F20);
+                                                    font-family: $gotham-pro;
+                                                    font-size: rem(20px);
+                                                    font-weight: map-get($font-weights, medium);
+                                                    line-height: 23.2px;
+                                                    letter-spacing: -0.2px;
+
+                                                    @include mobile {
+                                                        font-size: rem(14px);
+                                                        line-height: 16.14px;
+
+                                                    }
+                                                }
+
+                                                .tax-para {
+                                                    margin: 0px;
+                                                    padding-bottom: 24px;
+
+                                                    &:last-child {
+                                                        padding: 0px;
+                                                    }
+
+                                                }
+
+                                                .indirecttax-text {
+                                                    margin-top: 45px;
+                                                    margin-bottom: 21px;
+                                                    color: var(--Grays-Black, #221F20);
+                                                    font-family: $gotham-pro;
+                                                    font-size: rem(20px);
+                                                    font-weight: map-get($font-weights, medium);
+                                                    line-height: 23.2px;
+                                                    letter-spacing: -0.2px;
+
+                                                    @include mobile {
+                                                        font-size: rem(14px);
+                                                        line-height: 16.14px;
+                                                        margin-top: 24px;
+                                                        margin-bottom: 24px;
+
+                                                    }
+
+
+                                                }
+
+                                                .horizontal-line {
+                                                    border-bottom: 1px solid var(--Grays-Gray-100, #DEDCDD);
+
+                                                    height: 1px;
+                                                }
+                                            }
+
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                    }
+                }
+            }
         }
-      }
     }
-  }
 }
 
 // Banner Image Shape
 .banner_image_shape {
-  overflow: hidden;
-  .cmp-image__picture {
-    position: relative;
+    overflow: hidden;
+    .cmp-image__picture {
+        position: relative;
 
-    @include mobile {
-      height: 217px;
+        @include mobile {
+            height: 217px;
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: -31px;
+            left: 92px;
+            z-index: 9;
+            width: 86px;
+            height: 557px;
+            background: #fff0;
+            transform: rotate(27deg);
+            box-shadow: -125px 0px 0px 73px #ffffff;
+            border-bottom-left-radius: 157px 238px;
+            border-top-left-radius: 104px;
+
+            @include mobile {
+                top: -6px;
+                left: 27px;
+                width: 38px;
+                height: 211px;
+                transform: rotate(20deg);
+                box-shadow: -99px 0px 0px 73px #ffffff;
+                border-bottom-left-radius: 228px;
+                border-top-left-radius: 120px;
+            }
+        }
+
+        img {
+            display: block;
+            height: 572px;
+            border-radius: 48px 48px 48px 170px;
+            object-fit: cover;
+
+            @include mobile {
+                height: 217px;
+                border-radius: 24px 24px 24px 58px;
+            }
+        }
     }
-
-    &::before {
-      content: "";
-      position: absolute;
-      top: -31px;
-      left: 92px;
-      z-index: 9;
-      width: 86px;
-      height: 557px;
-      background: #fff0;
-      transform: rotate(27deg);
-      box-shadow: -125px 0px 0px 73px #ffffff;
-      border-bottom-left-radius: 157px 238px;
-      border-top-left-radius: 104px;
-
-      @include mobile {
-        top: -6px;
-        left: 27px;
-        width: 38px;
-        height: 211px;
-        transform: rotate(20deg);
-        box-shadow: -99px 0px 0px 73px #ffffff;
-        border-bottom-left-radius: 228px;
-        border-top-left-radius: 120px;
-      }
-    }
-
-    img {
-      display: block;
-      height: 572px;
-      border-radius: 48px 48px 48px 170px;
-      object-fit: cover;
-
-      @include mobile {
-        height: 217px;
-        border-radius: 24px 24px 24px 58px;
-      }
-    }
-  }
 }
