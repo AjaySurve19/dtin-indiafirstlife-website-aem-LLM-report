@@ -32,7 +32,7 @@ $(document).ready(function () {
                 }
                 document.querySelector('.popup-thankyou').style.display = 'block';
                 document.body.style.overflow = 'hidden';
-                let pdfName = $('.colNumberLabel').hasClass('dsp-none') ? $('.register-wrapper #registerLabel').val() : $('.register-wrapper #colNumberLabel').val();
+                let pdfName = applicationNumber;
                 downloadPdf(base64String, `${pdfName}.pdf`);
                 $('.input_wrapper').find('input').val('');
                 $('.input_wrapper').find('.right-icon-place').css('display', 'none')
@@ -167,7 +167,13 @@ $(document).ready(function () {
 
         if (formvaldation) {
 
-            callGetFSurrenderForm().then(function (res) {
+            queryReq = {
+                "productType": '',
+                "filterType": '',
+                "applicationNumber": '',
+            }
+
+            callGetFSurrenderForm(queryReq).then(function (res) {
                 // console.log(res);
                 if (res.esb_COI_Generic_Resp.code == 200 && res.esb_COI_Generic_Resp.message.toLowerCase() == "success") {
                     const base64String = res.esb_COI_Generic_Resp.byteStream; // Assuming x.byteStream contains the Base64 string representing the PDF data

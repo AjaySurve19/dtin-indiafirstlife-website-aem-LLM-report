@@ -98,6 +98,13 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Second Dropdown Placeholder"
                         name="./drop2text"/>
+                    <openPdfNewTab
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        name="./openPdfNewTab"
+                        text="Select if want to open PDF into New Tab"
+                        uncheckedValue="false"
+                        value="true"/>
                 </items>
             </column>
         </items>

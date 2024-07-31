@@ -13,7 +13,7 @@ export function renderClaimDetails(response) {
     var innertext = ''
     for (var j = 0; j < response.length; j++) {
         innertext += '<div class="track-claim-card">'
-        innertext += '<div class="track-claim-card__top-info">'
+        innertext += '<div class="track-claim-card__top-info" data-policyNumber= ' + response[j].masterPolicyNumber +' data-memberId='+response[j].memberId+'>'
         innertext += '<div class="top-info-right">'
         innertext += '<p class="policy-number__label">' + registerDataValue.registerDataType + '</p>'
         innertext += '<p class="policy-number__number">' + registerDataValue.registerDataValue + '</p>'
@@ -47,7 +47,7 @@ export function renderClaimDetails(response) {
         innertext += ' </div>'
         innertext += '<div class="info-card-item type-of-claim">'
         innertext += '<div class="label">Type of Claim</div>'
-        innertext += ' <div class="value">' + response[j].typeOfClaim + '</div>'
+        innertext += ' <div class="value type-of-claimNumber">' + response[j].typeOfClaim + '</div>'
         innertext += '</div>'
         innertext += '<div class="info-card-item date-of-notification">'
         innertext += '   <div class="label">Date of notification</div>'

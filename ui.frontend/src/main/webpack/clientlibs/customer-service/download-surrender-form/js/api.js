@@ -237,37 +237,40 @@ function callLeadCreationApi(lead_access_token) {
     let apiUrl = apiConfig.leadCreation;
     let apiError = document.querySelector('.otp-validation .api-error');
     callPostAPI(apiUrl, requestJson).then(function (resp) {
-      
+        var websitetokenEle = document.querySelector('.surrender-form-wrapper');
         if (resp.statusCode == 200 && resp.responseJson.IsSuccess == true) {
-           // websitetoken();
-            if (document.querySelector('.iflloader-section') !== null) {
-                document.querySelector('.iflloader-section').style.display = "none";
-              }
-            let policycode = JSON.parse(localStorage.getItem("customerPolicyData"));
-            if (policycode.getPolicySummaryResponse[0].productCode == 'T21') {
-                const pdfUrl = document.querySelector('#download-surrender-pdf');
-                if (pdfUrl) {
-                    const link = document.createElement('a');
-                    link.href = pdfUrl.value;
-                    link.setAttribute('download', 'download_surrender_form_GRP.pdf');
-                    pdfUrl.appendChild(link);
-                    link.click();
-                    pdfUrl.removeChild(link);
-                }
+            if (websitetokenEle.dataset.hasOwnProperty('iswebsitetoken') && websitetokenEle.dataset.iswebsitetoken == "true") {
+                websitetoken();
             } else {
-                const pdfUrl = document.querySelector('#download-surrender-pdf-common');
-                if (pdfUrl) {
-                    const link = document.createElement('a');
-                    link.href = pdfUrl.value;
-                    link.setAttribute('download', 'download_surrender_form.pdf');
-                    pdfUrl.appendChild(link);
-                    link.click();
-                    pdfUrl.removeChild(link);
+                if (document.querySelector('.iflloader-section') !== null) {
+                    document.querySelector('.iflloader-section').style.display = "none";
+                  }
+                let policycode = JSON.parse(localStorage.getItem("customerPolicyData"));
+                if (policycode.getPolicySummaryResponse[0].productCode == 'T21') {
+                    const pdfUrl = document.querySelector('#download-surrender-pdf');
+                    if (pdfUrl) {
+                        const link = document.createElement('a');
+                        link.href = pdfUrl.value;
+                        link.setAttribute('download', 'download_surrender_form_GRP.pdf');
+                        pdfUrl.appendChild(link);
+                        link.click();
+                        pdfUrl.removeChild(link);
+                    }
+                } else {
+                    const pdfUrl = document.querySelector('#download-surrender-pdf-common');
+                    if (pdfUrl) {
+                        const link = document.createElement('a');
+                        link.href = pdfUrl.value;
+                        link.setAttribute('download', 'download_surrender_form.pdf');
+                        pdfUrl.appendChild(link);
+                        link.click();
+                        pdfUrl.removeChild(link);
+                    }
                 }
-            }
-            openThankyouPopup();
-            if(apiError.style.display == 'block'){
-                apiError.style.display = 'none';
+                openThankyouPopup();
+                if(apiError.style.display == 'block'){
+                    apiError.style.display = 'none';
+                }
             }
         }else{
             if(resp.responseJson.error){
