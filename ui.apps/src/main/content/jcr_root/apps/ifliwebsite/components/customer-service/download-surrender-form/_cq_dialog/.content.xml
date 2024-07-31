@@ -391,6 +391,13 @@
                         fieldLabel="Select Common Download Surrender Pdf"
                         name="./commondownloadsurrenderpdf"
                         rootPath="/content/dam/ifliwebsite/"/>
+                    <checkForWebsiteToken
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        name="./checkForWebsiteToken"
+                        text="Select if want to download Filled PDf"
+                        uncheckedValue="false"
+                        value="true"/>
                     <popup
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/container">
