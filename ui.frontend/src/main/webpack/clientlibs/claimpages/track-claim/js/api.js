@@ -127,7 +127,7 @@ export function uploadomnidocs(access_token, element) {
                         inputfieldsubmitted = true;
                         // console.log(resp);
                         responseObj = resp;
-                        submitFn(responseObj, inputfieldsubmitted);
+                        submitFn(responseObj, inputfieldsubmitted, element);
                     }).catch(function (error) {
                         console.error('Error uploading file:', error);
                     });
@@ -143,7 +143,7 @@ export function uploadomnidocs(access_token, element) {
     });
 }
 
-function submitFn(responseObj, inputfieldsubmitted) {
+function submitFn(responseObj, inputfieldsubmitted, element) {
     if (inputfieldsubmitted == true) {
         element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector(".submit-button__button").innerHTML = "Submitted"
         // console.log(responseObj);
