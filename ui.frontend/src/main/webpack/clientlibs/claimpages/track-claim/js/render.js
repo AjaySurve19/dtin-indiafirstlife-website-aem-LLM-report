@@ -76,46 +76,46 @@ export function renderClaimDetails(response) {
         if (response[j].status.includes("Approved")) {
             innertext += document.querySelector(".disclamer-data").innerHTML;
         }
-        // if (response[j].hasOwnProperty("requirementDetails")) {
-        //     innertext += ' <div class="track-claim-card-doc-heading"> <h5 class="track-claim-card-doc-heading__title">Documents Required</h5></div>'
-        //     innertext += ' <div class="track-claim-card__doc-input-wrapper">'
-        //     if (response[j].requirementDetails.length > 0) {
-        //         for (var i = 0; i < response[j].requirementDetails.length; i++) {
+        if (response[j].hasOwnProperty("requirementDetails")) {
+            innertext += ' <div class="track-claim-card-doc-heading"> <h5 class="track-claim-card-doc-heading__title">Documents Required</h5></div>'
+            innertext += ' <div class="track-claim-card__doc-input-wrapper">'
+            if (response[j].requirementDetails.length > 0) {
+                for (var i = 0; i < response[j].requirementDetails.length; i++) {
 
-        //             let cfrClosureDate = response[j].requirementDetails[i].cfrClosureDate;
-        //             let currentDate = new Date();
+                    let cfrClosureDate = response[j].requirementDetails[i].cfrClosureDate;
+                    let currentDate = new Date();
 
-        //             if (!cfrClosureDate) {
-        //                 innertext += '    <div class="input_wrapper">'
-        //                 innertext += '        <label for="claim-intimation-1" class="input_label">' + response[j].requirementDetails[i].details.replaceAll("_", " ") + '</label>'
-        //                 innertext += '         <div class="input-field__wrapper jsFileInput">'
-        //                 innertext += '           <p class="input-field upload-file active-state"><span>Select File</span><img src="/content/dam/ifliwebsite/icons/upload-black.svg" alt="upload"></p>'
-        //                 innertext += '            <p class="input-field success-file"><img src="/content/dam/ifliwebsite/icons/input-file-green.svg" alt="upload"><span>Select File</span><img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-blue.svg" alt="upload"></p>'
-        //                 innertext += '            <p class="input-field error-file"><img src="/content/dam/ifliwebsite/icons/input-file-red.svg" alt="upload"><span>Select File</span><img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-red.svg" alt="upload"></p>'
-        //                 innertext += '            <input class="input-field hidden-input" type="file" data-appno="' + response[j].applicationNumber + '" data-filetype="' + response[j].requirementDetails[i].details.replaceAll("_", " ") + '" id="claim-intimation-1" placeholder="Select File">'
-        //                 innertext += '        </div>'
-        //                 innertext += '    </div>'
-        //             } else {
-        //                     // cfrClosureDate is not empty, compare with current date
-        //                 let closureDate = new Date(cfrClosureDate); // Convert cfrClosureDate to Date object
-        //                 if (closureDate > currentDate) {
-        //                     console.log('cfrClosureDate is in the future compared to current date');
-        //                 } else if (closureDate < currentDate) {
-        //                     console.log('cfrClosureDate is in the past compared to current date');
-        //                 } else {
-        //                     console.log('cfrClosureDate is the same as current date');
-        //                 }
+                    if (!cfrClosureDate) {
+                        innertext += '    <div class="input_wrapper">'
+                        innertext += '        <label for="claim-intimation-1" class="input_label">' + response[j].requirementDetails[i].details.replaceAll("_", " ") + '</label>'
+                        innertext += '         <div class="input-field__wrapper jsFileInput">'
+                        innertext += '           <p class="input-field upload-file active-state"><span>Select File</span><img src="/content/dam/ifliwebsite/icons/upload-black.svg" alt="upload"></p>'
+                        innertext += '            <p class="input-field success-file"><img src="/content/dam/ifliwebsite/icons/input-file-green.svg" alt="upload"><span>Select File</span><img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-blue.svg" alt="upload"></p>'
+                        innertext += '            <p class="input-field error-file"><img src="/content/dam/ifliwebsite/icons/input-file-red.svg" alt="upload"><span>Select File</span><img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-red.svg" alt="upload"></p>'
+                        innertext += '            <input class="input-field hidden-input" type="file" data-appno="' + response[j].applicationNumber + '" data-filetype="' + response[j].requirementDetails[i].details.replaceAll("_", " ") + '" id="claim-intimation-1" placeholder="Select File">'
+                        innertext += '        </div>'
+                        innertext += '    </div>'
+                    } else {
+                            // cfrClosureDate is not empty, compare with current date
+                        let closureDate = new Date(cfrClosureDate); // Convert cfrClosureDate to Date object
+                        if (closureDate > currentDate) {
+                            console.log('cfrClosureDate is in the future compared to current date');
+                        } else if (closureDate < currentDate) {
+                            console.log('cfrClosureDate is in the past compared to current date');
+                        } else {
+                            console.log('cfrClosureDate is the same as current date');
+                        }
 
-        //             }
-        //         }
-        //     }
-        //     innertext += '</div>'
-        //     innertext += '<div class="submit-button">'
-        //     innertext += '    <button class="submit-button__button uploadsubmit" type="button">Submit</button>'
-        //     // innertext += '    <button class="submit-button__button download-crf" type="button">Download CFR Letter</button>'
-        //     innertext += ' </div>'
-        //     innertext += ' </div>'
-        // }
+                    }
+                }
+            }
+            innertext += '</div>'
+            innertext += '<div class="submit-button">'
+            innertext += '    <button class="submit-button__button uploadsubmit" type="button">Submit</button>'
+            // innertext += '    <button class="submit-button__button download-crf" type="button">Download CFR Letter</button>'
+            innertext += ' </div>'
+            innertext += ' </div>'
+        }
     }
     document.querySelector("#claimpolicies").innerHTML = innertext;
     fileupload();
