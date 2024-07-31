@@ -278,11 +278,17 @@
                             overflow: hidden;
                             margin-bottom: 25px;
                             @include mobile{
-                                min-width: 600px;
-                                overflow: unset;
+                                overflow: hidden;
                                 overflow-x: auto;
+                                width: 100%;
                             }
                             table {
+                                @include mobile {
+                                    border-collapse: collapse;
+                                    border-spacing: 0;
+                                    overflow-x: scroll;
+                                    min-width: 600px;
+                                }
                                 tbody {
 
                                     tr {
