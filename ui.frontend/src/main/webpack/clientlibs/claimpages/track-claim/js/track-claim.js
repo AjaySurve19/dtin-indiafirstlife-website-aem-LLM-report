@@ -6,6 +6,7 @@ export function fileupload() {
         fileInputs.forEach(function(input){
             input.querySelector(".upload-file").addEventListener("click",function(element){
                 element.currentTarget.parentElement.querySelector('input[type=file]').click();
+                $('.uploadsubmit').text('Submit')
                 $('.success-msg').remove()
             });
             input.addEventListener("input",function(element){
@@ -37,6 +38,7 @@ export function fileupload() {
                 element.currentTarget.parentElement.parentElement.querySelector('input[type=file]').value = "";
                 element.currentTarget.parentElement.querySelectorAll(".input-field span").forEach(function(e){
                     e.innerText = "";
+                    $('.uploadsubmit').text('Submit')
                     $('.success-msg').remove()
                 });
                 element.currentTarget.parentElement.parentElement.querySelector(".active-state").classList.remove("active-state");

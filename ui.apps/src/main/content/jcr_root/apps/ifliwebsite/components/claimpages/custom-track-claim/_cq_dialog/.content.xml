@@ -46,6 +46,13 @@
                                                 fieldDescription="Talk Expert CTA link"
                                                 fieldLabel="Talk Expert CTA link"
                                                 name="./desclink"/>
+                                            <isUploadShow
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                name="./isUploadShow"
+                                                text="Check for Upload Document Section"
+                                                uncheckedValue="false"
+                                                value="{Boolean}true"/>
                                         </items>
                                     </column>
                                 </items>
