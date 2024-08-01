@@ -93,22 +93,8 @@
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                         fieldLabel="Enter Featured Image Path for Treasure Content"
-                                        name="./treasureimage"
-                                        rootPath="/content/dam/"/>
-                                        <mobileImg
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                fieldDescription="image"
-                                                fieldLabel="Mobile image"
-                                                name="./mobileImg"
-                                                rootPath="/content/dam/ifliwebsite/"/>
-                                            <desktopImg
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                fieldDescription="image"
-                                                fieldLabel="Desktop Image"
-                                                name="./desktopImg"
-                                                rootPath="/content/dam/ifliwebsite/"/>
+                                        name="./treasureimage "
+                                        rootPath="/content/dam/"/>  
                                     <treasuretagging
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="cq/gui/components/coral/common/form/tagfield"

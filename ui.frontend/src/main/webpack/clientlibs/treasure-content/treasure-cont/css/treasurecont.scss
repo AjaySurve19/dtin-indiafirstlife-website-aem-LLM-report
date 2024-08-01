@@ -225,7 +225,6 @@
                     img {
                         object-fit: cover;
                         border-radius: 16px;
-
                         @include mobile {
                             object-fit: unset;
                         }
