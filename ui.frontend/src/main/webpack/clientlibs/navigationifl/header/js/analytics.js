@@ -28,6 +28,7 @@ try {
     var hamLinksMob = document.querySelectorAll(".menu-main_more-wrapper .more-wrapper_list-div.mobile_menu_submenu-evt .menu-main_plans a");
     var headerCardCta = document.querySelectorAll("header .hover-show-content .navbar-image-section .navbar-image__quest-div .quest-div__btns a");
     var searchCards = document.querySelectorAll(".search-search_wrapper .search_result_div-default .search_result_div-popular_image_div .popular_image_div-popular_image");
+    var notificationRedirect = document.querySelectorAll("header .menu_sec .notificication_wrapper .notificication_wrapper-inner a");
 
     if (logoImage) {
         logoImage.addEventListener('click', function () {
@@ -213,6 +214,18 @@ try {
                 var componentName = 'header search';
                 var productId = '';
                 searchboxbannerClick(bannerTitle,bannerPosition,componentName,productId);
+            });
+        });
+    }
+
+    if (notificationRedirect.length > 0) {
+        notificationRedirect.forEach(function (element) {
+            element.addEventListener('click', function (event) {
+                var ctaText = event.currentTarget.querySelector(".notif_content-description").innerText.trim();
+                var ctaTitle = event.currentTarget.querySelector(".notif_content-heading").innerText.trim();
+                var applicationId = '';
+                var productId = '';
+                ctaInteraction(ctaText,ctaTitle, "header notification" ,applicationId,productId);
             });
         });
     }
