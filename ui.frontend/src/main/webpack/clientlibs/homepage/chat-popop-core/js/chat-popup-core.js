@@ -7,9 +7,8 @@ document.addEventListener("DOMContentLoaded", function () {
         var href = element.getAttribute("href");
 
         element.addEventListener("click", function (event) {
-            event.preventDefault(); // Prevent default link behavior
             if (href === "#chatpopup") {
-              
+                event.preventDefault(); // Prevent default link behavior
                 if (chatpopupcontainer != null) {
                    window.chatbot.open()
                 }

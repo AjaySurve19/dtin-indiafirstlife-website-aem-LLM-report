@@ -13,7 +13,7 @@ export function renderClaimDetails(response) {
     var innertext = ''
     for (var j = 0; j < response.length; j++) {
         innertext += '<div class="track-claim-card">'
-        innertext += '<div class="track-claim-card__top-info" data-policyNumber= ' + response[j].masterPolicyNumber +' data-memberId='+response[j].memberId+'>'
+        innertext += '<div class="track-claim-card__top-info" data-policyNumber= ' + response[j].masterPolicyNumber + ' data-memberId=' + response[j].memberId + '>'
         innertext += '<div class="top-info-right">'
         innertext += '<p class="policy-number__label">' + registerDataValue.registerDataType + '</p>'
         innertext += '<p class="policy-number__number">' + registerDataValue.registerDataValue + '</p>'
@@ -79,14 +79,14 @@ export function renderClaimDetails(response) {
         var claimPolicyEle = document.querySelector('#claimpolicies');
         if (claimPolicyEle.dataset.hasOwnProperty('isuploadshow') && claimPolicyEle.dataset.isuploadshow == "true") {
             if (response[j].hasOwnProperty("requirementDetails")) {
-                innertext += ' <div class="track-claim-card-doc-heading"> <h5 class="track-claim-card-doc-heading__title">Documents Required</h5></div>'
-                innertext += ' <div class="track-claim-card__doc-input-wrapper">'
                 if (response[j].requirementDetails.length > 0) {
+                    innertext += ' <div class="track-claim-card-doc-heading"> <h5 class="track-claim-card-doc-heading__title">Documents Required</h5></div>'
+                    innertext += ' <div class="track-claim-card__doc-input-wrapper">'
                     for (var i = 0; i < response[j].requirementDetails.length; i++) {
-    
+
                         let cfrClosureDate = response[j].requirementDetails[i].cfrClosureDate;
                         let currentDate = new Date();
-    
+
                         if (!cfrClosureDate) {
                             innertext += '    <div class="input_wrapper">'
                             innertext += '        <label for="claim-intimation-1" class="input_label">' + response[j].requirementDetails[i].details.replaceAll("_", " ") + '</label>'
@@ -98,7 +98,7 @@ export function renderClaimDetails(response) {
                             innertext += '        </div>'
                             innertext += '    </div>'
                         } else {
-                                // cfrClosureDate is not empty, compare with current date
+                            // cfrClosureDate is not empty, compare with current date
                             let closureDate = new Date(cfrClosureDate); // Convert cfrClosureDate to Date object
                             if (closureDate > currentDate) {
                                 console.log('cfrClosureDate is in the future compared to current date');
@@ -107,16 +107,16 @@ export function renderClaimDetails(response) {
                             } else {
                                 console.log('cfrClosureDate is the same as current date');
                             }
-    
+
                         }
                     }
+                    innertext += '</div>'
+                    innertext += '<div class="submit-button">'
+                    innertext += '    <button class="submit-button__button uploadsubmit" type="button">Submit</button>'
+                    // innertext += '    <button class="submit-button__button download-crf" type="button">Download CFR Letter</button>'
+                    innertext += ' </div>'
+                    innertext += ' </div>'
                 }
-                innertext += '</div>'
-                innertext += '<div class="submit-button">'
-                innertext += '    <button class="submit-button__button uploadsubmit" type="button">Submit</button>'
-                // innertext += '    <button class="submit-button__button download-crf" type="button">Download CFR Letter</button>'
-                innertext += ' </div>'
-                innertext += ' </div>'
             }
         } else {
             console.log('Please Dont show upload doc section');
@@ -126,7 +126,6 @@ export function renderClaimDetails(response) {
     fileupload();
     docsubmit();
 }
-
 
 function formatDate(inputDate) {
     var dateComponents = inputDate.split('-');
