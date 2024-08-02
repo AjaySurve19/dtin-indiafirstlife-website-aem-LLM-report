@@ -100,12 +100,12 @@ export function uploadomnidocs(access_token, element) {
                     let appno = inputElement.getAttribute("data-appno");
                     let policyNumber = $('.track-claim-card__top-info').attr('data-policynumber')
                     let claimType = $('.type-of-claim .type-of-claimNumber').text();
-                    let IDValue = $('.track-claim-card__top-info').attr('data-memberid')
+                    let IDValue = $('.notificationNo').text()
                     let omniJson = {
                         esbOmniReq: {
                             "templateName": "Claims_CMS",
                             "fieldName": "Document_Purpose,Policy_Number,Document_Category,Policy_Type,ID_Type,ID_Value",
-                            "fieldValue":"AttachDocument,"+policyNumber+",Customer_Requirement,"+claimType+",Policynumber,"+policyNumber,
+                            "fieldValue":"AttachDocument,"+policyNumber+",Customer_Requirement,"+claimType+",Notification Number,"+IDValue,
                             "documentList": `D:/OmniDocs/generic_omni/${file.name}`,
                             "docList": inputElement.getAttribute("data-filetype").replaceAll(' ','_') || "Others",
                         },
