@@ -43,7 +43,7 @@ export function renderClaimDetails(response) {
         innertext += '</div>'
         innertext += '<div class="info-card-item notification-number">'
         innertext += ' <div class="label">Notification Number</div>'
-        innertext += '   <div class="value">' + response[j].notificationNumber + '</div>'
+        innertext += '   <div class="value notificationNo">' + response[j].notificationNumber + '</div>'
         innertext += ' </div>'
         innertext += '<div class="info-card-item type-of-claim">'
         innertext += '<div class="label">Type of Claim</div>'
