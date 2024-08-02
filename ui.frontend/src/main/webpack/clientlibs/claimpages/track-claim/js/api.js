@@ -164,6 +164,9 @@ function submitFn(responseObj, inputfieldsubmitted, element, fileName) {
         if (decryptedMsg.Omni_Response.hasOwnProperty('DocID')) {
             if (decryptedMsg.Omni_Response.DocID[0].hasOwnProperty('ID')) {
                 if (decryptedMsg.Omni_Response.DocID[0].ID.includes(fileName)) {
+                    $('.track-claim-card-doc-heading').css('display','none')
+                    $('.track-claim-card__doc-input-wrapper').css('display','none')
+                    $('.submit-button').css('display','none')
                     successDiv.textContent = "Document Successfully Submitted"; // Set the text content to the decrypted message
                 } else {
                     successDiv.textContent = "document Not sent"; // Set the text content to the decrypted message
