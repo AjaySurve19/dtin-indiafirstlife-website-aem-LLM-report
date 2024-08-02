@@ -86,7 +86,8 @@ export function renderMyApplication(applicationObj, identifier) {
 }
 
 function generateApplicationHTML(data, policyStatus, ptsData, index) {
-    let applicationDate = ptsData.PTS_ReceivedTime != "" && ptsData.PTS_ReceivedTime !== undefined ? formatDate(ptsData.PTS_ReceivedTime) : "";
+    // let applicationDate = ptsData.PTS_ReceivedTime != "" && ptsData.PTS_ReceivedTime !== undefined ? formatDate(ptsData.PTS_ReceivedTime) : "";
+    let applicationDate = formatDate("2025-03-22 10:21:00");
 
     let policyStatusHTML = '';
     if (!policyStatus.toLowerCase().includes("post issuance status")) {
