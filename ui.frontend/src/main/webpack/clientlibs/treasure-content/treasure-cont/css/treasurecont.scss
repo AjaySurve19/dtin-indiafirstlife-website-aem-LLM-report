@@ -141,7 +141,9 @@
         .picture-treasure-cont {
             max-width: 500px;
             max-height: 385px;
+            padding-top: 45px;
             @include mobile{
+                padding-top: unset;
             max-width: 343px;
             max-height: 270px;
             }
