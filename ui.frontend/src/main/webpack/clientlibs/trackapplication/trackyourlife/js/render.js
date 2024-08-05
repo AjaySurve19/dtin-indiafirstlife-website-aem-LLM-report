@@ -1,4 +1,4 @@
-import { callGetPolicyStatusApi, callGetPtsDataApi } from "./api";
+import { callGetPolicyStatusApi, callGetPtsDataApi, simplifyToken, simplifyCFR, cfrCodeToken, cfrCodeDetails } from "./api";
 
 let srno;
 export function renderMyApplication(applicationObj, identifier) {
@@ -68,15 +68,26 @@ export function renderMyApplication(applicationObj, identifier) {
             let policyStatus = responses[0]?.ESB_PolicyStatus_Resp?.Status;
             let ptsData = responses[1]?.PTS_DataResponse[0];
 
+            policyStatus = "wip"
+
             // $('.policy-app-status').html("");
             if (isMobile()) {
                 $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index));
                 $('.track-yourlife-section').addClass('dsp-none');
+                if (policyStatus.toLowerCase() == "wip") {
+                    simplifyFn(applicationNumber)
+                } else {
+                    console.log("Policy Status is not Work in progress");
+                }
             } else {
                 $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index));
                 $('.track-yourlife-section').addClass('dsp-none');
+                if (policyStatus.toLowerCase() == "wip") {
+                    simplifyFn(applicationNumber)
+                } else {
+                    console.log("Policy Status is not Work in progress");
+                }
             }
-
         }).catch(function (error) {
             console.error(error);
         });
@@ -127,16 +138,16 @@ function generateApplicationHTML(data, policyStatus, ptsData, index) {
         html += `          <div class="track-btn-wrapper">`
         if (expiredApplication(applicationDate) > 90) {
             html += ` <button class="track-now-btn" disabled style="background-color: unset;opacity: 0.5;"><span>Track Now</span</button>`
-        } else { 
+        } else {
             html += ` <button class="track-now-btn"><span>Track Now</span</button>`
         }
-        html+= `</div>
+        html += `</div>
                 </li>
             </ul>
             ${!isMobile() ? ptsHTMLDesktop(ptsData, policyStatus, 'desktop') : ''}
         </div>`;
 
-        srno ++;
+        srno++;
         return html;
     }
 }
@@ -153,9 +164,9 @@ function isMobile() {
     }
 }
 
-function ptsHTMLDesktop(data,policyStatus,identifier) {
+function ptsHTMLDesktop(data, policyStatus, identifier) {
     let index = 0;
-    let html = '<div class="tracknow-section-desktop '+(identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden')+' dsp-none">';
+    let html = '<div class="tracknow-section-desktop ' + (identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden') + ' dsp-none">';
 
     for (let key in data) {
         if (data.hasOwnProperty(key) && key !== "AppNo" && key !== "policyno" && data[key] != null && data[key] !== undefined && data[key] !== "" && data[key] !== "PODdt") {
@@ -175,7 +186,7 @@ function ptsHTMLDesktop(data,policyStatus,identifier) {
                 html += '<p class="stepper-text">We have received your application</p>'
                 html += '</div>'
                 html += '</div>';
-            } else if (key=="AppStatusDetail") { 
+            } else if (key == "AppStatusDetail") {
                 if (policyStatus.toLowerCase().includes("wip") || policyStatus.toLowerCase().includes("application not inwarded")) {
                     html += '<div class="stepper-data">'
                     html += '        <div class="left-stepper-section">'
@@ -213,14 +224,14 @@ function ptsHTMLDesktop(data,policyStatus,identifier) {
                     html += '</div>'
                     html += '<div class="right-track-data">'
                     html += '<p class="datetime-label">Terminal Decisioning</p>'
-                    if (data.PolicyIssuedt != '') { 
+                    if (data.PolicyIssuedt != '') {
                         html += '<p class="date-time-value">'
-                        html += 'Policy Issue Date: '+data.PolicyIssuedt+'</p > '
+                        html += 'Policy Issue Date: ' + data.PolicyIssuedt + '</p > '
                     }
                     html += '<p class="stepper-text">Policy Status : ' + policyStatus + '</p>'
                     html += '</div>'
                     html += '</div>';
-                } else if(policyStatus.toLowerCase() == ("inforce")){ 
+                } else if (policyStatus.toLowerCase() == ("inforce")) {
                     html += '<div class="stepper-data">'
                     html += '        <div class="left-stepper-section">'
                     html += '        <div class="status-change-wrapper">'
@@ -230,11 +241,11 @@ function ptsHTMLDesktop(data,policyStatus,identifier) {
                     html += '</div>'
                     html += '<div class="right-track-data">'
                     html += '<p class="datetime-label">Application Approved</p>'
-                    if (data.PolicyIssuedt != '') { 
+                    if (data.PolicyIssuedt != '') {
                         html += '<p class="date-time-value">'
-                        html += 'Policy Issue Date: '+data.PolicyIssuedt+'</p > '
+                        html += 'Policy Issue Date: ' + data.PolicyIssuedt + '</p > '
                     }
-                   
+
                     html += '<p class="stepper-text">Policy Status : ' + policyStatus + '</p>'
                     html += '</div>'
                     html += '</div>';
@@ -243,7 +254,7 @@ function ptsHTMLDesktop(data,policyStatus,identifier) {
             index++; // Increment index for each valid key
         }
     }
-    if (data.hasOwnProperty("Dispatchdt")) { 
+    if (data.hasOwnProperty("Dispatchdt")) {
         if (data.Dispatchdt != "") {
             html += '<div class="stepper-data">'
             html += '        <div class="left-stepper-section">'
@@ -254,8 +265,8 @@ function ptsHTMLDesktop(data,policyStatus,identifier) {
             html += '</div>'
             html += '<div class="right-track-data">'
             html += '<p class="datetime-label">Disptach Details</p>'
-            html += '<p class="date-time-value">'+data.Dispatchdt+'</p>'
-            html += '<p class="stepper-text">Your Policy has been dispatched via '+data.DispatchCourierName+ ' and your AWB No is '+data.DispatchAWBNo+'.</p>'
+            html += '<p class="date-time-value">' + data.Dispatchdt + '</p>'
+            html += '<p class="stepper-text">Your Policy has been dispatched via ' + data.DispatchCourierName + ' and your AWB No is ' + data.DispatchAWBNo + '.</p>'
             html += '</div>'
             html += '</div>';
         }
@@ -268,7 +279,7 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
     let applicationDate = ptsData.PTS_ReceivedTime != "" && ptsData.PTS_ReceivedTime !== undefined ? formatDate(ptsData.PTS_ReceivedTime) : "";
 
     let policyStatusHTMLMobile = '';
-    
+
     if (!policyStatus.toLowerCase().includes("post issuance status")) {
         if (expiredApplication(applicationDate) > 90) {
             policyStatusHTMLMobile = `<div class="app-status expired-mob">
@@ -306,7 +317,7 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
 
     <div class="date-time-wrapper">
         <label for="" class="app-date-time">Application Date</label>
-        <p class="datetimevalue">${applicationDate !== "" ? applicationDate.date+" ": ""}</p>
+        <p class="datetimevalue">${applicationDate !== "" ? applicationDate.date + " " : ""}</p>
     </div>
 
     <div class="date-time-wrapper">
@@ -315,12 +326,12 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
     </div>
     <div class="track-btn-wrapper">`
         if (expiredApplication(applicationDate) > 90) {
-            html +=   `<!-- <button class="track-now-btn">Track Now</button> -->
+            html += `<!-- <button class="track-now-btn">Track Now</button> -->
         <button class="track-now-btn" disabled style="background-color: unset;opacity: 0.5;"><span>Track Now</span></button>`
-        } else { 
-            html +=    `<button class="track-now-btn" style="background-color: unset"><span>Track Now</span></button>`
+        } else {
+            html += `<button class="track-now-btn" style="background-color: unset"><span>Track Now</span></button>`
         }
-        html +=  `</div>
+        html += `</div>
     </div>`;
 
         html += ptsHTMLDesktop(ptsData, policyStatus, 'mobile');
@@ -350,12 +361,38 @@ function expiredApplication(date) {
     // Define the input date (22/03/2024)
     const inputDateStr = date.date;
     const [day, month, year] = inputDateStr.split('/'); // Split the input date into day, month, and year
-    
+
     // Create a new Date object with the correct format (YYYY-MM-DD)
-        const inputDate = new Date(`${year}-${month}-${day}`);
-        const startDate = new Date(inputDate);
-        const currentDate = new Date();
-        const timeDifference = currentDate.getTime() - startDate.getTime();
-        const daysDifference = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
-        return daysDifference
-  }
+    const inputDate = new Date(`${year}-${month}-${day}`);
+    const startDate = new Date(inputDate);
+    const currentDate = new Date();
+    const timeDifference = currentDate.getTime() - startDate.getTime();
+    const daysDifference = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+    return daysDifference
+}
+
+function simplifyFn(applicationNumber) {
+    simplifyToken().then(function (access_token) {
+        applicationNumber = "UZ8459138"
+        simplifyCFR(access_token, applicationNumber).then(function (res) {
+            console.log(res);
+            let cfrCode = '';
+            res?.data?.forEach(function (ele) {
+                cfrCode = ele.cfrCode
+                cfrCodeToken().then(function () {
+                    cfrCodeDetails(access_token, cfrCode).then(function (res) {
+                        console.log('res', res);
+                    }).catch(function (error) {
+                        console.error(error);
+                    })
+                }).catch(function (error) {
+                    console.error(error);
+                })
+            })
+        }).catch(function (error) {
+            console.error(error);
+        })
+    }).catch(function (error) {
+        console.error(error);
+    })
+}
