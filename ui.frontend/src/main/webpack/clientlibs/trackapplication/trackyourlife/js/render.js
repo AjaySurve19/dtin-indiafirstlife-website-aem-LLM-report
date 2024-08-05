@@ -74,7 +74,7 @@ export function renderMyApplication(applicationObj, identifier) {
             if (isMobile()) {
                 $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index));
                 $('.track-yourlife-section').addClass('dsp-none');
-                if (policyStatus.toLowerCase() == "wip") {
+                if (policyStatus.toLowerCase() == "wip" || policyStatus.toLowerCase() == "Pending") {
                     simplifyFn(applicationNumber)
                 } else {
                     console.log("Policy Status is not Work in progress");
@@ -82,7 +82,7 @@ export function renderMyApplication(applicationObj, identifier) {
             } else {
                 $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index));
                 $('.track-yourlife-section').addClass('dsp-none');
-                if (policyStatus.toLowerCase() == "wip") {
+                if (policyStatus.toLowerCase() == "wip" || policyStatus.toLowerCase() == "Pending") {
                     simplifyFn(applicationNumber)
                 } else {
                     console.log("Policy Status is not Work in progress");
@@ -375,18 +375,15 @@ function simplifyFn(applicationNumber) {
     simplifyToken().then(function (access_token) {
         applicationNumber = "UZ8459138"
         simplifyCFR(access_token, applicationNumber).then(function (res) {
-            console.log(res);
             let cfrCode = '';
             res?.data?.forEach(function (ele) {
                 cfrCode = ele.cfrCode
-                cfrCodeToken().then(function () {
+                cfrCodeToken().then(function (res) {
                     cfrCodeDetails(access_token, cfrCode).then(function (res) {
                         console.log('res', res);
                     }).catch(function (error) {
                         console.error(error);
                     })
-                }).catch(function (error) {
-                    console.error(error);
                 })
             })
         }).catch(function (error) {

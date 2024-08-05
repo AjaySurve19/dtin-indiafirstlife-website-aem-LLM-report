@@ -214,7 +214,7 @@ export function simplifyToken() {
 
                 if (document.querySelector('.iflloader-section') != "") {
                     document.querySelector('.iflloader-section').style.display = "none";
-        
+
                 }
 
                 resolve(access_token);
@@ -234,7 +234,7 @@ export function simplifyToken() {
 
 export function simplifyCFR(access_token, applicationNumber) {
     return new Promise(function (resolve, reject) {
-        var requestData = {  
+        var requestData = {
             "policyNumber": "",
             "applicationNumber": applicationNumber
         };
@@ -259,7 +259,7 @@ export function simplifyCFR(access_token, applicationNumber) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
                 if (document.querySelector('.iflloader-section') != "") {
                     document.querySelector('.iflloader-section').style.display = "none";
-                    
+
                 }
 
                 var response = dataAes.decrypt(resp.responseJson.data);
@@ -276,35 +276,21 @@ export function simplifyCFR(access_token, applicationNumber) {
 
 export function cfrCodeToken() {
     return new Promise(function (resolve, reject) {
-        // let apiUrl = apiConfig.tokenizationGetCustomerDetails;
-
-        if (document.querySelector('.iflloader-section') != "") {
-            document.querySelector('.iflloader-section').style.display = "block";
-
-        }
-
-        let apiUrl = "https://uatgcpapi.indiafirstlife.com/website_data/oauth/token";
-        var data = "grant_type=client_credentials";
-        var data = "grant_type=YWIyOWE3YjMtZGFjYS00MmM3LWIyM2MtYjA5NmVmZmZhZjhl";
-        var data = "client_id=ff82fdc39d4a4a36a31683ab5f60aedf";
-
+        let apiUrl = apiConfig.tokenbasedapi;
+        var data = new FormData();
+        data.append("siteidentifier", "WebsiteToken");
         var xhr = new XMLHttpRequest();
 
         xhr.addEventListener("readystatechange", function () {
             if (this.readyState === 4) {
                 var access_token = JSON.parse(this.responseText).access_token;
-
-                if (document.querySelector('.iflloader-section') != "") {
-                    document.querySelector('.iflloader-section').style.display = "none";
-        
-                }
-
                 resolve(access_token);
             }
         });
 
         xhr.open("POST", apiUrl);
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        // xhr.setRequestHeader("Authorization", "Basic ZmY4MmZkYzM5ZDRhNGEzNmEzMTY4M2FiNWY2MGFlZGY6WVdJeU9XRTNZak10WkdGallTMDBNbU0zTFdJeU0yTXRZakE1Tm1WbVptWmhaamhs");
 
         xhr.send(data);
     }).catch(function (error) {
@@ -326,7 +312,7 @@ export function cfrCodeDetails(access_token, cfrCode) {
 
         var requestJson = {
             "requestJson": {
-                "data": aes.encrypt(secretKey,JSON.stringify(requestData))
+                "data": aes.encrypt(secretKey, JSON.stringify(requestData))
             },
             "headerJson": {
                 "Authorization": "Bearer " + access_token,
@@ -341,7 +327,7 @@ export function cfrCodeDetails(access_token, cfrCode) {
                     document.querySelector('.iflloader-section').style.display = "none";
                 }
 
-                var response = aes.decrypt(secretKey,resp.responseJson.data);
+                var response = aes.decrypt(secretKey, resp.responseJson.data);
                 response = JSON.parse(response);
                 resolve(response);
             } else {
