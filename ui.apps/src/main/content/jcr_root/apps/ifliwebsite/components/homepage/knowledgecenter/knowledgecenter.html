@@ -33,7 +33,7 @@
                                 <sly data-sly-test="${!card.checkbox}">
                                     <sly data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier=(card.identifier ? card.identifier : ((card.blogtext=='Blogs' ? 'Blogs' : (card.blogtext=='Podcasts' ? 'podcast' : 'Blogs')))),
                                 tags=card.cat_type,count=(card.count ? card.count : '3'),
-                                basepagepath=(card.basepagepath ? card.basepagepath : ((card.blogtext=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center/blog' : (card.blogtext=='Podcasts' ? '/content/ifliwebsite/in/en/podcast' : '/content/ifliwebsite/in/en/knowledge-center/blog')))),
+                                basepagepath=(card.basepagepath ? card.basepagepath : ((card.blogtext=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center' : (card.blogtext=='Podcasts' ? '/content/ifliwebsite/in/en/podcast' : '/content/ifliwebsite/in/en/knowledge-center')))),
                                 specificpath=card.checkbox,pagepath='',pagetags=model.cqTags,blogpage='false',blogpagepath=''}">
                                         <sly data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
                                             <div class="kldc-card">
@@ -76,7 +76,7 @@
                                             <sly data-sly-list.specificpath="${item.children}">
                                                 <sly data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier=(card.identifier ? card.identifier : ((card.blogtext=='Blogs' ? 'Blogs' : (card.blogtext=='Podcasts' ? 'podcast' : '')))),
                                 tags=card.cat_type,count=(card.count ? card.count : '3'),
-                                basepagepath=(card.basepagepath ? card.basepagepath : ((card.blogtext=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center/blog' : (card.blogtext=='Podcasts' ? '/content/ifliwebsite/in/en/podcast' : '')))),
+                                basepagepath=(card.basepagepath ? card.basepagepath : ((card.blogtext=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center' : (card.blogtext=='Podcasts' ? '/content/ifliwebsite/in/en/podcast' : '')))),
                                 specificpath=card.checkbox,pagepath=specificpath.pagepath,pagetags=model.cqTags,blogpage='false',blogpagepath=''}">
                                                     <sly
                                                         data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
@@ -136,7 +136,7 @@
                         <sly
                             data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier='Blogs',
                                                     tags=card.cat_type,count=(card.count ? card.count : '3'),
-                                                    basepagepath='/content/ifliwebsite/in/en/knowledge-center/blog',
+                                                    basepagepath='/content/ifliwebsite/in/en/knowledge-center',
                                                     specificpath='',pagepath='',pagetags=model.cqTags,blogpage='true',blogpagepath=currentPage.path}">
                             <sly data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
                                 <div class="kldc-card">
