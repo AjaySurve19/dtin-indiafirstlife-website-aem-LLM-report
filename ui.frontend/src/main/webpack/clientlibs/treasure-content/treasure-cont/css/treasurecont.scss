@@ -106,6 +106,9 @@
                 border-bottom: 1px solid black;
                 margin: 48px 0px;
                 width: 100%;
+                @include mobile{
+                    margin: 32px 0px;
+                }
             }
 
             .author {
