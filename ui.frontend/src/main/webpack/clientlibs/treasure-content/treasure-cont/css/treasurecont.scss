@@ -15,6 +15,7 @@
         }
         @include mobile {
             gap: 40px;
+            justify-content: center;
         }
 
         .treasure-content-container {
@@ -139,13 +140,19 @@
         }
 
         .picture-treasure-cont {
-            max-width: 500px;
-            max-height: 385px;
+            // max-width: 500px;
+            // max-height: 385px;
+            max-width: 450px;
+            max-width: 450px;
             padding-top: 45px;
             @include mobile{
                 padding-top: unset;
-            max-width: 343px;
-            max-height: 270px;
+            // max-width: 343px;
+            // max-height: 270px;
+            max-width:343px;
+            max-height: 343px;
+            
+
             }
             img {
                
@@ -825,20 +832,27 @@
 
 // obje-fit class
 .image-object-contain{
-    .picture-treasure-cont{
-        img {
-            object-fit: contain;
-            display: block;
-            border-radius: 16px;
-            height: auto !important;
-            object-position: top;
-
-            @include mobile {
+    .treasure-content-wrapper{
+        .picture-treasure-cont{
+            max-width: 500px ;
+            @include mobile{
+                max-width: 343px;
+            }
+            img {
                 object-fit: contain;
                 display: block;
+                border-radius: 16px;
+                height: auto !important;
+                object-position: top;
+    
+                @include mobile {
+                    object-fit: contain;
+                    display: block;
+                }
             }
         }
     }
+    
 }
 .image-object-cover {
     .picture-treasure-cont{
