@@ -68,31 +68,25 @@ export function renderMyApplication(applicationObj, identifier) {
             let policyStatus = responses[0]?.ESB_PolicyStatus_Resp?.Status;
             let ptsData = responses[1]?.PTS_DataResponse[0];
 
+
             policyStatus = "wip"
+            if (policyStatus.toLowerCase() == "wip" || policyStatus.toLowerCase() == "pending") {
+                simplifyFn(applicationNumber)
+            } else {
+                console.log("Policy Status is not Work in progress");
+            }
 
             // $('.policy-app-status').html("");
             if (isMobile()) {
                 $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index));
                 $('.track-yourlife-section').addClass('dsp-none');
-                if (policyStatus.toLowerCase() == "wip" || policyStatus.toLowerCase() == "Pending") {
-                    simplifyFn(applicationNumber)
-                } else {
-                    console.log("Policy Status is not Work in progress");
-                }
             } else {
                 $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index));
                 $('.track-yourlife-section').addClass('dsp-none');
-                if (policyStatus.toLowerCase() == "wip" || policyStatus.toLowerCase() == "Pending") {
-                    simplifyFn(applicationNumber)
-                } else {
-                    console.log("Policy Status is not Work in progress");
-                }
             }
         }).catch(function (error) {
             console.error(error);
         });
-
-
     });
 }
 
@@ -195,10 +189,17 @@ function ptsHTMLDesktop(data, policyStatus, identifier) {
                     /* html += '<div class="status-number">${index + 1}</div>'*/
                     html += '</div>'
                     html += '</div>'
-                    html += '<div class="right-track-data">'
+                    html += '<div class="right-track-data under_review">'
                     html += '<p class="datetime-label">Under Review</p>'
                     /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
                     html += '<p class="stepper-text">Your Application is under review</p>'
+                    html += '<div class="upload-documents-section">' +
+                        '    <p class="documents-label">Upload the following documents:</p>' +
+                        '    <ul class="document-list">' +
+                        '        <li class="document-name">' + dataEle.OMNIDOCTYPE + '</li>' +
+                        '    </ul>' +
+                        '</div>' +
+                        '<button class="upload-btn">Upload</button>';
                     html += '</div>'
                     html += '</div>';
                 } else if (policyStatus.toLowerCase() == ("declined") || policyStatus.toLowerCase() == ("postponed") || policyStatus.toLowerCase() == ("withdrawn") || policyStatus.toLowerCase() == ("not taken up") || policyStatus.toLowerCase() == ("rejected")) {
@@ -209,10 +210,17 @@ function ptsHTMLDesktop(data, policyStatus, identifier) {
                     /* html += '<div class="status-number">${index + 1}</div>'*/
                     html += '</div>'
                     html += '</div>'
-                    html += '<div class="right-track-data">'
+                    html += '<div class="right-track-data under_review">'
                     html += '<p class="datetime-label">Under Review</p>'
                     /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
                     html += '<p class="stepper-text">Your Application has been reviewed</p>'
+                    html += '<div class="upload-documents-section">' +
+                        '    <p class="documents-label">Upload the following documents:</p>' +
+                        '    <ul class="document-list">' +
+                        '        <li class="document-name">' + dataEle.OMNIDOCTYPE + '</li>' +
+                        '    </ul>' +
+                        '</div>' +
+                        '<button class="upload-btn">Upload</button>';
                     html += '</div>'
                     html += '</div>';
                     html += '<div class="stepper-data">'
@@ -376,14 +384,38 @@ function simplifyFn(applicationNumber) {
         applicationNumber = "UZ8459138"
         simplifyCFR(access_token, applicationNumber).then(function (res) {
             let cfrCode = '';
-            res?.data?.forEach(function (ele) {
-                cfrCode = ele.cfrCode
-                cfrCodeToken().then(function (res) {
-                    cfrCodeDetails(access_token, cfrCode).then(function (res) {
-                        console.log('res', res);
-                    }).catch(function (error) {
-                        console.error(error);
-                    })
+            cfrCodeToken().then(function () {
+                res?.data?.forEach(function (ele) {
+                    cfrCode = ele.cfrCode
+                    // cfrCodeDetails(access_token, cfrCode).then(function (res) {
+                    //     console.log('res', res);
+                    // }).catch(function (error) {
+                    //     console.error(error);
+                    // })
+                    res = {
+                        "header": {
+                            "responseMessage": "SUCCESS",
+                            "statusCode": "200"
+                        },
+                        "response": {
+                            "data": [
+                                {
+                                    "ID": 2,
+                                    "CFRCODE": "AHB",
+                                    "TYPE": "Non Mandatory",
+                                    "MEDICALORNONMEDICAL": "Medical",
+                                    "REMARK": "",
+                                    "ISINTERNALCFR": "0",
+                                    "INTERNALCFR": "",
+                                    "ACTIONABLEBY": "",
+                                    "OMNIDOCTYPE": "Scanned_Medicals"
+                                }
+                            ]
+                        }
+                    }
+                    if (res.header.responseMessage.toLowerCase() == "success" && res.header.statusCode == "200") {
+                        cfrRender(res?.response?.data);
+                    }
                 })
             })
         }).catch(function (error) {
@@ -391,5 +423,30 @@ function simplifyFn(applicationNumber) {
         })
     }).catch(function (error) {
         console.error(error);
+    })
+}
+
+function cfrRender(data) {
+    console.log('data', data);
+    var cfrHTML = ""
+    data.forEach(function (dataEle) {
+        dataEle.ACTIONABLEBY
+        if (dataEle.ACTIONABLEBY.includes('Internal CFRs-Ops') || dataEle.ACTIONABLEBY.includes('Internal CFRs-Sales')) {
+            return;
+        } else {
+            console.log('Actionableby', dataEle.ACTIONABLEBY);
+            cfrHTML = `<div class="upload-documents-section">
+            <p class="documents-label">Upload the following documents:</p>
+            <ul class="document-list">
+                <li class="document-name">${dataEle.OMNIDOCTYPE}</li>
+            </ul>
+        </div>
+        <button class="upload-btn">Upload</button>`
+            if (dataEle.MEDICALORNONMEDICAL.toLowerCase() == "questionnaires") {
+                $('.under_review').append(cfrHTML);
+            } else if (dataEle.MEDICALORNONMEDICAL.toLowerCase() == "medical") {
+                $('.medical_review').append(cfrHTML);
+            }
+        }
     })
 }
