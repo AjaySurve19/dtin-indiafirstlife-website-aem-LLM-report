@@ -8,6 +8,31 @@
     // padding-top: 7px;
     @include laptop{
         padding: 0;
+       
+    }
+    
+    
+    &.pd-16 {
+        @include laptop{
+            padding-top: 16px;
+            padding-bottom: 16px;
+
+        }
+    }
+    
+    &.pd-12 {
+        @include laptop{
+            padding-top: 12px;
+            padding-bottom: 12px;
+            
+        }
+    }
+    &.pd-8 {
+        @include laptop{
+            padding-top: 8px;
+            padding-bottom: 8px;
+         
+        }
     }
 
     @include tab {
