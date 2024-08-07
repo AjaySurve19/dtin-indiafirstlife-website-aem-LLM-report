@@ -3,22 +3,21 @@ document.addEventListener('DOMContentLoaded', function () {
     var hiddenBlocks = document.querySelectorAll('.upload-section');
     var body = document.querySelector('body');
 
-    uploadBtns.forEach(function (uploadBtn) {
-        uploadBtn.addEventListener('click', function () {
-            hiddenBlocks.forEach(function (hiddenBlock) {
-                hiddenBlock.classList.add('center-upload');
-            });
-            body.style.overflow = 'hidden';
+
+    // Attach a single event handler for all upload buttons
+    $(document).on('click', '.upload-btn', function () {
+        hiddenBlocks.forEach(function (hiddenBlock) {
+            hiddenBlock.classList.add('center-upload');
         });
+        body.style.overflow = 'hidden';
     });
 
-    hiddenBlocks.forEach(function (hiddenBlock) {
-        hiddenBlock.addEventListener('click', function (event) {
-            if (event.target === hiddenBlock) {
-                hiddenBlock.classList.remove('center-upload');
-                body.style.overflow = '';
-            }
-        });
+    // Attach a single event handler for all hidden blocks
+    $(document).on('click', '.hidden-block', function (e) {
+        if (e.target.classList.contains('hidden-block')) {
+            e.target.classList.remove('center-upload');
+            body.style.overflow = '';
+        }
     });
 
 
@@ -80,12 +79,12 @@ document.addEventListener('DOMContentLoaded', function () {
         $('.trackyourlife').find('input').val('')
         document.querySelectorAll(".applino-data").forEach(function (spantext) {
             //if (spantext.innerHTML.trim() !== '') {
-                spantext.outerHTML = '';
+            spantext.outerHTML = '';
             //}
         });
         document.querySelectorAll(".policy-wrap").forEach(function (spantext) {
             //if (spantext.innerHTML.trim() !== '') {
-                spantext.innerHTML = '';
+            spantext.innerHTML = '';
             //}
         });
     })

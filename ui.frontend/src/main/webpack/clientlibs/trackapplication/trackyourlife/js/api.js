@@ -327,7 +327,7 @@ export function cfrCodeDetails(access_token, cfrCode) {
                     document.querySelector('.iflloader-section').style.display = "none";
                 }
 
-                var response = aes.decrypt(secretKey, resp.responseJson.data);
+                var response = aes.decrypt(secretKey, resp.responseJson.response);
                 response = JSON.parse(response);
                 resolve(response);
             } else {

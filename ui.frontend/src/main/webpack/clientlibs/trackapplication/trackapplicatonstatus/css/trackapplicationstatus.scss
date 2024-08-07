@@ -573,6 +573,14 @@
             display: flex;
             gap: 12px;
 
+            &:last-child {
+              .left-stepper-section {
+                &::before {
+                  display: none;
+                }
+              }
+            }
+
             .left-stepper-section {
               position: relative;
 
@@ -916,6 +924,14 @@
         .stepper-data {
           display: flex;
           gap: 12px;
+
+          &:last-child {
+            .left-stepper-section {
+              &::before {
+                display: none;
+              }
+            }
+          }
 
           .left-stepper-section {
             position: relative;
