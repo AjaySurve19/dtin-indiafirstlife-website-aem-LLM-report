@@ -267,13 +267,6 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '<p class="datetime-label">Medical Under Review</p>'
                     /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
                     html += '<p class="stepper-text">Your Application is under review</p>'
-                    // html += '<div class="upload-documents-section ' + medical + ' ' + cfrHide + '">' +
-                    //     '    <p class="documents-label">Upload the following documents:</p>' +
-                    //     '    <ul class="document-list">' +
-                    //     '        <li class="document-name">' + docName + '</li>' +
-                    //     '    </ul>' +
-                    //     '</div>' +
-                    //     '<button class="upload-btn ' + medical + ' ' + cfrHide + '">Upload</button>';
                     html += '</div>'
                     html += '</div>';
                 } else if (policyStatus.toLowerCase() == ("declined") || policyStatus.toLowerCase() == ("postponed") || policyStatus.toLowerCase() == ("withdrawn") || policyStatus.toLowerCase() == ("not taken up") || policyStatus.toLowerCase() == ("rejected")) {
