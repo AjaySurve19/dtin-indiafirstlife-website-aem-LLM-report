@@ -431,7 +431,7 @@
 
               .approvedwrapper {
                 // max-width: 98px;
-                max-width: 174px;
+                max-width: 100%;
                 width: 100%;
                 border-radius: 40px;
                 border: 1px solid var(--Semantics-Red-600, #44ac53);
@@ -462,7 +462,7 @@
               }
               .expiredwrapper {
                 // max-width: 98px;
-                max-width: 174px;
+                max-width: 100%;
                 width: 100%;
                 border-radius: 40px;
                 border: 1px solid var(--Semantics-Red-600, #A9A9A9);
@@ -492,7 +492,7 @@
                 }
               }
               .inprocesswrapper {
-                max-width: 98px;
+                max-width: 100%;
                 width: 100%;
                 border-radius: 40px;
                 border: 1px solid var(--Semantics-Red-600, #cc9442);

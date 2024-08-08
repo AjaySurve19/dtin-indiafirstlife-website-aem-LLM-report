@@ -70,7 +70,7 @@ export function renderMyApplication(applicationObj, identifier) {
 
 
             policyStatus = "wip"
-            if (policyStatus.toLowerCase() == "wip" || policyStatus.toLowerCase() == "pending") {
+            if (policyStatus.toLowerCase().includes("wip") || policyStatus.toLowerCase().includes("pending")) {
                 const applicationNumber = "UZ8459138"; // Set or retrieve your application number
 
                 simplifyFn(applicationNumber)
@@ -90,6 +90,13 @@ export function renderMyApplication(applicationObj, identifier) {
                     });
             } else {
                 console.log("Policy Status is not Work in progress");
+                if (isMobile()) {
+                    $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index, ''));
+                    $('.track-yourlife-section').addClass('dsp-none');
+                } else {
+                    $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index, ''));
+                    $('.track-yourlife-section').addClass('dsp-none');
+                }
             }
         }).catch(function (error) {
             console.error(error);
@@ -167,19 +174,25 @@ function isMobile() {
 
 function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
     let index = 0;
-    console.log('pts', cfrDetailsData);
+    let cfrHide = "dsp-none";
+    let docName = "dsp-none";
+    let questionnaires = "dsp-none";
+    let medical = "dsp-none";
+    if (cfrDetailsData !== "" && cfrDetailsData !== undefined && cfrDetailsData !== null) {
+        console.log('pts', cfrDetailsData);
 
-    const actionables = cfrDetailsData.ACTIONABLEBY.toLowerCase();
-    const substrings = ['internal cfrs-ops', 'internal cfrs-sales'];
-    const containsAny = substrings.some(substring => actionables.includes(substring));
-    let cfrHide = containsAny ? 'dsp-none' : '';  
-    let docName = cfrDetailsData.OMNIDOCTYPE;
-    let questionnaires = 
-    cfrDetailsData.MEDICALORNONMEDICAL.toLowerCase() === "questionnaires" || 
-    cfrDetailsData.MEDICALORNONMEDICAL.toLowerCase() === "non-medical" 
-    ? '' 
-    : 'dsp-none';
-    let medical = cfrDetailsData.MEDICALORNONMEDICAL.toLowerCase() == "medical" ? '' : 'dsp-none';
+        const actionables = cfrDetailsData.ACTIONABLEBY.toLowerCase();
+        const substrings = ['internal cfrs-ops', 'internal cfrs-sales'];
+        const containsAny = substrings.some(substring => actionables.includes(substring));
+        cfrHide = containsAny ? 'dsp-none' : '';
+        docName = cfrDetailsData.OMNIDOCTYPE;
+        questionnaires =
+            cfrDetailsData.MEDICALORNONMEDICAL.toLowerCase() === "questionnaires" ||
+                cfrDetailsData.MEDICALORNONMEDICAL.toLowerCase() === "non-medical"
+                ? ''
+                : 'dsp-none';
+        medical = cfrDetailsData.MEDICALORNONMEDICAL.toLowerCase() == "medical" ? '' : 'dsp-none';
+    }
 
     let html = '<div class="tracknow-section-desktop ' + (identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden') + ' dsp-none">';
 
@@ -214,13 +227,13 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '<p class="datetime-label">Under Review</p>'
                     /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
                     html += '<p class="stepper-text">Your Application is under review</p>'
-                    html += '<div class="upload-documents-section '+ questionnaires + ' ' + cfrHide +'">' +
+                    html += '<div class="upload-documents-section ' + questionnaires + ' ' + cfrHide + '">' +
                         '    <p class="documents-label">Upload the following documents:</p>' +
                         '    <ul class="document-list">' +
                         '        <li class="document-name">' + docName + '</li>' +
                         '    </ul>' +
                         '</div>' +
-                        '<button class="upload-btn  '+ questionnaires + ' ' + cfrHide +'">Upload</button>';
+                        '<button class="upload-btn  ' + questionnaires + ' ' + cfrHide + '">Upload</button>';
                     html += '</div>'
                     html += '</div>';
                     html += '<div class="stepper-data">'
@@ -233,14 +246,14 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '<div class="right-track-data medical_raised">'
                     html += '<p class="datetime-label">Medical Raised</p>'
                     /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
-                    // html += '<p class="stepper-text">Your Application is under review</p>'
-                    // html += '<div class="upload-documents-section">' +
-                    //     '    <p class="documents-label">Upload the following documents:</p>' +
-                    //     '    <ul class="document-list">' +
-                    //     '        <li class="document-name">' + 'dataEle.OMNIDOCTYPE' + '</li>' +
-                    //     '    </ul>' +
-                    //     '</div>' +
-                    '<button class="upload-btn">Upload</button>';
+                    html += '<p class="stepper-text">Your Application is under review</p>'
+                    html += '<div class="upload-documents-section ' + medical + ' ' + cfrHide + '">' +
+                        '    <p class="documents-label">Upload the following documents:</p>' +
+                        '    <ul class="document-list">' +
+                        '        <li class="document-name">' + docName + '</li>' +
+                        '    </ul>' +
+                        '</div>' +
+                        '<button class="upload-btn ' + medical + ' ' + cfrHide + '">Upload</button>';
                     html += '</div>'
                     html += '</div>';
                     html += '<div class="stepper-data">'
@@ -253,14 +266,14 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '<div class="right-track-data medical_under_review">'
                     html += '<p class="datetime-label">Medical Under Review</p>'
                     /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
-                    // html += '<p class="stepper-text">Your Application is under review</p>'
-                    html += '<div class="upload-documents-section '+ medical + ' ' + cfrHide +'">' +
-                        '    <p class="documents-label">Upload the following documents:</p>' +
-                        '    <ul class="document-list">' +
-                        '        <li class="document-name">' + docName + '</li>' +
-                        '    </ul>' +
-                        '</div>' +
-                        '<button class="upload-btn '+ medical + ' ' + cfrHide +'">Upload</button>';
+                    html += '<p class="stepper-text">Your Application is under review</p>'
+                    // html += '<div class="upload-documents-section ' + medical + ' ' + cfrHide + '">' +
+                    //     '    <p class="documents-label">Upload the following documents:</p>' +
+                    //     '    <ul class="document-list">' +
+                    //     '        <li class="document-name">' + docName + '</li>' +
+                    //     '    </ul>' +
+                    //     '</div>' +
+                    //     '<button class="upload-btn ' + medical + ' ' + cfrHide + '">Upload</button>';
                     html += '</div>'
                     html += '</div>';
                 } else if (policyStatus.toLowerCase() == ("declined") || policyStatus.toLowerCase() == ("postponed") || policyStatus.toLowerCase() == ("withdrawn") || policyStatus.toLowerCase() == ("not taken up") || policyStatus.toLowerCase() == ("rejected")) {
@@ -275,14 +288,15 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '<p class="datetime-label">Under Review</p>'
                     /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
                     html += '<p class="stepper-text">Your Application has been reviewed</p>'
-                    html += '<div class="upload-documents-section '+ questionnaires + ' ' + cfrHide +'">' +
+                    html += '<div class="upload-documents-section ' + questionnaires + ' ' + cfrHide + '">' +
                         '    <p class="documents-label">Upload the following documents:</p>' +
                         '    <ul class="document-list">' +
-                        '        <li class="document-name">' + 'dataEle.OMNIDOCTYPE' + '</li>' +
+                        '        <li class="document-name">' + docName + '</li>' +
                         '    </ul>' +
                         '</div>' +
-                        '<button class="upload-btn '+ questionnaires + ' ' + cfrHide +'">Upload</button>';
+                        '<button class="upload-btn ' + questionnaires + ' ' + cfrHide + '">Upload</button>';
                     html += '</div>'
+                    html += '</div>';
                     html += '</div>';
                     html += '<div class="stepper-data">'
                     html += '        <div class="left-stepper-section">'
@@ -445,12 +459,21 @@ async function simplifyFn(applicationNumber) {
     const accessTokenSimplify = await simplifyToken();
     const responseSimplify = await simplifyCFR(accessTokenSimplify, applicationNumber);
 
-    for (let i = 0; i < responseSimplify?.data.length; i++) {
-        let cfrCode = responseSimplify?.data[i].cfrCode
-        console.log(i);
+    if (responseSimplify.hasOwnProperty('data')) {
+        for (let i = 0; i < responseSimplify?.data.length; i++) {
+            let cfrCode = responseSimplify?.data[i].cfrCode
+            console.log(i);
 
-        const accessTokenCFR = await cfrCodeToken();
-        const responseCFR = await cfrCodeDetails(accessTokenCFR, cfrCode);
-        return responseCFR.data[0];
+            const accessTokenCFR = await cfrCodeToken();
+            const responseCFR = await cfrCodeDetails(accessTokenCFR, cfrCode);
+            return responseCFR.data[0];
+        }
+    } else if (responseSimplify.hasOwnProperty('message')) {
+        if ($('.message.error-txt').length > 0) {
+            $('.message.error-txt').remove();
+        }
+        // $('.wrapper.active').append(`<div class="error-txt message">${responseSimplify.message}</div>`);
+        // $('.trackapplicationstatus').addClass('dsp-none');
     }
+
 }
