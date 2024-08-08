@@ -77,11 +77,12 @@ export function renderMyApplication(applicationObj, identifier) {
                     .then(result => {
                         // console.log('Result:', result);
                         // $('.policy-app-status').html("");
+                        console.log(result[0]);
                         if (isMobile()) {
-                            $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index, result));
+                            $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index, resultData));
                             $('.track-yourlife-section').addClass('dsp-none');
                         } else {
-                            $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index, result));
+                            $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index, resultData));
                             $('.track-yourlife-section').addClass('dsp-none');
                         }
                     })
@@ -451,6 +452,7 @@ async function simplifyFn(applicationNumber) {
 
     const accessTokenSimplify = await simplifyToken();
     const responseSimplify = await simplifyCFR(accessTokenSimplify, applicationNumber);
+    let responseCFRData = [];
 
     if (responseSimplify.hasOwnProperty('data')) {
         for (let i = 0; i < responseSimplify?.data.length; i++) {
@@ -459,8 +461,13 @@ async function simplifyFn(applicationNumber) {
 
             const accessTokenCFR = await cfrCodeToken();
             const responseCFR = await cfrCodeDetails(accessTokenCFR, cfrCode);
-            return responseCFR.data[0];
+
+            // Push each result into the array
+            if (responseCFR.data.length > 0) {
+                responseCFRData.push(responseCFR.data[0]);
+            }
         }
+        return responseCFRData;
     } else if (responseSimplify.hasOwnProperty('message')) {
         if ($('.message.error-txt').length > 0) {
             $('.message.error-txt').remove();
