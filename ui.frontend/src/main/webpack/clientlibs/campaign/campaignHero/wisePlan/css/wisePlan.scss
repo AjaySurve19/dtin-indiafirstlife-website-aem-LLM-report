@@ -1,0 +1,32 @@
+@import "../../../../common/common-style/css/responsive";
+@import "../../../../common/common-style/css/fonts";
+@import "../../../../common/common-style/css/color";
+
+.gift-city-wrapper {
+  > .cmp-container {
+    display: flex;
+    align-items: center;
+
+    .gift-city-left {
+      > .cmp-container {
+        .gift-city-teaser {
+          .cmp-teaser {
+            display: flex;
+            flex-direction: column-reverse;
+
+            .cmp-teaser__content {
+              background-image: url("/content/dam/ifliwebsite/banner/gift-city-banner-bg.svg");
+              background-position: 100%;
+              background-repeat: no-repeat;
+              background-size: 97.2% 100%;
+            }
+          }
+        }
+      }
+    }
+    .gift-city-right {
+      > .cmp-container {
+      }
+    }
+  }
+}

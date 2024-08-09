@@ -7,15 +7,15 @@
     max-width: 508px;
     width: 100%;
     border-radius: 16px;
-    background: $un-blue;
+    // background: $un-blue;
     padding: 19px 24px 15px 24px;
 
     .campaign-form-title {
       color: $Aubergine;
       font-family: $gotham-pro;
-      font-size: rem(14px);
+      font-size: rem(16px);
       font-weight: map-get($font-weights, medium);
-      line-height: 16.24px;
+      line-height: 18.56px;
       letter-spacing: -0.2px;
       border-bottom: 0.3px solid $Aubergine;
       display: block;
@@ -32,11 +32,12 @@
         align-self: stretch;
         margin-bottom: 8px;
 
-        &:last-child {
-          margin-bottom: 0;
-        }
+        // &:last-child {
+        //   margin-bottom: 0;
+        // }
 
         &.city-zipcode-wrapper {
+          margin-bottom: 17.5px;
           .city-zipcode {
             display: flex;
             max-width: 222px;
@@ -54,6 +55,10 @@
         }
 
         .input-div {
+          &.visibility-hidden {
+            visibility: hidden;
+          }
+
           display: flex;
           flex-direction: column;
           align-items: flex-start;
@@ -136,12 +141,16 @@
       }
 
       .checkbox-wrapper {
-        margin-top: 42.5px;
+        margin-top: 7.5px;
 
         /* Hide the default checkbox */
         input[type="checkbox"] {
           position: absolute;
           opacity: 0;
+          z-index: 1;
+          width: 14px;
+          height: 14px;
+          cursor: pointer;
         }
 
         /* Style for the custom checkbox container */
@@ -152,9 +161,9 @@
 
         /* Style for the custom checkbox */
         .checkbox {
-          display: inline-block;
-          width: 20px; /* Adjust size of checkbox */
-          height: 20px; /* Adjust size of checkbox */
+          display: block;
+          width: 14px;
+          height: 14px;
           border: 1px solid #999;
           border-radius: 3px;
           position: relative;
@@ -164,22 +173,18 @@
 
         /* Checked state style for the custom checkbox */
         input[type="checkbox"]:checked + .checkbox {
-          background-color: #2196f3; /* Change background color when checked */
-          border-color: #2196f3; /* Change border color when checked */
+          border: none;
         }
 
         /* Checkmark inside the custom checkbox */
         .checkbox::after {
-          content: "";
+          content: url("/content/dam/ifliwebsite/banner/checkbox.svg");
           position: absolute;
           display: none;
-          left: 6px; /* Position checkmark horizontally */
-          top: 2px; /* Position checkmark vertically */
-          width: 5px;
-          height: 10px;
+          width: 14px;
+          height: 14px;
           border: solid white;
           border-width: 0 2px 2px 0;
-          transform: rotate(45deg);
         }
 
         /* Show checkmark when checkbox is checked */
@@ -202,9 +207,9 @@
           .checkbox-label {
             color: #4d4b4c;
             font-family: $gotham-pro;
-            font-size: rem(8px);
+            font-size: rem(10px);
             font-weight: map-get($font-weights, regular);
-            line-height: 11.2px;
+            line-height: 14px;
             letter-spacing: -0.2px;
 
             @include mobile {
