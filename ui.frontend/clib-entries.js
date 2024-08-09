@@ -114,6 +114,7 @@ const commonComponents = {
   employeelogin: SOURCE_ROOT + '/clientlibs/employee-login/main.ts',
   taregetinvestigationpopup: SOURCE_ROOT + '/clientlibs/customer-service/ti-popup/main.ts',
   commoncoiHospicare: SOURCE_ROOT + '/clientlibs/customer-services/commoncoi-hospicare/main.ts',
+  giftcitygraphcomp: SOURCE_ROOT + '/clientlibs/gift-city/gift-city-graph-comp/main.ts',
 }
 
 const learnOverviewComponents = {
