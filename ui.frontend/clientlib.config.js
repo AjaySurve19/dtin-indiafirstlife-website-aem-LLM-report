@@ -211,6 +211,7 @@ const cliArray = [
   { name: 'campaignHeader', module: 'campaign' },
   { name: 'commoncoiHospicare', module: 'customer-services' },
   { name: 'wisePlan', module: 'campaign' },
+  { name: 'giftcitygraphcomp', module: 'gift-city' },
 
 
 
