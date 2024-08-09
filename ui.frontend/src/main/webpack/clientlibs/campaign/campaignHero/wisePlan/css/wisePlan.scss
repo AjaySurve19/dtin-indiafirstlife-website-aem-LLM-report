@@ -18,12 +18,12 @@
               background-image: url("/content/dam/ifliwebsite/banner/gift-city-banner-bg.svg");
               background-position: 100%;
               background-repeat: no-repeat;
-              background-size: 97.2% 100%;
-            }
-
-            .cmp-teaser__picture-wrap {
-                width: 100%;
-                height: 476px;
+              background-size: 100% 100%;
+              position: absolute;
+              max-height: 325px;
+              max-width: 803px;
+              min-height: 325px;
+              width: 100%;
             }
           }
         }
