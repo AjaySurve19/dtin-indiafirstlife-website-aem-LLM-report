@@ -122,6 +122,7 @@
                                 max-width: 301px;
                                 height: 301px;
                                 border-radius: 24px;
+                                object-fit: cover;
 
                                 @include mobile {
                                     height: 100%;
