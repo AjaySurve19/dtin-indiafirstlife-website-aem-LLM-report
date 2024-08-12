@@ -1,0 +1,242 @@
+@import "../../../../common/common-style/css/responsive";
+@import "../../../../common/common-style/css/fonts";
+@import "../../../../common/common-style/css/color";
+
+.gift-city-wrapper {
+  > .cmp-container {
+    display: flex;
+    // align-items: center;
+    // column-gap: 32px;
+    justify-content: space-between;
+
+    @include mobile {
+      flex-direction: column;
+    }
+
+    .gift-city-left {
+      &.banner__left {
+        width: 100%;
+        position: relative;
+        max-width: 776px;
+      }
+
+      > .cmp-container {
+        .gift-city-teaser {
+          .cmp-teaser {
+            display: flex;
+            flex-direction: column-reverse;
+
+            @include mobile {
+              margin-top: 32px;
+              padding-right: 16px;
+            }
+
+            .cmp-teaser__content {
+              background-image: url("/content/dam/ifliwebsite/banner/gift-city-banner-bg.svg");
+              background-position: 100%;
+              background-repeat: no-repeat;
+              background-size: 100%;
+              position: absolute;
+              max-height: 325px;
+              max-width: 752px;
+              min-height: 316px;
+              width: 100%;
+              padding: 30px 40px;
+
+              @include mobile {
+                width: 100%;
+                height: 100%;
+                min-height: unset;
+                max-height: unset;
+                max-width: 100%;
+                padding: 24px 40px;
+                border-radius: 0px 0px 40px 0;
+                background: #26385f;
+                position: relative;
+              }
+
+              .cmp-teaser__pretitle {
+                color: $white-1;
+                font-family: $gotham-pro;
+                font-size: rem(32px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 34.56px;
+                max-width: 400px;
+                width: 100%;
+
+                @include mobile {
+                  font-size: rem(20px);
+                  line-height: 21.6px;
+                }
+              }
+              .cmp-teaser__title {
+                color: $white-1;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights, regular);
+                line-height: 22.4px;
+                max-width: 400px;
+                width: 100%;
+                margin-top: 4px;
+
+                @include mobile {
+                  font-size: rem(14px);
+                  line-height: 19.6px;
+                  letter-spacing: -0.2px;
+                  margin-top: 16px;
+                }
+              }
+              .cmp-teaser__description {
+                color: $white-1;
+                font-family: $gotham-pro;
+                font-size: rem(20px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 23.2px;
+                max-width: 400px;
+                width: 100%;
+                margin-top: 47px;
+
+                @include mobile {
+                  font-size: rem(16px);
+                  line-height: 22px;
+                  margin-top: 24px;
+                }
+                p {
+                  color: $white-1;
+                  font-family: $gotham-pro;
+                  font-size: rem(20px);
+                  font-weight: map-get($font-weights, medium);
+                  line-height: 23.2px;
+
+                  @include mobile {
+                    font-size: rem(16px);
+                    line-height: 22px;
+                  }
+                }
+              }
+            }
+
+            .cmp-teaser__picture-wrap {
+              .cmp-teaser__image {
+                .cmp-teaser__picture {
+                  // width: 100%;
+                  // display: block;
+                  max-height: 188px;
+
+                  @include mobile {
+                    display: block;
+                  }
+
+                  img {
+                    width: 100%;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        .banner-cards {
+          margin-bottom: 0;
+
+          @include mobile {
+            margin-top: 32px;
+          }
+
+          > .cmp-container {
+            flex-direction: column;
+            flex-wrap: nowrap;
+            column-gap: 12px;
+            position: absolute;
+            top: 13%;
+            right: 0;
+
+            @include mobile {
+              position: relative;
+            }
+
+            .banner-cards__item {
+              width: 100%;
+              max-width: 246px;
+
+              @include mobile {
+                max-width: unset;
+                margin: 0 12px;
+
+                &:first-child,
+                &:last-child {
+                  margin-left: 0;
+                }
+              }
+
+              .cmp-teaser {
+                .cmp-teaser__link {
+                  border-radius: 8px;
+                  background: #fdf9ed;
+                  display: flex;
+                  width: 100%;
+                  height: 100%;
+                  min-height: 64px;
+                  padding: 8px 16px;
+
+                  &::after {
+                    content: url("/content/dam/ifliwebsite/icons/banner-arrow-blue.png");
+
+                    @include mobile {
+                      display: block;
+                    }
+                  }
+                  .cmp-teaser__content {
+                    @include mobile {
+                      max-width: 83px;
+                      width: 100%;
+                    }
+                  }
+
+                  .cmp-teaser__title {
+                    @include mobile {
+                      color: #221f20;
+                      font-family: $gotham-pro;
+                      font-size: rem(12px);
+                      font-weight: map-get($font-weights, medium);
+                      line-height: 13.92px;
+                    }
+                  }
+                }
+                .cmp-teaser__image {
+                  display: none;
+                }
+              }
+            }
+          }
+
+          .slick-dots {
+            padding: 16px 0px;
+            position: relative;
+            bottom: 0;
+
+            li {
+              width: 8px;
+              height: 8px;
+              background-color: #f9e1b3;
+              border-radius: 50%;
+
+              &.slick-active {
+                width: 10px;
+                height: 10px;
+                background-color: #caab4f;
+              }
+            }
+          }
+        }
+      }
+    }
+    .gift-city-right {
+      width: 100%;
+      max-width: 548px;
+
+      > .cmp-container {
+      }
+    }
+  }
+}
