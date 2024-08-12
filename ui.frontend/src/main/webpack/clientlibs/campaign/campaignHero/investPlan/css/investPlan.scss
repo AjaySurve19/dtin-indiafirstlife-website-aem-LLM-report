@@ -134,6 +134,11 @@
   z-index: 16;
   display: none;
 
+  &.center-grid {
+    display: grid;
+    place-items: center;
+  }
+
   .campaing-popup-content {
     display: flex;
     max-width: 386px;
@@ -144,6 +149,7 @@
     gap: 24px;
     border-radius: 16px;
     background: #26385f;
+    position: relative;
 
     .popup-content {
       display: flex;
@@ -151,6 +157,7 @@
       align-items: flex-start;
       gap: 32px;
       align-self: stretch;
+      flex-direction: column;
 
       h3 {
         color: $white-1;
@@ -177,8 +184,8 @@
     color: #aaa;
     cursor: pointer;
     float: right;
-    font-size: 25px;
-    font-weight: "Gotham Pro", sans-serif;
+    font-size: rem(25px);
+    font-weight: $gotham-pro;
     font-weight: 500;
     height: 24px;
     position: absolute;

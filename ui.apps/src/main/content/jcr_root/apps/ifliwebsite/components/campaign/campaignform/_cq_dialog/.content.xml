@@ -7,6 +7,12 @@
         jcr:primaryType="nt:unstructured"
         sling:resourceType="granite/ui/components/coral/foundation/container">
         <items jcr:primaryType="nt:unstructured">
+            <formredirect
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                fieldLabel="Enter Redirection Link"
+                rootPath="/content/ifliwebsite"
+                name="./formredirect"/>
             <formTitle
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -48,7 +54,7 @@
                                                     <inputId
                                                         jcr:primaryType="nt:unstructured"
                                                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Enter Input Label ID"
+                                                        fieldLabel="Enter Input ID"
                                                         name="./inputId"/>
                                                     <inputPlaceholder
                                                         jcr:primaryType="nt:unstructured"
@@ -60,6 +66,11 @@
                                                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                         fieldLabel="Enter Input Validation"
                                                         name="./inputValidation"/>
+                                                    <inputMaxLength
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                        fieldLabel="Enter Input MaxLength"
+                                                        name="./inputMaxLength"/>
                                                 </items>
                                             </columns>
                                         </items>
@@ -72,11 +83,21 @@
                                     text="Select if want Select?"
                                     uncheckedValue="false"
                                     value="true"/>
+                                <selectLabel
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                    fieldLabel="Enter Select Label"
+                                    name="./selectLabel"/>
+                                <selectID
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                    fieldLabel="Enter Select ID"
+                                    name="./selectID"/>
                                 <selectDropdown
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
                                     composite="{Boolean}true"
-                                    fieldLabel="Input Multifield">
+                                    fieldLabel="Select Multifield">
                                     <field
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
@@ -86,11 +107,6 @@
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/container">
                                                 <items jcr:primaryType="nt:unstructured">
-                                                    <selectedText
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Enter Select Text"
-                                                        name="./selectedText"/>
                                                     <selectLabel
                                                         jcr:primaryType="nt:unstructured"
                                                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"

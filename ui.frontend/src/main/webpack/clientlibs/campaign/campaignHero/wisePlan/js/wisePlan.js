@@ -22,8 +22,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     $('.banner-cards .cmp-teaser__link').on('click', function(event) {
         event.preventDefault();
-        $('.campaing-popup-container').css('display','grid');
-        $('.campaing-popup-container').css('place-content','center');
+        $('.campaing-popup-container').addClass('center-grid');
+    })
+    
+    $('#closePopupBtn').on('click', function(event) {
+        $('.campaing-popup-container').removeClass('center-grid');
+    })
+
+    $('#authoriseId').on('click', function(event) {
+        $(this).parents('.checkbox-wrapper').find('.error-check').toggleClass('dsp-block')
     })
 
 });
@@ -31,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
 /* DOB calender Initialization */
 function dobCalenderInitialization() {
     const currentDate = new Date();
-    const inputField = document.querySelectorAll("#dob");
+    const inputField = document.querySelectorAll("#dateinput");
     if (inputField.length > 0) {
         inputField.forEach(function (inputField) {
             if (!inputField.datePicker) {
