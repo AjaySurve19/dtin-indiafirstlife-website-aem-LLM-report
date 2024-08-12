@@ -22,8 +22,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     $('.banner-cards .cmp-teaser__link').on('click', function(event) {
         event.preventDefault();
-        $('.campaing-popup-container').css('display','grid');
-        $('.campaing-popup-container').css('place-content','center');
+        $('.campaing-popup-container').addClass('center-grid');
+    })
+    
+    $('#closePopupBtn').on('click', function(event) {
+        $('.campaing-popup-container').removeClass('center-grid');
     })
 
 });

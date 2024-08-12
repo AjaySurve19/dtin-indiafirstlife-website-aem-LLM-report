@@ -72,11 +72,21 @@
                                     text="Select if want Select?"
                                     uncheckedValue="false"
                                     value="true"/>
+                                <selectLabel
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                    fieldLabel="Enter Select Label"
+                                    name="./selectLabel"/>
+                                <selectID
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                    fieldLabel="Enter Select Label"
+                                    name="./selectID"/>
                                 <selectDropdown
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
                                     composite="{Boolean}true"
-                                    fieldLabel="Input Multifield">
+                                    fieldLabel="Select Multifield">
                                     <field
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"

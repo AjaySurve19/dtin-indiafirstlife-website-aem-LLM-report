@@ -1,4 +1,5 @@
 <div class="campaign-form-wrapper">
+    <div class="api-error"></div>
     <div class="campaign-main-container">
         <span class="campaign-form-title">${properties.formTitle}</span>
         <form class="campaign-form">
@@ -10,8 +11,8 @@
                                 <sly data-sly-test="${item.name=='inputMultifieldInner'}">
                                     <sly data-sly-list.inputItemInner="${item.children}">
                                         <div class="input-div" data-sly-test="${inputItemInner.inputLabel}">
-                                            <label for="">${inputItemInner.inputLabel}</label>
-                                            <input type="text" class="campaign-form-input"
+                                            <label for=" ${inputItemInner.inputId}">${inputItemInner.inputLabel}</label>
+                                            <input type="text" class="campaign-form-input ${inputItemInner.inputId}"
                                                 data-validation="${inputItemInner.inputValidation}"
                                                 id="${inputItemInner.inputId}"
                                                 placeholder="${inputItemInner.inputPlaceholder}">
@@ -21,8 +22,8 @@
                                 </sly>
                             </sly>
                             <div class="input-div ${inputItem.hideSelectCheck ? '' : 'dsp-none'}">
-                                <label for="">Gender</label>
-                                <div class="dropdown_container campaign-dropdown">
+                                <label for="">${inputItem.selectLabel}</label>
+                                <div class="dropdown_container campaign-dropdown ${inputItem.selectID}">
                                     <div class="dropdown_wrap">
                                         <p class="selectedText">Select</p>
                                         <ul class="dropdown-content life-assured-dropdown dsp-none" id="${selectDropdown.selectId}">
@@ -110,4 +111,5 @@
                 data-sly-test="${properties.buttonName}">${properties.buttonName}</button>
         </form>
     </div>
+    <p id="formredirect" hidden="">/content/ifliwebsite/in/en/investment-plans/gift-city-wealth-wise-plan-for-nri/gift-city-thankyou</p>
 </div>
