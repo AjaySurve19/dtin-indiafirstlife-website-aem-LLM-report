@@ -95,7 +95,7 @@
           }
         }
         .banner__right {
-              width: 39.7%;
+          width: 39.7%;
           > .cmp-container {
           }
         }
@@ -143,7 +143,31 @@
     align-items: flex-start;
     gap: 24px;
     border-radius: 16px;
-    background: #ffefe4;
+    background: #26385f;
+
+    .popup-content {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      gap: 32px;
+      align-self: stretch;
+
+      h3 {
+        color: $white-1;
+        font-family: $gotham-pro;
+        font-size: rem(18px);
+        font-weight: map-get($font-weights, medium);
+        line-height: 24px;
+      }
+      p {
+        color: $white-1;
+        font-family: $gotham-pro;
+        font-size: rem(14px);
+        font-weight: map-get($font-weights, regular);
+        line-height: 19.6px;
+        letter-spacing: -0.2px;
+      }
+    }
   }
 
   .close-btn {
