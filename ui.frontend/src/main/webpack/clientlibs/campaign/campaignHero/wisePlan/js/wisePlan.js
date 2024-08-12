@@ -29,12 +29,16 @@ document.addEventListener('DOMContentLoaded', function () {
         $('.campaing-popup-container').removeClass('center-grid');
     })
 
+    $('#authoriseId').on('click', function(event) {
+        $(this).parents('.checkbox-wrapper').find('.error-check').toggleClass('dsp-block')
+    })
+
 });
 
 /* DOB calender Initialization */
 function dobCalenderInitialization() {
     const currentDate = new Date();
-    const inputField = document.querySelectorAll("#dob");
+    const inputField = document.querySelectorAll("#dateinput");
     if (inputField.length > 0) {
         inputField.forEach(function (inputField) {
             if (!inputField.datePicker) {

@@ -15,7 +15,7 @@
                                             <input type="text" class="campaign-form-input ${inputItemInner.inputId}"
                                                 data-validation="${inputItemInner.inputValidation}"
                                                 id="${inputItemInner.inputId}"
-                                                placeholder="${inputItemInner.inputPlaceholder}">
+                                                placeholder="${inputItemInner.inputPlaceholder}" maxlength="${inputItemInner.inputMaxLength}">
                                             <span class="error-txt"></span>
                                         </div>
                                     </sly>
@@ -26,11 +26,14 @@
                                 <div class="dropdown_container campaign-dropdown ${inputItem.selectID}">
                                     <div class="dropdown_wrap">
                                         <p class="selectedText">Select</p>
-                                        <ul class="dropdown-content life-assured-dropdown dsp-none" id="${selectDropdown.selectId}">
+                                        <ul class="dropdown-content life-assured-dropdown dsp-none"
+                                            id="${selectDropdown.selectId}">
                                             <sly data-sly-list="${inputItem.children}">
                                                 <sly data-sly-test="${item.name=='selectDropdown'}">
                                                     <sly data-sly-list.selectDropdown="${item.children}">
-                                                        <li data-value="${selectDropdown.selectValue}"><a data-value="${selectDropdown.selectValue}">${selectDropdown.selectLabel}</a></li>
+                                                        <li data-value="${selectDropdown.selectValue}"><a
+                                                                data-value="${selectDropdown.selectValue}">${selectDropdown.selectLabel}</a>
+                                                        </li>
                                                     </sly>
                                                 </sly>
                                             </sly>
@@ -98,11 +101,12 @@
                             <div class="checkbox-div">
                                 <label for="">
                                     <input type="checkbox" id="${listItem.checkboxID}"
-                                        value="${listItem.checkboxValue}">
+                                        value="${listItem.checkboxValue}" checked>
                                     <span class="checkbox"></span>
                                     <span class="checkbox-label">${listItem.checkboxLabel}</span>
                                 </label>
                             </div>
+                            <span class="error-check">please Agree to checkbox</span>
                         </div>
                     </sly>
                 </sly>
@@ -111,5 +115,6 @@
                 data-sly-test="${properties.buttonName}">${properties.buttonName}</button>
         </form>
     </div>
-    <p id="formredirect" hidden="">/content/ifliwebsite/in/en/investment-plans/gift-city-wealth-wise-plan-for-nri/gift-city-thankyou</p>
+    <p id="formredirect" hidden="">
+        ${properties.formredirect}</p>
 </div>

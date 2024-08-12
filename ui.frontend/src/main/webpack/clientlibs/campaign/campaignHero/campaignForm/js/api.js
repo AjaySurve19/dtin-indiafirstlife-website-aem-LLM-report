@@ -1,8 +1,5 @@
-import { giftcitycampaignsubmitNow } from "../../../analytics/js/data-layer";
-import { replaceDomain } from "../../../common/common-style/js/replace-domain";
-import { formreset } from "./giftplanform";
-
-
+import { giftcitycampaignsubmitNow } from "../../../../analytics/js/data-layer";
+import { replaceDomain } from "../../../../common/common-style/js/replace-domain";
 
 export function callTokenizationApiIFLI(autherizedMesg) {
     let apiUrl = apiConfig.tokenbasedapi;
@@ -32,7 +29,7 @@ export function callTokenizationApiIFLI(autherizedMesg) {
 /* Lead Creation API Call */
 function getLeadCreationApi(access_token, autherizedMesg) {
 
-    let nameInput = document.querySelector('.name-input');
+    let nameInput = document.querySelector('.fullname');
     let fullName = nameInput.value.trim();
     let spaceIndex = fullName.indexOf(' ');
     let firstName = spaceIndex !== -1 ? fullName.slice(0, spaceIndex) : fullName;
@@ -44,29 +41,20 @@ function getLeadCreationApi(access_token, autherizedMesg) {
 
     let emailid = document.querySelector('.email-input').value.trim()
 
-    let incomevalue = document.querySelector('.incomevalue-input').value.trim()
+    let incomevalue = document.querySelector('.incomeip').value.trim()
 
-    let educationvalue = document.querySelector('.investform .education-wrapper .selectedText').textContent.trim();
+    let Occupationvalue = document.querySelector('.occupation-input').value.trim();
+
+    let educationvalue = document.querySelector('.campaign-form .education-select .selectedText').textContent.trim();
     if (educationvalue === "Select") {
         educationvalue = null;
     }
 
-    let Occupationvalue = document.querySelector('.investform .occupation-cont .selectedText').textContent.trim();
-    if (Occupationvalue === "Select") {
-        Occupationvalue = null;
+    let genderValue = document.querySelector('.campaign-form .gender-select .selectedText').textContent.trim();
+    if (genderValue === "Select") {
+        genderValue = null;
     }
 
-
-
-    // gender value
-    var genderDivs = document.querySelectorAll('.gender-container div');
-
-    var genderValue = null;
-    genderDivs.forEach(function (div) {
-        if (div.classList.contains('active')) {
-            genderValue = div.textContent.trim();
-        }
-    });
 
     var currentUrl = window.location.href;
     var searchParams = new URLSearchParams(new URL(currentUrl).search);
@@ -131,13 +119,16 @@ function getLeadCreationApi(access_token, autherizedMesg) {
 
         if (resp.statusCode == 200 && resp.responseJson.IsSuccess == true) {
             window.location.href = replaceDomain(document.querySelector(".campaign-form-wrapper #formredirect").textContent);
-            let nameInput = document.querySelector('.name-input');
+            let nameInput = document.querySelector('.fullname');
             let fullName = nameInput.value.trim();
             sessionStorage.setItem("city_username", fullName);
             var leadid = resp.responseJson.Message.split(" ");
             var leadSource = requestData.source;
             giftcitycampaignsubmitNow(leadid[leadid.length - 1], leadSource, requestData.mobileNumber, requestData.emailid, requestData.DOB, incomevalue, educationvalue, Occupationvalue, requestData.gender, 'gift city campaign lead form', '')
-            formreset();
+            $('.campaign-form')[0].reset();
+            $('.campaign-form').find('.error-txt').text('')
+            $('.campaign-form').find('.error-txt').removeClass('d-block');
+            $('.campaign-form').find('input').removeClass('error-active');
         } else {
             if (resp.responseJson.error) {
                 apiError.textContent = resp.responseJson.error;
