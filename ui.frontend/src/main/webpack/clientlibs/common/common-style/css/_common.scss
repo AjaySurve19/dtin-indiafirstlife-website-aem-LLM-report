@@ -199,6 +199,19 @@ b {
         margin-bottom: 0px;
     }
 }
+.break-word{
+    p{
+        word-break: break-word !important;
+    }
+    
+}
+.break-all{
+    p{
+        word-break: break-all !important;
+    }
+   
+}
+
 
 // spacers
 .pdtb-32-mb-16 {
