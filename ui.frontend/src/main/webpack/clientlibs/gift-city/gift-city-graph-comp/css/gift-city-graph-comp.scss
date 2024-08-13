@@ -6,7 +6,7 @@
   > .cmp-container {
     border: 1px solid #26385f;
     border-radius: 24px;
-    padding: 40px 24px;
+    padding: 40px 34px 50px 24px;
     // position: relative;
     @include mobile {
       padding: 16px;
@@ -53,7 +53,6 @@
 
         .slick-prev.slick-disabled:before {
           opacity: 0.25;
-
         }
 
         .slick-next.slick-disabled:before {
@@ -139,8 +138,12 @@
                     .cmp-teaser__image {
                       .cmp-image {
                         img {
-                          width: 40px;
-                          height: 40px;
+                          width: 32px;
+                          height: 30px;
+                          @include mobile {
+                            width: 32px;
+                            height: 32px;
+                          }
                         }
                       }
                     }
@@ -148,7 +151,7 @@
                 }
               }
             }
-            .gift-city-graph-image{
+            .gift-city-graph-image {
               .cmp-image {
                 .cmp-image__picture {
                   img {
@@ -224,7 +227,7 @@
             display: flex;
           }
         }
-        >.slick-dots {
+        > .slick-dots {
           li.slick-active button:before {
             background: #f26522;
             height: 10px;
@@ -241,7 +244,7 @@
               width: 0px;
 
               &:before {
-                background: #F9E1B3;
+                background: #f9e1b3;
                 border-radius: 50%;
                 content: "";
                 width: 8px;
@@ -255,7 +258,10 @@
           border: 1px solid var(--Grays-Gray-300, #b3b0b1);
           background: var(--Grays-White, #fff);
           flex: 1;
-          margin-right: 16px;
+          max-width: 616px;
+          @include mobile {
+            margin-right: 16px;
+          }
           > .cmp-teaser {
             padding: 32px;
             @include mobile {
@@ -264,6 +270,15 @@
             .cmp-teaser__content {
               .cmp-teaser__title {
                 margin-bottom: 24px;
+                //styleName: Common/Para 1 Medium;
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 18.56px;
+                color: #26385F;
+                @include mobile {
+                  font-size: rem(14px);
+                }
               }
               .cmp-teaser__description {
                 display: flex;
@@ -296,7 +311,7 @@
 }
 
 .gift-city-footer {
-  background-color: #19417A;
+  background-color: #19417a;
   .cmp-container {
     padding: 24px 40px;
     @include mobile {
@@ -307,7 +322,7 @@
       font-size: rem(14px);
       font-weight: map-get($font-weights, regular);
       line-height: 19.6px;
-      color: #FFFFFF;
+      color: #ffffff;
       letter-spacing: -0.2px;
       @include mobile {
         font-weight: map-get($font-weights, medium);
@@ -320,9 +335,8 @@
       font-size: rem(14px);
       font-weight: map-get($font-weights, regular);
       line-height: 19.6px;
-      color: #FFFFFF;
+      color: #ffffff;
       letter-spacing: -0.2px;
     }
   }
 }
-
