@@ -10,12 +10,15 @@
                             <sly data-sly-list="${inputItem.children}">
                                 <sly data-sly-test="${item.name=='inputMultifieldInner'}">
                                     <sly data-sly-list.inputItemInner="${item.children}">
-                                        <div class="input-div" data-sly-test="${inputItemInner.inputLabel}">
-                                            <label for=" ${inputItemInner.inputId}">${inputItemInner.inputLabel}</label>
+                                        <div class="input-div ${inputItemInner.inputId}" data-sly-test="${inputItemInner.inputLabel}">
+                                            <label for="${inputItemInner.inputId}">${inputItemInner.inputLabel}</label>
                                             <input type="text" class="campaign-form-input ${inputItemInner.inputId}"
                                                 data-validation="${inputItemInner.inputValidation}"
                                                 id="${inputItemInner.inputId}"
-                                                placeholder="${inputItemInner.inputPlaceholder}" maxlength="${inputItemInner.inputMaxLength}">
+                                                placeholder="${inputItemInner.inputPlaceholder}"
+                                                maxlength="${inputItemInner.inputMaxLength}">
+                                            <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                                                alt="right-icon-placeholder" class="right-icon-place">
                                             <span class="error-txt"></span>
                                         </div>
                                     </sly>
@@ -100,13 +103,13 @@
                         <div class="checkbox-wrapper" data-sly-test="${listItem.checkboxLabel}">
                             <div class="checkbox-div">
                                 <label for="">
-                                    <input type="checkbox" id="${listItem.checkboxID}"
-                                        value="${listItem.checkboxValue}" checked>
+                                    <input type="checkbox" id="${listItem.checkboxID}" value="${listItem.checkboxValue}"
+                                        checked>
                                     <span class="checkbox"></span>
                                     <span class="checkbox-label">${listItem.checkboxLabel}</span>
                                 </label>
                             </div>
-                            <span class="error-check">please Agree to checkbox</span>
+                            <span class="error-check">Please agree to checkbox</span>
                         </div>
                     </sly>
                 </sly>

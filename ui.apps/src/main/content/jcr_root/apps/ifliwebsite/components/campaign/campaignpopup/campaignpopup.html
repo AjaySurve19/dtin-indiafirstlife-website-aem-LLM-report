@@ -1,12 +1,13 @@
-<div class="campaing-popup-container">
+<div class="campaing-popup-container" id="${properties.CampaignpopupID}">
     <div class="campaing-popup-wrapper">
         <div class="campaing-popup-content">
             <span class="close-btn" id="closePopupBtn"></span>
             <div class="popup-content">
-                <h3>Insure and earn returns</h3>
-                <p>At IndiaFirst Life, we come to work every day with the goal of making insurance easily available to
-                    every Indian household. We’ve come a long way from that day in November 2009, when as the 22nd
-                    entrant in the private Life Insurance Industry, we sold our first policy. </p>
+                <div class="popup-content-title-wrap">
+                    <img data-sly-test="${properties.popupIcon}" src="${properties.popupIcon}" alt="phone-white">
+                    <span class="popup-content-title" data-sly-test="${properties.popupTitle}">${properties.popupTitle}</span>
+                </div>
+                <div class="popup-content-desc" data-sly-test="${properties.popUpDesc @context='html'}">${properties.popUpDesc @context='html'}</div>
             </div>
         </div>
     </div>
