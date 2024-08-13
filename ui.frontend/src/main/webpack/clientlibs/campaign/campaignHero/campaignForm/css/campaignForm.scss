@@ -3,21 +3,29 @@
 @import "../../../../common/common-style/css/color";
 
 .campaign-form-wrapper {
+  @include mobile {
+    margin-top: 32px;
+  }
+
   .campaign-main-container {
     max-width: 508px;
     width: 100%;
     border-radius: 16px;
-    background: $un-blue;
-    padding: 19px 24px 15px 24px;
+    // background: $un-blue;
+    padding: 30px 0 0 0;
+
+    @include mobile {
+      padding: 0 16px;
+    }
 
     .campaign-form-title {
       color: $Aubergine;
       font-family: $gotham-pro;
-      font-size: rem(14px);
+      font-size: rem(16px);
       font-weight: map-get($font-weights, medium);
-      line-height: 16.24px;
+      line-height: 18.56px;
       letter-spacing: -0.2px;
-      border-bottom: 0.3px solid $Aubergine;
+      border-bottom: 0.3px solid #898587;
       display: block;
       padding-bottom: 5px;
     }
@@ -32,11 +40,12 @@
         align-self: stretch;
         margin-bottom: 8px;
 
-        &:last-child {
-          margin-bottom: 0;
-        }
+        // &:last-child {
+        //   margin-bottom: 0;
+        // }
 
         &.city-zipcode-wrapper {
+          margin-bottom: 17.5px;
           .city-zipcode {
             display: flex;
             max-width: 222px;
@@ -54,14 +63,43 @@
         }
 
         .input-div {
+          &.visibility-hidden {
+            visibility: hidden;
+          }
+          &.dsp-none {
+            display: none !important;
+          }
+
           display: flex;
           flex-direction: column;
           align-items: flex-start;
           gap: 2px;
           flex: 1 0 0;
-          max-width: 219px;
+          max-width: 100%;
           width: 100%;
           position: relative;
+
+          &.dateinput {
+            position: relative;
+            &::after {
+              content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+              cursor: pointer;
+              display: inline;
+              height: 18px;
+              margin-left: 8px;
+              position: absolute;
+              right: 6%;
+              width: 18px;
+              top: 27px;
+
+              @include mobile {
+                right: 10%;
+                width: 16px;
+                height: 16px;
+                top: 25px;
+              }
+            }
+          }
 
           label {
             color: $Aubergine;
@@ -94,6 +132,15 @@
             letter-spacing: -0.2px;
             width: 100%;
 
+            &::placeholder {
+              color: #9e9a9b;
+              font-family: $gotham-pro;
+              font-size: rem(12px);
+              font-weight: map-get($font-weights, regular);
+              line-height: 16px;
+              letter-spacing: -0.1px;
+            }
+
             &.right-img {
               content: url("/content/dam/ifliwebsite/icons/calnder-icon.svg");
               width: 18px;
@@ -102,6 +149,17 @@
               right: 15px;
               top: 10px;
             }
+          }
+          .right-icon-place {
+            cursor: pointer;
+            display: none;
+            height: 24px;
+            margin-left: 8px;
+            position: absolute;
+            right: 2%;
+            top: 27px;
+            width: 24px;
+            z-index: 1;
           }
         }
 
@@ -116,7 +174,22 @@
             background: $white-1;
             justify-content: space-between;
 
-            .rotate_img {
+            .selectedText {
+              color: $Aubergine;
+              font-family: $gotham-pro;
+              font-size: rem(14px);
+              font-weight: map-get($font-weights, medium);
+              line-height: 16.24px;
+              letter-spacing: -0.2px;
+
+              @include mobile {
+                color: #898587;
+                font-size: rem(12px);
+                line-height: 13.92px;
+              }
+            }
+
+            &.rotate_img {
               &::after {
                 height: 24px;
               }
@@ -131,17 +204,25 @@
                 text-overflow: ellipsis;
               }
             }
+
+            li {
+              padding: 14px 16px;
+            }
           }
         }
       }
 
       .checkbox-wrapper {
-        margin-top: 42.5px;
+        margin-top: 7.5px;
 
         /* Hide the default checkbox */
         input[type="checkbox"] {
           position: absolute;
           opacity: 0;
+          z-index: 1;
+          width: 14px;
+          height: 14px;
+          cursor: pointer;
         }
 
         /* Style for the custom checkbox container */
@@ -152,9 +233,9 @@
 
         /* Style for the custom checkbox */
         .checkbox {
-          display: inline-block;
-          width: 20px; /* Adjust size of checkbox */
-          height: 20px; /* Adjust size of checkbox */
+          display: block;
+          width: 14px;
+          height: 14px;
           border: 1px solid #999;
           border-radius: 3px;
           position: relative;
@@ -164,22 +245,18 @@
 
         /* Checked state style for the custom checkbox */
         input[type="checkbox"]:checked + .checkbox {
-          background-color: #2196f3; /* Change background color when checked */
-          border-color: #2196f3; /* Change border color when checked */
+          border: none;
         }
 
         /* Checkmark inside the custom checkbox */
         .checkbox::after {
-          content: "";
+          content: url("/content/dam/ifliwebsite/banner/checkbox.svg");
           position: absolute;
           display: none;
-          left: 6px; /* Position checkmark horizontally */
-          top: 2px; /* Position checkmark vertically */
-          width: 5px;
-          height: 10px;
+          width: 14px;
+          height: 14px;
           border: solid white;
           border-width: 0 2px 2px 0;
-          transform: rotate(45deg);
         }
 
         /* Show checkmark when checkbox is checked */
@@ -202,10 +279,11 @@
           .checkbox-label {
             color: #4d4b4c;
             font-family: $gotham-pro;
-            font-size: rem(8px);
+            font-size: rem(10px);
             font-weight: map-get($font-weights, regular);
-            line-height: 11.2px;
+            line-height: 14px;
             letter-spacing: -0.2px;
+            max-width: 90%;
 
             @include mobile {
               font-size: rem(10px);
@@ -213,6 +291,42 @@
               letter-spacing: -0.2px;
             }
           }
+        }
+        .error-check {
+          color: #ed1c24;
+          display: none;
+          font-size: 9pt;
+          font-weight: 400;
+          letter-spacing: -0.2px;
+          line-height: 14px;
+
+          &.dsp-block {
+            display: block !important;
+          }
+        }
+      }
+
+      .get-it-now-btn {
+        display: flex;
+        max-width: 206px;
+        width: 100%;
+        height: 48px;
+        padding: 0px 24px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        color: #000;
+        font-family: $gotham-pro;
+        font-size: rem(14px);
+        font-weight: map-get($font-weights, medium);
+        line-height: 16.24px;
+        border-radius: 100px;
+        background: #e3cd8e;
+        border: none;
+        margin-top: 24px;
+
+        @include mobile {
+          max-width: 100%;
         }
       }
     }

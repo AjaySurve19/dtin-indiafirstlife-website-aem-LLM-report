@@ -59,6 +59,10 @@
             width: 150px;
         }
 
+        @include mobile {
+            left: 0;
+        }
+
         &.d-none-popup {
             display: none;
         }
@@ -79,14 +83,20 @@
             font-weight: map-get($font-weights, medium); //figma 400
             line-height: 13.92px;
 
+            &:first-child {
+                border-bottom: 0.4px solid $twilight;
+            }
+
             img {
                 position: absolute;
                 left: 16px;
                 bottom: 8px;
+                width: 24px;
+                height: 24px;
             }
 
             &.copylink {
-                border-bottom: 0.4px solid $twilight;
+                // border-bottom: 0.4px solid $twilight;
                 // &img{
                 //     content: url('/content/dam/ifliwebsite/icons/share-link.svg');
                 // }

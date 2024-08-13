@@ -151,9 +151,9 @@ const cliArray = [
   { name: "iflloader", module: "common" },
   { name: 'footerCustom', module: 'navigationifl' },
   { name: 'halfImageHalfContent', module: 'aboutus' },
-  { name: 'InsurancekiKitabcomp', module: 'InsuranceKiKitab' },
-  { name: 'indexpage', module: 'InsuranceKiKitab' },
-  { name: 'accidentaldeathbenefit', module: 'InsuranceKiKitab' },
+  { name: 'InsurancekiKitabcomp', module: 'InsurancekiKitab' },
+  { name: 'indexpage', module: 'InsurancekiKitab' },
+  { name: 'accidentaldeathbenefit', module: 'InsurancekiKitab' },
   { name: 'viewCount', module: 'viewCount' },
   { name: 'IncometaxforFY', module: 'toolsandcalculators' },
   { name: 'viewcount', module: 'viewcount' },
@@ -210,6 +210,8 @@ const cliArray = [
   { name: 'campaignplan', module: 'campaign' },
   { name: 'campaignHeader', module: 'campaign' },
   { name: 'commoncoiHospicare', module: 'customer-services' },
+  { name: 'wisePlan', module: 'campaign' },
+  { name: 'giftcitygraphcomp', module: 'gift-city' },
 
 
 

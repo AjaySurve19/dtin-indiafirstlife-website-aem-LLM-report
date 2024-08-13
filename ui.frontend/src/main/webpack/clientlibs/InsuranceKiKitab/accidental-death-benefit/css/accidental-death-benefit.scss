@@ -379,10 +379,10 @@
             .dropdown_wrap {
               p {
                 color: #19417a;
+                
                 // font-family: "Devanagari MT";
                 font-size: rem(18px);
                 font-weight: map-get($font-weights, bold);
-
                 @include mobile {
                   color: $primary-white;
                 }
@@ -680,7 +680,7 @@
             .dropdown_wrap {
               p {
                 color: #c64a00;
-                font-family: "Devanagari MT";
+                // font-family: "Devanagari MT";
                 font-size: rem(18px);
                 font-weight: map-get($font-weights, bold);
 

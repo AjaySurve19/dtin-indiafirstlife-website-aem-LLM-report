@@ -24,17 +24,18 @@
 
 }
 
-.header {
-    height: 120px;
-
-    @include tab {
-        height: 100px;
+.cmp-experiencefragment--header {
+    .header {
+        height: 120px;
+    
+        @include tab {
+            height: 100px;
+        }
+    
+        @include mobile {
+            height: 112px;
+        }
     }
-
-    @include mobile {
-        height: 112px;
-    }
-
 }
 
 .arrowimage-rotation {

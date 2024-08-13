@@ -1,107 +1,80 @@
 <div class="campaign-form-wrapper">
+    <div class="api-error"></div>
     <div class="campaign-main-container">
-        <span class="campaign-form-title">Start by filling the details below</span>
+        <span class="campaign-form-title">${properties.formTitle}</span>
         <form class="campaign-form">
-            <div class="input-wrapper">
-                <div class="input-div">
-                    <label for="">Name</label>
-                    <input type="text" class="campaign-form-input">
-                </div>
-                <div class="input-div">
-                    <label for="">Name</label>
-                    <div class="dropdown_container campaign-dropdown">
-                        <div class="dropdown_wrap">
-                            <p class="selectedText">Select</p>
-                            <ul class="dropdown-content life-assured-dropdown dsp-none" id="states">
-                                <li data-value="select"><a data-value="select">Select</a></li>
-                                <li data-value="andhra pradesh"><a data-value="andhra pradesh">Andhra Pradesh</a></li>
-                                <li data-value="assam"><a data-value="assam">Assam</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="input-wrapper">
-                <div class="input-div">
-                    <label for="">Name</label>
-                    <input type="text" class="campaign-form-input">
-                </div>
-                <div class="input-div">
-                    <label for="">Name</label>
-                    <div class="dropdown_container campaign-dropdown">
-                        <div class="dropdown_wrap">
-                            <p class="selectedText">Select</p>
-                            <ul class="dropdown-content life-assured-dropdown dsp-none" id="states">
-                                <li data-value="select"><a data-value="select">Select</a></li>
-                                <li data-value="andhra pradesh"><a data-value="andhra pradesh">Andhra Pradesh</a></li>
-                                <li data-value="assam"><a data-value="assam">Assam</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="input-wrapper">
-                <div class="input-div">
-                    <label for="">Name</label>
-                    <input type="text" class="campaign-form-input">
-                </div>
-                <div class="input-div">
-                    <label for="">Name</label>
-                    <div class="dropdown_container campaign-dropdown">
-                        <div class="dropdown_wrap">
-                            <p class="selectedText">Select</p>
-                            <ul class="dropdown-content life-assured-dropdown dsp-none" id="states">
-                                <li data-value="select"><a data-value="select">Select</a></li>
-                                <li data-value="andhra pradesh"><a data-value="andhra pradesh">Andhra Pradesh</a></li>
-                                <li data-value="assam"><a data-value="assam">Assam</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="input-wrapper">
-                <div class="input-div">
-                    <label for="">Name</label>
-                    <input type="text" class="campaign-form-input">
-                </div>
-                <div class="input-div">
-                    <label for="">Name</label>
-                    <div class="dropdown_container campaign-dropdown">
-                        <div class="dropdown_wrap">
-                            <p class="selectedText">Select</p>
-                            <ul class="dropdown-content life-assured-dropdown dsp-none" id="states">
-                                <li data-value="select"><a data-value="select">Select</a></li>
-                                <li data-value="andhra pradesh"><a data-value="andhra pradesh">Andhra Pradesh</a></li>
-                                <li data-value="assam"><a data-value="assam">Assam</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="input-wrapper city-zipcode-wrapper">
-                <div class="city-zipcode">
-                    <div class="input-div city">
-                        <label for="">Name</label>
-                        <div class="dropdown_container campaign-dropdown cityDrop">
-                            <div class="dropdown_wrap">
-                                <p class="selectedText">Select</p>
-                                <ul class="dropdown-content life-assured-dropdown dsp-none" id="states">
-                                    <li data-value="select"><a data-value="select">Select</a></li>
-                                    <li data-value="andhra pradesh"><a data-value="andhra pradesh">Andhra Pradesh</a>
-                                    </li>
-                                    <li data-value="assam"><a data-value="assam">Assam</a></li>
-                                </ul>
+            <sly data-sly-list="${resource.children}">
+                <sly data-sly-test="${item.name=='inputMultifield'}">
+                    <sly data-sly-list.inputItem="${item.children}">
+                        <div class="input-wrapper">
+                            <sly data-sly-list="${inputItem.children}">
+                                <sly data-sly-test="${item.name=='inputMultifieldInner'}">
+                                    <sly data-sly-list.inputItemInner="${item.children}">
+                                        <div class="input-div ${inputItemInner.inputId}" data-sly-test="${inputItemInner.inputLabel}">
+                                            <label for="${inputItemInner.inputId}">${inputItemInner.inputLabel}</label>
+                                            <input type="text" class="campaign-form-input ${inputItemInner.inputId}"
+                                                data-validation="${inputItemInner.inputValidation}"
+                                                id="${inputItemInner.inputId}"
+                                                placeholder="${inputItemInner.inputPlaceholder}"
+                                                maxlength="${inputItemInner.inputMaxLength}">
+                                            <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                                                alt="right-icon-placeholder" class="right-icon-place">
+                                            <span class="error-txt"></span>
+                                        </div>
+                                    </sly>
+                                </sly>
+                            </sly>
+                            <div class="input-div ${inputItem.hideSelectCheck ? '' : 'dsp-none'}">
+                                <label for="">${inputItem.selectLabel}</label>
+                                <div class="dropdown_container campaign-dropdown ${inputItem.selectID}">
+                                    <div class="dropdown_wrap">
+                                        <p class="selectedText">Select</p>
+                                        <ul class="dropdown-content life-assured-dropdown dsp-none"
+                                            id="${selectDropdown.selectId}">
+                                            <sly data-sly-list="${inputItem.children}">
+                                                <sly data-sly-test="${item.name=='selectDropdown'}">
+                                                    <sly data-sly-list.selectDropdown="${item.children}">
+                                                        <li data-value="${selectDropdown.selectValue}"><a
+                                                                data-value="${selectDropdown.selectValue}">${selectDropdown.selectLabel}</a>
+                                                        </li>
+                                                    </sly>
+                                                </sly>
+                                            </sly>
+                                        </ul>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="input-div zipcode">
-                        <label for="">Name</label>
-                        <input type="text" class="campaign-form-input">
-                    </div>
-
+                    </sly>
+                </sly>
+            </sly>
+            <!-- <div class="input-wrapper">
+                <div class="input-div">
+                    <label for="">Date of Birth</label>
+                    <input type="text" class="campaign-form-input" id="dob">
                 </div>
                 <div class="input-div">
-                    <label for="">Name</label>
+                    <label for="">Email</label>
+                    <input type="text" class="campaign-form-input">
+                </div>
+            </div>
+            <div class="input-wrapper">
+                <div class="input-div">
+                    <label for="">Mobile</label>
+                    <input type="text" class="campaign-form-input">
+                </div>
+                <div class="input-div">
+                    <label for="">Occupation</label>
+                    <input type="text" class="campaign-form-input">
+                </div>
+            </div>
+            <div class="input-wrapper">
+                <div class="input-div">
+                    <label for="">Annual Income</label>
+                    <input type="text" class="campaign-form-input">
+                </div>
+                <div class="input-div">
+                    <label for="">Education</label>
                     <div class="dropdown_container campaign-dropdown">
                         <div class="dropdown_wrap">
                             <p class="selectedText">Select</p>
@@ -114,16 +87,37 @@
                     </div>
                 </div>
             </div>
-            <div class="checkbox-wrapper">
-                <div class="checkbox-div">
-                    <label for="">
-                        <input type="checkbox">
-                        <span class="checkbox"></span>
-                        <span class="checkbox-label">I authorise IndiaFirst Life to contact me, even if my number is on the NDNC
-                            registry.</span>
-                    </label>
+            <div class="input-wrapper">
+                <div class="input-div">
+                    <label for="">Pin code</label>
+                    <input type="text" class="campaign-form-input">
                 </div>
-            </div>
+                <div class="input-div visibility-hidden">
+                    <label for="">Pin code</label>
+                    <input type="text" class="campaign-form-input">
+                </div>
+            </div> -->
+            <sly data-sly-list="${resource.children}">
+                <sly data-sly-test="${item.name=='checkboxMultifield'}">
+                    <sly data-sly-list.listItem="${item.children}">
+                        <div class="checkbox-wrapper" data-sly-test="${listItem.checkboxLabel}">
+                            <div class="checkbox-div">
+                                <label for="">
+                                    <input type="checkbox" id="${listItem.checkboxID}" value="${listItem.checkboxValue}"
+                                        checked>
+                                    <span class="checkbox"></span>
+                                    <span class="checkbox-label">${listItem.checkboxLabel}</span>
+                                </label>
+                            </div>
+                            <span class="error-check">Please agree to checkbox</span>
+                        </div>
+                    </sly>
+                </sly>
+            </sly>
+            <button class="get-it-now-btn" id="get-it-now"
+                data-sly-test="${properties.buttonName}">${properties.buttonName}</button>
         </form>
     </div>
+    <p id="formredirect" hidden="">
+        ${properties.formredirect}</p>
 </div>

@@ -5,117 +5,172 @@
 .treasure-content {
     padding: 54px 0px;
 
-    .treasure-content-container {
-        .treasure-date {
-            color: #C8C6C7;
-            font-weight: map-get($font-weights, medium);
-            font-family: $gotham-pro;
-            font-size: rem(18px);
-            line-height: 24px;
+    .treasure-content-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+
+        @include tab {
+            gap: 40px;
+        }
+        @include mobile {
+            gap: 40px;
+            justify-content: center;
         }
 
-        .treasure-title {
-            color: #FFFFFF;
-            font-family: $gotham-pro;
-            font-size: rem(48px);
-            font-weight: map-get($font-weights, medium);
-            line-height: 57px;
-            margin: 22px 0;
-
-            @include mobile {
-                font-size: rem(40px);
-                line-height: 43px;
+        .treasure-content-container {
+            width: 48%;
+            @include tab {
+                width: 100%;
             }
-        }
+            @include mobile {
+                width: 100%;
+                // margin-bottom: 40px;
+            }
+            .treasure-date {
+                color: #C8C6C7;
+                font-weight: map-get($font-weights, medium);
+                font-family: $gotham-pro;
+                font-size: rem(18px);
+                line-height: 24px;
+            }
 
-        .lang-download-share-btn {
-            display: flex;
-            gap: 8px;
+            .treasure-title {
+                color: #FFFFFF;
+                font-family: $gotham-pro;
+                font-size: rem(48px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 57px;
+                margin: 22px 0;
 
-            .lang-drop {
+                @include mobile {
+                    font-size: rem(40px);
+                    line-height: 43px;
+                }
+            }
+
+            .lang-download-share-btn {
                 display: flex;
-                // padding: 16px;
-                border-radius: 100px;
+                gap: 8px;
 
-                .dropdown_container {
-                    background-color: #FFFFFF;
-                    width: 101px;
-                    border-radius: 30px;
+                .lang-drop {
+                    display: flex;
+                    // padding: 16px;
+                    border-radius: 100px;
 
-                    &::after {
-                        width: 24px;
-                        height: 24px;
-                    }
+                    .dropdown_container {
+                        background-color: #FFFFFF;
+                        width: 101px;
+                        border-radius: 30px;
 
-                    .dropdown_wrap {
-                        .selectedText {
-                            color: #000;
+                        &::after {
+                            width: 24px;
+                            height: 24px;
+                        }
+
+                        .dropdown_wrap {
+                            .selectedText {
+                                color: #000;
+                            }
                         }
                     }
                 }
-            }
 
-            .down-load {
-                background: #FFFFFF;
-                padding: 16px;
-                border-radius: 50%;
-                width: 48px;
-                height: 48px;
-
-                img {
-                    width: 16px;
-                    height: 16px;
-                }
-            }
-
-            .share-link__wrapper {
-                border-radius: 100px;
-
-                .share-link__button {
-                    border: transparent;
+                .down-load {
+                    background: #FFFFFF;
+                    padding: 16px;
+                    border-radius: 50%;
                     width: 48px;
                     height: 48px;
+
+                    img {
+                        width: 16px;
+                        height: 16px;
+                    }
+                }
+
+                .share-link__wrapper {
+                    border-radius: 100px;
+
+                    .share-link__button {
+                        border: transparent;
+                        width: 48px;
+                        height: 48px;
+                    }
+
                 }
 
             }
 
-        }
-
-        .line {
-            border-bottom: 1px solid black;
-            margin: 48px 0px;
-            width: 100%;
-        }
-
-        .author {
-            display: flex;
-            gap: 43px;
-
-            @include mobile {
-                flex-direction: column;
-                gap: 32px;
+            .line {
+                border-bottom: 1px solid black;
+                margin: 48px 0px;
+                width: 100%;
+                @include mobile{
+                    margin: 32px 0px;
+                }
             }
 
-            .author-detail {
-                .author-title {
-                    color: #C8C6C7;
-                    font-weight: map-get($font-weights, medium);
-                    font-family: $gotham-pro;
-                    font-size: rem(18px);
-                    line-height: 24px;
+            .author {
+                display: flex;
+                gap: 43px;
+
+                @include mobile {
+                    flex-direction: column;
+                    gap: 32px;
                 }
 
-                .author-name {
-                    color: #FFFFFF;
-                    font-weight: map-get($font-weights, medium);
-                    font-family: $gotham-pro;
-                    font-size: rem(20px);
-                    line-height: 23.2px;
-                }
+                .author-detail {
+                    .author-title {
+                        color: #C8C6C7;
+                        font-weight: map-get($font-weights, medium);
+                        font-family: $gotham-pro;
+                        font-size: rem(18px);
+                        line-height: 24px;
+                    }
 
+                    .author-name {
+                        color: #FFFFFF;
+                        font-weight: map-get($font-weights, medium);
+                        font-family: $gotham-pro;
+                        font-size: rem(20px);
+                        line-height: 23.2px;
+                    }
+
+                }
             }
+
         }
 
+        .picture-treasure-cont {
+            // max-width: 500px;
+            // max-height: 385px;
+            max-width: 450px;
+            max-height: 450px;
+            padding-top: 45px;
+            @include mobile{
+                padding-top: unset;
+            // max-width: 343px;
+            // max-height: 270px;
+            max-width:343px;
+            max-height: 343px;
+            
+
+            }
+            img {
+               
+                flex-shrink: 0;
+                border-radius: 16px;
+                width: 100%;
+                height: 100%;
+
+                @include mobile {
+                    // max-width: 343px;
+                    flex-shrink: 0;
+                    border-radius: 8px;
+                }
+            }
+        }
     }
 }
 
@@ -176,7 +231,7 @@
             }
         }
 
-        .custom-image-with-picture.image.image-object-cover {
+        .custom-image-with-picture.image.image-object-cover{
             .cmp-image {
                 .cmp-image__picture {
                     img {
@@ -205,6 +260,9 @@
                 }
             }
         }
+
+        
+
 
         .treasure-description-section {
             border-bottom: 1px solid #A9A298;
@@ -240,7 +298,14 @@
 
                         .big_title {
                             .cmp-text {
-                                p,h1,h2,h3,h4,h5,h6 {
+
+                                p,
+                                h1,
+                                h2,
+                                h3,
+                                h4,
+                                h5,
+                                h6 {
                                     font-family: $gotham-pro;
                                     font-weight: map-get($font-weights, regular);
                                     font-family: $gotham-pro;
@@ -448,14 +513,16 @@
                 }
 
                 .anchor-card-img {
-                    min-width: 302px;
+                    // min-width: 302px;
+
                     // max-height: 200px;
                     // max-height: 200px;
                     // max-height: 302px;
-                    width: 100%;
+                    // width: 100%;
+                    width: 302px;
                     height: 302px;
                     border-radius: 24px;
-                    
+                    object-fit: cover;
                     @include mobile {
                         max-width: 343px;
                         max-height: 200px;
@@ -699,13 +766,15 @@
                                 gap: 13px;
                                 width: 100%;
                                 max-width: 282px;
-                                .cmp-teaser__link{
+
+                                .cmp-teaser__link {
                                     display: flex;
                                     flex-direction: column-reverse;
                                     gap: 13px;
+
                                     .cmp-teaser__content {
 
-                                       
+
                                         .cmp-teaser__title {
                                             font-family: $gotham-pro;
                                             font-size: rem(16px);
@@ -714,18 +783,19 @@
                                             letter-spacing: -0.20000000298023224px;
                                             text-align: center;
                                             color: #000000;
-    
+
                                             @include mobile {
                                                 font-size: rem(10px);
                                                 line-height: 11px;
                                             }
                                         }
                                     }
+
                                     .cmp-teaser__image {
                                         .cmp-image {
                                             width: 100%;
                                             height: 100%;
-    
+
                                             img {
                                                 max-width: 282px;
                                                 max-height: 282px;
@@ -733,24 +803,24 @@
                                                 height: 100%;
                                                 border-radius: 24px;
 
-                                                
-    
+
+
                                                 @include mobile {
                                                     min-width: 71.75px;
                                                     min-height: 73.51px;
                                                     border-radius: 12px;
-                                                    
+
                                                 }
-    
-    
+
+
                                             }
                                         }
                                     }
                                 }
 
-                             
 
-                              
+
+
                             }
                         }
 
@@ -762,5 +832,54 @@
         }
 
 
+    }
+}
+
+// obje-fit class
+.image-object-contain{
+    .treasure-content-wrapper{
+        .picture-treasure-cont{
+            max-width: 500px ;
+            @include mobile{
+                max-width: 343px;
+            }
+            img {
+                object-fit: contain;
+                display: block;
+                border-radius: 16px;
+                height: auto !important;
+                object-position: top;
+    
+                @include mobile {
+                    object-fit: contain;
+                    display: block;
+                }
+            }
+        }
+    }
+    
+}
+.image-object-cover {
+    .picture-treasure-cont{
+        img {
+            object-fit: cover;
+            border-radius: 16px;
+
+            @include mobile {
+                object-fit: cover;
+            }
+        }
+    }
+}
+.image-object-unset {
+    .picture-treasure-cont{
+        img {
+            object-fit: unset;
+            border-radius: 16px;
+
+            @include mobile {
+                object-fit: unset;
+            }
+        }
     }
 }
