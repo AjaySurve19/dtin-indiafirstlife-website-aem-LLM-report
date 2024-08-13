@@ -29,21 +29,21 @@ export function callTokenizationApiIFLI(autherizedMesg) {
 /* Lead Creation API Call */
 function getLeadCreationApi(access_token, autherizedMesg) {
 
-    let nameInput = document.querySelector('.fullname');
+    let nameInput = document.querySelector('#fullname');
     let fullName = nameInput.value.trim();
     let spaceIndex = fullName.indexOf(' ');
     let firstName = spaceIndex !== -1 ? fullName.slice(0, spaceIndex) : fullName;
     let lastName = spaceIndex !== -1 ? fullName.slice(spaceIndex + 1, fullName.length) : '';
 
-    let mobilevalue = document.querySelector('.mobnumber').value.trim()
+    let mobilevalue = document.querySelector('#mobnumber').value.trim()
 
-    let datevalue = document.querySelector('.dateinput').value.trim()
+    let datevalue = document.querySelector('#dateinput').value.trim()
 
-    let emailid = document.querySelector('.email-input').value.trim()
+    let emailid = document.querySelector('#email-input').value.trim()
 
-    let incomevalue = document.querySelector('.incomeip').value.trim()
+    let incomevalue = document.querySelector('#incomeip').value.trim()
 
-    let Occupationvalue = document.querySelector('.occupation-input').value.trim();
+    let Occupationvalue = document.querySelector('#occupation-input').value.trim();
 
     let educationvalue = document.querySelector('.campaign-form .education-select .selectedText').textContent.trim();
     if (educationvalue === "Select") {

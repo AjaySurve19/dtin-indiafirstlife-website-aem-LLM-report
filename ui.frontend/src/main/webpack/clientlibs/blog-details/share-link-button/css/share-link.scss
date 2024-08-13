@@ -59,6 +59,10 @@
             width: 150px;
         }
 
+        @include mobile {
+            left: 0;
+        }
+
         &.d-none-popup {
             display: none;
         }
