@@ -7,6 +7,7 @@
     border: 1px solid #26385f;
     border-radius: 24px;
     padding: 40px 24px;
+    // position: relative;
     @include mobile {
       padding: 16px;
     }
@@ -21,6 +22,7 @@
           margin-bottom: 34px;
           @include mobile {
             margin-bottom: 23px;
+            font-size: rem(16px);
           }
         }
       }
@@ -30,9 +32,12 @@
         .slick-next {
           position: absolute;
           right: 21px;
-          top: -48px;
+          top: -60px;
           width: 24px;
           height: 24px;
+          @include mobile {
+            top: -43px;
+          }
 
           &::before {
             content: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png");
@@ -40,11 +45,15 @@
             display: block;
             height: 24px;
             width: 24px;
+            @include mobile {
+              content: url("/content/dam/ifliwebsite/icons/Arrow-btn-rigth-mob.svg");
+            }
           }
         }
 
         .slick-prev.slick-disabled:before {
           opacity: 0.25;
+
         }
 
         .slick-next.slick-disabled:before {
@@ -53,13 +62,14 @@
         }
 
         .slick-prev {
-          left: 90.4%;
+          right: 75px;
+          left: unset;
           position: absolute;
-          top: -47px;
+          top: -60px;
           width: 24px;
           height: 24px;
           @include mobile {
-            left: 65.4%;
+            top: -43px;
           }
 
           &::before {
@@ -68,6 +78,10 @@
             display: block;
             height: 24px;
             width: 24px;
+            @include mobile {
+              content: url("/content/dam/ifliwebsite/icons/Arrow-btn-rigth-mob.svg");
+              transform: rotate(180deg);
+            }
           }
         }
         .gift-city-graph-slick {
