@@ -10,6 +10,11 @@ export function callTokenizationApiIFLI(autherizedMesg) {
 
     xhr.addEventListener("readystatechange", function () {
         if (this.readyState === 4) {
+            
+            if (document.querySelector('.iflloader-section') != "") {
+                document.querySelector('.iflloader-section').style.display = "none";
+
+            }
             var access_token = JSON.parse(this.responseText).access_token;
             getLeadCreationApi(access_token, autherizedMesg);
         }
@@ -130,6 +135,10 @@ function getLeadCreationApi(access_token, autherizedMesg) {
             $('.campaign-form').find('.error-txt').removeClass('d-block');
             $('.campaign-form').find('input').removeClass('error-active');
         } else {
+            if (document.querySelector('.iflloader-section') != "") {
+                document.querySelector('.iflloader-section').style.display = "none";
+
+            }
             if (resp.responseJson.error) {
                 apiError.textContent = resp.responseJson.error;
                 apiError.style.display = 'block';
