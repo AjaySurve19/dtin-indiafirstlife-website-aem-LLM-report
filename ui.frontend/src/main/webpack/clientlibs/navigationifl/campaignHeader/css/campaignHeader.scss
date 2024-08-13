@@ -52,6 +52,11 @@
     }
 
     .buttons {
+      &.without-border {
+        a {
+          border: none;
+        }
+      }
       a {
         display: flex;
         height: 40px;

@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', function () {
 
     dobCalenderInitialization();
+    crossIconFunctionalityEvents();
 
     if (window.matchMedia('(max-width: 768px)').matches) {
         $('.gift-city-wrapper .gift-city-left .banner-cards >.cmp-container').slick({
@@ -8,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
             slidesToScroll: 1,      // Number of slides to scroll at once
             dots: true,             // Enable dots (bullet points)
             infinite: true,         // Enable infinite scrolling
-            arrows: true,           // Enable navigation arrows
+            arrows: false,           // Enable navigation arrows
             responsive: [
                 {
                     breakpoint: 768,
@@ -20,18 +21,21 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    $('.banner-cards .cmp-teaser__link').on('click', function(event) {
+    $('.banner-cards .cmp-teaser__link').on('click', function (event) {
         event.preventDefault();
-        $('.campaing-popup-container').addClass('center-grid');
+        if ($(this).closest('.cmp-teaser').attr('id') == $('.campaing-popup-container').attr('id')) {
+            $('.campaing-popup-container').addClass('center-grid');
+        }
     })
-    
-    $('#closePopupBtn').on('click', function(event) {
+
+    $('#closePopupBtn').on('click', function (event) {
         $('.campaing-popup-container').removeClass('center-grid');
     })
 
-    $('#authoriseId').on('click', function(event) {
+    $('#authoriseId').on('click', function (event) {
         $(this).parents('.checkbox-wrapper').find('.error-check').toggleClass('dsp-block')
     })
+
 
 });
 
@@ -236,6 +240,7 @@ function airDatePickerFn(element) {
                 $(element).next().removeClass('d-block');
                 $(element).next().text('');
             },
+            maxDate: new Date()
         });
     }
     airDatepicker.init();
@@ -253,3 +258,44 @@ function formatDate(date) {
 
     return day + '/' + month + '/' + year;
 }
+
+function crossIconFunctionalityEvents() {
+    var crossIcons = $('.input-div .right-icon-place');
+    var inputFields = $('.input-div input');
+
+    // Event handler for cross icon clicks
+    crossIcons.on('click', function (event) {
+        var inputWrapper = $(event.target).closest('.input-div');
+        var inputField = inputWrapper.find('input');
+
+        // Check if the input field's ID is 'dateinput'
+        if (inputField.attr('id') !== 'dateinput') {
+            inputField.val('');
+            inputField.removeClass('error-active');
+            inputWrapper.find('.error-txt').text('');
+            $(this).hide();
+        }
+    });
+
+    // Event handler for input changes
+    inputFields.on('input', function (event) {
+        var inputField = $(event.target);
+
+        // Check if the input field's ID is 'dateinput'
+        if (inputField.attr('id') !== 'dateinput') {
+            var crossIcon = inputField.closest('.input-div').find('.right-icon-place');
+            if (crossIcon.length) {
+                if (inputField.val().trim() !== '') {
+                    crossIcon.show();
+                } else {
+                    crossIcon.hide();
+                }
+            }
+        } else {
+            // Hide cross icon for the input field with ID 'dateinput'
+            $(event.target).closest('.input-div').find('.right-icon-place').hide();
+        }
+    });
+}
+
+

@@ -155,30 +155,46 @@
       display: flex;
       justify-content: flex-end;
       align-items: flex-start;
-      gap: 32px;
+      gap: 12px;
       align-self: stretch;
       flex-direction: column;
 
-      h3 {
-        color: $white-1;
-        font-family: $gotham-pro;
-        font-size: rem(18px);
-        font-weight: map-get($font-weights, medium);
-        line-height: 24px;
+      .popup-content-title-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        column-gap: 12px;
+
+        .popup-content-title {
+          color: $white-1;
+          font-family: $gotham-pro;
+          font-size: rem(18px);
+          font-weight: map-get($font-weights, medium);
+          line-height: 24px;
+        }
       }
-      p {
-        color: $white-1;
-        font-family: $gotham-pro;
-        font-size: rem(14px);
-        font-weight: map-get($font-weights, regular);
-        line-height: 19.6px;
-        letter-spacing: -0.2px;
+      .popup-content-desc {
+        p,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        span {
+          color: $white-1;
+          font-family: $gotham-pro;
+          font-size: rem(14px);
+          font-weight: map-get($font-weights, regular);
+          line-height: 19.6px;
+          letter-spacing: -0.2px;
+        }
       }
     }
   }
 
   .close-btn {
-    background: url("/content/dam/ifliwebsite/icons/discard-black.svg");
+    background: url("/content/dam/ifliwebsite/icons/discard-white.svg");
     background-repeat: no-repeat;
     background-size: contain;
     color: #aaa;
