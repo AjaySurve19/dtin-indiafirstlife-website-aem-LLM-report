@@ -163,12 +163,17 @@
 
             @include tab {
               position: relative;
-              padding: 0 16px;
+              // padding: 0 16px;
               padding-top: 32px;
             }
 
             @include mobile {
               position: relative;
+              padding: 0 16px;
+              gap: 0;
+            }
+
+            .slick-track {
               padding: 0 16px;
             }
 
@@ -177,8 +182,9 @@
 
               @include mobile {
                 max-width: unset;
-                margin: 0 12px;
+                // margin: 0 12px;
                 width: 100%;
+                margin-right: 20px;
 
                 &:first-child,
                 &:last-child {
@@ -197,7 +203,8 @@
                   padding: 8px 16px;
 
                   @include mobile {
-                    flex-direction: row-reverse;
+                    flex-direction: row;
+                    justify-content: space-between;
                   }
 
                   &::after {
@@ -205,6 +212,9 @@
 
                     @include mobile {
                       display: block;
+                      position: relative;
+                      right: 0;
+                      top: 0;
                     }
                   }
                   .cmp-teaser__content {
@@ -257,7 +267,7 @@
       width: 100%;
       max-width: 548px;
 
-      @media screen and (min-width: 1400px){
+      @media screen and (min-width: 1400px) {
         padding-left: 45px;
       }
 

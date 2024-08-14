@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (window.matchMedia('(max-width: 768px)').matches) {
         $('.gift-city-wrapper .gift-city-left .banner-cards >.cmp-container').slick({
-            slidesToShow: 2.5,        // Number of slides to show at once
+            slidesToShow: 2,        // Number of slides to show at once
             slidesToScroll: 1,      // Number of slides to scroll at once
             dots: true,             // Enable dots (bullet points)
             infinite: true,         // Enable infinite scrolling
@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 {
                     breakpoint: 768,
                     settings: {
-                        slidesToShow: 2.2   // Adjust number of slides to show on smaller screens
+                        slidesToShow: 2   // Adjust number of slides to show on smaller screens
                     }
                 }
             ]
