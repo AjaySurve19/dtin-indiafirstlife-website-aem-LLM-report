@@ -69,15 +69,14 @@ export function renderMyApplication(applicationObj, identifier) {
             let ptsData = responses[1]?.PTS_DataResponse[0];
 
 
-            policyStatus = "wip"
+            // policyStatus = "wip"
             if (policyStatus.toLowerCase().includes("wip") || policyStatus.toLowerCase().includes("pending")) {
-                const applicationNumber = "UZ8459138"; // Set or retrieve your application number
+                // const applicationNumber = "UZ8459138"; // Set or retrieve your application number
 
                 simplifyFn(applicationNumber)
                     .then(result => {
-                        // console.log('Result:', result);
-                        // $('.policy-app-status').html("");
                         console.log(result[0]);
+                        let resultData = result[0];
                         if (isMobile()) {
                             $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index, resultData));
                             $('.track-yourlife-section').addClass('dsp-none');
@@ -106,8 +105,8 @@ export function renderMyApplication(applicationObj, identifier) {
 }
 
 function generateApplicationHTML(data, policyStatus, ptsData, index, cfrDetailsData) {
-    // let applicationDate = ptsData.PTS_ReceivedTime != "" && ptsData.PTS_ReceivedTime !== undefined ? formatDate(ptsData.PTS_ReceivedTime) : "";
-    let applicationDate = formatDate("2025-03-22 10:21:00");
+    let applicationDate = ptsData.PTS_ReceivedTime != "" && ptsData.PTS_ReceivedTime !== undefined ? formatDate(ptsData.PTS_ReceivedTime) : "";
+    // let applicationDate = formatDate("2025-03-22 10:21:00");
 
     let policyStatusHTML = '';
     if (!policyStatus.toLowerCase().includes("post issuance status")) {
@@ -472,8 +471,8 @@ async function simplifyFn(applicationNumber) {
         if ($('.message.error-txt').length > 0) {
             $('.message.error-txt').remove();
         }
-        // $('.wrapper.active').append(`<div class="error-txt message">${responseSimplify.message}</div>`);
-        // $('.trackapplicationstatus').addClass('dsp-none');
+        $('.wrapper.active').append(`<div class="error-txt message">${responseSimplify.message}</div>`);
+        $('.trackapplicationstatus').addClass('dsp-none');
     }
 
 }
