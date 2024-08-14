@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (window.matchMedia('(max-width: 768px)').matches) {
         $('.gift-city-wrapper .gift-city-left .banner-cards >.cmp-container').slick({
-            slidesToShow: 2,        // Number of slides to show at once
+            slidesToShow: 2.5,        // Number of slides to show at once
             slidesToScroll: 1,      // Number of slides to scroll at once
             dots: true,             // Enable dots (bullet points)
             infinite: true,         // Enable infinite scrolling
@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 {
                     breakpoint: 768,
                     settings: {
-                        slidesToShow: 2   // Adjust number of slides to show on smaller screens
+                        slidesToShow: 2.2   // Adjust number of slides to show on smaller screens
                     }
                 }
             ]
@@ -32,9 +32,16 @@ document.addEventListener('DOMContentLoaded', function () {
         $('.campaing-popup-container').removeClass('center-grid');
     })
 
-    $('#authoriseId').on('click', function (event) {
-        $(this).parents('.checkbox-wrapper').find('.error-check').toggleClass('dsp-block')
-    })
+    $('#authoriseId').on('click', function () {
+        var $errorCheck = $(this).parents('.checkbox-wrapper').find('.error-check');
+
+        if ($errorCheck.hasClass('dsp-block')) {
+            $errorCheck.removeClass('dsp-block').addClass('dsp-none');
+        } else {
+            $errorCheck.removeClass('dsp-none').addClass('dsp-block');
+        }
+    });
+
 
 
 });
@@ -237,8 +244,8 @@ function airDatePickerFn(element) {
             },
             onSelect: function () {
                 $(element).removeClass('error-active');
-                $(element).next().removeClass('d-block');
-                $(element).next().text('');
+                $(element).next().next().removeClass('d-block');
+                $(element).next().next().text('');
             },
             maxDate: new Date()
         });

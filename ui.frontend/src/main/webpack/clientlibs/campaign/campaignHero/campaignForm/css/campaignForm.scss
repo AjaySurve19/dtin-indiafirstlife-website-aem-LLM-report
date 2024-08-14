@@ -82,7 +82,7 @@
           &.dateinput {
             position: relative;
             &::after {
-              content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+              content: url("/content/dam/ifliwebsite/icons/calender-18img.svg");
               cursor: pointer;
               display: inline;
               height: 18px;
@@ -131,6 +131,7 @@
             line-height: 16.24px;
             letter-spacing: -0.2px;
             width: 100%;
+            padding-right: 35px;
 
             &::placeholder {
               color: #9e9a9b;
@@ -292,7 +293,7 @@
             }
           }
         }
-        .error-check {
+        .error-checkbox {
           color: #ed1c24;
           display: none;
           font-size: 9pt;

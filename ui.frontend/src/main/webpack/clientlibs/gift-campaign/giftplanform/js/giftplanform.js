@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function checkboxstyle() {
-  const agreeCheckbox = document.querySelector(".error-check");
+  const agreeCheckbox = document.querySelector(".error-checkbox");
   const checkbox = document.querySelector(".checkboximg");
 
   checkbox.addEventListener("input", function () {

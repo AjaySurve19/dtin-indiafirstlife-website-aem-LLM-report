@@ -39,7 +39,7 @@ function submitbtnfunctionality() {
         submitBtn.addEventListener("click", function (event) {
             event.preventDefault();
             // giftcitycampaignsubmitNow('','', document.querySelector('.investin-container .mobnumber').value.trim(), document.querySelector('.investin-container .email-input').value.trim(), document.querySelector('.investin-container .dateinput').value.trim(), document.querySelector('.income-education-container .income-wrapper .selectedText ').textContent.trim(), document.querySelector('.education-wrapper  .selectedText ').textContent.trim(), document.querySelector('.occupation-cont  .selectedText ').textContent.trim(), document.querySelector('.gender-container  .active ').textContent.trim(), 'gift city campaign lead form', '')
-            var agreeCheckbox = document.querySelector(".error-check");
+            var agreeCheckbox = document.querySelector(".error-checkbox");
             var checkbox = document.querySelector("#authoriseId");
 
             if (!checkbox.checked) {
