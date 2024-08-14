@@ -52,6 +52,7 @@ public class TokenApiImpl implements TokenApiService {
 		}else {
 			post.addHeader("Authorization",authorization);
 			param = "grant_type=" + URLEncoder.encode(granttype, "UTF-8");
+			logger.info("Into Authorization Header :"+authorization+" grant_type"+granttype);
 		}
 
 		post.setEntity(new StringEntity(param));
@@ -60,11 +61,15 @@ public class TokenApiImpl implements TokenApiService {
 		BufferedReader br = new BufferedReader(new InputStreamReader((httpResponse.getEntity().getContent())));
 		String output;
 		String responseJsonString = "";
-
+		logger.info("statusCode"+statusCode);
 		if (statusCode != 200 && statusCode != 201) {
 			if (httpResponse.getStatusLine().getStatusCode() == 401) {
 				logger.debug("Authorization Failed");
 			} else {
+				while ((output = br.readLine()) != null) {
+					responseJsonString = responseJsonString + output;
+				}
+				logger.debug("Failure Response: "+responseJsonString);
 				//throw new ServiceException(" Failed HTTP Resonse: " + httpResponse.toString());
 			}
 		}
@@ -72,7 +77,7 @@ public class TokenApiImpl implements TokenApiService {
 		while ((output = br.readLine()) != null) {
 			responseJsonString = responseJsonString + output;
 		}
-
+		logger.info("Success responseJsonString"+responseJsonString);
 		accessapi = JsonParser.parseString(responseJsonString).getAsJsonObject();
 		} catch (UnsupportedEncodingException e) {
 			logger.error("UnsupportedEncodingException"+e.getMessage());
@@ -80,6 +85,8 @@ public class TokenApiImpl implements TokenApiService {
 			logger.error("ClientProtocolException"+e.getMessage());
 		} catch (IOException e) {
 			logger.error("IOException"+e.getMessage());
+		}catch (Exception e){
+			logger.error("Exception"+e.getMessage());
 		}
 		return accessapi;
 	}
