@@ -700,7 +700,7 @@ function onlynumeric(event) {
         }
     } else {
         // Display error message if input is empty and mark input as invalid
-        $(currentElement).find(".error-txt").addClass("d-block").text("Please enter a amount");
+        $(currentElement).find(".error-txt").addClass("d-block").text("Please enter an amount");
         fvc.querySelector("input").classList.add("error-active");
         fvc.classList.remove("valid");
     }
@@ -936,7 +936,7 @@ function dobValidation(event) {
         $(currentElement).find(".error-txt").addClass("d-block");
         $(currentElement).find(".error-txt").css("display", "block");
         $(currentElement).find(".error-txt").removeClass("d-none");
-        $(currentElement).find(".error-txt").text("Please Enter Date of Birth");
+        $(currentElement).find(".error-txt").text("please enter date of birth");
         fvc.classList.remove("valid");
         event.currentTarget.classList.add("error-active");
     }

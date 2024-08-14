@@ -124,7 +124,7 @@ function getLeadCreationApi(access_token, autherizedMesg) {
 
         if (resp.statusCode == 200 && resp.responseJson.IsSuccess == true) {
             window.location.href = replaceDomain(document.querySelector(".campaign-form-wrapper #formredirect").textContent);
-            let nameInput = document.querySelector('.fullname');
+            let nameInput = document.querySelector('#fullname');
             let fullName = nameInput.value.trim();
             sessionStorage.setItem("city_username", fullName);
             var leadid = resp.responseJson.Message.split(" ");
@@ -135,10 +135,6 @@ function getLeadCreationApi(access_token, autherizedMesg) {
             $('.campaign-form').find('.error-txt').removeClass('d-block');
             $('.campaign-form').find('input').removeClass('error-active');
         } else {
-            if (document.querySelector('.iflloader-section') != "") {
-                document.querySelector('.iflloader-section').style.display = "none";
-
-            }
             if (resp.responseJson.error) {
                 apiError.textContent = resp.responseJson.error;
                 apiError.style.display = 'block';

@@ -32,9 +32,16 @@ document.addEventListener('DOMContentLoaded', function () {
         $('.campaing-popup-container').removeClass('center-grid');
     })
 
-    $('#authoriseId').on('click', function (event) {
-        $(this).parents('.checkbox-wrapper').find('.error-check').toggleClass('dsp-block')
-    })
+    $('#authoriseId').on('click', function () {
+        var $errorCheck = $(this).parents('.checkbox-wrapper').find('.error-checkbox');
+
+        if ($errorCheck.hasClass('dsp-block')) {
+            $errorCheck.removeClass('dsp-block').addClass('dsp-none');
+        } else {
+            $errorCheck.removeClass('dsp-none').addClass('dsp-block');
+        }
+    });
+
 
 
 });
@@ -237,8 +244,8 @@ function airDatePickerFn(element) {
             },
             onSelect: function () {
                 $(element).removeClass('error-active');
-                $(element).next().removeClass('d-block');
-                $(element).next().text('');
+                $(element).next().next().removeClass('d-block');
+                $(element).next().next().text('');
             },
             maxDate: new Date()
         });
