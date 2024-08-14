@@ -41,10 +41,10 @@ var shareUrlObj = {
         return "https://www.linkedin.com/shareArticle?url=" + url + "&title=" + text + "]";
     },
     instagram(url, text = '') {
-        return "https://www.instagram.com/indiafirst_life/" + url + "&title=" + text + "]";
+        return "https://www.instagram.com/indiafirst_life/";
     },
     whatsapp(url, text = '') {
-        return "https://api.whatsapp.com/send?phone=02262749898" + url + "&title=" + text + "]";
+        return "https://api.whatsapp.com/send?text=" + text + " " + encodeURIComponent(url)+"&utm_srouce=whatsapp";
     },
     // stocktwits(url, text = '') {
     //     return "https://stocktwits.com/symbol/" + text;
