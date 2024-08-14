@@ -11,6 +11,21 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    Array.from($('.dropdown_container.campaign-dropdown:visible li')).forEach(function(eleLi) {
+        $(eleLi).on('click', function(event) {
+            let curTarget = event.target.closest('li');
+            if ($(curTarget).attr('data-value').toLowerCase() == 'select') {
+                $(curTarget).parents('.dropdown_container.campaign-dropdown').next().addClass('dsp-block');
+                $(curTarget).parents('.dropdown_container.campaign-dropdown').next().text('this field is required');
+                $(curTarget).parents('.dropdown_container.campaign-dropdown').addClass('error-active');
+            } else {
+                $(curTarget).parents('.dropdown_container.campaign-dropdown').next().addClass('dsp-none');
+                $(curTarget).parents('.dropdown_container.campaign-dropdown').next().text('');
+                $(curTarget).parents('.dropdown_container.campaign-dropdown').removeClass('error-active');
+            }
+        })
+    })
+
     submitbtnfunctionality();
 
 });
@@ -41,6 +56,18 @@ function submitbtnfunctionality() {
             // giftcitycampaignsubmitNow('','', document.querySelector('.investin-container .mobnumber').value.trim(), document.querySelector('.investin-container .email-input').value.trim(), document.querySelector('.investin-container .dateinput').value.trim(), document.querySelector('.income-education-container .income-wrapper .selectedText ').textContent.trim(), document.querySelector('.education-wrapper  .selectedText ').textContent.trim(), document.querySelector('.occupation-cont  .selectedText ').textContent.trim(), document.querySelector('.gender-container  .active ').textContent.trim(), 'gift city campaign lead form', '')
             var agreeCheckbox = document.querySelector(".error-checkbox");
             var checkbox = document.querySelector("#authoriseId");
+
+            Array.from($('.dropdown_container.campaign-dropdown:visible')).forEach(function (ele) {
+                if ($(ele).find('.selectedText').text().toLowerCase() == 'select') {
+                    $(ele).next().addClass('dsp-block');
+                    $(ele).next().text('this field is required');
+                    $(ele).addClass('error-active');
+                } else {
+                    $(ele).next().addClass('dsp-none');
+                    $(ele).next().text('');
+                    $(ele).removeClass('error-active');
+                }
+            })
 
             if (!checkbox.checked) {
                 agreeCheckbox.style.display = "block";

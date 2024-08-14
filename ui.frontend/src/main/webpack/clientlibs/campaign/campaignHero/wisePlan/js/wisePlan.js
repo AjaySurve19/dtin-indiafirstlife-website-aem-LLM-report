@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
     })
 
     $('#authoriseId').on('click', function () {
-        var $errorCheck = $(this).parents('.checkbox-wrapper').find('.error-check');
+        var $errorCheck = $(this).parents('.checkbox-wrapper').find('.error-checkbox');
 
         if ($errorCheck.hasClass('dsp-block')) {
             $errorCheck.removeClass('dsp-block').addClass('dsp-none');

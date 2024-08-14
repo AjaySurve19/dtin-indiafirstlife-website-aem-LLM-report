@@ -257,6 +257,14 @@
       width: 100%;
       max-width: 548px;
 
+      @media screen and (min-width: 1400px){
+        padding-left: 45px;
+      }
+
+      @media screen and (min-width: 1367px) {
+        padding-left: 65px;
+      }
+
       > .cmp-container {
       }
     }
