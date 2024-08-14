@@ -74,6 +74,34 @@
 
                 </div>
             </div>
+            <script type="application/ld+json">
+                {
+                    "@context": "https://schema.org",
+                    "@type": "Article",
+                    "mainEntityOfPage": {
+                      "@type": "WebPage",
+                      "@id": "${currentPage.path @context='scriptComment'}"
+                    },
+                    "headline": "${dataListitem.treasuretitle @context='scriptComment'}",
+                    "description": "USB",
+                    "image":"${dataListitem.treasureimage @context='scriptComment'}",
+                     "author": {
+                      "@type": "Organization",
+                      "name": "IndiaFirst Life",
+                      "url": "https://www.indiafirstlife.com/"
+                    },
+                     "publisher": {
+                      "@type": "Organization",
+                      "name": "IndiaFirst Life",
+                      "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://www.indiafirstlife.com/content/dam/ifliwebsite/header/logo.png"
+                      }
+                    },
+                    "datePublished": ""
+                   }
+                   
+            </script>
         </sly>
     </sly>
 </sly>
