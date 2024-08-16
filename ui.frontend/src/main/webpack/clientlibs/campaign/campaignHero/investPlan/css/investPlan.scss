@@ -95,7 +95,7 @@
           }
         }
         .banner__right {
-              width: 39.7%;
+          width: 39.7%;
           > .cmp-container {
           }
         }
@@ -121,46 +121,3 @@
     }
   }
 }
-
-// POPUP CSS
-.campaing-popup-container {
-  background: rgba(34, 31, 32, 0.839);
-  height: 100%;
-  left: 0;
-  opacity: 1;
-  position: fixed;
-  top: 0;
-  width: 100%;
-  z-index: 16;
-  display: none;
-
-  .campaing-popup-content {
-    display: flex;
-    max-width: 386px;
-    width: 100%;
-    padding: 40px 32px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-    border-radius: 16px;
-    background: #ffefe4;
-  }
-
-  .close-btn {
-    background: url("/content/dam/ifliwebsite/icons/discard-black.svg");
-    background-repeat: no-repeat;
-    background-size: contain;
-    color: #aaa;
-    cursor: pointer;
-    float: right;
-    font-size: 25px;
-    font-weight: "Gotham Pro", sans-serif;
-    font-weight: 500;
-    height: 24px;
-    position: absolute;
-    right: 15px;
-    top: 15px;
-    width: 24px;
-  }
-}
-// POPUP CSS

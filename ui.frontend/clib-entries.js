@@ -114,6 +114,8 @@ const commonComponents = {
   employeelogin: SOURCE_ROOT + '/clientlibs/employee-login/main.ts',
   taregetinvestigationpopup: SOURCE_ROOT + '/clientlibs/customer-service/ti-popup/main.ts',
   commoncoiHospicare: SOURCE_ROOT + '/clientlibs/customer-services/commoncoi-hospicare/main.ts',
+  giftcitygraphcomp: SOURCE_ROOT + '/clientlibs/gift-city/gift-city-graph-comp/main.ts',
+  qrcodecomp: SOURCE_ROOT + '/clientlibs/qrcode/qrcode-comp/main.ts',
 }
 
 const learnOverviewComponents = {
@@ -174,6 +176,7 @@ const campaign = {
   campaignplantable: SOURCE_ROOT + '/clientlibs/campaign/campaign-plan-table/main.ts',
   campaignplan: SOURCE_ROOT + '/clientlibs/campaign/campaign-plan/main.ts',
   campaignHeader: SOURCE_ROOT + '/clientlibs/navigationifl/campaignHeader/main.ts',
+  wisePlan: SOURCE_ROOT + '/clientlibs/campaign/campaignHero/wisePlan/main.ts',
 }
 
 const languages = {

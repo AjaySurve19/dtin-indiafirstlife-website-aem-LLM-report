@@ -50,11 +50,11 @@ window.addEventListener('resize', function () {
 toggleParagraphs();
 document.addEventListener('DOMContentLoaded', function () { 
     if (window.innerWidth >= 768) {
-        if (document.querySelectorAll(".treasure-featured-card .featured-stories-cards .featured-stories-card-show").length < 8) {
+        if (document.querySelectorAll(".treasure-featured-card .featured-stories-cards .featured-stories-card-show").length <= 8) {
             document.querySelector(".treasure-featured-card .featured-stories-container .treasure-featured-viewall").style.display = 'none'
         }
     } else { 
-        if (document.querySelectorAll(".treasure-featured-card .featured-stories-cards .featured-stories-card-show").length < 4) {
+        if (document.querySelectorAll(".treasure-featured-card .featured-stories-cards .featured-stories-card-show").length <= 4) {
             document.querySelector(".treasure-featured-card .featured-stories-container .treasure-featured-viewall").style.display = 'none'
         }
     }

@@ -429,7 +429,7 @@ function requiredloanammount(element) {
     // Check if the input value matches the numeric pattern
     if (!pattern.test(currentValue)) {
       // Display error message and mark input as invalid
-      document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML = "Please enter a amount";
+      document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML = "Please enter an amount";
       document.querySelector("#requiredLoanAmt").parentElement.classList.add("error-active");
     } else {
       // Hide error message and mark input as valid
@@ -438,7 +438,7 @@ function requiredloanammount(element) {
     }
   } else {
     // Display error message if input is empty and mark input as invalid
-    document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML = "Please enter a amount";
+    document.querySelector("#requiredLoanAmt").parentElement.nextElementSibling.innerHTML = "Please enter an amount";
     document.querySelector("#requiredLoanAmt").parentElement.classList.add("error-active");
   }
   if (requiredAmt > eligibleAmt) {

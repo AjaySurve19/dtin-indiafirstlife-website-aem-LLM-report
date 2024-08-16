@@ -23,6 +23,48 @@
                         name="./share"/>
                 </items>
             </tabs>  
+            <whatsAppHide
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                fieldLabel="Select if WhatsApp Icon Hide"
+                text="Select if WhatsApp Icon Hide"
+                value="{Boolean}true"
+                name="./whatsAppHide"/>
+            <instagramHide
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                fieldLabel="Select if Instagram Icon Hide"
+                text="Select if Instagram Icon Hide"
+                value="{Boolean}true"
+                name="./instagramHide"/>
+            <copyLinkHide
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                fieldLabel="Select if copyLink Icon Hide"
+                text="Select if copyLink Icon Hide"
+                value="{Boolean}true"
+                name="./copyLinkHide"/>
+            <linkedInHide
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                fieldLabel="Select if linkedIn Icon Hide"
+                text="Select if linkedIn Icon Hide"
+                value="{Boolean}true"
+                name="./linkedInHide"/>
+            <twitterHide
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                fieldLabel="Select if twitter Icon Hide"
+                text="Select if twitter Icon Hide"
+                value="{Boolean}true"
+                name="./twitterHide"/>
+            <facebookHide
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                fieldLabel="Select if facebook Icon Hide"
+                text="Select if facebook Icon Hide"
+                value="{Boolean}true"
+                name="./facebookHide"/>
         </items>
     </content>
 </jcr:root>
