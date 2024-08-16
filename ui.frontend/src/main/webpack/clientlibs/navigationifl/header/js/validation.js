@@ -936,7 +936,7 @@ function dobValidation(event) {
         $(currentElement).find(".error-txt").addClass("d-block");
         $(currentElement).find(".error-txt").css("display", "block");
         $(currentElement).find(".error-txt").removeClass("d-none");
-        $(currentElement).find(".error-txt").text("please enter date of birth");
+        $(currentElement).find(".error-txt").text("Please enter date of birth");
         fvc.classList.remove("valid");
         event.currentTarget.classList.add("error-active");
     }
