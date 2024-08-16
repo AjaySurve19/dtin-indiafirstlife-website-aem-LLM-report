@@ -197,16 +197,16 @@
                       margin-left: 8px;
                       position: absolute;
                       right: 2%;
-                      top: 27px;
+                      top: 29px;
                       width: 24px;
                       z-index: 1;
                     }
                   }
 
                   .dropdown_container {
-                    &.campaign-dropdown {
+                    &.qrcodeform-dropdown {
                       display: flex;
-                      padding: 10px 12px;
+                      padding: 9.2px 12px;
                       align-items: center;
                       align-self: stretch;
                       border-radius: 8px;
@@ -263,7 +263,7 @@
                     background: #ffffff;
                     position: fixed;
                   }
-                  .get-it-now-btn {
+                  .qrcode-submit-btn {
                     padding: 16px 24px;
                     border-radius: 8px;
                     background: #f26e10;
