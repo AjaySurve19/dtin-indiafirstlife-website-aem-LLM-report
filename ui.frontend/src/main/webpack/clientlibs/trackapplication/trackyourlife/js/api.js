@@ -379,8 +379,8 @@ function uploadomnidocs(access_token, element) {
                     let omniJson = {
                         esbOmniReq: {
                             "templateName": "New Business Non AAG",
-                            "fieldName": "Document_Purpose,Policy_Number,Document_Category,Policy_Type",
-                            "fieldValue":"AttachDocument,"+policyNumber+",Customer_Requirement,"+ "Individual",
+                            "fieldName": "Document_Purpose,Policy_Number,Document_Category,Policy_Type,ID_Type,ID_Value,Policy_Number",
+                            "fieldValue":"AttachDocument,"+policyNumber+",Customer_Requirement,"+ "Individual,Policy_Number,"+policyNumber,
                             "documentList": `D:/OmniDocs/generic_omni/${file.name}`,
                             "docList": inputElement.getAttribute("data-filetype").replaceAll(' ','_') || "Others",
                         },
@@ -404,7 +404,7 @@ function uploadomnidocs(access_token, element) {
                         }
                     };
 
-                    let apiUrl = apiConfig.omiuploadDoc;
+                let apiUrl = apiConfig.omiuploadDoc;
                     callPostAPI(apiUrl, requestJson).then(function (resp) {
                         inputfieldsubmitted = true;
                         console.log(resp);
