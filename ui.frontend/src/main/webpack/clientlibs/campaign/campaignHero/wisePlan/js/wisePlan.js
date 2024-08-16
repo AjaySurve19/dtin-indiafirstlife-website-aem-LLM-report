@@ -23,12 +23,23 @@ document.addEventListener('DOMContentLoaded', function () {
 
     $('.banner-cards .cmp-teaser__link').on('click', function (event) {
         event.preventDefault();
-        if ($(this).closest('.cmp-teaser').attr('id') == $('.campaing-popup-container').attr('id')) {
-            $('.campaing-popup-container').addClass('center-grid');
-        }
-    })
 
-    $('#closePopupBtn').on('click', function (event) {
+        // Get the ID of the closest .cmp-teaser
+        var teaserId = $(this).closest('.cmp-teaser').attr('id');
+
+        // Hide all popups (or you can choose to show only the relevant one)
+        $('.campaing-popup-container').removeClass('center-grid');
+
+        // Show the popup with the matching ID
+        $('.campaing-popup-container').each(function () {
+            if ($(this).attr('id') === teaserId) {
+                $(this).addClass('center-grid');
+            }
+        });
+    });
+
+
+    $('.close-btn').on('click', function (event) {
         $('.campaing-popup-container').removeClass('center-grid');
     })
 
