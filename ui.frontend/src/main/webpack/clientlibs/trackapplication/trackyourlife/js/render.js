@@ -1,4 +1,5 @@
 import { callGetPolicyStatusApi, callGetPtsDataApi, simplifyToken, simplifyCFR, cfrCodeToken, cfrCodeDetails } from "./api";
+import { docSubmit } from "./trackyourlife";
 
 let srno;
 export function renderMyApplication(applicationObj, identifier) {
@@ -102,6 +103,7 @@ export function renderMyApplication(applicationObj, identifier) {
             console.error(error);
         });
     });
+    docSubmit();
 }
 
 function generateApplicationHTML(data, policyStatus, ptsData, index, cfrDetailsData) {
@@ -230,7 +232,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '<div class="upload-documents-section ' + questionnaires + ' ' + cfrHide + '">' +
                         '    <p class="documents-label">Upload the following documents:</p>' +
                         '    <ul class="document-list">' +
-                        '        <li class="document-name">' + docName + '</li>' +
+                        '        <li class="document-name" data-policyNo="' + data.policyno + '">' + docName + '</li>' +
                         '    </ul>' +
                         '</div>' +
                         '<button class="upload-btn  ' + questionnaires + ' ' + cfrHide + '">Upload</button>';
@@ -250,7 +252,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '<div class="upload-documents-section ' + medical + ' ' + cfrHide + '">' +
                         '    <p class="documents-label">Upload the following documents:</p>' +
                         '    <ul class="document-list">' +
-                        '        <li class="document-name">' + docName + '</li>' +
+                        '        <li class="document-name" data-policyNo="' + data.policyno + '">' + docName + '</li>' +
                         '    </ul>' +
                         '</div>' +
                         '<button class="upload-btn ' + medical + ' ' + cfrHide + '">Upload</button>';
@@ -284,7 +286,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '<div class="upload-documents-section ' + questionnaires + ' ' + cfrHide + '">' +
                         '    <p class="documents-label">Upload the following documents:</p>' +
                         '    <ul class="document-list">' +
-                        '        <li class="document-name">' + docName + '</li>' +
+                        '        <li class="document-name" data-policyNo="' + data.policyno + '">' + docName + '</li>' +
                         '    </ul>' +
                         '</div>' +
                         '<button class="upload-btn ' + questionnaires + ' ' + cfrHide + '">Upload</button>';
