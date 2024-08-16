@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
             let curTarget = event.target.closest('li');
             if ($(curTarget).attr('data-value').toLowerCase() == 'select') {
                 $(curTarget).parents('.dropdown_container.campaign-dropdown').next().addClass('dsp-block');
-                $(curTarget).parents('.dropdown_container.campaign-dropdown').next().text('this field is required');
+                $(curTarget).parents('.dropdown_container.campaign-dropdown').next().text('This field is required');
                 $(curTarget).parents('.dropdown_container.campaign-dropdown').addClass('error-active');
             } else {
                 $(curTarget).parents('.dropdown_container.campaign-dropdown').next().addClass('dsp-none');
@@ -60,7 +60,7 @@ function submitbtnfunctionality() {
             Array.from($('.dropdown_container.campaign-dropdown:visible')).forEach(function (ele) {
                 if ($(ele).find('.selectedText').text().toLowerCase() == 'select') {
                     $(ele).next().addClass('dsp-block');
-                    $(ele).next().text('this field is required');
+                    $(ele).next().text('This field is required');
                     $(ele).addClass('error-active');
                 } else {
                     $(ele).next().addClass('dsp-none');
