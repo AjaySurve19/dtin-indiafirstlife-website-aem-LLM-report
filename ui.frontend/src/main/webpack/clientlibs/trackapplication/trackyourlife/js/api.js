@@ -203,7 +203,7 @@ export function simplifyToken() {
 
         }
 
-        let apiUrl = "https://uatgcpapi.indiafirstlife.com/getsimplifycfr/oauth/token/";
+        let apiUrl = "https://apig.indiafirstlife.com/getsimplifycfr/oauth/token/";
         var data = "grant_type=client_credentials";
 
         var xhr = new XMLHttpRequest();
@@ -223,7 +223,11 @@ export function simplifyToken() {
 
         xhr.open("POST", apiUrl);
         xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhr.setRequestHeader("Authorization", "Basic ZDJjODBiYTU4NWE0NGZmZmI3MjA4MTNjZTVhNDE1Njg6Tm1RM1ptVTBaRGN0TVdWbU15MDBORFF4TFRrMU16WXRZalV5TURFMVltWmlNRGN3");
+        xhr.setRequestHeader("Authorization", "Basic ZGZlM2VkY2Q2Y2Q3NGQzOTlkNjBhYWVkMGJmYzk2NjE6TUdNeVpqUTJZMk10TUdWbE9DMDBPV014TFRreFpUUXRNVFJpTnpkbFptVTFNV1Js");
+        // const username = 'dfe3edcd6cd74d399d60aaed0bfc9661';
+        // const password = 'MGMyZjQ2Y2MtMGVlOC00OWMxLTkxZTQtMTRiNzdlZmU1MWRl';
+        // const encodedCredentials = btoa(`${username}:${password}`);
+        // xhr.setRequestHeader("Authorization", `Basic ${encodedCredentials}`);
 
         xhr.send(data);
     }).catch(function (error) {
@@ -252,7 +256,7 @@ export function simplifyCFR(access_token, applicationNumber) {
             }
         }
 
-        let apiUrl = 'https://uatgcpapi.indiafirstlife.com/getsimplifycfr/';
+        let apiUrl = 'https://apig.indiafirstlife.com/getsimplifycfr/';
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
