@@ -1,4 +1,4 @@
-import { callGetPolicyStatusApi, callGetPtsDataApi } from "./api";
+import { callGetPolicyStatusApi, callGetPtsDataApi, simplifyToken, simplifyCFR, cfrCodeToken, cfrCodeDetails } from "./api";
 
 let srno;
 export function renderMyApplication(applicationObj, identifier) {
@@ -55,7 +55,7 @@ export function renderMyApplication(applicationObj, identifier) {
 
         Promise.all([
             callGetPolicyStatusApi(applicationReqObj),
-            callGetPtsDataApi(applicationNumber)
+            callGetPtsDataApi(applicationNumber),
         ]).then(function (responses) {
             console.log(responses);
 
@@ -68,25 +68,45 @@ export function renderMyApplication(applicationObj, identifier) {
             let policyStatus = responses[0]?.ESB_PolicyStatus_Resp?.Status;
             let ptsData = responses[1]?.PTS_DataResponse[0];
 
-            // $('.policy-app-status').html("");
-            if (isMobile()) {
-                $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index));
-                $('.track-yourlife-section').addClass('dsp-none');
-            } else {
-                $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index));
-                $('.track-yourlife-section').addClass('dsp-none');
-            }
 
+            // policyStatus = "wip"
+            if (policyStatus.toLowerCase().includes("wip") || policyStatus.toLowerCase().includes("pending")) {
+                // const applicationNumber = "UZ8459138"; // Set or retrieve your application number
+
+                simplifyFn(applicationNumber)
+                    .then(result => {
+                        console.log(result[0]);
+                        let resultData = result[0];
+                        if (isMobile()) {
+                            $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index, resultData));
+                            $('.track-yourlife-section').addClass('dsp-none');
+                        } else {
+                            $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index, resultData));
+                            $('.track-yourlife-section').addClass('dsp-none');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                    });
+            } else {
+                console.log("Policy Status is not Work in progress");
+                if (isMobile()) {
+                    $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index, ''));
+                    $('.track-yourlife-section').addClass('dsp-none');
+                } else {
+                    $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index, ''));
+                    $('.track-yourlife-section').addClass('dsp-none');
+                }
+            }
         }).catch(function (error) {
             console.error(error);
         });
-
-
     });
 }
 
-function generateApplicationHTML(data, policyStatus, ptsData, index) {
+function generateApplicationHTML(data, policyStatus, ptsData, index, cfrDetailsData) {
     let applicationDate = ptsData.PTS_ReceivedTime != "" && ptsData.PTS_ReceivedTime !== undefined ? formatDate(ptsData.PTS_ReceivedTime) : "";
+    // let applicationDate = formatDate("2025-03-22 10:21:00");
 
     let policyStatusHTML = '';
     if (!policyStatus.toLowerCase().includes("post issuance status")) {
@@ -126,16 +146,16 @@ function generateApplicationHTML(data, policyStatus, ptsData, index) {
         html += `          <div class="track-btn-wrapper">`
         if (expiredApplication(applicationDate) > 90) {
             html += ` <button class="track-now-btn" disabled style="background-color: unset;opacity: 0.5;"><span>Track Now</span</button>`
-        } else { 
+        } else {
             html += ` <button class="track-now-btn"><span>Track Now</span</button>`
         }
-        html+= `</div>
+        html += `</div>
                 </li>
             </ul>
-            ${!isMobile() ? ptsHTMLDesktop(ptsData, policyStatus, 'desktop') : ''}
+            ${!isMobile() ? ptsHTMLDesktop(ptsData, policyStatus, 'desktop', cfrDetailsData) : ''}
         </div>`;
 
-        srno ++;
+        srno++;
         return html;
     }
 }
@@ -152,9 +172,29 @@ function isMobile() {
     }
 }
 
-function ptsHTMLDesktop(data,policyStatus,identifier) {
+function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
     let index = 0;
-    let html = '<div class="tracknow-section-desktop '+(identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden')+' dsp-none">';
+    let cfrHide = "dsp-none";
+    let docName = "dsp-none";
+    let questionnaires = "dsp-none";
+    let medical = "dsp-none";
+    if (cfrDetailsData !== "" && cfrDetailsData !== undefined && cfrDetailsData !== null) {
+        console.log('pts', cfrDetailsData);
+
+        const actionables = cfrDetailsData.ACTIONABLEBY.toLowerCase();
+        const substrings = ['internal cfrs-ops', 'internal cfrs-sales'];
+        const containsAny = substrings.some(substring => actionables.includes(substring));
+        cfrHide = containsAny ? 'dsp-none' : '';
+        docName = cfrDetailsData.OMNIDOCTYPE;
+        questionnaires =
+            cfrDetailsData.MEDICALORNONMEDICAL.toLowerCase() === "questionnaires" ||
+                cfrDetailsData.MEDICALORNONMEDICAL.toLowerCase() === "non-medical"
+                ? ''
+                : 'dsp-none';
+        medical = cfrDetailsData.MEDICALORNONMEDICAL.toLowerCase() == "medical" ? '' : 'dsp-none';
+    }
+
+    let html = '<div class="tracknow-section-desktop ' + (identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden') + ' dsp-none">';
 
     for (let key in data) {
         if (data.hasOwnProperty(key) && key !== "AppNo" && key !== "policyno" && data[key] != null && data[key] !== undefined && data[key] !== "" && data[key] !== "PODdt") {
@@ -174,7 +214,7 @@ function ptsHTMLDesktop(data,policyStatus,identifier) {
                 html += '<p class="stepper-text">We have received your application</p>'
                 html += '</div>'
                 html += '</div>';
-            } else if (key=="AppStatusDetail") { 
+            } else if (key == "AppStatusDetail") {
                 if (policyStatus.toLowerCase().includes("wip") || policyStatus.toLowerCase().includes("application not inwarded")) {
                     html += '<div class="stepper-data">'
                     html += '        <div class="left-stepper-section">'
@@ -183,8 +223,48 @@ function ptsHTMLDesktop(data,policyStatus,identifier) {
                     /* html += '<div class="status-number">${index + 1}</div>'*/
                     html += '</div>'
                     html += '</div>'
-                    html += '<div class="right-track-data">'
+                    html += '<div class="right-track-data under_review">'
                     html += '<p class="datetime-label">Under Review</p>'
+                    /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
+                    html += '<p class="stepper-text">Your Application is under review</p>'
+                    html += '<div class="upload-documents-section ' + questionnaires + ' ' + cfrHide + '">' +
+                        '    <p class="documents-label">Upload the following documents:</p>' +
+                        '    <ul class="document-list">' +
+                        '        <li class="document-name">' + docName + '</li>' +
+                        '    </ul>' +
+                        '</div>' +
+                        '<button class="upload-btn  ' + questionnaires + ' ' + cfrHide + '">Upload</button>';
+                    html += '</div>'
+                    html += '</div>';
+                    html += '<div class="stepper-data">'
+                    html += '        <div class="left-stepper-section">'
+                    html += '        <div class="status-change-wrapper">'
+                    html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/review.png" alt="">'
+                    /* html += '<div class="status-number">${index + 1}</div>'*/
+                    html += '</div>'
+                    html += '</div>'
+                    html += '<div class="right-track-data medical_raised">'
+                    html += '<p class="datetime-label">Medical Raised</p>'
+                    /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
+                    html += '<p class="stepper-text">Your Application is under review</p>'
+                    html += '<div class="upload-documents-section ' + medical + ' ' + cfrHide + '">' +
+                        '    <p class="documents-label">Upload the following documents:</p>' +
+                        '    <ul class="document-list">' +
+                        '        <li class="document-name">' + docName + '</li>' +
+                        '    </ul>' +
+                        '</div>' +
+                        '<button class="upload-btn ' + medical + ' ' + cfrHide + '">Upload</button>';
+                    html += '</div>'
+                    html += '</div>';
+                    html += '<div class="stepper-data">'
+                    html += '        <div class="left-stepper-section">'
+                    html += '        <div class="status-change-wrapper">'
+                    html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/review.png" alt="">'
+                    /* html += '<div class="status-number">${index + 1}</div>'*/
+                    html += '</div>'
+                    html += '</div>'
+                    html += '<div class="right-track-data medical_under_review">'
+                    html += '<p class="datetime-label">Medical Under Review</p>'
                     /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
                     html += '<p class="stepper-text">Your Application is under review</p>'
                     html += '</div>'
@@ -197,11 +277,19 @@ function ptsHTMLDesktop(data,policyStatus,identifier) {
                     /* html += '<div class="status-number">${index + 1}</div>'*/
                     html += '</div>'
                     html += '</div>'
-                    html += '<div class="right-track-data">'
+                    html += '<div class="right-track-data under_review">'
                     html += '<p class="datetime-label">Under Review</p>'
                     /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
                     html += '<p class="stepper-text">Your Application has been reviewed</p>'
+                    html += '<div class="upload-documents-section ' + questionnaires + ' ' + cfrHide + '">' +
+                        '    <p class="documents-label">Upload the following documents:</p>' +
+                        '    <ul class="document-list">' +
+                        '        <li class="document-name">' + docName + '</li>' +
+                        '    </ul>' +
+                        '</div>' +
+                        '<button class="upload-btn ' + questionnaires + ' ' + cfrHide + '">Upload</button>';
                     html += '</div>'
+                    html += '</div>';
                     html += '</div>';
                     html += '<div class="stepper-data">'
                     html += '        <div class="left-stepper-section">'
@@ -212,14 +300,14 @@ function ptsHTMLDesktop(data,policyStatus,identifier) {
                     html += '</div>'
                     html += '<div class="right-track-data">'
                     html += '<p class="datetime-label">Terminal Decisioning</p>'
-                    if (data.PolicyIssuedt != '') { 
+                    if (data.PolicyIssuedt != '') {
                         html += '<p class="date-time-value">'
-                        html += 'Policy Issue Date: '+data.PolicyIssuedt+'</p > '
+                        html += 'Policy Issue Date: ' + data.PolicyIssuedt + '</p > '
                     }
                     html += '<p class="stepper-text">Policy Status : ' + policyStatus + '</p>'
                     html += '</div>'
                     html += '</div>';
-                } else if(policyStatus.toLowerCase() == ("inforce")){ 
+                } else if (policyStatus.toLowerCase() == ("inforce")) {
                     html += '<div class="stepper-data">'
                     html += '        <div class="left-stepper-section">'
                     html += '        <div class="status-change-wrapper">'
@@ -229,11 +317,11 @@ function ptsHTMLDesktop(data,policyStatus,identifier) {
                     html += '</div>'
                     html += '<div class="right-track-data">'
                     html += '<p class="datetime-label">Application Approved</p>'
-                    if (data.PolicyIssuedt != '') { 
+                    if (data.PolicyIssuedt != '') {
                         html += '<p class="date-time-value">'
-                        html += 'Policy Issue Date: '+data.PolicyIssuedt+'</p > '
+                        html += 'Policy Issue Date: ' + data.PolicyIssuedt + '</p > '
                     }
-                   
+
                     html += '<p class="stepper-text">Policy Status : ' + policyStatus + '</p>'
                     html += '</div>'
                     html += '</div>';
@@ -242,7 +330,7 @@ function ptsHTMLDesktop(data,policyStatus,identifier) {
             index++; // Increment index for each valid key
         }
     }
-    if (data.hasOwnProperty("Dispatchdt")) { 
+    if (data.hasOwnProperty("Dispatchdt")) {
         if (data.Dispatchdt != "") {
             html += '<div class="stepper-data">'
             html += '        <div class="left-stepper-section">'
@@ -253,8 +341,8 @@ function ptsHTMLDesktop(data,policyStatus,identifier) {
             html += '</div>'
             html += '<div class="right-track-data">'
             html += '<p class="datetime-label">Disptach Details</p>'
-            html += '<p class="date-time-value">'+data.Dispatchdt+'</p>'
-            html += '<p class="stepper-text">Your Policy has been dispatched via '+data.DispatchCourierName+ ' and your AWB No is '+data.DispatchAWBNo+'.</p>'
+            html += '<p class="date-time-value">' + data.Dispatchdt + '</p>'
+            html += '<p class="stepper-text">Your Policy has been dispatched via ' + data.DispatchCourierName + ' and your AWB No is ' + data.DispatchAWBNo + '.</p>'
             html += '</div>'
             html += '</div>';
         }
@@ -267,7 +355,7 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
     let applicationDate = ptsData.PTS_ReceivedTime != "" && ptsData.PTS_ReceivedTime !== undefined ? formatDate(ptsData.PTS_ReceivedTime) : "";
 
     let policyStatusHTMLMobile = '';
-    
+
     if (!policyStatus.toLowerCase().includes("post issuance status")) {
         if (expiredApplication(applicationDate) > 90) {
             policyStatusHTMLMobile = `<div class="app-status expired-mob">
@@ -305,7 +393,7 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
 
     <div class="date-time-wrapper">
         <label for="" class="app-date-time">Application Date</label>
-        <p class="datetimevalue">${applicationDate !== "" ? applicationDate.date+" ": ""}</p>
+        <p class="datetimevalue">${applicationDate !== "" ? applicationDate.date + " " : ""}</p>
     </div>
 
     <div class="date-time-wrapper">
@@ -314,12 +402,12 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
     </div>
     <div class="track-btn-wrapper">`
         if (expiredApplication(applicationDate) > 90) {
-            html +=   `<!-- <button class="track-now-btn">Track Now</button> -->
+            html += `<!-- <button class="track-now-btn">Track Now</button> -->
         <button class="track-now-btn" disabled style="background-color: unset;opacity: 0.5;"><span>Track Now</span></button>`
-        } else { 
-            html +=    `<button class="track-now-btn" style="background-color: unset"><span>Track Now</span></button>`
+        } else {
+            html += `<button class="track-now-btn" style="background-color: unset"><span>Track Now</span></button>`
         }
-        html +=  `</div>
+        html += `</div>
     </div>`;
 
         html += ptsHTMLDesktop(ptsData, policyStatus, 'mobile');
@@ -349,12 +437,42 @@ function expiredApplication(date) {
     // Define the input date (22/03/2024)
     const inputDateStr = date.date;
     const [day, month, year] = inputDateStr.split('/'); // Split the input date into day, month, and year
-    
+
     // Create a new Date object with the correct format (YYYY-MM-DD)
-        const inputDate = new Date(`${year}-${month}-${day}`);
-        const startDate = new Date(inputDate);
-        const currentDate = new Date();
-        const timeDifference = currentDate.getTime() - startDate.getTime();
-        const daysDifference = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
-        return daysDifference
-  }
+    const inputDate = new Date(`${year}-${month}-${day}`);
+    const startDate = new Date(inputDate);
+    const currentDate = new Date();
+    const timeDifference = currentDate.getTime() - startDate.getTime();
+    const daysDifference = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+    return daysDifference
+}
+
+async function simplifyFn(applicationNumber) {
+
+    const accessTokenSimplify = await simplifyToken();
+    const responseSimplify = await simplifyCFR(accessTokenSimplify, applicationNumber);
+    let responseCFRData = [];
+
+    if (responseSimplify.hasOwnProperty('data')) {
+        for (let i = 0; i < responseSimplify?.data.length; i++) {
+            let cfrCode = responseSimplify?.data[i].cfrCode
+            console.log(i);
+
+            const accessTokenCFR = await cfrCodeToken();
+            const responseCFR = await cfrCodeDetails(accessTokenCFR, cfrCode);
+
+            // Push each result into the array
+            if (responseCFR.data.length > 0) {
+                responseCFRData.push(responseCFR.data[0]);
+            }
+        }
+        return responseCFRData;
+    } else if (responseSimplify.hasOwnProperty('message')) {
+        if ($('.message.error-txt').length > 0) {
+            $('.message.error-txt').remove();
+        }
+        $('.wrapper.active').append(`<div class="error-txt message">${responseSimplify.message}</div>`);
+        $('.trackapplicationstatus').addClass('dsp-none');
+    }
+
+}

@@ -62,6 +62,7 @@ function trackclaim(response) {
     xhr.setRequestHeader("Content-Type", "application/json");
     xhr.send(data);
 }
+
 export function uploadomnidocstoken(element) {
     // WARNING: For POST requests, body is set to null by browsers.
     var data = new FormData();

@@ -1,24 +1,36 @@
+import { fileupload } from "../../uploaddocuments/js/uploaddocuments";
+
 document.addEventListener('DOMContentLoaded', function () {
     var uploadBtns = document.querySelectorAll('.upload-btn');
     var hiddenBlocks = document.querySelectorAll('.upload-section');
     var body = document.querySelector('body');
 
-    uploadBtns.forEach(function (uploadBtn) {
-        uploadBtn.addEventListener('click', function () {
-            hiddenBlocks.forEach(function (hiddenBlock) {
-                hiddenBlock.classList.add('center-upload');
-            });
-            body.style.overflow = 'hidden';
+
+    // Attach a single event handler for all upload buttons
+    $(document).on('click', '.upload-btn', function () {
+        // Assuming `$(this)` refers to the context where you want to search
+        let docName = $(this).prev().find('.document-list li.document-name')
+            .map(function () {
+                return $(this).text().trim(); // Get text and trim any extra whitespace
+            })
+            .get(); // Convert jQuery object to an array
+
+        console.log(docName); // Output the array of names
+        $('.adhar-front').html(renderUploadDoc(docName));
+        fileupload();
+
+        hiddenBlocks.forEach(function (hiddenBlock) {
+            hiddenBlock.classList.add('center-upload');
         });
+        body.style.overflow = 'hidden';
     });
 
-    hiddenBlocks.forEach(function (hiddenBlock) {
-        hiddenBlock.addEventListener('click', function (event) {
-            if (event.target === hiddenBlock) {
-                hiddenBlock.classList.remove('center-upload');
-                body.style.overflow = '';
-            }
-        });
+    // Attach a single event handler for all hidden blocks
+    $(document).on('click', '.hidden-block', function (e) {
+        if (e.target.classList.contains('hidden-block')) {
+            e.target.classList.remove('center-upload');
+            body.style.overflow = '';
+        }
     });
 
 
@@ -80,14 +92,41 @@ document.addEventListener('DOMContentLoaded', function () {
         $('.trackyourlife').find('input').val('')
         document.querySelectorAll(".applino-data").forEach(function (spantext) {
             //if (spantext.innerHTML.trim() !== '') {
-                spantext.outerHTML = '';
+            spantext.outerHTML = '';
             //}
         });
         document.querySelectorAll(".policy-wrap").forEach(function (spantext) {
             //if (spantext.innerHTML.trim() !== '') {
-                spantext.innerHTML = '';
+            spantext.innerHTML = '';
             //}
         });
     })
 });
 
+function renderUploadDoc(docName) {
+    const htmlString = `
+<div class="input_wrapper">
+    <div class="label-wrap">
+        <label for="claim-intimation-1" class="input_label">${docName}</label>
+        <img class="imp-icon" src="/content/dam/ifliwebsite/track-application/imp-icon.svg" alt="">
+    </div>
+    <div class="input-field__wrapper jsFileInput">
+        <p class="input-field upload-file active-state">
+            <span>Select File</span>
+            <img src="/content/dam/ifliwebsite/icons/upload-black.svg" alt="upload">
+        </p>
+        <p class="input-field success-file">
+            <img src="/content/dam/ifliwebsite/icons/input-file-green.svg" alt="upload">
+            <span>Select File</span>
+            <img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-blue.svg" alt="upload">
+        </p>
+        <p class="input-field error-file">
+            <img src="/content/dam/ifliwebsite/icons/input-file-red.svg" alt="upload">
+            <span>Select File</span>
+            <img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-red.svg" alt="upload">
+        </p>
+        <input class="input-field hidden-input" type="file" id="${docName}" placeholder="Select File">
+    </div>
+</div>`;
+    return htmlString;
+}

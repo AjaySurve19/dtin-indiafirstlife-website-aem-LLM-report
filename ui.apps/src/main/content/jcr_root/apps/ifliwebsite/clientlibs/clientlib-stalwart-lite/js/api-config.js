@@ -44,7 +44,10 @@
             "genericCommunication": ocdObj['tyk_ndp_apiDomain'] + "/website_data/genericCommunication",
             "grp_pdf": ocdObj['tyk_ndp_apiDomain'] + "/website_data/uploadGrpSurrenderForm",
             "nongrp_pdf": ocdObj['tyk_ndp_apiDomain'] + "/website_data/uploadSurrenderForm",
-            "omiuploadDoc": ocdObj['tyk_ndp_apiDomain'] + "/buyonlineoauth/service/bpm-upload-omnidoc"
+            "omiuploadDoc": ocdObj['tyk_ndp_apiDomain'] + "/buyonlineoauth/service/bpm-upload-omnidoc",
+            "getsimplifycfrToken": ocdObj['tyk_ndp_apiDomain'] + "getsimplifycfr/oauth/token/",
+            "getsimplifycfr": ocdObj['tyk_ndp_apiDomain'] + "/getsimplifycfr/",
+            "cfrCodeDetails": ocdObj['tyk_ndp_apiDomain'] + "/website_data/cfrMasterDetails"
 
         }
         return {
