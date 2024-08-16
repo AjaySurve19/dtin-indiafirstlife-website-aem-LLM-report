@@ -212,6 +212,7 @@ const cliArray = [
   { name: 'commoncoiHospicare', module: 'customer-services' },
   { name: 'wisePlan', module: 'campaign' },
   { name: 'giftcitygraphcomp', module: 'gift-city' },
+  { name: 'giftcitythankyou', module: 'gift-city' },
   { name: 'qrcodecomp', module: 'qrcode' },
 
 
