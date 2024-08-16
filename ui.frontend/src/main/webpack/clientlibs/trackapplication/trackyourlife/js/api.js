@@ -339,3 +339,86 @@ export function cfrCodeDetails(access_token, cfrCode) {
         });
     })
 }
+
+export function uploadomnidocstoken(element) {
+    // WARNING: For POST requests, body is set to null by browsers.
+    var data = new FormData();
+    data.append("siteidentifier", "api_omni_tokenization");
+    //var data = "grant_type=client_credentials&client_id=6b38e6bd72b940459b92af04d4efcfa9&client_secret=MGY4ZDUzYTYtOWUyZS00NDVlLWFkN2MtNTA4NWNmYWIwZDE0";
+    var xhr = new XMLHttpRequest();
+    xhr.addEventListener("readystatechange", function () {
+        if (this.readyState === 4) {
+            var access_token = JSON.parse(this.responseText).access_token;
+            uploadomnidocs(access_token, element);
+        }
+    });
+
+    xhr.open("POST", apiConfig.tokenbasedapi);
+    //xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    //xhr.setRequestHeader("Authorization", "Basic NmIzOGU2YmQ3MmI5NDA0NTliOTJhZjA0ZDRlZmNmYTk6TUdZNFpEVXpZVFl0T1dVeVpTMDBORFZsTFdGa04yTXROVEE0TldObVlXSXdaREUw");
+    xhr.send(data);
+}
+
+function uploadomnidocs(access_token, element) {
+
+    var inputfieldsubmitted = false;
+    var responseObj = "";
+    var inputElements = element.currentTarget.parentElement.parentElement.querySelectorAll('.input_wrapper input');
+    inputElements.forEach(function (inputElement) {
+        if (inputElement.previousElementSibling.previousElementSibling.classList.contains('active-state')) {
+            let file = inputElement.files[0];
+
+            if (file) {
+                let reader = new FileReader();
+
+                reader.onload = function () {
+                    let base64file = reader.result.split(',')[1]; // Extract base64 data
+                    // console.log('base64file', base64file);
+
+                    let policyNumber = inputElement.getAttribute("data-policyno")
+                    let omniJson = {
+                        esbOmniReq: {
+                            "templateName": "New Business Non AAG",
+                            "fieldName": "Document_Purpose,Policy_Number,Document_Category,Policy_Type",
+                            "fieldValue":"AttachDocument,"+policyNumber+",Customer_Requirement,"+ "Individual",
+                            "documentList": `D:/OmniDocs/generic_omni/${file.name}`,
+                            "docList": inputElement.getAttribute("data-filetype").replaceAll(' ','_') || "Others",
+                        },
+                        // esbOmniReq: { 
+                        //     "templateName": "Claims_CMS", 
+                        //     "fieldName": "Document_Purpose,Policy_Number,Document_Category,Policy_Type,ID_Type,ID_Value", 
+                        //     "fieldValue": "AttachDocument,G0001580,Customer_Requirement,PMJJBY,Member ID,WEF67", 
+                        //     "documentList": "D:/OmniDocs/generic_omni/Siyaram account statement.pdf", 
+                        //     "docList": "Bank_AC_statement_of_Life_Assured_showing_the_Insurance_Premium_Debit" 
+                        // },
+                        doc: base64file,
+                    };
+
+                    let encryptReqjson = aes.encrypt(secretKey, JSON.stringify(omniJson));
+                    // console.log(encryptReqjson);
+
+                    let requestJson = {
+                        "requestJson": { "data": encryptReqjson },
+                        "headerJson": {
+                            "Authorization": "Bearer " + access_token
+                        }
+                    };
+
+                    let apiUrl = apiConfig.omiuploadDoc;
+                    callPostAPI(apiUrl, requestJson).then(function (resp) {
+                        inputfieldsubmitted = true;
+                        console.log(resp);
+                    }).catch(function (error) {
+                        console.error('Error uploading file:', error);
+                    });
+                };
+
+                reader.onerror = function (error) {
+                    console.error('Error reading file:', error);
+                };
+
+                reader.readAsDataURL(file); // Read file as data URL
+            }
+        }
+    });
+}

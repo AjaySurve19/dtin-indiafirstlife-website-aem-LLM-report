@@ -1,5 +1,5 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
-import { callGetApplicationApi, callTokenizationGetEmailMobileApi, callGetEmailMobileApi, callTokenizationApplicationApi } from "./api";
+import { callGetApplicationApi, callTokenizationGetEmailMobileApi, callGetEmailMobileApi, callTokenizationApplicationApi, uploadomnidocstoken } from "./api";
 import { getApplicationResp } from "./biz";
 import { trackapplicationProceed } from "../../../analytics/js/data-layer";
 
@@ -225,18 +225,6 @@ function formatDate(date) {
     return day + '/' + month + '/' + year;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 //tab-functionality
 
 
@@ -250,7 +238,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             document.querySelectorAll(".wrapper .appno-input").forEach(function (inputvalue) {
                 inputvalue.value = '';
-                document.querySelector(".tracktab-section .apierror").innerHTML=''
+                document.querySelector(".tracktab-section .apierror").innerHTML = ''
             });
 
             document.querySelectorAll(".wrapper .date-ip").forEach(function (input) {
@@ -299,8 +287,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
-
-
 $(".log-in-btn").click(function (event) {
 
 
@@ -309,20 +295,20 @@ $(".log-in-btn").click(function (event) {
     if (formvaldation) {
         console.log("logged IN");
         console.log(event);
-        var applicationId='';
-        var mobileNo ='';
+        var applicationId = '';
+        var mobileNo = '';
         var emailId = '';
         var activeTab = event.target.closest(".tracktab-section").querySelector(".tracktab.active");
-        if(activeTab.dataset.tab == 'tab1'){
+        if (activeTab.dataset.tab == 'tab1') {
             applicationId = document.querySelector(`.tracktab-section #${activeTab.dataset.tab}.active .appNo-wrap .appno-input`).value;
         }
-        if(activeTab.dataset.tab == 'tab2'){
+        if (activeTab.dataset.tab == 'tab2') {
             emailId = document.querySelector(`.tracktab-section #${activeTab.dataset.tab}.active .appNo-wrap .appno-input`).value;
         }
-        if(activeTab.dataset.tab == 'tab3'){
+        if (activeTab.dataset.tab == 'tab3') {
             mobileNo = document.querySelector(`.tracktab-section #${activeTab.dataset.tab}.active .appNo-wrap .appno-input`).value;
         }
-        trackapplicationProceed(event.target.innerHTML.trim(),activeTab.innerText.trim(),applicationId,mobileNo,emailId,'track application form section','');
+        trackapplicationProceed(event.target.innerHTML.trim(), activeTab.innerText.trim(), applicationId, mobileNo, emailId, 'track application form section', '');
 
         if ($('[data-tab="ApplicationTab"]:visible').length > 0) {
 
@@ -549,13 +535,13 @@ $(".log-in-btn").click(function (event) {
 
                         getApplicationResp(applicationResData, 'application');
                         localStorage.removeItem('applicationRes')
-                    } else { 
+                    } else {
                         if (document.querySelector('.iflloader-section') != "") {
                             if (document.querySelector('.iflloader-section').style.display == 'block') {
                                 document.querySelector('.iflloader-section').style.display = "none";
                             }
                         }
-                
+
                         document.querySelector(".tracktab-section .apierror").innerHTML = res.message;
                     }
                     // console.log(applicationResData);
@@ -582,13 +568,13 @@ $(".log-in-btn").click(function (event) {
                         getApplicationResp(applicationResData, 'emailMobile');
                         localStorage.removeItem('applicationRes');
                     }
-                    else { 
+                    else {
                         if (document.querySelector('.iflloader-section') != "") {
                             if (document.querySelector('.iflloader-section').style.display == 'block') {
                                 document.querySelector('.iflloader-section').style.display = "none";
                             }
                         }
-                
+
                         document.querySelector(".tracktab-section .apierror").innerHTML = res.message;
                     }
                 }).catch(function (error) {
@@ -611,13 +597,13 @@ $(".log-in-btn").click(function (event) {
                         localStorage.setItem('applicationRes', JSON.stringify(res));
 
                         getApplicationResp(applicationResData, 'emailMobile');
-                    }else { 
+                    } else {
                         if (document.querySelector('.iflloader-section') != "") {
                             if (document.querySelector('.iflloader-section').style.display == 'block') {
                                 document.querySelector('.iflloader-section').style.display = "none";
                             }
                         }
-                
+
                         document.querySelector(".tracktab-section .apierror").innerHTML = res.message;
                     }
 
@@ -633,8 +619,6 @@ $(".log-in-btn").click(function (event) {
     }
 
 })
-
-
 
 // cross functionality
 
@@ -666,10 +650,8 @@ function crossIconFunctionalityEvents() {
 
 }
 
-
-
-
-
-
-
-
+export function docSubmit() {
+    $(".submit-btn-wrap .sub-btn").click(function (element) {
+        uploadomnidocstoken(element);
+    })
+}

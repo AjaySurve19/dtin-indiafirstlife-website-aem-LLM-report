@@ -15,8 +15,9 @@ document.addEventListener('DOMContentLoaded', function () {
             })
             .get(); // Convert jQuery object to an array
 
-        console.log(docName); // Output the array of names
-        $('.adhar-front').html(renderUploadDoc(docName));
+        let policyNo = $(this).prev().find('.document-list li.document-name').attr('data-policyno');
+        // console.log(docName); // Output the array of names
+        $('.adhar-front').html(renderUploadDoc(docName, policyNo));
         fileupload();
 
         hiddenBlocks.forEach(function (hiddenBlock) {
@@ -103,11 +104,11 @@ document.addEventListener('DOMContentLoaded', function () {
     })
 });
 
-function renderUploadDoc(docName) {
+function renderUploadDoc(docName, policyNo) {
     const htmlString = `
 <div class="input_wrapper">
     <div class="label-wrap">
-        <label for="claim-intimation-1" class="input_label">${docName}</label>
+        <label for="${docName}" class="input_label">${docName}</label>
         <img class="imp-icon" src="/content/dam/ifliwebsite/track-application/imp-icon.svg" alt="">
     </div>
     <div class="input-field__wrapper jsFileInput">
@@ -125,7 +126,7 @@ function renderUploadDoc(docName) {
             <span>Select File</span>
             <img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-red.svg" alt="upload">
         </p>
-        <input class="input-field hidden-input" type="file" id="${docName}" placeholder="Select File">
+        <input class="input-field hidden-input" type="file" id="${docName}" placeholder="Select File" data-filetype="${docName}" data-policyNo="${policyNo}">
     </div>
 </div>`;
     return htmlString;
