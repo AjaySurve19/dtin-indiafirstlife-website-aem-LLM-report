@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
             slidesToShow: 2,        // Number of slides to show at once
             slidesToScroll: 1,      // Number of slides to scroll at once
             dots: true,             // Enable dots (bullet points)
-            infinite: true,         // Enable infinite scrolling
+            infinite: false,         // Enable infinite scrolling
             arrows: false,           // Enable navigation arrows
             responsive: [
                 {
