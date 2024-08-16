@@ -25,7 +25,7 @@
                             </sly>
                             <div class="input-div ${inputItem.hideSelectCheck ? '' : 'dsp-none'}">
                                 <label for="">${inputItem.selectLabel}</label>
-                                <div class="dropdown_container campaign-dropdown ${inputItem.selectID}">
+                                <div class="dropdown_container qrcodeform-dropdown ${inputItem.selectID}">
                                     <div class="dropdown_wrap">
                                         <p class="selectedText">Select</p>
                                         <ul class="dropdown-content life-assured-dropdown dsp-none"
@@ -65,7 +65,7 @@
                 </sly>
             </sly>
             <div class="qrcode-form-submit-btn">
-                <button class="get-it-now-btn" id="get-it-now"
+                <button class="qrcode-submit-btn" id="qrcode-submit"
                 data-sly-test="${properties.buttonName}">${properties.buttonName}</button>
             </div>
     </form>
