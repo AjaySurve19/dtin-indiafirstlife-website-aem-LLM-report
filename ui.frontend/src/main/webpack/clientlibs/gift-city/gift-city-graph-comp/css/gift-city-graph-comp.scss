@@ -36,7 +36,9 @@
           width: 24px;
           height: 24px;
           @include mobile {
-            top: -43px;
+            // top: -43px;
+            top: 14px;
+            right: 0;
           }
 
           &::before {
@@ -68,7 +70,10 @@
           width: 24px;
           height: 24px;
           @include mobile {
-            top: -43px;
+            // top: -43px;
+            top: 14px;
+            right: 40px;
+            z-index: 1;
           }
 
           &::before {
