@@ -3,11 +3,18 @@
 @import "./../../../common/common-style/css/color";
 
 .giftcity-thanku {
+  @include mobile{
+    margin-top: 32px;
+    padding: 0 16px;
+  }
   .person-name-msg {
     margin-bottom: 24px;
     display: flex;
     flex-direction: column;
     gap: 16px;
+    @include mobile{
+      margin-bottom: 32px;
+    }
      p {
       font-family: $gotham-pro;
       font-size: rem(14px);
@@ -29,9 +36,26 @@
       font-weight: map-get($font-weights, regular);
       line-height:  22.4px;
       color: #221f20;
-      .address-bold-gift-thankyou {
+      @include mobile {
+        font-size: rem(12px);
+        line-height: 13.92px;
+        display: flex;
+        flex-direction: column;
+      }
+      a {
+        display: inline-flex;
+        text-decoration: underline;
+        color: #221f20;
         font-weight: map-get($font-weights, medium);
+      }
+      a[herf="mailto:"]{
+text-decoration: none ;
       }
     }
   }
+}
+.gift-city-right{
+
+    align-self: center;
+  
 }
