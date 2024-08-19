@@ -76,14 +76,20 @@ export function renderMyApplication(applicationObj, identifier) {
 
                 simplifyFn(applicationNumber)
                     .then(result => {
-                        console.log(result[0]);
-                        let resultData = result[0];
-                        if (isMobile()) {
-                            $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index, resultData));
-                            $('.track-yourlife-section').addClass('dsp-none');
-                        } else {
-                            $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index, resultData));
-                            $('.track-yourlife-section').addClass('dsp-none');
+                        console.log(result);
+                        let resultData = result;
+                        console.log(resultData);
+                        for (let i = 0; i < resultData.length; i++) {
+                            const resultDataEle = resultData[i];
+                            console.log('index',i);
+                            
+                            if (isMobile()) {
+                                $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, i, resultDataEle));
+                                $('.track-yourlife-section').addClass('dsp-none');
+                            } else {
+                                $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, i, resultDataEle));
+                                $('.track-yourlife-section').addClass('dsp-none');
+                            }
                         }
                     })
                     .catch(error => {

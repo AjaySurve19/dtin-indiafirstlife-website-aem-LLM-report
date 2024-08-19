@@ -362,7 +362,8 @@ export function uploadomnidocstoken(element) {
 function uploadomnidocs(access_token, element) {
 
     var inputfieldsubmitted = false;
-    var responseObj = "";
+    var responseObj = "";   
+    var body = document.querySelector('body');
     var inputElements = element.currentTarget.parentElement.parentElement.querySelectorAll('.input_wrapper input');
     inputElements.forEach(function (inputElement) {
         if (inputElement.previousElementSibling.previousElementSibling.classList.contains('active-state')) {
@@ -410,7 +411,8 @@ function uploadomnidocs(access_token, element) {
                         inputfieldsubmitted = true;
                         console.log(resp);
                         if (resp.responseJson.header.statusCode == "200" && resp.responseJson.header.responseMessage.toLowerCase() == "success") {
-                            $('.uploaddocuments .upload-section').removeClass("center-upload")
+                            $('.uploaddocuments .upload-section').removeClass("center-upload");
+                            body.style.overflow = '';
                         }
                     }).catch(function (error) {
                         console.error('Error uploading file:', error);
