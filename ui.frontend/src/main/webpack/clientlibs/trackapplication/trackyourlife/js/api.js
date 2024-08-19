@@ -376,6 +376,7 @@ function uploadomnidocs(access_token, element) {
                     // console.log('base64file', base64file);
 
                     let applicationNumber = inputElement.getAttribute("data-policyno")
+                    let docList = convertCamelToSnake(inputElement.getAttribute("data-filetype").replaceAll(' ','_'))
                     let omniJson = {
                         // esbOmniReq: {
                         //     "templateName": "New Business Non AAG",
@@ -389,7 +390,7 @@ function uploadomnidocs(access_token, element) {
                             "fieldName": "Application_number,FPC_Code ",
                             "fieldValue": applicationNumber+",STH01 ",
                             "documentList": `D:/OmniDocs/generic_omni/${file.name}`,
-                            "docList": inputElement.getAttribute("data-filetype").replaceAll(' ','_') + " "|| "Others"
+                            "docList": docList + " "|| "Others"
                         },
                         doc: base64file,
                     };
@@ -424,4 +425,9 @@ function uploadomnidocs(access_token, element) {
             }
         }
     });
+}
+
+
+function convertCamelToSnake(str) {
+    return str.replace(/([a-z])([A-Z])/g, '$1_$2');
 }
