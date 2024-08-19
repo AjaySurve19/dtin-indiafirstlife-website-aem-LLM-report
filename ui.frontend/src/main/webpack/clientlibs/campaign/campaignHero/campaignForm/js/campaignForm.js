@@ -70,9 +70,13 @@ function submitbtnfunctionality() {
             })
 
             if (!checkbox.checked) {
-                agreeCheckbox.style.display = "block";
+                // agreeCheckbox.style.display = "block";
+                agreeCheckbox.classList.add('dsp-block');
+                agreeCheckbox.classList.remove('dsp-none');
             } else {
-                agreeCheckbox.style.display = "none";
+                // agreeCheckbox.style.display = "none";
+                agreeCheckbox.classList.add('dsp-none');
+                agreeCheckbox.classList.remove('dsp-block');
             }
 
             if (checkbox.checked) {
