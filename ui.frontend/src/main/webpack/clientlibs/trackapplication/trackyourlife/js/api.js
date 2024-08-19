@@ -375,22 +375,22 @@ function uploadomnidocs(access_token, element) {
                     let base64file = reader.result.split(',')[1]; // Extract base64 data
                     // console.log('base64file', base64file);
 
-                    let policyNumber = inputElement.getAttribute("data-policyno")
+                    let applicationNumber = inputElement.getAttribute("data-policyno")
                     let omniJson = {
-                        esbOmniReq: {
-                            "templateName": "New Business Non AAG",
-                            "fieldName": "Document_Purpose,Policy_Number,Document_Category,Policy_Type,ID_Type,ID_Value,Policy_Number",
-                            "fieldValue":"AttachDocument,"+policyNumber+",Customer_Requirement,"+ "Individual,Policy_Number,"+policyNumber,
-                            "documentList": `D:/OmniDocs/generic_omni/${file.name}`,
-                            "docList": inputElement.getAttribute("data-filetype").replaceAll(' ','_') || "Others",
-                        },
-                        // esbOmniReq: { 
-                        //     "templateName": "Claims_CMS", 
-                        //     "fieldName": "Document_Purpose,Policy_Number,Document_Category,Policy_Type,ID_Type,ID_Value", 
-                        //     "fieldValue": "AttachDocument,G0001580,Customer_Requirement,PMJJBY,Member ID,WEF67", 
-                        //     "documentList": "D:/OmniDocs/generic_omni/Siyaram account statement.pdf", 
-                        //     "docList": "Bank_AC_statement_of_Life_Assured_showing_the_Insurance_Premium_Debit" 
+                        // esbOmniReq: {
+                        //     "templateName": "New Business Non AAG",
+                        //     "fieldName": "Application_number,FPC_Code",
+                        //     "fieldValue": policyNumber+",STH01",
+                        //     "documentList": `D:/OmniDocs/generic_omni/${file.name}`,
+                        //     "docList": inputElement.getAttribute("data-filetype").replaceAll(' ','_')|| "Others"
                         // },
+                        esbOmniReq :{
+                            "templateName": "New Business Non AAG",
+                            "fieldName": "Application_number,FPC_Code ",
+                            "fieldValue": applicationNumber+",STH01 ",
+                            "documentList": `D:/OmniDocs/generic_omni/${file.name}`,
+                            "docList": inputElement.getAttribute("data-filetype").replaceAll(' ','_') + " "|| "Others"
+                        },
                         doc: base64file,
                     };
 
@@ -408,6 +408,9 @@ function uploadomnidocs(access_token, element) {
                     callPostAPI(apiUrl, requestJson).then(function (resp) {
                         inputfieldsubmitted = true;
                         console.log(resp);
+                        if (resp.responseJson.header.statusCode == "200" && resp.responseJson.header.responseMessage.toLowerCase() == "success") {
+                            $('.uploaddocuments .upload-section').removeClass("center-upload")
+                        }
                     }).catch(function (error) {
                         console.error('Error uploading file:', error);
                     });
