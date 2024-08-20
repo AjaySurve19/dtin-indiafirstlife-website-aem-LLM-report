@@ -196,6 +196,11 @@
                                                                                 text="Select if you want only icon in Desktop"
                                                                                 uncheckedValue="false"
                                                                                 value="true"/>
+                                                                            <HelpButtonID
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                fieldLabel="Helo Center Button ID"
+                                                                                name="./HelpButtonID"/>
                                                                         </items>
                                                                     </column>
                                                                 </items>

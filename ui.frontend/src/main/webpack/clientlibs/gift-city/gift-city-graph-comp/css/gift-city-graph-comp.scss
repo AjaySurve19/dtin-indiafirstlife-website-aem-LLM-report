@@ -9,7 +9,7 @@
     padding: 40px 34px 50px 24px;
     // position: relative;
     @include mobile {
-      padding: 16px;
+      padding: 16px 16px 16px 0px;
     }
     .gift-city-middle-text {
       .cmp-text {
@@ -89,6 +89,9 @@
           }
         }
         .gift-city-graph-slick {
+          &.slick-slide {
+            margin-left: 16px;
+          }
           > .cmp-container {
             .git-city-graph-slick-cont {
               > .cmp-container {
@@ -219,10 +222,6 @@
       > .cmp-container {
         display: flex;
         gap: 32px;
-        @include mobile {
-          display: unset;
-          gap: unset;
-        }
         .slick-list {
           @include mobile {
             display: flex;
@@ -230,6 +229,7 @@
           }
           .slick-track {
             display: flex;
+            margin-right: -16px;
           }
         }
         > .slick-dots {
