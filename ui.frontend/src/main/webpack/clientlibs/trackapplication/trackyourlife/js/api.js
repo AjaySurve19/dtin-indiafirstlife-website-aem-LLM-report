@@ -413,6 +413,7 @@ function uploadomnidocs(access_token, element) {
                         if (resp.responseJson.header.statusCode == "200" && resp.responseJson.header.responseMessage.toLowerCase() == "success") {
                             $('.uploaddocuments .upload-section').removeClass("center-upload");
                             body.style.overflow = '';
+                            $('.upload-btn:visible').addClass('uploaded');
                         }
                     }).catch(function (error) {
                         console.error('Error uploading file:', error);

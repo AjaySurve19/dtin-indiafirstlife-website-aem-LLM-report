@@ -241,7 +241,18 @@ function callLeadCreationApi(lead_access_token) {
         var websitetokenEle = document.querySelector('.surrender-form-wrapper');
         if (resp.statusCode == 200 && resp.responseJson.IsSuccess == true) {
             if (websitetokenEle.dataset.hasOwnProperty('iswebsitetoken') && websitetokenEle.dataset.iswebsitetoken == "true") {
-                websitetoken();
+                // websitetoken();
+                let policycode = JSON.parse(localStorage.getItem("customerPolicyData"));
+                let policyNumber = policycode.getPolicySummaryResponse[0].policyNumber;
+                tokenPolicyDetails().then(function (access_token) {
+                    policyDetailsApi(access_token, policyNumber).then(function (resp) {
+                        console.log(resp);
+                        policyDetailsData = resp;
+                        localStorage.setItem('policyDetailsData',JSON.stringify(policyDetailsData))
+                        console.log(policyDetailsData);
+                        websitetoken();
+                    })
+                })
             } else {
                 if (document.querySelector('.iflloader-section') !== null) {
                     document.querySelector('.iflloader-section').style.display = "none";
@@ -309,98 +320,90 @@ export function downloadsurrender_pdf(access_token) {
     var requestobj = {};
     let policycode = JSON.parse(localStorage.getItem("customerPolicyData"));
     let apiUrl;
-    let policyNumber = policycode.getPolicyDetailsResponse.policyDetails[0].policyNumber;
 
-    tokenPolicyDetails().then(function (access_token) {
-        policyDetailsApi(access_token, policyNumber).then(function (resp) {
-            console.log(resp);
-            policyDetailsData = resp;
-            localStorage.setItem('policyDetailsData',JSON.stringify(policyDetailsData))
-            console.log(policyDetailsData);
+    policyDetailsData = JSON.parse(localStorage.getItem("policyDetailsData"));
 
-            if (policycode.getPolicySummaryResponse[0].productCode == 'T21') {
-                requestobj = {
-                    "date": "",
-                    "surrenderApplicationNo": "",
-                    "policyNo": policycode.getPolicySummaryResponse[0].policyNumber,
-                    "nationality": "",
-                    "policyHolderName": policycode.clientDetailsResponse[0].firstName + " " + policycode.clientDetailsResponse[0].lastName,
-                    "address": policycode.clientDetailsResponse[0].addressLine1 + " " + policycode.clientDetailsResponse[0].addressLine2 + " " + policycode.clientDetailsResponse[0].addressLine3 + " " + policycode.clientDetailsResponse[0].state + " " + policycode.clientDetailsResponse[0].city,
-                    "mobileNo": policycode.clientDetailsResponse[0].mobileNumber,
-                    "residenceNo/officeNo": "",
-                    "emailId": policycode.clientDetailsResponse[0].emailID,
-                    "benefitPayoutOption": "",
-                    "annuityOption": "",
-                    "annuityFrequency": "",
-                    "nomineeName": "",
-                    "relationShip": "",
-                    "dob": "",
-                    "nomineeAddress": "",
-                    "accountHolderName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.accountHolderName,
-                    "ifscCode": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.ifscCode,
-                    "accountNo": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.accountNumber,
-                    "micrCode": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.micrCode,
-                    "bankName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.bankName,
-                    "branchName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.bankBranchName,
-                    "place": "",
-                    "vernacularLanguageName": "",
-                    "nameOfDeclarant": "",
-                    "signature": "",
-                    "relationWithPolicyHolder": "",
-                    "addressOfDeclarant": "",
-                    "contactNo": ""
-                }
-                apiUrl = apiConfig.grp_pdf;
-            } else {
-                requestobj = {
-                    "date": "",
-                    "surrenderApplicationNo": "",
-                    "policyNo": policycode.getPolicySummaryResponse[0].policyNumber,
-                    "nationality": "",
-                    "policyHolderName": policycode.clientDetailsResponse[0].firstName + " " + policycode.clientDetailsResponse[0].lastName,
-                    "address": policycode.clientDetailsResponse[0].addressLine1 + " " + policycode.clientDetailsResponse[0].addressLine2 + " " + policycode.clientDetailsResponse[0].addressLine3 + " " + policycode.clientDetailsResponse[0].state + " " + policycode.clientDetailsResponse[0].city,
-                    "mobileNo": policycode.clientDetailsResponse[0].mobileNumber,
-                    "residentNo": "",
-                    "officeNo": "",
-                    "customizedOption": "",
-                    // "accountHolderName": policycode.clientDetailsResponse[0].firstName + " " + policycode.clientDetailsResponse[0].lastName,
-                    "accountHolderName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.accountHolderName,
-                    "ifscCode": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.ifscCode,
-                    "accountNo": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.accountNumber,
-                    "micrCode": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.micrCode,
-                    "bankName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.bankName,
-                    "branchName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.bankBranchName,
-                    "vernacularLanguageName": "",
-                    "nameOfDeclarant": "",
-                    "signature": "",
-                    "relationWithPolicyHolder": "",
-                    "addressOfDeclarant": "",
-                    "contactNo": ""
-                }
-                apiUrl = apiConfig.nongrp_pdf;
+    if (policycode.getPolicySummaryResponse[0].productCode == 'T21') {
+        requestobj = {
+            "date": "",
+            "surrenderApplicationNo": "",
+            "policyNo": policycode.getPolicySummaryResponse[0].policyNumber,
+            "nationality": "",
+            "policyHolderName": policycode.clientDetailsResponse[0].firstName + " " + policycode.clientDetailsResponse[0].lastName,
+            "address": policycode.clientDetailsResponse[0].addressLine1 + " " + policycode.clientDetailsResponse[0].addressLine2 + " " + policycode.clientDetailsResponse[0].addressLine3 + " " + policycode.clientDetailsResponse[0].state + " " + policycode.clientDetailsResponse[0].city,
+            "mobileNo": policycode.clientDetailsResponse[0].mobileNumber,
+            "residenceNo/officeNo": "",
+            "emailId": policycode.clientDetailsResponse[0].emailID,
+            "benefitPayoutOption": "",
+            "annuityOption": "",
+            "annuityFrequency": "",
+            "nomineeName": "",
+            "relationShip": "",
+            "dob": "",
+            "nomineeAddress": "",
+            "accountHolderName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.accountHolderName,
+            "ifscCode": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.ifscCode,
+            "accountNo": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.accountNumber,
+            "micrCode": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.micrCode,
+            "bankName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.bankName.replace(/\s{2,}/g, ' ').trim() ,
+            "branchName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.bankBranchName,
+            "place": "",
+            "vernacularLanguageName": "",
+            "nameOfDeclarant": "",
+            "signature": "",
+            "relationWithPolicyHolder": "",
+            "addressOfDeclarant": "",
+            "contactNo": ""
+        }
+        apiUrl = apiConfig.grp_pdf;
+    } else {
+        requestobj = {
+            "date": "",
+            "surrenderApplicationNo": "",
+            "policyNo": policycode.getPolicySummaryResponse[0].policyNumber,
+            "nationality": "",
+            "policyHolderName": policycode.clientDetailsResponse[0].firstName + " " + policycode.clientDetailsResponse[0].lastName,
+            "address": policycode.clientDetailsResponse[0].addressLine1 + " " + policycode.clientDetailsResponse[0].addressLine2 + " " + policycode.clientDetailsResponse[0].addressLine3 + " " + policycode.clientDetailsResponse[0].state + " " + policycode.clientDetailsResponse[0].city,
+            "mobileNo": policycode.clientDetailsResponse[0].mobileNumber,
+            "residentNo": "",
+            "officeNo": "",
+            "customizedOption": "",
+            // "accountHolderName": policycode.clientDetailsResponse[0].firstName + " " + policycode.clientDetailsResponse[0].lastName,
+            "accountHolderName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.accountHolderName,
+            "ifscCode": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.ifscCode,
+            "accountNo": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.accountNumber,
+            "micrCode": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.micrCode,
+            "bankName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.bankName,
+            "branchName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.bankBranchName,
+            "vernacularLanguageName": "",
+            "nameOfDeclarant": "",
+            "signature": "",
+            "relationWithPolicyHolder": "",
+            "addressOfDeclarant": "",
+            "contactNo": ""
+        }
+        apiUrl = apiConfig.nongrp_pdf;
+    }
+    var requestJson = {
+        "requestJson": { "data": aes.encrypt(secretKey, JSON.stringify(requestobj)) },
+        "headerJson": {
+            "Authorization": "Bearer " + access_token
+        }
+    }
+
+    callPostAPI(apiUrl, requestJson).then(function (resp) {
+        var response = JSON.parse(aes.decrypt(secretKey, resp.responseJson.response));
+        if (resp.responseJson.header.statusCode == 200) {
+
+            toDownloadPdf(response);
+            if (document.querySelector('.iflloader-section') !== null) {
+                document.querySelector('.iflloader-section').style.display = "none";
             }
-            var requestJson = {
-                "requestJson": { "data": aes.encrypt(secretKey, JSON.stringify(requestobj)) },
-                "headerJson": {
-                    "Authorization": "Bearer " + access_token
-                }
-            }
-        
-            callPostAPI(apiUrl, requestJson).then(function (resp) {
-                var response = JSON.parse(aes.decrypt(secretKey, resp.responseJson.response));
-                if (resp.responseJson.header.statusCode == 200) {
-        
-                    toDownloadPdf(response);
-                    if (document.querySelector('.iflloader-section') !== null) {
-                        document.querySelector('.iflloader-section').style.display = "none";
-                    }
-                    openThankyouPopup();
-                } else {
-                    document.querySelector(".surrender-form-wrapper .surrender-form-api-error").innerHTML = response.errorMessage;
-                }
-        
-            })
-        })
+            openThankyouPopup();
+        } else {
+            document.querySelector(".surrender-form-wrapper .surrender-form-api-error").innerHTML = response.errorMessage;
+        }
+
     })
 }
 
