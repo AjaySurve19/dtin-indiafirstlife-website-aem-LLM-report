@@ -10,7 +10,8 @@
                             <sly data-sly-list="${inputItem.children}">
                                 <sly data-sly-test="${item.name=='inputMultifieldInner'}">
                                     <sly data-sly-list.inputItemInner="${item.children}">
-                                        <div class="input-div ${inputItemInner.inputId}" data-sly-test="${inputItemInner.inputLabel}">
+                                        <div class="input-div ${inputItemInner.inputId}"
+                                            data-sly-test="${inputItemInner.inputLabel}">
                                             <label for="${inputItemInner.inputId}">${inputItemInner.inputLabel}</label>
                                             <input type="text" class="campaign-form-input ${inputItemInner.inputId}"
                                                 data-validation="${inputItemInner.inputValidation}"
@@ -24,27 +25,33 @@
                                     </sly>
                                 </sly>
                             </sly>
-                            <div class="input-div ${inputItem.hideSelectCheck ? '' : 'dsp-none'}">
-                                <label for="">${inputItem.selectLabel}</label>
-                                <div class="dropdown_container campaign-dropdown ${inputItem.selectID}">
-                                    <div class="dropdown_wrap">
-                                        <p class="selectedText">Select</p>
-                                        <ul class="dropdown-content life-assured-dropdown dsp-none"
-                                            id="${selectDropdown.selectId}">
-                                            <sly data-sly-list="${inputItem.children}">
-                                                <sly data-sly-test="${item.name=='selectDropdown'}">
-                                                    <sly data-sly-list.selectDropdown="${item.children}">
-                                                        <li data-value="${selectDropdown.selectValue}"><a
-                                                                data-value="${selectDropdown.selectValue}">${selectDropdown.selectLabel}</a>
-                                                        </li>
-                                                    </sly>
-                                                </sly>
-                                            </sly>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <span class="error-txt"></span>
-                            </div>
+                            <sly data-sly-list="${inputItem.children}">
+                                <sly data-sly-test="${item.name=='selectMultifield'}">
+                                    <sly data-sly-list.selectItem="${item.children}">
+                                        <div class="input-div ${selectItem.hideSelectCheck ? '' : 'dsp-none'}">
+                                            <label for="">${selectItem.selectLabel}</label>
+                                            <div class="dropdown_container campaign-dropdown ${selectItem.selectID}">
+                                                <div class="dropdown_wrap">
+                                                    <p class="selectedText">Select</p>
+                                                    <ul class="dropdown-content life-assured-dropdown dsp-none"
+                                                        id="${selectDropdown.selectId}">
+                                                        <sly data-sly-list="${selectItem.children}">
+                                                            <sly data-sly-test="${item.name=='selectDropdown'}">
+                                                                <sly data-sly-list.selectDropdown="${item.children}">
+                                                                    <li data-value="${selectDropdown.selectValue}"><a
+                                                                            data-value="${selectDropdown.selectValue}">${selectDropdown.selectLabel}</a>
+                                                                    </li>
+                                                                </sly>
+                                                            </sly>
+                                                        </sly>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <span class="error-txt"></span>
+                                        </div>
+                                    </sly>
+                                </sly>
+                            </sly>
                         </div>
                     </sly>
                 </sly>

@@ -48,7 +48,10 @@ function getLeadCreationApi(access_token, autherizedMesg) {
 
     let incomevalue = document.querySelector('#incomeip').value.trim()
 
-    let Occupationvalue = document.querySelector('#occupation-input').value.trim();
+    let Occupationvalue = document.querySelector('.campaign-form .occupation-input .selectedText').textContent.trim();
+    if (Occupationvalue === "Select") {
+        Occupationvalue = null;
+    }
 
     let educationvalue = document.querySelector('.campaign-form .education-select .selectedText').textContent.trim();
     if (educationvalue === "Select") {
