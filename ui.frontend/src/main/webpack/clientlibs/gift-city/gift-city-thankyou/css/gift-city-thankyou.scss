@@ -6,7 +6,12 @@
   width: 100%;
   max-width: 508px;
   display: flex;
-  justify-content: center;
+  align-items: center;
+  margin-left: 16px;
+  @include mobile {
+    margin-left: unset;
+
+  }
   .giftcitythankyou {
     .giftcity-thanku {
       @include mobile {
