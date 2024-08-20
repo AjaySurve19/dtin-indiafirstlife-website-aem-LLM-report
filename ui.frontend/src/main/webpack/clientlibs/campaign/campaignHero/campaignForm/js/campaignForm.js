@@ -62,6 +62,7 @@ function submitbtnfunctionality() {
                     $(ele).next().addClass('dsp-block');
                     $(ele).next().text('This field is required');
                     $(ele).addClass('error-active');
+                    formValidation = false;
                 } else {
                     $(ele).next().addClass('dsp-none');
                     $(ele).next().text('');
@@ -93,6 +94,13 @@ function submitbtnfunctionality() {
             if (!checkbox.checked) {
                 formValidation = false;
             }
+
+            $('.dropdown_container.campaign-dropdown:visible').each(function() {
+                console.log(this.classList.contains('error-active'))
+                if (this.classList.contains('error-active')) {
+                    formValidation = false;
+                }
+            });
 
             if (formValidation) {
                 console.log("form is valid");
