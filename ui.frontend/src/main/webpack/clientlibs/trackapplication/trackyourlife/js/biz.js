@@ -16,8 +16,6 @@ export function generateApplicationRequest() {
         "clientDetails": "yes"
     }
 
-
-
     return applicationReqObj;
 }
 
