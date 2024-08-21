@@ -1,5 +1,5 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
-import { callGetApplicationApi, callTokenizationGetEmailMobileApi, callGetEmailMobileApi, callTokenizationApplicationApi, uploadomnidocstoken } from "./api";
+import { callGetApplicationApi, callTokenizationGetEmailMobileApi, callGetEmailMobileApi, callTokenizationApplicationApi, uploadomnidocstoken, uploadomnidocs } from "./api";
 import { getApplicationResp } from "./biz";
 import { trackapplicationProceed } from "../../../analytics/js/data-layer";
 
@@ -651,7 +651,56 @@ function crossIconFunctionalityEvents() {
 }
 
 export function docSubmit() {
-    $(".submit-btn-wrap .sub-btn").click(function (element) {
-        uploadomnidocstoken(element);
-    })
+    $(".submit-btn-wrap .sub-btn").click(async function (event) {
+        event.preventDefault();
+
+        // Flag to check if any input is invalid
+        let allValid = true;
+
+        // Array to collect valid file inputs
+        let validFileInputs = [];
+
+        // Select all file input elements
+        let inputFiles = $('input[type="file"].input-field.hidden-input');
+
+        // Iterate over each file input
+        inputFiles.each(function () {
+            let fileInput = $(this);
+            let nextElement = fileInput.next();
+
+            // Check if files are selected
+            if (fileInput[0].files.length > 0) {
+                // Remove error state and hide the error message
+                fileInput.parent().find('.active-state').removeClass('error-active');
+                nextElement.addClass('dsp-none').removeClass('dsp-block');
+
+                // Add valid file input to the array
+                validFileInputs.push(fileInput);
+            } else {
+                // Add error state and show the error message
+                fileInput.parent().find('.active-state').addClass('error-active');
+                nextElement.addClass('dsp-block').removeClass('dsp-none');
+                // Set allValid to false if any input is invalid
+                allValid = false;
+            }
+        });
+
+        // If all inputs are valid, proceed with API calls
+        if (allValid && validFileInputs.length > 0) {
+            try {
+                for (let i = 0; i < validFileInputs.length; i++) {
+                    // Get the access token
+                    let access_token = await uploadomnidocstoken();
+                    console.log('index',i);
+                    console.log(access_token);
+                    uploadomnidocs(access_token, event)
+                }
+                console.log('All files uploaded successfully');
+            } catch (error) {
+                console.error('Error during upload process:', error);
+            }
+        } else {
+            console.log('Please correct the errors before submitting.');
+        }
+    });
 }
