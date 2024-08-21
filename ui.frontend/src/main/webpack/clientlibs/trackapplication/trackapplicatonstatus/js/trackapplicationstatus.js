@@ -161,18 +161,24 @@ function renderDocumentGroups(documentList, policyNo) {
 
 
 function inputFileValidation() {
-    let inputFile = $('.input-field.hidden-input');
-    inputFile.each(function() {
-        let nextElement = $(this).next();
-        $(this).on('click', function(e) {
-            console.log(e);
-            if (e.target.files.length > 0) {
-                nextElement.removeClass('dsp-none');
-                nextElement.addClass('dsp-block');
+    // Select all file input elements
+    let inputFiles = $('input[type="file"].input-field.hidden-input');
+
+    inputFiles.each(function() {
+        // Cache the current file input and its next sibling element
+        let fileInput = $(this);
+        let nextElement = fileInput.next();
+        
+        // Attach the change event handler to the file input
+        fileInput.on('change', function() {
+            // Check if files have been selected
+            if (fileInput[0].files.length > 0) {
+                $(this).parent().find('.active-state').removeClass('error-active')
+                nextElement.addClass('dsp-none').removeClass('dsp-block');
             } else {
-                nextElement.removeClass('dsp-block');
-                nextElement.addClass('dsp-none');
+                $(this).parent().find('.active-state').addClass('error-active')
+                nextElement.addClass('dsp-block').removeClass('dsp-none');
             }
-        })
+        });
     });
 }
