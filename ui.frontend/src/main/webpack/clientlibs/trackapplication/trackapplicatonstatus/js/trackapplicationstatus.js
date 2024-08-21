@@ -9,15 +9,15 @@ document.addEventListener('DOMContentLoaded', function () {
     // Attach a single event handler for all upload buttons
     $(document).on('click', '.upload-btn', function () {
         // Assuming `$(this)` refers to the context where you want to search
-        let docName = $(this).prev().find('.document-list li.document-name')
+        let documentList = $(this).prev().find('.document-list li.document-name')
             .map(function () {
                 return $(this).text().trim(); // Get text and trim any extra whitespace
             })
             .get(); // Convert jQuery object to an array
 
-        let policyNo = $(this).prev().find('.document-list li.document-name').attr('data-policyno');
+        let policyNo = $(this).parent().find('.upload-documents-section').attr('data-policyno');
         // console.log(docName); // Output the array of names
-        $('.adhar-front').html(renderUploadDoc(docName, policyNo));
+        renderDocumentGroups(documentList, policyNo);
         fileupload();
 
         hiddenBlocks.forEach(function (hiddenBlock) {
@@ -130,4 +130,29 @@ function renderUploadDoc(docName, policyNo) {
     </div>
 </div>`;
     return htmlString;
+}
+
+// Function to group and render documents
+function renderDocumentGroups(documentList, policyNo) {
+    const container = $('.adhar-upload-section');
+    container.empty(); // Clear existing content
+
+    // Process documents in groups of two
+    for (let i = 0; i < documentList.length; i += 2) {
+        let groupHtml = '';
+
+        // Generate HTML for the first document in the group
+        if (i < documentList.length) {
+            groupHtml += renderUploadDoc(documentList[i], policyNo);
+        }
+
+        // Generate HTML for the second document in the group
+        if (i + 1 < documentList.length) {
+            groupHtml += renderUploadDoc(documentList[i + 1], policyNo);
+        }
+
+        // Wrap the group HTML in a container and append it
+        const groupContainer = `<div class="adhar-front">${groupHtml}</div>`;
+        container.append(groupContainer);
+    }
 }

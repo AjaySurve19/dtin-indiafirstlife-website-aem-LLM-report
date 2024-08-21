@@ -79,17 +79,12 @@ export function renderMyApplication(applicationObj, identifier) {
                         console.log(result);
                         let resultData = result;
                         console.log(resultData);
-                        for (let i = 0; i < resultData.length; i++) {
-                            const resultDataEle = resultData[i];
-                            console.log('index',i);
-                            
-                            if (isMobile()) {
-                                $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, i, resultDataEle));
-                                $('.track-yourlife-section').addClass('dsp-none');
-                            } else {
-                                $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, i, resultDataEle));
-                                $('.track-yourlife-section').addClass('dsp-none');
-                            }
+                        if (isMobile()) {
+                            $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, resultData));
+                            $('.track-yourlife-section').addClass('dsp-none');
+                        } else {
+                            $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, resultData));
+                            $('.track-yourlife-section').addClass('dsp-none');
                         }
                     })
                     .catch(error => {
@@ -112,7 +107,7 @@ export function renderMyApplication(applicationObj, identifier) {
     docSubmit();
 }
 
-function generateApplicationHTML(data, policyStatus, ptsData, index, cfrDetailsData) {
+function generateApplicationHTML(data, policyStatus, ptsData, cfrDetailsData) {
     let applicationDate = ptsData.PTS_ReceivedTime != "" && ptsData.PTS_ReceivedTime !== undefined ? formatDate(ptsData.PTS_ReceivedTime) : "";
     // let applicationDate = formatDate("2025-03-22 10:21:00");
 
@@ -181,25 +176,51 @@ function isMobile() {
 }
 
 function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
+    console.log(cfrDetailsData);
+
     let index = 0;
     let cfrHide = "dsp-none";
     let docName = "dsp-none";
     let questionnaires = "dsp-none";
     let medical = "dsp-none";
-    if (cfrDetailsData !== "" && cfrDetailsData !== undefined && cfrDetailsData !== null) {
-        console.log('pts', cfrDetailsData);
 
-        const actionables = cfrDetailsData.ACTIONABLEBY.toLowerCase();
-        const substrings = ['internal cfrs-ops', 'internal cfrs-sales'];
-        const containsAny = substrings.some(substring => actionables.includes(substring));
-        cfrHide = containsAny ? 'dsp-none' : '';
-        docName = cfrDetailsData.OMNIDOCTYPE;
-        questionnaires =
-            cfrDetailsData.MEDICALORNONMEDICAL.toLowerCase() === "questionnaires" ||
-                cfrDetailsData.MEDICALORNONMEDICAL.toLowerCase() === "non-medical"
-                ? ''
-                : 'dsp-none';
-        medical = cfrDetailsData.MEDICALORNONMEDICAL.toLowerCase() == "medical" ? '' : 'dsp-none';
+    // Initialize an empty string to accumulate the HTML
+    let documentListHtml = '<ul class="document-list">';
+
+    // Check if cfrDetailsData is an array
+    if (Array.isArray(cfrDetailsData)) {
+        // Iterate over each item in the array
+        cfrDetailsData.forEach(item => {
+            if (item !== "" && item !== undefined && item !== null) {
+                console.log('pts', item);
+
+                const actionables = item.ACTIONABLEBY.toLowerCase();
+                const substrings = ['internal cfrs-ops', 'internal cfrs-sales'];
+                const containsAny = substrings.some(substring => actionables.includes(substring));
+                cfrHide = containsAny ? 'dsp-none' : '';
+
+                docName = item.OMNIDOCTYPE;
+
+                questionnaires =
+                    item.MEDICALORNONMEDICAL.toLowerCase() === "questionnaires" ||
+                        item.MEDICALORNONMEDICAL.toLowerCase() === "non-medical"
+                        ? ''
+                        : 'dsp-none';
+
+                medical = item.MEDICALORNONMEDICAL.toLowerCase() == "medical" ? '' : 'dsp-none';
+
+                // Append each document to the HTML string
+                documentListHtml +=
+                    '<li class="document-name">' + docName + '</li>';
+            }
+        });
+
+        // Close the unordered list tag
+        documentListHtml += '</ul>';
+
+    } else {
+        // Handle case where cfrDetailsData is not an array (you may want to add logic here)
+        console.error('cfrDetailsData is not an array');
     }
 
     let html = '<div class="tracknow-section-desktop ' + (identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden') + ' dsp-none">';
@@ -208,158 +229,144 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
         if (data.hasOwnProperty(key) && key !== "AppNo" && key !== "policyno" && data[key] != null && data[key] !== undefined && data[key] !== "" && data[key] !== "PODdt") {
             let value = data[key];
             let displayClass = "";
+
             if (key == "PTS_ReceivedTime") {
-                html += '<div class="stepper-data">'
-                html += '        <div class="left-stepper-section">'
-                html += '        <div class="status-change-wrapper">'
-                html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/success.png" alt="">'
-                /* html += '<div class="status-number">${index + 1}</div>'*/
-                html += '</div>'
-                html += '</div>'
-                html += '<div class="right-track-data">'
-                html += '<p class="datetime-label"> Submitted (Date and Time) </p>'
-                html += '<p class="date-time-value">' + value + '</p>'
-                html += '<p class="stepper-text">We have received your application</p>'
-                html += '</div>'
+                html += '<div class="stepper-data">';
+                html += '    <div class="left-stepper-section">';
+                html += '        <div class="status-change-wrapper">';
+                html += '            <img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/success.png" alt="">';
+                html += '        </div>';
+                html += '    </div>';
+                html += '    <div class="right-track-data">';
+                html += '        <p class="datetime-label">Submitted (Date and Time)</p>';
+                html += '        <p class="date-time-value">' + value + '</p>';
+                html += '        <p class="stepper-text">We have received your application</p>';
+                html += '    </div>';
                 html += '</div>';
+
             } else if (key == "AppStatusDetail") {
                 if (policyStatus.toLowerCase().includes("wip") || policyStatus.toLowerCase().includes("application not inwarded")) {
-                    html += '<div class="stepper-data">'
-                    html += '        <div class="left-stepper-section">'
-                    html += '        <div class="status-change-wrapper">'
-                    html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/review.png" alt="">'
-                    /* html += '<div class="status-number">${index + 1}</div>'*/
-                    html += '</div>'
-                    html += '</div>'
-                    html += '<div class="right-track-data under_review">'
-                    html += '<p class="datetime-label">Under Review</p>'
-                    /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
-                    html += '<p class="stepper-text">Your Application is under review</p>'
-                    html += '<div class="upload-documents-section ' + questionnaires + ' ' + cfrHide + '">' +
-                        '    <p class="documents-label">Upload the following documents:</p>' +
-                        '    <ul class="document-list">' +
-                        '        <li class="document-name" data-policyNo="' + data.AppNo + '">' + docName + '</li>' +
-                        '    </ul>' +
-                        '</div>' +
-                        '<button class="upload-btn  ' + questionnaires + ' ' + cfrHide + '">Upload</button>';
-                    html += '</div>'
+                    html += '<div class="stepper-data">';
+                    html += '    <div class="left-stepper-section">';
+                    html += '        <div class="status-change-wrapper">';
+                    html += '            <img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/review.png" alt="">';
+                    html += '        </div>';
+                    html += '    </div>';
+                    html += '    <div class="right-track-data under_review">';
+                    html += '        <p class="datetime-label">Under Review</p>';
+                    html += '        <p class="stepper-text">Your Application is under review</p>';
+                    html += '        <div class="upload-documents-section ' + questionnaires + ' ' + cfrHide + '" data-policyno="' + data.AppNo + '">';
+                    html += '            <p class="documents-label">Upload the following documents:</p>';
+                    html += documentListHtml; // Ensure documentListHtml is defined correctly
+                    html += '        </div>';
+                    html += '        <button class="upload-btn ' + questionnaires + ' ' + cfrHide + '">Upload</button>';
+                    html += '    </div>';
                     html += '</div>';
-                    html += '<div class="stepper-data">'
-                    html += '        <div class="left-stepper-section">'
-                    html += '        <div class="status-change-wrapper">'
-                    html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/review.png" alt="">'
-                    /* html += '<div class="status-number">${index + 1}</div>'*/
-                    html += '</div>'
-                    html += '</div>'
-                    html += '<div class="right-track-data medical_raised">'
-                    html += '<p class="datetime-label">Medical Raised</p>'
-                    /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
-                    html += '<p class="stepper-text">Your Application is under review</p>'
-                    html += '<div class="upload-documents-section ' + medical + ' ' + cfrHide + '">' +
-                        '    <p class="documents-label">Upload the following documents:</p>' +
-                        '    <ul class="document-list">' +
-                        '        <li class="document-name" data-policyNo="' + data.AppNo + '">' + docName + '</li>' +
-                        '    </ul>' +
-                        '</div>' +
-                        '<button class="upload-btn ' + medical + ' ' + cfrHide + '">Upload</button>';
-                    html += '</div>'
-                    html += '</div>';
-                    html += '<div class="stepper-data">'
-                    html += '        <div class="left-stepper-section">'
-                    html += '        <div class="status-change-wrapper">'
-                    html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/review.png" alt="">'
-                    /* html += '<div class="status-number">${index + 1}</div>'*/
-                    html += '</div>'
-                    html += '</div>'
-                    html += '<div class="right-track-data medical_under_review">'
-                    html += '<p class="datetime-label">Medical Under Review</p>'
-                    /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
-                    html += '<p class="stepper-text">Your Application is under review</p>'
-                    html += '</div>'
-                    html += '</div>';
-                } else if (policyStatus.toLowerCase() == ("declined") || policyStatus.toLowerCase() == ("postponed") || policyStatus.toLowerCase() == ("withdrawn") || policyStatus.toLowerCase() == ("not taken up") || policyStatus.toLowerCase() == ("rejected")) {
-                    html += '<div class="stepper-data">'
-                    html += '        <div class="left-stepper-section">'
-                    html += '        <div class="status-change-wrapper">'
-                    html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/success.png" alt="">'
-                    /* html += '<div class="status-number">${index + 1}</div>'*/
-                    html += '</div>'
-                    html += '</div>'
-                    html += '<div class="right-track-data under_review">'
-                    html += '<p class="datetime-label">Under Review</p>'
-                    /* html += '<p class="date-time-value">Policy Issue Date : '+data.PolicyIssuedt+'</p>'*/
-                    html += '<p class="stepper-text">Your Application has been reviewed</p>'
-                    html += '<div class="upload-documents-section ' + questionnaires + ' ' + cfrHide + '">' +
-                        '    <p class="documents-label">Upload the following documents:</p>' +
-                        '    <ul class="document-list">' +
-                        '        <li class="document-name" data-policyNo="' + data.AppNo + '">' + docName + '</li>' +
-                        '    </ul>' +
-                        '</div>' +
-                        '<button class="upload-btn ' + questionnaires + ' ' + cfrHide + '">Upload</button>';
-                    html += '</div>'
-                    html += '</div>';
-                    html += '</div>';
-                    html += '<div class="stepper-data">'
-                    html += '        <div class="left-stepper-section">'
-                    html += '        <div class="status-change-wrapper">'
-                    html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/success.png" alt="">'
-                    /* html += '<div class="status-number">${index + 1}</div>'*/
-                    html += '</div>'
-                    html += '</div>'
-                    html += '<div class="right-track-data">'
-                    html += '<p class="datetime-label">Terminal Decisioning</p>'
-                    if (data.PolicyIssuedt != '') {
-                        html += '<p class="date-time-value">'
-                        html += 'Policy Issue Date: ' + data.PolicyIssuedt + '</p > '
-                    }
-                    html += '<p class="stepper-text">Policy Status : ' + policyStatus + '</p>'
-                    html += '</div>'
-                    html += '</div>';
-                } else if (policyStatus.toLowerCase() == ("inforce")) {
-                    html += '<div class="stepper-data">'
-                    html += '        <div class="left-stepper-section">'
-                    html += '        <div class="status-change-wrapper">'
-                    html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/success.png" alt="">'
-                    /* html += '<div class="status-number">${index + 1}</div>'*/
-                    html += '</div>'
-                    html += '</div>'
-                    html += '<div class="right-track-data">'
-                    html += '<p class="datetime-label">Application Approved</p>'
-                    if (data.PolicyIssuedt != '') {
-                        html += '<p class="date-time-value">'
-                        html += 'Policy Issue Date: ' + data.PolicyIssuedt + '</p > '
-                    }
 
-                    html += '<p class="stepper-text">Policy Status : ' + policyStatus + '</p>'
-                    html += '</div>'
+                    html += '<div class="stepper-data">';
+                    html += '    <div class="left-stepper-section">';
+                    html += '        <div class="status-change-wrapper">';
+                    html += '            <img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/review.png" alt="">';
+                    html += '        </div>';
+                    html += '    </div>';
+                    html += '    <div class="right-track-data medical_raised">';
+                    html += '        <p class="datetime-label">Medical Raised</p>';
+                    html += '        <p class="stepper-text">Your Application is under review</p>';
+                    html += '        <div class="upload-documents-section ' + medical + ' ' + cfrHide + '" data-policyno="' + data.AppNo + '">';
+                    html += '            <p class="documents-label">Upload the following documents:</p>';
+                    html += documentListHtml; // Ensure documentListHtml is defined correctly
+                    html += '        </div>';
+                    html += '        <button class="upload-btn ' + medical + ' ' + cfrHide + '">Upload</button>';
+                    html += '    </div>';
+                    html += '</div>';
+
+                    html += '<div class="stepper-data">';
+                    html += '    <div class="left-stepper-section">';
+                    html += '        <div class="status-change-wrapper">';
+                    html += '            <img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/review.png" alt="">';
+                    html += '        </div>';
+                    html += '    </div>';
+                    html += '    <div class="right-track-data medical_under_review">';
+                    html += '        <p class="datetime-label">Medical Under Review</p>';
+                    html += '        <p class="stepper-text">Your Application is under review</p>';
+                    html += '    </div>';
+                    html += '</div>';
+
+                } else if (["declined", "postponed", "withdrawn", "not taken up", "rejected"].includes(policyStatus.toLowerCase())) {
+                    html += '<div class="stepper-data">';
+                    html += '    <div class="left-stepper-section">';
+                    html += '        <div class="status-change-wrapper">';
+                    html += '            <img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/success.png" alt="">';
+                    html += '        </div>';
+                    html += '    </div>';
+                    html += '    <div class="right-track-data under_review">';
+                    html += '        <p class="datetime-label">Under Review</p>';
+                    html += '        <p class="stepper-text">Your Application has been reviewed</p>';
+                    html += '        <div class="upload-documents-section ' + questionnaires + ' ' + cfrHide + '" data-policyno="' + data.AppNo + '">';
+                    html += '            <p class="documents-label">Upload the following documents:</p>';
+                    html += documentListHtml; // Ensure documentListHtml is defined correctly
+                    html += '        </div>';
+                    html += '        <button class="upload-btn ' + questionnaires + ' ' + cfrHide + '">Upload</button>';
+                    html += '    </div>';
+                    html += '</div>';
+
+                    html += '<div class="stepper-data">';
+                    html += '    <div class="left-stepper-section">';
+                    html += '        <div class="status-change-wrapper">';
+                    html += '            <img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/success.png" alt="">';
+                    html += '        </div>';
+                    html += '    </div>';
+                    html += '    <div class="right-track-data">';
+                    html += '        <p class="datetime-label">Terminal Decisioning</p>';
+                    if (data.PolicyIssuedt) {
+                        html += '        <p class="date-time-value">Policy Issue Date: ' + data.PolicyIssuedt + '</p>';
+                    }
+                    html += '        <p class="stepper-text">Policy Status: ' + policyStatus + '</p>';
+                    html += '    </div>';
+                    html += '</div>';
+
+                } else if (policyStatus.toLowerCase() == "inforce") {
+                    html += '<div class="stepper-data">';
+                    html += '    <div class="left-stepper-section">';
+                    html += '        <div class="status-change-wrapper">';
+                    html += '            <img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/success.png" alt="">';
+                    html += '        </div>';
+                    html += '    </div>';
+                    html += '    <div class="right-track-data">';
+                    html += '        <p class="datetime-label">Application Approved</p>';
+                    if (data.PolicyIssuedt) {
+                        html += '        <p class="date-time-value">Policy Issue Date: ' + data.PolicyIssuedt + '</p>';
+                    }
+                    html += '        <p class="stepper-text">Policy Status: ' + policyStatus + '</p>';
+                    html += '    </div>';
                     html += '</div>';
                 }
             }
             index++; // Increment index for each valid key
         }
-    }
-    if (data.hasOwnProperty("Dispatchdt")) {
-        if (data.Dispatchdt != "") {
-            html += '<div class="stepper-data">'
-            html += '        <div class="left-stepper-section">'
-            html += '        <div class="status-change-wrapper">'
-            html += '<img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/success.png" alt="">'
-            /* html += '<div class="status-number">${index + 1}</div>'*/
-            html += '</div>'
-            html += '</div>'
-            html += '<div class="right-track-data">'
-            html += '<p class="datetime-label">Disptach Details</p>'
-            html += '<p class="date-time-value">' + data.Dispatchdt + '</p>'
-            html += '<p class="stepper-text">Your Policy has been dispatched via ' + data.DispatchCourierName + ' and your AWB No is ' + data.DispatchAWBNo + '.</p>'
-            html += '</div>'
-            html += '</div>';
+
+        if (data.hasOwnProperty("Dispatchdt")) {
+            if (data.Dispatchdt) {
+                html += '<div class="stepper-data">';
+                html += '    <div class="left-stepper-section">';
+                html += '        <div class="status-change-wrapper">';
+                html += '            <img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/success.png" alt="">';
+                html += '        </div>';
+                html += '    </div>';
+                html += '    <div class="right-track-data">';
+                html += '        <p class="datetime-label">Dispatch Details</p>';
+                html += '        <p class="date-time-value">' + data.Dispatchdt + '</p>';
+                html += '        <p class="stepper-text">Your Policy has been dispatched via ' + data.DispatchCourierName + ' and your AWB No is ' + data.DispatchAWBNo + '.</p>';
+                html += '    </div>';
+                html += '</div>';
+            }
         }
     }
     html += '</div>';
     return html;
 }
 
-function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
+function generateApplicationHTMLMobile(data, policyStatus, ptsData, cfrDetailsData) {
     let applicationDate = ptsData.PTS_ReceivedTime != "" && ptsData.PTS_ReceivedTime !== undefined ? formatDate(ptsData.PTS_ReceivedTime) : "";
 
     let policyStatusHTMLMobile = '';
@@ -418,7 +425,7 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, index) {
         html += `</div>
     </div>`;
 
-        html += ptsHTMLDesktop(ptsData, policyStatus, 'mobile');
+        html += ptsHTMLDesktop(ptsData, policyStatus, 'mobile', cfrDetailsData);
 
         return html;
     }
