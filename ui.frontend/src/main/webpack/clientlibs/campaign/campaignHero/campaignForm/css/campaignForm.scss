@@ -132,6 +132,8 @@
               .dropdown_wrap {
                 .dropdown-content {
                   width: 295px;
+                  height: 200px;
+                  overflow-y: scroll;
                   @include mobile {
                     width: 190px;
                   }
@@ -148,6 +150,10 @@
                   white-space: nowrap;
                   overflow: hidden;
                   text-overflow: ellipsis;
+
+                  .hideSelectedText {
+                    display: none;
+                  }
                 }
               }
             }
