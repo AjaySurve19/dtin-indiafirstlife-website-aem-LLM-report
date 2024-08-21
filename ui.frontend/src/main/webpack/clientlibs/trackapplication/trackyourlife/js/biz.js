@@ -48,7 +48,9 @@ export function generateEmailMobileRequest(identifier) {
 }
 
 export function getApplicationResp(applicationObj, identifier) {
-
+    
+    $('.track-yourlife-section').addClass('dsp-none');
+    $('.trackapplicationstatus').removeClass('dsp-none');
     renderMyApplication(applicationObj, identifier);
 
 }
