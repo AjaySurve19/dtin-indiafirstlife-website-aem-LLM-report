@@ -127,6 +127,7 @@ function renderUploadDoc(docName, policyNo) {
             <img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-red.svg" alt="upload">
         </p>
         <input class="input-field hidden-input" type="file" id="${docName}" placeholder="Select File" data-filetype="${docName}" data-policyNo="${policyNo}">
+        <span class="error-txt dsp-none">please upload required document</span>
     </div>
 </div>`;
     return htmlString;
