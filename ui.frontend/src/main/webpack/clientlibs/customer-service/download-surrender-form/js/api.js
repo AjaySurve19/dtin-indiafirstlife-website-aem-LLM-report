@@ -242,6 +242,8 @@ function callLeadCreationApi(lead_access_token) {
         if (resp.statusCode == 200 && resp.responseJson.IsSuccess == true) {
             if (websitetokenEle.dataset.hasOwnProperty('iswebsitetoken') && websitetokenEle.dataset.iswebsitetoken == "true") {
                 // websitetoken();
+                let policycode = JSON.parse(localStorage.getItem("customerPolicyData"));
+                let policyNumber = policycode?.getPolicySummaryResponse[0]?.policyNumber
                 tokenPolicyDetails(policyNumber)
             } else {
                 if (document.querySelector('.iflloader-section') !== null) {
