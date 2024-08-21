@@ -414,6 +414,7 @@ function uploadomnidocs(access_token, element) {
                             $('.uploaddocuments .upload-section').removeClass("center-upload");
                             body.style.overflow = '';
                             $('.upload-btn:visible').addClass('uploaded');
+                            $('.upload-btn:visible').text('uploaded');
                         }
                     }).catch(function (error) {
                         console.error('Error uploading file:', error);
