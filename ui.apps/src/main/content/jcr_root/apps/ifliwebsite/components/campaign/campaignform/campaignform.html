@@ -7,9 +7,32 @@
                 <sly data-sly-test="${item.name=='inputMultifield'}">
                     <sly data-sly-list.inputItem="${item.children}">
                         <div class="input-wrapper">
+                            
+                            <div class="country-code-input ${inputItem.mobilenumbercountrycode ? '' : 'dsp-none'} input-div" >
+                                <label for="Mobile no">Mobile</label>
+                                <div class="country-codeinput">
+                                    <div class="dropdown_container countrycode-dropcont">
+                                        <div class="dropdown_wrap">
+                                            <p class="selectedText"><img src="/content/dam/ifliwebsite/icons/arrows-downs.png" alt="">+91 India</p>
+                                            <ul class="dropdown-content life-assured-dropdown dsp-none" id="Cities">
+                                                <sly data-sly-use.content="${'com.ifli.website.core.models.CFModel' @ resourcePath='/content/dam/ifliwebsite/in/en/content-fragment/country-master'}">
+                                                    <sly data-sly-set.dataMap="${content.data}">
+                                                        <sly data-sly-list.item=${dataMap}>
+                                                            <li data-value="select"><img src="/content/dam/ifliwebsite/icons/arrows-downs.png" alt="flags">+${dataMap[item]['country_code']} ${dataMap[item]['country']}</a></li>
+                                                        </sly>
+                                                    </sly>
+                                                 </sly>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <input type="text" class="campaign-conutrycode mobnumber" data-validation="mobileNo" id="mobnumber" placeholder="Enter here" maxlength="10">
+                                </div>
+                            </div>
                             <sly data-sly-list="${inputItem.children}">
                                 <sly data-sly-test="${item.name=='inputMultifieldInner'}">
+                                    
                                     <sly data-sly-list.inputItemInner="${item.children}">
+                                        
                                         <div class="input-div ${inputItemInner.inputId}"
                                             data-sly-test="${inputItemInner.inputLabel}">
                                             <label for="${inputItemInner.inputId}">${inputItemInner.inputLabel}</label>

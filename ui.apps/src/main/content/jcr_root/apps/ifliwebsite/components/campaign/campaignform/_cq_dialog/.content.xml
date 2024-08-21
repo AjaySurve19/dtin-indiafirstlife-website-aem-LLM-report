@@ -32,6 +32,18 @@
                             jcr:primaryType="nt:unstructured"
                             sling:resourceType="granite/ui/components/coral/foundation/container">
                             <items jcr:primaryType="nt:unstructured">
+                            <countrycodelable
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                fieldLabel="Enter Input Label Name"
+                                name="./countrycodelable"/>
+                              <mobilenumbercountrycode
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                name="./mobilenumbercountrycode"
+                                text="select then county code show"
+                                uncheckedValue="false"
+                                value="true"/>
                                 <inputMultifieldInner
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
