@@ -133,3 +133,65 @@
         }
     }
 }
+.kitab-with-bg {
+   padding: 0;
+    >.cmp-container{
+        position: relative;
+        .insurance-ki-kitab-image{
+            width: 100%;
+            max-width: unset;
+            img{
+            object-fit: contain;
+            object-position: top;
+            height: auto;
+            }
+        }
+        .insurance-ki-kitab-teaser-wpt{
+            position: absolute;
+            left: 50px;
+            bottom: 114px;
+            @include mobile{
+                left: 16px;
+                bottom: 14%;
+                max-width: 220px;
+            }
+            .cmp-teaser {
+                .cmp-teaser__content{
+                    @include mobile{
+                    gap: 10px;
+                    }
+                .cmp-teaser__title{
+                    color: #fff;
+                    font-size: 30px;
+                    line-height: 36px;
+                    font-weight: 500;
+                    @include mobile{
+                        font-size: 14px;
+                        line-height: 18px;
+                        font-weight: 500;
+                    }
+                }
+                .cmp-teaser__description{
+                    color: #fff;
+                    font-size: 20px;
+                    line-height: 26px;
+                    @include mobile{
+                        font-size: 12px;
+                        line-height: 16px;
+                    }
+                    a{
+                        color: #fff;
+                        display: inline-flex;
+                    }
+                }
+    
+            }
+        }
+    
+            
+           
+        }
+    }
+    
+   
+}
