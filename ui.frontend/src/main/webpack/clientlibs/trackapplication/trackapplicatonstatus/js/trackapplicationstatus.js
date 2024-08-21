@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // console.log(docName); // Output the array of names
         renderDocumentGroups(documentList, policyNo);
         fileupload();
+        inputFileValidation();
 
         hiddenBlocks.forEach(function (hiddenBlock) {
             hiddenBlock.classList.add('center-upload');
@@ -127,7 +128,7 @@ function renderUploadDoc(docName, policyNo) {
             <img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-red.svg" alt="upload">
         </p>
         <input class="input-field hidden-input" type="file" id="${docName}" placeholder="Select File" data-filetype="${docName}" data-policyNo="${policyNo}">
-        <span class="error-txt dsp-none">please upload required document</span>
+        <span class="error-txt-file dsp-none">please upload required document</span>
     </div>
 </div>`;
     return htmlString;
@@ -156,4 +157,22 @@ function renderDocumentGroups(documentList, policyNo) {
         const groupContainer = `<div class="adhar-front">${groupHtml}</div>`;
         container.append(groupContainer);
     }
+}
+
+
+function inputFileValidation() {
+    let inputFile = $('.input-field.hidden-input');
+    inputFile.each(function() {
+        let nextElement = $(this).next();
+        $(this).on('click', function(e) {
+            console.log(e);
+            if (e.target.files.length > 0) {
+                nextElement.removeClass('dsp-none');
+                nextElement.addClass('dsp-block');
+            } else {
+                nextElement.removeClass('dsp-block');
+                nextElement.addClass('dsp-none');
+            }
+        })
+    });
 }

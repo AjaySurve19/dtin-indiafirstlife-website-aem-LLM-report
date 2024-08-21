@@ -652,6 +652,19 @@ function crossIconFunctionalityEvents() {
 
 export function docSubmit() {
     $(".submit-btn-wrap .sub-btn").click(function (element) {
-        uploadomnidocstoken(element);
+    let inputFile = $('.input-field.hidden-input');
+    inputFile.each(function() {
+        let nextElement = $(this).next();
+        // You can now do something with the nextElement
+        console.log(nextElement);
+        if (this.files.length > 0) {
+            nextElement.removeClass('dsp-none');
+            nextElement.addClass('dsp-block');
+            uploadomnidocstoken(element);
+        } else {
+            nextElement.removeClass('dsp-block');
+            nextElement.addClass('dsp-none');
+        }
+    });
     })
 }
