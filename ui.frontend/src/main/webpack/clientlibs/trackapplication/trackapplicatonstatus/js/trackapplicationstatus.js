@@ -134,7 +134,7 @@ function renderUploadDoc(docName, policyNo) {
 
 // Function to group and render documents
 function renderDocumentGroups(documentList, policyNo) {
-    const container = $('.adhar-upload-section');
+    const container = $('.adharupload-section');
     container.empty(); // Clear existing content
 
     // Process documents in groups of two

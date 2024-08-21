@@ -11,7 +11,6 @@ export function renderMyApplication(applicationObj, identifier) {
         policyDetails = applicationObj?.policyDetails;
     }
 
-    $('.trackapplicationstatus').removeClass('dsp-none');
     srno = 1;
     policyDetails.forEach(function (policyDetailEle, index) {
         let applicationNumber;
