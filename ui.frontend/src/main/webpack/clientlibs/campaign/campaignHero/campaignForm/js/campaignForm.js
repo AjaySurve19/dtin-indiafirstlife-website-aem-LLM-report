@@ -26,23 +26,18 @@ document.addEventListener('DOMContentLoaded', function () {
         })
     })
 
-    submitbtnfunctionality();
+  submitbtnfunctionality();
+  Countrycodematch();
 
 });
 
 function formatAndValidateAmountInput(input) {
-    // Remove all non-numeric characters
     let value = input.value.replace(/[^\d]/g, '');
-
-    // Remove leading zeros
     value = value.replace(/^0+/, '');
-
-    // Convert the value to a number and format it with INR commas
     value = Number(value).toLocaleString('en-IN');
     if (value == '0') {
         value = '';
     }
-    // Update the input value
     input.value = value;
 }
 
@@ -126,45 +121,44 @@ function submitbtnfunctionality() {
 }
 
 
-// Select all <li> elements within the dropdown menu
 var changelip = document.querySelectorAll(".country-code-input .country-codeinput .dropdown_wrap .dropdown-content li");
 
-// Iterate over each <li> element
 changelip.forEach(function(item) {
-    // Retrieve the value of the 'data-country' attribute
-    var country = item.getAttribute('data-countrycode');
-    
-    // Check if the value matches "Afghanistan"
+   
+    var country = item.getAttribute('data-country');
     if (country === document.querySelector(".campaign-form-wrapper .defaultcode").value) {
-        // Add the 'active' class to the <li> element
         item.classList.add('active');
-        // Log the text content of the <li> element
-        console.log('Text content of active item:', item.textContent.trim());
-        
-        // Find all <p> elements inside the specified container
         var pElements = document.querySelectorAll(".country-code-input .country-codeinput .dropdown_wrap p");
-        
-        // Update each <p> element's innerHTML with the text content of the active <li>
         pElements.forEach(function(p) {
-            p.innerHTML = item.innerHTML
+            p.innerHTML = "+ "+item.getAttribute('data-countrycode')
         });
+      const mobNumberInput = document.querySelector('.country-code-input .dropdown_wrap .mobnumber');
+  
+      if (country === '+91') {
+        mobNumberInput.setAttribute('minlength', '');
+        mobNumberInput.setAttribute('maxlength', '10');
+        mobNumberInput.setAttribute('data-validation', 'mobileNo');
+  
+      } else {
+        mobNumberInput.setAttribute('minlength', '3');
+        mobNumberInput.setAttribute('maxlength', '15');
+        mobNumberInput.setAttribute('data-validation', 'onlynumericMobile');
+  
+      }
     }
-    
-    // Log the country value
-    console.log('country:', country);
 });
 
 function Countrycodematch() {
 
-    const selectedText = document.querySelector('.mobile-date-wrapper .no-code-wrapper .selectedText');
-    const clickcontainer = document.querySelector('.cout-code')
-    const mobNumberInput = document.querySelector('.mobile-date-wrapper .no-code-wrapper .mobnumber ');
+    const clickcontainer = document.querySelectorAll('.countrycode-dropcont .dropdown-content li')
+    const mobNumberInput = document.querySelector('.country-code-input .mobnumber');
   
-    clickcontainer.addEventListener('click', function () {
+  clickcontainer.forEach(function (inputvalue) {
+    inputvalue.addEventListener('click', function () {
       mobNumberInput.value = '';
-      const selectedValue = selectedText.textContent.trim();
+      const selectedValue = this.getAttribute("data-countrycode");
       mobNumberInput.classList.remove('error-active');
-      document.querySelector('.cont-wrap  span').textContent = ''
+      document.querySelector('.country-code-input  span').textContent = ''
   
       if (selectedValue === '+91') {
         mobNumberInput.setAttribute('minlength', '');
@@ -178,7 +172,8 @@ function Countrycodematch() {
   
       }
     });
-  }
+  })
+}
 
 var dropdownOptions = document.querySelectorAll(".country-code-input .country-codeinput .dropdown_wrap .dropdown-content");
 if (dropdownOptions.length > 0) {
