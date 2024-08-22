@@ -26,23 +26,18 @@ document.addEventListener('DOMContentLoaded', function () {
         })
     })
 
-    submitbtnfunctionality();
+  submitbtnfunctionality();
+  Countrycodematch();
 
 });
 
 function formatAndValidateAmountInput(input) {
-    // Remove all non-numeric characters
     let value = input.value.replace(/[^\d]/g, '');
-
-    // Remove leading zeros
     value = value.replace(/^0+/, '');
-
-    // Convert the value to a number and format it with INR commas
     value = Number(value).toLocaleString('en-IN');
     if (value == '0') {
         value = '';
     }
-    // Update the input value
     input.value = value;
 }
 
@@ -123,4 +118,95 @@ function submitbtnfunctionality() {
             }
         });
     }
+}
+
+
+var changelip = document.querySelectorAll(".country-code-input .country-codeinput .dropdown_wrap .dropdown-content li");
+
+changelip.forEach(function(item) {
+   
+    var country = item.getAttribute('data-country');
+    if (country === document.querySelector(".campaign-form-wrapper .defaultcode").value) {
+        item.classList.add('active');
+        var pElements = document.querySelectorAll(".country-code-input .country-codeinput .dropdown_wrap p");
+        pElements.forEach(function(p) {
+            p.innerHTML = "+ "+item.getAttribute('data-countrycode')+"";
+        });
+      const mobNumberInput = document.querySelector('.country-code-input .mobnumber');
+  
+      if (country === '+91') {
+        mobNumberInput.setAttribute('minlength', '');
+        mobNumberInput.setAttribute('maxlength', '10');
+        mobNumberInput.setAttribute('data-validation', 'mobileNo');
+  
+      } else {
+        mobNumberInput.setAttribute('minlength', '3');
+        mobNumberInput.setAttribute('maxlength', '15');
+        mobNumberInput.setAttribute('data-validation', 'onlynumericMobile');
+  
+      }
+    }
+});
+
+function Countrycodematch() {
+
+    const clickcontainer = document.querySelectorAll('.countrycode-dropcont .dropdown-content li')
+    const mobNumberInput = document.querySelector('.country-code-input .mobnumber');
+  
+  clickcontainer.forEach(function (inputvalue) {
+    inputvalue.addEventListener('click', function () {
+      mobNumberInput.value = '';
+      const selectedValue = this.getAttribute("data-countrycode");
+      mobNumberInput.classList.remove('error-active');
+      document.querySelector('.country-code-input  span').textContent = ''
+  
+      if (selectedValue === '+91') {
+        mobNumberInput.setAttribute('minlength', '');
+        mobNumberInput.setAttribute('maxlength', '10');
+        mobNumberInput.setAttribute('data-validation', 'mobileNo');
+  
+      } else {
+        mobNumberInput.setAttribute('minlength', '3');
+        mobNumberInput.setAttribute('maxlength', '15');
+        mobNumberInput.setAttribute('data-validation', 'onlynumericMobile');
+  
+      }
+    });
+  })
+}
+
+var dropdownOptions = document.querySelectorAll(".country-code-input .country-codeinput .dropdown_wrap .dropdown-content");
+if (dropdownOptions.length > 0) {
+  dropdownOptions.forEach(function (element) {
+    var selectedText = element;
+    element.addEventListener('click', function (event) {
+      var selectedDropdown = event.target.closest('li').innerHTML;
+      selectedText.previousElementSibling.innerHTML  = selectedDropdown;
+      try {
+        if (event.currentTarget.classList.contains("dropdown-content")) {
+          if (event.currentTarget.querySelector(".active")) {
+            event.currentTarget.querySelector(".active").classList.remove("active");
+          }
+          if (event.target.tagName == 'LI') {
+            event.target.classList.add("active");
+          }
+          else {
+            event.target.parentElement.classList.add("active");
+          }
+        }
+      } catch (error) {
+        console.log(error);
+      }
+
+      if (event.target.tagName == "A") {
+        event.target.parentNode.parentNode.classList.remove("dsp-block");
+        event.target.parentNode.parentNode.classList.add("dsp-none");
+      } else {
+
+        event.target.parentNode.classList.remove("dsp-block");
+        event.target.parentNode.classList.add("dsp-none");
+      }
+      event.target.closest(".dropdown_container").classList.remove("rotate_img");
+    });
+  });
 }

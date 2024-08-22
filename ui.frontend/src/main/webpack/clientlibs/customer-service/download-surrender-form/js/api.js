@@ -337,7 +337,7 @@ export function downloadsurrender_pdf(access_token) {
             "ifscCode": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.ifscCode,
             "accountNo": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.accountNumber,
             "micrCode": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.micrCode,
-            "bankName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.bankName.replace(/\s{2,}/g, ' ').trim() ,
+            "bankName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.bankName,
             "branchName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.bankBranchName,
             "place": "",
             "vernacularLanguageName": "",

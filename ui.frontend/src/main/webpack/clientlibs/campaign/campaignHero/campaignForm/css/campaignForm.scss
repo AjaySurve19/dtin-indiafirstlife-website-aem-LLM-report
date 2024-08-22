@@ -101,6 +101,97 @@
             }
           }
 
+          .country-codeinput {
+            // .country-code-input-error {
+              display: flex;
+              height: 44px;
+              align-items: center;
+              gap: 8px;
+              align-self: stretch;
+              border-radius: 8px;
+              border: 0.4px solid $Lily;
+              background: $white-1;
+              color: $Aubergine;
+              font-family: $gotham-pro;
+              font-size: rem(14px);
+              font-weight: map-get($font-weights, medium);
+              line-height: 16.24px;
+              letter-spacing: -0.2px;
+              width: 100%;
+              padding: 10px 35px 10px 2px;
+              @include mobile {
+                max-width: 190px;
+                width: 180px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+              }
+            // }
+            .error-txt {
+              position: absolute;
+              bottom: -12px;
+              width: 180px;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
+            .countrycode-dropcont {
+              
+              &.dropdown_container {
+                background-color: none;
+                border: none;
+                border-radius: none;
+                gap: unset;
+                padding: unset;
+              }
+              // &.dropdown_container::after {
+              //   content: none;
+              // }
+              .dropdown_wrap {
+                .dropdown-content {
+                  width: 295px;
+                  height: 200px;
+                  overflow-y: scroll;
+                  @include mobile {
+                    width: 190px;
+                  }
+                  li {
+                    padding: 5px 8px;
+                    display: flex;
+                    align-items: center;
+                  }
+                }
+                .selectedText {
+                  display: flex;
+                  align-items: center;
+                  width: 100%;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  max-width: 36px;
+                  img {
+                    width: 20px;
+                    height: 20px;
+                  }
+
+                  .hideSelectedText {
+                    display: none;
+                  }
+                }
+                .dropdown-content {
+                  li {
+                    img {
+                      width: 20px;
+                      height: 20px;
+                    }
+                  }
+                }
+              }
+
+             
+            }
+          }
+
           label {
             color: $Aubergine;
             font-family: $gotham-pro;
@@ -184,8 +275,8 @@
               letter-spacing: -0.2px;
 
               @include mobile {
-                color: #898587;
-                font-size: rem(12px);
+                // color: #898587;
+                // font-size: rem(12px);
                 line-height: 13.92px;
               }
             }
