@@ -6,11 +6,43 @@
             <sly data-sly-list="${resource.children}">
                 <sly data-sly-test="${item.name=='inputMultifield'}">
                     <sly data-sly-list.inputItem="${item.children}">
-                        <div class="input-wrapper">
+                        <div class="input-wrapper">                            
+                            <div class="country-code-input input-div" data-sly-test="${inputItem.mobilenumbercountrycode}">
+                                <label for="Mobile no">Mobile</label>
+                                <div class="country-codeinput">
+                                    <div class="dropdown_container countrycode-dropcont">
+                                        <div class="dropdown_wrap">
+                                            <sly data-sly-test="${inputItem.mobilenumbercountrycode}">
+                                            <input type="hidden" class="defaultcode" value="${inputItem.countrycodedefault}">
+                                            <p class="selectedText"><img src="/content/dam/ifliwebsite/icons/arrows-downs.png" alt="">+91 India</p>
+                                            <ul class="dropdown-content life-assured-dropdown dsp-none" id="Cities">
+                                                <sly data-sly-use.content="${'com.ifli.website.core.models.CFModel' @ resourcePath='/content/dam/ifliwebsite/in/en/content-fragment/country-master'}">
+                                                    <sly data-sly-set.dataMap="${content.data}">
+                                                        <sly data-sly-list.item=${dataMap}>
+                                                            <li data-value="select" data-country="${dataMap[item]['country']}" data-countrycode="${dataMap[item]['country_code']}">
+                                                                <img data-sly-test="${dataMap[item]['imageFlag']}" src="${dataMap[item]['imageFlag']}" alt="flags"><span class="hideSelectedText"> ${dataMap[item]['country']}</span> +${dataMap[item]['country_code']}</span></a></li>
+                                                        </sly>
+                                                    </sly>
+                                                 </sly>
+                                            </ul>
+                                            </sly>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="country-code-input-error"> -->
+                                        <input type="text" class="campaign-conutrycode mobnumber" data-validation="mobileNo" id="mobnumber" placeholder="Enter here" maxlength="10">
+                                        <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                                                alt="right-icon-placeholder" class="right-icon-place">
+                                        <span class="error-txt position"></span>
+                                    <!-- </div> -->
+                                </div>
+                            </div>
                             <sly data-sly-list="${inputItem.children}">
                                 <sly data-sly-test="${item.name=='inputMultifieldInner'}">
+                                    
                                     <sly data-sly-list.inputItemInner="${item.children}">
-                                        <div class="input-div ${inputItemInner.inputId}" data-sly-test="${inputItemInner.inputLabel}">
+                                        
+                                        <div class="input-div ${inputItemInner.inputId}"
+                                            data-sly-test="${inputItemInner.inputLabel}">
                                             <label for="${inputItemInner.inputId}">${inputItemInner.inputLabel}</label>
                                             <input type="text" class="campaign-form-input ${inputItemInner.inputId}"
                                                 data-validation="${inputItemInner.inputValidation}"
@@ -24,26 +56,33 @@
                                     </sly>
                                 </sly>
                             </sly>
-                            <div class="input-div ${inputItem.hideSelectCheck ? '' : 'dsp-none'}">
-                                <label for="">${inputItem.selectLabel}</label>
-                                <div class="dropdown_container campaign-dropdown ${inputItem.selectID}">
-                                    <div class="dropdown_wrap">
-                                        <p class="selectedText">Select</p>
-                                        <ul class="dropdown-content life-assured-dropdown dsp-none"
-                                            id="${selectDropdown.selectId}">
-                                            <sly data-sly-list="${inputItem.children}">
-                                                <sly data-sly-test="${item.name=='selectDropdown'}">
-                                                    <sly data-sly-list.selectDropdown="${item.children}">
-                                                        <li data-value="${selectDropdown.selectValue}"><a
-                                                                data-value="${selectDropdown.selectValue}">${selectDropdown.selectLabel}</a>
-                                                        </li>
-                                                    </sly>
-                                                </sly>
-                                            </sly>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
+                            <sly data-sly-list="${inputItem.children}">
+                                <sly data-sly-test="${item.name=='selectMultifield'}">
+                                    <sly data-sly-list.selectItem="${item.children}">
+                                        <div class="input-div ${selectItem.hideSelectCheck ? '' : 'dsp-none'}">
+                                            <label for="">${selectItem.selectLabel}</label>
+                                            <div class="dropdown_container campaign-dropdown ${selectItem.selectID}">
+                                                <div class="dropdown_wrap">
+                                                    <p class="selectedText">Select</p>
+                                                    <ul class="dropdown-content life-assured-dropdown dsp-none"
+                                                        id="${selectDropdown.selectId}">
+                                                        <sly data-sly-list="${selectItem.children}">
+                                                            <sly data-sly-test="${item.name=='selectDropdown'}">
+                                                                <sly data-sly-list.selectDropdown="${item.children}">
+                                                                    <li data-value="${selectDropdown.selectValue}"><a
+                                                                            data-value="${selectDropdown.selectValue}">${selectDropdown.selectLabel}</a>
+                                                                    </li>
+                                                                </sly>
+                                                            </sly>
+                                                        </sly>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <span class="error-txt"></span>
+                                        </div>
+                                    </sly>
+                                </sly>
+                            </sly>
                         </div>
                     </sly>
                 </sly>
@@ -109,7 +148,7 @@
                                     <span class="checkbox-label">${listItem.checkboxLabel}</span>
                                 </label>
                             </div>
-                            <span class="error-check">Please agree to checkbox</span>
+                            <span class="error-checkbox">Please agree to checkbox</span>
                         </div>
                     </sly>
                 </sly>
@@ -120,4 +159,5 @@
     </div>
     <p id="formredirect" hidden="">
         ${properties.formredirect}</p>
+       
 </div>

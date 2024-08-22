@@ -82,7 +82,7 @@
           &.dateinput {
             position: relative;
             &::after {
-              content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+              content: url("/content/dam/ifliwebsite/icons/calender-18img.svg");
               cursor: pointer;
               display: inline;
               height: 18px;
@@ -90,14 +90,113 @@
               position: absolute;
               right: 6%;
               width: 18px;
-              top: 27px;
+              top: 29px;
 
               @include mobile {
                 right: 10%;
                 width: 16px;
                 height: 16px;
-                top: 25px;
+                top: 29px;
               }
+            }
+          }
+
+          .country-codeinput {
+            // .country-code-input-error {
+              display: flex;
+              height: 44px;
+              align-items: center;
+              gap: 8px;
+              align-self: stretch;
+              border-radius: 8px;
+              border: 0.4px solid $Lily;
+              background: $white-1;
+              color: $Aubergine;
+              font-family: $gotham-pro;
+              font-size: rem(14px);
+              font-weight: map-get($font-weights, medium);
+              line-height: 16.24px;
+              letter-spacing: -0.2px;
+              width: 100%;
+              padding: 10px;
+              margin-bottom: 15px;
+              @include mobile {
+                margin-bottom: 14px;
+              }
+              @media screen and (max-width: 432px) {
+                margin-bottom: 16px;
+              }
+            // }
+            .campaign-conutrycode {
+              width: 100%;
+              max-width: 140px;
+              font-weight: map-get($font-weights, medium);
+            }
+            .error-txt {
+              position: absolute;
+              bottom: -12px;
+              width: 180px;
+              // overflow: hidden;
+              // text-overflow: ellipsis;
+              // white-space: nowrap;
+              width: 100%;
+              max-width: 231px;
+              // padding: 10px 0px 7px;
+            }
+            .countrycode-dropcont {
+              
+              &.dropdown_container {
+                background-color: none;
+                border: none;
+                border-radius: none;
+                gap: unset;
+                padding: unset;
+              }
+              // &.dropdown_container::after {
+              //   content: none;
+              // }
+              .dropdown_wrap {
+                .dropdown-content {
+                  width: 295px;
+                  height: 200px;
+                  overflow-y: scroll;
+                  @include mobile {
+                    width: 190px;
+                  }
+                  li {
+                    padding: 5px 8px;
+                    display: flex;
+                    align-items: center;
+                  }
+                }
+                .selectedText {
+                  display: flex;
+                  align-items: center;
+                  width: 100%;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  max-width: 36px;
+                  img {
+                    width: 20px;
+                    height: 20px;
+                  }
+
+                  .hideSelectedText {
+                    display: none;
+                  }
+                }
+                .dropdown-content {
+                  li {
+                    img {
+                      width: 20px;
+                      height: 20px;
+                    }
+                  }
+                }
+              }
+
+             
             }
           }
 
@@ -131,6 +230,7 @@
             line-height: 16.24px;
             letter-spacing: -0.2px;
             width: 100%;
+            padding-right: 35px;
 
             &::placeholder {
               color: #9e9a9b;
@@ -183,8 +283,8 @@
               letter-spacing: -0.2px;
 
               @include mobile {
-                color: #898587;
-                font-size: rem(12px);
+                // color: #898587;
+                // font-size: rem(12px);
                 line-height: 13.92px;
               }
             }
@@ -292,7 +392,7 @@
             }
           }
         }
-        .error-check {
+        .error-checkbox {
           color: #ed1c24;
           display: none;
           font-size: 9pt;

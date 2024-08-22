@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
             slidesToShow: 2,        // Number of slides to show at once
             slidesToScroll: 1,      // Number of slides to scroll at once
             dots: true,             // Enable dots (bullet points)
-            infinite: true,         // Enable infinite scrolling
+            infinite: false,         // Enable infinite scrolling
             arrows: false,           // Enable navigation arrows
             responsive: [
                 {
@@ -23,18 +23,36 @@ document.addEventListener('DOMContentLoaded', function () {
 
     $('.banner-cards .cmp-teaser__link').on('click', function (event) {
         event.preventDefault();
-        if ($(this).closest('.cmp-teaser').attr('id') == $('.campaing-popup-container').attr('id')) {
-            $('.campaing-popup-container').addClass('center-grid');
-        }
-    })
 
-    $('#closePopupBtn').on('click', function (event) {
+        // Get the ID of the closest .cmp-teaser
+        var teaserId = $(this).closest('.cmp-teaser').attr('id');
+
+        // Hide all popups (or you can choose to show only the relevant one)
+        $('.campaing-popup-container').removeClass('center-grid');
+
+        // Show the popup with the matching ID
+        $('.campaing-popup-container').each(function () {
+            if ($(this).attr('id') === teaserId) {
+                $(this).addClass('center-grid');
+            }
+        });
+    });
+
+
+    $('.close-btn').on('click', function (event) {
         $('.campaing-popup-container').removeClass('center-grid');
     })
 
-    $('#authoriseId').on('click', function (event) {
-        $(this).parents('.checkbox-wrapper').find('.error-check').toggleClass('dsp-block')
-    })
+    $('#authoriseId').on('click', function () {
+        var $errorCheck = $(this).parents('.checkbox-wrapper').find('.error-checkbox');
+
+        if ($errorCheck.hasClass('dsp-block')) {
+            $errorCheck.removeClass('dsp-block').addClass('dsp-none');
+        } else {
+            $errorCheck.removeClass('dsp-none').addClass('dsp-block');
+        }
+    });
+
 
 
 });
@@ -237,8 +255,8 @@ function airDatePickerFn(element) {
             },
             onSelect: function () {
                 $(element).removeClass('error-active');
-                $(element).next().removeClass('d-block');
-                $(element).next().text('');
+                $(element).next().next().removeClass('d-block');
+                $(element).next().next().text('');
             },
             maxDate: new Date()
         });

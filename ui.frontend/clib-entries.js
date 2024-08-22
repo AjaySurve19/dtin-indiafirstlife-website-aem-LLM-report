@@ -115,6 +115,8 @@ const commonComponents = {
   taregetinvestigationpopup: SOURCE_ROOT + '/clientlibs/customer-service/ti-popup/main.ts',
   commoncoiHospicare: SOURCE_ROOT + '/clientlibs/customer-services/commoncoi-hospicare/main.ts',
   giftcitygraphcomp: SOURCE_ROOT + '/clientlibs/gift-city/gift-city-graph-comp/main.ts',
+  qrcodecomp: SOURCE_ROOT + '/clientlibs/qrcode/qrcode-comp/main.ts',
+  giftcitythankyou: SOURCE_ROOT + '/clientlibs/gift-city/gift-city-thankyou/main.ts',
 }
 
 const learnOverviewComponents = {

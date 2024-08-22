@@ -110,7 +110,8 @@
             padding: 16px 0px;
             border-bottom: 1px solid rgba(0, 0, 0, 0.10);
             align-items: center;
-            grid-template-columns: auto auto 29% auto;
+            // grid-template-columns: auto auto 29% auto;
+            grid-template-columns: auto auto 27% auto;
     
             @include tab {
                 // grid-template-areas:
@@ -326,14 +327,17 @@
             .cmp-contentfragment__element--productBenefits {
                 grid-area: e;
                 width: 300px;
+                padding-left: 10px;
     
                 @include tab {
                     grid-area: initial;
                     grid-row: 5;
+                    padding-left: unset;
                 }
                 @include mobile {
                     grid-area: initial;
                     grid-row: 5;
+                    padding-left:unset;
                 }
     
                 .cmp-contentfragment__element-value {
@@ -413,12 +417,14 @@
                             display: flex;
                             text-align: center;
                             justify-content: center;
-                            width: 100%;
+                            // width: 100%;
+                            width: 196px;
     
                             @include mobile {
                                 padding: 12px 23px;
                                 font-size: rem(14px);
                                 line-height: 16px;
+                                width: 100%;
     
     
                             }
@@ -470,14 +476,14 @@
                             display: flex;
                             justify-content: center;
                             text-align: center;
-                            width: 100%;
-    
+                            // width: 100%;
+                            width: 196px;
     
                             @include mobile {
                                 padding: 12px 23px;
                                 font-size: rem(14px);
                                 line-height: 16px;
-    
+                                width: 100%;
                             }
     
                         }

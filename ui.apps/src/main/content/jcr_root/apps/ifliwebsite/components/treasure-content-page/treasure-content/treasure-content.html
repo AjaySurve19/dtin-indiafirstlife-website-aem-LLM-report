@@ -6,7 +6,7 @@
 
                 <div class="treasure-content-container">
                     <p class="treasure-date">${dataListitem.treasuredate}</p>
-                    <h2 class="treasure-title">${dataListitem.treasuretitle}</h2>
+                    <h1 class="treasure-title">${dataListitem.treasuretitle}</h1>
                     <div class="lang-download-share-btn">
                         <!-- <div class="lang-drop">
                         <div class="dropdown_container dropdown_section-language">
@@ -74,6 +74,34 @@
 
                 </div>
             </div>
+            <script type="application/ld+json">
+                {
+                    "@context": "https://schema.org",
+                    "@type": "Article",
+                    "mainEntityOfPage": {
+                      "@type": "WebPage",
+                      "@id": "${currentPage.path @context='scriptComment'}"
+                    },
+                    "headline": "${dataListitem.treasuretitle @context='scriptComment'}",
+                    "description": "USB",
+                    "image":"${dataListitem.treasureimage @context='scriptComment'}",
+                     "author": {
+                      "@type": "Organization",
+                      "name": "IndiaFirst Life",
+                      "url": "https://www.indiafirstlife.com/"
+                    },
+                     "publisher": {
+                      "@type": "Organization",
+                      "name": "IndiaFirst Life",
+                      "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://www.indiafirstlife.com/content/dam/ifliwebsite/header/logo.png"
+                      }
+                    },
+                    "datePublished": ""
+                   }
+                   
+            </script>
         </sly>
     </sly>
 </sly>

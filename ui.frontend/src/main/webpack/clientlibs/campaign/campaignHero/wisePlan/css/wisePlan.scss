@@ -3,7 +3,7 @@
 @import "../../../../common/common-style/css/color";
 
 .gift-city-wrapper {
-  > .cmp-container {
+  >.cmp-container {
     display: flex;
     // align-items: center;
     column-gap: 32px;
@@ -25,7 +25,7 @@
         max-width: 776px;
       }
 
-      > .cmp-container {
+      >.cmp-container {
         .gift-city-teaser {
           .cmp-teaser {
             display: flex;
@@ -74,6 +74,7 @@
                   line-height: 21.6px;
                 }
               }
+
               .cmp-teaser__title {
                 color: $white-1;
                 font-family: $gotham-pro;
@@ -91,6 +92,7 @@
                   margin-top: 16px;
                 }
               }
+
               .cmp-teaser__description {
                 color: $white-1;
                 font-family: $gotham-pro;
@@ -106,6 +108,7 @@
                   line-height: 22px;
                   margin-top: 24px;
                 }
+
                 p {
                   color: $white-1;
                   font-family: $gotham-pro;
@@ -153,7 +156,7 @@
             margin-top: 32px;
           }
 
-          > .cmp-container {
+          >.cmp-container {
             flex-direction: column;
             flex-wrap: nowrap;
             column-gap: 12px;
@@ -163,13 +166,32 @@
 
             @include tab {
               position: relative;
-              padding: 0 16px;
+              // padding: 0 16px;
               padding-top: 32px;
             }
 
             @include mobile {
               position: relative;
-              padding: 0 16px;
+              padding: 0 0 0 16px;
+              gap: 0;
+            }
+
+            .slick-track {
+              @include mobile{
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                align-items: stretch !important;
+                padding-bottom: 2px;
+                margin: unset;
+
+              }
+            .slick-slide{
+              @include mobile{
+                height: auto !important;
+              }
+            }
+              // padding: 0 16px;
             }
 
             .banner-cards__item {
@@ -177,8 +199,9 @@
 
               @include mobile {
                 max-width: unset;
-                margin: 0 12px;
+                // margin: 0 12px;
                 width: 100%;
+                margin-right: 20px;
 
                 &:first-child,
                 &:last-child {
@@ -197,7 +220,8 @@
                   padding: 8px 16px;
 
                   @include mobile {
-                    flex-direction: row-reverse;
+                    flex-direction: row;
+                    justify-content: space-between;
                   }
 
                   &::after {
@@ -205,8 +229,12 @@
 
                     @include mobile {
                       display: block;
+                      position: relative;
+                      right: 0;
+                      top: 0;
                     }
                   }
+
                   .cmp-teaser__content {
                     @include mobile {
                       max-width: 83px;
@@ -225,6 +253,7 @@
                     }
                   }
                 }
+
                 .cmp-teaser__image {
                   display: none;
                 }
@@ -253,12 +282,20 @@
         }
       }
     }
+
     .gift-city-right {
       width: 100%;
       max-width: 548px;
 
-      > .cmp-container {
+      @media screen and (min-width: 1400px) {
+        padding-left: 45px;
       }
+
+      @media screen and (min-width: 1367px) {
+        padding-left: 65px;
+      }
+
+      >.cmp-container {}
     }
   }
 }
@@ -314,7 +351,9 @@
           line-height: 24px;
         }
       }
+
       .popup-content-desc {
+
         p,
         h1,
         h2,
@@ -322,7 +361,8 @@
         h4,
         h5,
         h6,
-        span {
+        span,
+        a {
           color: $white-1;
           font-family: $gotham-pro;
           font-size: rem(14px);
@@ -351,4 +391,5 @@
     width: 24px;
   }
 }
+
 // POPUP CSS

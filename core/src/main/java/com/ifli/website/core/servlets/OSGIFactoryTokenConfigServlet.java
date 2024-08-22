@@ -48,7 +48,9 @@ public class OSGIFactoryTokenConfigServlet extends SlingAllMethodsServlet {
 			IFLTokenconfigService iflTokenconfigService = findConfigBySiteIdentifier(iflWebsiteConfigService.getAllConfigs(), jsonData);
 			if(iflTokenconfigService!=null) {
 				String apiEndpoint = iflTokenconfigService.apiEndpoint();
+				log.info("apiEndpoint ",apiEndpoint);
 				String apiKey = iflTokenconfigService.apiKey();
+				log.info("apiKey ",apiKey);
 				JsonObject jsonObject = tokenApiService.apitoken(iflTokenconfigService.siteNameIdentifier(), apiEndpoint, apiKey, iflTokenconfigService.clientID(), iflTokenconfigService.clientSecret(), iflTokenconfigService.authtype(), iflTokenconfigService.granttype(), iflTokenconfigService.authorization());
 				response.getWriter().println(jsonObject);
 			}
