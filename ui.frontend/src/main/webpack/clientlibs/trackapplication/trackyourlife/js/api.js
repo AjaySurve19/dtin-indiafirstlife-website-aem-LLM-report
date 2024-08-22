@@ -340,7 +340,7 @@ export function cfrCodeDetails(access_token, cfrCode) {
     })
 }
 
-export function uploadomnidocstoken() {
+export function uploadOmniDocsTokenFn() {
     return new Promise(function (resolve, reject) {
         var data = new FormData();
         data.append("siteidentifier", "api_omni_tokenization");
@@ -364,7 +364,7 @@ export function uploadomnidocstoken() {
     });
 }
 
-export function uploadomnidocs(access_token, element) {
+export function uploadOmniDocsFn(access_token, element) {
 
     var body = document.querySelector('body');
     let allDocSubmitted = false;
@@ -377,7 +377,6 @@ export function uploadomnidocs(access_token, element) {
 
             reader.onload = function () {
                 let base64file = reader.result.split(',')[1]; // Extract base64 data
-                // console.log('base64file', base64file);
 
                 let applicationNumber = inputElements.getAttribute("data-policyno")
                 let docList = inputElements.getAttribute("data-filetype")
@@ -404,7 +403,7 @@ export function uploadomnidocs(access_token, element) {
                 let apiUrl = apiConfig.omiuploadDoc;
                 callPostAPI(apiUrl, requestJson).then(function (resp) {
                     console.log(resp);
-                    let Omni_Response = JSON.parse(aes.decrypt(secretKey,resp.responseJson.response));
+                    let Omni_Response = JSON.parse(aes.decrypt(secretKey, resp.responseJson.response));
                     console.log(Omni_Response);
                     if (resp.responseJson.header.statusCode == "200" && resp.responseJson.header.responseMessage.toLowerCase() == "success" && !Omni_Response.Omni_Response.Omni_Response.includes("failed")) {
                         allDocSubmitted = true;
@@ -413,6 +412,7 @@ export function uploadomnidocs(access_token, element) {
                         $('.upload-btn:visible').addClass('uploaded');
                         $('.upload-btn:visible').text('uploaded');
                     } else {
+                        $('.apiError.error-txt').text(inputElements.getAttribute("data-filetype") + " " + Omni_Response.Omni_Response.Omni_Response)
                         console.log('Omi doc upload falied');
                     }
                 }).catch(function (error) {

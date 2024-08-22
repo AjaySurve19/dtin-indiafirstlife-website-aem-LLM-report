@@ -1,4 +1,4 @@
-import { callGetPolicyStatusApi, callGetPtsDataApi, simplifyToken, simplifyCFR, cfrCodeToken, cfrCodeDetails, uploadomnidocstoken, uploadomnidocs } from "./api";
+import { callGetPolicyStatusApi, callGetPtsDataApi, simplifyToken, simplifyCFR, cfrCodeToken, cfrCodeDetails, uploadOmniDocsTokenFn, uploadOmniDocsFn } from "./api";
 
 let srno;
 export function renderMyApplication(applicationObj, identifier) {
@@ -32,30 +32,26 @@ export function renderMyApplication(applicationObj, identifier) {
             console.log(responses);
 
             $('.res-message').remove();
-            // if (document.querySelector('.iflloader-section') != "") {
-            //     document.querySelector('.iflloader-section').style.display = "none";
-
-            // }
 
             let policyStatus = responses[0]?.ESB_PolicyStatus_Resp?.Status;
             let ptsData = responses[1]?.PTS_DataResponse[0];
 
 
-            // policyStatus = "wip"
             if (policyStatus.toLowerCase().includes("wip") || policyStatus.toLowerCase().includes("pending")) {
-                // const applicationNumber = "UZ8459138"; // Set or retrieve your application number
 
                 simplifyFn(applicationNumber)
                     .then(result => {
-                        console.log(result);
                         let resultData = result;
-                        // console.log(resultData);
                         if (isMobile()) {
                             $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, resultData));
                             $('.track-yourlife-section').addClass('dsp-none');
                         } else {
                             $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, resultData));
                             $('.track-yourlife-section').addClass('dsp-none');
+                        }
+                        if (document.querySelector('.iflloader-section') != "") {
+                            document.querySelector('.iflloader-section').style.display = "none";
+            
                         }
                     })
                     .catch(error => {
@@ -70,6 +66,10 @@ export function renderMyApplication(applicationObj, identifier) {
                     $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index, ''));
                     $('.track-yourlife-section').addClass('dsp-none');
                 }
+                if (document.querySelector('.iflloader-section') != "") {
+                    document.querySelector('.iflloader-section').style.display = "none";
+    
+                }
             }
         }).catch(function (error) {
             console.error(error);
@@ -80,7 +80,6 @@ export function renderMyApplication(applicationObj, identifier) {
 
 function generateApplicationHTML(data, policyStatus, ptsData, cfrDetailsData) {
     let applicationDate = ptsData.PTS_ReceivedTime != "" && ptsData.PTS_ReceivedTime !== undefined ? formatDate(ptsData.PTS_ReceivedTime) : "";
-    // let applicationDate = formatDate("2025-03-22 10:21:00");
 
     let policyStatusHTML = '';
     if (!policyStatus.toLowerCase().includes("post issuance status")) {
@@ -135,19 +134,14 @@ function generateApplicationHTML(data, policyStatus, ptsData, cfrDetailsData) {
 }
 
 function isMobile() {
-    // Add your logic to detect mobile devices
-    // For example, you can use window.innerWidth or window.matchMedia()
     if ($(window).width() < 767) {
-        // change functionality for smaller screens
         return true;
     } else {
-        // change functionality for larger screens
-        return false; // For demonstration, assuming it's not a mobile device
+        return false;
     }
 }
 
 function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
-    console.log(cfrDetailsData);
 
     let index = 0;
     let cfrHide = "dsp-none";
@@ -503,10 +497,10 @@ function onmiDocSubmit() {
             try {
                 for (let i = 0; i < validFileInputs.length; i++) {
                     // Get the access token
-                    let access_token = await uploadomnidocstoken();
+                    let access_token = await uploadOmniDocsTokenFn();
                     console.log('index', i);
                     console.log(access_token);
-                    uploadomnidocs(access_token, event)
+                    uploadOmniDocsFn(access_token, event)
                 }
                 console.log('All files uploaded successfully');
             } catch (error) {
