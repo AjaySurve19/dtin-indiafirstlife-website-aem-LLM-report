@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // console.log(docName); // Output the array of names
         renderDocumentGroups(documentList, policyNo);
         fileupload();
+        inputFileValidation();
 
         hiddenBlocks.forEach(function (hiddenBlock) {
             hiddenBlock.classList.add('center-upload');
@@ -127,6 +128,7 @@ function renderUploadDoc(docName, policyNo) {
             <img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-red.svg" alt="upload">
         </p>
         <input class="input-field hidden-input" type="file" id="${docName}" placeholder="Select File" data-filetype="${docName}" data-policyNo="${policyNo}">
+        <span class="error-txt-file dsp-none">please upload required document</span>
     </div>
 </div>`;
     return htmlString;
@@ -155,4 +157,28 @@ function renderDocumentGroups(documentList, policyNo) {
         const groupContainer = `<div class="adhar-front">${groupHtml}</div>`;
         container.append(groupContainer);
     }
+}
+
+
+function inputFileValidation() {
+    // Select all file input elements
+    let inputFiles = $('input[type="file"].input-field.hidden-input');
+
+    inputFiles.each(function() {
+        // Cache the current file input and its next sibling element
+        let fileInput = $(this);
+        let nextElement = fileInput.next();
+        
+        // Attach the change event handler to the file input
+        fileInput.on('change', function() {
+            // Check if files have been selected
+            if (fileInput[0].files.length > 0) {
+                $(this).parent().find('.active-state').removeClass('error-active')
+                nextElement.addClass('dsp-none').removeClass('dsp-block');
+            } else {
+                $(this).parent().find('.active-state').addClass('error-active')
+                nextElement.addClass('dsp-block').removeClass('dsp-none');
+            }
+        });
+    });
 }
