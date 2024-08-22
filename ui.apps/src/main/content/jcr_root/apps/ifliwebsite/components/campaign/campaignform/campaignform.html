@@ -8,7 +8,7 @@
                     <sly data-sly-list.inputItem="${item.children}">
                         <div class="input-wrapper">
                             
-                            <div class="country-code-input  input-div" >
+                            <div class="country-code-input  input-div" data-sly-test="${inputItem.mobilenumbercountrycode}">
                                 <label for="Mobile no">Mobile</label>
                                 <div class="country-codeinput">
                                     <div class="dropdown_container countrycode-dropcont">
@@ -21,7 +21,8 @@
                                                 <sly data-sly-use.content="${'com.ifli.website.core.models.CFModel' @ resourcePath='/content/dam/ifliwebsite/in/en/content-fragment/country-master'}">
                                                     <sly data-sly-set.dataMap="${content.data}">
                                                         <sly data-sly-list.item=${dataMap}>
-                                                            <li data-value="select" data-country="${dataMap[item]['country']}" data-countrycode="${dataMap[item]['country_code']}"><img src="/content/dam/ifliwebsite/icons/arrows-downs.png" alt="flags"><span class="hideSelectedText"> ${dataMap[item]['country']}</span> +${dataMap[item]['country_code']}</span></a></li>
+                                                            <li data-value="select" data-country="${dataMap[item]['country']}" data-countrycode="${dataMap[item]['country_code']}">
+                                                                <img data-sly-test="${dataMap[item]['imageFlag']}" src="${dataMap[item]['imageFlag']}" alt="flags"><span class="hideSelectedText"> ${dataMap[item]['country']}</span> +${dataMap[item]['country_code']}</span></a></li>
                                                         </sly>
                                                     </sly>
                                                  </sly>
