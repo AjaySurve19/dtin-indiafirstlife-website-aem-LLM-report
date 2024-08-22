@@ -132,7 +132,7 @@ changelip.forEach(function(item) {
         pElements.forEach(function(p) {
             p.innerHTML = "+ "+item.getAttribute('data-countrycode')
         });
-      const mobNumberInput = document.querySelector('.country-code-input .dropdown_wrap .mobnumber');
+      const mobNumberInput = document.querySelector('.country-code-input .mobnumber');
   
       if (country === '+91') {
         mobNumberInput.setAttribute('minlength', '');
