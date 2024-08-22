@@ -134,7 +134,7 @@ changelip.forEach(function(item) {
         });
       const mobNumberInput = document.querySelector('.country-code-input .mobnumber');
   
-      if (country === '+91') {
+      if (country === '91') {
         mobNumberInput.setAttribute('minlength', '');
         mobNumberInput.setAttribute('maxlength', '10');
         mobNumberInput.setAttribute('data-validation', 'mobileNo');
@@ -158,9 +158,9 @@ function Countrycodematch() {
       mobNumberInput.value = '';
       const selectedValue = this.getAttribute("data-countrycode");
       mobNumberInput.classList.remove('error-active');
-      document.querySelector('.country-code-input  span').textContent = ''
+      // document.querySelector('.country-code-input  span').textContent = ''
   
-      if (selectedValue === '+91') {
+      if (selectedValue === '91') {
         mobNumberInput.setAttribute('minlength', '');
         mobNumberInput.setAttribute('maxlength', '10');
         mobNumberInput.setAttribute('data-validation', 'mobileNo');
