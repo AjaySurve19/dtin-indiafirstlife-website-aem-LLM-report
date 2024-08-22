@@ -130,7 +130,7 @@ changelip.forEach(function(item) {
         item.classList.add('active');
         var pElements = document.querySelectorAll(".country-code-input .country-codeinput .dropdown_wrap p");
         pElements.forEach(function(p) {
-            p.innerHTML = "+ "+item.getAttribute('data-countrycode')
+            p.innerHTML = "+ "+item.getAttribute('data-countrycode')+"";
         });
       const mobNumberInput = document.querySelector('.country-code-input .mobnumber');
   
