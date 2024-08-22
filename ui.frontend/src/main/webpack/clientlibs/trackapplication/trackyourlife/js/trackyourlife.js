@@ -225,18 +225,6 @@ function formatDate(date) {
     return day + '/' + month + '/' + year;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 //tab-functionality
 
 
@@ -250,7 +238,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             document.querySelectorAll(".wrapper .appno-input").forEach(function (inputvalue) {
                 inputvalue.value = '';
-                document.querySelector(".tracktab-section .apierror").innerHTML=''
+                document.querySelector(".tracktab-section .apierror").innerHTML = ''
             });
 
             document.querySelectorAll(".wrapper .date-ip").forEach(function (input) {
@@ -299,8 +287,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
-
-
 $(".log-in-btn").click(function (event) {
 
 
@@ -309,20 +295,20 @@ $(".log-in-btn").click(function (event) {
     if (formvaldation) {
         console.log("logged IN");
         console.log(event);
-        var applicationId='';
-        var mobileNo ='';
+        var applicationId = '';
+        var mobileNo = '';
         var emailId = '';
         var activeTab = event.target.closest(".tracktab-section").querySelector(".tracktab.active");
-        if(activeTab.dataset.tab == 'tab1'){
+        if (activeTab.dataset.tab == 'tab1') {
             applicationId = document.querySelector(`.tracktab-section #${activeTab.dataset.tab}.active .appNo-wrap .appno-input`).value;
         }
-        if(activeTab.dataset.tab == 'tab2'){
+        if (activeTab.dataset.tab == 'tab2') {
             emailId = document.querySelector(`.tracktab-section #${activeTab.dataset.tab}.active .appNo-wrap .appno-input`).value;
         }
-        if(activeTab.dataset.tab == 'tab3'){
+        if (activeTab.dataset.tab == 'tab3') {
             mobileNo = document.querySelector(`.tracktab-section #${activeTab.dataset.tab}.active .appNo-wrap .appno-input`).value;
         }
-        trackapplicationProceed(event.target.innerHTML.trim(),activeTab.innerText.trim(),applicationId,mobileNo,emailId,'track application form section','');
+        trackapplicationProceed(event.target.innerHTML.trim(), activeTab.innerText.trim(), applicationId, mobileNo, emailId, 'track application form section', '');
 
         if ($('[data-tab="ApplicationTab"]:visible').length > 0) {
 
@@ -330,6 +316,217 @@ $(".log-in-btn").click(function (event) {
 
                 callGetApplicationApi(access_token).then(function (res) {
                     console.log(res);
+                    // res = {
+                    //     "success": "true",
+                    //     "message": " Data Fetched Successfully. Client details found – Yes, Policy details found – Yes",
+                    //     "statusCode": "200",
+                    //     "clientDetailsResponse": [
+                    //         {
+                    //             "clientID": "70613155",
+                    //             "pincode": "801105",
+                    //             "country": "India",
+                    //             "salutation": "Mrs.",
+                    //             "firstName": "Suramita Kar",
+                    //             "lastName": "Ghosh",
+                    //             "gender": "Female",
+                    //             "city": "",
+                    //             "mobileNumber": "9546258683",
+                    //             "dateOfBirth": "1970-01-01",
+                    //             "panNumber": "BFMPG5440Q",
+                    //             "eiaNumber": null,
+                    //             "clientType": "Personal Client",
+                    //             "aadharNumber": "",
+                    //             "addressLine1": "Wo Chanda Kumar Ghosh Railway",
+                    //             "addressLine2": "Qwater No 1ab Loco Colony Near",
+                    //             "addressLine3": "Patna",
+                    //             "addressLine4": null,
+                    //             "addressLine5": null,
+                    //             "state": "Bihar",
+                    //             "directPhoneNumber": "",
+                    //             "clientPhoneNumberOffice": "",
+                    //             "clientPhoneNumberHp": "",
+                    //             "maritalStatus": "Married",
+                    //             "emailID": "suramitakarghosh@gmail.com",
+                    //             "annualIncome": "300000",
+                    //             "education": "Graduate",
+                    //             "clientOccclass": "",
+                    //             "nationality": "IND",
+                    //             "occupation": "Salaried Person",
+                    //             "residentStatus": "N",
+                    //             "pepFlag": "N",
+                    //             "isSaralBachat": null,
+                    //             "hniFlag": "",
+                    //             "clientAge": "54",
+                    //             "updatedTimeStamp": null
+                    //         }
+                    //     ],
+                    //     "getPolicyDetailsResponse": {
+                    //         "fundDetails": [],
+                    //         "payments": [
+                    //             {
+                    //                 "policyNumber": "71484297",
+                    //                 "transactionType": "",
+                    //                 "paymentDate": "2020-09-10",
+                    //                 "amount": "10256.00",
+                    //                 "paymentStatus": "1",
+                    //                 "paymentDueDate": ""
+                    //             },
+                    //             {
+                    //                 "policyNumber": "71484297",
+                    //                 "transactionType": "",
+                    //                 "paymentDate": "2021-09-28",
+                    //                 "amount": "10035.00",
+                    //                 "paymentStatus": "1",
+                    //                 "paymentDueDate": ""
+                    //             },
+                    //             {
+                    //                 "policyNumber": "71484297",
+                    //                 "transactionType": "",
+                    //                 "paymentDate": "2022-09-12",
+                    //                 "amount": "10035.00",
+                    //                 "paymentStatus": "1",
+                    //                 "paymentDueDate": ""
+                    //             },
+                    //             {
+                    //                 "policyNumber": "71484297",
+                    //                 "transactionType": "",
+                    //                 "paymentDate": "2023-09-12",
+                    //                 "amount": "10035.00",
+                    //                 "paymentStatus": "1",
+                    //                 "paymentDueDate": ""
+                    //             }
+                    //         ],
+                    //         "policyDetails": [
+                    //             {
+                    //                 "policyNumber": "71484297",
+                    //                 "reinstatementFee": null,
+                    //                 "lifeAssuredAadhar": "",
+                    //                 "clientDetails": "70613155",
+                    //                 "partialAmountWithdrawals": "0.00",
+                    //                 "premiumTerm": "15",
+                    //                 "riskCessationDate": "2035-09-13",
+                    //                 "lifeAssuredPanNumber": "BFMPG5440Q",
+                    //                 "surrenderValue": "0.00",
+                    //                 "policyTerm": "15",
+                    //                 "lifeInsuredFirstName": "Suramita Kar",
+                    //                 "bankBranchCode": "11937",
+                    //                 "persistencyFlag": "",
+                    //                 "agentLastName": "Kumari",
+                    //                 "billingFrequency": "Yearly",
+                    //                 "productCode": "T35",
+                    //                 "accountHolderName": "Suramita KarGhosh",
+                    //                 "agentEmailId": "UBIN0915254@unionbankofindia.bank",
+                    //                 "reinstatementRequirement": null,
+                    //                 "riskCommencementDate": "2020-09-13",
+                    //                 "loan": "",
+                    //                 "specialTerm": "False",
+                    //                 "policyStatus": "In Force",
+                    //                 "lifeAssuredEmailId": "suramitakarghosh@gmail.com",
+                    //                 "lifeAssuredEducation": "Graduate",
+                    //                 "renewalPremium": "-9814.00",
+                    //                 "lifeAssuredDateOfBirth": "1970-01-01",
+                    //                 "memberId": "",
+                    //                 "mandateStatus": "10",
+                    //                 "threeYearsBonusDeclared": "1598.60",
+                    //                 "totalTopupPremiumPaid": null,
+                    //                 "croName": "VandanaKumari",
+                    //                 "assigneeName": null,
+                    //                 "premiumPaidDate": "2024-09-13",
+                    //                 "sumAssured": "159860.00",
+                    //                 "installmentPremium": "9814.00",
+                    //                 "policyAssignment": "",
+                    //                 "loanAgainstPolicy": "",
+                    //                 "lifeInsuredLastName": "Ghosh",
+                    //                 "nextPremiumDueDate": "2024-09-13",
+                    //                 "accruedBonus": "7033.84",
+                    //                 "renewalDueAmount": null,
+                    //                 "policyIssueDate": "2020-09-13",
+                    //                 "productName": "IndiaFirst Maha Jeevan Plan",
+                    //                 "renewalDueDate": "2024-09-13",
+                    //                 "lockingPeriod": "",
+                    //                 "lifeAssuredMobileNumber": "9546258683",
+                    //                 "totalPremiumPaid": "0.000",
+                    //                 "nearestFpc": "",
+                    //                 "preIssuanceTerm": "False",
+                    //                 "annualizedAmount": "9814.000",
+                    //                 "agentType": "BA",
+                    //                 "paymentMethod": "Direct Debit",
+                    //                 "riderSumAssured": null,
+                    //                 "premiumDueAmount": "10035.00",
+                    //                 "initialPremium": "-9814.00",
+                    //                 "lifeAssuredContactNumber": "9546258683",
+                    //                 "documentsUploaded": "",
+                    //                 "croCode": "CB215643",
+                    //                 "applicationDate": "2020-09-09",
+                    //                 "source": "BancaAssurance",
+                    //                 "assignmentLoan": "",
+                    //                 "lifeAssuredGender": "Female",
+                    //                 "applicationNumber": "P02034175",
+                    //                 "agentPhoneNumber": "8407872929",
+                    //                 "lifeAssuredOccupation": "",
+                    //                 "totalRegularPremiumPaid": "40360.10",
+                    //                 "totalPending ": "0.000",
+                    //                 "accountNumber": "687102010001525",
+                    //                 "agentFirstName": "Vandana",
+                    //                 "amountInSuspense": "0.00",
+                    //                 "bankBranchName": "KHAGAUL",
+                    //                 "partialWithdrawalDate": "0.00",
+                    //                 "riderName": null,
+                    //                 "unclaimedSuspenseAmount": null,
+                    //                 "agentId": "CB215643",
+                    //                 "worksiteId": "NA",
+                    //                 "policyType": "Regular Premium",
+                    //                 "khataId": "NA",
+                    //                 "premiumStatus": "Premium Paying",
+                    //                 "lastPremiumPaidDate": "2023-09-13",
+                    //                 "lastPremiumPaidAmount": "10035.00",
+                    //                 "productType": "Traditional - Par",
+                    //                 "lifeAssuredDOB": "1970-01-01",
+                    //                 "accountType": "SAVS",
+                    //                 "bankName": "Andhra bank - Andhra bank",
+                    //                 "ifscCode": "DUMMY",
+                    //                 "investmentStrategyPlan": "Blank",
+                    //                 "unclaimedAmount": null,
+                    //                 "contractSuspenseAmount": "0.00",
+                    //                 "revisionaryBonusAccruedTillDate": "7033.840",
+                    //                 "guaranteedAdditionalAccruedTillDate": null,
+                    //                 "totalInstallmentPremium": "9814.00",
+                    //                 "pensionAmount": null,
+                    //                 "pensionFrequency": null,
+                    //                 "withdrawalType": null,
+                    //                 "policyHolderRelationshipWithSubscriber": "",
+                    //                 "uploadRecordType": "",
+                    //                 "policyCancellationDate": "0",
+                    //                 "policyCancellationReason": "",
+                    //                 "policyCancellationDetailedReason": ""
+                    //             }
+                    //         ],
+                    //         "nomineeAppointeeDetails": [
+                    //             {
+                    //                 "nomineeClientID": "70613707",
+                    //                 "nomineeFirstName": "Chandan Kumar",
+                    //                 "nomineeLastName": "Ghosh",
+                    //                 "nomineeContactNumber": null,
+                    //                 "nomineeRelationship": "Spouse",
+                    //                 "nomineePercentage": "100.00",
+                    //                 "nomineeAddress": "Wo Chanda Kumar Ghosh Railway Qwater No 1ab Loco Colony Near Patna  Bihar",
+                    //                 "appointeeClientID": "",
+                    //                 "appointeeFirstName": null,
+                    //                 "appointeeLastName": null,
+                    //                 "appointeeContactNumber": null,
+                    //                 "relationshipWithAppointee": " ",
+                    //                 "appointeeAge": null,
+                    //                 "appointeeAddress": null,
+                    //                 "nomineeDOB": "1953-01-29",
+                    //                 "nomineeGender": "Male",
+                    //                 "nomineeSalutation": "Mr.",
+                    //                 "appointeeDOB": null,
+                    //                 "appointeeGender": null,
+                    //                 "appointeeSalutation": null
+                    //             }
+                    //         ]
+                    //     }
+                    // }
 
                     if (res.hasOwnProperty('getPolicyDetailsResponse')) {
                         let applicationResData = res?.getPolicyDetailsResponse;
@@ -338,13 +535,13 @@ $(".log-in-btn").click(function (event) {
 
                         getApplicationResp(applicationResData, 'application');
                         localStorage.removeItem('applicationRes')
-                    } else { 
+                    } else {
                         if (document.querySelector('.iflloader-section') != "") {
                             if (document.querySelector('.iflloader-section').style.display == 'block') {
                                 document.querySelector('.iflloader-section').style.display = "none";
                             }
                         }
-                
+
                         document.querySelector(".tracktab-section .apierror").innerHTML = res.message;
                     }
                     // console.log(applicationResData);
@@ -371,13 +568,13 @@ $(".log-in-btn").click(function (event) {
                         getApplicationResp(applicationResData, 'emailMobile');
                         localStorage.removeItem('applicationRes');
                     }
-                    else { 
+                    else {
                         if (document.querySelector('.iflloader-section') != "") {
                             if (document.querySelector('.iflloader-section').style.display == 'block') {
                                 document.querySelector('.iflloader-section').style.display = "none";
                             }
                         }
-                
+
                         document.querySelector(".tracktab-section .apierror").innerHTML = res.message;
                     }
                 }).catch(function (error) {
@@ -400,13 +597,13 @@ $(".log-in-btn").click(function (event) {
                         localStorage.setItem('applicationRes', JSON.stringify(res));
 
                         getApplicationResp(applicationResData, 'emailMobile');
-                    }else { 
+                    } else {
                         if (document.querySelector('.iflloader-section') != "") {
                             if (document.querySelector('.iflloader-section').style.display == 'block') {
                                 document.querySelector('.iflloader-section').style.display = "none";
                             }
                         }
-                
+
                         document.querySelector(".tracktab-section .apierror").innerHTML = res.message;
                     }
 
@@ -422,8 +619,6 @@ $(".log-in-btn").click(function (event) {
     }
 
 })
-
-
 
 // cross functionality
 
@@ -454,10 +649,3 @@ function crossIconFunctionalityEvents() {
 
 
 }
-
-
-
-
-
-
-

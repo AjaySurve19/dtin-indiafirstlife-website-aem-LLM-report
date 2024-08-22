@@ -36,7 +36,6 @@ export function callTokenizationGetEmailMobileApi() {
 export function callTokenizationApplicationApi() {
     return new Promise(function (resolve, reject) {
         // let apiUrl = apiConfig.tokenizationGetCustomerDetails;
-        
         let apiUrl = "https://apig.indiafirstlife.com/getpolicydetail/oauth/token/";
         var data = "grant_type=client_credentials";
 
@@ -412,11 +411,7 @@ export function uploadOmniDocsFn(access_token, element) {
                         $('.upload-btn:visible').addClass('uploaded');
                         $('.upload-btn:visible').text('uploaded');
                     } else {
-                        $('.uploaddocuments .upload-section').addClass("center-upload");
-                        body.style.overflow = 'hidden';
-                        $('.upload-btn:visible').removeClass('uploaded');
-                        $('.upload-btn:visible').text('');
-                        $('.apiError.error-txt').text(Omni_Response.Omni_Response.Omni_Response)
+                        $('.apiError.error-txt').text(inputElements.getAttribute("data-filetype") + " " + Omni_Response.Omni_Response.Omni_Response)
                         console.log('Omi doc upload falied');
                     }
                 }).catch(function (error) {
