@@ -118,22 +118,30 @@
               line-height: 16.24px;
               letter-spacing: -0.2px;
               width: 100%;
-              padding: 10px 35px 10px 2px;
+              padding: 10px;
+              margin-bottom: 15px;
               @include mobile {
-                max-width: 190px;
-                width: 180px;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
+                margin-bottom: 14px;
+              }
+              @media screen and (max-width: 432px) {
+                margin-bottom: 16px;
               }
             // }
+            .campaign-conutrycode {
+              width: 100%;
+              max-width: 140px;
+              font-weight: map-get($font-weights, medium);
+            }
             .error-txt {
               position: absolute;
               bottom: -12px;
               width: 180px;
-              overflow: hidden;
-              text-overflow: ellipsis;
-              white-space: nowrap;
+              // overflow: hidden;
+              // text-overflow: ellipsis;
+              // white-space: nowrap;
+              width: 100%;
+              max-width: 231px;
+              // padding: 10px 0px 7px;
             }
             .countrycode-dropcont {
               

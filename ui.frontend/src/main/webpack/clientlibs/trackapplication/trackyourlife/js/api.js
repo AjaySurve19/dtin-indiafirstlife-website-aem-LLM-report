@@ -36,7 +36,7 @@ export function callTokenizationGetEmailMobileApi() {
 export function callTokenizationApplicationApi() {
     return new Promise(function (resolve, reject) {
         // let apiUrl = apiConfig.tokenizationGetCustomerDetails;
-
+        
         let apiUrl = "https://apig.indiafirstlife.com/getpolicydetail/oauth/token/";
         var data = "grant_type=client_credentials";
 
