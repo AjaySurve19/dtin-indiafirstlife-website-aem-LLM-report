@@ -379,7 +379,7 @@ export function uploadomnidocs(access_token, element) {
                 // console.log('base64file', base64file);
 
                 let applicationNumber = inputElements.getAttribute("data-policyno")
-                let docList = convertCamelToSnake(inputElements.getAttribute("data-filetype").replaceAll(' ', '_'))
+                let docList = inputElements.getAttribute("data-filetype")
                 let omniJson = {
                     esbOmniReq: {
                         "templateName": "New Business Non AAG",
