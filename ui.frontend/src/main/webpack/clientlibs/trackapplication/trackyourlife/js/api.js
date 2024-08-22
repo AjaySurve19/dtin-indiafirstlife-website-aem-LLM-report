@@ -340,97 +340,93 @@ export function cfrCodeDetails(access_token, cfrCode) {
     })
 }
 
-export function uploadomnidocstoken(element) {
-    // WARNING: For POST requests, body is set to null by browsers.
-    var data = new FormData();
-    data.append("siteidentifier", "api_omni_tokenization");
-    //var data = "grant_type=client_credentials&client_id=6b38e6bd72b940459b92af04d4efcfa9&client_secret=MGY4ZDUzYTYtOWUyZS00NDVlLWFkN2MtNTA4NWNmYWIwZDE0";
-    var xhr = new XMLHttpRequest();
-    xhr.addEventListener("readystatechange", function () {
-        if (this.readyState === 4) {
-            var access_token = JSON.parse(this.responseText).access_token;
-            uploadomnidocs(access_token, element);
-        }
-    });
+export function uploadomnidocstoken() {
+    return new Promise(function (resolve, reject) {
+        var data = new FormData();
+        data.append("siteidentifier", "api_omni_tokenization");
+        //var data = "grant_type=client_credentials&client_id=6b38e6bd72b940459b92af04d4efcfa9&client_secret=MGY4ZDUzYTYtOWUyZS00NDVlLWFkN2MtNTA4NWNmYWIwZDE0";
+        var xhr = new XMLHttpRequest();
+        xhr.addEventListener("readystatechange", function () {
+            if (this.readyState === 4) {
+                var access_token = JSON.parse(this.responseText).access_token;
+                resolve(access_token);
+            }
+        });
 
-    xhr.open("POST", apiConfig.tokenbasedapi);
-    //xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-    //xhr.setRequestHeader("Authorization", "Basic NmIzOGU2YmQ3MmI5NDA0NTliOTJhZjA0ZDRlZmNmYTk6TUdZNFpEVXpZVFl0T1dVeVpTMDBORFZsTFdGa04yTXROVEE0TldObVlXSXdaREUw");
-    xhr.send(data);
+        xhr.open("POST", apiConfig.tokenbasedapi);
+        //xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        //xhr.setRequestHeader("Authorization", "Basic NmIzOGU2YmQ3MmI5NDA0NTliOTJhZjA0ZDRlZmNmYTk6TUdZNFpEVXpZVFl0T1dVeVpTMDBORFZsTFdGa04yTXROVEE0TldObVlXSXdaREUw");
+        xhr.send(data);
+
+    }).catch(function (error) {
+        console.error('Error in cfrCodeToken:', error);
+        reject(error);
+    });
 }
 
-function uploadomnidocs(access_token, element) {
+export function uploadomnidocs(access_token, element) {
 
-    var inputfieldsubmitted = false;
-    var responseObj = "";   
     var body = document.querySelector('body');
-    var inputElements = element.currentTarget.parentElement.parentElement.querySelectorAll('.input_wrapper input');
-    inputElements.forEach(function (inputElement) {
-        if (inputElement.previousElementSibling.previousElementSibling.classList.contains('active-state')) {
-            let file = inputElement.files[0];
+    var inputElements = element.currentTarget.parentElement.parentElement.querySelector('.input_wrapper input');
+    if (inputElements.previousElementSibling.previousElementSibling.classList.contains('active-state')) {
+        let file = inputElements.files[0];
 
-            if (file) {
-                let reader = new FileReader();
+        if (file) {
+            let reader = new FileReader();
 
-                reader.onload = function () {
-                    let base64file = reader.result.split(',')[1]; // Extract base64 data
-                    // console.log('base64file', base64file);
+            reader.onload = function () {
+                let base64file = reader.result.split(',')[1]; // Extract base64 data
+                // console.log('base64file', base64file);
 
-                    let applicationNumber = inputElement.getAttribute("data-policyno")
-                    let docList = convertCamelToSnake(inputElement.getAttribute("data-filetype").replaceAll(' ','_'))
-                    let omniJson = {
-                        // esbOmniReq: {
-                        //     "templateName": "New Business Non AAG",
-                        //     "fieldName": "Application_number,FPC_Code",
-                        //     "fieldValue": policyNumber+",STH01",
-                        //     "documentList": `D:/OmniDocs/generic_omni/${file.name}`,
-                        //     "docList": inputElement.getAttribute("data-filetype").replaceAll(' ','_')|| "Others"
-                        // },
-                        esbOmniReq :{
-                            "templateName": "New Business Non AAG",
-                            "fieldName": "Application_number,FPC_Code ",
-                            "fieldValue": applicationNumber+",STH01 ",
-                            "documentList": `D:/OmniDocs/generic_omni/${file.name}`,
-                            "docList": docList + " "|| "Others"
-                        },
-                        doc: base64file,
-                    };
+                let applicationNumber = inputElements.getAttribute("data-policyno")
+                let docList = convertCamelToSnake(inputElements.getAttribute("data-filetype").replaceAll(' ', '_'))
+                let omniJson = {
+                    esbOmniReq: {
+                        "templateName": "New Business Non AAG",
+                        "fieldName": "Application_number,FPC_Code ",
+                        "fieldValue": applicationNumber + ",STH01 ",
+                        "documentList": `D:/OmniDocs/generic_omni/${file.name}`,
+                        "docList": docList + " " || "Others"
+                    },
+                    doc: base64file,
+                };
 
-                    let encryptReqjson = aes.encrypt(secretKey, JSON.stringify(omniJson));
-                    // console.log(encryptReqjson);
+                let encryptReqjson = aes.encrypt(secretKey, JSON.stringify(omniJson));
 
-                    let requestJson = {
-                        "requestJson": { "data": encryptReqjson },
-                        "headerJson": {
-                            "Authorization": "Bearer " + access_token
-                        }
-                    };
+                let requestJson = {
+                    "requestJson": { "data": encryptReqjson },
+                    "headerJson": {
+                        "Authorization": "Bearer " + access_token
+                    }
+                };
 
                 let apiUrl = apiConfig.omiuploadDoc;
-                    callPostAPI(apiUrl, requestJson).then(function (resp) {
-                        inputfieldsubmitted = true;
-                        console.log(resp);
-                        if (resp.responseJson.header.statusCode == "200" && resp.responseJson.header.responseMessage.toLowerCase() == "success") {
-                            $('.uploaddocuments .upload-section').removeClass("center-upload");
-                            body.style.overflow = '';
-                            $('.upload-btn:visible').addClass('uploaded');
-                            $('.upload-btn:visible').text('uploaded');
-                        }
-                    }).catch(function (error) {
-                        console.error('Error uploading file:', error);
-                    });
-                };
+                callPostAPI(apiUrl, requestJson).then(function (resp) {
+                    console.log(resp);
+                    let Omni_Response = JSON.parse(aes.decrypt(secretKey,resp.responseJson.response));
+                    console.log(Omni_Response);
+                    
+                    if (resp.responseJson.header.statusCode == "200" && resp.responseJson.header.responseMessage.toLowerCase() == "success" && !Omni_Response.Omni_Response.Omni_Response.includes("failed")) {
+                        $('.uploaddocuments .upload-section').removeClass("center-upload");
+                        body.style.overflow = '';
+                        $('.upload-btn:visible').addClass('uploaded');
+                        $('.upload-btn:visible').text('uploaded');
+                    } else {
+                        console.log('Omi doc upload falied');
+                    }
+                }).catch(function (error) {
+                    console.error('Error uploading file:', error);
+                });
+            };
 
-                reader.onerror = function (error) {
-                    console.error('Error reading file:', error);
-                };
+            reader.onerror = function (error) {
+                console.error('Error reading file:', error);
+            };
 
-                reader.readAsDataURL(file); // Read file as data URL
-            }
+            reader.readAsDataURL(file); // Read file as data URL
         }
-    });
+    }
 }
-
 
 function convertCamelToSnake(str) {
     return str.replace(/([a-z])([A-Z])/g, '$1_$2');

@@ -77,7 +77,7 @@ export function renderMyApplication(applicationObj, identifier) {
                     .then(result => {
                         console.log(result);
                         let resultData = result;
-                        console.log(resultData);
+                        // console.log(resultData);
                         if (isMobile()) {
                             $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, resultData));
                             $('.track-yourlife-section').addClass('dsp-none');
@@ -191,7 +191,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
         // Iterate over each item in the array
         cfrDetailsData.forEach(item => {
             if (item !== "" && item !== undefined && item !== null) {
-                console.log('pts', item);
+                // console.log('pts', item);
 
                 const actionables = item.ACTIONABLEBY.toLowerCase();
                 const substrings = ['internal cfrs-ops', 'internal cfrs-sales'];
@@ -470,7 +470,7 @@ async function simplifyFn(applicationNumber) {
     if (responseSimplify.hasOwnProperty('data')) {
         for (let i = 0; i < responseSimplify?.data.length; i++) {
             let cfrCode = responseSimplify?.data[i].cfrCode
-            console.log(i);
+            // console.log(i);
 
             const accessTokenCFR = await cfrCodeToken();
             const responseCFR = await cfrCodeDetails(accessTokenCFR, cfrCode);
