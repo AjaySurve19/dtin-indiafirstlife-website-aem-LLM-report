@@ -49,10 +49,6 @@ export function renderMyApplication(applicationObj, identifier) {
                             $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, resultData));
                             $('.track-yourlife-section').addClass('dsp-none');
                         }
-                        if (document.querySelector('.iflloader-section') != "") {
-                            document.querySelector('.iflloader-section').style.display = "none";
-            
-                        }
                     })
                     .catch(error => {
                         console.error('Error:', error);
@@ -65,10 +61,6 @@ export function renderMyApplication(applicationObj, identifier) {
                 } else {
                     $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index, ''));
                     $('.track-yourlife-section').addClass('dsp-none');
-                }
-                if (document.querySelector('.iflloader-section') != "") {
-                    document.querySelector('.iflloader-section').style.display = "none";
-    
                 }
             }
         }).catch(function (error) {
@@ -193,7 +185,6 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
     for (let key in data) {
         if (data.hasOwnProperty(key) && key !== "AppNo" && key !== "policyno" && data[key] != null && data[key] !== undefined && data[key] !== "" && data[key] !== "PODdt") {
             let value = data[key];
-            let displayClass = "";
 
             if (key == "PTS_ReceivedTime") {
                 html += '<div class="stepper-data">';
@@ -461,45 +452,33 @@ function onmiDocSubmit() {
     $(".submit-btn-wrap .sub-btn").click(async function (event) {
         event.preventDefault();
 
-        // Flag to check if any input is invalid
         let allValid = true;
 
-        // Array to collect valid file inputs
         let validFileInputs = [];
 
-        // Select all file input elements
         let inputFiles = $('input[type="file"].input-field.hidden-input');
 
-        // Iterate over each file input
         inputFiles.each(function () {
             let fileInput = $(this);
             let nextElement = fileInput.next();
 
-            // Check if files are selected
             if (fileInput[0].files.length > 0) {
-                // Remove error state and hide the error message
                 fileInput.parent().find('.active-state').removeClass('error-active');
                 nextElement.addClass('dsp-none').removeClass('dsp-block');
 
-                // Add valid file input to the array
                 validFileInputs.push(fileInput);
             } else {
-                // Add error state and show the error message
                 fileInput.parent().find('.active-state').addClass('error-active');
                 nextElement.addClass('dsp-block').removeClass('dsp-none');
-                // Set allValid to false if any input is invalid
                 allValid = false;
             }
         });
 
-        // If all inputs are valid, proceed with API calls
         if (allValid && validFileInputs.length > 0) {
             try {
                 for (let i = 0; i < validFileInputs.length; i++) {
                     // Get the access token
                     let access_token = await uploadOmniDocsTokenFn();
-                    console.log('index', i);
-                    console.log(access_token);
                     uploadOmniDocsFn(access_token, event)
                 }
                 console.log('All files uploaded successfully');
