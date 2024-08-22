@@ -239,12 +239,14 @@
       }
 
       .desclaimer-txt {
-        color: rgba(0, 0, 0, 0.8);
-        font-family: $gotham-pro;
-        font-size: rem(12px);
-        font-weight: map-get($font-weights, regular);
-        line-height: 16.8px;
-        margin-bottom: 24px;
+        p {
+          color: rgba(0, 0, 0, 0.8);
+          font-family: $gotham-pro;
+          font-size: rem(12px);
+          font-weight: map-get($font-weights, regular);
+          line-height: 16.8px;
+          margin-bottom: 24px;
+        }
       }
 
       .submit-btn-wrap {
