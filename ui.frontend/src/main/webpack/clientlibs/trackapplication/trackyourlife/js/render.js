@@ -1,5 +1,4 @@
-import { callGetPolicyStatusApi, callGetPtsDataApi, simplifyToken, simplifyCFR, cfrCodeToken, cfrCodeDetails } from "./api";
-import { docSubmit } from "./trackyourlife";
+import { callGetPolicyStatusApi, callGetPtsDataApi, simplifyToken, simplifyCFR, cfrCodeToken, cfrCodeDetails, uploadomnidocstoken, uploadomnidocs } from "./api";
 
 let srno;
 export function renderMyApplication(applicationObj, identifier) {
@@ -26,33 +25,6 @@ export function renderMyApplication(applicationObj, identifier) {
             }
         }
 
-        // Assuming asynchronous API calls to get policy status and PTS data
-        // callGetPolicyStatusApi(applicationReqObj).then(function (res) {
-        //     console.log(res);
-
-        //     policyStatus = getStatus(responses?.ESB_PolicyStatus_Resp?.Status);
-
-        // }).catch(function (error) {
-        //     console.error(error);
-        // })
-
-        // callGetPtsDataApi(applicationNumber).then(function (responses) {
-        //     console.log(responses);
-
-        //     let ptsData = responses?.PTS_DataResponse[0];
-
-        //     // $('.policy-app-status').html("");
-        //     if (isMobile()) {
-        //         $('.policyappli-status-mob').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index));
-        //     } else {
-        //         $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index));
-        //     }
-
-        // }).catch(function (error) {
-        //     console.error(error);
-        // });
-
-
         Promise.all([
             callGetPolicyStatusApi(applicationReqObj),
             callGetPtsDataApi(applicationNumber),
@@ -60,10 +32,10 @@ export function renderMyApplication(applicationObj, identifier) {
             console.log(responses);
 
             $('.res-message').remove();
-            if (document.querySelector('.iflloader-section') != "") {
-                document.querySelector('.iflloader-section').style.display = "none";
+            // if (document.querySelector('.iflloader-section') != "") {
+            //     document.querySelector('.iflloader-section').style.display = "none";
 
-            }
+            // }
 
             let policyStatus = responses[0]?.ESB_PolicyStatus_Resp?.Status;
             let ptsData = responses[1]?.PTS_DataResponse[0];
@@ -103,7 +75,7 @@ export function renderMyApplication(applicationObj, identifier) {
             console.error(error);
         });
     });
-    docSubmit();
+    onmiDocSubmit();
 }
 
 function generateApplicationHTML(data, policyStatus, ptsData, cfrDetailsData) {
@@ -489,4 +461,59 @@ async function simplifyFn(applicationNumber) {
         $('.trackapplicationstatus').addClass('dsp-none');
     }
 
+}
+
+function onmiDocSubmit() {
+    $(".submit-btn-wrap .sub-btn").click(async function (event) {
+        event.preventDefault();
+
+        // Flag to check if any input is invalid
+        let allValid = true;
+
+        // Array to collect valid file inputs
+        let validFileInputs = [];
+
+        // Select all file input elements
+        let inputFiles = $('input[type="file"].input-field.hidden-input');
+
+        // Iterate over each file input
+        inputFiles.each(function () {
+            let fileInput = $(this);
+            let nextElement = fileInput.next();
+
+            // Check if files are selected
+            if (fileInput[0].files.length > 0) {
+                // Remove error state and hide the error message
+                fileInput.parent().find('.active-state').removeClass('error-active');
+                nextElement.addClass('dsp-none').removeClass('dsp-block');
+
+                // Add valid file input to the array
+                validFileInputs.push(fileInput);
+            } else {
+                // Add error state and show the error message
+                fileInput.parent().find('.active-state').addClass('error-active');
+                nextElement.addClass('dsp-block').removeClass('dsp-none');
+                // Set allValid to false if any input is invalid
+                allValid = false;
+            }
+        });
+
+        // If all inputs are valid, proceed with API calls
+        if (allValid && validFileInputs.length > 0) {
+            try {
+                for (let i = 0; i < validFileInputs.length; i++) {
+                    // Get the access token
+                    let access_token = await uploadomnidocstoken();
+                    console.log('index', i);
+                    console.log(access_token);
+                    uploadomnidocs(access_token, event)
+                }
+                console.log('All files uploaded successfully');
+            } catch (error) {
+                console.error('Error during upload process:', error);
+            }
+        } else {
+            console.log('Please correct the errors before submitting.');
+        }
+    });
 }

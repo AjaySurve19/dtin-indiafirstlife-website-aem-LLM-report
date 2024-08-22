@@ -367,6 +367,7 @@ export function uploadomnidocstoken() {
 export function uploadomnidocs(access_token, element) {
 
     var body = document.querySelector('body');
+    let allDocSubmitted = false;
     var inputElements = element.currentTarget.parentElement.parentElement.querySelector('.input_wrapper input');
     if (inputElements.previousElementSibling.previousElementSibling.classList.contains('active-state')) {
         let file = inputElements.files[0];
@@ -405,8 +406,8 @@ export function uploadomnidocs(access_token, element) {
                     console.log(resp);
                     let Omni_Response = JSON.parse(aes.decrypt(secretKey,resp.responseJson.response));
                     console.log(Omni_Response);
-                    
                     if (resp.responseJson.header.statusCode == "200" && resp.responseJson.header.responseMessage.toLowerCase() == "success" && !Omni_Response.Omni_Response.Omni_Response.includes("failed")) {
+                        allDocSubmitted = true;
                         $('.uploaddocuments .upload-section').removeClass("center-upload");
                         body.style.overflow = '';
                         $('.upload-btn:visible').addClass('uploaded');
@@ -426,8 +427,4 @@ export function uploadomnidocs(access_token, element) {
             reader.readAsDataURL(file); // Read file as data URL
         }
     }
-}
-
-function convertCamelToSnake(str) {
-    return str.replace(/([a-z])([A-Z])/g, '$1_$2');
 }
