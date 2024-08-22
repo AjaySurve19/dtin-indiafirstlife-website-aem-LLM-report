@@ -86,7 +86,7 @@
                                     }
 
                                     .cmp-teaser__description {
-                                        h1 {
+                                        h1,.ifl-title {
                                             color: var(--grays-black, #221F20);
                                             font-family: $gotham-pro;
                                             font-size: 28px;
