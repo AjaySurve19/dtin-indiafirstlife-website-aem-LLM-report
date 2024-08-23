@@ -110,7 +110,6 @@ function renderUploadDoc(docName, policyNo) {
 <div class="input_wrapper">
     <div class="label-wrap">
         <label for="${docName}" class="input_label">${docName}</label>
-        <img class="imp-icon" src="/content/dam/ifliwebsite/track-application/imp-icon.svg" alt="">
     </div>
     <div class="input-field__wrapper jsFileInput">
         <p class="input-field upload-file active-state">
