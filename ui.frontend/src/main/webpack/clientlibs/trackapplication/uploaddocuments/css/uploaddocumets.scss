@@ -44,13 +44,19 @@
       margin: 73px 0;
     }
 
+    .upload-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
     .document-header {
       color: var(--Grays-Black, #221f20);
       font-family: $gotham-pro;
       font-size: rem(24px);
       font-weight: map-get($font-weights, medium);
       line-height: 25.92px;
-      margin-bottom: 32px;
 
       @include mobile {
         margin-bottom: 24px;
