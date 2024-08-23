@@ -367,63 +367,65 @@ export function uploadOmniDocsFn(access_token, element) {
 
     var body = document.querySelector('body');
     let allDocSubmitted = false;
-    var inputElements = element.currentTarget.parentElement.parentElement.querySelector('.input_wrapper input');
-    if (inputElements.previousElementSibling.previousElementSibling.classList.contains('active-state')) {
-        let file = inputElements.files[0];
-
-        if (file) {
-            let reader = new FileReader();
-
-            reader.onload = function () {
-                let base64file = reader.result.split(',')[1]; // Extract base64 data
-
-                let applicationNumber = inputElements.getAttribute("data-policyno")
-                let docList = inputElements.getAttribute("data-filetype")
-                let omniJson = {
-                    esbOmniReq: {
-                        "templateName": "New Business Non AAG",
-                        "fieldName": "Application_number,FPC_Code ",
-                        "fieldValue": applicationNumber + ",STH01 ",
-                        "documentList": `D:/OmniDocs/generic_omni/${file.name}`,
-                        "docList": docList + " " || "Others"
-                    },
-                    doc: base64file,
+    var inputElements = element.currentTarget.parentElement.parentElement.querySelectorAll('.input_wrapper input');
+    inputElements.forEach(function(inputElement) {
+        if (inputElement.previousElementSibling.previousElementSibling.classList.contains('active-state')) {
+            let file = inputElement.files[0];
+    
+            if (file) {
+                let reader = new FileReader();
+    
+                reader.onload = function () {
+                    let base64file = reader.result.split(',')[1]; // Extract base64 data
+    
+                    let applicationNumber = inputElement.getAttribute("data-policyno")
+                    let docList = inputElement.getAttribute("data-filetype")
+                    let omniJson = {
+                        esbOmniReq: {
+                            "templateName": "New Business Non AAG",
+                            "fieldName": "Application_number,FPC_Code ",
+                            "fieldValue": applicationNumber + ",STH01 ",
+                            "documentList": `D:/OmniDocs/generic_omni/${file.name}`,
+                            "docList": docList + " " || "Others"
+                        },
+                        doc: base64file,
+                    };
+    
+                    let encryptReqjson = aes.encrypt(secretKey, JSON.stringify(omniJson));
+    
+                    let requestJson = {
+                        "requestJson": { "data": encryptReqjson },
+                        "headerJson": {
+                            "Authorization": "Bearer " + access_token
+                        }
+                    };
+    
+                    let apiUrl = apiConfig.omiuploadDoc;
+                    callPostAPI(apiUrl, requestJson).then(function (resp) {
+                        console.log(resp);
+                        let Omni_Response = JSON.parse(aes.decrypt(secretKey, resp.responseJson.response));
+                        console.log(Omni_Response);
+                        if (resp.responseJson.header.statusCode == "200" && resp.responseJson.header.responseMessage.toLowerCase() == "success" && !Omni_Response.Omni_Response.Omni_Response.includes("failed")) {
+                            allDocSubmitted = true;
+                            $('.uploaddocuments .upload-section').removeClass("center-upload");
+                            body.style.overflow = '';
+                            $('.upload-btn:visible').addClass('uploaded');
+                            $('.upload-btn:visible').text('uploaded');
+                        } else {
+                            $('.apiError.error-txt').text(inputElement.getAttribute("data-filetype") + " " + Omni_Response.Omni_Response.Omni_Response)
+                            console.log('Omi doc upload falied');
+                        }
+                    }).catch(function (error) {
+                        console.error('Error uploading file:', error);
+                    });
                 };
-
-                let encryptReqjson = aes.encrypt(secretKey, JSON.stringify(omniJson));
-
-                let requestJson = {
-                    "requestJson": { "data": encryptReqjson },
-                    "headerJson": {
-                        "Authorization": "Bearer " + access_token
-                    }
+    
+                reader.onerror = function (error) {
+                    console.error('Error reading file:', error);
                 };
-
-                let apiUrl = apiConfig.omiuploadDoc;
-                callPostAPI(apiUrl, requestJson).then(function (resp) {
-                    console.log(resp);
-                    let Omni_Response = JSON.parse(aes.decrypt(secretKey, resp.responseJson.response));
-                    console.log(Omni_Response);
-                    if (resp.responseJson.header.statusCode == "200" && resp.responseJson.header.responseMessage.toLowerCase() == "success" && !Omni_Response.Omni_Response.Omni_Response.includes("failed")) {
-                        allDocSubmitted = true;
-                        $('.uploaddocuments .upload-section').removeClass("center-upload");
-                        body.style.overflow = '';
-                        $('.upload-btn:visible').addClass('uploaded');
-                        $('.upload-btn:visible').text('uploaded');
-                    } else {
-                        $('.apiError.error-txt').text(inputElements.getAttribute("data-filetype") + " " + Omni_Response.Omni_Response.Omni_Response)
-                        console.log('Omi doc upload falied');
-                    }
-                }).catch(function (error) {
-                    console.error('Error uploading file:', error);
-                });
-            };
-
-            reader.onerror = function (error) {
-                console.error('Error reading file:', error);
-            };
-
-            reader.readAsDataURL(file); // Read file as data URL
+    
+                reader.readAsDataURL(file); // Read file as data URL
+            }
         }
-    }
+    })
 }

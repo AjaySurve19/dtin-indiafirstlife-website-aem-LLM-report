@@ -51,7 +51,7 @@ export function renderMyApplication(applicationObj, identifier) {
                         }
                         if (document.querySelector('.iflloader-section') != "") {
                             document.querySelector('.iflloader-section').style.display = "none";
-            
+
                         }
                     })
                     .catch(error => {
@@ -68,7 +68,7 @@ export function renderMyApplication(applicationObj, identifier) {
                 }
                 if (document.querySelector('.iflloader-section') != "") {
                     document.querySelector('.iflloader-section').style.display = "none";
-    
+
                 }
             }
         }).catch(function (error) {
@@ -144,56 +144,53 @@ function isMobile() {
 function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
 
     let index = 0;
-    let cfrHide = "dsp-none";
-    let docName = "dsp-none";
-    let questionnaires = "dsp-none";
-    let medical = "dsp-none";
+    let documents = [];
 
-    // Initialize an empty string to accumulate the HTML
     let documentListHtml = '<ul class="document-list">';
 
-    // Check if cfrDetailsData is an array
     if (Array.isArray(cfrDetailsData)) {
         // Iterate over each item in the array
-        cfrDetailsData.forEach(item => {
+        cfrDetailsData.forEach((item, index) => {
             if (item !== "" && item !== undefined && item !== null) {
-                // console.log('pts', item);
-
+                // Determine the visibility classes and document name
                 const actionables = item.ACTIONABLEBY.toLowerCase();
                 const substrings = ['internal cfrs-ops', 'internal cfrs-sales'];
                 const containsAny = substrings.some(substring => actionables.includes(substring));
-                cfrHide = containsAny ? 'dsp-none' : '';
+                const cfrHide = containsAny ? 'dsp-none' : ''; // Dynamically set class
 
-                docName = item.OMNIDOCTYPE;
+                const docName = item.OMNIDOCTYPE || 'No Document Name'; // Handle missing docName
 
-                questionnaires =
-                    item.MEDICALORNONMEDICAL.toLowerCase() === "questionnaires" ||
-                        item.MEDICALORNONMEDICAL.toLowerCase() === "non-medical"
-                        ? ''
-                        : 'dsp-none';
+                const isQuestionnaireOrNonMedical = ['questionnaires', 'non-medical'].includes(item.MEDICALORNONMEDICAL.toLowerCase());
+                const questionnaires = isQuestionnaireOrNonMedical ? '' : 'dsp-none'; // Dynamically set class
 
-                medical = item.MEDICALORNONMEDICAL.toLowerCase() == "medical" ? '' : 'dsp-none';
+                const medical = item.MEDICALORNONMEDICAL.toLowerCase() === "medical" ? '' : 'dsp-none'; // Dynamically set class
 
-                // Append each document to the HTML string
+                // Store the visibility classes and document name in the array
+                documents.push({
+                    index: index,
+                    cfrHide: cfrHide,
+                    docName: docName,
+                    questionnaires: questionnaires,
+                    medical: medical
+                });
+
                 documentListHtml +=
-                    '<li class="document-name">' + docName + '</li>';
+                    `<li class="document-name">${docName}</li>`;
             }
         });
 
-        // Close the unordered list tag
         documentListHtml += '</ul>';
 
     } else {
-        // Handle case where cfrDetailsData is not an array (you may want to add logic here)
         console.error('cfrDetailsData is not an array');
     }
 
     let html = '<div class="tracknow-section-desktop ' + (identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden') + ' dsp-none">';
 
+    let countForDoc = 0;
     for (let key in data) {
         if (data.hasOwnProperty(key) && key !== "AppNo" && key !== "policyno" && data[key] != null && data[key] !== undefined && data[key] !== "" && data[key] !== "PODdt") {
             let value = data[key];
-            let displayClass = "";
 
             if (key == "PTS_ReceivedTime") {
                 html += '<div class="stepper-data">';
@@ -220,11 +217,11 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '    <div class="right-track-data under_review">';
                     html += '        <p class="datetime-label">Under Review</p>';
                     html += '        <p class="stepper-text">Your Application is under review</p>';
-                    html += '        <div class="upload-documents-section ' + questionnaires + ' ' + cfrHide + '" data-policyno="' + data.AppNo + '">';
+                    html += '        <div class="upload-documents-section ' + documents[countForDoc].questionnaires + ' ' + documents[countForDoc].cfrHide + '" data-policyno="' + data.AppNo + '">';
                     html += '            <p class="documents-label">Upload the following documents:</p>';
                     html += documentListHtml; // Ensure documentListHtml is defined correctly
                     html += '        </div>';
-                    html += '        <button class="upload-btn ' + questionnaires + ' ' + cfrHide + '">Upload</button>';
+                    html += '        <button class="upload-btn ' + documents[countForDoc].questionnaires + ' ' + documents[countForDoc].cfrHide + '">Upload</button>';
                     html += '    </div>';
                     html += '</div>';
 
@@ -237,11 +234,11 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '    <div class="right-track-data medical_raised">';
                     html += '        <p class="datetime-label">Medical Raised</p>';
                     html += '        <p class="stepper-text">Your Application is under review</p>';
-                    html += '        <div class="upload-documents-section ' + medical + ' ' + cfrHide + '" data-policyno="' + data.AppNo + '">';
+                    html += '        <div class="upload-documents-section ' + documents[countForDoc].medical + ' ' + documents[countForDoc].cfrHide + '" data-policyno="' + data.AppNo + '">';
                     html += '            <p class="documents-label">Upload the following documents:</p>';
                     html += documentListHtml; // Ensure documentListHtml is defined correctly
                     html += '        </div>';
-                    html += '        <button class="upload-btn ' + medical + ' ' + cfrHide + '">Upload</button>';
+                    html += '        <button class="upload-btn ' + documents[countForDoc].medical + ' ' + documents[countForDoc].cfrHide + '">Upload</button>';
                     html += '    </div>';
                     html += '</div>';
 
@@ -267,11 +264,11 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '    <div class="right-track-data under_review">';
                     html += '        <p class="datetime-label">Under Review</p>';
                     html += '        <p class="stepper-text">Your Application has been reviewed</p>';
-                    html += '        <div class="upload-documents-section ' + questionnaires + ' ' + cfrHide + '" data-policyno="' + data.AppNo + '">';
+                    html += '        <div class="upload-documents-section ' + documents[countForDoc].questionnaires + ' ' + documents[countForDoc].cfrHide + '" data-policyno="' + data.AppNo + '">';
                     html += '            <p class="documents-label">Upload the following documents:</p>';
                     html += documentListHtml; // Ensure documentListHtml is defined correctly
                     html += '        </div>';
-                    html += '        <button class="upload-btn ' + questionnaires + ' ' + cfrHide + '">Upload</button>';
+                    html += '        <button class="upload-btn ' + documents[countForDoc].questionnaires + ' ' + documents[countForDoc].cfrHide + '">Upload</button>';
                     html += '    </div>';
                     html += '</div>';
 
@@ -307,6 +304,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '</div>';
                 }
             }
+            countForDoc++;
             index++; // Increment index for each valid key
         }
 
@@ -495,13 +493,13 @@ function onmiDocSubmit() {
         // If all inputs are valid, proceed with API calls
         if (allValid && validFileInputs.length > 0) {
             try {
-                for (let i = 0; i < validFileInputs.length; i++) {
-                    // Get the access token
-                    let access_token = await uploadOmniDocsTokenFn();
-                    console.log('index', i);
-                    console.log(access_token);
-                    uploadOmniDocsFn(access_token, event)
-                }
+                // Get the access token once
+                let access_token = await uploadOmniDocsTokenFn();
+                console.log('Access Token:', access_token);
+
+                // Upload all files using the retrieved token
+                await uploadOmniDocsFn(access_token, event);
+
                 console.log('All files uploaded successfully');
             } catch (error) {
                 console.error('Error during upload process:', error);
