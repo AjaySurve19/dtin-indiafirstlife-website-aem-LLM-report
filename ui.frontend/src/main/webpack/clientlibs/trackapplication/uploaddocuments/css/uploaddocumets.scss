@@ -1,285 +1,281 @@
-@import './../../../common/common-style/css/responsive';
-@import './../../../common/common-style/css/fonts';
-@import './../../../common/common-style/css/color';
-
-
-
+@import "./../../../common/common-style/css/responsive";
+@import "./../../../common/common-style/css/fonts";
+@import "./../../../common/common-style/css/color";
 
 .upload-section {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 17;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 17;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+
+  &.center-upload {
     display: flex;
-    justify-content: center;
     align-items: center;
-    background: rgba(0, 0, 0, 0.5);
-    display: none;
-    
+    justify-content: center;
 
-    &.center-upload {
-        display: flex;
-        align-items: center;
-        justify-content: center;
+    @include mobile() {
+      // display: block;
+      overflow-y: scroll;
+      align-items: flex-start;
+    }
+  }
 
-        @include mobile() {
-            // display: block;
-            overflow-y: scroll;
-            align-items: flex-start;
-        }
+  .upload-documemts-section {
+    padding: 32px 40px;
+    max-width: 999px;
+    width: 100%;
+    border-radius: 8px;
+    background: white;
+    opacity: unset;
+    height: 550px;
+    overflow-y: scroll;
+
+    @include mobile {
+      padding: 24px 16px !important;
+      max-width: 91.5%;
+      width: 100%;
+      margin: 73px 0;
     }
 
+    .document-header {
+      color: var(--Grays-Black, #221f20);
+      font-family: $gotham-pro;
+      font-size: rem(24px);
+      font-weight: map-get($font-weights, medium);
+      line-height: 25.92px;
+      margin-bottom: 32px;
 
-    .upload-documemts-section {
+      @include mobile {
+        margin-bottom: 24px;
+        font-size: rem(18);
+        line-height: 24px;
+        text-align: center;
+      }
+    }
 
-        padding: 32px 40px;
-        max-width: 999px;
-        width: 100%;
-        border-radius: 8px;
-        background: white;
-        opacity: unset;
+    .documents-section {
+      .adharupload-section {
+        border-top: 1px solid #f4f3f4;
+        display: flex;
+        padding-top: 24px;
+        flex-direction: column;
+        gap: 24px;
+        margin-bottom: 32px;
 
-        @include mobile {
-            padding: 24px 16px !important;
-            max-width: 91.5%;
+        .adhar-front {
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+
+          @include mobile {
+            flex-direction: column;
+            gap: 24px;
+          }
+
+          .adhar-label-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            .adhar-label-text {
+              color: var(--Grays-Black, #221f20);
+              font-family: $gotham-pro;
+              font-size: rem(14px);
+              font-weight: map-get($font-weights, regular);
+              line-height: 19.6px;
+              letter-spacing: -0.2px;
+            }
+          }
+
+          .upload-ip-wrapper {
+            &::after {
+              content: url("/content/dam/ifliwebsite/track-application/uipload-icon.svg");
+              height: 24px;
+              width: 24px;
+              position: absolute;
+              margin-left: -41px;
+              top: 38px;
+            }
+
+            .upload-input {
+              padding: 14px 16px;
+              max-width: 419px;
+              width: 100%;
+              height: 44px;
+              border-radius: 8px;
+              border: 1px solid var(--Grays-Gray-100, #dedcdd);
+              background: var(--Grays-White, #fff);
+
+              @include mobile {
+                height: 44px;
+                max-width: unset;
+                width: 100%;
+              }
+
+              &::placeholder {
+                color: var(--Grays-Black, #221f20);
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 16.24px;
+                letter-spacing: -0.2px;
+              }
+            }
+          }
+
+          .input_wrapper {
+            max-width: 419px;
             width: 100%;
-            margin: 73px 0;
-        }
-
-
-
-        .document-header {
-            color: var(--Grays-Black, #221F20);
-            font-family: $gotham-pro;
-            font-size: rem(24px);
-            font-weight: map-get($font-weights, medium);
-            line-height: 25.92px;
-            margin-bottom: 32px;
+            display: flex;
+            gap: 8px;
+            justify-content: space-between;
+            flex-direction: column;
 
             @include mobile {
-                margin-bottom: 24px;
-                font-size: rem(18);
-                line-height: 24px;
-                text-align: center;
-
-            }
-        }
-
-        .documents-section {
-            .adharupload-section {
-                border-top: 1px solid #F4F3F4;
-                display: flex;
-                padding-top: 24px;
-                flex-direction: column;
-                gap: 24px;
-                margin-bottom: 32px;
-
-                .adhar-front {
-                    width: 100%;
-                    display: flex;
-                    justify-content: space-between;
-                    gap: 8px;
-
-                    @include mobile {
-                        flex-direction: column;
-                        gap: 24px;
-                    }
-
-                    .adhar-label-wrapper {
-                        display: flex;
-                        align-items: center;
-                        gap: 8px;
-
-                        .adhar-label-text {
-                            color: var(--Grays-Black, #221F20);
-                            font-family: $gotham-pro;
-                            font-size: rem(14px);
-                            font-weight: map-get($font-weights, regular);
-                            line-height: 19.6px;
-                            letter-spacing: -0.2px;
-
-                        }
-
-
-
-                    }
-
-                    .upload-ip-wrapper {
-                        &::after {
-                            content: url("/content/dam/ifliwebsite/track-application/uipload-icon.svg");
-                            height: 24px;
-                            width: 24px;
-                            position: absolute;
-                            margin-left: -41px;
-                            top: 38px;
-                        }
-
-                        .upload-input {
-                            padding: 14px 16px;
-                            max-width: 419px;
-                            width: 100%;
-                            height: 44px;
-                            border-radius: 8px;
-                            border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-                            background: var(--Grays-White, #FFF);
-
-                            @include mobile {
-                                height: 44px;
-                                max-width: unset;
-                                width: 100%;
-                            }
-
-
-
-                            &::placeholder {
-                                color: var(--Grays-Black, #221F20);
-                                font-family: $gotham-pro;
-                                font-size: rem(14px);
-                                font-weight: map-get($font-weights, medium);
-                                line-height: 16.24px;
-                                letter-spacing: -0.2px;
-                            }
-                        }
-                    }
-
-                    .input_wrapper {
-                        max-width: 419px;
-                        width: 100%;
-                        display: flex;
-                        gap: 8px;
-                        justify-content: space-between;
-                        flex-direction: column;
-
-                        @include mobile {
-                            max-width: unset;
-                            width: 100%;
-                        }
-
-                        .label-wrap {
-                            display: flex;
-                            align-items: center;
-                            gap: 8px;
-
-                            .input_label {
-                                color: $Aubergine;
-                                font-family: $gotham-pro;
-                                font-size: rem(14px);
-                                font-weight: map-get($font-weights, regular);
-                                line-height: 19.6px;
-                                letter-spacing: -0.2px;
-                            }
-
-                            .imp-icon {
-                                height: 20px;
-                                width: 20px;
-                            }
-                        }
-
-                        .input-field {
-                            border-radius: 8px;
-                            border: 0.4px solid #DEDCDD;
-                            background: $white-1;
-                            padding: 14px 16px;
-                            width: 100%;
-                            max-height: 44px;
-                            height: auto;
-                            display: none;
-                            align-items: center;
-                            gap: 16px;
-
-                            &.success-file {
-                                border: 1px solid var(--semantics-green-600, #44AC53);
-                                background: var(--semantics-green-100, #DDF7E1);
-                            }
-
-                            &.error-file {
-                                border: 1px solid var(--brand-red-tue-red, #DA3832);
-                                background: var(--semantics-red-100, #FFDCDC);
-                            }
-
-                            &.active-state {
-                                display: flex;
-                            }
-
-                            span {
-                                width: 100%;
-                                color: #221F20;
-                                font-family: $gotham-pro;
-                                font-size: rem(14px);
-                                font-weight: map-get($font-weights, medium);
-                                line-height: 16.24px;
-                                letter-spacing: -0.2px;
-                                overflow: scroll;
-                                scrollbar-width: none;
-
-                                &::-webkit-scrollbar {
-                                    display: none;
-                                }
-                            }
-
-                            img {
-                                height: 24px;
-                                width: 24px;
-                            }
-
-                            &__wrapper {
-                                position: relative;
-                                cursor: pointer;
-                            }
-                        }
-
-                        .hidden-input {
-                            margin: 0;
-                            padding: 0;
-                            width: 0;
-                            height: 0;
-                            opacity: 0;
-                            border: none;
-                            position: absolute;
-                        }
-                    }
-
-                }
+              max-width: unset;
+              width: 100%;
             }
 
-            .desclaimer-txt {
-                color: rgba(0, 0, 0, 0.8);
+            .label-wrap {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+
+              .input_label {
+                color: $Aubergine;
                 font-family: $gotham-pro;
-                font-size: rem(12px);
+                font-size: rem(14px);
                 font-weight: map-get($font-weights, regular);
-                line-height: 16.8px;
-                margin-bottom: 24px;
+                line-height: 19.6px;
+                letter-spacing: -0.2px;
+              }
+
+              .imp-icon {
+                height: 20px;
+                width: 20px;
+              }
             }
 
-            .submit-btn-wrap {
-                padding-top: 32px;
-                margin-top: 24px;
-                border-top: 1px solid #D6DCF6;
+            .input-field {
+              border-radius: 8px;
+              border: 0.4px solid #dedcdd;
+              background: $white-1;
+              padding: 14px 16px;
+              width: 100%;
+              max-height: 44px;
+              height: auto;
+              display: none;
+              align-items: center;
+              gap: 16px;
+
+              &.success-file {
+                border: 1px solid var(--semantics-green-600, #44ac53);
+                background: var(--semantics-green-100, #ddf7e1);
+              }
+
+              &.error-file {
+                border: 1px solid var(--brand-red-tue-red, #da3832);
+                background: var(--semantics-red-100, #ffdcdc);
+              }
+
+              &.active-state {
                 display: flex;
-                justify-content: flex-end;
+              }
 
-                .sub-btn {
-                    border-radius: 100px;
-                    background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                    height: 48px;
-                    padding: 14.5px 24px;
-                    max-width: 106px;
-                    width: 100%;
-                    border: none;
-                    font-family: $gotham-pro;
-                    font-size: rem(16px);
-                    font-weight: map-get($font-weights, medium);
-                    line-height: 18.56px;
-                    color: #ffffff;
+              span {
+                width: 100%;
+                color: #221f20;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 16.24px;
+                letter-spacing: -0.2px;
+                overflow: scroll;
+                scrollbar-width: none;
 
-                    @include mobile {
-                        max-width: unset;
-                        width: 100%;
-                    }
+                &::-webkit-scrollbar {
+                  display: none;
                 }
+              }
+
+              img {
+                height: 24px;
+                width: 24px;
+              }
+
+              &__wrapper {
+                position: relative;
+                cursor: pointer;
+              }
             }
+
+            .error-txt-file {
+                font-size: 12px;
+                font-weight: 400;
+                line-height: 14px;
+                color: #ed1c24;
+                letter-spacing: -0.2px;
+            }
+
+            .hidden-input {
+              margin: 0;
+              padding: 0;
+              width: 0;
+              height: 0;
+              opacity: 0;
+              border: none;
+              position: absolute;
+            }
+          }
         }
+      }
+
+      .desclaimer-txt {
+        p {
+          color: rgba(0, 0, 0, 0.8);
+          font-family: $gotham-pro;
+          font-size: rem(12px);
+          font-weight: map-get($font-weights, regular);
+          line-height: 16.8px;
+          margin-bottom: 24px;
+        }
+      }
+
+      .submit-btn-wrap {
+        padding-top: 32px;
+        margin-top: 24px;
+        border-top: 1px solid #d6dcf6;
+        display: flex;
+        justify-content: flex-end;
+
+        .sub-btn {
+          border-radius: 100px;
+          background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
+          height: 48px;
+          padding: 14.5px 24px;
+          max-width: 106px;
+          width: 100%;
+          border: none;
+          font-family: $gotham-pro;
+          font-size: rem(16px);
+          font-weight: map-get($font-weights, medium);
+          line-height: 18.56px;
+          color: #ffffff;
+
+          @include mobile {
+            max-width: unset;
+            width: 100%;
+          }
+        }
+      }
     }
+  }
 }

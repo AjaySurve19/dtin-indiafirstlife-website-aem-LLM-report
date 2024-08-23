@@ -134,7 +134,7 @@ changelip.forEach(function(item) {
         });
       const mobNumberInput = document.querySelector('.country-code-input .mobnumber');
   
-      if (country === '+91') {
+      if (country === '91') {
         mobNumberInput.setAttribute('minlength', '');
         mobNumberInput.setAttribute('maxlength', '10');
         mobNumberInput.setAttribute('data-validation', 'mobileNo');
@@ -158,9 +158,9 @@ function Countrycodematch() {
       mobNumberInput.value = '';
       const selectedValue = this.getAttribute("data-countrycode");
       mobNumberInput.classList.remove('error-active');
-      document.querySelector('.country-code-input  span').textContent = ''
+      // document.querySelector('.country-code-input  span').textContent = ''
   
-      if (selectedValue === '+91') {
+      if (selectedValue === '91') {
         mobNumberInput.setAttribute('minlength', '');
         mobNumberInput.setAttribute('maxlength', '10');
         mobNumberInput.setAttribute('data-validation', 'mobileNo');
@@ -180,7 +180,7 @@ if (dropdownOptions.length > 0) {
   dropdownOptions.forEach(function (element) {
     var selectedText = element;
     element.addEventListener('click', function (event) {
-      var selectedDropdown = event.target.closest('li').innerHTML;
+      var selectedDropdown = event.target.closest('li').innerHTML.trim();
       selectedText.previousElementSibling.innerHTML  = selectedDropdown;
       try {
         if (event.currentTarget.classList.contains("dropdown-content")) {
@@ -203,8 +203,8 @@ if (dropdownOptions.length > 0) {
         event.target.parentNode.parentNode.classList.add("dsp-none");
       } else {
 
-        event.target.parentNode.classList.remove("dsp-block");
-        event.target.parentNode.classList.add("dsp-none");
+        event.currentTarget.classList.remove("dsp-block");
+        event.currentTarget.classList.add("dsp-none");
       }
       event.target.closest(".dropdown_container").classList.remove("rotate_img");
     });

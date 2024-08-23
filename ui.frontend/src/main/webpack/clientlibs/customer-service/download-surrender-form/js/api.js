@@ -4,6 +4,7 @@ import { toUpdateOtpPopup } from './render'
 
 var otp_access_token;
 var customerPolicyData;
+var policyDetailsData;
 /* Token getcustomerdetails API Call Start */
 export function callTokenizationGetCustomerDetails() {
     return new Promise(function (resolve, reject) {
@@ -12,7 +13,7 @@ export function callTokenizationGetCustomerDetails() {
         var data = new FormData();
         data.append("siteidentifier", "tokenizationGetCustomerDetails");
         var xhr = new XMLHttpRequest();
-    
+
         xhr.addEventListener("readystatechange", function () {
             if (this.readyState === 4) {
                 if (this.status >= 200 && this.status < 300) {
@@ -33,14 +34,14 @@ export function callTokenizationGetCustomerDetails() {
 
         xhr.send(data);
     })
-    .then(function (access_token) {
-        // After getting the access token, call the next function using the access token
-        return callGetCustomerDetailsApi(access_token);
-    })
-    .catch(function (error) {
-        console.error('Error in callTokenizationGetCustomerDetails:', error);
-        throw error; // Propagate the error further if needed
-    });
+        .then(function (access_token) {
+            // After getting the access token, call the next function using the access token
+            return callGetCustomerDetailsApi(access_token);
+        })
+        .catch(function (error) {
+            console.error('Error in callTokenizationGetCustomerDetails:', error);
+            throw error; // Propagate the error further if needed
+        });
 }
 
 function callGetCustomerDetailsApi(access_token) {
@@ -48,7 +49,7 @@ function callGetCustomerDetailsApi(access_token) {
         var requestData = generateGetCustomerDetailsRequest();
 
         var requestJson = {
-            "requestJson": {"data":dataAes.encrypt(JSON.stringify(requestData)) },
+            "requestJson": { "data": dataAes.encrypt(JSON.stringify(requestData)) },
             "headerJson": {
                 "Authorization": "Bearer " + access_token
                 //"encryptedIsFalse": "true"
@@ -60,9 +61,9 @@ function callGetCustomerDetailsApi(access_token) {
 
         callPostAPI(apiUrl, requestJson)
             .then(function (resp) {
-        
+
                 if (resp.statusCode == 200) {
-                    var resp =JSON.parse(dataAes.decrypt(resp.responseJson.data));
+                    var resp = JSON.parse(dataAes.decrypt(resp.responseJson.data));
                     if (resp.success == 'true') {
                         if (!resp.getPolicySummaryResponse) {
                             apiError.textContent = resp.message;
@@ -99,9 +100,9 @@ function callGetCustomerDetailsApi(access_token) {
 export function callOtpTokenApi() {
     return new Promise(function (resolve, reject) {
         let apiUrl = apiConfig.tokenbasedapi;
-       // var data = "grant_type=client_credentials";
-       var data = new FormData();
-       data.append("siteidentifier", "api_darapi_tokengenerate");
+        // var data = "grant_type=client_credentials";
+        var data = new FormData();
+        data.append("siteidentifier", "api_darapi_tokengenerate");
         var xhr = new XMLHttpRequest();
 
         xhr.addEventListener("readystatechange", function () {
@@ -166,7 +167,7 @@ function callGenerateOtpApi(otp_access_token) {
     });
 }
 
-export function callValidateOtpApi(){
+export function callValidateOtpApi() {
     return new Promise(function (resolve, reject) {
         var requestData = toGenerateValidateOtpRequest();
 
@@ -182,14 +183,14 @@ export function callValidateOtpApi(){
 
         callPostAPI(apiUrl, requestJson)
             .then(function (resp) {
-                if (resp.statusCode == 200 && resp.responseJson.ESBOTP.ResponseStatus == 'OTP Validated Successfully') {               
+                if (resp.statusCode == 200 && resp.responseJson.ESBOTP.ResponseStatus == 'OTP Validated Successfully') {
                     resolve(resp); /* Resolve the promise here */
                 } else {
                     apiError.textContent = resp.responseJson.ESBOTP.ResponseStatus;
                     apiError.style.display = 'block';
                     if (document.querySelector('.iflloader-section') !== null) {
                         document.querySelector('.iflloader-section').style.display = "none";
-                      }
+                    }
                     reject(resp.responseJson.ESBOTP.ResponseStatus); /* Reject the promise here */
                 }
             })
@@ -197,7 +198,7 @@ export function callValidateOtpApi(){
                 console.error(err);
                 reject(err); /*  Reject the promise in case of an error */
             });
-    }); 
+    });
 }
 
 /* Call Lead Creation API */
@@ -240,11 +241,14 @@ function callLeadCreationApi(lead_access_token) {
         var websitetokenEle = document.querySelector('.surrender-form-wrapper');
         if (resp.statusCode == 200 && resp.responseJson.IsSuccess == true) {
             if (websitetokenEle.dataset.hasOwnProperty('iswebsitetoken') && websitetokenEle.dataset.iswebsitetoken == "true") {
-                websitetoken();
+                // websitetoken();
+                let policycode = JSON.parse(localStorage.getItem("customerPolicyData"));
+                let policyNumber = policycode?.getPolicySummaryResponse[0]?.policyNumber
+                tokenPolicyDetails(policyNumber)
             } else {
                 if (document.querySelector('.iflloader-section') !== null) {
                     document.querySelector('.iflloader-section').style.display = "none";
-                  }
+                }
                 let policycode = JSON.parse(localStorage.getItem("customerPolicyData"));
                 if (policycode.getPolicySummaryResponse[0].productCode == 'T21') {
                     const pdfUrl = document.querySelector('#download-surrender-pdf');
@@ -268,15 +272,15 @@ function callLeadCreationApi(lead_access_token) {
                     }
                 }
                 openThankyouPopup();
-                if(apiError.style.display == 'block'){
+                if (apiError.style.display == 'block') {
                     apiError.style.display = 'none';
                 }
             }
-        }else{
-            if(resp.responseJson.error){
+        } else {
+            if (resp.responseJson.error) {
                 apiError.textContent = resp.responseJson.error;
                 apiError.style.display = 'block';
-            }else{
+            } else {
                 apiError.style.display = 'block';
             }
         }
@@ -303,20 +307,23 @@ export function websitetoken() {
     xhr.send(data);
 }
 
-export function downloadsurrender_pdf(access_token) { 
+export function downloadsurrender_pdf(access_token) {
 
     var requestobj = {};
     let policycode = JSON.parse(localStorage.getItem("customerPolicyData"));
     let apiUrl;
+
+    policyDetailsData = JSON.parse(localStorage.getItem("policyDetailsData"));
+
     if (policycode.getPolicySummaryResponse[0].productCode == 'T21') {
         requestobj = {
             "date": "",
             "surrenderApplicationNo": "",
             "policyNo": policycode.getPolicySummaryResponse[0].policyNumber,
             "nationality": "",
-            "policyHolderName": policycode.clientDetailsResponse[0].firstName+" "+policycode.clientDetailsResponse[0].lastName,
-            "address":policycode.clientDetailsResponse[0].addressLine1+" "+policycode.clientDetailsResponse[0].addressLine2+" "+policycode.clientDetailsResponse[0].addressLine3+" "+policycode.clientDetailsResponse[0].state+" "+policycode.clientDetailsResponse[0].city,
-            "mobileNo":policycode.clientDetailsResponse[0].mobileNumber,
+            "policyHolderName": policycode.clientDetailsResponse[0].firstName + " " + policycode.clientDetailsResponse[0].lastName,
+            "address": policycode.clientDetailsResponse[0].addressLine1 + " " + policycode.clientDetailsResponse[0].addressLine2 + " " + policycode.clientDetailsResponse[0].addressLine3 + " " + policycode.clientDetailsResponse[0].state + " " + policycode.clientDetailsResponse[0].city,
+            "mobileNo": policycode.clientDetailsResponse[0].mobileNumber,
             "residenceNo/officeNo": "",
             "emailId": policycode.clientDetailsResponse[0].emailID,
             "benefitPayoutOption": "",
@@ -326,45 +333,46 @@ export function downloadsurrender_pdf(access_token) {
             "relationShip": "",
             "dob": "",
             "nomineeAddress": "",
-            "accountHolderName": "",
-            "ifscCode": "",
-            "accountNo": "",
-            "micrCode": "",
-            "bankName": "",
-            "branchName": "",
+            "accountHolderName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.accountHolderName,
+            "ifscCode": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.ifscCode,
+            "accountNo": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.accountNumber,
+            "micrCode": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.micrCode,
+            "bankName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.bankName,
+            "branchName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.bankBranchName,
             "place": "",
             "vernacularLanguageName": "",
             "nameOfDeclarant": "",
             "signature": "",
             "relationWithPolicyHolder": "",
             "addressOfDeclarant": "",
-            "contactNo":""
+            "contactNo": ""
         }
         apiUrl = apiConfig.grp_pdf;
-    } else { 
+    } else {
         requestobj = {
-            "date":"",
-            "surrenderApplicationNo":"",
-            "policyNo":policycode.getPolicySummaryResponse[0].policyNumber,
-            "nationality":"",
-            "policyHolderName": policycode.clientDetailsResponse[0].firstName+" "+policycode.clientDetailsResponse[0].lastName,
-            "address":policycode.clientDetailsResponse[0].addressLine1+" "+policycode.clientDetailsResponse[0].addressLine2+" "+policycode.clientDetailsResponse[0].addressLine3+" "+policycode.clientDetailsResponse[0].state+" "+policycode.clientDetailsResponse[0].city,
-            "mobileNo":policycode.clientDetailsResponse[0].mobileNumber,
-            "residentNo":"",
-            "officeNo":"",
-            "customizedOption":"",
-            "accountHolderName": policycode.clientDetailsResponse[0].firstName+" "+policycode.clientDetailsResponse[0].lastName,
-            "ifscCode":"",
-            "accountNo":"",
-            "micrCode":"",
-            "bankName":"",
-            "branchName":"",
-            "vernacularLanguageName":"",
-            "nameOfDeclarant":"",
-            "signature":"",
-            "relationWithPolicyHolder":"",
-            "addressOfDeclarant":"",
-            "contactNo":""
+            "date": "",
+            "surrenderApplicationNo": "",
+            "policyNo": policycode.getPolicySummaryResponse[0].policyNumber,
+            "nationality": "",
+            "policyHolderName": policycode.clientDetailsResponse[0].firstName + " " + policycode.clientDetailsResponse[0].lastName,
+            "address": policycode.clientDetailsResponse[0].addressLine1 + " " + policycode.clientDetailsResponse[0].addressLine2 + " " + policycode.clientDetailsResponse[0].addressLine3 + " " + policycode.clientDetailsResponse[0].state + " " + policycode.clientDetailsResponse[0].city,
+            "mobileNo": policycode.clientDetailsResponse[0].mobileNumber,
+            "residentNo": "",
+            "officeNo": "",
+            "customizedOption": "",
+            // "accountHolderName": policycode.clientDetailsResponse[0].firstName + " " + policycode.clientDetailsResponse[0].lastName,
+            "accountHolderName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.accountHolderName,
+            "ifscCode": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.ifscCode,
+            "accountNo": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.accountNumber,
+            "micrCode": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.micrCode,
+            "bankName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.bankName,
+            "branchName": policyDetailsData?.getPolicyDetailsResponse?.policyDetails[0]?.bankBranchName,
+            "vernacularLanguageName": "",
+            "nameOfDeclarant": "",
+            "signature": "",
+            "relationWithPolicyHolder": "",
+            "addressOfDeclarant": "",
+            "contactNo": ""
         }
         apiUrl = apiConfig.nongrp_pdf;
     }
@@ -374,19 +382,83 @@ export function downloadsurrender_pdf(access_token) {
             "Authorization": "Bearer " + access_token
         }
     }
-   
+
     callPostAPI(apiUrl, requestJson).then(function (resp) {
-        var response = JSON.parse(aes.decrypt(secretKey,resp.responseJson.response));
+        var response = JSON.parse(aes.decrypt(secretKey, resp.responseJson.response));
         if (resp.responseJson.header.statusCode == 200) {
-           
+
             toDownloadPdf(response);
             if (document.querySelector('.iflloader-section') !== null) {
                 document.querySelector('.iflloader-section').style.display = "none";
-              }
+            }
             openThankyouPopup();
         } else {
             document.querySelector(".surrender-form-wrapper .surrender-form-api-error").innerHTML = response.errorMessage;
         }
 
+    })
+}
+
+export function tokenPolicyDetails(policyNumber) {
+
+    let apiUrl = apiConfig.tokenbasedapi;
+    // var data = "grant_type=client_credentials";
+    var data = new FormData();
+    data.append("siteidentifier", "tokenizationGetPolicyDetails");
+    var xhr = new XMLHttpRequest();
+
+    xhr.addEventListener("readystatechange", function () {
+        if (this.readyState === 4) {
+            var token = JSON.parse(this.responseText).access_token;
+            policyDetailsApi(token, policyNumber).then(function (resp) {
+                console.log(resp);
+                policyDetailsData = resp;
+                localStorage.setItem('policyDetailsData',JSON.stringify(policyDetailsData))
+                console.log(policyDetailsData);
+                websitetoken();
+            })
+        }
+    });
+
+    xhr.open("POST", apiUrl);
+    xhr.send(data);
+}
+
+export function policyDetailsApi(access_token, policyNumber) {
+    return new Promise(function (resolve, reject) {
+        var requestData = {
+            "applicationNumber": "",
+            "policyNumber": policyNumber,
+            "clientDetails": "yes"
+        };
+
+        if (document.querySelector('.iflloader-section') != "") {
+            document.querySelector('.iflloader-section').style.display = "block";
+
+        }
+
+        var requestJson = {
+            "requestJson": {
+                "data": dataAes.encrypt(JSON.stringify(requestData))
+            },
+            "headerJson": {
+                "Authorization": "Bearer " + access_token,
+            }
+        }
+
+        let apiUrl = apiConfig.getPolicyDetailsNDP;
+
+        callPostAPI(apiUrl, requestJson).then(function (resp) {
+            if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
+                var response = resp.responseJson;
+                var response = dataAes.decrypt(resp.responseJson.data);
+                response = JSON.parse(response);
+                resolve(response);
+            } else {
+                reject(resp.responseJson.errorMessage);
+            }
+        }).catch(function (err) {
+            console.error(err);
+        });
     })
 }

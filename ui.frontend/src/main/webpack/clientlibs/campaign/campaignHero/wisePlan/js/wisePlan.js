@@ -292,6 +292,9 @@ function crossIconFunctionalityEvents() {
             inputField.removeClass('error-active');
             inputWrapper.find('.error-txt').text('');
             $(this).hide();
+            if (inputField[1].id == "mobnumber") {
+                inputField[1].parentElement.classList.remove('error-active');
+            }
         }
     });
 
