@@ -167,11 +167,11 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
 
                 // Store the visibility classes and document name in the array
                 documents.push({
-                    index: index,
-                    cfrHide: cfrHide,
-                    docName: docName,
-                    questionnaires: questionnaires,
-                    medical: medical
+                    index: index || '',
+                    cfrHide: cfrHide || '',
+                    docName: docName || '',
+                    questionnaires: questionnaires || '',
+                    medical: medical || ''
                 });
 
                 documentListHtml +=
@@ -205,7 +205,6 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                 html += '        <p class="stepper-text">We have received your application</p>';
                 html += '    </div>';
                 html += '</div>';
-
             } else if (key == "AppStatusDetail") {
                 if (policyStatus.toLowerCase().includes("wip") || policyStatus.toLowerCase().includes("application not inwarded")) {
                     html += '<div class="stepper-data">';
@@ -253,7 +252,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '        <p class="stepper-text">Your Application is under review</p>';
                     html += '    </div>';
                     html += '</div>';
-
+                    countForDoc++;
                 } else if (["declined", "postponed", "withdrawn", "not taken up", "rejected"].includes(policyStatus.toLowerCase())) {
                     html += '<div class="stepper-data">';
                     html += '    <div class="left-stepper-section">';
@@ -264,11 +263,6 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '    <div class="right-track-data under_review">';
                     html += '        <p class="datetime-label">Under Review</p>';
                     html += '        <p class="stepper-text">Your Application has been reviewed</p>';
-                    html += '        <div class="upload-documents-section ' + documents[countForDoc].questionnaires + ' ' + documents[countForDoc].cfrHide + '" data-policyno="' + data.AppNo + '">';
-                    html += '            <p class="documents-label">Upload the following documents:</p>';
-                    html += documentListHtml; // Ensure documentListHtml is defined correctly
-                    html += '        </div>';
-                    html += '        <button class="upload-btn ' + documents[countForDoc].questionnaires + ' ' + documents[countForDoc].cfrHide + '">Upload</button>';
                     html += '    </div>';
                     html += '</div>';
 
@@ -304,7 +298,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '</div>';
                 }
             }
-            countForDoc++;
+           
             index++; // Increment index for each valid key
         }
 
@@ -429,20 +423,27 @@ async function simplifyFn(applicationNumber) {
 
     const accessTokenSimplify = await simplifyToken();
     const responseSimplify = await simplifyCFR(accessTokenSimplify, applicationNumber);
+    console.log(responseSimplify);
+
     let responseCFRData = [];
 
     if (responseSimplify.hasOwnProperty('data')) {
         for (let i = 0; i < responseSimplify?.data.length; i++) {
             let cfrCode = responseSimplify?.data[i].cfrCode
-            // console.log(i);
+            let cfrStatus = responseSimplify?.data[i].cfrStatus
+            // console.log('cfrStatus', cfrStatus);
+            let accessTokenCFR;
+            let responseCFR;
+            if (cfrStatus == "L" || cfrStatus == "M" || cfrStatus == "O" || cfrStatus == "P") {
+                accessTokenCFR = await cfrCodeToken();
+                responseCFR = await cfrCodeDetails(accessTokenCFR, cfrCode);
 
-            const accessTokenCFR = await cfrCodeToken();
-            const responseCFR = await cfrCodeDetails(accessTokenCFR, cfrCode);
-
-            // Push each result into the array
-            if (responseCFR.data.length > 0) {
-                responseCFRData.push(responseCFR.data[0]);
+                // Push each result into the array
+                if (responseCFR.data.length > 0) {
+                    responseCFRData.push(responseCFR.data[0]);
+                }
             }
+
         }
         return responseCFRData;
     } else if (responseSimplify.hasOwnProperty('message')) {
