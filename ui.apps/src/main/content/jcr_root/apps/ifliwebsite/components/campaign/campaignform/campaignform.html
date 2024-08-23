@@ -28,13 +28,11 @@
                                             </sly>
                                         </div>
                                     </div>
-                                    <!-- <div class="country-code-input-error"> -->
-                                        <input type="text" class="campaign-conutrycode mobnumber" data-validation="mobileNo" id="mobnumber" placeholder="Enter here" maxlength="10">
+                                        <input type="text" class="campaign-conutrycode mobnumber campaign-form-input" data-validation="mobileNo" id="mobnumber" placeholder="Enter here" maxlength="10">
                                         <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
                                                 alt="right-icon-placeholder" class="right-icon-place">
-                                        <span class="error-txt position"></span>
-                                    <!-- </div> -->
                                 </div>
+                                <span class="error-txt"></span>
                             </div>
                             <sly data-sly-list="${inputItem.children}">
                                 <sly data-sly-test="${item.name=='inputMultifieldInner'}">

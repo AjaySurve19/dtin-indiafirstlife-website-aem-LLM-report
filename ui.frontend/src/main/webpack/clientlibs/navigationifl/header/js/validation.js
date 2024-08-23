@@ -353,15 +353,29 @@ function mobileNumberValidation(event) {
 
     if (numericValue !== "") {
         if (numericValue.length != 10 || !pattern.test(numericValue)) {
-            $(currentElement).find(".error-txt").addClass("d-block");
-            $(currentElement).find(".error-txt").text("Please enter a valid 10-digit mobile number");
-            fvc.classList.remove("valid");
-            fvc.querySelector("input").classList.add("error-active");
+            if (event.target.id == "mobnumber") {
+                $(currentElement).parent().find(".error-txt").addClass("d-block");
+                $(currentElement).parent().find(".error-txt").text("Please enter a valid 10-digit mobile number");
+                fvc.classList.remove("valid");
+                fvc.classList.add("error-active");
+            } else {
+                $(currentElement).find(".error-txt").addClass("d-block");
+                $(currentElement).find(".error-txt").text("Please enter a valid 10-digit mobile number");
+                fvc.classList.remove("valid");
+                fvc.querySelector("input").classList.add("error-active");
+            }
         } else {
-            $(currentElement).find(".error-txt").text("");
-            $(currentElement).find(".error-txt").removeClass("d-block");
-            fvc.querySelector("input").classList.remove("error-active");
-            fvc.classList.add("valid");
+            if (event.target.id == "mobnumber") {
+                $(currentElement).parent().find(".error-txt").text("");
+                $(currentElement).parent().find(".error-txt").removeClass("d-block");
+                fvc.classList.remove("error-active");
+                fvc.classList.add("valid");
+            } else {
+                $(currentElement).find(".error-txt").text("");
+                $(currentElement).find(".error-txt").removeClass("d-block");
+                fvc.querySelector("input").classList.remove("error-active");
+                fvc.classList.add("valid");
+            }
         }
     }
     if (numericValue == "" && currentValue == "") {
@@ -617,22 +631,45 @@ function onlynumericValidation(event) {
     event.currentTarget.value = numericValue;
     if (currentValue !== "" && currentValue != undefined) {
         if (currentValue.length < 3) {
-            $(currentElement).find(".error-txt").addClass("d-block");
-            $(currentElement).find(".error-txt").removeClass("d-none");
-            $(currentElement).find(".error-txt").text("Please enter valid mobile number");
-            fvc.querySelector("input").classList.add("error-active");
-            fvc.classList.remove("valid");
+            if (event.target.id == "mobnumber") {
+                $(currentElement).parent().find(".error-txt").addClass("d-block");
+                $(currentElement).parent().find(".error-txt").removeClass("d-none");
+                $(currentElement).parent().find(".error-txt").text("Please enter valid mobile number");
+                fvc.classList.add("error-active");
+                fvc.classList.remove("valid");
+            } else {
+                $(currentElement).find(".error-txt").addClass("d-block");
+                $(currentElement).find(".error-txt").removeClass("d-none");
+                $(currentElement).find(".error-txt").text("Please enter valid mobile number");
+                fvc.querySelector("input").classList.add("error-active");
+                fvc.classList.remove("valid");
+
+            }
         } else {
-            $(currentElement).find(".error-txt").text("");
-            $(currentElement).find(".error-txt").removeClass("d-block");
-            fvc.querySelector("input").classList.remove("error-active");
-            fvc.classList.add("valid");
+            if (event.target.id == "mobnumber") {
+                $(currentElement).parent().find(".error-txt").text("");
+                $(currentElement).parent().find(".error-txt").removeClass("d-block");
+                fvc.classList.remove("error-active");
+                fvc.classList.add("valid");
+            } else {
+                $(currentElement).find(".error-txt").text("");
+                $(currentElement).find(".error-txt").removeClass("d-block");
+                fvc.querySelector("input").classList.remove("error-active");
+                fvc.classList.add("valid");
+            }
         }
     } else {
-        $(currentElement).find(".error-txt").addClass("d-block");
-        $(currentElement).find(".error-txt").text("Mobile number cannot be blank");
-        fvc.querySelector("input").classList.add("error-active");
-        fvc.classList.remove("valid");
+        if (event.target.id == "mobnumber") {
+            $(currentElement).parent().find(".error-txt").addClass("d-block");
+            $(currentElement).parent().find(".error-txt").text("Mobile number cannot be blank");
+            fvc.classList.add("error-active");
+            fvc.classList.remove("valid");
+        } else {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").text("Mobile number cannot be blank");
+            fvc.querySelector("input").classList.add("error-active");
+            fvc.classList.remove("valid");
+        }
     }
 }
 

@@ -180,7 +180,7 @@ if (dropdownOptions.length > 0) {
   dropdownOptions.forEach(function (element) {
     var selectedText = element;
     element.addEventListener('click', function (event) {
-      var selectedDropdown = event.target.closest('li').innerHTML;
+      var selectedDropdown = event.target.closest('li').innerHTML.trim();
       selectedText.previousElementSibling.innerHTML  = selectedDropdown;
       try {
         if (event.currentTarget.classList.contains("dropdown-content")) {
@@ -203,8 +203,8 @@ if (dropdownOptions.length > 0) {
         event.target.parentNode.parentNode.classList.add("dsp-none");
       } else {
 
-        event.target.parentNode.classList.remove("dsp-block");
-        event.target.parentNode.classList.add("dsp-none");
+        event.currentTarget.classList.remove("dsp-block");
+        event.currentTarget.classList.add("dsp-none");
       }
       event.target.closest(".dropdown_container").classList.remove("rotate_img");
     });
