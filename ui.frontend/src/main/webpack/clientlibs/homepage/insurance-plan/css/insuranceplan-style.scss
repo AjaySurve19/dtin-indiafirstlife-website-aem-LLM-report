@@ -213,7 +213,8 @@
                 }
             }
     
-            .cmp-contentfragment__element--productName {
+            .cmp-contentfragment__element--productName,
+            .cmp-contentfragment__element--productNameWithRte {
                 grid-area: b;
                 margin-bottom: 16px;
                 
@@ -245,7 +246,7 @@
                 }
             }
     
-            .cmp-contentfragment__element--dropdownField {
+            .cmp-contentfragment__element--dropdownField,.cmp-contentfragment__element--dropdownFieldRte {
                 grid-area: c;
                 display: flex;
                 justify-content: flex-start;
@@ -283,7 +284,7 @@
                 }
             }
     
-            .cmp-contentfragment__element--productDescription {
+            .cmp-contentfragment__element--productDescription, .cmp-contentfragment__element--productDescriptionRte {
                 grid-area: d;
                 // width: 70%;
                 width: 75%;
@@ -324,7 +325,8 @@
                 }
             }
     
-            .cmp-contentfragment__element--productBenefits {
+            .cmp-contentfragment__element--productBenefits,
+            .cmp-contentfragment__element--productBenefitsRte {
                 grid-area: e;
                 width: 300px;
                 padding-left: 10px;
@@ -374,7 +376,8 @@
     
             }
     
-            .cmp-contentfragment__element--porductDetailPageUrl {
+            .cmp-contentfragment__element--porductDetailPageUrl, 
+            .cmp-contentfragment__element--porductDetailPageUrlRte {
                 grid-area: f;
                 display: flex;
                 align-items: flex-end;
@@ -436,7 +439,8 @@
     
             }
     
-            .cmp-contentfragment__element--productBuyNowUrlAndCtaText {
+            .cmp-contentfragment__element--productBuyNowUrlAndCtaText, 
+            .cmp-contentfragment__element--productBuyNowUrlAndCtaTextRte {
                 grid-area: g;
                 display: flex;
                 align-items: flex-start;
