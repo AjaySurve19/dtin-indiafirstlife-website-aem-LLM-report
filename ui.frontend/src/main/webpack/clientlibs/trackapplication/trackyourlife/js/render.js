@@ -148,7 +148,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
 
     let documentListHtml = '<ul class="document-list">';
 
-    if (Array.isArray(cfrDetailsData)) {
+    if (Array.isArray(cfrDetailsData) && cfrDetailsData.length > 0) {
         // Iterate over each item in the array
         cfrDetailsData.forEach((item, index) => {
             if (item !== "" && item !== undefined && item !== null) {
@@ -167,21 +167,39 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
 
                 // Store the visibility classes and document name in the array
                 documents.push({
-                    index: index || '',
-                    cfrHide: cfrHide || '',
-                    docName: docName || '',
-                    questionnaires: questionnaires || '',
-                    medical: medical || ''
+                    index: index || 'dsp-none',
+                    cfrHide: cfrHide || 'dsp-none',
+                    docName: docName || 'dsp-none',
+                    questionnaires: questionnaires || 'dsp-none',
+                    medical: medical || 'dsp-none'
                 });
 
                 documentListHtml +=
                     `<li class="document-name">${docName}</li>`;
+            } else {
+                // Store the visibility classes and document name in the array
+                documents.push({
+                    index: 'dsp-none',
+                    cfrHide: 'dsp-none',
+                    docName: 'dsp-none',
+                    questionnaires: 'dsp-none',
+                    medical: 'dsp-none'
+                });
             }
         });
 
         documentListHtml += '</ul>';
 
     } else {
+        // Store the visibility classes and document name in the array
+        documents.push({
+            index: 'dsp-none',
+            cfrHide: 'dsp-none',
+            docName: 'dsp-none',
+            questionnaires: 'dsp-none',
+            medical: 'dsp-none'
+        });
+
         console.error('cfrDetailsData is not an array');
     }
 
@@ -224,7 +242,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '    </div>';
                     html += '</div>';
 
-                    html += '<div class="stepper-data">';
+                    html += '<div class="stepper-data ' + documents[countForDoc].medical + ' ' + documents[countForDoc].cfrHide + '">';
                     html += '    <div class="left-stepper-section">';
                     html += '        <div class="status-change-wrapper">';
                     html += '            <img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/review.png" alt="">';
@@ -241,7 +259,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '    </div>';
                     html += '</div>';
 
-                    html += '<div class="stepper-data">';
+                    html += '<div class="stepper-data ' + documents[countForDoc].medical + ' ' + documents[countForDoc].cfrHide + '">';
                     html += '    <div class="left-stepper-section">';
                     html += '        <div class="status-change-wrapper">';
                     html += '            <img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/review.png" alt="">';
@@ -298,7 +316,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '</div>';
                 }
             }
-           
+
             index++; // Increment index for each valid key
         }
 

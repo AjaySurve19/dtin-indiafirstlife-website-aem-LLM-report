@@ -572,6 +572,10 @@
             display: flex;
             gap: 12px;
 
+            &.dsp-none {
+              display: none !important;
+            }
+
             &:last-child {
               .left-stepper-section {
                 &::before {
@@ -929,6 +933,10 @@
         .stepper-data {
           display: flex;
           gap: 12px;
+
+          &.dsp-none {
+            display: none !important;
+          }
 
           &:last-child {
             .left-stepper-section {
