@@ -1,4 +1,4 @@
-import { giftcitycampaignsubmitNow } from "../../../../analytics/js/data-layer";
+import { giftcitysubmitNow } from "../../../../analytics/js/data-layer";
 import { replaceDomain } from "../../../../common/common-style/js/replace-domain";
 
 export function callTokenizationApiIFLI(autherizedMesg) {
@@ -133,7 +133,8 @@ function getLeadCreationApi(access_token, autherizedMesg) {
             sessionStorage.setItem("city_username", fullName);
             var leadid = resp.responseJson.Message.split(" ");
             var leadSource = requestData.source;
-            giftcitycampaignsubmitNow(leadid[leadid.length - 1], leadSource, requestData.mobileNumber, requestData.emailid, requestData.DOB, incomevalue, educationvalue, Occupationvalue, requestData.gender, 'gift city campaign lead form', '')
+            let componentName = "gift city";
+            giftcitysubmitNow(leadid,mobilevalue,emailid,datevalue,educationvalue,Occupationvalue,genderValue,componentName,'');
             $('.campaign-form')[0].reset();
             $('.campaign-form').find('.error-txt').text('')
             $('.campaign-form').find('.error-txt').removeClass('d-block');
