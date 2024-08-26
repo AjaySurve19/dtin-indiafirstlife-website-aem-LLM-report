@@ -6,7 +6,9 @@
 .features-term-insu-container {
     // padding-top: 48px;
     // padding-bottom: 24px;
-
+    .features-title-fullwidth.features-term-insu-teaser .cmp-teaser__content .cmp-teaser__pretitle{
+        max-width: unset;
+    }
     .features-term-insu-teaser {
         .cmp-teaser__content {
             display: flex;
