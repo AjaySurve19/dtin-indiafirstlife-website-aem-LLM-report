@@ -1,3 +1,5 @@
+import { ctaInteraction } from '../../../../analytics/js/data-layer';
+
 document.addEventListener('DOMContentLoaded', function () {
 
     dobCalenderInitialization();
@@ -36,6 +38,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 $(this).addClass('center-grid');
             }
         });
+        let componentName = "gift city";
+        let ctaText = $(this).find('.cmp-teaser__title').text().trim() ? $(this).find('.cmp-teaser__title').text().trim() : ""
+        ctaInteraction(ctaText,'',componentName,'','');
     });
 
 

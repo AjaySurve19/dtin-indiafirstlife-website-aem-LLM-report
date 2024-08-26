@@ -1712,3 +1712,23 @@ export function paypremiumproceedClick(policyNo,dob,componentName,mobileNo,email
         }
     })
 }
+
+//when user click on submit now cta on gift city campaign page
+export function giftcitysubmitNow(leadId,mobileNo,emailId,dob,education,occupation,gender,componentName,productId){
+	window.adobeDataLayer.push({
+    	"event":"giftcitysubmitNow",
+    	"data":{
+        	"leadId":leadId,
+        	"mobileNo":mobileNo,
+        	"emailId":emailId,
+        	"dob":dob,
+        	"education":education,
+        	"occupation":occupation,
+        	"gender":gender,
+        	"componentName":componentName
+    	},
+    	"product":{
+        	"productId":productId
+    	}
+	})
+}

@@ -1,3 +1,5 @@
+import { headerctaClick } from "../../../analytics/js/data-layer";
+
 document.addEventListener('DOMContentLoaded', function () {
     $('.campaign-header-button').on('click', function (event) {
         event.preventDefault();
@@ -14,5 +16,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 $(this).addClass('center-grid');
             }
         });
+        let ctaText = "help center";
+        let componentName = "header";
+        headerctaClick(ctaText, componentName, "");
     });
 })
