@@ -133,7 +133,8 @@ function getLeadCreationApi(access_token, autherizedMesg) {
             sessionStorage.setItem("city_username", fullName);
             var leadid = resp.responseJson.Message.split(" ");
             var leadSource = requestData.source;
-            giftcitysubmitNow(leadId,mobileNo,emailId,dob,education,occupation,gender,componentName,productId)
+            let componentName = "gift city";
+            giftcitysubmitNow(leadid,mobilevalue,emailid,datevalue,educationvalue,Occupationvalue,genderValue,componentName,'');
             $('.campaign-form')[0].reset();
             $('.campaign-form').find('.error-txt').text('')
             $('.campaign-form').find('.error-txt').removeClass('d-block');
