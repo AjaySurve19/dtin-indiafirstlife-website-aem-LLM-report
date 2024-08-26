@@ -146,9 +146,11 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
     let index = 0;
     let documents = [];
 
+    let hideStepper = cfrDetailsData.length == 0 ? "dsp-none" : "";
+
     let documentListHtml = '<ul class="document-list">';
 
-    if (Array.isArray(cfrDetailsData)) {
+    if (Array.isArray(cfrDetailsData) && cfrDetailsData.length > 0) {
         // Iterate over each item in the array
         cfrDetailsData.forEach((item, index) => {
             if (item !== "" && item !== undefined && item !== null) {
@@ -176,12 +178,30 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
 
                 documentListHtml +=
                     `<li class="document-name">${docName}</li>`;
+            } else {
+                // Store the visibility classes and document name in the array
+                documents.push({
+                    index: 0,
+                    cfrHide: 'dsp-none',
+                    docName: 'dsp-none',
+                    questionnaires: 'dsp-none',
+                    medical: 'dsp-none'
+                });
             }
         });
 
         documentListHtml += '</ul>';
 
     } else {
+        // Store the visibility classes and document name in the array
+        documents.push({
+            index: 0,
+            cfrHide: 'dsp-none',
+            docName: 'dsp-none',
+            questionnaires: 'dsp-none',
+            medical: 'dsp-none'
+        });
+
         console.error('cfrDetailsData is not an array');
     }
 
@@ -224,7 +244,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '    </div>';
                     html += '</div>';
 
-                    html += '<div class="stepper-data">';
+                    html += '<div class="stepper-data medical_raised ' + hideStepper + '">';
                     html += '    <div class="left-stepper-section">';
                     html += '        <div class="status-change-wrapper">';
                     html += '            <img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/review.png" alt="">';
@@ -241,7 +261,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '    </div>';
                     html += '</div>';
 
-                    html += '<div class="stepper-data">';
+                    html += '<div class="stepper-data medical_under_review ' + hideStepper + '">';
                     html += '    <div class="left-stepper-section">';
                     html += '        <div class="status-change-wrapper">';
                     html += '            <img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/review.png" alt="">';
@@ -298,7 +318,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '</div>';
                 }
             }
-           
+
             index++; // Increment index for each valid key
         }
 
