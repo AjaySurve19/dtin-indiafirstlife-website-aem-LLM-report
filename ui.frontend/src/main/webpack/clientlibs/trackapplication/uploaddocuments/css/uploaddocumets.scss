@@ -49,6 +49,10 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 32px;
+
+      .desk-close-btn {
+        cursor: pointer;
+      }
     }
 
     .document-header {

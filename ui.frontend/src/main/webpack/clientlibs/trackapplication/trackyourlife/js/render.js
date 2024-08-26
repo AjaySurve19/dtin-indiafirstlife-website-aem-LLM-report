@@ -146,6 +146,8 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
     let index = 0;
     let documents = [];
 
+    let hideStepper = cfrDetailsData.length == 0 ? "dsp-none" : "";
+
     let documentListHtml = '<ul class="document-list">';
 
     if (Array.isArray(cfrDetailsData) && cfrDetailsData.length > 0) {
@@ -167,11 +169,11 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
 
                 // Store the visibility classes and document name in the array
                 documents.push({
-                    index: index || 'dsp-none',
-                    cfrHide: cfrHide || 'dsp-none',
-                    docName: docName || 'dsp-none',
-                    questionnaires: questionnaires || 'dsp-none',
-                    medical: medical || 'dsp-none'
+                    index: index || '',
+                    cfrHide: cfrHide || '',
+                    docName: docName || '',
+                    questionnaires: questionnaires || '',
+                    medical: medical || ''
                 });
 
                 documentListHtml +=
@@ -179,7 +181,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
             } else {
                 // Store the visibility classes and document name in the array
                 documents.push({
-                    index: 'dsp-none',
+                    index: 0,
                     cfrHide: 'dsp-none',
                     docName: 'dsp-none',
                     questionnaires: 'dsp-none',
@@ -193,7 +195,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
     } else {
         // Store the visibility classes and document name in the array
         documents.push({
-            index: 'dsp-none',
+            index: 0,
             cfrHide: 'dsp-none',
             docName: 'dsp-none',
             questionnaires: 'dsp-none',
@@ -242,7 +244,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '    </div>';
                     html += '</div>';
 
-                    html += '<div class="stepper-data ' + documents[countForDoc].medical + ' ' + documents[countForDoc].cfrHide + '">';
+                    html += '<div class="stepper-data medical_raised ' + hideStepper + '">';
                     html += '    <div class="left-stepper-section">';
                     html += '        <div class="status-change-wrapper">';
                     html += '            <img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/review.png" alt="">';
@@ -259,7 +261,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     html += '    </div>';
                     html += '</div>';
 
-                    html += '<div class="stepper-data ' + documents[countForDoc].medical + ' ' + documents[countForDoc].cfrHide + '">';
+                    html += '<div class="stepper-data medical_under_review ' + hideStepper + '">';
                     html += '    <div class="left-stepper-section">';
                     html += '        <div class="status-change-wrapper">';
                     html += '            <img class="stepper-icon" src="/content/dam/ifliwebsite/trackapplication/review.png" alt="">';
