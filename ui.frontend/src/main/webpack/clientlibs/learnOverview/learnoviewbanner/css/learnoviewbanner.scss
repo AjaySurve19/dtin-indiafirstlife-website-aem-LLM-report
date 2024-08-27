@@ -68,12 +68,11 @@
                 font-size: rem(14px);
                 font-weight: map-get($font-weights, regular);
                 line-height: 16.24px;
-                margin: 24px 0 16px 0;
+                margin: 0px 0 16px 0;
                 color: $Aubergine;
 
                 @include mobile {
                   margin-bottom: 12px;
-
                   margin-top: 0px;
                 }
               }
