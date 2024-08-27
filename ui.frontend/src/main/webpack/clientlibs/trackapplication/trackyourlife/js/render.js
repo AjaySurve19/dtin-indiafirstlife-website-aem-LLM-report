@@ -160,7 +160,8 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                 const containsAny = substrings.some(substring => actionables.includes(substring));
                 const cfrHide = containsAny ? 'dsp-none' : ''; // Dynamically set class
 
-                const docName = item.OMNIDOCTYPE || 'No Document Name'; // Handle missing docName
+                const omniDocName = item.OMNIDOCTYPE || 'No Document Name'; // Handle missing docName
+                const docName = item.documentsRequired || 'No Document Name'; // Handle missing docName
 
                 const isQuestionnaireOrNonMedical = ['questionnaires', 'non-medical'].includes(item.MEDICALORNONMEDICAL.toLowerCase());
                 const questionnaires = isQuestionnaireOrNonMedical ? '' : 'dsp-none'; // Dynamically set class
@@ -172,18 +173,20 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                     index: index || '',
                     cfrHide: cfrHide || '',
                     docName: docName || '',
+                    omniDocName: omniDocName || '',
                     questionnaires: questionnaires || '',
                     medical: medical || ''
                 });
 
                 documentListHtml +=
-                    `<li class="document-name">${docName}</li>`;
+                    `<li class="document-name" data-omniDoc="${omniDocName}">${docName}</li>`;
             } else {
                 // Store the visibility classes and document name in the array
                 documents.push({
                     index: 0,
                     cfrHide: 'dsp-none',
                     docName: 'dsp-none',
+                    omniDocName: '',
                     questionnaires: 'dsp-none',
                     medical: 'dsp-none'
                 });
@@ -198,6 +201,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
             index: 0,
             cfrHide: 'dsp-none',
             docName: 'dsp-none',
+            omniDocName: '',
             questionnaires: 'dsp-none',
             medical: 'dsp-none'
         });
@@ -451,6 +455,7 @@ async function simplifyFn(applicationNumber) {
         for (let i = 0; i < responseSimplify?.data.length; i++) {
             let cfrCode = responseSimplify?.data[i].cfrCode
             let cfrStatus = responseSimplify?.data[i].cfrStatus
+            let documentsRequired = responseSimplify?.data[i].documentsRequired
             // console.log('cfrStatus', cfrStatus);
             let accessTokenCFR;
             let responseCFR;
@@ -460,7 +465,12 @@ async function simplifyFn(applicationNumber) {
 
                 // Push each result into the array
                 if (responseCFR.data.length > 0) {
-                    responseCFRData.push(responseCFR.data[0]);
+                    // Create an object including both responseCFR data and documentsRequired
+                    const result = {
+                        ...responseCFR.data[0],
+                        documentsRequired
+                    };
+                    responseCFRData.push(result);
                 }
             }
 
