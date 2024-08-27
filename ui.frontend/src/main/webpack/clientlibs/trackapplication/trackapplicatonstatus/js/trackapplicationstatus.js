@@ -15,9 +15,15 @@ document.addEventListener('DOMContentLoaded', function () {
             })
             .get(); // Convert jQuery object to an array
 
+        let omniDocValues = $(this).prev().find('.document-list li.document-name')
+            .map(function () {
+                return $(this).data('omnidoc'); // Get the value of data-omniDoc attribute
+            })
+            .get(); // Convert the jQuery object to a plain array
+
         let policyNo = $(this).parent().find('.upload-documents-section').attr('data-policyno');
         // console.log(docName); // Output the array of names
-        renderDocumentGroups(documentList, policyNo);
+        renderDocumentGroups(documentList, omniDocValues, policyNo);
         fileupload();
         inputFileValidation();
 
@@ -105,11 +111,11 @@ document.addEventListener('DOMContentLoaded', function () {
     })
 });
 
-function renderUploadDoc(docName, policyNo) {
+function renderUploadDoc(docName, omniDocValues, policyNo) {
     const htmlString = `
 <div class="input_wrapper">
     <div class="label-wrap">
-        <label for="${docName}" class="input_label">${docName}</label>
+        <label for="${omniDocValues}" class="input_label">${docName}</label>
     </div>
     <div class="input-field__wrapper jsFileInput">
         <p class="input-field upload-file active-state">
@@ -126,7 +132,7 @@ function renderUploadDoc(docName, policyNo) {
             <span>Select File</span>
             <img class="input-discard" src="/content/dam/ifliwebsite/icons/input-discard-red.svg" alt="upload">
         </p>
-        <input class="input-field hidden-input" type="file" id="${docName}" placeholder="Select File" data-filetype="${docName}" data-policyNo="${policyNo}">
+        <input class="input-field hidden-input" type="file" id="${omniDocValues}" placeholder="Select File" data-filetype="${omniDocValues}" data-policyNo="${policyNo}">
         <span class="error-txt-file dsp-none">please upload required document</span>
     </div>
 </div>`;
@@ -134,7 +140,7 @@ function renderUploadDoc(docName, policyNo) {
 }
 
 // Function to group and render documents
-function renderDocumentGroups(documentList, policyNo) {
+function renderDocumentGroups(documentList, omniDocValues, policyNo) {
     const container = $('.adharupload-section');
     container.empty(); // Clear existing content
 
@@ -144,12 +150,12 @@ function renderDocumentGroups(documentList, policyNo) {
 
         // Generate HTML for the first document in the group
         if (i < documentList.length) {
-            groupHtml += renderUploadDoc(documentList[i], policyNo);
+            groupHtml += renderUploadDoc(documentList[i], omniDocValues[i], policyNo);
         }
 
         // Generate HTML for the second document in the group
         if (i + 1 < documentList.length) {
-            groupHtml += renderUploadDoc(documentList[i + 1], policyNo);
+            groupHtml += renderUploadDoc(documentList[i + 1], omniDocValues[i + 1], policyNo);
         }
 
         // Wrap the group HTML in a container and append it
@@ -163,13 +169,13 @@ function inputFileValidation() {
     // Select all file input elements
     let inputFiles = $('input[type="file"].input-field.hidden-input');
 
-    inputFiles.each(function() {
+    inputFiles.each(function () {
         // Cache the current file input and its next sibling element
         let fileInput = $(this);
         let nextElement = fileInput.next();
-        
+
         // Attach the change event handler to the file input
-        fileInput.on('change', function() {
+        fileInput.on('change', function () {
             // Check if files have been selected
             if (fileInput[0].files.length > 0) {
                 $(this).parent().find('.active-state').removeClass('error-active')
