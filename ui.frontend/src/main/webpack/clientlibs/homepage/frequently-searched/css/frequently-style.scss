@@ -93,19 +93,22 @@
             }
 
             .fs-links {
-                padding: 8px 0;
+                // padding: 8px 0;
+                // padding: 8px 16px;
+                border-radius: 45px;
+                background: $un-blue;
+                color: $dodger-blue;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 16px;
+                border: 0.5px solid #A1CBF1;
 
                 a {
                     padding: 8px 16px;
-                    border-radius: 45px;
-                    background: $un-blue;
                     color: $dodger-blue;
-                    font-family: $gotham-pro;
-                    font-size: rem(14px);
-                    font-weight: map-get($font-weights, medium);
-                    line-height: 16px;
-                    border: 0.5px solid #A1CBF1;
-
+                    display: inline-flex;
+                    
                 }
             }
         }
