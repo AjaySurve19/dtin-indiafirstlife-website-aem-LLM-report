@@ -117,12 +117,13 @@
                     width: 100%;
                     position: absolute;
                     background: #fff;
-                    top: 44px;
+                    top: 43px;
                     box-shadow: 0 8px 1pc rgba(0, 0, 0, .2);
                     left: 0;
                     z-index: 2;
                     max-height: 299px;
                     overflow-y: auto;
+                    border: none;
                 }
 
                 .dropdown_container .active {
