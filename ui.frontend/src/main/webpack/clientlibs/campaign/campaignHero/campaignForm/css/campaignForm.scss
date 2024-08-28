@@ -118,19 +118,25 @@
               line-height: 16.24px;
               letter-spacing: -0.2px;
               width: 100%;
-              padding: 10px;
-              margin-bottom: 15px;
+              // padding: 10px;
+              // margin-bottom: 15px;
               @include mobile {
-                margin-bottom: 14px;
+                // margin-bottom: 14px;
+                gap: 0;
               }
-              @media screen and (max-width: 432px) {
-                margin-bottom: 16px;
-              }
+              // @media screen and (max-width: 432px) {
+              //   margin-bottom: 16px;
+              // }
             // }
             .campaign-conutrycode {
               width: 100%;
-              max-width: 140px;
-              font-weight: map-get($font-weights, medium);
+              // max-width: 140px;
+              // font-weight: map-get($font-weights, medium);
+              height: 40px;
+              border: none;
+              @include mobile {
+                padding-right: 30px;
+              }
             }
             .error-txt {
               position: absolute;
@@ -151,6 +157,7 @@
                 border-radius: none;
                 gap: unset;
                 padding: unset;
+                padding-left: 10px;
               }
               // &.dropdown_container::after {
               //   content: none;
@@ -167,6 +174,7 @@
                     padding: 5px 8px;
                     display: flex;
                     align-items: center;
+                    cursor: pointer;
                   }
                 }
                 .selectedText {

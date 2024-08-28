@@ -41,4 +41,11 @@ export function fileupload() {
         }
     });
 }
-fileupload();
+
+document.addEventListener('DOMContentLoaded', function() {
+    var body = document.querySelector('body');
+    $('.uploaddocuments .desk-close-btn').on('click', function(event) {
+        $('.uploaddocuments .upload-section').removeClass('center-upload');
+        body.style.overflow = '';
+    })
+})
