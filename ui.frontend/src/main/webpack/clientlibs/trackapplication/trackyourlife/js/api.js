@@ -211,10 +211,10 @@ export function simplifyToken() {
             if (this.readyState === 4) {
                 var access_token = JSON.parse(this.responseText).access_token;
 
-                if (document.querySelector('.iflloader-section') != "") {
-                    document.querySelector('.iflloader-section').style.display = "none";
+                // if (document.querySelector('.iflloader-section') != "") {
+                //     document.querySelector('.iflloader-section').style.display = "none";
 
-                }
+                // }
 
                 resolve(access_token);
             }
@@ -259,10 +259,10 @@ export function simplifyCFR(access_token, applicationNumber) {
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
-                if (document.querySelector('.iflloader-section') != "") {
-                    document.querySelector('.iflloader-section').style.display = "none";
+                // if (document.querySelector('.iflloader-section') != "") {
+                //     document.querySelector('.iflloader-section').style.display = "none";
 
-                }
+                // }
 
                 var response = dataAes.decrypt(resp.responseJson.data);
                 response = JSON.parse(response);

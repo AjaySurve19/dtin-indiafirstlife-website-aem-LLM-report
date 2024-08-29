@@ -95,6 +95,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
     $('.loan-policy-buttons .cancel-buttn').on('click', function () {
+        $('.trackyourlife .apierror').text("");
         $('.trackapplicationstatus').addClass('dsp-none');
         $('.track-yourlife-section').removeClass('dsp-none');
         $('.trackyourlife').find('input').val('')
