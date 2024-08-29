@@ -433,16 +433,16 @@
                     gap: 64px;
                     flex-wrap: wrap;
                     row-gap: 32px;
-                    @include laptop{
-                        max-height: 450px;
-                        overflow-y: auto;
-                        height: 100%;
-                    }
+                    // @include laptop{
+                    //     max-height: 450px;
+                    //     overflow-y: auto;
+                    //     height: 100%;
+                    // }
                     @media (max-width: 1290px){
                         gap: 35px;
                     }
 
-                    
+
                     .nav-list {
                         // width: 19.5%;
                         width: 171px;
