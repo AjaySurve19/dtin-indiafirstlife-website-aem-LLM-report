@@ -319,7 +319,7 @@ export function cfrCodeDetails(access_token, cfrCode, documentsRequired) {
             }
         }
 
-        let apiUrl = 'https://uatgcpapi.indiafirstlife.com/website_data/cfrMasterDetails';
+        let apiUrl = apiConfig.cfrCodeDetails;
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
