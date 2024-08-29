@@ -250,6 +250,49 @@
   font-weight: 500;
   background: #ffefe4;
 }
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont .dropdown_wep .dropdown-contnt .dropdown-search {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px ridge #ffefe4;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont .dropdown_wep .dropdown-contnt .dropdown-search::-webkit-input-placeholder {
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: "Gotham Pro", sans-serif;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont .dropdown_wep .dropdown-contnt .dropdown-search::-moz-placeholder {
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: "Gotham Pro", sans-serif;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont .dropdown_wep .dropdown-contnt .dropdown-search:-ms-input-placeholder {
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: "Gotham Pro", sans-serif;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont .dropdown_wep .dropdown-contnt .dropdown-search::-ms-input-placeholder {
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: "Gotham Pro", sans-serif;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont .dropdown_wep .dropdown-contnt .dropdown-search::placeholder {
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: "Gotham Pro", sans-serif;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont .dropdown_wep .dropdown-contnt .dropdown-search__wrap {
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .dropdown_cont .dropdown_wep .dropdown-contnt .dropdown-search__close {
+  position: absolute;
+  right: 14px;
+}
 .investor-relation-container > .cmp-container .investor-relation-row .invester-relation .financial-year .medi-addr .rotate_img::after {
   content: url("/content/dam/ifliwebsite/icons/arrow-down.svg");
   height: 21px;
@@ -314,7 +357,7 @@
     min-width: initial;
   }
 }
-.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .Annual-Report .Report-card .Report-par p {
+.investor-relation-container > .cmp-container .investor-relation-row .invester-relation .Annual-Report .Report-card .Report-par h3 {
   color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;

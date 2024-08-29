@@ -1,0 +1,472 @@
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/campaign/campaignHero/campaignForm/css/campaignForm.scss ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+@media (max-width: 767px) {
+  .campaign-form-wrapper {
+    margin-top: 32px;
+  }
+}
+.campaign-form-wrapper .campaign-main-container {
+  max-width: 508px;
+  width: 100%;
+  border-radius: 16px;
+  padding: 30px 0 0 0;
+}
+@media (max-width: 767px) {
+  .campaign-form-wrapper .campaign-main-container {
+    padding: 0 16px;
+  }
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form-title {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+  letter-spacing: -0.2px;
+  border-bottom: 0.3px solid #898587;
+  display: block;
+  padding-bottom: 5px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form {
+  padding-top: 16px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  margin-bottom: 8px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper.city-zipcode-wrapper {
+  margin-bottom: 17.5px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper.city-zipcode-wrapper .city-zipcode {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  max-width: 222px;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  width: 100%;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper.city-zipcode-wrapper .city-zipcode .city {
+  max-width: 125px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper.city-zipcode-wrapper .city-zipcode .zipcode {
+  max-width: 89px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 2px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  max-width: 100%;
+  width: 100%;
+  position: relative;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div.visibility-hidden {
+  visibility: hidden;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div.dsp-none {
+  display: none !important;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div.dateinput {
+  position: relative;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div.dateinput::after {
+  content: url("/content/dam/ifliwebsite/icons/calender-18img.svg");
+  cursor: pointer;
+  display: inline;
+  height: 18px;
+  margin-left: 8px;
+  position: absolute;
+  right: 6%;
+  width: 18px;
+  top: 29px;
+}
+@media (max-width: 767px) {
+  .campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div.dateinput::after {
+    right: 10%;
+    width: 16px;
+    height: 16px;
+    top: 29px;
+  }
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .country-codeinput {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 44px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 8px;
+  border: 0.4px solid #B3B0B1;
+  background: #FFFFFF;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .country-codeinput {
+    gap: 0;
+  }
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .country-codeinput .campaign-conutrycode {
+  width: 100%;
+  height: 40px;
+  border: none;
+}
+@media (max-width: 767px) {
+  .campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .country-codeinput .campaign-conutrycode {
+    padding-right: 30px;
+  }
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .country-codeinput .error-txt {
+  position: absolute;
+  bottom: -12px;
+  width: 180px;
+  width: 100%;
+  max-width: 231px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .country-codeinput .countrycode-dropcont.dropdown_container {
+  background-color: none;
+  border: none;
+  border-radius: none;
+  gap: unset;
+  padding: unset;
+  padding-left: 10px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .country-codeinput .countrycode-dropcont .dropdown_wrap .dropdown-content {
+  width: 295px;
+  height: 200px;
+  overflow-y: scroll;
+}
+@media (max-width: 767px) {
+  .campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .country-codeinput .countrycode-dropcont .dropdown_wrap .dropdown-content {
+    width: 190px;
+  }
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .country-codeinput .countrycode-dropcont .dropdown_wrap .dropdown-content li {
+  padding: 5px 8px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  cursor: pointer;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .country-codeinput .countrycode-dropcont .dropdown_wrap .selectedText {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 36px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .country-codeinput .countrycode-dropcont .dropdown_wrap .selectedText img {
+  width: 20px;
+  height: 20px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .country-codeinput .countrycode-dropcont .dropdown_wrap .selectedText .hideSelectedText {
+  display: none;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .country-codeinput .countrycode-dropcont .dropdown_wrap .dropdown-content li img {
+  width: 20px;
+  height: 20px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div label {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+}
+@media (max-width: 767px) {
+  .campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div label {
+    line-height: 13.92px;
+  }
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .campaign-form-input {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 44px;
+  padding: 10px 12px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 8px;
+  border: 0.4px solid #B3B0B1;
+  background: #FFFFFF;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  width: 100%;
+  padding-right: 35px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .campaign-form-input::-webkit-input-placeholder {
+  color: #9e9a9b;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .campaign-form-input::-moz-placeholder {
+  color: #9e9a9b;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .campaign-form-input:-ms-input-placeholder {
+  color: #9e9a9b;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .campaign-form-input::-ms-input-placeholder {
+  color: #9e9a9b;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .campaign-form-input::placeholder {
+  color: #9e9a9b;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .campaign-form-input.right-img {
+  content: url("/content/dam/ifliwebsite/icons/calnder-icon.svg");
+  width: 18px;
+  height: 18px;
+  position: absolute;
+  right: 15px;
+  top: 10px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .input-div .right-icon-place {
+  cursor: pointer;
+  display: none;
+  height: 24px;
+  margin-left: 8px;
+  position: absolute;
+  right: 2%;
+  top: 27px;
+  width: 24px;
+  z-index: 1;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .dropdown_container.campaign-dropdown {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 10px 12px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 8px;
+  border: 0.4px solid #B3B0B1;
+  background: #FFFFFF;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .dropdown_container.campaign-dropdown .selectedText {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+@media (max-width: 767px) {
+  .campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .dropdown_container.campaign-dropdown .selectedText {
+    line-height: 13.92px;
+  }
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .dropdown_container.campaign-dropdown.rotate_img::after {
+  height: 24px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .dropdown_container.campaign-dropdown.cityDrop .selectedText {
+  max-width: 70px;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .input-wrapper .dropdown_container.campaign-dropdown li {
+  padding: 14px 16px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .checkbox-wrapper {
+  margin-top: 7.5px;
+  /* Hide the default checkbox */
+  /* Style for the custom checkbox container */
+  /* Style for the custom checkbox */
+  /* Checked state style for the custom checkbox */
+  /* Checkmark inside the custom checkbox */
+  /* Show checkmark when checkbox is checked */
+  /* Text next to the custom checkbox */
+  /* Label styles */
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .checkbox-wrapper input[type=checkbox] {
+  position: absolute;
+  opacity: 0;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .checkbox-wrapper .checkbox-div {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .checkbox-wrapper .checkbox {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #999;
+  border-radius: 3px;
+  position: relative;
+  margin-right: 10px; /* Adjust spacing between checkbox and text */
+  cursor: pointer;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .checkbox-wrapper input[type=checkbox]:checked + .checkbox {
+  border: none;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .checkbox-wrapper .checkbox::after {
+  content: url("/content/dam/ifliwebsite/banner/checkbox.svg");
+  position: absolute;
+  display: none;
+  width: 14px;
+  height: 14px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .checkbox-wrapper input[type=checkbox]:checked + .checkbox::after {
+  display: block;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .checkbox-wrapper .checkbox + span {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .checkbox-wrapper label {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  cursor: pointer;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .checkbox-wrapper label .checkbox-label {
+  color: #4d4b4c;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.625rem;
+  font-weight: 400;
+  line-height: 14px;
+  letter-spacing: -0.2px;
+  max-width: 90%;
+}
+@media (max-width: 767px) {
+  .campaign-form-wrapper .campaign-main-container .campaign-form .checkbox-wrapper label .checkbox-label {
+    font-size: 0.625rem;
+    line-height: 14px;
+    letter-spacing: -0.2px;
+  }
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .checkbox-wrapper .error-checkbox {
+  color: #ed1c24;
+  display: none;
+  font-size: 9pt;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+  line-height: 14px;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .checkbox-wrapper .error-checkbox.dsp-block {
+  display: block !important;
+}
+.campaign-form-wrapper .campaign-main-container .campaign-form .get-it-now-btn {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  max-width: 206px;
+  width: 100%;
+  height: 48px;
+  padding: 0px 24px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+  color: #000;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  border-radius: 100px;
+  background: #e3cd8e;
+  border: none;
+  margin-top: 24px;
+}
+@media (max-width: 767px) {
+  .campaign-form-wrapper .campaign-main-container .campaign-form .get-it-now-btn {
+    max-width: 100%;
+  }
+}

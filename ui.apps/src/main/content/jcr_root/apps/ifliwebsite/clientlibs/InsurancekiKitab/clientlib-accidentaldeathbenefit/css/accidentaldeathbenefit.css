@@ -1,8 +1,25 @@
 /*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/InsuranceKiKitab/accidental-death-benefit/css/accidental-death-benefit.scss ***!
   \****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.insurance-ki-kitab-breadcrumb.box-container > .cmp-breadcrumb {
+  padding: 20px 0;
+}
+@media (max-width: 1024px) {
+  .insurance-ki-kitab-breadcrumb.box-container > .cmp-breadcrumb {
+    padding: 0;
+  }
+}
+
 .accidental-death-benefit-container > .cmp-container {
   width: 100%;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container > .cmp-container {
+    padding-bottom: 30px;
+  }
+}
+.accidental-death-benefit-container > .cmp-container .insu-kitab-teaser {
+  display: none;
 }
 .accidental-death-benefit-container > .cmp-container .details-page-container {
   padding: 16px 0px;
@@ -21,10 +38,11 @@
 @media (max-width: 767px) {
   .accidental-death-benefit-container > .cmp-container .details-page-container {
     -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-        -ms-flex-direction: column;
-            flex-direction: column;
+    -webkit-box-direction: reverse;
+        -ms-flex-direction: column-reverse;
+            flex-direction: column-reverse;
     gap: 16px;
+    position: relative;
   }
 }
 .accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container {
@@ -48,7 +66,7 @@
   -ms-flex-item-align: stretch;
       align-self: stretch;
   border-radius: 24px;
-  background: var(--Brand-orange-Orange-50, #FFEFE4);
+  background: var(--Brand-orange-Orange-50, #ffefe4);
 }
 @media (max-width: 767px) {
   .accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container {
@@ -82,7 +100,7 @@
           align-items: flex-start;
   gap: 8px;
   padding-bottom: 24px;
-  border-bottom: 1px solid #B3B0B1;
+  border-bottom: 1px solid #b3b0b1;
 }
 .accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .accidental-t .dropdown_container {
   display: -webkit-box;
@@ -97,9 +115,21 @@
           align-items: center;
   gap: 10px;
   border-radius: 24px;
-  border: 0.4px solid var(--Grays-Gray-300, #B3B0B1);
-  background: var(--Grays-White, #FFF);
+  border: 0.4px solid var(--Grays-Gray-300, #b3b0b1);
+  background: var(--Grays-White, #fff);
   height: 40px;
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .accidental-t .dropdown_container .lang_dropdown {
+  left: 0;
+  width: 150px;
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .accidental-t .dropdown_container .lang_dropdown li {
+  padding: 0;
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .accidental-t .dropdown_container .lang_dropdown li a {
+  padding: 12px 16px;
+  width: 100%;
+  display: block;
 }
 .accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .Download-link {
   display: -webkit-box;
@@ -114,8 +144,8 @@
           align-items: center;
   gap: 16px;
   border-radius: 100px;
-  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-  background: var(--Grays-White, #FFF);
+  border: 1px solid var(--Grays-Gray-100, #dedcdd);
+  background: var(--Grays-White, #fff);
   height: 40px;
 }
 .accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .Download-link .Download-cont {
@@ -125,6 +155,11 @@
 .accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .Download-link .Download-cont img {
   width: 100%;
   height: 100%;
+}
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .Download-link .Download-cont .arrow-orange-img,
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .Download-link .Download-cont .arrow-blue-img,
+.accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .Download-link .Download-cont .arrow-white-img {
+  display: none;
 }
 .accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .share-link .share-link__button {
   display: -webkit-box;
@@ -140,8 +175,8 @@
   gap: 7px;
   font-weight: 700;
   border-radius: 100px;
-  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-  background: var(--Grays-White, #FFF);
+  border: 1px solid var(--Grays-Gray-100, #dedcdd);
+  background: var(--Grays-White, #fff);
   height: 40px;
 }
 .accidental-death-benefit-container > .cmp-container .details-page-container .accidental-details-container .details-links .share-link .share-link__button::before {
@@ -195,10 +230,10 @@
     max-width: initial;
   }
 }
-.accidental-death-benefit-container > .cmp-container .accidental-picture .accidl-img img {
+.accidental-death-benefit-container > .cmp-container .accidental-picture .accidl-img .accidl-vdo {
   width: 100%;
   border-radius: 24px;
-  max-height: 488px;
+  cursor: pointer;
 }
 .accidental-death-benefit-container > .cmp-container .accidental-picture .play-controls {
   width: 100%;
@@ -211,11 +246,10 @@
           align-items: flex-start;
   padding: 24px;
   border-radius: 24px;
-  background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
+  background: var(--Brand-Light-Blue-Light-Blue-50, #edf4fd);
 }
 @media (max-width: 767px) {
   .accidental-death-benefit-container > .cmp-container .accidental-picture .play-controls {
-    padding: 16px;
     -webkit-box-align: center;
         -ms-flex-align: center;
             align-items: center;
@@ -241,8 +275,8 @@
       -ms-flex: 1 0 0px;
           flex: 1 0 0;
   border-radius: 100px;
-  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-  background: var(--Grays-White, #FFF);
+  border: 1px solid var(--Grays-Gray-100, #dedcdd);
+  background: var(--Grays-White, #fff);
 }
 @media (max-width: 767px) {
   .accidental-death-benefit-container > .cmp-container .accidental-picture .play-controls .controls-btn {
@@ -252,7 +286,7 @@
   }
 }
 .accidental-death-benefit-container > .cmp-container .accidental-picture .play-controls .controls-btn .controls-text {
-  color: #221F20;
+  color: #221f20;
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
   font-weight: 500;
@@ -273,7 +307,7 @@
 @media (max-width: 767px) {
   .accidental-death-benefit-container > .cmp-container .accidental-picture .stick-play-cntrl {
     position: fixed;
-    bottom: 0px;
+    bottom: 0;
     left: 0;
     z-index: 16;
     border-radius: 24px 24px 0px 0px;
@@ -281,4 +315,480 @@
 }
 .accidental-death-benefit-container > .cmp-container .accidental-picture #audio {
   display: none;
+}
+
+.accidental-container-bluebg {
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
+}
+.accidental-container-bluebg .details-page-container .accidental-texts a {
+  color: #de6000;
+  text-decoration: underline;
+}
+
+.accidental-death-benefit-container.box-container.accidental-blue-bg {
+  max-width: initial;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-blue-bg {
+    padding-bottom: 32px;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+@media (max-width: 1400px) {
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container {
+    padding: 0 16px;
+  }
+}
+@media (max-width: 1024px) {
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container {
+    padding: 0;
+  }
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container {
+    padding-bottom: 30px;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .insu-kitab-teaser {
+  display: none;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .insu-kitab-teaser {
+    display: block;
+    padding-top: 16px;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .insu-kitab-teaser > .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 14px;
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container {
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
+  padding: 32px 0px;
+  max-width: 674px;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container {
+    padding: 0;
+    padding-top: 16px;
+    gap: 8px;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links {
+  border-bottom: 1px solid #5571af;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links {
+    padding-bottom: 8px;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container {
+  width: 84px;
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container::after {
+  content: url("/content/dam/ifliwebsite/insurance-ki-kitab/blue-down-img.svg");
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container {
+    background: transparent;
+    border: none;
+  }
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container::after {
+    content: url("/content/dam/ifliwebsite/insurance-ki-kitab/arrow-down-icons.svg");
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container .dropdown_wrap p {
+  color: #19417a;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container .dropdown_wrap p {
+    color: #ffffff;
+  }
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links .Download-link {
+    background: transparent;
+    border: none;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-black-img {
+  display: none;
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-white-img {
+  display: none;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-white-img {
+    display: block;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-orange-img {
+  display: none;
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-blue-img {
+  display: block;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-blue-img {
+    display: none;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links .share-link .share-link__button::before {
+  content: url("/content/dam/ifliwebsite/insurance-ki-kitab/blue-share-img.svg");
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links .share-link .share-link__button {
+    background: transparent;
+    border: none;
+  }
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .details-links .share-link .share-link__button::before {
+    content: url("/content/dam/ifliwebsite/insurance-ki-kitab/share_link_white.svg");
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .accidental-tittle .heading .cmp-text p {
+  color: var(--Grays-White, #fff);
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .accidental-texts .text .cmp-text p {
+  color: var(--Grays-White, #fff);
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-details-container .play-controls {
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .details-links {
+  border-bottom: 1px solid #ffefe4;
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-picture {
+  max-width: 582px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-picture .accidl-img {
+  max-width: 466px;
+  height: 350px;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-picture .accidl-img {
+    max-width: 343px;
+    height: 269px;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-picture .accidl-img .accidl-vdo {
+  height: 100%;
+}
+.accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-picture .play-controls {
+  border-radius: 24px;
+  background: none;
+  padding: 8px 24px;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-picture .play-controls {
+    padding: 0;
+  }
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-blue-bg .cmp-container .accidental-picture .play-controls.stick-play-cntrl {
+    position: absolute;
+    bottom: -40px;
+  }
+}
+
+.breadcrumb.page-breadcrumb.box-container.accidental-blue-dbbg {
+  max-width: initial;
+}
+.breadcrumb.page-breadcrumb.box-container.accidental-blue-dbbg .cmp-breadcrumb {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+@media (max-width: 1400px) {
+  .breadcrumb.page-breadcrumb.box-container.accidental-blue-dbbg .cmp-breadcrumb {
+    padding: 0 16px;
+  }
+}
+.breadcrumb.page-breadcrumb.box-container.accidental-blue-dbbg .cmp-breadcrumb .cmp-breadcrumb__item-link span {
+  color: var(--Grays-White, #fff);
+}
+.breadcrumb.page-breadcrumb.box-container.accidental-blue-dbbg .cmp-breadcrumb .cmp-breadcrumb__item-link span::after {
+  content: url("/content/dam/ifliwebsite/icons/white-arrow-bd.svg");
+}
+.breadcrumb.page-breadcrumb.box-container.accidental-blue-dbbg .cmp-breadcrumb .cmp-breadcrumb__item--active span {
+  color: var(--Grays-White, #fff);
+}
+
+.related-blogs-bluebg-page > .cmp-container .frequently-searched-main .teaser {
+  margin-bottom: 24px;
+}
+.related-blogs-bluebg-page > .cmp-container .frequently-searched-main .teaser .cmp-teaser__content .cmp-teaser__pretitle {
+  color: var(--Grays-White, #fff);
+}
+.related-blogs-bluebg-page > .cmp-container .frequently-searched-main .bluebg-fs-main > .cmp-container .bluebg-fs-links a {
+  color: var(--Brand-Light-Blue-Light-Blue-800, #00517f);
+  background: var(--Brand-Dark-Blue-Dark-Blue-50, #f1f3fc);
+  border: none;
+}
+.related-blogs-bluebg-page > .cmp-container .frequently-searched-main .bluebg-view-all > .cmp-button .cmp-button__text {
+  color: var(--Grays-White, #fff);
+}
+.related-blogs-bluebg-page > .cmp-container .frequently-searched-main .bluebg-view-all > .cmp-button .cmp-button__text::after {
+  background: url("/content/dam/ifliwebsite/icons/blue-arrow.svg");
+}
+.related-blogs-bluebg-page > .cmp-container .frequently-searched-main .bluebg-view-all > .cmp-button .cmp-button-less {
+  color: var(--Grays-White, #fff);
+}
+.related-blogs-bluebg-page > .cmp-container .frequently-searched-main .bluebg-view-all > .cmp-button .cmp-button-less::after {
+  background: url("/content/dam/ifliwebsite/icons/blue-arrow.svg");
+  -webkit-transform: rotate(180deg);
+          transform: rotate(180deg);
+}
+
+/* <<<<<<<<<<<<//////////////////////////////////>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>*/
+.accidental-container-orangebg {
+  background: var(--Brand-orange-Orange-500, #de6000);
+}
+.accidental-container-orangebg .details-page-container .accidental-texts a {
+  color: #19417a;
+  text-decoration: underline;
+}
+
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg {
+  max-width: initial;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg {
+    padding-bottom: 32px;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+@media (max-width: 1400px) {
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container {
+    padding: 0 16px;
+  }
+}
+@media (max-width: 1024px) {
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container {
+    padding: 0;
+  }
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container {
+    padding-bottom: 30px;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .insu-kitab-teaser {
+  display: none;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .insu-kitab-teaser {
+    display: block;
+    padding-top: 16px;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .insu-kitab-teaser > .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 14px;
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container {
+  background: var(--Brand-orange-Orange-500, #de6000);
+  padding: 32px 0px;
+  max-width: 674px;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container {
+    padding: 0;
+    padding-top: 16px;
+    gap: 8px;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links {
+  border-bottom: 1px solid #ffefe4;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #ffb17e;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container {
+  width: 84px;
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container::after {
+  content: url("/content/dam/ifliwebsite/insurance-ki-kitab/orange-down-img.svg");
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container {
+    background: transparent;
+    border: none;
+    width: 56px;
+  }
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container::after {
+    content: url("/content/dam/ifliwebsite/insurance-ki-kitab/arrow-down-icons.svg");
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container .dropdown_wrap p {
+  color: #c64a00;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container .dropdown_wrap p {
+    color: #ffffff;
+  }
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link {
+    background: transparent;
+    border: none;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-black-img {
+  display: none;
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-white-img {
+  display: none;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-white-img {
+    display: block;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-orange-img {
+  display: block;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-orange-img {
+    display: none;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-blue-img {
+  display: none;
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .share-link .share-link__button::before {
+  content: url("/content/dam/ifliwebsite/insurance-ki-kitab/orange-share-img.svg");
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .share-link .share-link__button {
+    background: transparent;
+    border: none;
+  }
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .share-link .share-link__button::before {
+    content: url("/content/dam/ifliwebsite/insurance-ki-kitab/share_link_white.svg");
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .accidental-tittle .heading .cmp-text p {
+  color: var(--Grays-White, #fff);
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .accidental-texts .text .cmp-text p {
+  color: var(--Grays-White, #fff);
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .play-controls {
+  background: var(--Brand-orange-Orange-500, #de6000);
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .details-links {
+  border-bottom: 1px solid #ffefe4;
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-picture {
+  max-width: 582px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-picture .accidl-img {
+  max-width: 466px;
+  height: 350px;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-picture .accidl-img {
+    max-width: 343px;
+    height: 269px;
+  }
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-picture .accidl-img .accidl-vdo {
+  height: 100%;
+}
+.accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-picture .play-controls {
+  border-radius: 24px;
+  background: none;
+  padding: 8px 24px;
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-picture .play-controls {
+    padding: 0;
+  }
+}
+@media (max-width: 767px) {
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-picture .play-controls.stick-play-cntrl {
+    position: absolute;
+    bottom: -40px;
+  }
+}
+
+.breadcrumb.page-breadcrumb.box-container.accidental-Breadcrumb-orange-bg {
+  max-width: initial;
+}
+.breadcrumb.page-breadcrumb.box-container.accidental-Breadcrumb-orange-bg .cmp-breadcrumb {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+@media (max-width: 1400px) {
+  .breadcrumb.page-breadcrumb.box-container.accidental-Breadcrumb-orange-bg .cmp-breadcrumb {
+    padding: 0 16px;
+  }
+}
+@media (max-width: 1024px) {
+  .breadcrumb.page-breadcrumb.box-container.accidental-Breadcrumb-orange-bg .cmp-breadcrumb {
+    padding: 0;
+  }
+}
+.breadcrumb.page-breadcrumb.box-container.accidental-Breadcrumb-orange-bg .cmp-breadcrumb .cmp-breadcrumb__item-link span {
+  color: white;
+}
+.breadcrumb.page-breadcrumb.box-container.accidental-Breadcrumb-orange-bg .cmp-breadcrumb .cmp-breadcrumb__item-link span::after {
+  content: url("/content/dam/ifliwebsite/icons/white-arrow-bd.svg");
+}
+.breadcrumb.page-breadcrumb.box-container.accidental-Breadcrumb-orange-bg .cmp-breadcrumb .cmp-breadcrumb__item--active span {
+  color: var(--Grays-White, #fff);
+}
+
+.related-blogs-orange-page > .cmp-container .frequently-searched-main .teaser {
+  margin-bottom: 24px;
+}
+.related-blogs-orange-page > .cmp-container .frequently-searched-main .teaser .cmp-teaser__content .cmp-teaser__pretitle {
+  color: var(--Grays-White, #fff);
+}
+.related-blogs-orange-page > .cmp-container .frequently-searched-main .orangebg-fs-main > .cmp-container .orangebg-fs-links a {
+  color: var(--Brand-orange-Orange-600, #c64a00);
+  background: var(--Brand-orange-Orange-50, #ffefe4);
+  border: none;
+}
+.related-blogs-orange-page > .cmp-container .frequently-searched-main .orangebg-view-all > .cmp-button .cmp-button__text {
+  color: var(--Brand-orange-Orange-50, #ffefe4);
+}
+.related-blogs-orange-page > .cmp-container .frequently-searched-main .orangebg-view-all > .cmp-button .cmp-button__text::after {
+  background: url("/content/dam/ifliwebsite/icons/orange-arrow.svg");
+}
+.related-blogs-orange-page > .cmp-container .frequently-searched-main .orangebg-view-all > .cmp-button .cmp-button-less {
+  color: var(--Brand-orange-Orange-50, #ffefe4);
+}
+.related-blogs-orange-page > .cmp-container .frequently-searched-main .orangebg-view-all > .cmp-button .cmp-button-less::after {
+  background: url("/content/dam/ifliwebsite/icons/orange-arrow.svg");
+  -webkit-transform: rotate(180deg);
+          transform: rotate(180deg);
 }

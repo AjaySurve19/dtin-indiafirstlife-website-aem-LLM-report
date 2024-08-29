@@ -338,3 +338,12 @@
     border-bottom: 0.4px solid #A1CBF1;
   }
 }
+
+@media (max-width: 767px) {
+  .avaamo__chat__widget .avaamo__icon {
+    margin-right: -14px;
+    margin-bottom: 14px;
+    z-index: 1;
+    height: 70px;
+  }
+}

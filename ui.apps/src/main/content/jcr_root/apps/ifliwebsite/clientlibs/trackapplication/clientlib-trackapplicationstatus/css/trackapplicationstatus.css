@@ -2,7 +2,7 @@
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/trackapplication/trackapplicatonstatus/css/trackapplicationstatus.scss ***!
   \***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 .trackapplicaton-status-section .cmp-container .trackapp-heading {
-  color: var(--Grays-Black, #221F20);
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 2rem;
   font-weight: 500;
@@ -17,7 +17,7 @@
   }
 }
 .trackapplicaton-status-section .cmp-container .trackapp-subheading {
-  color: var(--Grays-Black, #221F20);
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
   font-weight: 500;
@@ -25,9 +25,7 @@
   margin-bottom: 32px;
 }
 .trackapplicaton-status-section .cmp-container .policy-search-section .search-btns-wrapper {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
+  display: none;
   gap: 16px;
   margin-bottom: 32px;
 }
@@ -45,8 +43,8 @@
   width: 100%;
   height: 48px;
   border-radius: 8px;
-  border: 0.4px solid var(--Grays-Gray-300, #B3B0B1);
-  background: var(--Grays-White, #FFF);
+  border: 0.4px solid var(--Grays-Gray-300, #b3b0b1);
+  background: var(--Grays-White, #fff);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.875rem;
   font-weight: 500;
@@ -56,31 +54,31 @@
   position: relative;
 }
 .trackapplicaton-status-section .cmp-container .policy-search-section .search-btns-wrapper .policy-input-wrapper .searchpolicy-input::-webkit-input-placeholder {
-  color: var(--Grays-Gray-300, #B3B0B1);
+  color: var(--Grays-Gray-300, #b3b0b1);
   font-weight: 500;
   line-height: 6.24px;
   letter-spacing: -0.2px;
 }
 .trackapplicaton-status-section .cmp-container .policy-search-section .search-btns-wrapper .policy-input-wrapper .searchpolicy-input::-moz-placeholder {
-  color: var(--Grays-Gray-300, #B3B0B1);
+  color: var(--Grays-Gray-300, #b3b0b1);
   font-weight: 500;
   line-height: 6.24px;
   letter-spacing: -0.2px;
 }
 .trackapplicaton-status-section .cmp-container .policy-search-section .search-btns-wrapper .policy-input-wrapper .searchpolicy-input:-ms-input-placeholder {
-  color: var(--Grays-Gray-300, #B3B0B1);
+  color: var(--Grays-Gray-300, #b3b0b1);
   font-weight: 500;
   line-height: 6.24px;
   letter-spacing: -0.2px;
 }
 .trackapplicaton-status-section .cmp-container .policy-search-section .search-btns-wrapper .policy-input-wrapper .searchpolicy-input::-ms-input-placeholder {
-  color: var(--Grays-Gray-300, #B3B0B1);
+  color: var(--Grays-Gray-300, #b3b0b1);
   font-weight: 500;
   line-height: 6.24px;
   letter-spacing: -0.2px;
 }
 .trackapplicaton-status-section .cmp-container .policy-search-section .search-btns-wrapper .policy-input-wrapper .searchpolicy-input::placeholder {
-  color: var(--Grays-Gray-300, #B3B0B1);
+  color: var(--Grays-Gray-300, #b3b0b1);
   font-weight: 500;
   line-height: 6.24px;
   letter-spacing: -0.2px;
@@ -103,7 +101,7 @@
   width: 100%;
   height: 48px;
   border-radius: 100px;
-  background: var(--Brand-orange-True-Orange, #F26E10);
+  background: var(--Brand-orange-True-Orange, #f26e10);
   padding: 0px 24px;
   color: #fff;
   text-align: center;
@@ -125,8 +123,8 @@
 .trackapplicaton-status-section .cmp-container .policy-search-section .search-btns-wrapper .policy-filter-wrapper .policy-filter {
   padding: 0px 20px 0px 40px;
   border-radius: 100px;
-  background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
-  color: var(--Brand-Light-Blue-Light-Blue-900, #003E61);
+  background: var(--Brand-Light-Blue-Light-Blue-50, #edf4fd);
+  color: var(--Brand-Light-Blue-Light-Blue-900, #003e61);
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
   font-weight: 500;
@@ -193,8 +191,8 @@
   width: 100%;
   height: 44px;
   border-radius: 8px;
-  border: 0.4px solid var(--Grays-Gray-300, #B3B0B1);
-  background: var(--Grays-White, #FFF);
+  border: 0.4px solid var(--Grays-Gray-300, #b3b0b1);
+  background: var(--Grays-White, #fff);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.875rem;
   font-weight: 500;
@@ -204,31 +202,31 @@
   position: relative;
 }
 .trackapplicaton-status-section .cmp-container .search-btns-wrappermob .input-searchbtn-wrapper .policy-input-wrapper .searchpolicy-input::-webkit-input-placeholder {
-  color: var(--Grays-Gray-300, #B3B0B1);
+  color: var(--Grays-Gray-300, #b3b0b1);
   font-weight: 500;
   line-height: 6.24px;
   letter-spacing: -0.2px;
 }
 .trackapplicaton-status-section .cmp-container .search-btns-wrappermob .input-searchbtn-wrapper .policy-input-wrapper .searchpolicy-input::-moz-placeholder {
-  color: var(--Grays-Gray-300, #B3B0B1);
+  color: var(--Grays-Gray-300, #b3b0b1);
   font-weight: 500;
   line-height: 6.24px;
   letter-spacing: -0.2px;
 }
 .trackapplicaton-status-section .cmp-container .search-btns-wrappermob .input-searchbtn-wrapper .policy-input-wrapper .searchpolicy-input:-ms-input-placeholder {
-  color: var(--Grays-Gray-300, #B3B0B1);
+  color: var(--Grays-Gray-300, #b3b0b1);
   font-weight: 500;
   line-height: 6.24px;
   letter-spacing: -0.2px;
 }
 .trackapplicaton-status-section .cmp-container .search-btns-wrappermob .input-searchbtn-wrapper .policy-input-wrapper .searchpolicy-input::-ms-input-placeholder {
-  color: var(--Grays-Gray-300, #B3B0B1);
+  color: var(--Grays-Gray-300, #b3b0b1);
   font-weight: 500;
   line-height: 6.24px;
   letter-spacing: -0.2px;
 }
 .trackapplicaton-status-section .cmp-container .search-btns-wrappermob .input-searchbtn-wrapper .policy-input-wrapper .searchpolicy-input::placeholder {
-  color: var(--Grays-Gray-300, #B3B0B1);
+  color: var(--Grays-Gray-300, #b3b0b1);
   font-weight: 500;
   line-height: 6.24px;
   letter-spacing: -0.2px;
@@ -254,8 +252,8 @@
 .trackapplicaton-status-section .cmp-container .search-btns-wrappermob .input-searchbtn-wrapper .policyfiltermob-wrapper .policy-filter {
   padding: 0px 20px 0px 16px;
   border-radius: 100px;
-  background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
-  color: var(--Brand-Light-Blue-Light-Blue-900, #003E61);
+  background: var(--Brand-Light-Blue-Light-Blue-50, #edf4fd);
+  color: var(--Brand-Light-Blue-Light-Blue-900, #003e61);
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
   font-weight: 500;
@@ -290,7 +288,7 @@
   width: 100%;
   height: 40px;
   border-radius: 100px;
-  background: var(--Brand-orange-True-Orange, #F26E10);
+  background: var(--Brand-orange-True-Orange, #f26e10);
   padding: 0px 24px;
   color: #fff;
   text-align: center;
@@ -308,60 +306,60 @@
     display: block;
   }
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status {
+.trackapplicaton-status-section .cmp-container .policy-wrapper {
   margin-bottom: 30px;
 }
 @media (max-width: 767px) {
-  .trackapplicaton-status-section .cmp-container .policy-app-status {
+  .trackapplicaton-status-section .cmp-container .policy-wrapper {
     display: none;
   }
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .application-menus {
-  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .application-menus {
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
   width: 100%;
   padding: 16px;
   text-align: left;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .application-menus .appli-menus {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .application-menus .appli-menus {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   gap: 16px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .application-menus .appli-menus .whitefont {
-  color: var(--Grays-White, #FFF);
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .application-menus .appli-menus .whitefont {
+  color: var(--Grays-White, #fff);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 19.6px;
   letter-spacing: -0.2px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .application-menus .appli-menus .policy-srno {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .application-menus .appli-menus .policy-srno {
   max-width: 48px;
   width: 100%;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .application-menus .appli-menus .applicationno {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .application-menus .appli-menus .applicationno {
   max-width: 140px;
   width: 100%;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .application-menus .appli-menus .appli-datetime {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .application-menus .appli-menus .appli-datetime {
   max-width: 185px;
   width: 100%;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .application-menus .appli-menus .product-selected {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .application-menus .appli-menus .product-selected {
   max-width: 524px;
   width: 100%;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .application-menus .appli-menus .Application-status {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .application-menus .appli-menus .Application-status {
   max-width: 288px;
   width: 100%;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data {
   width: 100%;
-  border-bottom: 1px solid var(--Grays-Gray-200, #C8C6C7);
+  border-bottom: 1px solid var(--Grays-Gray-200, #c8c6c7);
   padding-bottom: 24px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -371,8 +369,8 @@
       -ms-flex-align: center;
           align-items: center;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applidata-srno {
-  color: var(--Grays-Black, #221F20);
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applidata-srno {
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
   font-weight: 500;
@@ -381,8 +379,8 @@
   max-width: 48px;
   width: 100%;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applidata-no {
-  color: var(--Grays-Black, #221F20);
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applidata-no {
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
   font-weight: 500;
@@ -391,8 +389,8 @@
   max-width: 140px;
   width: 100%;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applidata-data-time {
-  color: var(--Grays-Black, #221F20);
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applidata-data-time {
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
   font-weight: 500;
@@ -401,7 +399,7 @@
   max-width: 185px;
   width: 100%;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applidata-time {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applidata-time {
   color: var(--Grays-Gray-600, #757172);
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
@@ -409,8 +407,8 @@
   line-height: 25.6px;
   letter-spacing: -0.3px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .product-selected-data {
-  color: var(--Grays-Black, #221F20);
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .product-selected-data {
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
   font-weight: 500;
@@ -419,7 +417,7 @@
   max-width: 524px;
   width: 100%;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applistatus {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus {
   max-width: 288px;
   width: 100%;
   display: -webkit-box;
@@ -432,24 +430,24 @@
       -ms-flex-pack: justify;
           justify-content: space-between;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applistatus .rejectedwrapper {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .rejectedwrapper {
   max-width: 98px;
   width: 100%;
   border-radius: 40px;
-  border: 1px solid var(--Semantics-Red-600, #CC4242);
-  background: var(--Semantics-Red-100, #FFDCDC);
+  border: 1px solid var(--Semantics-Red-600, #cc4242);
+  background: var(--Semantics-Red-100, #ffdcdc);
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   gap: 8px;
   padding: 6px 8px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applistatus .rejectedwrapper .rejected-img {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .rejectedwrapper img {
   height: 16px;
   width: 16px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applistatus .rejectedwrapper .rejected-status {
-  color: var(--Grays-Black, #221F20);
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .rejectedwrapper .rejected-status {
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.75rem;
   font-weight: 500;
@@ -458,27 +456,27 @@
   position: relative;
   display: block;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applistatus .rejectedwrapper.dsp-none {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .rejectedwrapper.dsp-none {
   display: none !important;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applistatus .approvedwrapper {
-  max-width: 98px;
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .approvedwrapper {
+  max-width: 100%;
   width: 100%;
   border-radius: 40px;
-  border: 1px solid var(--Semantics-Red-600, #44AC53);
-  background: var(--Semantics-Red-100, #DDF7E1);
+  border: 1px solid var(--Semantics-Red-600, #44ac53);
+  background: var(--Semantics-Red-100, #ddf7e1);
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   gap: 8px;
   padding: 6px 8px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applistatus .approvedwrapper .rejected-img {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .approvedwrapper img {
   height: 16px;
   width: 16px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applistatus .approvedwrapper .rejected-status {
-  color: var(--Grays-Black, #221F20);
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .approvedwrapper .rejected-status {
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.75rem;
   font-weight: 500;
@@ -487,27 +485,27 @@
   position: relative;
   display: block;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applistatus .approvedwrapper.dsp-none {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .approvedwrapper.dsp-none {
   display: none !important;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applistatus .inprocesswrapper {
-  max-width: 98px;
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .expiredwrapper {
+  max-width: 100%;
   width: 100%;
   border-radius: 40px;
-  border: 1px solid var(--Semantics-Red-600, #CC9442);
-  background: var(--Semantics-Red-100, #FFF1DC);
+  border: 1px solid var(--Semantics-Red-600, #a9a9a9);
+  background: var(--Semantics-Red-100, #d3d3d3);
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   gap: 8px;
   padding: 6px 8px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applistatus .inprocesswrapper .rejected-img {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .expiredwrapper img {
   height: 16px;
   width: 16px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applistatus .inprocesswrapper .rejected-status {
-  color: var(--Grays-Black, #221F20);
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .expiredwrapper .rejected-status {
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.75rem;
   font-weight: 500;
@@ -516,10 +514,39 @@
   position: relative;
   display: block;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applistatus .inprocesswrapper.dsp-none {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .expiredwrapper.dsp-none {
   display: none !important;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applistatus .track-btn-wrapper {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .inprocesswrapper {
+  max-width: 100%;
+  width: 100%;
+  border-radius: 40px;
+  border: 1px solid var(--Semantics-Red-600, #cc9442);
+  background: var(--Semantics-Red-100, #fff1dc);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 8px;
+  padding: 6px 8px;
+}
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .inprocesswrapper img {
+  height: 16px;
+  width: 16px;
+}
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .inprocesswrapper .rejected-status {
+  color: var(--Grays-Black, #221f20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 13.92px;
+  width: 100%;
+  position: relative;
+  display: block;
+}
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .inprocesswrapper.dsp-none {
+  display: none !important;
+}
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .track-btn-wrapper {
   max-width: 95px;
   width: 100%;
   display: -webkit-box;
@@ -528,8 +555,8 @@
   margin-right: 23px;
   cursor: pointer;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applistatus .track-btn-wrapper .track-now-btn {
-  color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .track-btn-wrapper .track-now-btn {
+  color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.875rem;
   font-weight: 500;
@@ -541,7 +568,7 @@
   position: relative;
   width: 100%;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .applino-data .applidata-lists .applistatus .track-btn-wrapper .track-now-btn::after {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .applino-data .applidata-lists .applistatus .track-btn-wrapper .track-now-btn::after {
   content: url("/content/dam/ifliwebsite/track-application/arrow-down.svg");
   height: 20px;
   width: 20px;
@@ -549,30 +576,36 @@
   right: -13px;
   top: 1px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .bg-FFEFE4 {
-  background-color: #FFEFE4;
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .bg-FFEFE4 {
+  background-color: #ffefe4;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop {
   padding: 16px;
   margin: 0px 24px;
   border-radius: 8px;
-  border: 1px solid var(--Brand-orange-True-Orange, #F26E10);
-  background: var(--Grays-White, #FFF);
+  border: 1px solid var(--Brand-orange-True-Orange, #f26e10);
+  background: var(--Grays-White, #fff);
   margin-top: 24px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop .stepper-data {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   gap: 12px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop .stepper-data .left-stepper-section {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data.dsp-none {
+  display: none !important;
+}
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data:last-child .left-stepper-section::before {
+  display: none;
+}
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data .left-stepper-section {
   position: relative;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop .stepper-data .left-stepper-section::before {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data .left-stepper-section::before {
   width: 1px;
   height: 100%;
-  background-color: #C7E0F8;
+  background-color: #c7e0f8;
   content: "";
   left: 19px;
   position: absolute;
@@ -583,25 +616,25 @@
   -webkit-transform: rotate(180deg);
           transform: rotate(180deg);
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop .stepper-data .left-stepper-section .status-change-wrapper {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data .left-stepper-section .status-change-wrapper {
   height: 40px;
   width: 40px;
   position: relative;
   z-index: 4;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop .stepper-data .left-stepper-section .status-change-wrapper .stepper-icon {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data .left-stepper-section .status-change-wrapper .stepper-icon {
   height: 100%;
   width: 100%;
   z-index: 2;
   position: relative;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop .stepper-data .left-stepper-section .status-change-wrapper .status-number {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data .left-stepper-section .status-change-wrapper .status-number {
   height: 100%;
   width: 100%;
   border-radius: 32px;
-  border: 1px solid var(--Brand-Light-Blue-Light-Blue-100, #C7E0F8);
-  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-  color: var(--Grays-White, #FFF);
+  border: 1px solid var(--Brand-Light-Blue-Light-Blue-100, #c7e0f8);
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
+  color: var(--Grays-White, #fff);
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
   font-weight: 500;
@@ -616,12 +649,12 @@
       -ms-flex-pack: center;
           justify-content: center;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop .stepper-data .left-stepper-section .status-rank {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data .left-stepper-section .status-rank {
   height: 40px;
   width: 40px;
   border-radius: 32px;
-  border: 1px solid var(--Brand-Light-Blue-Light-Blue-100, #C7E0F8);
-  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  border: 1px solid var(--Brand-Light-Blue-Light-Blue-100, #c7e0f8);
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
   padding: 9px 8px;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -634,7 +667,7 @@
           justify-content: center;
   display: none;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -645,48 +678,48 @@
   gap: 8px;
   padding-bottom: 24px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .datetime-label {
-  color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .datetime-label {
+  color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
   font-weight: 500;
   line-height: 18.56px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .date-time-value {
-  color: var(--Grays-Gray-700, #615D5F);
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .date-time-value {
+  color: var(--Grays-Gray-700, #615d5f);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.75rem;
   font-weight: 400;
   line-height: 13.92px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .stepper-text {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .stepper-text {
   color: var(--Grays-Gray-600, #757172);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 22.4px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .upload-documents-section {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .upload-documents-section {
   max-width: 562px;
   width: 100%;
   padding: 8px 16px;
   border-radius: 8px;
-  border: 1px solid var(--Brand-Light-Blue-Light-Blue-300, #7AB7E7);
-  background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
+  border: 1px solid var(--Brand-Light-Blue-Light-Blue-300, #7ab7e7);
+  background: var(--Brand-Light-Blue-Light-Blue-50, #edf4fd);
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .upload-documents-section .documents-label {
-  color: var(--Grays-Black, #221F20);
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .upload-documents-section .documents-label {
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 22.4px;
   letter-spacing: -0.2px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .upload-documents-section .document-list {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .upload-documents-section .document-list {
   padding-left: 22px;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .upload-documents-section .document-list .document-name {
-  color: var(--Grays-Black, #221F20);
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .upload-documents-section .document-list .document-name {
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.875rem;
   font-weight: 400;
@@ -694,30 +727,35 @@
   letter-spacing: -0.2px;
   list-style-type: disc;
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .upload-btn {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .upload-btn {
   max-width: 99px;
   width: 100%;
   height: 32px;
-  color: var(--Flowkit-White, #FFF);
+  color: var(--Flowkit-White, #fff);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 16.24px;
   border-radius: 100px;
-  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
   padding: 8px 24px;
   border: none;
 }
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .tracknow-section-desktop .stepper-data .right-track-data .upload-btn.uploaded {
+  pointer-events: none;
+  opacity: 0.7;
+  padding-left: 16px;
+}
 @media (max-width: 767px) {
-  .trackapplicaton-status-section .cmp-container .policy-app-status .mobile-hidden {
+  .trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .mobile-hidden {
     display: none;
   }
 }
-.trackapplicaton-status-section .cmp-container .policy-app-status .desktop-hidden {
+.trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .desktop-hidden {
   display: none;
 }
 @media (max-width: 767px) {
-  .trackapplicaton-status-section .cmp-container .policy-app-status .desktop-hidden {
+  .trackapplicaton-status-section .cmp-container .policy-wrapper .policy-app-status .desktop-hidden {
     display: block;
   }
 }
@@ -731,7 +769,7 @@
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .policy-status-section {
   padding: 24px 0px;
-  border-top: 1px solid #B3B0B1;
+  border-top: 1px solid #b3b0b1;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -742,7 +780,7 @@
   gap: 16px;
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .policy-status-section:last-child {
-  border-bottom: 1px solid #B3B0B1;
+  border-bottom: 1px solid #b3b0b1;
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .policy-status-section .appno-status-wrapper {
   padding: 8px 0px;
@@ -767,7 +805,7 @@
   gap: 8px;
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .policy-status-section .appno-status-wrapper .applicationno-wrap .applino-label {
-  color: var(--Grays-Black, #221F20);
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.875rem;
   font-weight: 500;
@@ -775,7 +813,7 @@
   letter-spacing: -0.2px;
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .policy-status-section .appno-status-wrapper .applicationno-wrap .appli-no {
-  color: var(--Grays-Black, #221F20);
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
   font-weight: 500;
@@ -792,8 +830,8 @@
   gap: 8px;
   padding: 6px 12px 6px 8px;
   border-radius: 40px;
-  border: 1px solid var(--Semantics-Yellow-600, #CC9442);
-  background: var(--Semantics-Yellow-100, #FFF1DC);
+  border: 1px solid var(--Semantics-Yellow-600, #cc9442);
+  background: var(--Semantics-Yellow-100, #fff1dc);
   height: 28px;
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .policy-status-section .appno-status-wrapper .app-status .policy-status-icon {
@@ -801,11 +839,23 @@
   width: 16px;
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .policy-status-section .appno-status-wrapper .app-status .status-text {
-  color: var(--Grays-Black, #221F20);
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 13.92px;
+}
+.trackapplicaton-status-section .cmp-container .policyappli-status-mob .policy-status-section .appno-status-wrapper .approved-mob {
+  border: 1px solid var(--Semantics-Red-600, #44ac53);
+  background: var(--Semantics-Red-100, #ddf7e1);
+}
+.trackapplicaton-status-section .cmp-container .policyappli-status-mob .policy-status-section .appno-status-wrapper .rejected-mob {
+  border: 1px solid var(--Semantics-Red-600, #cc4242);
+  background: var(--Semantics-Red-100, #ffdcdc);
+}
+.trackapplicaton-status-section .cmp-container .policyappli-status-mob .policy-status-section .appno-status-wrapper .expired-mob {
+  border: 1px solid var(--Semantics-Red-600, #a9a9a9);
+  background: var(--Semantics-Red-100, #d3d3d3);
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .policy-status-section .date-time-wrapper {
   display: -webkit-box;
@@ -819,7 +869,7 @@
           align-items: center;
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .policy-status-section .date-time-wrapper .app-date-time {
-  color: var(--Grays-Black, #221F20);
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.875rem;
   font-weight: 400;
@@ -833,7 +883,7 @@
       align-self: baseline;
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .policy-status-section .date-time-wrapper .datetimevalue {
-  color: var(--Grays-Black, #221F20);
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.875rem;
   font-weight: 500;
@@ -854,7 +904,7 @@
   outline: none;
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .policy-status-section .track-btn-wrapper .track-now-btn {
-  color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.875rem;
   font-weight: 500;
@@ -879,14 +929,20 @@
   padding: 16px;
   margin: 0px;
   border-radius: 8px;
-  border: 1px solid var(--Brand-orange-True-Orange, #F26E10);
-  background: var(--Grays-White, #FFF);
+  border: 1px solid var(--Brand-orange-True-Orange, #f26e10);
+  background: var(--Grays-White, #fff);
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .tracknow-section-desktop .stepper-data {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   gap: 12px;
+}
+.trackapplicaton-status-section .cmp-container .policyappli-status-mob .tracknow-section-desktop .stepper-data.dsp-none {
+  display: none !important;
+}
+.trackapplicaton-status-section .cmp-container .policyappli-status-mob .tracknow-section-desktop .stepper-data:last-child .left-stepper-section::before {
+  display: none;
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .tracknow-section-desktop .stepper-data .left-stepper-section {
   position: relative;
@@ -902,7 +958,7 @@
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .tracknow-section-desktop .stepper-data .left-stepper-section::before {
   width: 1px;
   height: 100%;
-  background-color: #C7E0F8;
+  background-color: #c7e0f8;
   content: "";
   left: 19px;
   position: absolute;
@@ -925,14 +981,14 @@
   padding-bottom: 24px;
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .tracknow-section-desktop .stepper-data .right-track-data .datetime-label {
-  color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
   font-weight: 500;
   line-height: 18.56px;
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .tracknow-section-desktop .stepper-data .right-track-data .date-time-value {
-  color: var(--Grays-Gray-700, #615D5F);
+  color: var(--Grays-Gray-700, #615d5f);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.75rem;
   font-weight: 400;
@@ -950,11 +1006,11 @@
   width: 100%;
   padding: 8px 16px;
   border-radius: 8px;
-  border: 1px solid var(--Brand-Light-Blue-Light-Blue-300, #7AB7E7);
-  background: var(--Brand-Light-Blue-Light-Blue-50, #EDF4FD);
+  border: 1px solid var(--Brand-Light-Blue-Light-Blue-300, #7ab7e7);
+  background: var(--Brand-Light-Blue-Light-Blue-50, #edf4fd);
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .tracknow-section-desktop .stepper-data .right-track-data .upload-documents-section .documents-label {
-  color: var(--Grays-Black, #221F20);
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.875rem;
   font-weight: 500;
@@ -965,7 +1021,7 @@
   padding-left: 22px;
 }
 .trackapplicaton-status-section .cmp-container .policyappli-status-mob .tracknow-section-desktop .stepper-data .right-track-data .upload-documents-section .document-list .document-name {
-  color: var(--Grays-Black, #221F20);
+  color: var(--Grays-Black, #221f20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.875rem;
   font-weight: 400;
@@ -977,13 +1033,72 @@
   max-width: 99px;
   width: 100%;
   height: 32px;
-  color: var(--Flowkit-White, #FFF);
+  color: var(--Flowkit-White, #fff);
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 16.24px;
   border-radius: 100px;
-  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
   padding: 8px 24px;
   border: none;
+}
+.trackapplicaton-status-section .cmp-container .policyappli-status-mob .loan-policy-buttons {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  margin-bottom: 24px;
+}
+.trackapplicaton-status-section .cmp-container .loan-policy-buttons {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  margin-top: 32px;
+  gap: 24px;
+}
+@media (max-width: 767px) {
+  .trackapplicaton-status-section .cmp-container .loan-policy-buttons {
+    margin-top: 24px;
+    gap: 16px;
+    display: none;
+  }
+}
+.trackapplicaton-status-section .cmp-container .loan-policy-buttons .cancel-buttn {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  max-width: 244px;
+  width: 100%;
+  height: 48px;
+  padding: 0px 60px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border: 0.4px solid #757172;
+  border-radius: 100px;
+  background: #FFFFFF;
+}
+@media (max-width: 767px) {
+  .trackapplicaton-status-section .cmp-container .loan-policy-buttons .cancel-buttn {
+    height: 40px;
+    -ms-flex-item-align: stretch;
+        align-self: stretch;
+    padding: 0px 24px;
+  }
+}
+.trackapplicaton-status-section .cmp-container .loan-policy-buttons .cancel-buttn span {
+  color: #1c2945;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 18.56px;
+}
+@media (max-width: 767px) {
+  .trackapplicaton-status-section .cmp-container .loan-policy-buttons .cancel-buttn span {
+    font-size: 0.875rem;
+    line-height: 16.24px;
+  }
 }

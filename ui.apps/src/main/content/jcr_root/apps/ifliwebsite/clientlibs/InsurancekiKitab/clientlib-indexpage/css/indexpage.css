@@ -69,17 +69,27 @@
   width: 100%;
   color: var(--Grays-Black, #221F20);
   font-family: "Gotham Pro", sans-serif;
-  font-size: 1.5rem;
+  font-size: 2rem;
   font-weight: 500;
-  line-height: 25.92px;
+  line-height: 34.56px;
+}
+@media (max-width: 767px) {
+  .index-page-container > .cmp-container .index-page-section .index-page-navs .index-tittles .cmp-title__text {
+    font-size: 1.5625rem;
+  }
 }
 .index-page-container > .cmp-container .index-page-section .index-page-navs .index-tittles p {
   width: 100%;
   color: #000;
   font-family: "Gotham Pro", sans-serif;
-  font-size: 0.875rem;
+  font-size: 1.5rem;
   font-weight: 400;
-  line-height: 20.72px;
+  line-height: 25.92px;
+}
+@media (max-width: 767px) {
+  .index-page-container > .cmp-container .index-page-section .index-page-navs .index-tittles p {
+    font-size: 0.875rem;
+  }
 }
 .index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs {
   width: 100%;
@@ -182,6 +192,16 @@
   font-weight: 700;
   line-height: normal;
 }
+@media (max-width: 767px) {
+  .index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs .index-nv2 .dropdown_container .dropdown_wrap .selectedText {
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 767px) {
+  .index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs .index-nv2 .dropdown_container .dropdown_wrap .dropdown-content {
+    width: 140px;
+  }
+}
 .index-page-container > .cmp-container .index-page-section .index-page-navs .index-page-tabs .index-nv2 .Download-link {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -220,6 +240,13 @@
           column-gap: 16px;
   -ms-flex-wrap: wrap;
       flex-wrap: wrap;
+}
+@media screen and (max-width: 1366px) {
+  .index-page-container > .cmp-container .index-page-section .negative-though-variation {
+    -webkit-column-gap: 7px;
+       -moz-column-gap: 7px;
+            column-gap: 7px;
+  }
 }
 .index-page-container > .cmp-container .index-page-section .negative-though-variation .index-cards:hover {
   border-radius: 16px;
@@ -275,7 +302,7 @@
 }
 @media (max-width: 767px) {
   .index-page-container > .cmp-container .index-page-section .negative-though-variation .index-cards .cards-heading h4 {
-    font-size: 1.75rem;
+    font-size: 1.5625rem;
     line-height: 30px;
   }
 }

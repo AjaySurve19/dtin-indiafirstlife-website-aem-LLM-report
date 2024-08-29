@@ -1,0 +1,162 @@
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/navigationifl/campaignHeader/css/campaignHeader.scss ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.header-inner-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 16px 0;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  background: #fff;
+}
+@media (max-width: 767px) {
+  .header-inner-container {
+    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: reverse;
+        -ms-flex-direction: column-reverse;
+            flex-direction: column-reverse;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+    gap: 0;
+    padding: 0;
+  }
+}
+@media (max-width: 767px) {
+  .header-inner-container .header-logo {
+    border-bottom: 0.2px solid #b3b0b1;
+    background: #fff;
+    padding: 8px 16px;
+    width: 100%;
+  }
+}
+.header-inner-container .header-logo .logo-image {
+  width: 366px;
+  height: 47px;
+}
+@media (max-width: 767px) {
+  .header-inner-container .header-logo .logo-image {
+    width: 264px;
+    height: 32px;
+  }
+}
+.header-inner-container .menu_sec {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 14px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+}
+@media (max-width: 767px) {
+  .header-inner-container .menu_sec {
+    border-bottom: 0.2px solid #b3b0b1;
+    background: #fff;
+    padding: 8px 16px;
+    gap: 12px;
+    width: 100%;
+  }
+}
+.header-inner-container .menu_sec .buttons.without-border a {
+  border: none;
+}
+.header-inner-container .menu_sec .buttons a {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 40px;
+  padding: 0px 24px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 6px;
+  border-radius: 100px;
+  border: 0.4px solid #B3B0B1;
+}
+@media (max-width: 767px) {
+  .header-inner-container .menu_sec .buttons a {
+    gap: 4px;
+  }
+}
+.header-inner-container .menu_sec .buttons a span {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+}
+@media (max-width: 767px) {
+  .header-inner-container .menu_sec .buttons a span.mobile-dsp-none {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .header-inner-container .menu_sec .buttons a span {
+    font-size: 0.75rem;
+    line-height: 13.92px;
+  }
+}
+.header-inner-container .menu_sec .buttons a .button-img {
+  width: 24px;
+  height: 24px;
+}
+@media (max-width: 767px) {
+  .header-inner-container .menu_sec .buttons a .button-img {
+    width: 16px;
+    height: 16px;
+  }
+}
+@media (max-width: 767px) {
+  .header-inner-container .menu_sec .buttons a .button-img.big-mobile-img {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .header-inner-container .menu_sec .buttons.without-text {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    padding: 8px 12px;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    gap: 10px;
+    border-radius: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .header-inner-container .menu_sec .buttons.without-text .button-img {
+    width: 24px;
+    height: 24px;
+  }
+}
+.header-inner-container .menu_sec .dropdown_section .dropdown_container .selectedText {
+  color: #221F20;
+  font-family: "Devanagari MT";
+  font-size: 1.125rem;
+  font-weight: 700;
+}

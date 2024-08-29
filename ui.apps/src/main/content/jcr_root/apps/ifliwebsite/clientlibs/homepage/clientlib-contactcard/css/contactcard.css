@@ -79,6 +79,7 @@
   font-size: 1.125rem;
   font-weight: 500;
   line-height: 24px;
+  word-break: break-all;
 }
 @media (max-width: 767px) {
   .layoutCont .conCard .cmp-teaser__content .cmp-teaser__title .cmp-teaser__title-link {
@@ -86,7 +87,6 @@
     font-weight: 500;
     line-height: 32px;
     color: #00427E !important;
-    pointer-events: none;
     text-decoration: none;
   }
 }
@@ -138,7 +138,7 @@
 }
 .layoutCont .conCard .cmp-teaser__image img {
   height: 100%;
-  width: 100%;
+  width: 40px;
   -o-object-fit: contain;
      object-fit: contain;
 }

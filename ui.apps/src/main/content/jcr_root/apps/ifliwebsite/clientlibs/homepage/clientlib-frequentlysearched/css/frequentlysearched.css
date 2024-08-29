@@ -51,10 +51,6 @@
   }
 }
 .frequently-searched-main .fs-main .cmp-container .fs-links {
-  padding: 8px 0;
-}
-.frequently-searched-main .fs-main .cmp-container .fs-links a {
-  padding: 8px 16px;
   border-radius: 45px;
   background: #F1F3FC;
   color: #00517F;
@@ -63,6 +59,13 @@
   font-weight: 500;
   line-height: 16px;
   border: 0.5px solid #A1CBF1;
+}
+.frequently-searched-main .fs-main .cmp-container .fs-links a {
+  padding: 8px 16px;
+  color: #00517F;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
 }
 .frequently-searched-main .fs-view-all-button {
   margin-top: 32px;

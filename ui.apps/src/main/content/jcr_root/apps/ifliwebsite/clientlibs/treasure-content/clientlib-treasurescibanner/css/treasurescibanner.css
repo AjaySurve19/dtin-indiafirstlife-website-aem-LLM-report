@@ -181,6 +181,18 @@
   max-height: 572px;
   width: 100%;
   height: 100%;
+  -webkit-mask-image: url("/content/dam/ifliwebsite/banner/treasurebg.png");
+          mask-image: url("/content/dam/ifliwebsite/banner/treasurebg.png");
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+}
+@media (max-width: 767px) {
+  .treasure-scibanner .cmp-container .teaser-with-picture-tag .cmp-teaser .cmp-teaser__picture-wrap picture img {
+    -webkit-mask-image: url("/content/dam/ifliwebsite/banner/mobtresure.png");
+            mask-image: url("/content/dam/ifliwebsite/banner/mobtresure.png");
+  }
 }
 
 .treasure-authored .cmp-container {

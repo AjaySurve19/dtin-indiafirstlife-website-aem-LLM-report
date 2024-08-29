@@ -149,6 +149,9 @@ html {
 @media (max-width: 767px) {
   .left_right_section.pd-48 .cmp-container {
     padding: 32px 0;
+    -webkit-box-align: unset;
+        -ms-flex-align: unset;
+            align-items: unset;
   }
 }
 .left_right_section.pd-T-80AndB-48 .cmp-container {
@@ -221,7 +224,17 @@ html {
   display: unset;
   padding: 0;
 }
-.left_right_section .cmp-container .left_container .cmp-container .big_title .cmp-text p {
+.left_right_section .cmp-container .left_container .cmp-container .custom-image-with-picture img {
+  width: 628px;
+  height: 272px;
+}
+@media (max-width: 767px) {
+  .left_right_section .cmp-container .left_container .cmp-container .custom-image-with-picture img {
+    width: 100%;
+    height: 100%;
+  }
+}
+.left_right_section .cmp-container .left_container .cmp-container .big_title .cmp-text p, .left_right_section .cmp-container .left_container .cmp-container .big_title .cmp-text h2, .left_right_section .cmp-container .left_container .cmp-container .big_title .cmp-text h1, .left_right_section .cmp-container .left_container .cmp-container .big_title .cmp-text h3, .left_right_section .cmp-container .left_container .cmp-container .big_title .cmp-text h4, .left_right_section .cmp-container .left_container .cmp-container .big_title .cmp-text h6 {
   color: #221F20;
   font-family: "Gotham Pro", sans-serif;
   font-size: 2.5rem;
@@ -229,7 +242,7 @@ html {
   line-height: 46.4px;
 }
 @media (max-width: 767px) {
-  .left_right_section .cmp-container .left_container .cmp-container .big_title .cmp-text p {
+  .left_right_section .cmp-container .left_container .cmp-container .big_title .cmp-text p, .left_right_section .cmp-container .left_container .cmp-container .big_title .cmp-text h2, .left_right_section .cmp-container .left_container .cmp-container .big_title .cmp-text h1, .left_right_section .cmp-container .left_container .cmp-container .big_title .cmp-text h3, .left_right_section .cmp-container .left_container .cmp-container .big_title .cmp-text h4, .left_right_section .cmp-container .left_container .cmp-container .big_title .cmp-text h6 {
     color: #221f20;
     font-family: "Gotham Pro", sans-serif;
     font-size: 1.5rem;

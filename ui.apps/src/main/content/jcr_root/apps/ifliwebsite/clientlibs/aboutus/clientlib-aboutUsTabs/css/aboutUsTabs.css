@@ -394,6 +394,8 @@ html {
     padding: 24px 0 8px;
     border-bottom: 1px solid #DEDCDD;
     margin-bottom: 40px;
+    -ms-flex-wrap: nowrap;
+        flex-wrap: nowrap;
   }
 }
 .tabs.about-us-orange-tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab {

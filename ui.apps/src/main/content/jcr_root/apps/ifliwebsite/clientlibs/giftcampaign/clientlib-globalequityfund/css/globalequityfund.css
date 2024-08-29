@@ -1,0 +1,462 @@
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/gift-campaign/global-equity-fund/css/global-equity-fund.scss ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.global-equity-fund-main-container > .cmp-container {
+  width: 100%;
+  background-color: #BDEDFB;
+  padding: 70px 0px 90px 0px;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-main-container > .cmp-container {
+    padding: 27px 0px 132px 0px;
+  }
+}
+
+.global-equity-fund-cont > .cmp-container .your-wealth-teaser > .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: row-reverse;
+          flex-direction: row-reverse;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 29px;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .your-wealth-teaser > .cmp-teaser {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: reverse;
+        -ms-flex-direction: column-reverse;
+            flex-direction: column-reverse;
+    text-align: center;
+  }
+}
+.global-equity-fund-cont > .cmp-container .your-wealth-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 38px;
+  text-transform: capitalize;
+}
+.global-equity-fund-cont > .cmp-container .your-wealth-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__description > :first-child {
+  color: #E95A0C;
+}
+.global-equity-fund-cont > .cmp-container .your-wealth-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__description > :last-child {
+  color: var(--IFL-Blue, #003F7A);
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--IFL-orange, #E95A0C);
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .your-wealth-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__description > :last-child {
+    padding-bottom: 19px;
+  }
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .your-wealth-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+    font-size: 1.5625rem;
+    line-height: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .your-wealth-teaser > .cmp-teaser .cmp-teaser__image .cmp-image .cmp-image__image {
+    width: 94px;
+    height: 91px;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr {
+  margin-top: 72px;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr {
+    margin-top: 29px;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container {
+  max-width: 1056px;
+  margin: 0 auto;
+  width: 100%;
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr {
+  border-radius: 22px;
+  background-image: linear-gradient(122deg, #A1E6FF -53.8%, #FFF 35.6%);
+  -webkit-box-shadow: 8px 6px 14.3px rgba(241, 233, 233, 0.2);
+          box-shadow: 8px 6px 14.3px rgba(241, 233, 233, 0.2);
+  padding: 52px 37px 33px 51px;
+}
+@media (max-width: 1024px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr {
+    padding: 43px 30px 30px 30px;
+  }
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr {
+    padding: 39px 22px;
+    border-radius: 32px;
+    -webkit-box-shadow: 12.538px 10.449px 27.166px 0px rgba(241, 233, 233, 0.2);
+            box-shadow: 12.538px 10.449px 27.166px 0px rgba(241, 233, 233, 0.2);
+    background: linear-gradient(130deg, rgba(176, 244, 255, 0.6867121849) 0%, rgb(255, 255, 255) 40%, rgb(255, 255, 255) 100%);
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-texts {
+  margin-bottom: 25px;
+  padding-left: 24px;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-texts {
+    margin-bottom: 20px;
+    padding: 0;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-texts .cmp-text {
+  color: #003F7A;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 30px;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-texts .cmp-text {
+    font-size: 21px;
+    line-height: 20px;
+    text-align: center;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 21px 33px;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container {
+    -ms-flex-wrap: initial;
+        flex-wrap: initial;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 20px;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .global-euqlity-cards {
+  width: 48%;
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+  border-radius: 22.074px;
+  border: 1.766px solid #2CC8FF;
+  padding: 21px;
+}
+@media (max-width: 1024px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .global-euqlity-cards {
+    width: 47%;
+  }
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .global-euqlity-cards {
+    width: 100%;
+    padding: 12px 22px 12px 12px;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .global-euqlity-cards > .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: row-reverse;
+          flex-direction: row-reverse;
+  gap: 15px;
+  height: 100%;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .global-euqlity-cards > .cmp-teaser {
+    gap: 9px;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .global-euqlity-cards > .cmp-teaser .cmp-teaser__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 13px;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .global-euqlity-cards > .cmp-teaser .cmp-teaser__content {
+    gap: 15px;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .global-euqlity-cards > .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  color: #E95A0C;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 19.08px;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .global-euqlity-cards > .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+    font-size: 1rem;
+    line-height: 12px;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .global-euqlity-cards > .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+  color: #E95A0C;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .global-euqlity-cards > .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+    font-size: 0.75rem;
+    line-height: 11px;
+  }
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .global-euqlity-cards > .cmp-teaser .cmp-teaser__image img {
+    width: 62px;
+    height: 62px;
+  }
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .euqlity-common-cards > .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+    font-size: 0.6594375rem;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .euqlity-common-cards > .cmp-teaser .cmp-teaser__image {
+  display: none;
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .gb-euqlity-images {
+  width: 48%;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  border-radius: 22.074px;
+  height: 100%;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .gb-euqlity-images {
+    width: 100%;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .gb-euqlity-images .cmp-image img {
+  width: 100%;
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .gobal-equity-table-text > .cmp-text table tbody tr th {
+  color: #E95A0C;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: normal;
+  border-bottom: 2px dotted #2CC8FF;
+  padding: 8px;
+  border-right: 2px dotted #2CC8FF;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .gobal-equity-table-text > .cmp-text table tbody tr th {
+    font-size: 15px;
+    line-height: 14px;
+    padding: 7px;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .gobal-equity-table-text > .cmp-text table tbody tr th:last-child {
+  border-right: none;
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .gobal-equity-table-text > .cmp-text table tbody tr td {
+  color: #E95A0C;
+  text-align: center;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: normal;
+  padding: 8px;
+  border-bottom: 2px dotted #2CC8FF;
+  border-right: 2px dotted #2CC8FF;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .gobal-equity-table-text > .cmp-text table tbody tr td {
+    font-size: 11px;
+    line-height: 10px;
+    padding: 7px;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .gobal-equity-table-text > .cmp-text table tbody tr td:last-child {
+  border-right: none;
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .gobal-equity-table-text > .cmp-text table tbody tr:last-child td {
+  border: none;
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .gobal-equity-table-text > .cmp-text table tbody tr:last-child td:first-child {
+  border-right: 2px dotted #2CC8FF;
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .gobal-equity-table-text > .cmp-text p {
+  display: none;
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .risk-meter-teaser {
+  margin-top: 38px;
+  padding-bottom: 15px;
+  border-bottom: 1.766px dotted #2CC8FF;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .risk-meter-teaser {
+    margin-top: 20px;
+    padding-bottom: 20px;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .risk-meter-teaser > .cmp-teaser .cmp-teaser__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 4px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.375rem;
+  color: #E95A0C;
+  line-height: normal;
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .risk-meter-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  font-weight: 700;
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .risk-meter-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+  font-weight: 500;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .risk-meter-teaser > .cmp-teaser .cmp-teaser__content {
+    font-size: 0.875rem;
+    line-height: 13px;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .risk-meter-teaser > .cmp-teaser .cmp-teaser__image {
+  display: none;
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .fund-invest-notes {
+  padding-top: 12px;
+  margin-left: 30px;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .fund-invest-notes {
+    padding-top: 20px;
+    margin: 0;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .fund-invest-notes > .cmp-text {
+  color: var(--IFL-Blue, #003F7A);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: normal;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .fund-invest-notes > .cmp-text {
+    padding: 0 3.7px;
+    font-size: 8px;
+    line-height: 7.57px;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .slick-prev {
+  left: -120px;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .slick-prev {
+    left: 80px;
+    bottom: -60px;
+    top: unset;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .slick-next {
+  right: -60px;
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .slick-next {
+    right: 156px;
+    bottom: -60px;
+    top: unset;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .slick-prev:before {
+  content: "";
+  background: url("/content/dam/ifliwebsite/gift-campign/fi-sr-angle-left.svg");
+  width: 57px;
+  height: 57px;
+  background-repeat: no-repeat;
+  position: absolute;
+}
+@media (max-width: 1400px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .slick-prev:before {
+    left: 42px;
+  }
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .slick-prev:before {
+    background-image: url("/content/dam/ifliwebsite/gift-campign/border-slicks.svg"), url("/content/dam/ifliwebsite/gift-campign/arrow-sr-angle-left.svg");
+    opacity: 1;
+    background-position: center;
+  }
+}
+.global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .slick-next:before {
+  content: "";
+  background: url("/content/dam/ifliwebsite/gift-campign/fi-sr-angle-right.svg");
+  width: 57px;
+  height: 57px;
+  background-repeat: no-repeat;
+  position: absolute;
+}
+@media (max-width: 1400px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .slick-next:before {
+    right: 0px;
+  }
+}
+@media (max-width: 767px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .slick-next:before {
+    background-image: url("/content/dam/ifliwebsite/gift-campign/border-slicks.svg"), url("/content/dam/ifliwebsite/gift-campign/arrow-sr-angle-right.svg");
+    opacity: 1;
+    background-position: center;
+  }
+}
+.global-equity-fund-cont > .cmp-container .cmp-image__image {
+  width: initial;
+}
+
+@media screen and (max-width: 1206px) and (min-width: 1025px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container {
+    padding: 0 40px;
+  }
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .slick-prev {
+    left: -50px;
+  }
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .slick-next {
+    right: 11px;
+  }
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .equity-fund-carousel-contnr > .cmp-container .equity-fund-cards-container > .cmp-container .global-euqlity-cards {
+    width: 47%;
+  }
+}
+@media screen and (max-width: 1025px) and (min-width: 768px) {
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container {
+    padding: 0 30px;
+  }
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .slick-prev {
+    left: -40px;
+  }
+  .global-equity-fund-cont > .cmp-container .global-funds-crsl-contnr > .cmp-container .slick-next {
+    right: 14px;
+  }
+}

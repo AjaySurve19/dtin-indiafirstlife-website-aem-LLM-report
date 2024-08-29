@@ -282,9 +282,6 @@
 }
 @media (max-width: 767px) {
   .surrender-otp-popup .form-popup .sur-frm-wrps .otp-validation .error-pop-mob {
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
     color: var(--Grays-Black, #221F20);
     font-family: "Gotham Pro", sans-serif;
     font-size: 0.75rem;

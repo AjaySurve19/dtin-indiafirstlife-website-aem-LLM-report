@@ -1,6 +1,9 @@
 /*!****************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/homepage/faqs/css/faqs.scss ***!
   \****************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.faq-component .faq-without-tabs-conatiner .table-bgwhite .cmp-contentfragmentlist article .cmp-contentfragment__elements .cmp-contentfragment__element--answer .cmp-contentfragment__element-value table tbody tr:first-child {
+  background: white;
+}
 .faq-component .teaser .cmp-teaser__content {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -25,14 +28,12 @@
   font-size: 2rem;
   font-weight: 500;
   line-height: 34.56px;
-  /*108%*/
   max-width: 78%;
 }
 @media (max-width: 767px) {
   .faq-component .teaser .cmp-teaser__content .cmp-teaser__title {
     font-size: 1.5rem;
     line-height: 25.92px;
-    /*108%*/
   }
 }
 .faq-component .teaser .cmp-teaser__content .cmp-teaser__description {
@@ -49,7 +50,6 @@
   font-size: 1rem;
   font-weight: 500;
   line-height: 18.56px;
-  /* 200% */
   letter-spacing: -0.32px;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -99,17 +99,17 @@
   height: auto;
   overflow: hidden;
 }
-.faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h3 {
+.faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h1, .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h2, .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h3, .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h4, .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h5, .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h6, .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value p {
   color: #221F20;
   font-family: "Gotham Pro", sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
-  line-height: 16.24px;
+  line-height: 20px;
   letter-spacing: -0.2px;
   margin-top: 16px;
 }
 @media (max-width: 767px) {
-  .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h3 {
+  .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h1, .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h2, .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h3, .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h4, .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h5, .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h6, .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value p {
     margin-top: 8px;
   }
 }
@@ -225,6 +225,15 @@
 }
 .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements .cmp-contentfragment__element .cmp-contentfragment__element-value table {
   width: 100%;
+  display: block;
+  overflow-x: auto;
+}
+@media (max-width: 767px) {
+  .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements .cmp-contentfragment__element .cmp-contentfragment__element-value table {
+    width: 100%;
+    display: block;
+    overflow-x: auto;
+  }
 }
 .faq-component .faq-without-tabs-conatiner .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements .cmp-contentfragment__element .cmp-contentfragment__element-value table tbody tr:first-child {
   background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
@@ -404,17 +413,17 @@
   height: auto;
   overflow: hidden;
 }
-.faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h3 {
+.faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h1, .faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h2, .faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h3, .faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h4, .faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h5, .faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h6, .faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value p {
   color: #221F20;
   font-family: "Gotham Pro", sans-serif;
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 16.24px;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 20px;
   letter-spacing: -0.2px;
   margin-top: 16px;
 }
 @media (max-width: 767px) {
-  .faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h3 {
+  .faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h1, .faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h2, .faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h3, .faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h4, .faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h5, .faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value h6, .faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value p {
     margin-top: 8px;
   }
 }
@@ -486,6 +495,7 @@
   font-weight: 500;
   line-height: 32px;
   cursor: pointer;
+  padding-right: 24px;
 }
 @media (max-width: 767px) {
   .faq-component .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__title {
@@ -634,6 +644,23 @@
   background-position: center;
   background-repeat: no-repeat;
   margin-left: 10px;
+}
+.faq-component ::-webkit-scrollbar {
+  width: 327px;
+  height: 8px;
+}
+.faq-component ::-webkit-scrollbar-track {
+  width: 94px;
+  height: 8px;
+  border-radius: 8px;
+  background: var(--Grays-Gray-50, #F4F3F4);
+}
+.faq-component ::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: #C8C6C7;
+}
+.faq-component ::-webkit-scrollbar-thumb:hover {
+  background: #c3c3c3;
 }
 
 @media (max-width: 767px) {

@@ -124,7 +124,6 @@
   .calci-card-section__wrapper > .cmp-container .slick-list .slick-track .slick-slide {
     margin: 0 4px;
     width: 100%;
-    max-width: 226px;
   }
 }
 .calci-card-section__wrapper > .cmp-container .calci-card {

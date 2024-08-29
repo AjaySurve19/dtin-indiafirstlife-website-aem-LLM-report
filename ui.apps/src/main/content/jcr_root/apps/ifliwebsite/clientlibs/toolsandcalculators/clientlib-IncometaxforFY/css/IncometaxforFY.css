@@ -41,7 +41,7 @@
     padding: 0;
   }
 }
-.calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text p {
+.calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text p, .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text h1, .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text h2, .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text h3, .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text h4, .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text h5, .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text h6 {
   color: #221F20;
   font-family: "Gotham Pro", sans-serif;
   font-size: 2rem;
@@ -49,7 +49,7 @@
   line-height: 34.56px;
 }
 @media (max-width: 767px) {
-  .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text p {
+  .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text p, .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text h1, .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text h2, .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text h3, .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text h4, .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text h5, .calculate-income-tax-for-fY-main-container > .cmp-container .calculatefY-heading-text .cmp-text h6 {
     font-size: 1.5rem;
     line-height: 25.92px;
   }
