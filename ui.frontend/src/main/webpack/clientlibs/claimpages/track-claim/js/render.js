@@ -11,6 +11,88 @@ export function renderClaimDetails(response) {
     var registerDataValue = sessionStorage.getItem("trackclaim");
     registerDataValue = JSON.parse(registerDataValue);
     var innertext = ''
+    let documentMasterData = {
+        "Claims_document_mapping": [
+            {
+                "Doc_type": "Original_Death_Certificate",
+                "Document_name": "Death Certificate of Life Assured",
+                "Document_desc": "Self attested Copy Death certificate issued under section 12/17 of registration of Births and Deaths Act 1969 (only in case of death of the Life Assured).",
+                "Mandatory": "TRUE"
+            },
+            {
+                "Doc_type": "Legal_Heirship_Certificate",
+                "Document_name": "Medico Legal Certificate",
+                "Document_desc": "Self attested Copy of Medico Legal Certificate (if hospitalised)",
+                "Mandatory": "FALSE"
+            },
+            {
+                "Doc_type": "Copies_of_First_Information_Report_Duly_attested_by_Police_Officials.",
+                "Document_name": "First Information Report",
+                "Document_desc": "Self attested Copy of First Information Report.",
+                "Mandatory": "FALSE"
+            },
+            {
+                "Doc_type": "Copies_of_Panchanama_Report_Duly_attested_by_Police_Officials",
+                "Document_name": "Copy of Panchanama Report",
+                "Document_desc": "Self attested Copies of Panchnama Report",
+                "Mandatory": "FALSE"
+            },
+            {
+                "Doc_type": "Copies_of_Post_Mortem_Report_Duly_attested_by_Police_Officials",
+                "Document_name": "Copy of Post Mortem Report",
+                "Document_desc": "Self attested Copies of Post Mortem Report",
+                "Mandatory": "FALSE"
+            },
+            {
+                "Doc_type": "Other_Documents",
+                "Document_name": "Other Documents",
+                "Document_desc": "Other Documents",
+                "Mandatory": "FALSE"
+            },
+            {
+                "Doc_type": "Completely_Filled_and_Signed_Claim_Intimation_Form",
+                "Document_name": "Death Claim Intimation form (provide link to document)",
+                "Document_desc": "Duly signed Death Claim intimation Form.",
+                "Mandatory": "FALSE"
+            },
+            {
+                "Doc_type": "Copy_of_Bank_pass_book_of_Nominee_or_Claimants_maturity",
+                "Document_name": "Copy of Nominee’s Pass Book",
+                "Document_desc": "Self attested Copy of bank pass book of Nominee",
+                "Mandatory": "FALSE"
+            },
+            {
+                "Doc_type": "Copy_of_Cancelled_Cheque_of_Nominee_or_Claimants_Bank_Account_Maturity",
+                "Document_name": "Copy of Nominee’s Cancelled Cheque",
+                "Document_desc": "Self attested Copy of cancelled cheque of Nominee/Claimant.",
+                "Mandatory": "FALSE"
+            },
+            {
+                "Doc_type": "Copy_of_Identification_of_Nominee_or_Claimant",
+                "Document_name": "ID proof of Nominee",
+                "Document_desc": "Self attested copy of Identity and address proof of Nominee/Claimant. (For Eg Adhar Card, Voter ID card, Driving Licence, Pass port etc)",
+                "Mandatory": "FALSE"
+            },
+            {
+                "Doc_type": "Discharge__or__Death_Summary_of_Hospital",
+                "Document_name": "Attending Doctor's Certificate",
+                "Document_desc": "Attending Doctor's Certificate duly filled and signed in original if death is declared by doctor.",
+                "Mandatory": "FALSE"
+            },
+            {
+                "Doc_type": "All_investigation_or_Diagnostic_Reports",
+                "Document_name": "Investigation / Diagnostic Reports",
+                "Document_desc": "Investigation/Diagnostic reports leading to the Diagnosis of the ailment",
+                "Mandatory": "FALSE"
+            },
+            {
+                "Doc_type": "Hospital_Summary_or_Indoor_Case_Sheets",
+                "Document_name": "Hospitalization Summary or Indoor Case Sheet",
+                "Document_desc": "All Hospitalization documents including discharge summary, Admission Notes and all investigation reports in case of death in Hospital/Medical Institution.",
+                "Mandatory": "FALSE"
+            }
+        ]
+    }
     for (var j = 0; j < response.length; j++) {
         innertext += '<div class="track-claim-card">'
         innertext += '<div class="track-claim-card__top-info" data-policyNumber= ' + response[j].masterPolicyNumber + ' data-memberId=' + response[j].memberId + '>'
@@ -19,7 +101,6 @@ export function renderClaimDetails(response) {
         innertext += '<p class="policy-number__number">' + registerDataValue.registerDataValue + '</p>'
         innertext += '</div>'
         innertext += ' <div class="status-wrapper">'
-        response[j].status = "pending";
         if (response[j].status.includes("Approved")) {
             innertext += '<div class="status approved">'
             innertext += '   <p class="status-tag">' + response[j].status + '</p>'
@@ -84,14 +165,15 @@ export function renderClaimDetails(response) {
                     response[j].requirementDetails.length = 1
                 }
                 if (response[j].requirementDetails.length > 0) {
+                    response[j].requirementDetails.length = 0;
                     innertext += ' <div class="track-claim-card-doc-heading"> <h5 class="track-claim-card-doc-heading__title">Documents Required</h5></div>'
                     innertext += ' <div class="track-claim-card__doc-input-wrapper">'
-                    if (registerDataValue.claimType.toLowerCase() == "individual" || registerDataValue.claimType.toLowerCase() == "group") {
+                    if (registerDataValue.claimType.toLowerCase() == "pmjjby") {
                         for (var i = 0; i < response[j].requirementDetails.length; i++) {
 
                             let cfrClosureDate = response[j].requirementDetails[i].cfrClosureDate;
                             let currentDate = new Date();
-    
+
                             if (!cfrClosureDate) {
                                 innertext += '    <div class="input_wrapper">'
                                 innertext += '        <label for="claim-intimation-1" class="input_label">' + response[j].requirementDetails[i].details.replaceAll("_", " ") + '</label>'
@@ -112,7 +194,7 @@ export function renderClaimDetails(response) {
                                 } else {
                                     console.log('cfrClosureDate is the same as current date');
                                 }
-    
+
                             }
                         }
                         innertext += '</div>'
@@ -122,88 +204,6 @@ export function renderClaimDetails(response) {
                         innertext += ' </div>'
                         innertext += ' </div>'
                     } else {
-                        let documentMasterData = {
-                            "Claims_document_mapping": [
-                                {
-                                    "Doc_type": "Original_Death_Certificate",
-                                    "Document_name": "Death Certificate of Life Assured",
-                                    "Document_desc": "Self attested Copy Death certificate issued under section 12/17 of registration of Births and Deaths Act 1969 (only in case of death of the Life Assured).",
-                                    "Mandatory": "TRUE"
-                                },
-                                {
-                                    "Doc_type": "Legal_Heirship_Certificate",
-                                    "Document_name": "Medico Legal Certificate",
-                                    "Document_desc": "Self attested Copy of Medico Legal Certificate (if hospitalised)",
-                                    "Mandatory": "FALSE"
-                                },
-                                {
-                                    "Doc_type": "Copies_of_First_Information_Report_Duly_attested_by_Police_Officials.",
-                                    "Document_name": "First Information Report",
-                                    "Document_desc": "Self attested Copy of First Information Report.",
-                                    "Mandatory": "FALSE"
-                                },
-                                {
-                                    "Doc_type": "Copies_of_Panchanama_Report_Duly_attested_by_Police_Officials",
-                                    "Document_name": "Copy of Panchanama Report",
-                                    "Document_desc": "Self attested Copies of Panchnama Report",
-                                    "Mandatory": "FALSE"
-                                },
-                                {
-                                    "Doc_type": "Copies_of_Post_Mortem_Report_Duly_attested_by_Police_Officials",
-                                    "Document_name": "Copy of Post Mortem Report",
-                                    "Document_desc": "Self attested Copies of Post Mortem Report",
-                                    "Mandatory": "FALSE"
-                                },
-                                {
-                                    "Doc_type": "Other_Documents",
-                                    "Document_name": "Other Documents",
-                                    "Document_desc": "Other Documents",
-                                    "Mandatory": "FALSE"
-                                },
-                                {
-                                    "Doc_type": "Completely_Filled_and_Signed_Claim_Intimation_Form",
-                                    "Document_name": "Death Claim Intimation form (provide link to document)",
-                                    "Document_desc": "Duly signed Death Claim intimation Form.",
-                                    "Mandatory": "FALSE"
-                                },
-                                {
-                                    "Doc_type": "Copy_of_Bank_pass_book_of_Nominee_or_Claimants_maturity",
-                                    "Document_name": "Copy of Nominee’s Pass Book",
-                                    "Document_desc": "Self attested Copy of bank pass book of Nominee",
-                                    "Mandatory": "FALSE"
-                                },
-                                {
-                                    "Doc_type": "Copy_of_Cancelled_Cheque_of_Nominee_or_Claimants_Bank_Account_Maturity",
-                                    "Document_name": "Copy of Nominee’s Cancelled Cheque",
-                                    "Document_desc": "Self attested Copy of cancelled cheque of Nominee/Claimant.",
-                                    "Mandatory": "FALSE"
-                                },
-                                {
-                                    "Doc_type": "Copy_of_Identification_of_Nominee_or_Claimant",
-                                    "Document_name": "ID proof of Nominee",
-                                    "Document_desc": "Self attested copy of Identity and address proof of Nominee/Claimant. (For Eg Adhar Card, Voter ID card, Driving Licence, Pass port etc)",
-                                    "Mandatory": "FALSE"
-                                },
-                                {
-                                    "Doc_type": "Discharge__or__Death_Summary_of_Hospital",
-                                    "Document_name": "Attending Doctor's Certificate",
-                                    "Document_desc": "Attending Doctor's Certificate duly filled and signed in original if death is declared by doctor.",
-                                    "Mandatory": "FALSE"
-                                },
-                                {
-                                    "Doc_type": "All_investigation_or_Diagnostic_Reports",
-                                    "Document_name": "Investigation / Diagnostic Reports",
-                                    "Document_desc": "Investigation/Diagnostic reports leading to the Diagnosis of the ailment",
-                                    "Mandatory": "FALSE"
-                                },
-                                {
-                                    "Doc_type": "Hospital_Summary_or_Indoor_Case_Sheets",
-                                    "Document_name": "Hospitalization Summary or Indoor Case Sheet",
-                                    "Document_desc": "All Hospitalization documents including discharge summary, Admission Notes and all investigation reports in case of death in Hospital/Medical Institution.",
-                                    "Mandatory": "FALSE"
-                                }
-                            ]
-                        }
                         for (var i = 0; i < documentMasterData.Claims_document_mapping.length; i++) {
                             innertext += '    <div class="input_wrapper">'
                             innertext += '        <label for="claim-intimation-1" class="input_label">' + documentMasterData.Claims_document_mapping[0].Document_name + '</label>'
