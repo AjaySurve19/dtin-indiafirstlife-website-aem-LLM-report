@@ -211,10 +211,12 @@
             <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
               <sly data-sly-test="${headerLevelZeroNoti.name=='headerNotification'}">
                 <sly data-sly-list.notifications="${headerLevelZeroNoti.children}">
-                    ${notificationsList.count}
+                  <sly data-sly-test.notiCount="${notificationsList.count}">
+                  </sly>
                 </sly>
               </sly>
             </sly>
+            ${notiCount}
           </div>
         <div class="notificication_wrapper notificication_wrapper-evt dsp-none">
           <div class="notificication_wrapper-inner">
