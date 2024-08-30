@@ -142,6 +142,11 @@
                     font-size: rem(14px);
                   }
                 }
+                .dropdown-content {
+                  @include mobile {
+                    width: 140px;
+                  }
+                }
               }
             }
 
