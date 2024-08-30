@@ -63,6 +63,12 @@ function getLeadCreationApi(access_token, autherizedMesg) {
         genderValue = null;
     }
 
+    let countryCodeValue = document.querySelector('.campaign-form .countrycode-dropcont .selectedText').textContent.trim();
+    if (countryCodeValue === "Select") {
+        countryCodeValue = null;
+    }
+    countryCodeValue = countryCodeValue.split(' ')[1];
+
 
     var currentUrl = window.location.href;
     var searchParams = new URLSearchParams(new URL(currentUrl).search);
@@ -76,7 +82,7 @@ function getLeadCreationApi(access_token, autherizedMesg) {
         "firstname": firstName,
         "middlename": "",
         "lastname": lastName,
-        "mobileNumber": mobilevalue,
+        "mobileNumber": countryCodeValue + mobilevalue,
         "income": "",
         "gender": genderValue,
         "AnnualSavingsRequiredforCRM": "",
