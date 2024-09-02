@@ -1,9 +1,10 @@
 $('.share-link__wrapper .share-link__button').click(function (btn) {
     btn.stopPropagation();
     $(btn.currentTarget.nextElementSibling).toggleClass('d-none-popup');
-    document.querySelector('.accidental-t .dropdown-content ').classList.remove("dsp-block")
-
-
+    document.querySelector('.accidental-t .dropdown-content ').classList.remove("dsp-block");
+    document.querySelector(".dropdown_container").classList.remove("rotate_img");
+    document.querySelector('.dropdown-content').classList.add("dsp-none");
+    document.querySelector('.dropdown-content').classList.remove("dsp-block");
 });
 
 
