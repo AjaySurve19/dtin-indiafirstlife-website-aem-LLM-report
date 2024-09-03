@@ -1,10 +1,10 @@
 <div class="trackyourlife">
     <div class="left-track-section">
         <div class="tracklife-header">
-            <sly  data-sly-resource="${'header' @resourceType='/apps/ifliwebsite/components/title'}"/>
+            <sly data-sly-resource="${'header' @resourceType='/apps/ifliwebsite/components/title'}" />
         </div>
         <div class="tracklife-subttitle">
-            <sly  data-sly-resource="${'subttitle' @resourceType='/apps/ifliwebsite/components/title'}"/>
+            <sly data-sly-resource="${'subttitle' @resourceType='/apps/ifliwebsite/components/title'}" />
         </div>
 
         <div class="tracktab-section">
@@ -14,7 +14,8 @@
                     <sly data-sly-test="${variable.name == 'tabsmulti'}">
                         <sly data-sly-list.variableone="${variable.children}">
                             <div class="tracktab ${variableone.activetab == 'true' ? 'active' : ''}"
-                                data-tab="tab${variableoneList.count}">${variableone.applicationTab}</div>
+                                data-tab="tab${variableoneList.count}" data-sly-test="${variableone.applicationTab}">
+                                ${variableone.applicationTab}</div>
                         </sly>
                     </sly>
                 </sly>
@@ -27,13 +28,15 @@
                 <sly data-sly-list.variable="${resource.listChildren}">
                     <sly data-sly-test="${variable.name == 'tabsmulti'}">
                         <sly data-sly-list.variableone="${variable.children}">
-                            <div class="wrapper ${variableone.activetab == 'true' ? 'active' : 'dsp-none'}" id="tab${variableoneList.count}" data-tab="${variableone.datatab}">
+                            <div class="wrapper ${variableone.activetab == 'true' ? 'active' : 'dsp-none'}"
+                                id="tab${variableoneList.count}" data-tab="${variableone.datatab}"
+                                data-sly-test="${variableone.datatab}">
                                 <sly data-sly-list.variable2="${variableone.listChildren}">
-                                    <sly data-sly-test="${variable2.name == 'tabsdatamultissection'}">  
+                                    <sly data-sly-test="${variable2.name == 'tabsdatamultissection'}">
                                         <sly data-sly-list.variabletwo="${variable2.children}">
-                                            <label class="appno-label" for="">${variabletwo.fieldlabel @
+                                            <label class="appno-label" for="" data-sly-test="${variabletwo.fieldlabel}">${variabletwo.fieldlabel @
                                                 context='html'}</label>
-                                            <div class="appNo-wrap">
+                                            <div class="appNo-wrap" data-sly-test="${variabletwo.fieldlabel}">
                                                 <input class="appno-input" type="text"
                                                     data-validation="${variabletwo.datavalid}"
                                                     maxlength="${variabletwo.Inputmaxlength}"
@@ -42,17 +45,17 @@
                                                 <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
                                                     alt="right-icon-placeholder" class="right-icon-place">
                                             </div>
-                                            <label for="" class="date-label">${variabletwo.datelabel @
-                                                context='html'}</label>
-                                            <div class="date-wrap-cal">
+                                            <label for="" class="date-label" data-sly-test="${variabletwo.datelabel}">${variabletwo.datelabel
+                                                @context='html'}</label>
+                                            <div class="date-wrap-cal" data-sly-test="${variabletwo.datelabel}">
                                                 <input type="text" placeholder="${variabletwo.dateplaceholder}"
-                                                    class="date-ip" id="cal-inp" 
+                                                    class="date-ip" id="cal-inp"
                                                     data-validation="${variabletwo.datevalidation}">
 
                                                 <span class="error-txt"></span>
                                             </div>
                                             <button class="log-in-btn"> ${variabletwo.formbtn}</button>
-                                           
+
                                         </sly>
                                     </sly>
                                 </sly>
