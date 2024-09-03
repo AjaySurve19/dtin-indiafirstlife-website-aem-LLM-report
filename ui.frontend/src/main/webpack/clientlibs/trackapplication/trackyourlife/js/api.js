@@ -299,7 +299,7 @@ export function cfrCodeToken() {
     });
 }
 
-export function cfrCodeDetails(access_token, cfrCode, documentsRequired) {
+export function cfrCodeDetails(access_token, cfrCode) {
     return new Promise(function (resolve, reject) {
         var requestData = {
             "cfrCode": cfrCode
