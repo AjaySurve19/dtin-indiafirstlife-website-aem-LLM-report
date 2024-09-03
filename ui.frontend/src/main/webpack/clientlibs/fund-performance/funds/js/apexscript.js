@@ -41,8 +41,8 @@ export function chartgenerate(fund, fundname) {
   var maxDate = new Date(Math.max.apply(null, dateObjects));
 
   // Format minDate and maxDate as "yyyy-mm-dd" strings
-  var formattedMinDate = minDate.toISOString().split('T')[0];
-  var formattedMaxDate = maxDate.toISOString().split('T')[0];
+  var formattedMinDate = formatDateToYYYYMMDD(minDate);
+  var formattedMaxDate = formatDateToYYYYMMDD(maxDate);
   var options = {
     series: [
      /* {
@@ -165,4 +165,11 @@ function renderNavTable(series2) {
   }
   tableinnerhtml += '</table>'
   document.querySelector(".ifl-fund-performance .individualcard .chart-table .table").innerHTML = tableinnerhtml;
+}
+
+function formatDateToYYYYMMDD(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
