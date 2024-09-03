@@ -140,6 +140,7 @@ export function chartgenerate(fund, fundname) {
     },
 
   };
+  console.log(options);
 
 
   chart = new ApexCharts(document.querySelector("#chart"), options);
