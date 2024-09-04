@@ -1356,6 +1356,8 @@
                 font-weight: map-get($font-weights, regular);
                 line-height: 25.6px;
                 letter-spacing: -0.3px;
+                width: 100%;
+                display: block;
             }
         }
 
