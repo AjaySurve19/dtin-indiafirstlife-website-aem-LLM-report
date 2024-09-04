@@ -90,11 +90,12 @@ export function chartgenerate(fund, fundname) {
     xaxis: {
       type: 'datetime',
      /* categories: series1.map(point => point.x),*/
-      tickAmount: 12,
+     tickAmount: 'dataPoints',
       labels: {
-        datetimeFormatter: {
-          month: 'MMM\'yyyy'
-        }
+        // datetimeFormatter: {
+        //   month: 'MMM\'yyyy'
+        // }
+         format: 'dd MMM yyyy'
       }, title: {
         text: "Date"
     },
