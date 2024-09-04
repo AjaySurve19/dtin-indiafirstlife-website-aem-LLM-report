@@ -10,7 +10,7 @@ export function callTokenizationApiIFLI(autherizedMesg) {
 
     xhr.addEventListener("readystatechange", function () {
         if (this.readyState === 4) {
-            
+
             // if (document.querySelector('.iflloader-section') != "") {
             //     document.querySelector('.iflloader-section').style.display = "none";
 
@@ -82,7 +82,7 @@ function getLeadCreationApi(access_token, autherizedMesg) {
         "firstname": firstName,
         "middlename": "",
         "lastname": lastName,
-        "mobileNumber": countryCodeValue + mobilevalue,
+        "mobileNumber": countryCodeValue + '-' + mobilevalue,
         "income": "",
         "gender": genderValue,
         "AnnualSavingsRequiredforCRM": "",
@@ -140,7 +140,7 @@ function getLeadCreationApi(access_token, autherizedMesg) {
             var leadid = resp.responseJson.Message.split(" ");
             var leadSource = requestData.source;
             let componentName = "gift city";
-            giftcitysubmitNow(leadid,mobilevalue,emailid,datevalue,educationvalue,Occupationvalue,genderValue,componentName,'');
+            giftcitysubmitNow(leadid, mobilevalue, emailid, datevalue, educationvalue, Occupationvalue, genderValue, componentName, '');
             $('.campaign-form')[0].reset();
             $('.campaign-form').find('.error-txt').text('')
             $('.campaign-form').find('.error-txt').removeClass('d-block');
