@@ -72,11 +72,20 @@ function getLeadCreationApi(access_token, autherizedMesg) {
 
     var currentUrl = window.location.href;
     var searchParams = new URLSearchParams(new URL(currentUrl).search);
+    let leadSource = 'Gift_city';
+
+    if (searchParams.get("lead_source") != null) {
+        leadSource = searchParams.get("lead_source");
+    }
+    if (document.querySelector('.campaign-form').dataset.leadsource != null && document.querySelector('.campaign-form').dataset.leadsource != undefined && !searchParams.get("lead_source")) {
+        leadSource = document.querySelector('.campaign-form').dataset.leadsource;
+    }
+
 
     console.log(educationvalue, Occupationvalue, autherizedMesg);
 
     var requestData = {
-        "source": searchParams.get("lead_source") != null ? searchParams.get("lead_source") : "Gift_city",
+        "source": leadSource,
         "DOB": datevalue,
         "emailid": emailid,
         "firstname": firstName,
@@ -94,7 +103,7 @@ function getLeadCreationApi(access_token, autherizedMesg) {
         "isCustomerOnPortal": false,
         "IsHNI": false,
         "IsNRI": false,
-        "leadForm": searchParams.get("lead_source") != null ? searchParams.get("lead_source") : "Gift_city",
+        "leadForm": leadSource,
         "NetGapinRetirementCorpus": "",
         "Newsletter": false,
         "paymentfrequency": "",
