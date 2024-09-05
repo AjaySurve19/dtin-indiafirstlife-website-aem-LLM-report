@@ -2,7 +2,7 @@
     <div class="api-error"></div>
     <div class="campaign-main-container">
         <span class="campaign-form-title">${properties.formTitle}</span>
-        <form class="campaign-form">
+        <form class="campaign-form" data-leadsource="${properties.leadSource}">
             <sly data-sly-list="${resource.children}">
                 <sly data-sly-test="${item.name=='inputMultifield'}">
                     <sly data-sly-list.inputItem="${item.children}">

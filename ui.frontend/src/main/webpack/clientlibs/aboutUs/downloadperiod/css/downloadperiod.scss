@@ -328,6 +328,10 @@
       display: flex;
       height: auto;
       align-self: stretch;
+
+      &.dsp-none {
+        display: none !important;
+      }
       
       @include tab{
         max-width: 30%;

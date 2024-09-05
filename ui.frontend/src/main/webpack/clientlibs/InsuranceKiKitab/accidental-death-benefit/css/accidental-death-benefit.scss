@@ -163,6 +163,7 @@
             .share-link__popup {
               top: 45px;
               left: 0px;
+              z-index: 17;
             }
           }
         }
@@ -552,7 +553,7 @@
           .bluebg-fs-links {
             a {
               color: var(--Brand-Light-Blue-Light-Blue-800, #00517f);
-              background: var(--Brand-Dark-Blue-Dark-Blue-50, #f1f3fc);
+              // background: var(--Brand-Dark-Blue-Dark-Blue-50, #f1f3fc);
               border: none;
               // font-weight: map-get($font-weights, regular);
             }
@@ -856,7 +857,7 @@
           .orangebg-fs-links {
             a {
               color: var(--Brand-orange-Orange-600, #c64a00);
-              background: var(--Brand-orange-Orange-50, #ffefe4);
+              // background: var(--Brand-orange-Orange-50, #ffefe4);
               border: none;
               // font-weight: map-get($font-weights, regular);
             }
