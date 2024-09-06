@@ -313,6 +313,12 @@
                                         sling:resourceType="granite/ui/components/foundation/form/textarea"
                                         fieldLabel="orgschema"
                                         name="./orgschema"/>
+                                     <navschema
+                                        jcr:primaryType="nt:unstructured"
+                                        jcr:title="Website Navigation Schema"
+                                        sling:resourceType="granite/ui/components/foundation/form/textarea"
+                                        fieldLabel="Website Navigation Schema"
+                                        name="./navschema"/>
                                     <webschema
                                         jcr:primaryType="nt:unstructured"
                                         jcr:title="Website Schema"
