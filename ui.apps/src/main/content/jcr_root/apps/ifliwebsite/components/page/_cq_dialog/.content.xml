@@ -293,6 +293,12 @@
                                         sling:resourceType="granite/ui/components/foundation/form/textarea"
                                         fieldLabel="webschema"
                                         name="./webschema"/>
+                                        <navschema
+                                        jcr:primaryType="nt:unstructured"
+                                        jcr:title="Website Navigation Schema"
+                                        sling:resourceType="granite/ui/components/foundation/form/textarea"
+                                        fieldLabel="Website Navigation Schema"
+                                        name="./navschema"/>
                                     <categoryschema
                                         jcr:primaryType="nt:unstructured"
                                         jcr:title="FinancialProduct  / Category Page Schema"

@@ -1,5 +1,5 @@
 /* Analytics Integration */
-import { submenuClick } from '../../../analytics/js/data-layer';
+import { submenuClick,tabInteraction } from '../../../analytics/js/data-layer';
 
 try {
     var learnTabs = document.querySelectorAll('.learno-filter-main-container li');
@@ -8,7 +8,11 @@ try {
         learnTabs.forEach(function (element) {
             element.addEventListener('click', function (event) {
                 var menuText = event.target.textContent.trim();
-                submenuClick(menuText, 'learn filter', '');
+                if (event.target.closest(".funds-analytics-fixes")) {
+                    tabInteraction(menuText,"","fund performance","");
+                } else {
+                    submenuClick(menuText, 'learn filter', '');
+                }
             });
         });
     }

@@ -17,6 +17,7 @@
 <!--Meta Tags Start here -->
 <sly data-sly-list.metaTags="${resource.children}"><sly data-sly-test="${metaTags.name=='metaTags'}"><sly data-sly-list="${metaTags.children}"><meta name="${item.metaName}" content="${item.metaContent}" /></sly></sly></sly>
 <!--Meta Tags Ends here -->
+<!-- Navigation Schema Start--><sly data-sly-test="${pageProperties.navschema}"><script type="application/ld+json">${pageProperties.navschema @context="scriptComment"} </script></sly><sly data-sly-test="${!pageProperties.navschema}"><script type="application/ld+json">${inheritedPageProperties.navschema @context="scriptComment"} </script></sly> <!-- Navigation Schema End--> 
 <!-- English fonts  -->
 <sly data-sly-test="${'/content/ifliwebsite/in/en' in currentPage.path}">
     <link as="font" crossorigin="" href="/content/ifliwebsite/resource/fonts/GothamPro-Black.woff2" rel="preload"
