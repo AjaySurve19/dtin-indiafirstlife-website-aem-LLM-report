@@ -1,7 +1,7 @@
-var chart=null;
+var chart = null;
 export function chartgenerate(fund, fundname) {
 
-  if (chart != null) { 
+  if (chart != null) {
     chart.destroy();
   }
   // Example data with date and value pairs for two series
@@ -28,7 +28,7 @@ export function chartgenerate(fund, fundname) {
     delete obj.UnitPrice;
   });
   var series2 = fund;
-  series2.sort((a, b) => new Date(a.x) - new Date(b.x));  
+  series2.sort((a, b) => new Date(a.x) - new Date(b.x));
   var effectiveDates = series2.map(function (obj) {
     return obj.x;
   });
@@ -41,17 +41,17 @@ export function chartgenerate(fund, fundname) {
   var maxDate = new Date(Math.max.apply(null, dateObjects));
 
   // Format minDate and maxDate as "yyyy-mm-dd" strings
-  var formattedMinDate = minDate.toISOString().split('T')[0];
-  var formattedMaxDate = maxDate.toISOString().split('T')[0];
+  var formattedMinDate = formatDateToYYYYMMDD(minDate);
+  var formattedMaxDate = formatDateToYYYYMMDD(maxDate);
   var options = {
     series: [
-     /* {
-        name: 'Benchmark',
-        type: 'line',
-        color: '#19417A',
-        data: series1,
-
-      },*/
+      /* {
+         name: 'Benchmark',
+         type: 'line',
+         color: '#19417A',
+         data: series1,
+ 
+       },*/
       {
         name: fundname,
         type: 'area',
@@ -60,6 +60,7 @@ export function chartgenerate(fund, fundname) {
       }
     ],
     chart: {
+      
       height: 368,
       type: 'line',
       stacked: false,
@@ -89,22 +90,31 @@ export function chartgenerate(fund, fundname) {
     },
     xaxis: {
       type: 'datetime',
-     /* categories: series1.map(point => point.x),*/
-      tickAmount: 12,
+      axisTicks: {
+        "show": true,
+        "offsetX": 6
+      },
+      tickPlacement:'between',
+     
+      /* categories: series1.map(point => point.x),*/
+       tickAmount: '6',
       labels: {
-        datetimeFormatter: {
-          month: 'MMM\'yyyy'
-        }
+        // datetimeFormatter: {
+        //   month: 'MMM\'yyyy'
+        // }
+        format: 'dd MMM yyyy',
+        datetimeUTC: false,
+        showDuplicates: false,
       }, title: {
         text: "Date"
-    },
+      },
       min: new Date(formattedMinDate).getTime(),
       max: new Date(formattedMaxDate).getTime()
     },
     yaxis: {
-        title: {
-            text: 'NAV (in Rs.)'
-        }
+      title: {
+        text: 'NAV (in Rs.)'
+      }
     },
     grid: {
       position: 'front'
@@ -117,7 +127,8 @@ export function chartgenerate(fund, fundname) {
       position: 'back',
       xaxis: {
         lines: {
-          show: true
+          show: true,
+         
         }
       },
       yaxis: {
@@ -140,12 +151,14 @@ export function chartgenerate(fund, fundname) {
     },
 
   };
+  console.log(options);
 
 
   chart = new ApexCharts(document.querySelector("#chart"), options);
-  document.querySelector(".chart-table .frm-date").innerHTML = formattedMinDate.replaceAll("-","/");
-  document.querySelector(".chart-table .to-date").innerHTML = formattedMaxDate.replaceAll("-","/");
+  document.querySelector(".chart-table .frm-date").innerHTML = formattedMinDate.replaceAll("-", "/");
+  document.querySelector(".chart-table .to-date").innerHTML = formattedMaxDate.replaceAll("-", "/");
   chart.render();
+  chart.resetSeries();
   renderNavTable(series2);
 }
 
@@ -157,12 +170,19 @@ function renderNavTable(series2) {
   tableinnerhtml += ' <th>Date</th>';
   tableinnerhtml += ' <th>NAV (in Rs.)</th>';
   tableinnerhtml += ' </tr>';
-  for (var i = 0; i < series2.length; i++) { 
+  for (var i = 0; i < series2.length; i++) {
     tableinnerhtml += ' <tr>';
-    tableinnerhtml += ' <td>'+series2[i].x.replace("00:00:00.0","")+'</td>';
-    tableinnerhtml += ' <td>'+series2[i].y+'</td>';
+    tableinnerhtml += ' <td>' + series2[i].x.replace("00:00:00.0", "") + '</td>';
+    tableinnerhtml += ' <td>' + series2[i].y + '</td>';
     tableinnerhtml += ' </tr>';
   }
   tableinnerhtml += '</table>'
   document.querySelector(".ifl-fund-performance .individualcard .chart-table .table").innerHTML = tableinnerhtml;
+}
+
+function formatDateToYYYYMMDD(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
