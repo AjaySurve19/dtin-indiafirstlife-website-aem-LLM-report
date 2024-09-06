@@ -31,66 +31,48 @@ export function renderMyApplication(applicationObj, identifier) {
         ]).then(function (responses) {
             console.log(responses);
 
-            $('.trackyourlife .apierror').text("");
             $('.res-message').remove();
 
             let policyStatus = responses[0]?.ESB_PolicyStatus_Resp?.Status;
             let ptsData = responses[1]?.PTS_DataResponse[0];
 
-            if (ptsData != undefined && ptsData != null && ptsData != "") {
-                if (policyStatus.toLowerCase().includes("wip") || policyStatus.toLowerCase().includes("pending")) {
-    
-                    simplifyFn(applicationNumber)
-                        .then(result => {
-                            let resultData = result;
-                            if (isMobile()) {
-                                $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, resultData));
-                                $('.track-yourlife-section').addClass('dsp-none');
-                            } else {
-                                $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, resultData));
-                                $('.track-yourlife-section').addClass('dsp-none');
-                            }
-                            if (document.querySelector('.iflloader-section') != "") {
-                                document.querySelector('.iflloader-section').style.display = "none";
-    
-                            }
-                        })
-                        .catch(error => {
-                            console.error('Error:', error);
-                            if (document.querySelector('.iflloader-section') != "") {
-                                document.querySelector('.iflloader-section').style.display = "none";
-    
-                            }
-                        });
-                } else {
-                    console.log("Policy Status is not Work in progress");
-                    if (isMobile()) {
-                        $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index, ''));
-                        $('.track-yourlife-section').addClass('dsp-none');
-                    } else {
-                        $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index, ''));
-                        $('.track-yourlife-section').addClass('dsp-none');
-                    }
-                    if (document.querySelector('.iflloader-section') != "") {
-                        document.querySelector('.iflloader-section').style.display = "none";
-    
-                    }
-                }
+
+            if (policyStatus.toLowerCase().includes("wip") || policyStatus.toLowerCase().includes("pending")) {
+
+                simplifyFn(applicationNumber)
+                    .then(result => {
+                        let resultData = result;
+                        if (isMobile()) {
+                            $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, resultData));
+                            $('.track-yourlife-section').addClass('dsp-none');
+                        } else {
+                            $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, resultData));
+                            $('.track-yourlife-section').addClass('dsp-none');
+                        }
+                        if (document.querySelector('.iflloader-section') != "") {
+                            document.querySelector('.iflloader-section').style.display = "none";
+
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                    });
             } else {
+                console.log("Policy Status is not Work in progress");
+                if (isMobile()) {
+                    $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index, ''));
+                    $('.track-yourlife-section').addClass('dsp-none');
+                } else {
+                    $('.policy-app-status').append(generateApplicationHTML(policyDetailEle, policyStatus, ptsData, index, ''));
+                    $('.track-yourlife-section').addClass('dsp-none');
+                }
                 if (document.querySelector('.iflloader-section') != "") {
                     document.querySelector('.iflloader-section').style.display = "none";
 
                 }
-                $(".trackapplicationstatus").addClass('dsp-none');
-                $(".track-yourlife-section").removeClass('dsp-none');
-                $('.trackyourlife .apierror').text(responses[1]?.PTS_DataResponse.Status);
             }
         }).catch(function (error) {
             console.error(error);
-            if (document.querySelector('.iflloader-section') != "") {
-                document.querySelector('.iflloader-section').style.display = "none";
-
-            }
         });
     });
     onmiDocSubmit();
@@ -544,7 +526,7 @@ function onmiDocSubmit() {
             try {
                 // Get the access token once
                 let access_token = await uploadOmniDocsTokenFn();
-                // console.log('Access Token:', access_token);
+                console.log('Access Token:', access_token);
 
                 // Upload all files using the retrieved token
                 await uploadOmniDocsFn(access_token, event);

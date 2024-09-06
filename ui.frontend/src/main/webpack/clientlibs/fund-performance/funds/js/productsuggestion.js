@@ -6,10 +6,11 @@ export function productshtml(response) {
     });
     var productsdata = groupBy(response, 'productName');
     document.querySelector(".ifl-fund-performance .productsuggestion").innerHTML = "";
-    var producthtml = '';
+   
     for (const productName in productsdata) {
 
         if (productsdata[productName].length > 0) {
+            var producthtml = '';
             var currentProduct = productsdata[productName][0];
             const htmlString = currentProduct.productBuyNowUrlAndCtaText.html;
             var tempElement = document.createElement('div');
