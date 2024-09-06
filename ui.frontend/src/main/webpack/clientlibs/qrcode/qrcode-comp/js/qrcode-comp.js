@@ -2,7 +2,6 @@ import { isFormValid } from "../../../navigationifl/header/js/validation";
 
 document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
-
     submitbtnfunctionality();
 });
 
