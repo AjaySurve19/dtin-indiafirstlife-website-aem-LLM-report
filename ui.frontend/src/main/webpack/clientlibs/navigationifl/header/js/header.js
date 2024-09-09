@@ -900,7 +900,7 @@ function resetHam() {
   $('.more-submenu_list').addClass('dsp-none');
   $('.main-mobile_heading_evt').removeClass("active");
   $('.submenu-list-inner').removeClass("active");
-$('.menu-main_plans').addClass("dsp-none");
+  $('.menu-main_plans').addClass("dsp-none");
   $('.deskhumb-drop-suboption-div').addClass("dsp-none");
   $('.more-wrapper_list-div.mobile_menu_submenu-evt').addClass('dsp-none');
   $('.menu_plans-submenu-wrapper.mobile_menu_submenu-evt').addClass('dsp-none');
