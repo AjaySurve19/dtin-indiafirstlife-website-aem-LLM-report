@@ -43,24 +43,38 @@ export function chartgenerate(fund, fundname) {
   // Format minDate and maxDate as "yyyy-mm-dd" strings
   var formattedMinDate = formatDateToYYYYMMDD(minDate);
   var formattedMaxDate = formatDateToYYYYMMDD(maxDate);
+  var formattedSeries2 = series2.map(function (series2Item) {
+    return {
+      x: new Date(series2Item.x).getTime(),  // Convert x to timestamp
+      y: parseFloat(series2Item.y)           // Convert y to numeric value
+    };
+  });
+
+  // Calculate tickAmount based on number of data points
+  function calculateTickAmount(data) {
+    var dataPoints = data.length;
+    if (dataPoints <= 4) {
+      return dataPoints; // Show one tick for each data point
+    } else if (dataPoints <= 10) {
+      return dataPoints - 1; // Show one less tick than data points
+    } else {
+      return 5; // Default number of ticks if data points are more than 10
+    }
+  }
+
+  // Determine tickAmount dynamically
+  var tickAmount = calculateTickAmount(series2);
+
   var options = {
     series: [
-      /* {
-         name: 'Benchmark',
-         type: 'line',
-         color: '#19417A',
-         data: series1,
- 
-       },*/
       {
         name: fundname,
         type: 'area',
         color: '#f4a537',
-        data: series2
+        data: formattedSeries2
       }
     ],
     chart: {
-      
       height: 368,
       type: 'line',
       stacked: false,
@@ -69,7 +83,7 @@ export function chartgenerate(fund, fundname) {
       }
     },
     stroke: {
-      width: [2, 2,],
+      width: [2],
       curve: 'smooth'
     },
     fill: {
@@ -78,7 +92,7 @@ export function chartgenerate(fund, fundname) {
         shade: 'dark',
         type: 'vertical',
         shadeIntensity: 0.9,
-        gradientToColors: ['#F2652259, #F2652200'],
+        gradientToColors: ['#F2652259', '#F2652200'], // Corrected to array
         opacityFrom: 0.9,
         opacityTo: 0.1,
         stops: [0, 100],
@@ -91,35 +105,26 @@ export function chartgenerate(fund, fundname) {
     xaxis: {
       type: 'datetime',
       axisTicks: {
-        "show": true,
-        "offsetX": 6
+        show: true,
       },
-      tickPlacement:'between',
-     
-      /* categories: series1.map(point => point.x),*/
-       tickAmount: '6',
+      tickPlacement: 'on',
       labels: {
-        // datetimeFormatter: {
-        //   month: 'MMM\'yyyy'
-        // }
+        offsetY: 2,
         format: 'dd MMM yyyy',
-        datetimeUTC: false,
-        showDuplicates: false,
-      }, title: {
-        text: "Date"
+        datetimeUTC: false
       },
-      min: new Date(formattedMinDate).getTime(),
-      max: new Date(formattedMaxDate).getTime()
+      title: {
+        text: 'Date'
+      },
+      min: new Date(minDate).getTime(),
+      max: new Date(maxDate).getTime(),
+      tickAmount: tickAmount
     },
     yaxis: {
       title: {
         text: 'NAV (in Rs.)'
-      }
+      },
     },
-    grid: {
-      position: 'front'
-    },
-
     grid: {
       show: true,
       borderColor: '#90A4AE',
@@ -127,15 +132,14 @@ export function chartgenerate(fund, fundname) {
       position: 'back',
       xaxis: {
         lines: {
-          show: true,
-         
+          show: true
         }
       },
       yaxis: {
         lines: {
           show: true
         }
-      },
+      }
     },
     legend: {
       position: 'bottom',
@@ -147,11 +151,13 @@ export function chartgenerate(fund, fundname) {
       zIndex: 1000,
       onItemHover: {
         highlightDataSeries: true
-      },
-    },
-
+      }
+    }
   };
-  console.log(options);
+  console.log('options', options);
+  console.log('series2', series2);
+  console.log('formattedMinDate', formattedMinDate);
+  console.log('formattedMaxDate ', formattedMaxDate);
 
 
   chart = new ApexCharts(document.querySelector("#chart"), options);
