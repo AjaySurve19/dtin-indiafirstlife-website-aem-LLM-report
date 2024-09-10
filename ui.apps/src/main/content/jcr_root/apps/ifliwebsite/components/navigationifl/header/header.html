@@ -536,7 +536,7 @@
                               <li
                                 class="${hoverNavContent.hoverNavtitleTag ? 'show-new':''}${hoverNavContent.hoverNavViewMore ? ' view-more':''}">
                                 <a href="${hoverNavContent.hoverNavContentTitleLink}"
-                                  target="${hoverNavContent.titleLinkTarget ? '_blank':''}">${hoverNavContent.hoverNavContentTitle}</a><img
+                                  target="${hoverNavContent.titleLinkTarget ? '_blank':''}">${hoverNavContent.hoverNavContentTitle} <span data-sly-test="${!hoverNavContent.hoverNavtitleItemsTag}" class="nav-list-tag">${hoverNavContent.hoverNavItemsTagText}</span></a><img
                                   data-sly-test="${hoverNavContent.hoverNavViewMore}"
                                   src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="xyx">
                               </li>
@@ -810,7 +810,7 @@
                             class="${hoverNavItemMob.hoverNavtitleItemsTag ? 'show-new':''}">
                             <a href="${hoverNavItemMob.hoverNavItemsTitleLink}"
                               class="menu-main_plans-name mobile_menu_submenu-evt"
-                              target="${hoverNavItemMob.titleItemsLinkTarget ? '_blank':''}"><span>${hoverNavItemMob.hoverNavItemsTitle}</span>
+                              target="${hoverNavItemMob.titleItemsLinkTarget ? '_blank':''}"><span>${hoverNavItemMob.hoverNavItemsTitle} <span data-sly-test="${!hoverNavItem.hoverNavItemsTagText}" class="nav-list-tag">${hoverNavItem.hoverNavItemsTagText}</span></span>
                               <img class="mobile_menu_submenu-toggle-evt"
                                 src="/content/dam/ifliwebsite/icons/right-arrow-icon.svg" alt="arrow"></a>
                             <div class="menu_plans-submenu-wrapper mobile_menu_submenu-evt dsp-none">

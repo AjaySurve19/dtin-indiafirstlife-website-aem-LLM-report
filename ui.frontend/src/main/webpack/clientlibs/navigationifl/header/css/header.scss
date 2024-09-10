@@ -503,8 +503,22 @@
                                 >a {
                                     position: relative;
 
-                                    &::after {
-                                        content: "New";
+                                    // &::after {
+                                    //     content: "";
+                                    //     display: block;
+                                    //     width: max-content;
+                                    //     padding: 2px 8px;
+                                    //     color: #FFEFE4;
+                                    //     font-family: $gotham-pro;
+                                    //     font-size: rem(12px);
+                                    //     line-height: 13.92px;
+                                    //     border-radius: 24px;
+                                    //     background: linear-gradient(126deg, #E16E38 -5.23%, #DA3832 117.52%);
+                                    //     position: absolute;
+                                    //     right: -46px;
+                                    //     bottom: -2px;
+                                    // }
+                                    .nav-list-tag {
                                         display: block;
                                         width: max-content;
                                         padding: 2px 8px;
