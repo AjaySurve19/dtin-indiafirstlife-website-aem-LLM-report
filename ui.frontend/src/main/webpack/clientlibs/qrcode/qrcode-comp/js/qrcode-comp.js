@@ -1,9 +1,32 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
-import { lmsLeadCreation } from "./api";
+import { ifscCodeDetails, ifscCodeToken, lmsLeadCreation, qrBranchFn } from "./api";
 
 document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
     submitbtnfunctionality();
+
+    let ifscCodeEle = document.getElementById('ifscCode');
+    ifscCodeEle.addEventListener('click', function (event) {
+        let value = event.target.value;
+
+        if (value.length > 10) {
+            ifscCodeToken().then(function (access_token) {
+                ifscCodeDetails(access_token, value).then(function (res) {
+                    console.log(res);
+                    let branchCode = res.branchCode;
+                    qrBranchFn(branchCode).then(function (res) {
+                        console.log(res);
+                    }).catch(function (err) {
+                        console.error(err);
+                    });
+                })
+            }).catch(function (err) {
+                console.error(err);
+            });
+        } else {
+            console.log('ifsc code value not valid');
+        }
+    })
 });
 
 
@@ -41,9 +64,9 @@ function submitbtnfunctionality() {
 
                 // API CALL WILL BE HERE
                 let formEle = document.querySelector('.qrcode-form');
-                lmsLeadCreation(formEle).then(function(res) {
+                lmsLeadCreation(formEle).then(function (res) {
                     console.log(res);
-                }).catch(function(e) {
+                }).catch(function (e) {
                     console.error(e)
                 })
                 // API CALL WILL BE HERE

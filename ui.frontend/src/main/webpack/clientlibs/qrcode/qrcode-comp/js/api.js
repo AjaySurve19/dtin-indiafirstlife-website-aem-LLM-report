@@ -21,8 +21,10 @@ export function ifscCodeToken() {
     });
 }
 
-export function ifscCodeDetails() {
+export function ifscCodeDetails(access_token, ifscCodeValue) {
     return new Promise(function (resolve, reject) {
+        console.log('ifscCodeValue', ifscCodeValue);
+
 
         var requestData = {
             "ifscCode": "UBIN0900583"
@@ -66,8 +68,10 @@ export function ifscCodeDetails() {
     });
 }
 
-export function qrBranchFn() {
+export function qrBranchFn(branchCode) {
     return new Promise(function (resolve, reject) {
+        console.log('branchCode', branchCode);
+
 
         var requestData = {
             "qrbranchCode": "A0003"
@@ -111,9 +115,25 @@ export function qrBranchFn() {
 export function lmsLeadCreation() {
     return new Promise(function (resolve, reject) {
 
-        let salutationName = document.querySelector('.qrcode-form .salutation-dropdown .selectedText').textContent.trim();
+        let firstName = document.getElementById('firstName').value;
+        let lastName = document.getElementById('lastName').value;
+        let mobileNumber = document.getElementById('mobileNumber').value;
+        let email = document.getElementById('email').value;
+        let ifscCode = document.getElementById('ifscCode').value;
+
+        let salutationName = document.querySelector('.qrcode-form .salutationDropdown .selectedText').textContent.trim();
         if (salutationName === "Select") {
             salutationName = null;
+        }
+
+        let productName = document.querySelector('.qrcode-form .productDropdown .selectedText').textContent.trim();
+        if (productName === "Select") {
+            productName = null;
+        }
+
+        let staffName = document.querySelector('.qrcode-form .staffDropdown .selectedText').textContent.trim();
+        if (staffName === "Select") {
+            staffName = null;
         }
 
         var requestData = {
