@@ -1,4 +1,5 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
+import { lmsLeadCreation } from "./api";
 
 document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
@@ -39,7 +40,12 @@ function submitbtnfunctionality() {
                 }
 
                 // API CALL WILL BE HERE
-
+                let formEle = document.querySelector('.qrcode-form');
+                lmsLeadCreation(formEle).then(function(res) {
+                    console.log(res);
+                }).catch(function(e) {
+                    console.error(e)
+                })
                 // API CALL WILL BE HERE
             }
         });
