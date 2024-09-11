@@ -1,4 +1,4 @@
-import { ctaInteraction,fundperformancesinceinceptionSelection} from "../../../analytics/js/data-layer";
+import { ctaInteraction, fundperformancesinceinceptionSelection } from "../../../analytics/js/data-layer";
 import { dropdownitems, charttokenization } from "./api";
 import { individualfundDetails } from "./render"
 document.addEventListener('DOMContentLoaded', function () {
@@ -19,95 +19,7 @@ export function slickcardsinit() {
   }
 
   $('.funddetails-cards .fundslick').each(function (index, element) {
-    if(element.querySelectorAll(".cards").length > 3){
-    if (element != null && element != undefined) {
-      if (element.classList.contains('slick-initialized')) {
-        $(element).slick('unslick');
-      }
-
-
-    }
-    var slickSlider = $(this);
-    var maxDots = 4;
-    var transformXIntervalNext = -18;
-    var transformXIntervalPrev = 18;
-
-    slickSlider.on('init', function (event, slick) {
-      slickSlider.find('ul.slick-dots').wrap("<div class='slick-dots-container'></div>");
-      slickSlider.find('ul.slick-dots li').each(function (index) {
-        $(this).addClass('dot-index-' + index);
-      });
-      slickSlider.find('ul.slick-dots').css('transform', 'translateX(0)');
-      setBoundaries(slickSlider, 'default');
-    });
-
-    var transformCount = 0;
-    slickSlider.on('beforeChange', function (event, slick, currentSlide, nextSlide) {
-      var totalCount = slickSlider.find('.slick-dots li').length;
-      if (totalCount > maxDots) {
-        if (nextSlide > currentSlide) {
-          if (slickSlider.find('ul.slick-dots li.dot-index-' + nextSlide).hasClass('n-small-1')) {
-            if (!slickSlider.find('ul.slick-dots li:last-child').hasClass('n-small-1')) {
-              transformCount = transformCount + transformXIntervalNext;
-              slickSlider.find('ul.slick-dots li.dot-index-' + nextSlide).removeClass('n-small-1');
-              var nextSlidePlusOne = nextSlide + 1;
-              slickSlider.find('ul.slick-dots li.dot-index-' + nextSlidePlusOne).addClass('n-small-1');
-              slickSlider.find('ul.slick-dots').css('transform', 'translateX(' + transformCount + 'px)');
-              var pPointer = nextSlide - 3;
-              var pPointerMinusOne = pPointer - 1;
-              slickSlider.find('ul.slick-dots li').eq(pPointerMinusOne).removeClass('p-small-1');
-              slickSlider.find('ul.slick-dots li').eq(pPointer).addClass('p-small-1');
-            }
-          }
-        }
-        else {
-          if (slickSlider.find('ul.slick-dots li.dot-index-' + nextSlide).hasClass('p-small-1')) {
-            if (!slickSlider.find('ul.slick-dots li:first-child').hasClass('p-small-1')) {
-              transformCount = transformCount + transformXIntervalPrev;
-              slickSlider.find('ul.slick-dots li.dot-index-' + nextSlide).removeClass('p-small-1');
-              var nextSlidePlusOne = nextSlide - 1;
-              slickSlider.find('ul.slick-dots li.dot-index-' + nextSlidePlusOne).addClass('p-small-1');
-              slickSlider.find('ul.slick-dots').css('transform', 'translateX(' + transformCount + 'px)');
-              var nPointer = currentSlide + 3;
-              var nPointerMinusOne = nPointer - 1;
-              slickSlider.find('ul.slick-dots li').eq(nPointer).removeClass('n-small-1');
-              slickSlider.find('ul.slick-dots li').eq(nPointerMinusOne).addClass('n-small-1');
-            }
-          }
-        }
-      }
-    });
-
-    slickSlider.slick({
-      slidesToShow: 3,
-      slidesToScroll: 1,
-      infinite: false,
-      dots: false,
-      arrows: true,
-      responsive: [
-        {
-          breakpoint: 1024,
-          settings: {
-            slidesToShow: 3,
-            slidesToScroll: 1,
-
-          }
-        },
-        {
-          breakpoint: 768,
-          settings: {
-            slidesToShow: 1.18,
-            arrows: false,
-            dots: true,
-            slidesToScroll: 1
-          }
-        }]
-    });}
-  });
-
-  if (window.matchMedia("(max-width: 767px)").matches) {
-    $('.fundslick-mob').each(function (index, element) {
-      if(element.querySelectorAll(".cards").length > 1){
+    if (element.querySelectorAll(".cards").length > 3) {
       if (element != null && element != undefined) {
         if (element.classList.contains('slick-initialized')) {
           $(element).slick('unslick');
@@ -192,6 +104,95 @@ export function slickcardsinit() {
           }]
       });
     }
+  });
+
+  if (window.matchMedia("(max-width: 767px)").matches) {
+    $('.fundslick-mob').each(function (index, element) {
+      if (element.querySelectorAll(".cards").length > 1) {
+        if (element != null && element != undefined) {
+          if (element.classList.contains('slick-initialized')) {
+            $(element).slick('unslick');
+          }
+
+
+        }
+        var slickSlider = $(this);
+        var maxDots = 4;
+        var transformXIntervalNext = -18;
+        var transformXIntervalPrev = 18;
+
+        slickSlider.on('init', function (event, slick) {
+          slickSlider.find('ul.slick-dots').wrap("<div class='slick-dots-container'></div>");
+          slickSlider.find('ul.slick-dots li').each(function (index) {
+            $(this).addClass('dot-index-' + index);
+          });
+          slickSlider.find('ul.slick-dots').css('transform', 'translateX(0)');
+          setBoundaries(slickSlider, 'default');
+        });
+
+        var transformCount = 0;
+        slickSlider.on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+          var totalCount = slickSlider.find('.slick-dots li').length;
+          if (totalCount > maxDots) {
+            if (nextSlide > currentSlide) {
+              if (slickSlider.find('ul.slick-dots li.dot-index-' + nextSlide).hasClass('n-small-1')) {
+                if (!slickSlider.find('ul.slick-dots li:last-child').hasClass('n-small-1')) {
+                  transformCount = transformCount + transformXIntervalNext;
+                  slickSlider.find('ul.slick-dots li.dot-index-' + nextSlide).removeClass('n-small-1');
+                  var nextSlidePlusOne = nextSlide + 1;
+                  slickSlider.find('ul.slick-dots li.dot-index-' + nextSlidePlusOne).addClass('n-small-1');
+                  slickSlider.find('ul.slick-dots').css('transform', 'translateX(' + transformCount + 'px)');
+                  var pPointer = nextSlide - 3;
+                  var pPointerMinusOne = pPointer - 1;
+                  slickSlider.find('ul.slick-dots li').eq(pPointerMinusOne).removeClass('p-small-1');
+                  slickSlider.find('ul.slick-dots li').eq(pPointer).addClass('p-small-1');
+                }
+              }
+            }
+            else {
+              if (slickSlider.find('ul.slick-dots li.dot-index-' + nextSlide).hasClass('p-small-1')) {
+                if (!slickSlider.find('ul.slick-dots li:first-child').hasClass('p-small-1')) {
+                  transformCount = transformCount + transformXIntervalPrev;
+                  slickSlider.find('ul.slick-dots li.dot-index-' + nextSlide).removeClass('p-small-1');
+                  var nextSlidePlusOne = nextSlide - 1;
+                  slickSlider.find('ul.slick-dots li.dot-index-' + nextSlidePlusOne).addClass('p-small-1');
+                  slickSlider.find('ul.slick-dots').css('transform', 'translateX(' + transformCount + 'px)');
+                  var nPointer = currentSlide + 3;
+                  var nPointerMinusOne = nPointer - 1;
+                  slickSlider.find('ul.slick-dots li').eq(nPointer).removeClass('n-small-1');
+                  slickSlider.find('ul.slick-dots li').eq(nPointerMinusOne).addClass('n-small-1');
+                }
+              }
+            }
+          }
+        });
+
+        slickSlider.slick({
+          slidesToShow: 3,
+          slidesToScroll: 1,
+          infinite: false,
+          dots: false,
+          arrows: true,
+          responsive: [
+            {
+              breakpoint: 1024,
+              settings: {
+                slidesToShow: 3,
+                slidesToScroll: 1,
+
+              }
+            },
+            {
+              breakpoint: 768,
+              settings: {
+                slidesToShow: 1.18,
+                arrows: false,
+                dots: true,
+                slidesToScroll: 1
+              }
+            }]
+        });
+      }
     });
   }
 }
@@ -199,11 +200,11 @@ export function slickcardsinit() {
 
 export function otherfundsSlick() {
   if (document.querySelector(".otherfunds .fundslick") != null && document.querySelector(".otherfunds .fundslick") != undefined) {
-    
+
     if ($(".otherfunds .fundslick").hasClass('slick-initialized')) {
       $(".otherfunds .fundslick").slick('unslick');
     }
-   
+
     function setBoundries(slick, state) {
       if (state === 'default') {
         slick.find('ul.slick-dots li').eq(4).addClass('n-small-1');
@@ -305,32 +306,31 @@ export function otherfundsSlick() {
 
 /**Slick to init the Products suggestion cards*/
 export function productslick() {
-
-  // product suggestion slick
-  //if (window.matchMedia("(max-width: 767px)").matches) {
-  if ($(".prod-card-main").hasClass('slick-initialized')) {
-    $(".prod-card-main").slick('unslick');
+  if ($(".prod-card-main .prod-card").length > 3) {
+    $(".prod-card-main").slick({
+      slidesToShow: 3,
+      slidesToScroll: 1,
+      infinite: false,
+      dots: false,
+      arrows: true,
+    });
+  } else if ($(".prod-card-main .prod-card").length > 1) {
+    if (innerWidth < 767) {
+      $(".prod-card-main").slick({
+        responsive: [
+          {
+            breakpoint: 768,
+            settings: {
+              slidesToShow: 1.18,
+              arrows: false,
+              dots: true,
+              slidesToScroll: 1,
+              infinite: false,
+            }
+          }]
+      })
+    }
   }
-  // Viewport is less or equal to 700 pixels wide
-  $(".prod-card-main").slick({
-    slidesToShow: 3,
-    slidesToScroll: 1,
-    infinite: false,
-    dots: false,
-    arrows: true,
-    responsive: [
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 1.18,
-          arrows: false,
-          dots: true,
-          slidesToScroll: 1,
-
-        }
-      }]
-  });
-  //}
 }
 
 /**Function To init Calender of from and to date */
@@ -338,85 +338,85 @@ function calenderinit() {
   // from date
   var inputField = document.querySelectorAll('.calInput');
   if (inputField.length > 0) {
-      inputField.forEach(function (inputField) {
-          if (!inputField.datePicker) {
-              inputField.datePicker = datePicker;
-              var datePicker = airDatePickerFn(inputField);
-              inputField.datePicker = datePicker;
+    inputField.forEach(function (inputField) {
+      if (!inputField.datePicker) {
+        inputField.datePicker = datePicker;
+        var datePicker = airDatePickerFn(inputField);
+        inputField.datePicker = datePicker;
 
-              // Event listener for input changes
-              inputField.addEventListener('input', function (event) {
-                  var inputValue = inputField.value;
-                  var inputValue = inputField.value;
+        // Event listener for input changes
+        inputField.addEventListener('input', function (event) {
+          var inputValue = inputField.value;
+          var inputValue = inputField.value;
 
-                  // Remove any characters that are not digits or slash (/)
-                  var sanitizedValue = inputValue.replace(/[^\d\/]/g, '');
-                  // Update the input field value with the sanitized value
-                  inputField.value = sanitizedValue;
-                  // Check if the input matches the format "dd/mm/yyyy" with slashes
-                  if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
-                      var dateParts = inputValue.split('/');
-                      var selectedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
+          // Remove any characters that are not digits or slash (/)
+          var sanitizedValue = inputValue.replace(/[^\d\/]/g, '');
+          // Update the input field value with the sanitized value
+          inputField.value = sanitizedValue;
+          // Check if the input matches the format "dd/mm/yyyy" with slashes
+          if (/^\d{2}\/\d{2}\/\d{4}$/.test(inputValue)) {
+            var dateParts = inputValue.split('/');
+            var selectedDate = new Date(dateParts[2], dateParts[1] - 1, dateParts[0]);
 
-                      // Check if the entered date is valid
-                      if (!isNaN(selectedDate.getTime())) {
-                          // Destroy existing datepicker instance
-                          datePicker.destroy();
+            // Check if the entered date is valid
+            if (!isNaN(selectedDate.getTime())) {
+              // Destroy existing datepicker instance
+              datePicker.destroy();
 
-                          // Reinitialize datepicker with selected date
-                          datePicker = airDatePickerFn(inputField);
-                          datePicker.selectDate(selectedDate);
-                          datePicker.show();
-                      }
-                  } else if (/^\d{1,2}$/.test(inputValue)) { // Check if input is one or two digits
-                      if (parseInt(inputValue) > 31) return; // Prevent entering invalid day
-                      if (inputValue.length === 2 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after day input
-                  } else if (/^\d{2}\/\d{1,2}$/.test(inputValue)) { // Check if input is in format dd/m or dd/mm
-                      var parts = inputValue.split('/');
-                      if (parseInt(parts[1]) > 12) return; // Prevent entering invalid month
-                      if (inputValue.length === 5 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after month input
-                  } else if (/^\d{2}\/\d{2}\/\d{1,4}$/.test(inputValue)) { // Check if input is in format dd/mm/yyyy
-                      if (inputValue.length > 10) {
-                          inputField.value = inputValue.value.slice(0, 10);
-                      }
-                      if (inputValue.length === 10 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after year input
-                  }
-
-                  // Remove slash if user deletes it with backspace
-                  if (event.inputType === 'deleteContentBackward' && inputValue.length === 2) {
-                      inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
-                  } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 5) {
-                      inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
-                  } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 10) {
-                      inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
-                  }
-
-                  if (inputValue == '') {
-                      $(inputField).removeClass('error-active');
-                      $(inputField).next('.error-txt').removeClass('d-block');
-                  }
-              });
-
-              // Event listener for date selection
-              datePicker.on('selectDate', function (date) {
-                  var formattedDate = formatDate(date); // Custom function to format date as "dd/mm/yyyy"
-                  inputField.value = formattedDate;
-                  datePicker.hide();
-              });
-
-              inputField.addEventListener('keydown', function (event) {
-                  if ((inputField.value.length === 2 || inputField.value.length === 5) && !['Backspace', 'Delete'].includes(event.key)) {
-                      event.preventDefault(); // Prevent typing more than 2 digits for day and month
-                  } else if (inputField.value.length >= 10 && !['Backspace', 'Delete'].includes(event.key)) {
-                      if (inputField.value.length > 10) {
-
-                          inputField.value = inputField.value.slice(0, 10);
-                      }
-                      event.preventDefault(); // Prevent typing more than 4 digits for year
-                  }
-              });
+              // Reinitialize datepicker with selected date
+              datePicker = airDatePickerFn(inputField);
+              datePicker.selectDate(selectedDate);
+              datePicker.show();
+            }
+          } else if (/^\d{1,2}$/.test(inputValue)) { // Check if input is one or two digits
+            if (parseInt(inputValue) > 31) return; // Prevent entering invalid day
+            if (inputValue.length === 2 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after day input
+          } else if (/^\d{2}\/\d{1,2}$/.test(inputValue)) { // Check if input is in format dd/m or dd/mm
+            var parts = inputValue.split('/');
+            if (parseInt(parts[1]) > 12) return; // Prevent entering invalid month
+            if (inputValue.length === 5 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after month input
+          } else if (/^\d{2}\/\d{2}\/\d{1,4}$/.test(inputValue)) { // Check if input is in format dd/mm/yyyy
+            if (inputValue.length > 10) {
+              inputField.value = inputValue.value.slice(0, 10);
+            }
+            if (inputValue.length === 10 && event.inputType !== 'deleteContentBackward') inputField.value += '/'; // Automatically add slash after year input
           }
-      });
+
+          // Remove slash if user deletes it with backspace
+          if (event.inputType === 'deleteContentBackward' && inputValue.length === 2) {
+            inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+          } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 5) {
+            inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+          } else if (event.inputType === 'deleteContentBackward' && inputValue.length === 10) {
+            inputField.value = inputValue.slice(0, -1); // Remove last character (slash)
+          }
+
+          if (inputValue == '') {
+            $(inputField).removeClass('error-active');
+            $(inputField).next('.error-txt').removeClass('d-block');
+          }
+        });
+
+        // Event listener for date selection
+        datePicker.on('selectDate', function (date) {
+          var formattedDate = formatDate(date); // Custom function to format date as "dd/mm/yyyy"
+          inputField.value = formattedDate;
+          datePicker.hide();
+        });
+
+        inputField.addEventListener('keydown', function (event) {
+          if ((inputField.value.length === 2 || inputField.value.length === 5) && !['Backspace', 'Delete'].includes(event.key)) {
+            event.preventDefault(); // Prevent typing more than 2 digits for day and month
+          } else if (inputField.value.length >= 10 && !['Backspace', 'Delete'].includes(event.key)) {
+            if (inputField.value.length > 10) {
+
+              inputField.value = inputField.value.slice(0, 10);
+            }
+            event.preventDefault(); // Prevent typing more than 4 digits for year
+          }
+        });
+      }
+    });
   }
 }
 
@@ -461,10 +461,10 @@ function charttabclick() {
     $(this).addClass("active")
     fundperformancesinceinceptionSelection(document.querySelector(".ifl-fund-performance [data-dropdown-key='productuin'] .selectedText").innerHTML.includes("Select") ? "" : document.querySelector(".ifl-fund-performance [data-dropdown-key='productuin'] .selectedText").innerHTML,
       document.querySelector(".ifl-fund-performance [data-dropdown-key='fundname'] .selectedText").innerHTML.includes("Select") ? "" : document.querySelector(".ifl-fund-performance [data-dropdown-key='fundname'] .selectedText").innerHTML,
-      document.querySelector(".ifl-fund-performance .individualcard [data-fundetails=riskcategory]").innerHTML.includes("Select") ? "" :document.querySelector(".ifl-fund-performance .individualcard [data-fundetails=riskcategory]").innerHTML,
+      document.querySelector(".ifl-fund-performance .individualcard [data-fundetails=riskcategory]").innerHTML.includes("Select") ? "" : document.querySelector(".ifl-fund-performance .individualcard [data-fundetails=riskcategory]").innerHTML,
       document.querySelector(".chart-table .filters li.active p").innerHTML, 'fund performance',
       document.querySelector(".ifl-fund-performance .individualcard [data-fundcode").getAttribute('data-fundcode')
-      )
+    )
     charttokenization($(this).attr("data-tabkey"));
   })
 }
@@ -476,7 +476,7 @@ export function viewAllBtn() {
     params.addEventListener("click", function (event) {
       event.stopImmediatePropagation();
       event.stopPropagation();
-      $('.calInput').each(function() {
+      $('.calInput').each(function () {
         $(this).val("");
       })
       calenderinit()
@@ -484,13 +484,13 @@ export function viewAllBtn() {
       let ctaTitle = "";
       if (event.target.closest('.funddetails-cards') != null) {
         ctaTitle = event.target.closest('.fund-cat.funds').querySelector(".title").innerText.trim();
-      } else { 
+      } else {
         ctaTitle = event.target.closest('.otherfunds').querySelector(".title").innerText.trim()
       }
       let applicationId = "";
       let productId = ""
       let componentName = "fund performance";
-      ctaInteraction(ctaText, ctaTitle, componentName,applicationId,productId);
+      ctaInteraction(ctaText, ctaTitle, componentName, applicationId, productId);
       if (document.querySelector(".ifl-fund-performance .fund-detail-main").style.display == 'none' || document.querySelector(".ifl-fund-performance .fund-detail-main").style.display == 'none') {
         document.querySelector(".ifl-fund-performance .fund-detail-main").style.display = 'block';
       }
@@ -498,7 +498,7 @@ export function viewAllBtn() {
         cards.style.display = 'none';
       });
       individualfundDetails(event);
-      
+
       document.querySelectorAll('.dropdown-content').forEach(function (container) {
         container.classList.remove("dsp-block");
         container.classList.add("dsp-none");
