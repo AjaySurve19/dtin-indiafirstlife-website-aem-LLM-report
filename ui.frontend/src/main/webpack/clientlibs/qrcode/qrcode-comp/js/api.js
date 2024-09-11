@@ -119,7 +119,6 @@ export function lmsLeadCreation() {
         let lastName = document.getElementById('lastName').value;
         let mobileNumber = document.getElementById('mobileNumber').value;
         let email = document.getElementById('email').value;
-        let ifscCode = document.getElementById('ifscCode').value;
 
         let salutationName = document.querySelector('.qrcode-form .salutationDropdown .selectedText').textContent.trim();
         if (salutationName === "Select") {
@@ -136,50 +135,52 @@ export function lmsLeadCreation() {
             staffName = null;
         }
 
+        let currentDate = new Date();
+
         var requestData = {
-            "SPCode": "B0088188",
-            "Email": "rohan21100002g@gmail.com",
-            "ProductName": "IndiaFirst Life Guaranteed Annuity Plan",
+            "SPCode": spCode,
+            "Email": email,
+            "ProductName": productName,
             "UploadBill": "",
             "ApplicationRemarks": "",
-            "ChannelCode": "BAZH0003",
-            "ModifiedBy": "100002",
+            "ChannelCode": channelCode,
+            "ModifiedBy": bdmCode,
             "Reason": "",
             "AgencyLead": "",
             "LeadStatus": "New Customer",
             "LeadTypeName": "",
-            "MeetingStartDateTime": "2024-09-04T16:55:17",
+            "MeetingStartDateTime": currentDate,
             "VehicleTypeName": "",
-            "IsClaimRequired": true,
+            "IsClaimRequired": false,
             "AlternateNo": "",
             "Remarks": "",
             "EngagmentName": "",
-            "ISleadHasMeeting": true,
+            "ISleadHasMeeting": false,
             "SPTypeName": "",
             "BillFileName": "",
             "LeadSourceName": "QRCode",
-            "MobileNo": "9082574204",
+            "MobileNo": mobileNumber,
             "PremiumCollected": 0,
             "AdvisorName": "",
-            "CreatedBy": "1005970",
-            "FirstName": "Ajay2",
+            "CreatedBy": bdmCode,
+            "FirstName": firstName,
             "Applicationno": "",
             "ActivityID": 0,
             "SourceName": "QRCODE",
             "IncomeGroup": "",
-            "SalutationName": "Mr",
-            "LGCode": "B0092893",
-            "AssignedTo": "100002",
+            "SalutationName": salutationName,
+            "LGCode": lgCode,
+            "AssignedTo": bdmCode,
             "ExpectedPremium": 0,
             "Profession": "",
             "Campaign": "QR",
             "PriorityName": "Hot",
             "TransportMode": "",
-            "LastName": "Jadhav",
+            "LastName": lastName,
             "OtherReason": "",
-            "MeetingEndDateTime": "2024-09-04T16:55:17",
+            "MeetingEndDateTime": currentDate,
             "MeetingDuration": 0,
-            "BranchCode": "B3370",
+            "BranchCode": branchCode,
             "Location": ""
         }
 
