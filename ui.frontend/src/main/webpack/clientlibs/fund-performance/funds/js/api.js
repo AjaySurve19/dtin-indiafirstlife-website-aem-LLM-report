@@ -246,7 +246,8 @@ function chartdata(access_token, requestobj) {
       "Authorization": "Bearer " + access_token
     }
   }
-  let apiUrl = apiConfig.fundhistory;
+  // let apiUrl = apiConfig.fundhistory;
+  let apiUrl = "https://apig.indiafirstlife.com/website_data/getFundDetails";
 
   callPostAPI(apiUrl, requestJson).then(function (resp) {
   //   var resp = [
