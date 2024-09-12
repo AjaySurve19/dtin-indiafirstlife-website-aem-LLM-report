@@ -143,9 +143,9 @@ function getCleanUrl(url) {
 
 if (window.matchMedia("(max-width: 768px)").matches) {
   const shareData = {
-    title: "MDN",
-    text: "Learn web development on MDN!",
-    url: "https://developer.mozilla.org",
+    title: location.host,
+    text: location.hostname,
+    url: location.href,
   };
 
   const btn = document.querySelector(
