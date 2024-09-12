@@ -47,7 +47,9 @@
             "omiuploadDoc": ocdObj['tyk_ndp_apiDomain'] + "/buyonlineoauth/service/bpm-upload-omnidoc",
             "getsimplifycfrToken": ocdObj['tyk_ndp_apiDomain'] + "getsimplifycfr/oauth/token/",
             "getsimplifycfr": ocdObj['tyk_ndp_apiDomain'] + "/getsimplifycfr/",
-            "cfrCodeDetails": ocdObj['tyk_ndp_apiDomain'] + "/website_data/cfrMasterDetails"
+            "cfrCodeDetails": ocdObj['tyk_ndp_apiDomain'] + "/website_data/cfrMasterDetails",
+            "qrBranchDetails": ocdObj['tyk_ndp_apiDomain'] + "/api_fetchqrbranchdetails/",
+            "getQrCodeMasterDetails": ocdObj['tyk_ndp_apiDomain'] + "/website_data/getQrCodeMasterDetails",
 
         }
         return {
