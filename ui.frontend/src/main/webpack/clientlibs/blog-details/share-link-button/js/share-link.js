@@ -142,23 +142,39 @@ function getCleanUrl(url) {
 // Create the share data object
 
 if (window.matchMedia("(max-width: 768px)").matches) {
+
+  function shareText() {
+    let podcastsText = document.querySelector(".podcastDetailsComponent .podcast-episode__wrap h2")?.textContent.trim();
+    let indiasFirstBlogs = document.querySelector('.treasure-content .treasure-content-container .treasure-title')?.textContent.trim();
+    let insuranceBlogs = document.querySelector('.accidental-details-container .accidental-tittle .heading .cmp-text p')?.textContent.trim();
+  
+    if (location.href.includes("knowledge-center")) {
+      // console.log(podcastsText);
+      return podcastsText;
+    } else if (location.href.includes("insurance-ki-kitaab")) {
+      // console.log(insuranceBlogs);
+      return insuranceBlogs;
+    } else {
+      // console.log(indiasFirstBlogs);
+      return indiasFirstBlogs;
+    }
+  }
+
   const shareData = {
-    title: location.host,
-    text: location.hostname,
+    title: shareText(),  // Use the return value of shareText here
+    text: shareText(),   // Use the return value of shareText here
     url: location.href,
   };
 
-  const btn = document.querySelector(
-    ".share-link__wrapper .share-link__button"
-  );
+  const btn = document.querySelector(".share-link__wrapper .share-link__button");
 
   // Share must be triggered by "user activation"
   btn.addEventListener("click", async () => {
     try {
       await navigator.share(shareData);
-      console.log("successful");
+      console.log("Share successful");
     } catch (err) {
-      console.log("erroe");
+      console.log("Error during sharing:", err);  // Fixed typo and added error detail
     }
   });
 } else {
