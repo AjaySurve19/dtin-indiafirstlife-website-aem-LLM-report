@@ -27,7 +27,7 @@ export function ifscCodeDetails(access_token, ifscCodeValue) {
 
 
         var requestData = {
-            "ifscCode": "UBIN0900583"
+            "ifscCode": ifscCodeValue
         }
 
         var requestJson = {
@@ -68,18 +68,21 @@ export function ifscCodeDetails(access_token, ifscCodeValue) {
     });
 }
 
-export function qrBranchFn(branchCode) {
+export function qrBranchFn(branchCodeDetails) {
     return new Promise(function (resolve, reject) {
-        console.log('branchCode', branchCode);
+        console.log('branchCode', branchCodeDetails);
 
 
         var requestData = {
-            "qrbranchCode": "A0003"
+            "qrbranchCode": branchCodeDetails.branchCode
         }
 
         var requestJson = {
             "requestJson": {
                 "data": aes.encrypt(secretKey, JSON.stringify(requestData))
+            },
+            "headerJson": {
+                "Authorization": "Basic Qk9CQVBJOmFwaWJvYkAxMjM=",
             }
         }
 
@@ -88,7 +91,8 @@ export function qrBranchFn(branchCode) {
 
         // }
 
-        let apiUrl = apiConfig.qrBranchDetails;
+        // let apiUrl = apiConfig.qrBranchDetails;
+        let apiUrl = "https://api.indiafirstlife.com/api_fetchqrbranchdetails/";
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {

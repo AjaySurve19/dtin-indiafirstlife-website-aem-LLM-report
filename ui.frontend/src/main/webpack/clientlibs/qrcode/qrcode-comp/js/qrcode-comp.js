@@ -1,30 +1,47 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { ifscCodeDetails, ifscCodeToken, lmsLeadCreation, qrBranchFn } from "./api";
+import { renderDropdown } from "./render";
 
 document.addEventListener('DOMContentLoaded', function () {
+    $('.qrcode-main-container').addClass('dsp-none');
     crossIconFunctionalityEvents();
     submitbtnfunctionality();
 
-    let ifscCodeEle = document.getElementById('ifscCode');
-    ifscCodeEle.addEventListener('click', function (event) {
-        let value = event.target.value;
+    document.getElementById('ifscCode').addEventListener('input', async function (event) {
+        const ifscCodeEle = event.target;
+        const originalValue = ifscCodeEle.value;
+        const upperCaseValue = originalValue.toUpperCase();
 
-        if (value.length > 10) {
-            ifscCodeToken().then(function (access_token) {
-                ifscCodeDetails(access_token, value).then(function (res) {
-                    console.log(res);
-                    let branchCode = res.branchCode;
-                    qrBranchFn(branchCode).then(function (res) {
-                        console.log(res);
-                    }).catch(function (err) {
-                        console.error(err);
-                    });
-                })
-            }).catch(function (err) {
-                console.error(err);
-            });
+        ifscCodeEle.value = upperCaseValue;
+
+        if (upperCaseValue.length > 10) {
+            try {
+                const accessToken = await ifscCodeToken();
+                const res = await ifscCodeDetails(accessToken, upperCaseValue);
+                console.log(res.data[0]);
+
+                const branchCodeDetails = res.data[0];
+                const qrResult = await qrBranchFn(branchCodeDetails);
+                console.log(qrResult);
+                renderDropdown(qrResult);
+            } catch (error) {
+                console.error('An error occurred:', error);
+            }
         } else {
-            console.log('ifsc code value not valid');
+            console.log('IFSC code value not valid');
+        }
+    });
+
+    let link = document.querySelectorAll('.qrcode-btns-main-cont .qrcode-btns-teaser .cmp-teaser__action-link');
+
+    link.forEach(function (item) {
+        if (item.href.split('#')[1] != "" && item.href.split('#')[1] != undefined) {
+            item.addEventListener('click', function (e) {
+                console.log(e.target);
+                let id = e.target.href.split('#')[1];
+                document.querySelector('.qrcode-btns-main-cont').classList.add('dsp-none');
+                document.getElementById(id).parentElement.classList.remove('dsp-none');
+            })
         }
     })
 });
