@@ -102,7 +102,7 @@ export function qrBranchFn(branchCodeDetails) {
 
                 var response = aes.decrypt(secretKey, resp.responseJson.response);
                 response = JSON.parse(response);
-                resolve(response);
+                resolve(response, branchCodeDetails);
             } else {
                 reject(resp.responseJson.errorMessage);
             }
