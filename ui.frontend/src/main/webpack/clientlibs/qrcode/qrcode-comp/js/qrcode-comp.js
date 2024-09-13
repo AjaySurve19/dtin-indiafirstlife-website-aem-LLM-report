@@ -1,32 +1,127 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { ifscCodeDetails, ifscCodeToken, lmsLeadCreation, qrBranchFn } from "./api";
+import { renderDropdown } from "./render";
 
 document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
     submitbtnfunctionality();
+    // Attach the error checking function to click events
 
-    let ifscCodeEle = document.getElementById('ifscCode');
-    ifscCodeEle.addEventListener('click', function (event) {
-        let value = event.target.value;
-
-        if (value.length > 10) {
-            ifscCodeToken().then(function (access_token) {
-                ifscCodeDetails(access_token, value).then(function (res) {
-                    console.log(res);
-                    let branchCode = res.branchCode;
-                    qrBranchFn(branchCode).then(function (res) {
-                        console.log(res);
-                    }).catch(function (err) {
-                        console.error(err);
-                    });
-                })
-            }).catch(function (err) {
-                console.error(err);
-            });
-        } else {
-            console.log('ifsc code value not valid');
-        }
+    Array.from($('.dropdown_container.qrcodeform-dropdown:visible li')).forEach(function (eleLi) {
+        $(eleLi).on('click', function (event) {
+            let curTarget = event.target.closest('li');
+            if ($(curTarget).attr('data-value').toLowerCase() == 'select') {
+                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').next().addClass('dsp-block');
+                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').next().text('This field is required');
+                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').addClass('error-active');
+            } else {
+                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').next().addClass('dsp-none');
+                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').next().text('');
+                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').removeClass('error-active');
+            }
+        })
     })
+
+
+    document.getElementById('ifscCode').addEventListener('input', async function (event) {
+        const ifscCodeEle = event.target;
+        const originalValue = ifscCodeEle.value;
+        const upperCaseValue = originalValue.toUpperCase();
+
+        ifscCodeEle.value = upperCaseValue;
+
+        if (upperCaseValue.length > 10) {
+            try {
+                const accessToken = await ifscCodeToken();
+                const res = await ifscCodeDetails(accessToken, upperCaseValue);
+                console.log(res.data[0]);
+
+                const branchCodeDetails = res.data[0];
+                // const qrResult = await qrBranchFn(branchCodeDetails);
+                // console.log(qrResult);
+                let qrResult = {
+                    "qrBranchList": [
+                        {
+                            "branchName": "BILARI ",
+                            "lgCode": "B0113735",
+                            "lgName": "KUMARI ANJU",
+                            "spCode": "DB164761",
+                            "spName": "MAYANK SIROHI",
+                            "channelCode": "BAZH0003",
+                            "bdmAgentCode": "1005210",
+                            "bdmAgentName": "Nidhish Saxena"
+                        },
+                        {
+                            "branchName": "BILARI ",
+                            "lgCode": "B0117420",
+                            "lgName": "DIGRA AMANDEEP",
+                            "spCode": "DB164761",
+                            "spName": "MAYANK SIROHI",
+                            "channelCode": "BAZH0003",
+                            "bdmAgentCode": "1005210",
+                            "bdmAgentName": "Nidhish Saxena"
+                        },
+                        {
+                            "branchName": "BILARI ",
+                            "lgCode": "B0126813",
+                            "lgName": "SHIVAM VISHNOI",
+                            "spCode": "DB164761",
+                            "spName": "MAYANK SIROHI",
+                            "channelCode": "BAZH0003",
+                            "bdmAgentCode": "1005210",
+                            "bdmAgentName": "Nidhish Saxena"
+                        },
+                        {
+                            "branchName": "BILARI ",
+                            "lgCode": "VB175885",
+                            "lgName": "VERMA ABHAY",
+                            "spCode": "DB164761",
+                            "spName": "MAYANK SIROHI",
+                            "channelCode": "BAZH0003",
+                            "bdmAgentCode": "1005210",
+                            "bdmAgentName": "Nidhish Saxena"
+                        }
+                    ]
+                }
+                renderDropdown(qrResult.qrBranchList);
+            } catch (error) {
+                console.error('An error occurred:', error);
+            }
+        } else {
+            console.log('IFSC code value not valid');
+        }
+    });
+
+    let staffName = document.querySelectorAll('.qrcode-form .staffDropdown li');
+    staffName.forEach(function (eleLi) {
+
+        eleLi.addEventListener('click', function(e) {
+            debugger
+        })
+
+    })
+
+    let links = document.querySelectorAll('.qrcode-btns-main-cont .qrcode-btns-teaser .cmp-teaser__action-link');
+
+    links.forEach(function (item) {
+        if (item.href.split('#')[1] !== "" && item.href.split('#')[1] !== undefined) {
+            item.addEventListener('click', function (e) {
+                e.preventDefault(); // Prevent the default link behavior
+
+                // Extract the ID from the link's href
+                let id = e.target.href.split('#')[1];
+
+                // Hide the current container
+                document.querySelector('.qrcode-btns-main-cont').classList.add('dsp-none');
+
+                // Show the targeted container
+                document.getElementById(id).parentElement.style.display = "block";
+
+                // Scroll to the top of the page
+                window.scrollTo(0, 0);
+            });
+        }
+    });
 });
 
 
@@ -37,18 +132,18 @@ function submitbtnfunctionality() {
         submitBtn.addEventListener("click", function (event) {
             event.preventDefault();
             // Validate dropdowns
-            $('.dropdown_container.qrcodeform-dropdown:visible').each(function () {
-                var selectedText = $(this).find('.selectedText').text().toLowerCase();
-                var nextElement = $(this).next();
-
-                if (selectedText === 'select') {
-                    nextElement.addClass('dsp-block').text('this field is required');
-                    $(this).addClass('error-active');
+            Array.from($('.dropdown_container.qrcodeform-dropdown:visible')).forEach(function (ele) {
+                if ($(ele).find('.selectedText').text().toLowerCase() == 'select') {
+                    $(ele).next().addClass('dsp-block');
+                    $(ele).next().text('This field is required');
+                    $(ele).addClass('error-active');
+                    formValidation = false;
                 } else {
-                    nextElement.addClass('dsp-none').text('');
-                    $(this).removeClass('error-active');
+                    $(ele).next().addClass('dsp-none');
+                    $(ele).next().text('');
+                    $(ele).removeClass('error-active');
                 }
-            });
+            })
 
             // Validate form inputs
             var form = $(this).closest(".qrcode-form").find(".input-wrapper");
