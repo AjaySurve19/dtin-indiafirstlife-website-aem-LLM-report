@@ -1,39 +1,31 @@
 package com.ifli.website.core.servlets;
 
+import com.day.cq.commons.jcr.JcrConstants;
+import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.ifli.website.core.constants.IFLConstants;
-import org.apache.http.HttpResponse;
-import org.apache.http.client.HttpClient;
-import org.apache.http.client.config.RequestConfig;
-import org.apache.http.client.methods.HttpPost;
-import org.apache.http.entity.ContentType;
-import org.apache.http.entity.StringEntity;
-import org.apache.http.impl.client.HttpClientBuilder;
+import com.ifli.website.core.services.ResourceHelper;
+import org.apache.jackrabbit.commons.JcrUtils;
 import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.SlingHttpServletResponse;
 import org.apache.sling.api.resource.LoginException;
+import org.apache.sling.api.resource.ResourceResolver;
 import org.apache.sling.api.servlets.HttpConstants;
 import org.apache.sling.api.servlets.SlingAllMethodsServlet;
-
-import com.ifli.website.core.services.AccessTokenGenerator;
+import com.google.gson.JsonObject;
 import org.osgi.framework.Constants;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+
+import javax.jcr.Node;
+import javax.jcr.RepositoryException;
+import javax.jcr.Session;
 import javax.servlet.Servlet;
 import javax.servlet.ServletException;
-
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-import java.security.spec.InvalidKeySpecException;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.Date;
+import java.util.Objects;
 
 @SuppressWarnings("squid:S2221")
 @Component(service = Servlet.class, property ={
@@ -41,127 +33,74 @@ import java.util.Date;
 		"sling.servlet.methods=" + HttpConstants.METHOD_POST,
 		"sling.servlet.resourceTypes="+ IFLConstants.view_Node})
 public class PageViewCountApi extends SlingAllMethodsServlet {
-
-	public final Logger logger = LoggerFactory.getLogger(PageViewCountApi.class);
-
-	public String accessToken = "";
-
-	public final static String apiUrl = "https://analytics.adobe.io/api/indiaf0/reports";
-	public final static String apiKey = "e8d9f0b166e84b3993b6da2c919c00d6";
-
 	@Reference
-	AccessTokenGenerator accessTokenGenerator;
-
+	transient ResourceHelper resourceHelper;
 
 	@Override
 	protected void doPost(SlingHttpServletRequest request, SlingHttpServletResponse response)
 			throws ServletException, IOException {
-		String startDate ="2024-08-13T00:00:00.000";
-		LocalDateTime now = LocalDateTime.now();
-
-		// Define the desired format
-		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS");
-
-		// Format the current date and time
-		String endDate = now.format(formatter);
-		BufferedReader reader = request.getReader();
-		StringBuilder requestBody = new StringBuilder();
-		String line;
-		while ((line = reader.readLine()) != null) {
-			requestBody.append(line);
-		}
-
-		JsonObject jsonObject = new JsonObject();
-		if (jsonObject!=null){
-			jsonObject= JsonParser.parseString(requestBody.toString()).getAsJsonObject();
-		}
-		String path=jsonObject.get("path").getAsString();
-		String searchQuery = path.replace("/content/ifliwebsite/in/en/","https:\\/\\/www.indiafirstlife.com\\/").replace("/","\\/");
-		if(startDate.length() > 1  && endDate.length() > 1 && searchQuery.length() > 1){
-			try {
-				if(searchQuery.length() > 100){
-					searchQuery=searchQuery.substring(0,99);
-				}
-				displayResponse(response,startDate,endDate,searchQuery);
-			} catch (Exception e) {
-				logger.error("Exception in analysis api call ::"+e.getMessage());
-			}
-		}else{
-			response.getWriter().println("{\"message\":\"Some parameter or value is missing\",\"status\":false}");
-		}
-
-	}
-	public void displayResponse(SlingHttpServletResponse response, String startDate, String endDate, String searchQuery) throws IOException, NoSuchAlgorithmException, KeyManagementException {
+		ResourceResolver resourceResolver = null;
+		Session session=null;
 		response.setContentType("application/json");
-		JsonObject responseObject;
-
 			try {
-				accessToken = accessTokenGenerator.getAccessToken();
-				responseObject = analyticsReportAPICall(accessToken,startDate,endDate,searchQuery);
-				response.getWriter().println(getResponse(responseObject));
-			} catch (NoSuchAlgorithmException e) {
-				response.getWriter().println("{\"message\":\""+e.getMessage()+"\",\"status\":false}");
-			} catch (InvalidKeySpecException e) {
-				response.getWriter().println("{\"message\":\""+e.getMessage()+"\",\"status\":false}");
-			} catch (LoginException e) {
-				response.getWriter().println("{\"message\":\""+e.getMessage()+"\",\"status\":false}");
-			}
+				resourceResolver = resourceHelper.getResourceResolver();
+				session=resourceResolver.adaptTo(Session.class);
 
-	}
-
-	public JsonObject getResponse(JsonObject jsonObject){
-		JsonObject responseObject = new JsonObject();
-		JsonObject count = new JsonObject();
-		try {
-			count.addProperty("count",jsonObject.get("rows").getAsJsonArray().get(0).getAsJsonObject().get("data").getAsJsonArray().get(0).getAsDouble());
-			count.addProperty("status",true);
-		}catch (Exception e){
-			responseObject.addProperty("status",false);
-		}
-		responseObject.add("result",count);
-		return responseObject;
-	}
-
-	public JsonObject analyticsReportAPICall(String accessToken,String startDate,String endDate,String searchQuery) throws IOException, NoSuchAlgorithmException, KeyManagementException {
-
-		JsonObject responseObject = new JsonObject();
-		HttpClientBuilder builder = HttpClientBuilder.create();
-		RequestConfig requestConfig = RequestConfig.custom().setConnectTimeout(10000).setSocketTimeout(10000).build();
-		builder.setDefaultRequestConfig(requestConfig);
-		HttpClient client = HttpClientBuilder.create().build();
-		builder.setDefaultRequestConfig(requestConfig);
-		HttpPost post = new HttpPost(apiUrl);
-		String requestBody = "{\"rsid\":\"indiafirstlifeinsuranceprod\",\"globalFilters\":[{\"type\":\"dateRange\",\"dateRange\":\"2024-04-13T00:00:00.000"+ "/" + endDate + "\",\"dateRangeId\":\"thisMonth\"}],\"metricContainer\":{\"metrics\":[{\"columnId\":\"0\",\"id\":\"metrics/visitors\",\"sort\":\"desc\"}]},\"dimension\":\"variables/prop2\",\"search\":{\"clause\":\"( CONTAINS '" + searchQuery + "' )\"}}";
-		post.addHeader("Content-Type", "application/json");
-		post.setHeader("x-api-key", apiKey);
-		post.addHeader("Authorization","Bearer "+accessToken);
-		StringEntity stringEntity = new StringEntity(requestBody, ContentType.APPLICATION_JSON);
-		post.setEntity(stringEntity);
-		HttpResponse httpResponse = client.execute(post);
-		int statusCode = httpResponse.getStatusLine().getStatusCode();
-		BufferedReader br = new BufferedReader(new InputStreamReader((httpResponse.getEntity().getContent())));
-		String output;
-		String responseJsonString = "";
-		logger.debug("statusCode"+statusCode);
-		if (statusCode != 200 && statusCode != 201) {
-			if (httpResponse.getStatusLine().getStatusCode() == 401) {
-				logger.debug("Authorization Failed");
-			} else {
-				while ((output = br.readLine()) != null) {
-					responseJsonString = responseJsonString + output;
+				String viewscount=null;
+				BufferedReader reader = request.getReader();
+				StringBuilder requestBody = new StringBuilder();
+				String line;
+				while ((line = reader.readLine()) != null) {
+					requestBody.append(line);
 				}
-				logger.debug("Failure Response: "+responseJsonString);
-				//throw new ServiceException(" Failed HTTP Resonse: " + httpResponse.toString());
+
+				Node countroot=resourceResolver.getResource("/content/ifliwebsite/in/counts").adaptTo(Node.class);
+				JsonObject jsonObject = new JsonObject();
+				if (jsonObject!=null){
+					jsonObject= JsonParser.parseString(requestBody.toString()).getAsJsonObject();
+				}
+				String path=jsonObject.get("path").getAsString();
+				String page_title = path.substring(path.lastIndexOf("/")).replaceAll("/", "");
+				if (page_title.equals("")) {
+					String[] pageTitles = path.split("/");
+					page_title = pageTitles[pageTitles.length - 1];
+				}
+
+				//String path = request.getResource().getValueMap().get("path").toString();
+				if(countroot.hasNode(page_title)){
+					Node currentpage=resourceResolver.getResource(countroot.getPath()+"/"+page_title).adaptTo(Node.class);
+					int count= Integer.parseInt(currentpage.getProperty("viewcount").getString());
+					count++;
+					currentpage.setProperty("viewcount",Integer.toString(count));
+					viewscount=currentpage.getProperty("viewcount").getString();
+					session.save();
+				}else {
+					Node newnode= JcrUtils.getOrCreateByPath(countroot.getPath()+"/"+page_title, JcrConstants.NT_UNSTRUCTURED,session);
+					newnode.setProperty("pagePath",path);
+					newnode.setProperty("viewcount","1");
+					viewscount="1";
+					session.save();
+				}
+				if(!Objects.isNull(viewscount)){
+					JsonObject responseObj = new JsonObject();
+					JsonObject count=new JsonObject();
+					count.addProperty("count",viewscount);
+					responseObj.add("result",count);
+					response.getWriter().println(responseObj);
+				}
+			}catch (LoginException e) {
+				response.getWriter().println(e.getMessage());
+			} catch (RepositoryException e) {
+				response.getWriter().println(e.getMessage());
+			} catch (Exception e) {
+				response.getWriter().println(e.getMessage());
+			} finally {
+				if(resourceResolver != null && resourceResolver.isLive()) {
+					resourceResolver.close();
+				}
+				if(session.isLive()){
+					session.logout();
+				}
 			}
-		}
-
-		while ((output = br.readLine()) != null) {
-			responseJsonString = responseJsonString + output;
-		}
-
-		responseObject= JsonParser.parseString(responseJsonString).getAsJsonObject();
-
-		return responseObject;
 	}
-
 }
