@@ -95,9 +95,9 @@ document.addEventListener('DOMContentLoaded', function () {
     let staffName = document.querySelectorAll('.qrcode-form .staffDropdown li');
     staffName.forEach(function (eleLi) {
 
-        eleLi.addEventListener('click', function(e) {
-            debugger
-        })
+        // eleLi.addEventListener('click', function(e) {
+
+        // })
 
     })
 
