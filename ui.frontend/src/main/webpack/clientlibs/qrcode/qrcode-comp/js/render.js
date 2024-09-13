@@ -89,6 +89,6 @@ export function renderDropdown(qrBranchJson) {
 
 function htmlDropdown(data) {
 
-    let html = `<li data-value="${data.spName ? data.spName : data.lgName}" data-lgCode="${data.lgCode}" data-channelCode="${data.channelCode}"><a data-value="${data.spName ? data.spName : data.lgName}">${data.spName ? data.spName : data.lgName}</a></li>`
+    let html = `<li data-value="${data.spName ? data.spName : data.lgName}" data-lgCode="${data.lgCode}" data-spCode="${data.spCode}" data-channelCode="${data.channelCode}"><a data-value="${data.spName ? data.spName : data.lgName}">${data.spName ? data.spName : data.lgName}</a></li>`
     return html;
 }
