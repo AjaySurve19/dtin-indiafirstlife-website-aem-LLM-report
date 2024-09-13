@@ -3,7 +3,6 @@ import { ifscCodeDetails, ifscCodeToken, lmsLeadCreation, qrBranchFn } from "./a
 import { renderDropdown } from "./render";
 
 document.addEventListener('DOMContentLoaded', function () {
-    $('.qrcode-main-container').addClass('dsp-none');
     crossIconFunctionalityEvents();
     submitbtnfunctionality();
     // Attach the error checking function to click events
@@ -106,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 document.querySelector('.qrcode-btns-main-cont').classList.add('dsp-none');
 
                 // Show the targeted container
-                document.getElementById(id).parentElement.classList.remove('dsp-none');
+                document.getElementById(id).parentElement.style.display = "block";
 
                 // Scroll to the top of the page
                 window.scrollTo(0, 0);
