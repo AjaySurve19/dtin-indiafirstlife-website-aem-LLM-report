@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', function () {
         })
     })
 
+
     document.getElementById('ifscCode').addEventListener('input', async function (event) {
         const ifscCodeEle = event.target;
         const originalValue = ifscCodeEle.value;
@@ -90,6 +91,15 @@ document.addEventListener('DOMContentLoaded', function () {
             console.log('IFSC code value not valid');
         }
     });
+
+    let staffName = document.querySelectorAll('.qrcode-form .staffDropdown li');
+    staffName.forEach(function (eleLi) {
+
+        eleLi.addEventListener('click', function(e) {
+            debugger
+        })
+
+    })
 
     let links = document.querySelectorAll('.qrcode-btns-main-cont .qrcode-btns-teaser .cmp-teaser__action-link');
 
