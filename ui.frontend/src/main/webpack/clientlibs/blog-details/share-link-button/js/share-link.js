@@ -142,7 +142,6 @@ function getCleanUrl(url) {
 // Create the share data object
 
 if (window.matchMedia("(max-width: 768px)").matches) {
-
   function shareText() {
     let podcastsText = document.querySelector(".podcastDetailsComponent .podcast-episode__wrap h2")?.textContent.trim();
     let indiasFirstBlogs = document.querySelector('.treasure-content .treasure-content-container .treasure-title')?.textContent.trim();
@@ -160,9 +159,12 @@ if (window.matchMedia("(max-width: 768px)").matches) {
     }
   }
 
+  const title = shareText();
+  const text = shareText();
+
   const shareData = {
-    title: shareText(),  // Use the return value of shareText here
-    text: shareText(),   // Use the return value of shareText here
+    title: title,  // Use the return value of shareText here
+    text: text,   // Use the return value of shareText here
     url: location.href,
   };
 
