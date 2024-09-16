@@ -92,7 +92,7 @@ export function qrBranchFn(branchCodeDetails) {
         // }
 
         // let apiUrl = apiConfig.qrBranchDetails;
-        let apiUrl = "https://api.indiafirstlife.com/api_fetchqrbranchdetails/";
+        let apiUrl = "https://apig.indiafirstlife.com/api_fetchqrbranchdetails/";
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
@@ -139,16 +139,18 @@ export function lmsLeadCreation() {
             staffName = null;
         }
 
+        let obj = JSON.parse(document.querySelector('.qrcode-form .staffDropdown .selectedText').dataset.obj)
+
         let currentDate = new Date();
 
         var requestData = {
-            "SPCode": spCode,
+            "SPCode": obj.spCode,
             "Email": email,
             "ProductName": productName,
             "UploadBill": "",
             "ApplicationRemarks": "",
-            "ChannelCode": channelCode,
-            "ModifiedBy": bdmCode,
+            "ChannelCode": obj.channelCode,
+            "ModifiedBy": bmCode,
             "Reason": "",
             "AgencyLead": "",
             "LeadStatus": "New Customer",
@@ -166,15 +168,15 @@ export function lmsLeadCreation() {
             "MobileNo": mobileNumber,
             "PremiumCollected": 0,
             "AdvisorName": "",
-            "CreatedBy": bdmCode,
+            "CreatedBy": bmCode,
             "FirstName": firstName,
             "Applicationno": "",
             "ActivityID": 0,
             "SourceName": "QRCODE",
             "IncomeGroup": "",
             "SalutationName": salutationName,
-            "LGCode": lgCode,
-            "AssignedTo": bdmCode,
+            "LGCode": obj.lgCode,
+            "AssignedTo": bmCode,
             "ExpectedPremium": 0,
             "Profession": "",
             "Campaign": "QR",
@@ -201,7 +203,7 @@ export function lmsLeadCreation() {
         //     document.querySelector('.iflloader-section').style.display = "block";
         // }
 
-        let apiUrl = apiConfig.qrBranchDetails;
+        let apiUrl = apiConfig.lmsLeadCreation;
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
