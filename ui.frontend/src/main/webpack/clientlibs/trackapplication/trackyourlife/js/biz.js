@@ -1,8 +1,16 @@
 import { renderMyApplication } from "./render";
 
 export function generateApplicationRequest() {
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const applicationNumber = urlParams.get('Application_Number');
 
     let applicationInputVal = $('.appNo-wrap input:visible').val();
+
+    if (applicationNumber != "" && applicationNumber != undefined) {
+        applicationInputVal = applicationNumber;
+        console.log(applicationNumber);
+    }
 
     let applicationReqObj = {
         "applicationNumber": applicationInputVal,
@@ -15,12 +23,26 @@ export function generateApplicationRequest() {
 
 export function generateEmailMobileRequest(identifier) {
 
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const dob = urlParams.get('dob');
+    const emailId = urlParams.get('emailId');
+    const mobileNumberParam = urlParams.get('mobileNumber');
+
     let emailMobileReqObj;
     let dobInputVal = $('.date-ip:visible').val();
     let formatedDate = formatDate(dobInputVal);
     console.log(formatedDate);
     let mobileNumber = $('.appNo-wrap input:visible').val();
     let EmailId = $('.appNo-wrap input:visible').val();
+
+    if (emailId != "" && emailId != undefined && dob != "" && dob != undefined) {
+        dobInputVal = dob;
+        EmailId = emailId;
+    } else if(mobileNumber != "" && mobileNumber != undefined && dob != "" && dob != undefined) {
+        mobileNumber = mobileNumberParam;
+        dobInputVal = dob;
+    }
 
     if (identifier == "mobile") {
         emailMobileReqObj = {
@@ -42,7 +64,7 @@ export function generateEmailMobileRequest(identifier) {
 }
 
 export function getApplicationResp(applicationObj, identifier) {
-    
+
     $('.track-yourlife-section').addClass('dsp-none');
     $('.trackapplicationstatus').removeClass('dsp-none');
     renderMyApplication(applicationObj, identifier);

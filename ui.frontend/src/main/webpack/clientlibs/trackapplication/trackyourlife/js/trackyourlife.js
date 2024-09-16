@@ -284,6 +284,106 @@ document.addEventListener('DOMContentLoaded', function () {
             event.target.classList.add("active");
         });
     });
+
+    // Get query param
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const applicationNumber = urlParams.get('Application_Number');
+    const dob = urlParams.get('dob');
+    const emailId = urlParams.get('emailId');
+    const mobileNumber = urlParams.get('mobileNumber');
+
+    if (applicationNumber != "" && applicationNumber != undefined) {
+        callTokenizationApplicationApi().then(function (access_token) {
+
+            callGetApplicationApi(access_token).then(function (res) {
+                console.log(res);
+
+                if (res.hasOwnProperty('getPolicyDetailsResponse')) {
+                    let applicationResData = res?.getPolicyDetailsResponse;
+
+                    localStorage.setItem('applicationRes', JSON.stringify(res));
+
+                    getApplicationResp(applicationResData, 'application');
+                    localStorage.removeItem('applicationRes')
+                } else {
+                    if (document.querySelector('.iflloader-section') != "") {
+                        if (document.querySelector('.iflloader-section').style.display == 'block') {
+                            document.querySelector('.iflloader-section').style.display = "none";
+                        }
+                    }
+
+                    document.querySelector(".tracktab-section .apierror").innerHTML = res.message;
+                }
+                // console.log(applicationResData);
+            }).catch(function (error) {
+                console.error(error);
+            })
+
+        }).catch(function (error) {
+            console.log(error);
+        })
+    } else if (emailId != "" && emailId != undefined && dob != "" && dob != undefined) {
+        callTokenizationGetEmailMobileApi().then(function (access_token) {
+            console.log(access_token);
+
+            callGetEmailMobileApi(access_token, 'email').then(function (res) {
+                console.log(res);
+                if (res.hasOwnProperty('getPolicySummaryResponse')) {
+                    let applicationResData = res?.getPolicySummaryResponse;
+                    //localStorage.ha
+                    localStorage.setItem('applicationRes', JSON.stringify(res));
+
+                    getApplicationResp(applicationResData, 'emailMobile');
+                    localStorage.removeItem('applicationRes');
+                }
+                else {
+                    if (document.querySelector('.iflloader-section') != "") {
+                        if (document.querySelector('.iflloader-section').style.display == 'block') {
+                            document.querySelector('.iflloader-section').style.display = "none";
+                        }
+                    }
+
+                    document.querySelector(".tracktab-section .apierror").innerHTML = res.message;
+                }
+            }).catch(function (error) {
+                console.error(error);
+            })
+        }).catch(function (error) {
+            console.error(error);
+        })
+
+    } else if (mobileNumber != "" && mobileNumber != undefined && dob != "" && dob != undefined) {
+        callTokenizationGetEmailMobileApi().then(function (access_token) {
+            console.log(access_token);
+
+            callGetEmailMobileApi(access_token, 'mobile').then(function (res) {
+                console.log(res);
+                if (res.hasOwnProperty('getPolicySummaryResponse')) {
+                    let applicationResData = res?.getPolicySummaryResponse;
+
+                    localStorage.setItem('applicationRes', JSON.stringify(res));
+
+                    getApplicationResp(applicationResData, 'emailMobile');
+                } else {
+                    if (document.querySelector('.iflloader-section') != "") {
+                        if (document.querySelector('.iflloader-section').style.display == 'block') {
+                            document.querySelector('.iflloader-section').style.display = "none";
+                        }
+                    }
+
+                    document.querySelector(".tracktab-section .apierror").innerHTML = res.message;
+                }
+
+            }).catch(function (error) {
+                console.error(error);
+            })
+        }).catch(function (error) {
+            console.error(error);
+        })
+    } else {
+        console.log('no query param is there');
+    }
 });
 
 
