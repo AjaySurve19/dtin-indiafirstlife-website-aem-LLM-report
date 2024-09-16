@@ -78,9 +78,7 @@ export function qrBranchFn(branchCodeDetails) {
         }
 
         var requestJson = {
-            "requestJson": {
-                "data": aes.encrypt(secretKey, JSON.stringify(requestData))
-            },
+            requestData,
             "headerJson": {
                 "Authorization": "Basic Qk9CQVBJOmFwaWJvYkAxMjM=",
             }
@@ -92,15 +90,14 @@ export function qrBranchFn(branchCodeDetails) {
         // }
 
         // let apiUrl = apiConfig.qrBranchDetails;
-        let apiUrl = "https://apig.indiafirstlife.com/api_fetchqrbranchdetails/";
+        let apiUrl = "https://api.indiafirstlife.com/api_fetchqrbranchdetails/";
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
                 // if (document.querySelector('.iflloader-section') != "") {
                 //     document.querySelector('.iflloader-section').style.display = "none";
                 // }
-
-                var response = aes.decrypt(secretKey, resp.responseJson.response);
+                console.log(resp);
                 response = JSON.parse(response);
                 resolve(response, branchCodeDetails);
             } else {
