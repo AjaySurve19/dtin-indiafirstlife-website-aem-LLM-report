@@ -288,10 +288,10 @@ document.addEventListener('DOMContentLoaded', function () {
     // Get query param
     const queryString = window.location.search;
     const urlParams = new URLSearchParams(queryString);
-    const applicationNumber = urlParams.get('Application_Number');
+    const applicationNumber = urlParams.get('applicationNo');
     const dob = urlParams.get('dob');
-    const emailId = urlParams.get('emailId');
-    const mobileNumber = urlParams.get('mobileNumber');
+    const emailId = urlParams.get('email');
+    const mobileNumber = urlParams.get('mobileNo');
 
     if (applicationNumber != "" && applicationNumber != undefined) {
         callTokenizationApplicationApi().then(function (access_token) {

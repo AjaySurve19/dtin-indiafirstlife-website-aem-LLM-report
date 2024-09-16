@@ -3,7 +3,7 @@ import { renderMyApplication } from "./render";
 export function generateApplicationRequest() {
     const queryString = window.location.search;
     const urlParams = new URLSearchParams(queryString);
-    const applicationNumber = urlParams.get('Application_Number');
+    const applicationNumber = urlParams.get('applicationNo');
 
     let applicationInputVal = $('.appNo-wrap input:visible').val();
 
@@ -26,8 +26,8 @@ export function generateEmailMobileRequest(identifier) {
     const queryString = window.location.search;
     const urlParams = new URLSearchParams(queryString);
     const dob = urlParams.get('dob');
-    const emailId = urlParams.get('emailId');
-    const mobileNumberParam = urlParams.get('mobileNumber');
+    const emailId = urlParams.get('email ');
+    const mobileNumberParam = urlParams.get('mobileNo');
 
     let emailMobileReqObj;
     let dobInputVal = $('.date-ip:visible').val();
