@@ -37,70 +37,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 console.log(res.data[0]);
 
                 const branchCodeDetails = res.data[0];
-                const qrResult = await qrBranchFn(branchCodeDetails);
-                console.log(qrResult);
-                // let qrResult = {
-                //     "qrBranchList": [
-                //         {
-                //             "branchName": "BILARI ",
-                //             "lgCode": "B0113735",
-                //             "lgName": "KUMARI ANJU",
-                //             "spCode": "DB164761",
-                //             "spName": "MAYANK SIROHI",
-                //             "channelCode": "BAZH0003",
-                //             "bdmAgentCode": "1005210",
-                //             "bdmAgentName": "Nidhish Saxena"
-                //         },
-                //         {
-                //             "branchName": "BILARI ",
-                //             "lgCode": "B0117420",
-                //             "lgName": "DIGRA AMANDEEP",
-                //             "spCode": "DB164761",
-                //             "spName": "MAYANK SIROHI",
-                //             "channelCode": "BAZH0003",
-                //             "bdmAgentCode": "1005210",
-                //             "bdmAgentName": "Nidhish Saxena"
-                //         },
-                //         {
-                //             "branchName": "BILARI ",
-                //             "lgCode": "B0126813",
-                //             "lgName": "SHIVAM VISHNOI",
-                //             "spCode": "DB164761",
-                //             "spName": "MAYANK SIROHI",
-                //             "channelCode": "BAZH0003",
-                //             "bdmAgentCode": "1005210",
-                //             "bdmAgentName": "Nidhish Saxena"
-                //         },
-                //         {
-                //             "branchName": "BILARI ",
-                //             "lgCode": "VB175885",
-                //             "lgName": "VERMA ABHAY",
-                //             "spCode": "DB164761",
-                //             "spName": "MAYANK SIROHI",
-                //             "channelCode": "BAZH0003",
-                //             "bdmAgentCode": "1005210",
-                //             "bdmAgentName": "Nidhish Saxena"
-                //         }
-                //     ]
-                // }
-                renderDropdown(qrResult.qrBranchList);
-                let staffName = document.querySelectorAll('.qrcode-form .staffDropdown li');
-                console.log(staffName);
-                staffName.forEach(function (eleLi) {
-                    eleLi.addEventListener('click', function (e) {
-                        let lgCode = this.dataset.lgcode;
-                        let spcode = this.dataset.spcode;
-                        let channelcode = this.dataset.channelcode;
-                        let bdmagentcode = this.dataset.bdmagentcode;
-                        let detailsObj = {
-                            lgCode: lgCode,
-                            spcode: spcode,
-                            channelcode: channelcode,
-                            bdmagentcode: bdmagentcode,
-                        }
-                        this.parentElement.parentElement.querySelector('.selectedText').setAttribute('data-obj', JSON.stringify(detailsObj));
-                    })
-                })
+                qrBranchFn(branchCodeDetails);    
             } catch (error) {
                 console.error('An error occurred:', error);
             }
