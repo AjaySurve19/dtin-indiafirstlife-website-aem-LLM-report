@@ -145,15 +145,18 @@ function firstNameValidation(event) {
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").removeClass("d-none");
             $(currentElement).find(".error-txt").text("Please enter valid first name");
+            fvc.querySelector("input").classList.add("error-active");
             fvc.classList.remove("valid");
         } else {
             $(currentElement).find(".error-txt").text("");
             $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.querySelector("input").classList.remove("error-active");
             fvc.classList.add("valid");
         }
     } else {
         $(currentElement).find(".error-txt").addClass("d-block");
         $(currentElement).find(".error-txt").text("Please enter first name");
+        fvc.querySelector("input").classList.add("error-active");
         fvc.classList.remove("valid");
     }
 }
@@ -174,15 +177,18 @@ function lastNameValidation(event) {
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").removeClass("d-none");
             $(currentElement).find(".error-txt").text("Please enter valid last name");
+            fvc.querySelector("input").classList.add("error-active");
             fvc.classList.remove("valid");
         } else {
             $(currentElement).find(".error-txt").text("");
             $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.querySelector("input").classList.remove("error-active");
             fvc.classList.add("valid");
         }
     } else {
         $(currentElement).find(".error-txt").addClass("d-block");
         $(currentElement).find(".error-txt").text("Please enter last name");
+        fvc.querySelector("input").classList.add("error-active");
         fvc.classList.remove("valid");
     }
 }

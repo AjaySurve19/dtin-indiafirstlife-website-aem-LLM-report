@@ -242,6 +242,8 @@
 <!-- Website Schema Start--><sly data-sly-test="${pageProperties.webschema}"><script type="application/ld+json">${pageProperties.webschema @context="scriptComment"} </script></sly><sly data-sly-test="${!pageProperties.webschema}"><script type="application/ld+json">${inheritedPageProperties.webschema @context="scriptComment"} </script></sly> <!-- Website Schema End-->
 <!-- Category Schema Start--><sly data-sly-test="${pageProperties.categoryschema}"><script type="application/ld+json">${pageProperties.categoryschema @context="scriptComment"} </script></sly><!-- Category Schema End-->
 
+<!-- Navigation Schema Start--><sly data-sly-test="${pageProperties.navschema}"><script type="application/ld+json">${pageProperties.navschema @context="scriptComment"} </script></sly><sly data-sly-test="${!pageProperties.navschema}"><script type="application/ld+json">${inheritedPageProperties.navschema @context="scriptComment"} </script></sly> <!-- Navigation Schema End-->
+
 <sly data-sly-include="ocd.html"></sly>
 <script>
     window.adobeDataLayer = window.adobeDataLayer || [];

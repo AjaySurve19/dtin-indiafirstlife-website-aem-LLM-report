@@ -863,6 +863,11 @@
                                                                                                             text="Has 'New' Tag"
                                                                                                             uncheckedValue="false"
                                                                                                             value="true" />
+                                                                                                        <hover-nav-tag-txt
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                                            fieldLabel="Nav Item Tag Text"
+                                                                                                            name="./hoverNavItemsTagText" />
                                                                                                         <hover-nav-view-more
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"

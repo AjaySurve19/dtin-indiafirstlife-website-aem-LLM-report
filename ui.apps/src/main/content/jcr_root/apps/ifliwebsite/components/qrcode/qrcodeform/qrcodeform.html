@@ -28,7 +28,7 @@
                                 <div class="dropdown_container qrcodeform-dropdown ${inputItem.selectID}">
                                     <div class="dropdown_wrap">
                                         <p class="selectedText">Select</p>
-                                        <ul class="dropdown-content life-assured-dropdown dsp-none"
+                                        <ul class="dropdown-content dsp-none"
                                             id="${selectDropdown.selectId}">
                                             <sly data-sly-list="${inputItem.children}">
                                                 <sly data-sly-test="${item.name=='selectDropdown'}">
@@ -42,6 +42,7 @@
                                         </ul>
                                     </div>
                                 </div>
+                                <span class="error-txt"></span>
                             </div>
                         </div>
                     </sly>

@@ -5,6 +5,7 @@
 .qrcode-main-container {
   background: #ffefe4;
   padding: 40px 0px 57px 0px;
+  display: none;
   .qrcode-image-form-cont {
     > .cmp-container {
       display: flex;
@@ -114,9 +115,13 @@
                     align-items: flex-start;
                     gap: 2px;
                     flex: 1 0 0;
-                    max-width: 100%;
+                    max-width: 210px;
                     width: 100%;
                     position: relative;
+
+                    @include mobile {
+                      max-width: 100%;
+                    }
 
                     &.dateinput {
                       position: relative;
@@ -163,10 +168,11 @@
                       color: $Aubergine;
                       font-family: $gotham-pro;
                       font-size: rem(14px);
-                      font-weight: map-get($font-weights, regular);
+                      font-weight: map-get($font-weights, medium);
                       line-height: 16.24px;
                       letter-spacing: -0.2px;
                       width: 100%;
+                      padding-right: 30px;
 
                       &::placeholder {
                         color: #898587;
@@ -196,13 +202,12 @@
                       height: 24px;
                       margin-left: 8px;
                       position: absolute;
-                      right: 2%;
-                      top: 29px;
+                      right: 2.9%;
+                      top: 32px;
                       width: 24px;
                       z-index: 1;
                     }
                   }
-
                   .dropdown_container {
                     &.qrcodeform-dropdown {
                       display: flex;
@@ -215,10 +220,10 @@
                       justify-content: space-between;
 
                       .selectedText {
-                        color: #898587;
+                        // color: #898587;
                         font-family: $gotham-pro;
                         font-size: rem(14px);
-                        font-weight: map-get($font-weights, regular);
+                        font-weight: map-get($font-weights, medium);
                         line-height: 19.6px;
                         letter-spacing: -0.2px;
 
@@ -293,6 +298,12 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  // display: none;
+
+  &.dsp-none {
+    display: none !important;
+  }
+
   > .cmp-container {
     display: flex;
     flex-direction: column;
