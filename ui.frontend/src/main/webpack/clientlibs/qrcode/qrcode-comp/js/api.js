@@ -1,3 +1,4 @@
+import {renderDropdown} from "./render"
 export function ifscCodeToken() {
     return new Promise(function (resolve, reject) {
         let apiUrl = apiConfig.tokenbasedapi;
@@ -73,43 +74,28 @@ export function qrBranchFn(branchCodeDetails) {
         console.log('branchCode', branchCodeDetails);
 
 
-        var requestData = {
+        var requestData = JSON.stringify({
             "qrbranchCode": branchCodeDetails.branchCode
-        }
-
-        var requestJson = {
-            "requestJson": {
-                "data": aes.encrypt(secretKey, JSON.stringify(requestData))
-            },
-            "headerJson": {
-                "Authorization": "Basic Qk9CQVBJOmFwaWJvYkAxMjM=",
-            }
-        }
-
-        // if (document.querySelector('.iflloader-section') != "") {
-        //     document.querySelector('.iflloader-section').style.display = "block";
-
-        // }
-
-        // let apiUrl = apiConfig.qrBranchDetails;
-        let apiUrl = "https://api.indiafirstlife.com/api_fetchqrbranchdetails/";
-
-        callPostAPI(apiUrl, requestJson).then(function (resp) {
-            if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
-                // if (document.querySelector('.iflloader-section') != "") {
-                //     document.querySelector('.iflloader-section').style.display = "none";
-                // }
-
-                var response = aes.decrypt(secretKey, resp.responseJson.response);
-                response = JSON.parse(response);
-                resolve(response, branchCodeDetails);
-            } else {
-                reject(resp.responseJson.errorMessage);
-            }
-        }).catch(function (err) {
-            console.error(err);
         });
 
+       
+        var xhr = new XMLHttpRequest();
+      
+        let apiUrl = "https://api.indiafirstlife.com/api_fetchqrbranchdetails/";
+        xhr.addEventListener("readystatechange", function() {
+            if (this.readyState === 4) {
+                var response = JSON.parse(this.responseText);
+                renderDropdown(response.qrBranchList,branchCodeDetails.branchCode);
+            }
+            else {
+                    reject(JSON.parse(this.responseText));
+            }
+            
+        });
+        xhr.open("POST", apiUrl);
+        xhr.setRequestHeader("Content-Type", "application/json");
+        xhr.setRequestHeader("Authorization", "Basic Qk9CQVBJOmFwaWJvYkAxMjM=");
+        xhr.send(requestData);
     }).catch(function (error) {
         console.error('Error in qrBranchFn:', error);
         // reject(error);
@@ -150,7 +136,7 @@ export function lmsLeadCreation() {
             "UploadBill": "",
             "ApplicationRemarks": "",
             "ChannelCode": obj.channelCode,
-            "ModifiedBy": bmCode,
+            "ModifiedBy": obj.bdmAgentCode,
             "Reason": "",
             "AgencyLead": "",
             "LeadStatus": "New Customer",
@@ -168,7 +154,7 @@ export function lmsLeadCreation() {
             "MobileNo": mobileNumber,
             "PremiumCollected": 0,
             "AdvisorName": "",
-            "CreatedBy": bmCode,
+            "CreatedBy": obj.bmCode,
             "FirstName": firstName,
             "Applicationno": "",
             "ActivityID": 0,
@@ -176,7 +162,7 @@ export function lmsLeadCreation() {
             "IncomeGroup": "",
             "SalutationName": salutationName,
             "LGCode": obj.lgCode,
-            "AssignedTo": bmCode,
+            "AssignedTo": obj.bdmAgentCode,
             "ExpectedPremium": 0,
             "Profession": "",
             "Campaign": "QR",
@@ -186,40 +172,28 @@ export function lmsLeadCreation() {
             "OtherReason": "",
             "MeetingEndDateTime": currentDate,
             "MeetingDuration": 0,
-            "BranchCode": branchCode,
+            "BranchCode": obj.branchCode,
             "Location": ""
         }
 
-        var requestJson = {
-            "requestJson": {
-                "data": aes.encrypt(secretKey, JSON.stringify(requestData))
-            },
-            "headerJson": {
-                "Authorization": "Basic QVBJX1BPUlRBTDphcGlwb3J0YWxAMTIz",
-            }
-        }
 
-        // if (document.querySelector('.iflloader-section') != "") {
-        //     document.querySelector('.iflloader-section').style.display = "block";
-        // }
-
+        var xhr = new XMLHttpRequest();
+      
         let apiUrl = apiConfig.lmsLeadCreation;
-
-        callPostAPI(apiUrl, requestJson).then(function (resp) {
-            if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
-                // if (document.querySelector('.iflloader-section') != "") {
-                //     document.querySelector('.iflloader-section').style.display = "none";
-                // }
-
-                var response = aes.decrypt(secretKey, resp.responseJson.response);
-                response = JSON.parse(response);
+        xhr.addEventListener("readystatechange", function() {
+            if (this.readyState === 4) {
+                var response = JSON.parse(this.responseText);
                 resolve(response);
-            } else {
-                reject(resp.responseJson.errorMessage);
             }
-        }).catch(function (err) {
-            console.error(err);
+            else {
+                    reject(JSON.parse(this.responseText));
+            }
+            
         });
+        xhr.open("POST", apiUrl);
+        xhr.setRequestHeader("Content-Type", "application/json");
+        xhr.setRequestHeader("Authorization", "Basic QVBJX1BPUlRBTDphcGlwb3J0YWxAMTIz");
+        xhr.send(JSON.stringify(requestData));
     }).catch(function (error) {
         console.error('Error in qrBranchFn:', error);
         reject(error);
