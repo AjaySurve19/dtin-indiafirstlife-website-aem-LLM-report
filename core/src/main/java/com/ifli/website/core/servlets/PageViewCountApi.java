@@ -131,7 +131,19 @@ public class PageViewCountApi extends SlingAllMethodsServlet {
 		HttpClient client = HttpClientBuilder.create().build();
 		builder.setDefaultRequestConfig(requestConfig);
 		HttpPost post = new HttpPost(apiUrl);
-		String requestBody = "{\"rsid\":\"indiafirstlifeinsuranceprod\",\"globalFilters\":[{\"type\":\"dateRange\",\"dateRange\":\"2024-04-13T00:00:00.000"+ "/" + endDate + "\",\"dateRangeId\":\"thisMonth\"}],\"metricContainer\":{\"metrics\":[{\"columnId\":\"0\",\"id\":\"metrics/visitors\",\"sort\":\"desc\"}]},\"dimension\":\"variables/prop2\",\"search\":{\"clause\":\"( CONTAINS '" + searchQuery + "' )\"}}";
+		String requestBody = "{\"rsid\":\"indiafirstlifeinsuranceprod\",\"globalFilters\":[{\"type\":\"dateRange\",\"dateRange\":\"2024-04-13T00:00:00.000"+ "/" + endDate + "\",\"dateRangeId\":\"thisMonth\"}],\"metricContainer\":{\"metrics\":[{\n" +
+				"                \"columnId\": \"0\",\n" +
+				"                \"id\": \"metrics/pageviews\",\n" +
+				"                \"sort\": \"desc\"\n" +
+				"            },\n" +
+				"            {\n" +
+				"                \"columnId\": \"1\",\n" +
+				"                \"id\": \"metrics/visits\"\n" +
+				"            },\n" +
+				"            {\n" +
+				"                \"columnId\": \"2\",\n" +
+				"                \"id\": \"metrics/visitors\"\n" +
+				"            }]},\"dimension\":\"variables/prop2\",\"search\":{\"clause\":\"( CONTAINS '" + searchQuery + "' )\"}}";
 		post.addHeader("Content-Type", "application/json");
 		post.setHeader("x-api-key", apiKey);
 		post.addHeader("Authorization","Bearer "+accessToken);
