@@ -92,7 +92,7 @@ export function qrBranchFn(branchCodeDetails) {
         // }
 
         // let apiUrl = apiConfig.qrBranchDetails;
-        let apiUrl = "https://apig.indiafirstlife.com/api_fetchqrbranchdetails/";
+        let apiUrl = "https://api.indiafirstlife.com/api_fetchqrbranchdetails/";
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
