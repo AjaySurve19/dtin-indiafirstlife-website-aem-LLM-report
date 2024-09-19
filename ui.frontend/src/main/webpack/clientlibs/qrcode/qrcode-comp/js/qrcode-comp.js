@@ -1,6 +1,5 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { ifscCodeDetails, ifscCodeToken, lmsLeadCreation, qrBranchFn } from "./api";
-import { renderDropdown } from "./render";
 
 document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
@@ -106,6 +105,7 @@ function submitbtnfunctionality() {
                 let formEle = document.querySelector('.qrcode-form');
                 lmsLeadCreation(formEle).then(function (res) {
                     console.log(res);
+                    
                 }).catch(function (e) {
                     console.error(e)
                 })
