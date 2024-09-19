@@ -63,13 +63,6 @@
                 }
               }
               .qrcode-form {
-                .input-dropdownright {
-                  display: flex;
-                  flex-direction: row-reverse;
-                  @include mobile {
-                    flex-direction: column-reverse;
-                  }
-                }
                 .input-wrapper {
                   display: flex;
                   align-items: flex-start;
@@ -99,6 +92,13 @@
                       .zipcode {
                         max-width: 89px;
                       }
+                    }
+                  }
+                  &.input-dropdownright {
+                    display: flex;
+                    flex-direction: row-reverse;
+                    @include mobile {
+                      flex-direction: column-reverse;
                     }
                   }
 
