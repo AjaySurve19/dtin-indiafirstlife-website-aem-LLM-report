@@ -49,6 +49,7 @@ export function chartgenerate(fund, fundname) {
       y: parseFloat(series2Item.y)           // Convert y to numeric value
     };
   });
+ 
 
   // Calculate tickAmount based on number of data points
   function calculateTickAmount(data) {
@@ -64,7 +65,6 @@ export function chartgenerate(fund, fundname) {
 
   // Determine tickAmount dynamically
   var tickAmount = calculateTickAmount(series2);
-
   var options = {
     series: [
       {
@@ -75,11 +75,25 @@ export function chartgenerate(fund, fundname) {
       }
     ],
     chart: {
+      // events: {
+      //   mounted: (chart) => {
+      //     chart.windowResizeHandler();
+      //   }
+      // },
+    //   sparkline: {
+    //     enabled: true
+    // },
       height: 368,
+      width:'100%',
       type: 'line',
       stacked: false,
       toolbar: {
         show: false
+      },
+      zoom: {
+        enabled: true,
+        type: 'x',
+        min: 100
       }
     },
     stroke: {
@@ -109,9 +123,12 @@ export function chartgenerate(fund, fundname) {
       },
       tickPlacement: 'on',
       labels: {
+        show: true,
         offsetY: 2,
         format: 'dd MMM yyyy',
-        datetimeUTC: false
+        datetimeUTC: false,
+        showDuplicates: false,
+        trim: false
       },
       title: {
         text: 'Date'
@@ -130,6 +147,9 @@ export function chartgenerate(fund, fundname) {
       borderColor: '#90A4AE',
       strokeDashArray: 0,
       position: 'back',
+      padding: {
+        right: 50,
+      },
       xaxis: {
         lines: {
           show: true
@@ -163,10 +183,15 @@ export function chartgenerate(fund, fundname) {
   chart = new ApexCharts(document.querySelector("#chart"), options);
   document.querySelector(".chart-table .frm-date").innerHTML = formattedMinDate.replaceAll("-", "/");
   document.querySelector(".chart-table .to-date").innerHTML = formattedMaxDate.replaceAll("-", "/");
+
   chart.render();
-  chart.resetSeries();
+  // chart.resetSeries();
   renderNavTable(series2);
+  
+  window.dispatchEvent(new Event('resize'));
 }
+
+
 
 function renderNavTable(series2) {
   document.querySelector(".ifl-fund-performance .individualcard .chart-table .table").innerHTML = '';

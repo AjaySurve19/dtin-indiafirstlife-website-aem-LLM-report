@@ -70,7 +70,7 @@
                         z-index: 2;
                         max-height: 250px;
                         overflow-y: scroll;
-
+                        border: none;
                         &::-webkit-scrollbar {
                             width: 2px;
                             /* width of the entire scrollbar */
@@ -1346,12 +1346,15 @@
                     }
 
                     .chart-data {
+                        // display: flex;
+                        // max-width: 100% !important;
                         @media screen and (max-width: 769px) {
                             width: 343px;
                             overflow-x: scroll;
                         }
 
                         #chart {
+                          
                             @media screen and (max-width: 769px) {
                                 min-width: 800px !important;
                                 margin: 0 auto;
