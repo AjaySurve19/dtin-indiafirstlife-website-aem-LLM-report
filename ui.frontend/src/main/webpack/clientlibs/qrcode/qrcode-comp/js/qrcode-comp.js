@@ -1,27 +1,10 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { ifscCodeDetails, ifscCodeToken, lmsLeadCreation, qrBranchFn } from "./api";
-import { renderDropdown } from "./render";
 
 document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
     submitbtnfunctionality();
     // Attach the error checking function to click events
-
-    Array.from($('.dropdown_container.qrcodeform-dropdown:visible li')).forEach(function (eleLi) {
-        $(eleLi).on('click', function (event) {
-            let curTarget = event.target.closest('li');
-            if ($(curTarget).attr('data-value').toLowerCase() == 'select') {
-                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').next().addClass('dsp-block');
-                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').next().text('This field is required');
-                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').addClass('error-active');
-            } else {
-                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').next().addClass('dsp-none');
-                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').next().text('');
-                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').removeClass('error-active');
-            }
-        })
-    })
-
 
     document.getElementById('ifscCode').addEventListener('input', async function (event) {
         const ifscCodeEle = event.target;
@@ -37,7 +20,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 console.log(res.data[0]);
 
                 const branchCodeDetails = res.data[0];
-                qrBranchFn(branchCodeDetails);    
+                qrBranchFn(branchCodeDetails);
             } catch (error) {
                 console.error('An error occurred:', error);
             }
@@ -105,9 +88,14 @@ function submitbtnfunctionality() {
                 // API CALL WILL BE HERE
                 let formEle = document.querySelector('.qrcode-form');
                 lmsLeadCreation(formEle).then(function (res) {
-                    console.log(res);
+                    // console.log(res);
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+                    }
+                    $('#thankYouPopup .popup-thankyou').css('display', 'block');
                 }).catch(function (e) {
                     console.error(e)
+
                 })
                 // API CALL WILL BE HERE
             }
@@ -150,6 +138,22 @@ function crossIconFunctionalityEvents() {
         } else {
             // Hide cross icon for the input field with ID 'dateinput'
             $(event.target).closest('.input-div').find('.right-icon-place').hide();
+        }
+    });
+}
+
+
+if (document.querySelector("#thankYouPopup .popup-thankyou") != null) {
+    document.querySelector("#thankYouPopup .popup-thankyou").addEventListener('click', function (event) {
+        if (event.target === document.querySelector("#thankYouPopup .popup-thankyou")) {
+            document.querySelector("#thankYouPopup .popup-thankyou").style.display = 'none';
+            document.body.style.overflow = 'auto'; // Enable scrolling
+        } else if (event.target === document.querySelector("#thankYouPopup .popup-thankyou-section")) {
+            document.querySelector("#thankYouPopup .popup-thankyou").style.display = 'none';
+            document.body.style.overflow = 'auto'; // Enable scrolling
+        } else if (event.target.classList.contains("cross-img-popup")) {
+            document.querySelector("#thankYouPopup .popup-thankyou").style.display = 'none';
+            document.body.style.overflow = 'auto'; // Enable scrolling
         }
     });
 }
