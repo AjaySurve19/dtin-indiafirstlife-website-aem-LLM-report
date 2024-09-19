@@ -105,7 +105,7 @@ function submitbtnfunctionality() {
                 let formEle = document.querySelector('.qrcode-form');
                 lmsLeadCreation(formEle).then(function (res) {
                     console.log(res);
-                    
+                    $('#thankYouPopup .popup-thankyou').css('display','block');
                 }).catch(function (e) {
                     console.error(e)
                 })
