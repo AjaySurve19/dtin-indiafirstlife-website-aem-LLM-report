@@ -89,7 +89,7 @@ export function qrBranchFn(branchCodeDetails) {
                 if (xhr.status >= 200 && xhr.status < 300) {
                     try {
                         const response = JSON.parse(xhr.responseText);
-                        renderDropdown(response.qrBranchList, branchCodeDetails.branchCode);
+                        renderDropdown(response.qrBranchList, branchCodeDetails);
                         resolve(response); // Resolve the promise with the response
                     } catch (error) {
                         console.error('Error parsing response:', error);
@@ -111,7 +111,12 @@ export function qrBranchFn(branchCodeDetails) {
 }
 
 export function lmsLeadCreation() {
-    return new Promise(function (resolve, reject) {
+    return new Promise((resolve, reject) => {
+
+        if (document.querySelector('.iflloader-section') != "") {
+            document.querySelector('.iflloader-section').style.display = "block";
+        }
+        $('.apiError').text('');
 
         let firstName = document.getElementById('firstName').value;
         let lastName = document.getElementById('lastName').value;
@@ -119,32 +124,31 @@ export function lmsLeadCreation() {
         let email = document.getElementById('email').value;
 
         let salutationName = document.querySelector('.qrcode-form .salutationDropdown .selectedText').textContent.trim();
-        if (salutationName === "Select") {
-            salutationName = null;
-        }
+        if (salutationName === "Select") salutationName = null;
 
         let productName = document.querySelector('.qrcode-form .productDropdown .selectedText').textContent.trim();
-        if (productName === "Select") {
-            productName = null;
-        }
+        if (productName === "Select") productName = null;
 
         let staffName = document.querySelector('.qrcode-form .staffDropdown .selectedText').textContent.trim();
-        if (staffName === "Select") {
-            staffName = null;
-        }
+        if (staffName === "Select") staffName = null;
 
-        let obj = JSON.parse(document.querySelector('.qrcode-form .staffDropdown .selectedText').dataset.obj)
+        let obj = JSON.parse(document.querySelector('.qrcode-form .staffDropdown .selectedText').dataset.obj);
 
         let currentDate = new Date();
 
-        var requestData = {
+        // Validate required fields
+        if (!firstName || !lastName || !mobileNumber || !email || !obj) {
+            return reject(new Error('All fields must be filled.'));
+        }
+
+        let requestData = {
             "SPCode": obj.spcode,
             "Email": email,
             "ProductName": productName,
             "UploadBill": "",
             "ApplicationRemarks": "",
             "ChannelCode": obj.channelcode,
-            "ModifiedBy": obj.bdmagentcode,
+            "ModifiedBy": obj.bmcode,
             "Reason": "",
             "AgencyLead": "",
             "LeadStatus": "New Customer",
@@ -162,7 +166,7 @@ export function lmsLeadCreation() {
             "MobileNo": mobileNumber,
             "PremiumCollected": 0,
             "AdvisorName": "",
-            "CreatedBy": obj.bdmagentcode,
+            "CreatedBy": obj.bmcode,
             "FirstName": firstName,
             "Applicationno": "",
             "ActivityID": 0,
@@ -170,7 +174,7 @@ export function lmsLeadCreation() {
             "IncomeGroup": "",
             "SalutationName": salutationName,
             "LGCode": obj.lgCode,
-            "AssignedTo": obj.bdmagentcode,
+            "AssignedTo": obj.bmcode,
             "ExpectedPremium": 0,
             "Profession": "",
             "Campaign": "QR",
@@ -182,28 +186,31 @@ export function lmsLeadCreation() {
             "MeetingDuration": 0,
             "BranchCode": obj.branchcode,
             "Location": ""
-        }
+        };
 
-
-        var xhr = new XMLHttpRequest();
-
+        let xhr = new XMLHttpRequest();
         let apiUrl = apiConfig.lmsLeadCreation;
-        xhr.addEventListener("readystatechange", function () {
-            if (this.readyState === 4) {
-                var response = JSON.parse(this.responseText);
-                resolve(response);
-            }
-            else {
-                reject(JSON.parse(this.responseText));
-            }
 
-        });
         xhr.open("POST", apiUrl);
         xhr.setRequestHeader("Content-Type", "application/json");
         xhr.setRequestHeader("Authorization", "Basic QVBJX1BPUlRBTDphcGlwb3J0YWxAMTIz");
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4) {
+                if (xhr.status === 200) {
+                    const response = JSON.parse(xhr.responseText);
+                    resolve(response);
+                } else {
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+                    }
+                    const response = JSON.parse(xhr.responseText);
+                    $('.apiError').text(response?.Responsemessage);
+                    reject(new Error(`Request failed with status ${xhr.status}: ${xhr.statusText}`));
+                }
+            }
+        };
+
         xhr.send(JSON.stringify(requestData));
-    }).catch(function (error) {
-        console.error('Error in qrBranchFn:', error);
-        reject(error);
     });
 }

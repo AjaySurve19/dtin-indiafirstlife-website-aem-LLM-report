@@ -226,11 +226,18 @@
                         font-weight: map-get($font-weights, medium);
                         line-height: 19.6px;
                         letter-spacing: -0.2px;
+                        text-align: left;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        width: 100%;
+                        max-width: 159px;
 
                         @include mobile {
-                          color: #898587;
+                          // color: #898587;
                           font-size: rem(12px);
                           line-height: 13.92px;
+                          max-width: 100%;
                         }
                       }
 
@@ -342,6 +349,12 @@
       background: #ffefe4;
       border-radius: 16px;
       max-width: 501px;
+
+      @include mobile {
+        max-width: 340px;
+        width: 100%;
+      }
+
       > .cmp-teaser {
         .cmp-teaser__content {
           .cmp-teaser__title {
