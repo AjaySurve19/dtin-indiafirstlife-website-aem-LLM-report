@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
     submitbtnfunctionality();
     // Attach the error checking function to click events
-    Array.from($('.dropdown_container.qrcodeform-dropdown:visible li')).forEach(function (eleLi) {
+    Array.from($('.dropdown_container.qrcodeform-dropdown li')).forEach(function (eleLi) {
         $(eleLi).on('click', function (event) {
             let curTarget = event.target.closest('li');
             if ($(curTarget).attr('data-value').toLowerCase() == 'select') {
