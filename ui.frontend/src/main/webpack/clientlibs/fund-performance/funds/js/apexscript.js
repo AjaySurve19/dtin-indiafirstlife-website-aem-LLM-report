@@ -62,44 +62,39 @@ export function chartgenerate(fund, fundname) {
       return 5; // Default number of ticks if data points are more than 10
     }
   }
-
+  console.log("debug", formattedSeries2, new Date(maxDate).getTime(), tickAmount);
+  const time = formattedSeries2.map(point => point.x);
+  const price = formattedSeries2.map(point => point.y);
   // Determine tickAmount dynamically
   var tickAmount = calculateTickAmount(series2);
   var options = {
     series: [
       {
         name: fundname,
-        type: 'area',
         color: '#f4a537',
-        data: formattedSeries2
+        data: price
       }
     ],
     chart: {
-      // events: {
-      //   mounted: (chart) => {
-      //     chart.windowResizeHandler();
-      //   }
-      // },
-    //   sparkline: {
-    //     enabled: true
-    // },
       height: 368,
-      width:'100%',
-      type: 'line',
-      stacked: false,
+      type: 'area',
       toolbar: {
         show: false
       },
       zoom: {
-        enabled: true,
-        type: 'x',
-        min: 100
+        enabled: tickAmount > 1,
+        // type: 'x',
+        // min: 100
       }
+    },
+    dataLabels: {
+      enabled: false
     },
     stroke: {
       width: [2],
       curve: 'smooth'
     },
+    labels: time,
     fill: {
       type: ['solid', 'gradient'],
       gradient: {
@@ -118,24 +113,18 @@ export function chartgenerate(fund, fundname) {
     },
     xaxis: {
       type: 'datetime',
-      axisTicks: {
-        show: true,
-      },
-      tickPlacement: 'on',
       labels: {
-        show: true,
-        offsetY: 2,
         format: 'dd MMM yyyy',
         datetimeUTC: false,
         showDuplicates: false,
-        trim: false
       },
       title: {
         text: 'Date'
       },
-      min: new Date(minDate).getTime(),
-      max: new Date(maxDate).getTime(),
       tickAmount: tickAmount
+
+      // min: new Date(minDate).getTime(),
+      // max: new Date(maxDate).getTime(),
     },
     yaxis: {
       title: {
@@ -174,6 +163,7 @@ export function chartgenerate(fund, fundname) {
       }
     }
   };
+
   console.log('options', options);
   console.log('series2', series2);
   console.log('formattedMinDate', formattedMinDate);
