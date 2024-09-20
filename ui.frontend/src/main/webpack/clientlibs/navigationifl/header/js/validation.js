@@ -138,7 +138,11 @@ function firstNameValidation(event) {
     var currentElement = _obj.ele;
     var currentValue = _obj.value;
     var fvc = _obj.fvc;
-
+    currentValue = _obj.value.replaceAll(/[^A-Za-z\s]/g, '').replaceAll(/(\..*?)\..*/g, '$1').replaceAll(/\s+/g, ' ');
+    event.currentTarget.value = currentValue;
+    if (currentValue == " ") {
+        event.currentTarget.value = "";    
+    }
     var pattern = /^[a-zA-Z\s]+$/;
     if (currentValue !== "" && currentValue != undefined) {
         if (!pattern.test(currentValue)) {
@@ -170,7 +174,11 @@ function lastNameValidation(event) {
     var currentElement = _obj.ele;
     var currentValue = _obj.value;
     var fvc = _obj.fvc;
-
+    currentValue = _obj.value.replaceAll(/[^A-Za-z\s]/g, '').replaceAll(/(\..*?)\..*/g, '$1').replaceAll(/\s+/g, ' ');
+    event.currentTarget.value = currentValue;
+    if (currentValue == " ") {
+        event.currentTarget.value = "";    
+    }
     var pattern = /^[a-zA-Z\s]+$/;
     if (currentValue !== "" && currentValue != undefined) {
         if (!pattern.test(currentValue)) {
@@ -571,7 +579,7 @@ function alphanumberic(event) {
         if (!pattern.test(currentValue)) {
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").removeClass("d-none");
-            $(currentElement).find(".error-txt").text("Please enter valid alphanumberic values");
+            $(currentElement).find(".error-txt").text("Please enter valid alphanumeric values");
             fvc.classList.remove("valid");
             fvc.querySelector("input").classList.add("error-active");
         } else {
@@ -582,7 +590,7 @@ function alphanumberic(event) {
         }
     } else {
         $(currentElement).find(".error-txt").addClass("d-block");
-        $(currentElement).find(".error-txt").text("Please enter valid alphanumberic values");
+        $(currentElement).find(".error-txt").text("Please enter valid alphanumeric values");
         fvc.querySelector("input").classList.add("error-active");
         fvc.classList.remove("valid");
     }
