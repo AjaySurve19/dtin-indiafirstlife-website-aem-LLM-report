@@ -172,7 +172,7 @@
                       line-height: 16.24px;
                       letter-spacing: -0.2px;
                       width: 100%;
-                      padding-right: 30px;
+                      padding-right: 35px;
 
                       &::placeholder {
                         color: #898587;
@@ -256,6 +256,9 @@
                           text-overflow: ellipsis;
                         }
                       }
+                      .dropdown-content {
+                        border: none;
+                      }
 
                       li {
                         padding: 14px 16px;
@@ -267,7 +270,7 @@
                   display: flex;
                   justify-content: flex-end;
                   @include mobile {
-                    bottom: 65px;
+                    bottom: 0;
                     width: 100%;
                     right: 0;
                     z-index: 2;
@@ -326,6 +329,12 @@
         img {
           max-width: 158px;
           height: 78px;
+
+          @include mobile {
+            max-width: 100%;
+            width: 118.63px;
+            height: 58.64px;
+          }
         }
       }
     }
@@ -341,6 +350,11 @@
         img {
           max-width: 288px;
           height: 40px;
+          @include mobile {
+            max-width: 100%;
+            width: 215.64px;
+            height: 29.62px;
+          }
         }
       }
     }

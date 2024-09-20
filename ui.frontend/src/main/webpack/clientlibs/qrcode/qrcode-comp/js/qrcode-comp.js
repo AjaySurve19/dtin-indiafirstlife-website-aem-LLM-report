@@ -5,6 +5,28 @@ document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
     submitbtnfunctionality();
     // Attach the error checking function to click events
+    Array.from($('.dropdown_container.qrcodeform-dropdown:visible li')).forEach(function (eleLi) {
+        $(eleLi).on('click', function (event) {
+            let curTarget = event.target.closest('li');
+            if ($(curTarget).attr('data-value').toLowerCase() == 'select') {
+                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').next().addClass('dsp-block');
+                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').next().text('This field is required');
+                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').addClass('error-active');
+            } else {
+                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').next().addClass('dsp-none');
+                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').next().text('');
+                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').removeClass('error-active');
+            }
+        })
+    })
+
+    $('#ifscCode').on('input', function(e) {
+        if (e.target.value == "") {
+            $('.staffDropdown .selectedText').html('Select');
+            $('.staffDropdown .selectedText').removeAttr('data-obj');
+            $('.staffDropdown .dropdown-content').html('');
+        }
+    })
 
     document.getElementById('ifscCode').addEventListener('input', async function (event) {
         const ifscCodeEle = event.target;
@@ -119,6 +141,9 @@ function crossIconFunctionalityEvents() {
             inputWrapper.find('.error-txt').text('');
             $(this).hide();
         }
+        $('.staffDropdown .selectedText').html('Select');
+        $('.staffDropdown .selectedText').removeAttr('data-obj');
+        $('.staffDropdown .dropdown-content').html('');
     });
 
     // Event handler for input changes
