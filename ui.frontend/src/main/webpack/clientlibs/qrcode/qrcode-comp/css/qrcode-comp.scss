@@ -6,6 +6,16 @@
   background: #ffefe4;
   padding: 40px 0px 57px 0px;
   display: none;
+
+  @include mobile {
+    padding-top: 0;
+  }
+  > .cmp-container {
+    @include mobile {
+      padding-bottom: 60px;
+    }
+  }
+
   .qrcode-image-form-cont {
     > .cmp-container {
       display: flex;
@@ -14,8 +24,12 @@
         flex-direction: column;
       }
       .custom-image-with-picture {
-        width: 81.5%;
+        max-width: 495px;
+        height: 436px;
+        width: 100%;
         @include mobile {
+          max-width: 375px;
+          height: 208px;
           width: 100%;
         }
         .cmp-image {
@@ -32,6 +46,10 @@
         background: #fff;
         padding: 32px 24px 24px 24px;
         width: 100%;
+        max-width: 703px;
+        @include mobile {
+          max-width: 100%;
+        }
         > .cmp-container {
           .qrcodeform {
             .qrcodeform-container {
@@ -97,6 +115,7 @@
                   &.input-dropdownright {
                     display: flex;
                     flex-direction: row-reverse;
+                    justify-content: flex-end;
                     @include mobile {
                       flex-direction: column-reverse;
                     }

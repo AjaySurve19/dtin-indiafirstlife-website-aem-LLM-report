@@ -25,6 +25,7 @@ export function ifscCodeToken() {
 export function ifscCodeDetails(access_token, ifscCodeValue) {
     return new Promise(function (resolve, reject) {
         console.log('ifscCodeValue', ifscCodeValue);
+        $('.apiError').text('');
 
 
         var requestData = {
@@ -61,10 +62,12 @@ export function ifscCodeDetails(access_token, ifscCodeValue) {
             }
         }).catch(function (err) {
             console.error(err);
+            $('.apiError').text('Something went wrong');
         });
 
     }).catch(function (error) {
         console.error('Error in qrBranchFn:', error);
+        $('.apiError').text('Something went wrong');
         reject(error);
     });
 }
@@ -72,6 +75,7 @@ export function ifscCodeDetails(access_token, ifscCodeValue) {
 export function qrBranchFn(branchCodeDetails) {
     return new Promise(function (resolve, reject) {
         console.log('branchCode', branchCodeDetails);
+        $('.apiError').text('');
 
         const requestData = JSON.stringify({
             "qrbranchCode": branchCodeDetails.branchCode
@@ -96,6 +100,7 @@ export function qrBranchFn(branchCodeDetails) {
                         reject(error); // Reject if parsing fails
                     }
                 } else {
+                    $('.apiError').text('Something went wrong');
                     console.error('Request failed with status:', xhr.status);
                     reject(new Error(`Request failed with status: ${xhr.status}`)); // Reject if the request failed
                 }
@@ -105,6 +110,7 @@ export function qrBranchFn(branchCodeDetails) {
         xhr.send(requestData);
     }).catch(function (error) {
         console.error('Error in qrBranchFn:', error);
+        $('.apiError').text('Something went wrong');
         // Optionally, you can rethrow the error if you want it to propagate
         throw error; // Rethrowing if necessary
     });

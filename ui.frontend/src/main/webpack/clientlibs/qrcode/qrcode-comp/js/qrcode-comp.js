@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
             $('.staffDropdown .selectedText').html('Select');
             $('.staffDropdown .selectedText').removeAttr('data-obj');
             $('.staffDropdown .dropdown-content').html('');
+            $('.apiError').text('');
         }
     })
 
@@ -144,6 +145,7 @@ function crossIconFunctionalityEvents() {
         $('.staffDropdown .selectedText').html('Select');
         $('.staffDropdown .selectedText').removeAttr('data-obj');
         $('.staffDropdown .dropdown-content').html('');
+        $('.apiError').text('');
     });
 
     // Event handler for input changes
