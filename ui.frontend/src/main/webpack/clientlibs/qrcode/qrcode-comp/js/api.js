@@ -76,6 +76,10 @@ export function qrBranchFn(branchCodeDetails) {
     return new Promise(function (resolve, reject) {
         console.log('branchCode', branchCodeDetails);
         $('.apiError').text('');
+        $('.staffDropdown .selectedText').html('Select');
+        $('.staffDropdown .selectedText').removeAttr('data-obj');
+        $('.staffDropdown .dropdown-content').html('');
+        $('.apiError').text('');
 
         const requestData = JSON.stringify({
             "qrbranchCode": branchCodeDetails.branchCode

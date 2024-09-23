@@ -116,6 +116,10 @@ function submitbtnfunctionality() {
                         document.querySelector('.iflloader-section').style.display = "none";
                     }
                     $('#thankYouPopup .popup-thankyou').css('display', 'block');
+                    $('.qrcode-form')[0].reset();
+                    $('.qrcodeform-dropdown .selectedText').html('Select');
+                    $('.qrcodeform-dropdown .selectedText').removeAttr('data-obj');
+                    $('.qrcodeform-dropdown .dropdown-content').html('');
                 }).catch(function (e) {
                     console.error(e)
 
