@@ -117,6 +117,7 @@ function submitbtnfunctionality() {
                     }
                     $('#thankYouPopup .popup-thankyou').css('display', 'block');
                     $('.qrcode-form')[0].reset();
+                    $('.input-wrapper .right-icon-place').hide();
                     $('.qrcodeform-dropdown .selectedText').html('Select');
                     $('.qrcodeform-dropdown .selectedText').removeAttr('data-obj');
                     $('.qrcodeform-dropdown .dropdown-content').html('');
