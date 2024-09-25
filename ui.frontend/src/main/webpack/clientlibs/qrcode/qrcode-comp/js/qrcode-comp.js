@@ -1,13 +1,11 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { ifscCodeDetails, ifscCodeToken, lmsLeadCreation, qrBranchFn } from "./api";
-import { renderDropdown } from "./render";
 
 document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
     submitbtnfunctionality();
     // Attach the error checking function to click events
-
-    Array.from($('.dropdown_container.qrcodeform-dropdown:visible li')).forEach(function (eleLi) {
+    Array.from($('.dropdown_container.qrcodeform-dropdown li')).forEach(function (eleLi) {
         $(eleLi).on('click', function (event) {
             let curTarget = event.target.closest('li');
             if ($(curTarget).attr('data-value').toLowerCase() == 'select') {
@@ -22,6 +20,14 @@ document.addEventListener('DOMContentLoaded', function () {
         })
     })
 
+    $('#ifscCode').on('input', function(e) {
+        if (e.target.value == "") {
+            $('.staffDropdown .selectedText').html('Select');
+            $('.staffDropdown .selectedText').removeAttr('data-obj');
+            $('.staffDropdown .dropdown-content').html('');
+            $('.apiError').text('');
+        }
+    })
 
     document.getElementById('ifscCode').addEventListener('input', async function (event) {
         const ifscCodeEle = event.target;
@@ -37,7 +43,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 console.log(res.data[0]);
 
                 const branchCodeDetails = res.data[0];
-                qrBranchFn(branchCodeDetails);    
+                qrBranchFn(branchCodeDetails);
             } catch (error) {
                 console.error('An error occurred:', error);
             }
@@ -105,9 +111,19 @@ function submitbtnfunctionality() {
                 // API CALL WILL BE HERE
                 let formEle = document.querySelector('.qrcode-form');
                 lmsLeadCreation(formEle).then(function (res) {
-                    console.log(res);
+                    // console.log(res);
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+                    }
+                    $('#thankYouPopup .popup-thankyou').css('display', 'block');
+                    $('.qrcode-form')[0].reset();
+                    $('.input-wrapper .right-icon-place').hide();
+                    $('.qrcodeform-dropdown .selectedText').html('Select');
+                    $('.qrcodeform-dropdown .selectedText').removeAttr('data-obj');
+                    $('.qrcodeform-dropdown .dropdown-content').html('');
                 }).catch(function (e) {
                     console.error(e)
+
                 })
                 // API CALL WILL BE HERE
             }
@@ -131,6 +147,10 @@ function crossIconFunctionalityEvents() {
             inputWrapper.find('.error-txt').text('');
             $(this).hide();
         }
+        $('.staffDropdown .selectedText').html('Select');
+        $('.staffDropdown .selectedText').removeAttr('data-obj');
+        $('.staffDropdown .dropdown-content').html('');
+        $('.apiError').text('');
     });
 
     // Event handler for input changes
@@ -150,6 +170,22 @@ function crossIconFunctionalityEvents() {
         } else {
             // Hide cross icon for the input field with ID 'dateinput'
             $(event.target).closest('.input-div').find('.right-icon-place').hide();
+        }
+    });
+}
+
+
+if (document.querySelector("#thankYouPopup .popup-thankyou") != null) {
+    document.querySelector("#thankYouPopup .popup-thankyou").addEventListener('click', function (event) {
+        if (event.target === document.querySelector("#thankYouPopup .popup-thankyou")) {
+            document.querySelector("#thankYouPopup .popup-thankyou").style.display = 'none';
+            document.body.style.overflow = 'auto'; // Enable scrolling
+        } else if (event.target === document.querySelector("#thankYouPopup .popup-thankyou-section")) {
+            document.querySelector("#thankYouPopup .popup-thankyou").style.display = 'none';
+            document.body.style.overflow = 'auto'; // Enable scrolling
+        } else if (event.target.classList.contains("cross-img-popup")) {
+            document.querySelector("#thankYouPopup .popup-thankyou").style.display = 'none';
+            document.body.style.overflow = 'auto'; // Enable scrolling
         }
     });
 }
