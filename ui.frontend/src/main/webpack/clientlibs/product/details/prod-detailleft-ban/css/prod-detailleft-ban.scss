@@ -121,6 +121,8 @@
                                                 font-family: Gotham Pro, sans-serif;
                                                 font-size: .875rem;
                                                 font-weight: 500; 
+                                                margin-left: 5px;
+                                                cursor: pointer;
                                             }
                                         }
 
@@ -194,6 +196,9 @@
                                             }
                                             
                                         }
+                                       #textLength {
+                                        display: none;
+                                       } 
 
                                     }
 
