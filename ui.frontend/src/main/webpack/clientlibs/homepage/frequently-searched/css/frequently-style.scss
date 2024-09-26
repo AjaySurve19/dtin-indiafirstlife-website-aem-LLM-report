@@ -116,7 +116,7 @@
 
     .fs-view-all-button {
         margin-top: 32px;
-
+        display: inline-block;
         @include mobile {
             display: flex !important;
             justify-content: center;
@@ -125,7 +125,7 @@
         }
 
         .cmp-button {
-            display: flex !important;
+            display: inline-flex !important;
             align-items: center;
             justify-content: center;
             background: none;
