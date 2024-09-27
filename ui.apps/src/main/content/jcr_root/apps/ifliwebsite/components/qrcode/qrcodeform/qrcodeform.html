@@ -1,7 +1,7 @@
 <div class="qrcodeform-container">
     <h4 class="qrcode-title">Help us serve you better!</h5>
-    <p class="qrcode-text">Swiftly and easily manage your insurance policy right here.</p>
-    <form class="qrcode-form">
+        <p class="qrcode-text">Swiftly and easily manage your insurance policy right here.</p>
+        <form class="qrcode-form">
             <sly data-sly-list="${resource.children}">
                 <sly data-sly-test="${item.name=='inputMultifield'}">
                     <sly data-sly-list.inputItem="${item.children}">
@@ -9,7 +9,8 @@
                             <sly data-sly-list="${inputItem.children}">
                                 <sly data-sly-test="${item.name=='inputMultifieldInner'}">
                                     <sly data-sly-list.inputItemInner="${item.children}">
-                                        <div class="input-div ${inputItemInner.inputId}" data-sly-test="${inputItemInner.inputLabel}">
+                                        <div class="input-div ${inputItemInner.inputId}"
+                                            data-sly-test="${inputItemInner.inputLabel}">
                                             <label for="${inputItemInner.inputId}">${inputItemInner.inputLabel}</label>
                                             <input type="text" class="qrcode-form-input ${inputItemInner.inputId}"
                                                 data-validation="${inputItemInner.inputValidation}"
@@ -28,8 +29,7 @@
                                 <div class="dropdown_container qrcodeform-dropdown ${inputItem.selectID}">
                                     <div class="dropdown_wrap">
                                         <p class="selectedText">Select</p>
-                                        <ul class="dropdown-content life-assured-dropdown dsp-none"
-                                            id="${selectDropdown.selectId}">
+                                        <ul class="dropdown-content dsp-none" id="${selectDropdown.selectId}">
                                             <sly data-sly-list="${inputItem.children}">
                                                 <sly data-sly-test="${item.name=='selectDropdown'}">
                                                     <sly data-sly-list.selectDropdown="${item.children}">
@@ -42,6 +42,7 @@
                                         </ul>
                                     </div>
                                 </div>
+                                <span class="error-txt"></span>
                             </div>
                         </div>
                     </sly>
@@ -66,7 +67,8 @@
             </sly>
             <div class="qrcode-form-submit-btn">
                 <button class="qrcode-submit-btn" id="qrcode-submit"
-                data-sly-test="${properties.buttonName}">${properties.buttonName}</button>
+                    data-sly-test="${properties.buttonName}">${properties.buttonName}</button>
             </div>
-    </form>
- </div>
+        </form>
+        <div class="apiError error-txt"></div>
+</div>

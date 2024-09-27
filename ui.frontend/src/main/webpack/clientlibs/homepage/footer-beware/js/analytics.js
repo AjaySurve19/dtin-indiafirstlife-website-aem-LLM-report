@@ -9,7 +9,7 @@ try {
             element.addEventListener('click', function (event) {
                 var urlHost = getDomainFromUrl(event.target.closest('a').href);
                 var iconName = urlHost.split('.')[1];
-                var ctaTitle = document.querySelector('.footer-bewarebg .text h4').textContent.trim();
+                var ctaTitle = event.currentTarget.closest(".text").querySelector("p").innerText.trim();
                 socialmediaiconClick(iconName, ctaTitle, 'follow us', ' ')
             });
         });

@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Show more button click event
-    document.querySelector(".frequently-searched-main .cmp-container .fs-view-all-button").addEventListener('click', function (event) {
+    document.querySelector(".frequently-searched-main .cmp-container .fs-view-all-button .cmp-button").addEventListener('click', function (event) {
         var buttons = document.querySelector(".frequently-searched-main .cmp-container .fs-view-all-button button");
         var defaultext = buttons.querySelector(".cmp-button__text") ? buttons.querySelector(".cmp-button__text").innerText : "View All";
         if(document.querySelector(".frequently-searched-main .insurance-ki-kitab-related-tab")!=null){
