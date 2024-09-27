@@ -334,11 +334,30 @@
         display: block;
         padding-top: 16px;
       }
+      .cmp-text{
+        p{
+          @include mobile {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+          }
+        }
+      }
+     
 
-      > .cmp-teaser {
-        display: flex;
-        align-items: flex-start;
-        gap: 14px;
+      // > .cmp-teaser {
+      //   display: flex;
+      //   align-items: flex-start;
+      //   gap: 14px;
+      // }
+      .cmp-text{
+        p{
+          @include mobile {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+          }
+        }
       }
     }
 
@@ -633,11 +652,22 @@
         display: block;
         padding-top: 16px;
       }
+      
 
-      > .cmp-teaser {
-        display: flex;
-        align-items: flex-start;
-        gap: 14px;
+
+      // > .cmp-teaser {
+      //   display: flex;
+      //   align-items: flex-start;
+      //   gap: 14px;
+      // }\
+      .cmp-text{
+        p{
+          @include mobile {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+          }
+        }
       }
     }
 
