@@ -499,7 +499,7 @@ export function viewAllBtn() {
       });
       individualfundDetails(event);
 
-      document.querySelectorAll('.dropdown-content').forEach(function (container) {
+      document.querySelectorAll('.dropdown-content li').forEach(function (container) {
         container.classList.remove("dsp-block");
         container.classList.add("dsp-none");
       });
