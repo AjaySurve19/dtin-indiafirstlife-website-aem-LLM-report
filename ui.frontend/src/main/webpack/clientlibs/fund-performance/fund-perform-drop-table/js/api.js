@@ -1,3 +1,5 @@
+import { filterAppy } from "../../../analytics/js/data-layer";
+
 window.addEventListener('DOMContentLoaded', function () {
   // Call the bonus function with an empty selectedValues object on page load
   bonus({});
@@ -11,6 +13,7 @@ document.addEventListener('click', function (event) {
   if (event.target.matches('.dropdown-content li')) {
     // Prevent the default behavior of the anchor tag
     event.preventDefault();
+    filterAppy(event.target.innerText.trim(),event.target.closest(".input_wrapper").querySelector(".input_label").innerText.trim(),window.location.href.split("/").pop().split(".")[0].split("#")[0],"");
     // Get the selected value and the data attribute values
     let selectedValue = event.target.textContent.trim();
     let dropType = event.target.getAttribute('data-droptype');

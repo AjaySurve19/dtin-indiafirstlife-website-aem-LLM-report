@@ -1733,3 +1733,35 @@ export function giftcitysubmitNow(leadId,leadSource,mobileNo,emailId,dob,educati
     	}
 	})
 }
+
+//this function will fire when user click on login button
+
+export function loginbuttonClick(policyNo,dob,mobileNo,customerType,applicationId,componentName){
+    window.adobeDataLayer.push({
+        "event":"loginbuttonClick",
+        "data":{
+            "policyNo":policyNo,
+            "dob":dob,
+            "customerType":customerType,
+            "mobileNo":mobileNo,
+            "applicationId":applicationId,
+            "componentName":componentName
+        }
+    })
+}
+
+//this function will fire when user click on submit button of loan against policy
+
+export function lapSubmit(policyNo,emailId,mobileNo,eligibleloanAmount,requiredloanAmount,componentName){
+    window.adobeDataLayer.push({
+        "event":"lapSubmit",
+        "data":{
+            "policyNo":policyNo,
+            "mobileNo":mobileNo,
+            "eligibleloanAmount":eligibleloanAmount,
+            "requiredloanAmount":requiredloanAmount,
+            "emailId":emailId,
+            "componentName":componentName
+        }
+    })
+}
