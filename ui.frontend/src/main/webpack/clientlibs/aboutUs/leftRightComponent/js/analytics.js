@@ -61,6 +61,22 @@ try {
         });
     }
 
+    if(window.location.href.split("/").pop().split(".")[0].split("#")[0] == "update-nominee-details" || window.location.href.split("/").pop().split(".")[0].split("#")[0] == "do-not-call-registry" || window.location.href.split("/").pop().split(".")[0].split("#")[0] == "how-to-do-a-fund-switch")
+    {
+        var doNotReplyPage = document.querySelectorAll('.left_right_section .right_container .text a');
+
+        if (doNotReplyPage.length > 0) {
+            doNotReplyPage.forEach(function (element) {
+                element.addEventListener('click', function (event) {
+                    var ctaText = event.target.textContent.trim();
+                    var ctaTitle = event.target.closest(".left_right_section").querySelector(".left_container .text").innerText.trim();
+                    var componentName = window.location.href.split("/").pop().split(".")[0].split("#")[0];
+                    ctaInteraction(ctaText, ctaTitle, componentName, "" , '');
+                });
+            });
+        }
+
+    }
 
 } catch (err) {
     console.error("analytics failed" + err.message);

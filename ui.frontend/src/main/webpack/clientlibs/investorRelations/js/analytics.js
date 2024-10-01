@@ -13,7 +13,6 @@ export function downloadPdfAnalytics(e,path){
             componentName = "funds and nav";
         }
         var productId='';
-        console.log(path);
         if(Array.from(path.split("/")).includes("composite-fund-factsheet")){
             cffdownloadDocument(documentTitle,selectedMonth,selectedYear,componentName,productId);
         }
