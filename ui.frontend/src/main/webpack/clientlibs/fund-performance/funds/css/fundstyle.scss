@@ -70,17 +70,29 @@
                         z-index: 2;
                         max-height: 250px;
                         overflow-y: scroll;
-
+                        border: none;
+                        padding: 0;
+                        left: 2px;
+                        // box-shadow: none;
                         &::-webkit-scrollbar {
                             width: 2px;
+                            border: none;
+                            z-index: 1;
+                            padding: 0;
                             /* width of the entire scrollbar */
                         }
 
                         &::-webkit-scrollbar-thumb {
                             background-color: #19417A;
-
+                            border: none;
+                            // z-index: 3;
+                            padding: 0;
                         }
-
+                        ::-webkit-scrollbar-track{
+                            border: none;
+                            // z-index: 3; 
+                            padding: 0;
+                        }
                         li {
                             padding: 14px 16px;
                             height: 44px;
@@ -1346,12 +1358,15 @@
                     }
 
                     .chart-data {
+                        // display: flex;
+                        // max-width: 100% !important;
                         @media screen and (max-width: 769px) {
                             width: 343px;
                             overflow-x: scroll;
                         }
 
                         #chart {
+                          
                             @media screen and (max-width: 769px) {
                                 min-width: 800px !important;
                                 margin: 0 auto;

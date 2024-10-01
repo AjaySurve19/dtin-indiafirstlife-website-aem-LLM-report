@@ -114,7 +114,7 @@
 
                     .cmp-teaser__description {
                         color: #221F20;
-                        padding: 0px 24px 24px;
+                        padding: 0px 24px 16px;
 
                         p {
                             font-size: rem(14px);
@@ -153,6 +153,13 @@
                                 }
                             }
                         }
+                    }
+                    .cmp-teaser__action-container {
+                        padding: 0px 24px 24px;
+                        font-size: rem(14px);
+                        font-weight: 500;
+                        line-height: 22.4px;
+                        color: #19417A;
                     }
                 }
             }

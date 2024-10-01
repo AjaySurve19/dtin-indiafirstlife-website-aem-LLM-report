@@ -49,6 +49,7 @@ export function chartgenerate(fund, fundname) {
       y: parseFloat(series2Item.y)           // Convert y to numeric value
     };
   });
+ 
 
   // Calculate tickAmount based on number of data points
   function calculateTickAmount(data) {
@@ -61,31 +62,39 @@ export function chartgenerate(fund, fundname) {
       return 5; // Default number of ticks if data points are more than 10
     }
   }
-
+  console.log("debug", formattedSeries2, new Date(maxDate).getTime(), tickAmount);
+  const time = formattedSeries2.map(point => point.x);
+  const price = formattedSeries2.map(point => point.y);
   // Determine tickAmount dynamically
   var tickAmount = calculateTickAmount(series2);
-
   var options = {
     series: [
       {
         name: fundname,
-        type: 'area',
         color: '#f4a537',
-        data: formattedSeries2
+        data: price
       }
     ],
     chart: {
       height: 368,
-      type: 'line',
-      stacked: false,
+      type: 'area',
       toolbar: {
         show: false
+      },
+      zoom: {
+        enabled: tickAmount > 1,
+        // type: 'x',
+        // min: 100
       }
+    },
+    dataLabels: {
+      enabled: false
     },
     stroke: {
       width: [2],
       curve: 'smooth'
     },
+    labels: time,
     fill: {
       type: ['solid', 'gradient'],
       gradient: {
@@ -104,21 +113,18 @@ export function chartgenerate(fund, fundname) {
     },
     xaxis: {
       type: 'datetime',
-      axisTicks: {
-        show: true,
-      },
-      tickPlacement: 'on',
       labels: {
-        offsetY: 2,
         format: 'dd MMM yyyy',
-        datetimeUTC: false
+        datetimeUTC: false,
+        showDuplicates: false,
       },
       title: {
         text: 'Date'
       },
-      min: new Date(minDate).getTime(),
-      max: new Date(maxDate).getTime(),
       tickAmount: tickAmount
+
+      // min: new Date(minDate).getTime(),
+      // max: new Date(maxDate).getTime(),
     },
     yaxis: {
       title: {
@@ -130,6 +136,9 @@ export function chartgenerate(fund, fundname) {
       borderColor: '#90A4AE',
       strokeDashArray: 0,
       position: 'back',
+      padding: {
+        right: 50,
+      },
       xaxis: {
         lines: {
           show: true
@@ -154,6 +163,7 @@ export function chartgenerate(fund, fundname) {
       }
     }
   };
+
   console.log('options', options);
   console.log('series2', series2);
   console.log('formattedMinDate', formattedMinDate);
@@ -163,10 +173,15 @@ export function chartgenerate(fund, fundname) {
   chart = new ApexCharts(document.querySelector("#chart"), options);
   document.querySelector(".chart-table .frm-date").innerHTML = formattedMinDate.replaceAll("-", "/");
   document.querySelector(".chart-table .to-date").innerHTML = formattedMaxDate.replaceAll("-", "/");
+
   chart.render();
-  chart.resetSeries();
+  // chart.resetSeries();
   renderNavTable(series2);
+  
+  window.dispatchEvent(new Event('resize'));
 }
+
+
 
 function renderNavTable(series2) {
   document.querySelector(".ifl-fund-performance .individualcard .chart-table .table").innerHTML = '';

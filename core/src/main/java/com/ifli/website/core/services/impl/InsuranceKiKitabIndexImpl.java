@@ -78,6 +78,19 @@ public class InsuranceKiKitabIndexImpl implements InsuranceKiKitabIndexModelServ
 				}
 				mainMap.putAll(sortedMap);
 			}else {
+				Collator collator = Collator.getInstance(new Locale("en"));
+				Collections.sort(objectList, (o1, o2) -> {
+					String title1 = ((Map<String, String>) o1).get("title");
+					String title2 = ((Map<String, String>) o2).get("title");
+					return collator.compare(title1, title2);
+				});
+				List<Map.Entry<String, List<Object>>> entries = new ArrayList<>(groupItems(objectList).entrySet());
+
+				entries.sort((entry1, entry2) -> collator.compare(entry1.getKey(), entry2.getKey()));
+				Map<String, List<Object>> sortedMap = new LinkedHashMap<>();
+				for (Map.Entry<String, List<Object>> entry : entries) {
+					sortedMap.put(entry.getKey(), entry.getValue());
+				}
 				mainMap.putAll(groupItems(objectList));
 			}
 		}
