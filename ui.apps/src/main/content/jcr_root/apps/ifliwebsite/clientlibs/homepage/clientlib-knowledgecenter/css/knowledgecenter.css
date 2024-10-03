@@ -171,7 +171,7 @@ html {
             justify-content: center;
   }
 }
-.knowledgecenter-main .kldc-lhs p {
+.knowledgecenter-main .kldc-lhs h1, .knowledgecenter-main .kldc-lhs h2, .knowledgecenter-main .kldc-lhs h3, .knowledgecenter-main .kldc-lhs h4, .knowledgecenter-main .kldc-lhs h5, .knowledgecenter-main .kldc-lhs h6, .knowledgecenter-main .kldc-lhs p {
   color: #221F20;
   font-family: "Gotham Pro", sans-serif;
   font-size: 2rem;
@@ -179,7 +179,7 @@ html {
   line-height: 34px;
 }
 @media (max-width: 767px) {
-  .knowledgecenter-main .kldc-lhs p {
+  .knowledgecenter-main .kldc-lhs h1, .knowledgecenter-main .kldc-lhs h2, .knowledgecenter-main .kldc-lhs h3, .knowledgecenter-main .kldc-lhs h4, .knowledgecenter-main .kldc-lhs h5, .knowledgecenter-main .kldc-lhs h6, .knowledgecenter-main .kldc-lhs p {
     font-size: 1.5rem;
     font-weight: 500;
     line-height: 24px;
@@ -537,66 +537,4 @@ html {
 .knowledgecenter-main .adp-view .adp-view-body img {
   width: 32px;
   height: 32px;
-}
-
-@media (max-width: 767px) {
-  .knowledgecenter-main.related-kitab .knowledgecenter-heading {
-    margin-bottom: 0;
-  }
-}
-@media (max-width: 767px) {
-  .knowledgecenter-main.related-kitab .kldc-body-mob {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-        -ms-flex-direction: column;
-            flex-direction: column;
-    gap: 24px;
-  }
-}
-@media (max-width: 767px) {
-  .knowledgecenter-main.related-kitab .kldc-body-mob .kldc-card {
-    margin: 0;
-    -webkit-box-align: start;
-        -ms-flex-align: start;
-            align-items: flex-start;
-    width: 100%;
-    max-width: 100%;
-  }
-}
-@media (max-width: 767px) {
-  .knowledgecenter-main.related-kitab .kldc-body-mob .kldc-card a {
-    width: 100%;
-    -webkit-box-orient: horizontal;
-    -webkit-box-direction: reverse;
-        -ms-flex-direction: row-reverse;
-            flex-direction: row-reverse;
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
-    -webkit-box-align: center;
-        -ms-flex-align: center;
-            align-items: center;
-    gap: 8px;
-    -webkit-box-pack: justify;
-        -ms-flex-pack: justify;
-            justify-content: space-between;
-  }
-}
-@media (max-width: 767px) and (max-width: 767px) {
-  .knowledgecenter-main.related-kitab .kldc-body-mob .kldc-card a .kldc-card-head {
-    margin: 0;
-  }
-}
-@media (max-width: 767px) and (max-width: 767px) {
-  .knowledgecenter-main.related-kitab .kldc-body-mob .kldc-card a .kldc-card-head img {
-    height: 100%;
-    border-radius: 12px;
-  }
-}
-@media (max-width: 767px) and (max-width: 767px) {
-  .knowledgecenter-main.related-kitab .kldc-body-mob .kldc-card a .kldc-card-body {
-    max-width: 100%;
-    min-width: 211px;
-    height: 100%;
-  }
 }

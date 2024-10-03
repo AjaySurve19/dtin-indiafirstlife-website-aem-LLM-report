@@ -102,7 +102,7 @@
     height: 40px;
   }
 }
-.askexpert-open .ask-popup .popup-content .askTitle-cross .askpop-title h3 {
+.askexpert-open .ask-popup .popup-content .askTitle-cross .askpop-title span {
   color: var(--Grays-Black, #221F20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 1.5rem;
@@ -290,19 +290,24 @@
   background: transparent;
 }
 .askexpert-open .ask-popup .popup-content form .pick-date .datecal-wrapper input.datecal::-webkit-input-placeholder {
-  font-size: 15px;
+  color: var(--Grays-Gray-500, #898587);
+  font-weight: 400;
 }
 .askexpert-open .ask-popup .popup-content form .pick-date .datecal-wrapper input.datecal::-moz-placeholder {
-  font-size: 15px;
+  color: var(--Grays-Gray-500, #898587);
+  font-weight: 400;
 }
 .askexpert-open .ask-popup .popup-content form .pick-date .datecal-wrapper input.datecal:-ms-input-placeholder {
-  font-size: 15px;
+  color: var(--Grays-Gray-500, #898587);
+  font-weight: 400;
 }
 .askexpert-open .ask-popup .popup-content form .pick-date .datecal-wrapper input.datecal::-ms-input-placeholder {
-  font-size: 15px;
+  color: var(--Grays-Gray-500, #898587);
+  font-weight: 400;
 }
 .askexpert-open .ask-popup .popup-content form .pick-date .datecal-wrapper input.datecal::placeholder {
-  font-size: 15px;
+  color: var(--Grays-Gray-500, #898587);
+  font-weight: 400;
 }
 .askexpert-open .ask-popup .popup-content form .book-slot {
   display: -webkit-box;
@@ -328,6 +333,9 @@
     max-width: 155px;
     width: 100%;
   }
+}
+.askexpert-open .ask-popup .popup-content form .book-slot input.expired-time {
+  opacity: 0.5;
 }
 .askexpert-open .ask-popup .popup-content form .book-slot .select {
   background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);

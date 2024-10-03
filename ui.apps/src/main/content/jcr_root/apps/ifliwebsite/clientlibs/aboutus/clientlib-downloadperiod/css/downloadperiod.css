@@ -486,6 +486,10 @@ html {
   border-radius: 8px;
   border: 1px solid rgba(0, 0, 0, 0.1);
   background: #fff;
+  max-height: 210px;
+}
+.download_period-wrapper .upperLayer_flex .rightSideInput .input_wrapper .year-dropdown .dropdown_container .dropdown_wrap .dropdown-content.overflow-scroll {
+  overflow-y: scroll;
 }
 .download_period-wrapper .upperLayer_flex .rightSideInput .input_wrapper .year-dropdown .dropdown_container .dropdown_wrap .dropdown-content li {
   display: -webkit-box;
@@ -518,9 +522,9 @@ html {
       align-self: stretch;
   -ms-flex-wrap: wrap;
       flex-wrap: wrap;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
 }
 @media (max-width: 1024px) {
   .download_period-wrapper .lowerLayer_flex {
@@ -540,6 +544,13 @@ html {
 }
 .download_period-wrapper .lowerLayer_flex .pdfCard_redirect {
   max-width: 32.08%;
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: auto;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
 }
 @media (max-width: 1024px) {
   .download_period-wrapper .lowerLayer_flex .pdfCard_redirect {

@@ -158,6 +158,13 @@ html {
       -ms-flex-align: center;
           align-items: center;
 }
+@media (max-width: 1024px) {
+  .podcast_details-wrapper .podcast_details-title .podcast-episode__wrap {
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+  }
+}
 @media (max-width: 767px) {
   .podcast_details-wrapper .podcast_details-title .podcast-episode__wrap {
     margin: 8px 0px;

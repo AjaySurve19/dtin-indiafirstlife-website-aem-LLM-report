@@ -1,0 +1,37 @@
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/campaign/campaign-footer/css/campaign-footer.scss ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.campaign-footer {
+  background-color: #edf4fd;
+}
+.campaign-footer .cmp-container {
+  padding: 24px 40px;
+}
+@media (max-width: 767px) {
+  .campaign-footer .cmp-container {
+    padding: 24px 16px;
+  }
+}
+.campaign-footer .cmp-container .text-footer-heading {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  color: #19417a;
+  letter-spacing: -0.2px;
+}
+@media (max-width: 767px) {
+  .campaign-footer .cmp-container .text-footer-heading {
+    font-weight: 500;
+    line-height: 16.24px;
+    margin-bottom: 24px;
+  }
+}
+.campaign-footer .cmp-container .text-footer-subhead {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  color: #19417a;
+  letter-spacing: -0.2px;
+}

@@ -1,0 +1,168 @@
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/fund-performance/fund-perform-drop-table/css/fund-perform-drop-table.scss ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.fundyeartabledrop .fund-table-drop {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 24px;
+  padding-bottom: 24px;
+}
+@media (max-width: 767px) {
+  .fundyeartabledrop .fund-table-drop {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.fundyeartabledrop .fund-table-drop .input_wrapper {
+  max-width: 411px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .fundyeartabledrop .fund-table-drop .input_wrapper {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+.fundyeartabledrop .fund-table-drop .input_wrapper .input_label {
+  color: #221F20;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+  display: block;
+  margin-bottom: 8px;
+}
+.fundyeartabledrop .fund-table-drop .input_wrapper .funds-drp .dropdown_container {
+  -webkit-box-pack: left;
+      -ms-flex-pack: left;
+          justify-content: left;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 8px;
+  z-index: unset;
+}
+.fundyeartabledrop .fund-table-drop .input_wrapper .funds-drp .dropdown_container::after {
+  position: absolute;
+  right: 0;
+  height: 24px;
+  width: 24px;
+  margin-right: 16px;
+}
+@media (max-width: 767px) {
+  .fundyeartabledrop .fund-table-drop .input_wrapper .funds-drp .dropdown_container::after {
+    right: 10px;
+    margin-right: unset;
+  }
+}
+.fundyeartabledrop .fund-table-drop .input_wrapper .funds-drp .dropdown_container.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+.fundyeartabledrop .fund-table-drop .input_wrapper .funds-drp .dropdown_container .dropdown_wrap .selectedText {
+  text-align: left;
+}
+@media (max-width: 767px) {
+  .fundyeartabledrop .fund-table-drop .input_wrapper .funds-drp .dropdown_container .dropdown_wrap .selectedText {
+    padding-right: 12px;
+  }
+}
+.fundyeartabledrop .fund-table-drop .input_wrapper .funds-drp .dropdown_container .dropdown-content {
+  z-index: 1;
+  max-height: 250px;
+  overflow-y: scroll;
+  margin-top: 5px;
+}
+.fundyeartabledrop .fund-table-drop .input_wrapper .funds-drp .dropdown_container .dropdown-content::-webkit-scrollbar {
+  width: 2px;
+  /* width of the entire scrollbar */
+}
+.fundyeartabledrop .fund-table-drop .input_wrapper .funds-drp .dropdown_container .dropdown-content::-webkit-scrollbar-thumb {
+  background-color: #19417a;
+}
+.fundyeartabledrop .fund-table-drop .input_wrapper .funds-drp .dropdown_container .dropdown-content li {
+  padding: 14px 16px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  font-size: 1rem;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+  font-weight: 400;
+}
+.fundyeartabledrop .fund-table-drop .input_wrapper .funds-drp .dropdown_container .dropdown-content li:hover {
+  background: #ffefe4;
+}
+.fundyeartabledrop .fund-new-table .tab-content .table {
+  padding: 24px 0;
+  padding-top: 0;
+}
+.fundyeartabledrop .fund-new-table .tab-content .table table {
+  width: 100%;
+  border: 1px solid #19417a;
+  border-radius: 16px;
+  overflow: hidden;
+  border-collapse: separate;
+}
+.fundyeartabledrop .fund-new-table .tab-content .table table thead tr {
+  border: 1px solid #19417a;
+}
+.fundyeartabledrop .fund-new-table .tab-content .table table thead tr th {
+  padding: 24px 0;
+  background: #19417a;
+  color: #fff;
+  font-size: 1.125rem;
+  line-height: 24px;
+  font-weight: 500;
+}
+.fundyeartabledrop .fund-new-table .tab-content .table table tbody {
+  border: 1px solid #19417a;
+  border-collapse: separate;
+}
+.fundyeartabledrop .fund-new-table .tab-content .table table tbody tr {
+  border: 1px solid #19417a;
+}
+.fundyeartabledrop .fund-new-table .tab-content .table table tbody tr th {
+  padding: 24px 0;
+  background: #19417a;
+  color: #fff;
+  font-size: 1.125rem;
+  line-height: 24px;
+  font-weight: 500;
+}
+.fundyeartabledrop .fund-new-table .tab-content .table table tbody tr td {
+  text-align: center;
+  border-top: 1px solid #19417a;
+  font-size: 1rem;
+  line-height: 24px;
+  color: #221F20;
+  font-weight: 400;
+  padding: 8px 0;
+}
+@media (max-width: 767px) {
+  .fundyeartabledrop .fund-new-table .tab-content .table table tbody tr td {
+    width: 33%;
+  }
+}
+.fundyeartabledrop .tabel-end-disclaimer {
+  color: #221F20;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  /* 200% */
+}
+@media (max-width: 767px) {
+  .fundyeartabledrop .tabel-end-disclaimer {
+    font-size: 0.625rem;
+    line-height: 16px;
+  }
+}
+.fundyeartabledrop .tabel-end-disclaimer span {
+  font-weight: 700;
+}

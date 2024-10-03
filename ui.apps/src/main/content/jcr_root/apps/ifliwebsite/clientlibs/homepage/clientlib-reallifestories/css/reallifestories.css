@@ -226,6 +226,28 @@
     line-height: 25.92px;
   }
 }
+.realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h1, .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h2, .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h3, .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h4, .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h5, .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h6 {
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+  max-width: 687px;
+  margin-bottom: 8px;
+}
+@media (max-width: 1024px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h1, .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h2, .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h3, .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h4, .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h5, .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h6 {
+    max-width: none;
+  }
+}
+@media (max-width: 767px) {
+  .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h1, .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h2, .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h3, .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h4, .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h5, .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .realife-pretitle h6 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+    line-height: 25.92px;
+  }
+}
 .realstories-bg .realstories-slick .realstories-main-container .cutomer-details .reallife-description {
   color: #221F20;
   font-family: "Gotham Pro", sans-serif;

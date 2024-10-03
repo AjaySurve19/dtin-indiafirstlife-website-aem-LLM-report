@@ -286,9 +286,17 @@
 }
 @media (max-width: 767px) {
   .blogcontainer .cmp-container > .aem-Grid .newsletter-right-section .cmp-container .text .tax-rate-table {
-    min-width: 600px;
-    overflow: unset;
+    overflow: hidden;
     overflow-x: auto;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .blogcontainer .cmp-container > .aem-Grid .newsletter-right-section .cmp-container .text .tax-rate-table table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    overflow-x: scroll;
+    min-width: 600px;
   }
 }
 .blogcontainer .cmp-container > .aem-Grid .newsletter-right-section .cmp-container .text .tax-rate-table table tbody tr {

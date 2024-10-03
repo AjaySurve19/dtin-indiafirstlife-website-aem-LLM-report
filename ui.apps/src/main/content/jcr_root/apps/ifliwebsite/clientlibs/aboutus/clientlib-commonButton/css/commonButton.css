@@ -339,6 +339,28 @@ html {
   }
 }
 .button_fullwidth-mob .cmp-button .cmp-button__text {
-  font-size: 1rem;
+  color: var(--Flowkit-White, #FFF);
+  font-family: "Gotham Pro", sans-serif;
   line-height: 18.56px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+@media (max-width: 767px) {
+  .button_fullwidth-mob .cmp-button .cmp-button__text {
+    font-size: 0.875rem;
+    line-height: 16.24px;
+  }
+}
+.button_fullwidth-mob .cmp-button .cmp-button__text a {
+  color: var(--Flowkit-White, #FFF);
+  font-family: "Gotham Pro", sans-serif;
+  line-height: 18.56px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+@media (max-width: 767px) {
+  .button_fullwidth-mob .cmp-button .cmp-button__text a {
+    font-size: 0.875rem;
+    line-height: 16.24px;
+  }
 }

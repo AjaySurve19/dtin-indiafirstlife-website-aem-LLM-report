@@ -1,0 +1,68 @@
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/homepage/chat-popop-core/css/chat-popup-core.scss ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.chat-core-popup-wrapper {
+  display: none;
+  background: rgba(27, 27, 27, 0.89);
+  height: 100%;
+  left: 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 999;
+}
+.chat-core-popup-wrapper > .cmp-container {
+  background: #fff;
+  border: 1px solid;
+  border-radius: 16px;
+  height: -webkit-fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  -webkit-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
+  width: 438px;
+  z-index: 100;
+}
+@media (max-width: 767px) {
+  .chat-core-popup-wrapper > .cmp-container {
+    width: 95%;
+  }
+}
+.chat-core-popup-wrapper > .cmp-container .core-chat-popup > .cmp-container {
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding: 27px;
+}
+.chat-core-popup-wrapper > .cmp-container .core-chat-popup > .cmp-container .text .cmp-text h2 {
+  font-size: 1.5rem;
+  color: #000000;
+  font-family: "Gotham Pro", sans-serif;
+  font-weight: 500;
+}
+.chat-core-popup-wrapper > .cmp-container .core-chat-popup > .cmp-container .image .cmp-image img {
+  height: 26px;
+  width: 26px;
+}
+.chat-core-popup-wrapper > .cmp-container .core-chat-iframe {
+  padding-bottom: 27px;
+}
+.chat-core-popup-wrapper > .cmp-container .core-chat-iframe > .cmp-container .iframe div iframe {
+  height: 403px;
+  overflow-y: auto;
+  scrollbar-color: var(--thumbBG) var(--scrollbarBG);
+  scrollbar-width: thin;
+  width: 100%;
+}
+.chat-core-popup-wrapper > .cmp-container .new.newpar {
+  display: none;
+}

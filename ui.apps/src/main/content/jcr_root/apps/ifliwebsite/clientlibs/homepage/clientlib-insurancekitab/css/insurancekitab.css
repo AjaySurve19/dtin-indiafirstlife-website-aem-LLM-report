@@ -134,6 +134,7 @@ html {
   display: -ms-flexbox;
   display: flex;
   gap: 24px;
+  height: 100%;
 }
 @media (max-width: 1024px) {
   .insurance-kitab .cmp-container {
@@ -155,7 +156,6 @@ html {
 .insurance-kitab .cmp-container .cream-card {
   background: #FFEFE4;
   width: 49%;
-  height: 100%;
   border-radius: 24px;
 }
 @media (max-width: 1024px) {
@@ -172,9 +172,12 @@ html {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
+  height: 100%;
+  gap: 5px;
 }
 @media (max-width: 767px) {
   .insurance-kitab .cmp-container .cream-card .cmp-teaser {
+    gap: 0;
     -webkit-box-orient: vertical;
     -webkit-box-direction: normal;
         -ms-flex-direction: column;
@@ -182,7 +185,10 @@ html {
   }
 }
 .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content {
-  width: 53%;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  width: 100%;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -191,9 +197,6 @@ html {
   -webkit-box-direction: normal;
       -ms-flex-direction: column;
           flex-direction: column;
-  -webkit-box-pack: justify;
-      -ms-flex-pack: justify;
-          justify-content: space-between;
 }
 @media (max-width: 767px) {
   .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content {
@@ -211,26 +214,16 @@ html {
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 22px;
+  margin-bottom: 16px;
 }
 @media (max-width: 767px) {
   .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+    margin-bottom: 0px;
     line-height: 20px;
   }
 }
 .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
-  -webkit-box-ordinal-group: 2;
-      -ms-flex-order: 1;
-          order: 1;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-          flex-direction: column;
-  -webkit-box-align: start;
-      -ms-flex-align: start;
-          align-items: flex-start;
+  margin-bottom: 24px;
 }
 @media (max-width: 767px) {
   .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
@@ -238,6 +231,7 @@ html {
     -webkit-box-direction: normal;
         -ms-flex-direction: row;
             flex-direction: row;
+    margin-bottom: 0px;
   }
 }
 @media (max-width: 767px) {
@@ -266,24 +260,30 @@ html {
     margin-right: 8px;
   }
 }
-@media (max-width: 767px) {
-  .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description p {
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
-    -webkit-box-align: center;
-        -ms-flex-align: center;
-            align-items: center;
-  }
+.insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description p {
+  color: #00427E;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22.4px;
+  /* 20.72px */
+}
+.insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description p a {
+  text-decoration: underline;
+  color: #00427E;
 }
 .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description p img {
-  height: 61px;
+  height: 140px;
   width: 100%;
 }
 @media (max-width: 767px) {
   .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description p img {
-    height: 33px;
+    margin-bottom: 16px;
   }
+}
+.insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description p a {
+  text-decoration: underline;
+  color: #00427E;
 }
 .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container {
   -webkit-box-ordinal-group: 4;
@@ -337,14 +337,10 @@ html {
 .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__picture img {
   width: 100%;
   height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
   border-top-right-radius: 24px;
   border-bottom-right-radius: 24px;
-  height: 340px;
   min-height: 100%;
   width: 100%;
-  object-fit: cover;
 }
 @media (max-width: 1024px) {
   .insurance-kitab .cmp-container .cream-card .cmp-teaser .cmp-teaser__picture img {
@@ -367,7 +363,6 @@ html {
   background: -webkit-gradient(linear, left top, right top, color-stop(52.42%, #01AEF0), color-stop(108.03%, rgba(0, 0, 0, 0)));
   background: linear-gradient(90deg, #01AEF0 52.42%, rgba(0, 0, 0, 0) 108.03%);
   width: 49%;
-  height: 100%;
   border-radius: 24px;
 }
 @media (max-width: 1024px) {
@@ -377,8 +372,8 @@ html {
 }
 @media (max-width: 767px) {
   .insurance-kitab .cmp-container .blue-card {
-    background: -webkit-gradient(linear, left top, left bottom, color-stop(42.46%, #01AEF0), color-stop(113.68%, rgba(0, 0, 0, 0)));
-    background: linear-gradient(180deg, #01AEF0 42.46%, rgba(0, 0, 0, 0) 113.68%);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(57.46%, #01AEF0), color-stop(113.68%, rgba(0, 0, 0, 0)));
+    background: linear-gradient(180deg, #01AEF0 57.46%, rgba(0, 0, 0, 0) 113.68%);
     width: 100%;
   }
 }
@@ -386,6 +381,7 @@ html {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
+  height: 100%;
 }
 @media (max-width: 767px) {
   .insurance-kitab .cmp-container .blue-card .cmp-teaser {
@@ -396,7 +392,7 @@ html {
   }
 }
 .insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content {
-  width: 50%;
+  width: 88%;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -417,13 +413,6 @@ html {
   }
 }
 .insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-          flex-direction: column;
   gap: 4px;
 }
 @media (max-width: 767px) {
@@ -431,15 +420,16 @@ html {
     gap: 14px;
   }
 }
-.insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description h2 {
+.insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description p:first-child {
   color: #FFF;
   font-family: "Gotham Pro", sans-serif;
   font-size: 2.5rem;
   font-weight: 500;
   line-height: 46.4px;
+  margin-bottom: 24px;
 }
 @media (max-width: 767px) {
-  .insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description h2 {
+  .insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description p:first-child {
     font-size: 2rem;
     line-height: 34px;
   }
@@ -455,6 +445,10 @@ html {
   .insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description p {
     line-height: 20px;
   }
+}
+.insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content .cmp-teaser__description p a {
+  text-decoration: underline;
+  color: #FFF;
 }
 .insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container a {
   display: -webkit-box;
@@ -512,6 +506,7 @@ html {
   .insurance-kitab .cmp-container .blue-card .cmp-teaser .cmp-teaser__picture img {
     border-top-left-radius: 0px;
     border-bottom-left-radius: 24px;
-    height: 245px;
+    height: 100%;
+    max-height: 245px;
   }
 }

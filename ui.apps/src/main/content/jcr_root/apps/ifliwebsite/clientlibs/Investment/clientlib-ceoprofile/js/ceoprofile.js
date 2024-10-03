@@ -26,7 +26,7 @@ eval("__webpack_require__.r(__webpack_exports__);\n// extracted by mini-css-extr
   \*******************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var D_IFL_Website_Workspace_ifl_website_ui_frontend_src_main_webpack_clientlibs_invetment_ceo_profile_css_ceo_profile_scss__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./src/main/webpack/clientlibs/invetment/ceo-profile/css/ceo-profile.scss */ \"./src/main/webpack/clientlibs/invetment/ceo-profile/css/ceo-profile.scss\");\n\r\n\n\n//# sourceURL=webpack://aem-maven-archetype/./src/main/webpack/clientlibs/invetment/ceo-profile/main.ts?");
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var D_Harsh_Helaiya_IFL_Workspace_ifl_website_ui_frontend_src_main_webpack_clientlibs_invetment_ceo_profile_css_ceo_profile_scss__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./src/main/webpack/clientlibs/invetment/ceo-profile/css/ceo-profile.scss */ \"./src/main/webpack/clientlibs/invetment/ceo-profile/css/ceo-profile.scss\");\n\r\n\n\n//# sourceURL=webpack://aem-maven-archetype/./src/main/webpack/clientlibs/invetment/ceo-profile/main.ts?");
 
 /***/ })
 
