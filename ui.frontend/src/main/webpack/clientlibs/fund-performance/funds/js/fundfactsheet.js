@@ -1,3 +1,4 @@
+import { filterAppy } from "../../../analytics/js/data-layer";
 
 var fundfact =null;
 export function funddropdown(resp) { 
@@ -91,6 +92,14 @@ function sortfundsRenderdropdown(currentFolderNamesArray,drop) {
     camelCaseArray.forEach((currentValue, index) => {
         let dropitems = '<li class=""><a>' + currentValue + '</a></li>';
         drop.querySelector(".dropdown_wrap .dropdown-content").innerHTML += dropitems;
+    });
+    drop.querySelectorAll(".dropdown_wrap .dropdown-content li").forEach(function(e){
+        e.addEventListener("click", function (event) {
+            if(!event.currentTarget.classList.contains("analytics-call-triggered")){
+                event.currentTarget.classList.add("analytics-call-triggered")
+                filterAppy(event.currentTarget.innerText.trim(),event.currentTarget.closest(".input_wrapper").querySelector(".input_label").innerText.trim(),window.location.href.split("/").pop().split(".")[0].split("#")[0],"");
+            }
+        });
     });
 }
 /*Custom Sort For Descending  */
