@@ -148,36 +148,46 @@ html {
     gap: 16px;
   }
 }
-.half-image-half-content .cmp-teaser .cmp-teaser__pretitle {
+.half-image-half-content .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
   font-size: 1.5rem;
   font-weight: 500;
 }
 @media (max-width: 767px) {
-  .half-image-half-content .cmp-teaser .cmp-teaser__pretitle {
+  .half-image-half-content .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
     font-size: 1.25rem;
   }
 }
-.half-image-half-content .cmp-teaser .cmp-teaser__title {
+.half-image-half-content .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
   font-size: 1rem;
   font-weight: 400;
   margin-top: 4px;
   letter-spacing: -0.3px;
 }
 @media (max-width: 767px) {
-  .half-image-half-content .cmp-teaser .cmp-teaser__title {
+  .half-image-half-content .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
     font-size: 0.875rem;
     margin-top: 8px;
   }
 }
-.half-image-half-content .cmp-teaser .cmp-teaser__description {
+.half-image-half-content .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
   font-size: 1rem;
   margin-top: 24px;
   line-height: 25.6px;
   letter-spacing: -0.3px;
 }
 @media (max-width: 767px) {
-  .half-image-half-content .cmp-teaser .cmp-teaser__description {
+  .half-image-half-content .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
     font-size: 0.875rem;
     margin-top: 16px;
+  }
+}
+.half-image-half-content .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__picture img {
+  width: 572px;
+  height: 378px;
+}
+@media (max-width: 767px) {
+  .half-image-half-content .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__picture img {
+    width: 302px;
+    height: 200px;
   }
 }

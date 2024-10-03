@@ -1,0 +1,413 @@
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/campaign/campaignHero/wisePlan/css/wisePlan.scss ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.gift-city-wrapper > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-column-gap: 32px;
+     -moz-column-gap: 32px;
+          column-gap: 32px;
+}
+@media (max-width: 1024px) {
+  .gift-city-wrapper > .cmp-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.gift-city-wrapper > .cmp-container .gift-city-left.banner__left {
+  width: 100%;
+  position: relative;
+  max-width: 776px;
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .gift-city-teaser .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: column-reverse;
+          flex-direction: column-reverse;
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .gift-city-teaser .cmp-teaser {
+    margin-top: 32px;
+    padding-right: 16px;
+  }
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .gift-city-teaser .cmp-teaser .cmp-teaser__content {
+  background-image: url("/content/dam/ifliwebsite/banner/gift-city-banner-bg.svg");
+  background-position: 100%;
+  background-repeat: no-repeat;
+  background-size: 100%;
+  position: absolute;
+  max-height: 325px;
+  max-width: 752px;
+  min-height: 316px;
+  width: 100%;
+  padding: 30px 40px;
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .gift-city-teaser .cmp-teaser .cmp-teaser__content {
+    width: 100%;
+    height: 100%;
+    min-height: unset;
+    max-height: unset;
+    max-width: 100%;
+    padding: 24px 40px;
+    border-radius: 0px 0px 40px 0;
+    background: #26385f;
+    position: relative;
+  }
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .gift-city-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+  color: #FFFFFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 34.56px;
+  max-width: 400px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .gift-city-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+    font-size: 1.25rem;
+    line-height: 21.6px;
+  }
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .gift-city-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  color: #FFFFFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+  max-width: 400px;
+  width: 100%;
+  margin-top: 4px;
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .gift-city-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+    font-size: 0.875rem;
+    line-height: 19.6px;
+    letter-spacing: -0.2px;
+    margin-top: 16px;
+  }
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .gift-city-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+  color: #FFFFFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 23.2px;
+  max-width: 400px;
+  width: 100%;
+  margin-top: 47px;
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .gift-city-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+    font-size: 1rem;
+    line-height: 22px;
+    margin-top: 24px;
+  }
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .gift-city-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description p {
+  color: #FFFFFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 23.2px;
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .gift-city-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description p {
+    font-size: 1rem;
+    line-height: 22px;
+  }
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .gift-city-teaser .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__image .cmp-teaser__picture {
+  max-height: 188px;
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .gift-city-teaser .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__image .cmp-teaser__picture {
+    display: block;
+  }
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .gift-city-teaser .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__image .cmp-teaser__picture img {
+  width: 100%;
+}
+@media (max-width: 1024px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .gift-city-teaser .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__image .cmp-teaser__picture img {
+    width: 100%;
+    height: 100%;
+  }
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards {
+  margin-bottom: 0;
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards {
+    margin-top: 32px;
+  }
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards > .cmp-container {
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -ms-flex-wrap: nowrap;
+      flex-wrap: nowrap;
+  -webkit-column-gap: 12px;
+     -moz-column-gap: 12px;
+          column-gap: 12px;
+  position: absolute;
+  top: 13%;
+  right: 0;
+}
+@media (max-width: 1024px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards > .cmp-container {
+    position: relative;
+    padding-top: 32px;
+  }
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards > .cmp-container {
+    position: relative;
+    padding: 0 0 0 16px;
+    gap: 0;
+  }
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards > .cmp-container .slick-track {
+    display: -webkit-box !important;
+    display: -ms-flexbox !important;
+    display: flex !important;
+    -webkit-box-orient: horizontal !important;
+    -webkit-box-direction: normal !important;
+        -ms-flex-direction: row !important;
+            flex-direction: row !important;
+    -ms-flex-wrap: nowrap !important;
+        flex-wrap: nowrap !important;
+    -webkit-box-align: stretch !important;
+        -ms-flex-align: stretch !important;
+            align-items: stretch !important;
+    padding-bottom: 2px;
+    margin: unset;
+  }
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards > .cmp-container .slick-track .slick-slide {
+    height: auto !important;
+  }
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards > .cmp-container .banner-cards__item {
+  width: 246px;
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards > .cmp-container .banner-cards__item {
+    max-width: unset;
+    width: 100%;
+    margin-right: 20px;
+  }
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards > .cmp-container .banner-cards__item:first-child, .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards > .cmp-container .banner-cards__item:last-child {
+    margin-left: 0;
+  }
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards > .cmp-container .banner-cards__item .cmp-teaser .cmp-teaser__link {
+  border-radius: 8px;
+  background: #fdf9ed;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 64px;
+  padding: 8px 16px;
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards > .cmp-container .banner-cards__item .cmp-teaser .cmp-teaser__link {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+  }
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards > .cmp-container .banner-cards__item .cmp-teaser .cmp-teaser__link::after {
+  content: url("/content/dam/ifliwebsite/icons/banner-arrow-blue.png");
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards > .cmp-container .banner-cards__item .cmp-teaser .cmp-teaser__link::after {
+    display: block;
+    position: relative;
+    right: 0;
+    top: 0;
+  }
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards > .cmp-container .banner-cards__item .cmp-teaser .cmp-teaser__link .cmp-teaser__content {
+    max-width: 83px;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards > .cmp-container .banner-cards__item .cmp-teaser .cmp-teaser__link .cmp-teaser__title {
+    color: #221f20;
+    font-family: "Gotham Pro", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 13.92px;
+    text-align: left;
+  }
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards > .cmp-container .banner-cards__item .cmp-teaser .cmp-teaser__image {
+  display: none;
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards .slick-dots {
+  padding: 16px 0px;
+  position: relative;
+  bottom: 0;
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards .slick-dots li {
+  width: 8px;
+  height: 8px;
+  background-color: #f9e1b3;
+  border-radius: 50%;
+}
+.gift-city-wrapper > .cmp-container .gift-city-left > .cmp-container .banner-cards .slick-dots li.slick-active {
+  width: 10px;
+  height: 10px;
+  background-color: #caab4f;
+}
+.gift-city-wrapper > .cmp-container .gift-city-right {
+  width: 100%;
+  max-width: 548px;
+}
+@media screen and (min-width: 1400px) {
+  .gift-city-wrapper > .cmp-container .gift-city-right {
+    padding-left: 45px;
+  }
+}
+@media screen and (min-width: 1367px) {
+  .gift-city-wrapper > .cmp-container .gift-city-right {
+    padding-left: 65px;
+  }
+}
+.campaing-popup-container {
+  background: rgba(34, 31, 32, 0.839);
+  height: 100%;
+  left: 0;
+  opacity: 1;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 16;
+  display: none;
+}
+.campaing-popup-container.center-grid {
+  display: grid;
+  place-items: center;
+}
+.campaing-popup-container .campaing-popup-content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  max-width: 386px;
+  width: 100%;
+  padding: 40px 32px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 24px;
+  border-radius: 16px;
+  background: #26385f;
+  position: relative;
+}
+.campaing-popup-container .campaing-popup-content .popup-content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 12px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+.campaing-popup-container .campaing-popup-content .popup-content .popup-content-title-wrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-column-gap: 12px;
+     -moz-column-gap: 12px;
+          column-gap: 12px;
+}
+.campaing-popup-container .campaing-popup-content .popup-content .popup-content-title-wrap .popup-content-title {
+  color: #FFFFFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 24px;
+}
+.campaing-popup-container .campaing-popup-content .popup-content .popup-content-desc p,
+.campaing-popup-container .campaing-popup-content .popup-content .popup-content-desc h1,
+.campaing-popup-container .campaing-popup-content .popup-content .popup-content-desc h2,
+.campaing-popup-container .campaing-popup-content .popup-content .popup-content-desc h3,
+.campaing-popup-container .campaing-popup-content .popup-content .popup-content-desc h4,
+.campaing-popup-container .campaing-popup-content .popup-content .popup-content-desc h5,
+.campaing-popup-container .campaing-popup-content .popup-content .popup-content-desc h6,
+.campaing-popup-container .campaing-popup-content .popup-content .popup-content-desc span,
+.campaing-popup-container .campaing-popup-content .popup-content .popup-content-desc a {
+  color: #FFFFFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.campaing-popup-container .close-btn {
+  background: url("/content/dam/ifliwebsite/icons/discard-white.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  color: #aaa;
+  cursor: pointer;
+  float: right;
+  font-size: 1.5625rem;
+  font-weight: "Gotham Pro", sans-serif;
+  font-weight: 500;
+  height: 24px;
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  width: 24px;
+}

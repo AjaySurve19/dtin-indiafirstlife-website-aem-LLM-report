@@ -1,0 +1,88 @@
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/gift-city/gift-city-thankyou/css/gift-city-thankyou.scss ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.gift-city-thankutext-right {
+  width: 100%;
+  max-width: 508px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  margin-left: 16px;
+}
+@media (max-width: 767px) {
+  .gift-city-thankutext-right {
+    margin-left: unset;
+  }
+}
+@media (max-width: 767px) {
+  .gift-city-thankutext-right .giftcitythankyou .giftcity-thanku {
+    margin-top: 32px;
+    padding: 0 16px;
+    margin-bottom: 32px;
+  }
+}
+.gift-city-thankutext-right .giftcitythankyou .giftcity-thanku .person-name-msg {
+  margin-bottom: 24px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 16px;
+}
+@media (max-width: 767px) {
+  .gift-city-thankutext-right .giftcitythankyou .giftcity-thanku .person-name-msg {
+    margin-bottom: 32px;
+  }
+}
+.gift-city-thankutext-right .giftcitythankyou .giftcity-thanku .person-name-msg p {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+  color: #221f20;
+}
+.gift-city-thankutext-right .giftcitythankyou .giftcity-thanku .giftcity-tahnku-address {
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid #c8c6c7;
+}
+.gift-city-thankutext-right .giftcitythankyou .giftcity-thanku .giftcity-tahnku-address p {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22.4px;
+  color: #221f20;
+}
+@media (max-width: 767px) {
+  .gift-city-thankutext-right .giftcitythankyou .giftcity-thanku .giftcity-tahnku-address p {
+    font-size: 0.75rem;
+    line-height: 13.92px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.gift-city-thankutext-right .giftcitythankyou .giftcity-thanku .giftcity-tahnku-address p a {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  text-decoration: underline;
+  color: #221f20;
+  font-weight: 500;
+}
+.gift-city-thankutext-right .giftcitythankyou .giftcity-thanku .giftcity-tahnku-address p a[herf="mailto:"] {
+  text-decoration: none;
+}

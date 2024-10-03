@@ -1,0 +1,338 @@
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/tenders/css/tenders.scss ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.tendermain-section .cmp-container .tenders .tenders-dropdown {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 24px;
+  padding-bottom: 24px;
+}
+@media (max-width: 767px) {
+  .tendermain-section .cmp-container .tenders .tenders-dropdown {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.tendermain-section .cmp-container .tenders .tenders-dropdown .input_wrapper {
+  max-width: 411px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .tendermain-section .cmp-container .tenders .tenders-dropdown .input_wrapper {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+.tendermain-section .cmp-container .tenders .tenders-dropdown .input_wrapper .input_label {
+  color: #221F20;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+  display: block;
+  margin-bottom: 8px;
+}
+.tendermain-section .cmp-container .tenders .tenders-dropdown .input_wrapper .funds-drp .dropdown_container {
+  -webkit-box-pack: left;
+      -ms-flex-pack: left;
+          justify-content: left;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 8px;
+  z-index: unset;
+}
+.tendermain-section .cmp-container .tenders .tenders-dropdown .input_wrapper .funds-drp .dropdown_container::after {
+  position: absolute;
+  right: 0;
+  height: 24px;
+  width: 24px;
+  margin-right: 16px;
+}
+@media (max-width: 767px) {
+  .tendermain-section .cmp-container .tenders .tenders-dropdown .input_wrapper .funds-drp .dropdown_container::after {
+    right: 10px;
+    margin-right: unset;
+  }
+}
+.tendermain-section .cmp-container .tenders .tenders-dropdown .input_wrapper .funds-drp .dropdown_container.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+.tendermain-section .cmp-container .tenders .tenders-dropdown .input_wrapper .funds-drp .dropdown_container .dropdown_wrap .selectedText {
+  text-align: left;
+}
+@media (max-width: 767px) {
+  .tendermain-section .cmp-container .tenders .tenders-dropdown .input_wrapper .funds-drp .dropdown_container .dropdown_wrap .selectedText {
+    padding-right: 12px;
+  }
+}
+.tendermain-section .cmp-container .tenders .tenders-dropdown .input_wrapper .funds-drp .dropdown_container .dropdown-content {
+  z-index: 1;
+  max-height: 250px;
+  overflow-y: scroll;
+  margin-top: 5px;
+}
+.tendermain-section .cmp-container .tenders .tenders-dropdown .input_wrapper .funds-drp .dropdown_container .dropdown-content::-webkit-scrollbar {
+  width: 2px;
+  /* width of the entire scrollbar */
+}
+.tendermain-section .cmp-container .tenders .tenders-dropdown .input_wrapper .funds-drp .dropdown_container .dropdown-content::-webkit-scrollbar-thumb {
+  background-color: #19417a;
+}
+.tendermain-section .cmp-container .tenders .tenders-dropdown .input_wrapper .funds-drp .dropdown_container .dropdown-content li {
+  padding: 14px 16px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  font-size: 1rem;
+  line-height: 25.6px;
+  letter-spacing: -0.3px;
+  font-weight: 400;
+}
+.tendermain-section .cmp-container .tenders .tenders-dropdown .input_wrapper .funds-drp .dropdown_container .dropdown-content li:hover {
+  background: #ffefe4;
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tablist {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 100%;
+  background: #fff;
+  border-radius: 48px;
+  border: 1px solid var(--grays-gray-100, #DEDCDD);
+  padding: 0px 4px 0px 4px;
+  max-width: 1280px;
+  margin: 0 auto 40px;
+  float: unset !important;
+}
+@media (max-width: 767px) {
+  .tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tablist {
+    margin-bottom: 24px;
+    border-radius: 48px;
+  }
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab {
+  padding: 8px 12px;
+  width: 50%;
+  border-radius: 100px;
+  text-align: center;
+  color: #1C2945;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  cursor: pointer;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+@media (max-width: 767px) {
+  .tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab {
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab--active {
+  border-radius: 100px;
+  background: var(--brand-light-blue-light-blue-100, #C7E0F8);
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .tender-info-section .cmp-container .contentfragmentlist .cmp-contentfragmentlist {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  border-radius: 8px;
+  background: var(--Grays-Gray-50, #F4F3F4);
+  padding: 32px 16px;
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .tender-info-section .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment {
+  border-bottom: 1px solid #B3B0B1;
+  padding-bottom: 16px;
+  padding-top: 16px;
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .tender-info-section .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment:first-child {
+  padding-top: 0px;
+}
+@media (max-width: 767px) {
+  .tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .tender-info-section .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment {
+    padding-bottom: 0px;
+    padding-top: 0px;
+  }
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .tender-info-section .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment:last-child {
+  border-bottom: none;
+  padding-bottom: none !important;
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .tender-info-section .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__title {
+  display: none;
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .tender-info-section .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+}
+@media (max-width: 767px) {
+  .tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .tender-info-section .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .tender-info-section .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements .cmp-contentfragment__element {
+  max-width: 250px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .tender-info-section .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements .cmp-contentfragment__element {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .tender-info-section .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements .cmp-contentfragment__element .cmp-contentfragment__element-title {
+  margin-bottom: 8px;
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+  max-width: 227px;
+  width: 100%;
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .tender-info-section .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements .cmp-contentfragment__element .cmp-contentfragment__element-value {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24p;
+  max-width: 227px;
+  width: 100%;
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .tender-info-section .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements .cmp-contentfragment__element .cmp-contentfragment__element-value p a {
+  color: var(--Grays-Black, #221F20);
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .tender-info-section .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements .cmp-contentfragment__element--tenderPdf .cmp-contentfragment__element-value p a {
+  height: 17px;
+  width: 16px;
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .tender-info-section .cmp-container .active-tender-span {
+  display: none;
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 22.4px;
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .closed-tenders .cmp-container .contentfragmentlist .cmp-contentfragmentlist {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  border-radius: 8px;
+  background: var(--Grays-Gray-50, #F4F3F4);
+  padding: 32px 16px;
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .closed-tenders .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment {
+  border-bottom: 1px solid #B3B0B1;
+  padding-bottom: 16px;
+  padding-top: 16px;
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .closed-tenders .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment:first-child {
+  padding-top: 0px;
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .closed-tenders .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment:last-child {
+  border-bottom: none;
+  padding-bottom: none !important;
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .closed-tenders .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__title {
+  display: none;
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .closed-tenders .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+}
+@media (max-width: 767px) {
+  .tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .closed-tenders .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .closed-tenders .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements .cmp-contentfragment__element {
+  max-width: 250px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .closed-tenders .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements .cmp-contentfragment__element {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .closed-tenders .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements .cmp-contentfragment__element .cmp-contentfragment__element-title {
+  margin-bottom: 8px;
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+  max-width: 227px;
+  width: 100%;
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .closed-tenders .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements .cmp-contentfragment__element .cmp-contentfragment__element-value {
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24p;
+  max-width: 227px;
+  width: 100%;
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .closed-tenders .cmp-container .contentfragmentlist .cmp-contentfragmentlist .cmp-contentfragment .cmp-contentfragment__elements .cmp-contentfragment__element .cmp-contentfragment__element-value p a {
+  color: var(--Grays-Black, #221F20);
+}
+.tendermain-section .cmp-container .panelcontainer .cmp-tabs .cmp-tabs__tabpanel .closed-tenders .cmp-container .closed-tender-span {
+  display: none;
+  color: var(--Grays-Black, #221F20);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 22.4px;
+}
+@media (max-width: 767px) {
+  .tendermain-section .cmp-container .panelcontainer.mob-box-container {
+    padding: 0px 16px;
+  }
+}
+@media (max-width: 767px) {
+  .tendermain-section .cmp-container .panelcontainer.mob-box-container .cmp-tabs__tabpanel {
+    margin: 0px -16px;
+  }
+}

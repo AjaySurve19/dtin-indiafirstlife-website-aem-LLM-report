@@ -134,3 +134,20 @@
     border: none;
   }
 }
+.eligibility-criteria-container > .cmp-container .eligibility-criteria-text h1, .eligibility-criteria-container > .cmp-container .eligibility-criteria-text h2, .eligibility-criteria-container > .cmp-container .eligibility-criteria-text h3, .eligibility-criteria-container > .cmp-container .eligibility-criteria-text h4, .eligibility-criteria-container > .cmp-container .eligibility-criteria-text h5, .eligibility-criteria-container > .cmp-container .eligibility-criteria-text h6 {
+  width: 100%;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 24px;
+  border-bottom: 1.5px solid #C4C4C4;
+  padding-bottom: 24px;
+}
+@media (max-width: 767px) {
+  .eligibility-criteria-container > .cmp-container .eligibility-criteria-text h1, .eligibility-criteria-container > .cmp-container .eligibility-criteria-text h2, .eligibility-criteria-container > .cmp-container .eligibility-criteria-text h3, .eligibility-criteria-container > .cmp-container .eligibility-criteria-text h4, .eligibility-criteria-container > .cmp-container .eligibility-criteria-text h5, .eligibility-criteria-container > .cmp-container .eligibility-criteria-text h6 {
+    padding-bottom: 16px;
+    font-size: 1rem;
+    line-height: 22px;
+  }
+}

@@ -44,7 +44,7 @@
   display: -ms-flexbox;
   display: flex;
   gap: 8px;
-  margin: 32px 0px;
+  margin: 24px 0;
 }
 @media (max-width: 767px) {
   .custom-blog-banner .sub-blog-section .banner-left-sec .options-container {
@@ -163,5 +163,16 @@
 @media (max-width: 767px) {
   .custom-image-with-picture .cmp-image .cmp-image__picture img {
     margin-bottom: 24px;
+  }
+}
+
+.blogpage .pdtb-40-mb-24 {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+@media (max-width: 767px) {
+  .blogpage .pdtb-40-mb-24 {
+    padding-top: 24px;
+    padding-bottom: 24px;
   }
 }

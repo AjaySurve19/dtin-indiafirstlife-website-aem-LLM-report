@@ -235,7 +235,7 @@ html {
     row-gap: 24px;
   }
 }
-.footer-bewarebg .cmp-container .box-container .cmp-container .text:last-child .cmp-text h4 {
+.footer-bewarebg .cmp-container .box-container .cmp-container .text:last-child .cmp-text span {
   color: #19417A;
   font-family: "Gotham Pro", sans-serif;
   font-size: 1rem;
@@ -277,7 +277,20 @@ html {
     height: 24px;
   }
 }
-
+.footer-bewarebg .cmp-container .box-container .cmp-container .followus-text .cmp-text p:first-child {
+  color: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: bold;
+  line-height: 18.56px;
+  letter-spacing: -0.2px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: left;
+      -ms-flex-pack: left;
+          justify-content: left;
+}
 .sec-last-foot .cmp-container {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -301,7 +314,7 @@ html {
     width: 100%;
   }
 }
-.sec-last-foot .cmp-container .text h3 {
+.sec-last-foot .cmp-container .text .cmp-text p:first-child {
   color: #00427E;
   font-size: 0.875rem;
   font-family: "Gotham Pro", sans-serif;
@@ -309,7 +322,7 @@ html {
   font-weight: 700;
   line-height: 24px;
 }
-.sec-last-foot .cmp-container .text p {
+.sec-last-foot .cmp-container .text .cmp-text p {
   color: var(--ifl-dark-blue, #00427E);
   font-family: "Gotham Pro", sans-serif;
   font-size: 14px;
@@ -403,4 +416,8 @@ html {
     line-height: 20px;
     font-weight: 400;
   }
+}
+
+.no-margin-bottom {
+  margin-bottom: 0;
 }

@@ -30,19 +30,28 @@
   padding-left: 19px;
   padding-right: 19px;
 }
-.iflloader-section .cmp-container .iflmainlogo .cmp-image .cmp-image__image {
-  max-width: 158px;
+.iflloader-section .cmp-container .iflmainlogo {
+  max-width: 300px;
   width: 100%;
-  max-height: 78px;
+  height: 140px;
+}
+@media (max-width: 767px) {
+  .iflloader-section .cmp-container .iflmainlogo {
+    min-width: 239px;
+    width: 100%;
+    height: 135px;
+  }
+}
+.iflloader-section .cmp-container .iflmainlogo .cmp-image .cmp-image__image {
+  width: 100%;
   height: 100%;
   margin-bottom: 18px;
 }
 @media (max-width: 767px) {
   .iflloader-section .cmp-container .iflmainlogo .cmp-image .cmp-image__image {
     margin-bottom: 11px;
-    max-width: 118px;
     width: 100%;
-    height: 58px;
+    height: 100%;
   }
 }
 .iflloader-section .cmp-container .ifllogotext .cmp-image .cmp-image__image {
@@ -60,10 +69,9 @@
   }
 }
 .iflloader-section .cmp-container .iflsection-imgtext-wrapper .cmp-container {
-  max-width: 665px;
+  max-width: 585px;
   width: 100%;
-  max-height: 100px;
-  height: 100%;
+  height: auto;
   border-radius: 8px;
   border: 1px solid var(--Brand-orange-Orange-400, #F3792B);
   background: var(--Brand-orange-Orange-50, #FFEFE4);
@@ -76,7 +84,6 @@
       -ms-flex-direction: row;
           flex-direction: row;
   gap: 13px;
-  width: 665px;
   padding: 24px 40px 24px 31px;
 }
 @media (max-width: 767px) {
@@ -99,15 +106,16 @@
     width: 31px;
   }
 }
-.iflloader-section .cmp-container .iflsection-imgtext-wrapper .cmp-container .ifl-text .cmp-text p {
+.iflloader-section .cmp-container .iflsection-imgtext-wrapper .cmp-container .ifl-text .cmp-text ul li {
   color: var(--Grays-Black, #221F20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 25.92px;
+  list-style-type: disc;
 }
 @media (max-width: 767px) {
-  .iflloader-section .cmp-container .iflsection-imgtext-wrapper .cmp-container .ifl-text .cmp-text p {
+  .iflloader-section .cmp-container .iflsection-imgtext-wrapper .cmp-container .ifl-text .cmp-text ul li {
     font-size: 0.875rem;
     line-height: 16.24px;
     letter-spacing: -0.2px;

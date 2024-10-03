@@ -1,6 +1,10 @@
 /*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/customer-services/getcallbackpage/getcallbackcmp/css/getcallback.scss ***!
   \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.air-datepicker-global-container {
+  min-height: 350px;
+}
+
 .get-callback-main .cmp-container .tabs .cmp-tabs .cmp-tabs__tablist {
   margin-top: 8px;
 }
@@ -819,12 +823,13 @@
     width: 85%;
   }
 }
-.get-callback-main .cmp-container .getcallback-container .getcustomerdetails-error, .get-callback-main .cmp-container .getcallback-container .createcaseapi-error {
+.get-callback-main .cmp-container .getcallback-container .getcustomerdetails-error,
+.get-callback-main .cmp-container .getcallback-container .createcaseapi-error {
   display: none;
 }
 
 .air-datepicker-global-container {
-  z-index: 6;
+  z-index: 16;
 }
 
 .iflloader-section {

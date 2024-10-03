@@ -241,7 +241,6 @@
 @media (max-width: 1400px) {
   .got-a-quote-container .cmp-container .got-a-quote-comp-teaser {
     max-width: 32.5%;
-    min-width: 408px;
   }
 }
 @media (max-width: 1024px) {
