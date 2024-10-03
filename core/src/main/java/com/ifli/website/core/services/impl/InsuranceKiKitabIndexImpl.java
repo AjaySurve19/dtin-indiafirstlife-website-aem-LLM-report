@@ -250,6 +250,13 @@ public class InsuranceKiKitabIndexImpl implements InsuranceKiKitabIndexModelServ
 					String title2 = ((Map<String, String>) o2).get("title");
 					return collator.compare(title1, title2);
 				});
+			}else{
+				Collator collator = Collator.getInstance(new Locale("en"));
+				Collections.sort(objectList, (o1, o2) -> {
+					String title1 = ((Map<String, String>) o1).get("title");
+					String title2 = ((Map<String, String>) o2).get("title");
+					return collator.compare(title1, title2);
+				});
 			}
 
 			int index = -1;
