@@ -49,7 +49,12 @@ try {
                     if (event.target.closest('.cmp-tabs')) {
                         ctaTitle = event.target.closest('.cmp-tabs').querySelector('.cmp-tabs__tablist .cmp-tabs__tab--active').textContent.trim();
                     } else {
-                        ctaTitle = event.target.closest('.faq-component').querySelector('.ifl-title .cmp-title__text').textContent.trim();
+                        if(event.target.closest('.faq-component').querySelector('.ifl-title .cmp-title__text')){
+                            ctaTitle = event.target.closest('.faq-component').querySelector('.ifl-title .cmp-title__text').textContent.trim();
+                        }
+                        else{
+                            ctaTitle = window.location.href.split("/").pop().split(".")[0].split("#")[0];
+                        }
                     }
                     // var ctaTitle = event.target.closest('.cmp-tabs') ? event.target.closest('.cmp-tabs').querySelector('.cmp-tabs__tablist .cmp-tabs__tab--active').textContent.trim() : '';
                     faqClick(ctaText, ctaTitle, 'faq component', '');

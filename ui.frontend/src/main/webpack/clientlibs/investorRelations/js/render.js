@@ -174,22 +174,31 @@ function rendercards(event, dropitem,path) {
 }
 /**Render All Cards */
 export function renderAllcards(resp,path) { 
-    document.querySelector("[data-sectionpathname='"+path+"'].invester-relation .Annual-Report").innerHTML = '';
-    let cards = resp.responseJson;
-    cards.sort((a, b) => {
-        const headingA = a.heading || ""; // Default to an empty string if "heading" is undefined
-        const headingB = b.heading || ""; // Default to an empty string if "heading" is undefined
-        return headingA.localeCompare(headingB);
-    })
-    for (let i = 0; i < cards.length; i++) { 
-        rendercardsHTML(cards[i],path);
-    }
-    document.querySelector("[data-sectionpathname='"+path+"'].invester-relation .Annual-Report").innerHTML += staticcards;
-    document.querySelectorAll("data-sectionpathname='"+path+"'].invester-relation.Annual-Report .Report-card").forEach(function(element){
-        element.addEventListener("click",function(event){
-            downloadPdfAnalytics(event,path);
+    if(path.length){
+        document.querySelector("[data-sectionpathname='"+path+"'].invester-relation .Annual-Report").innerHTML = '';
+        let cards = resp.responseJson;
+        cards.sort((a, b) => {
+            const headingA = a.heading || ""; // Default to an empty string if "heading" is undefined
+            const headingB = b.heading || ""; // Default to an empty string if "heading" is undefined
+            return headingA.localeCompare(headingB);
+        })
+        for (let i = 0; i < cards.length; i++) { 
+            rendercardsHTML(cards[i],path);
+        }
+        document.querySelector("[data-sectionpathname='"+path+"'].invester-relation .Annual-Report").innerHTML += staticcards;
+        document.querySelectorAll("[data-sectionpathname='"+path+"'].invester-relation .Annual-Report .Report-card").forEach(function(element){
+            element.addEventListener("click",function(event){
+                downloadPdfAnalytics(event,path);
+            });
         });
-    });
+    }
+    else{
+        document.querySelectorAll(".investor-relation-container .invester-relation .Annual-Report .Report-card").forEach(function(element){
+            element.addEventListener("click",function(event){
+                downloadPdfAnalytics(event,"");
+            });
+        });
+    }
 }
 /*Cards HTML*/ 
 export function rendercardsHTML(card,path) {

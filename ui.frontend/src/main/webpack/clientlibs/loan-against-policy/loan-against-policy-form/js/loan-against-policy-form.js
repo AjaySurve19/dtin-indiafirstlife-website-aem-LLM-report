@@ -1,3 +1,4 @@
+import { ctaInteraction } from '../../../analytics/js/data-layer';
 import { isFormValid, isOtpFormValid } from '../../../navigationifl/header/js/validation'
 import { callTokenizationLoanAgainstPolicyApi, websiteotp } from './api'
 import { callValidateOtpApi, callTokenizationpolicyDetails, webSiteTokenApi } from "./api"
@@ -241,7 +242,7 @@ function showHideDetailsOfForm() {
       callTokenizationLoanAgainstPolicyApi();
     }
   });
-  cancelBtn.addEventListener('click', function () {
+  cancelBtn.addEventListener('click', function (evt) {
 
 
 
@@ -281,6 +282,7 @@ function showHideDetailsOfForm() {
       document.getElementById("requiredLoanAmt").value = '';
       document.querySelector("#requiredLoanAmt").nextElementSibling.style.display = "none";
     }
+    ctaInteraction(evt.currentTarget.innerText.trim(),"",window.location.href.split("/").pop().split(".")[0].split("#")[0],"","");
   });
 }
 

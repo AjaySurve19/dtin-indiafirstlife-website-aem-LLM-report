@@ -1,4 +1,5 @@
 
+import { lapSubmit, loginbuttonClick } from "../../../analytics/js/data-layer";
 import { toWords, openThankyouPopup } from "./loan-against-policy-form";
 
 /* Token API on click of login  */
@@ -59,6 +60,7 @@ export function callLoanAgainstPolicyApi(access_token) {
             }
             if (resp.hasOwnProperty("clientDetailsResponse")) {
                 if (resp.clientDetailsResponse.length > 0) {
+                    loginbuttonClick(resp.getPolicySummaryResponse[0].policyNumber,resp.clientDetailsResponse[0].dateOfBirth,resp.clientDetailsResponse[0].mobileNumber,resp.clientDetailsResponse[0].clientType,"",window.location.href.split("/").pop().split(".")[0].split("#")[0]);
                     //var response = resp.responseJson.getPolicySummaryResponse;
                     // userdata=response;
                     userdata = resp;
@@ -562,6 +564,7 @@ function communication(access_token) {
     callPostAPI(apiUrl, requestJson).then(function (resp) { 
         if (resp.statusCode == 200) { 
             if (resp.statusCode == 200) {
+                lapSubmit(document.getElementById("policyNumb").innerText.trim(),document.querySelector('.loan-policy-data-form .lapEmailID').innerText.trim(),document.querySelector('.loan-policy-data-form [data-key=MobileNo]').innerText.trim(),document.querySelector(".loan-against-policy-data #eligibleLoanAmt").innerText.trim(),document.querySelector(".loan-against-policy-data #requiredLoanAmt").value,window.location.href.split("/").pop().split(".")[0].split("#")[0]);
                 if (document.querySelector('.iflloader-section') != "") {
                     document.querySelector('.iflloader-section').style.display = "none";
                 }
