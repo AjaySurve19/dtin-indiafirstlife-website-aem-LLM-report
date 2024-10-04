@@ -212,11 +212,16 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
     let html = '<div class="tracknow-section-desktop ' + (identifier == 'mobile' ? 'desktop-hidden' : 'mobile-hidden') + ' dsp-none">';
 
     let countForDoc = 0;
+    let addedPTSReceivedTime = false;
+    let addedPolicyStatusDetail = false;
+    let addedDispatchDetails = false;
+
     for (let key in data) {
         if (data.hasOwnProperty(key) && key !== "AppNo" && key !== "policyno" && data[key] != null && data[key] !== undefined && data[key] !== "" && data[key] !== "PODdt") {
             let value = data[key];
 
-            if (key == "PTS_ReceivedTime") {
+            if (key == "PTS_ReceivedTime" && !addedPTSReceivedTime) {
+                addedPTSReceivedTime = true;
                 html += '<div class="stepper-data">';
                 html += '    <div class="left-stepper-section">';
                 html += '        <div class="status-change-wrapper">';
@@ -229,7 +234,8 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
                 html += '        <p class="stepper-text">We have received your application</p>';
                 html += '    </div>';
                 html += '</div>';
-            } else if (key == "AppStatusDetail") {
+            } else if (key == "AppStatusDetail" && !addedPolicyStatusDetail) {
+                addedPolicyStatusDetail = true;
                 if (policyStatus.toLowerCase().includes("wip") || policyStatus.toLowerCase().includes("application not inwarded")) {
                     html += '<div class="stepper-data">';
                     html += '    <div class="left-stepper-section">';
@@ -324,9 +330,12 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
             }
 
             index++; // Increment index for each valid key
+            console.log(value, 'value');
+
         }
 
-        if (data.hasOwnProperty("Dispatchdt")) {
+        if (data.hasOwnProperty("Dispatchdt") && !addedDispatchDetails) {
+            addedDispatchDetails = true;
             if (data.Dispatchdt) {
                 html += '<div class="stepper-data">';
                 html += '    <div class="left-stepper-section">';
@@ -343,6 +352,7 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
             }
         }
     }
+    html += '</div>';
     html += '</div>';
     return html;
 }
