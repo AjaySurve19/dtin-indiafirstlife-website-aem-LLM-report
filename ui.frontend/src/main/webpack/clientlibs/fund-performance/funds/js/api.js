@@ -288,6 +288,9 @@ function calculateDates(interval) {
     case '1 year':
       startDate.setFullYear(endDate.getFullYear() - 1);
       break;
+    case '2 years':
+      startDate.setFullYear(endDate.getFullYear() - 2);
+      break;
     case '3 years':
       startDate.setFullYear(endDate.getFullYear() - 3);
       break;
