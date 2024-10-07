@@ -1,4 +1,4 @@
-import { ctaInteraction,tabInteraction } from "../../../analytics/js/data-layer";
+import { ctaInteraction,filterAppy } from "../../../analytics/js/data-layer";
 
 // Featured Stories Cards analytics START
 
@@ -24,11 +24,11 @@ try{
     var FeatStoriesFilter = document.querySelectorAll('.featured-stories-container .featured-sort-dropdown .dropdown_section .dropdown_wrap ul li');
     FeatStoriesFilter.forEach(function (elem) {    
         elem.addEventListener('click', function (e) {
-            var tabTitle = e.currentTarget.innerText.trim();
+            var filterValue = e.currentTarget.innerText.trim();
             var ctaTitle = e.currentTarget.closest(".featured-sort-dropdown").querySelector("p").innerText.trim();
             var componentName = window.location.href.split("/").pop().split(".")[0].split("#")[0];
             var productId='';
-            tabInteraction(tabTitle,ctaTitle,componentName,productId);
+            filterAppy(filterValue,ctaTitle,componentName,productId);
         });
     });
 } catch(error){
