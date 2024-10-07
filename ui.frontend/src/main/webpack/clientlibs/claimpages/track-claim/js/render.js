@@ -161,7 +161,7 @@ export function renderClaimDetails(response) {
         var claimPolicyEle = document.querySelector('#claimpolicies');
         if (claimPolicyEle.dataset.hasOwnProperty('isuploadshow') && claimPolicyEle.dataset.isuploadshow == "true") {
             if (registerDataValue.claimType.toLowerCase() == "individual" || registerDataValue.claimType.toLowerCase() == "group") {
-                innertext += ' <div class="track-claim-card-doc-heading '+response[j].requirementDetails.length < 0 ? "dsp-none" : ""+'"> <h5 class="track-claim-card-doc-heading__title">Documents Required</h5></div>'
+                innertext += ' <div class="track-claim-card-doc-heading"> <h5 class="track-claim-card-doc-heading__title">Documents Required</h5></div>'
                 innertext += ' <div class="track-claim-card__doc-input-wrapper">'
                 if (registerDataValue.claimType.toLowerCase() == "pmjjby") {
                     for (var i = 0; i < response[j].requirementDetails.length; i++) {
