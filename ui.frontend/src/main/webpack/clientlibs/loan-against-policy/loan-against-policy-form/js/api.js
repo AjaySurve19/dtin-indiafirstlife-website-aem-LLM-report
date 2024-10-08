@@ -60,7 +60,7 @@ export function callLoanAgainstPolicyApi(access_token) {
             }
             if (resp.hasOwnProperty("clientDetailsResponse")) {
                 if (resp.clientDetailsResponse.length > 0) {
-                    loginbuttonClick(resp.getPolicySummaryResponse[0].policyNumber,resp.clientDetailsResponse[0].dateOfBirth,resp.clientDetailsResponse[0].mobileNumber,resp.clientDetailsResponse[0].clientType,"",window.location.href.split("/").pop().split(".")[0].split("#")[0]);
+                    loginbuttonClick(resp.getPolicySummaryResponse[0].policyNumber,document.querySelector("#cal-inp").value,resp.clientDetailsResponse[0].mobileNumber,resp.clientDetailsResponse[0].clientType,"",window.location.href.split("/").pop().split(".")[0].split("#")[0]);
                     //var response = resp.responseJson.getPolicySummaryResponse;
                     // userdata=response;
                     userdata = resp;
