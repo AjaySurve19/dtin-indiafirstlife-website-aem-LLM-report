@@ -95,6 +95,12 @@
                   //   margin-bottom: 0;
                   // }
 
+                  &:first-child {
+                    .input-div {
+                      max-width: 100%;
+                    }
+                  }
+
                   &.city-zipcode-wrapper {
                     margin-bottom: 17.5px;
                     .city-zipcode {
