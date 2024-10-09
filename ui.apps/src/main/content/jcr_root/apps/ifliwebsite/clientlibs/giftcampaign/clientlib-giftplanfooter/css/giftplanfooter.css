@@ -1,0 +1,53 @@
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/gift-campaign/gift-plan-footer/css/gift-plan-footer.scss ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.footer-disclaimer-container.box-container {
+  max-width: inherit;
+  background-color: #6F767B;
+}
+
+.footer-disclaimer-container > .cmp-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.footer-disclaimer-container > .cmp-container .footer-dis-text .cmp-text {
+  color: #FFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 12px;
+  text-align: left;
+  padding: 22px 0px 26px 0px;
+}
+@media (max-width: 767px) {
+  .footer-disclaimer-container > .cmp-container .footer-dis-text .cmp-text {
+    padding: 59px 0px 19px 0px;
+    line-height: 11px;
+  }
+}
+.footer-disclaimer-container > .cmp-container .footer-content-text {
+  padding-bottom: 59px;
+}
+.footer-disclaimer-container > .cmp-container .footer-content-text .cmp-text {
+  border-radius: 8px;
+  border: 1px solid var(--white, #FFF);
+  padding: 16px 23px 16px 23px;
+  color: #FFF;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 11.48px;
+  text-align: left;
+}
+@media (max-width: 767px) {
+  .footer-disclaimer-container > .cmp-container .footer-content-text .cmp-text {
+    line-height: normal;
+    padding: 18px 15px;
+  }
+}
+@media screen and (max-width: 1366px) and (min-width: 1025px) {
+  .footer-disclaimer-container .cmp-container {
+    max-width: 93%;
+  }
+}

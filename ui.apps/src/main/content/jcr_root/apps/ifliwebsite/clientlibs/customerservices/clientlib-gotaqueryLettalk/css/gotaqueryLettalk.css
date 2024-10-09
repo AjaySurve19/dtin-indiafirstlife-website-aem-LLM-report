@@ -220,6 +220,19 @@
     width: 100%;
   }
 }
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items-sec .gotquery-flex {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items-sec .gotquery-flex .sms-img {
+  margin-left: 12px;
+  cursor: pointer;
+}
+.got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items-sec .gotquery-flex .sms-img img {
+  height: 32px;
+  width: 32px;
+}
 .got-a-query-container > .cmp-container .got-a-query-custom-container .got-a-query-section .gotaquery-cards .items-sec .underline {
   -webkit-text-decoration-line: underline;
           text-decoration-line: underline;

@@ -106,9 +106,9 @@ export function uploadomnidocs(access_token, element) {
                         esbOmniReq: {
                             "templateName": "Claims_CMS",
                             "fieldName": "Document_Purpose,Policy_Number,Document_Category,Policy_Type,ID_Type,ID_Value",
-                            "fieldValue":"AttachDocument,"+policyNumber+",Customer_Requirement,"+claimType+",Notification Number,"+IDValue,
+                            "fieldValue": "AttachDocument," + policyNumber + ",Customer_Requirement," + claimType + ",Notification Number," + IDValue,
                             "documentList": `D:/OmniDocs/generic_omni/${file.name}`,
-                            "docList": inputElement.getAttribute("data-filetype").replaceAll(' ','_') || "Others",
+                            "docList": inputElement.getAttribute("data-filetype").replaceAll(' ', '_') || "Others",
                         },
                         // esbOmniReq: { 
                         //     "templateName": "Claims_CMS", 
@@ -135,7 +135,7 @@ export function uploadomnidocs(access_token, element) {
                         inputfieldsubmitted = true;
                         // console.log(resp);
                         responseObj = resp;
-                        let fileName = inputElement.getAttribute("data-filetype").replaceAll(' ','_');
+                        let fileName = inputElement.getAttribute("data-filetype").replaceAll(' ', '_');
                         submitFn(responseObj, inputfieldsubmitted, element, fileName);
                     }).catch(function (error) {
                         console.error('Error uploading file:', error);
@@ -153,6 +153,8 @@ export function uploadomnidocs(access_token, element) {
 }
 
 function submitFn(responseObj, inputfieldsubmitted, element, fileName) {
+    var registerDataValue = sessionStorage.getItem("trackclaim");
+    registerDataValue = JSON.parse(registerDataValue);
     if (inputfieldsubmitted == true) {
         element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.querySelector(".submit-button__button").innerHTML = "Submitted"
         // console.log(responseObj);
@@ -165,9 +167,11 @@ function submitFn(responseObj, inputfieldsubmitted, element, fileName) {
         if (decryptedMsg.Omni_Response.hasOwnProperty('DocID')) {
             if (decryptedMsg.Omni_Response.DocID[0].hasOwnProperty('ID')) {
                 if (decryptedMsg.Omni_Response.DocID[0].ID.includes(fileName)) {
-                    $('.track-claim-card-doc-heading').css('display','none')
-                    $('.track-claim-card__doc-input-wrapper').css('display','none')
-                    $('.submit-button').css('display','none')
+                    if (registerDataValue.claimType.toLowerCase() == "pmjjby") {
+                        $('.track-claim-card-doc-heading').css('display', 'none')
+                        $('.track-claim-card__doc-input-wrapper').css('display', 'none')
+                        $('.submit-button').css('display', 'none')
+                    }
                     successDiv.textContent = "Document Successfully Submitted"; // Set the text content to the decrypted message
                 } else {
                     successDiv.textContent = "document Not sent"; // Set the text content to the decrypted message

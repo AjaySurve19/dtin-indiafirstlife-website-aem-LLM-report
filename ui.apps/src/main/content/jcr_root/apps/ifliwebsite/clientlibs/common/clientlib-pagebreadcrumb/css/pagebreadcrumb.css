@@ -9,6 +9,24 @@
     padding: 0;
   }
 }
+@media (max-width: 1400px) {
+  .page-breadcrumb.pd-16 {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}
+@media (max-width: 1400px) {
+  .page-breadcrumb.pd-12 {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}
+@media (max-width: 1400px) {
+  .page-breadcrumb.pd-8 {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
 @media (max-width: 1024px) {
   .page-breadcrumb {
     padding: 16px 24px;

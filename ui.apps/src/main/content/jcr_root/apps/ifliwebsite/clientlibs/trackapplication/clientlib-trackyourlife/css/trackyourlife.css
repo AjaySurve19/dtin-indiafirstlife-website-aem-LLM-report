@@ -1,6 +1,10 @@
 /*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/trackapplication/trackyourlife/css/trackyourlife.scss ***!
   \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.air-datepicker-global-container {
+  min-height: 350px;
+}
+
 .track-yourlife-section .cmp-container {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -59,6 +63,9 @@
     font-size: 1.25rem;
     line-height: 21.6px;
   }
+}
+.track-yourlife-section .cmp-container .trackyourlife .left-track-section .res-message {
+  margin: 10px 0;
 }
 .track-yourlife-section .cmp-container .trackyourlife .left-track-section .tracktab-section .tracktab-subsection {
   display: -webkit-box;

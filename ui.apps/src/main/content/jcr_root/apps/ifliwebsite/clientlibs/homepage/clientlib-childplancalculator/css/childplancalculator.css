@@ -3,6 +3,11 @@
   \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 .child-plan-calculator {
   display: none;
+  z-index: 95;
+  position: relative;
+}
+.child-plan-calculator .air-datepicker-global-container {
+  min-height: 350px;
 }
 .child-plan-calculator .child-plan-calculator-container {
   background: rgba(34, 31, 32, 0.839);
@@ -343,8 +348,8 @@
   display: block;
 }
 .child-plan-calculator .child-plan-calculator-container .chid-plan-main-content .chid-plan-section .child-plan-step .child-plan-form .child-plan-form-wrrp .child-plan-form-wrapper .custom-radio .checkmark:after {
-  top: 5.6px;
-  left: 4.9px;
+  top: 5.4px;
+  left: 5.9px;
   width: 13px;
   height: 13px;
   border-radius: 100%;
@@ -502,6 +507,9 @@
 .child-plan-calculator .child-plan-calculator-container .chid-plan-main-content .chid-plan-section .child-plan-step .child-plan-form .child-plan-form-wrrp .tab-container .tab-content .tab.active .img-gray {
   display: none;
 }
+.child-plan-calculator .child-plan-calculator-container .chid-plan-main-content .chid-plan-section .child-plan-step .child-plan-form .child-plan-form-wrrp .tab-container.gender-section {
+  width: 100%;
+}
 .child-plan-calculator .child-plan-calculator-container .chid-plan-main-content .chid-plan-section .child-plan-step .child-plan-form .child-plan-form-wrrp .step1-gender {
   width: 100%;
 }
@@ -654,6 +662,7 @@
 .child-plan-calculator .child-plan-calculator-container .chid-plan-main-content .chid-plan-section .popup4,
 .child-plan-calculator .child-plan-calculator-container .chid-plan-main-content .chid-plan-section .popup5,
 .child-plan-calculator .child-plan-calculator-container .chid-plan-main-content .chid-plan-section .popup6,
-.child-plan-calculator .child-plan-calculator-container .chid-plan-main-content .chid-plan-section .popup7, .child-plan-calculator .child-plan-calculator-container .chid-plan-main-content .chid-plan-section .popups-list {
+.child-plan-calculator .child-plan-calculator-container .chid-plan-main-content .chid-plan-section .popup7,
+.child-plan-calculator .child-plan-calculator-container .chid-plan-main-content .chid-plan-section .popups-list {
   display: none;
 }

@@ -1,6 +1,7 @@
 import { callTokenizationGetUnclaimAmountApi, callGetUnclaimAmountApi } from './api'
 import { renderPolicyDetails } from './render';
-import { isFormValid } from '../../navigationifl/header/js/validation'
+import { isFormValid } from '../../navigationifl/header/js/validation';
+import { loginbuttonClick } from "../../analytics/js/data-layer";
 // calender-js-start
 document.addEventListener('DOMContentLoaded', function () {
   calenderInitialization();
@@ -237,6 +238,7 @@ function loginButtonClickEvent() {
           var responseJson = JSON.parse(aes.decrypt(secretKey, response));
           if (!responseJson.message) {
             renderPolicyDetails(responseJson);
+            loginbuttonClick(responseJson.policyNumber,document.querySelector("#cal-inp").value,"",document.querySelector("[data-key=\"category\"] .selectedText").innerText.trim(),"",window.location.href.split("/").pop().split(".")[0].split("#")[0]);
             /*  show policy details container */
             document.querySelector('.unclaimed-amount-policy-container').classList.remove('dsp-none');
             apiError.style.display = 'none';    /* hide error */

@@ -1,0 +1,487 @@
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/qrcode/qrcode-comp/css/qrcode-comp.scss ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.qrcode-main-container {
+  background: #ffefe4;
+  padding: 40px 0px 57px 0px;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 22px;
+}
+@media (max-width: 767px) {
+  .qrcode-main-container .qrcode-image-form-cont > .cmp-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .custom-image-with-picture {
+  width: 81.5%;
+}
+@media (max-width: 767px) {
+  .qrcode-main-container .qrcode-image-form-cont > .cmp-container .custom-image-with-picture {
+    width: 100%;
+  }
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .custom-image-with-picture .cmp-image .cmp-image__picture img {
+  width: 100%;
+  height: 100%;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont {
+  border-radius: 16px;
+  background: #fff;
+  padding: 32px 24px 24px 24px;
+  width: 100%;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-title {
+  font-family: "Gotham Pro";
+  font-size: 2rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 34.56px;
+  color: #221f20;
+  margin-bottom: 8px;
+}
+@media (max-width: 767px) {
+  .qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-title {
+    font-size: 1.75rem;
+    line-height: 30.24px;
+  }
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-text {
+  font-family: "Gotham Pro";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 18.56px;
+  color: #221f20;
+  margin-bottom: 24px;
+}
+@media (max-width: 767px) {
+  .qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-text {
+    font-size: 0.875rem;
+    line-height: 20.72px;
+    margin-bottom: 16px;
+  }
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-dropdownright {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: row-reverse;
+          flex-direction: row-reverse;
+}
+@media (max-width: 767px) {
+  .qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-dropdownright {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: reverse;
+        -ms-flex-direction: column-reverse;
+            flex-direction: column-reverse;
+  }
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 16px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  margin-bottom: 12px;
+}
+@media (max-width: 767px) {
+  .qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper.city-zipcode-wrapper {
+  margin-bottom: 17.5px;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper.city-zipcode-wrapper .city-zipcode {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  max-width: 222px;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  width: 100%;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper.city-zipcode-wrapper .city-zipcode .city {
+  max-width: 125px;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper.city-zipcode-wrapper .city-zipcode .zipcode {
+  max-width: 89px;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 2px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  max-width: 100%;
+  width: 100%;
+  position: relative;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div.visibility-hidden {
+  visibility: hidden;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div.dsp-none {
+  display: none !important;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div.dateinput {
+  position: relative;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div.dateinput::after {
+  content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+  cursor: pointer;
+  display: inline;
+  height: 18px;
+  margin-left: 8px;
+  position: absolute;
+  right: 6%;
+  width: 18px;
+  top: 27px;
+}
+@media (max-width: 767px) {
+  .qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div.dateinput::after {
+    right: 10%;
+    width: 16px;
+    height: 16px;
+    top: 25px;
+  }
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div label {
+  font-family: "Gotham Pro";
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+  color: #221f20;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div .qrcode-form-input {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 44px;
+  padding: 10px 12px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 8px;
+  border: 0.4px solid #B3B0B1;
+  background: #FFFFFF;
+  color: #221F20;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  width: 100%;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div .qrcode-form-input::-webkit-input-placeholder {
+  color: #898587;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div .qrcode-form-input::-moz-placeholder {
+  color: #898587;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div .qrcode-form-input:-ms-input-placeholder {
+  color: #898587;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div .qrcode-form-input::-ms-input-placeholder {
+  color: #898587;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div .qrcode-form-input::placeholder {
+  color: #898587;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+@media (max-width: 767px) {
+  .qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div .qrcode-form-input::-webkit-input-placeholder {
+    font-size: 0.75rem;
+    line-height: 16px;
+  }
+  .qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div .qrcode-form-input::-moz-placeholder {
+    font-size: 0.75rem;
+    line-height: 16px;
+  }
+  .qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div .qrcode-form-input:-ms-input-placeholder {
+    font-size: 0.75rem;
+    line-height: 16px;
+  }
+  .qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div .qrcode-form-input::-ms-input-placeholder {
+    font-size: 0.75rem;
+    line-height: 16px;
+  }
+  .qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div .qrcode-form-input::placeholder {
+    font-size: 0.75rem;
+    line-height: 16px;
+  }
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div .qrcode-form-input.right-img {
+  content: url("/content/dam/ifliwebsite/icons/calnder-icon.svg");
+  width: 18px;
+  height: 18px;
+  position: absolute;
+  right: 15px;
+  top: 10px;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .input-div .right-icon-place {
+  cursor: pointer;
+  display: none;
+  height: 24px;
+  margin-left: 8px;
+  position: absolute;
+  right: 2%;
+  top: 29px;
+  width: 24px;
+  z-index: 1;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .dropdown_container.qrcodeform-dropdown {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 9.2px 12px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 8px;
+  border: 0.4px solid #B3B0B1;
+  background: #FFFFFF;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .dropdown_container.qrcodeform-dropdown .selectedText {
+  color: #898587;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+@media (max-width: 767px) {
+  .qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .dropdown_container.qrcodeform-dropdown .selectedText {
+    color: #898587;
+    font-size: 0.75rem;
+    line-height: 13.92px;
+  }
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .dropdown_container.qrcodeform-dropdown.rotate_img::after {
+  height: 24px;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .dropdown_container.qrcodeform-dropdown.cityDrop .selectedText {
+  max-width: 70px;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .input-wrapper .dropdown_container.qrcodeform-dropdown li {
+  padding: 14px 16px;
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .qrcode-form-submit-btn {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+}
+@media (max-width: 767px) {
+  .qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .qrcode-form-submit-btn {
+    bottom: 65px;
+    width: 100%;
+    right: 0;
+    z-index: 2;
+    padding: 16px 24px;
+    background: #ffffff;
+    position: fixed;
+  }
+}
+.qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .qrcode-form-submit-btn .qrcode-submit-btn {
+  padding: 16px 24px;
+  border-radius: 8px;
+  background: #f26e10;
+  width: 30%;
+  border: none;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16.24px;
+  color: #ffffff;
+}
+@media (max-width: 767px) {
+  .qrcode-main-container .qrcode-image-form-cont > .cmp-container .qrcode-form-cont > .cmp-container .qrcodeform .qrcodeform-container .qrcode-form .qrcode-form-submit-btn .qrcode-submit-btn {
+    width: 100%;
+  }
+}
+
+.qrcode-btns-main-cont {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.qrcode-btns-main-cont > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+.qrcode-btns-main-cont > .cmp-container .ifl-first-logo {
+  margin-bottom: 18px;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .qrcode-btns-main-cont > .cmp-container .ifl-first-logo {
+    margin-bottom: 12px;
+  }
+}
+.qrcode-btns-main-cont > .cmp-container .ifl-first-logo .cmp-image {
+  width: 100%;
+  height: 100%;
+}
+.qrcode-btns-main-cont > .cmp-container .ifl-first-logo .cmp-image img {
+  max-width: 158px;
+  height: 78px;
+}
+.qrcode-btns-main-cont > .cmp-container .ifl-sec-logo {
+  margin-bottom: 36px;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .qrcode-btns-main-cont > .cmp-container .ifl-sec-logo {
+    margin-bottom: 50px;
+  }
+}
+.qrcode-btns-main-cont > .cmp-container .ifl-sec-logo .cmp-image {
+  width: 100%;
+  height: 100%;
+}
+.qrcode-btns-main-cont > .cmp-container .ifl-sec-logo .cmp-image img {
+  max-width: 288px;
+  height: 40px;
+}
+.qrcode-btns-main-cont > .cmp-container .qrcode-btns-teaser {
+  padding: 40px 32px;
+  background: #ffefe4;
+  border-radius: 16px;
+  max-width: 501px;
+}
+.qrcode-btns-main-cont > .cmp-container .qrcode-btns-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  margin-bottom: 16px;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 25.92px;
+}
+.qrcode-btns-main-cont > .cmp-container .qrcode-btns-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+  margin-bottom: 24px;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+.qrcode-btns-main-cont > .cmp-container .qrcode-btns-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 16px;
+}
+@media (max-width: 767px) {
+  .qrcode-btns-main-cont > .cmp-container .qrcode-btns-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: reverse;
+        -ms-flex-direction: column-reverse;
+            flex-direction: column-reverse;
+  }
+}
+.qrcode-btns-main-cont > .cmp-container .qrcode-btns-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container a:nth-child(1) {
+  padding: 16px 24px;
+  border-radius: 8px;
+  color: #f26e10;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16.24px;
+  border: 1px solid #f26e10;
+  text-align: center;
+}
+.qrcode-btns-main-cont > .cmp-container .qrcode-btns-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container a:nth-child(2) {
+  padding: 16px 24px;
+  border-radius: 8px;
+  background: #f26e10;
+  color: #ffffff;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16.24px;
+  text-align: center;
+}

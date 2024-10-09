@@ -13,6 +13,9 @@
   display: flex;
   gap: 24px;
   width: 100%;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
 }
 @media (max-width: 1400px) {
   .category-banner-teaser > .cmp-teaser {
@@ -213,6 +216,7 @@
   width: 100%;
   text-align: right;
   max-width: 756px;
+  height: 572px;
 }
 @media (max-width: 1400px) {
   .category-banner-teaser > .cmp-teaser .cmp-teaser__image {
@@ -245,6 +249,32 @@
     -o-object-fit: contain;
        object-fit: contain;
     max-height: 546px;
+  }
+}
+@media (max-width: 767px) {
+  .category-banner-teaser > .cmp-teaser .cmp-teaser__image .cmp-image .cmp-image__image {
+    display: none;
+  }
+}
+.category-banner-teaser > .cmp-teaser .cmp-teaser__picture-wrap {
+  width: unset;
+}
+.category-banner-teaser > .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__picture img {
+  max-width: 712px;
+  max-height: 572px;
+  width: 712px;
+}
+@media (max-width: 1400px) {
+  .category-banner-teaser > .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__picture img {
+    -o-object-fit: contain;
+       object-fit: contain;
+    max-height: 546px;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .category-banner-teaser > .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__picture img {
+    display: none;
   }
 }
 @media (max-width: 767px) {

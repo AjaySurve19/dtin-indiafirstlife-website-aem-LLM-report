@@ -1,0 +1,1102 @@
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/employee-login/css/employeelogin.scss ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.ifl-cp-container {
+  float: unset !important;
+  margin: 0 auto;
+  max-width: 1280px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .ifl-cp-container {
+    padding: 0 16px;
+  }
+}
+
+.img-contain {
+  -o-object-fit: contain;
+  object-fit: contain;
+}
+
+.img-wh {
+  height: 100%;
+  width: 100%;
+}
+
+.loginformcomponent {
+  width: 100%;
+  position: relative;
+  -webkit-box-pack: space-evenly;
+      -ms-flex-pack: space-evenly;
+          justify-content: space-evenly;
+  padding-bottom: 20px;
+}
+.loginformcomponent input:-webkit-autofill,
+.loginformcomponent select:-webkit-autofill,
+.loginformcomponent textarea:-webkit-autofill {
+  -webkit-text-fill-color: #000;
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset;
+}
+.loginformcomponent__leftsection {
+  width: 50%;
+}
+.loginformcomponent__leftsection .loginformcomponent__loginformbannerpr {
+  height: 31.25rem;
+  position: relative;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__leftsection {
+    display: none;
+  }
+}
+.loginformcomponent__rightsection {
+  width: 40%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection {
+    width: 100%;
+    height: 100%;
+  }
+}
+.loginformcomponent__rightsection.dsp-none {
+  display: none;
+}
+.loginformcomponent__rightsection .loginformcomponent__headingsection {
+  margin-bottom: 1rem;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__headingsection {
+    padding: 24px 0px;
+    margin-bottom: 0;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__headingsection .loginformcomponent__loginformheading {
+  font-size: 2rem;
+  font-weight: 500;
+  color: #19417a;
+  line-height: 2.16rem;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__headingsection .loginformcomponent__loginformheading {
+    font-size: 1.25rem;
+    line-height: 1.35rem;
+    color: #221f20;
+    margin-bottom: 16px;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__headingsection .loginformcomponent__loginformsubheading {
+  margin-top: 0.5rem;
+  color: #000;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 2rem;
+}
+.loginformcomponent__rightsection .loginformcomponent__headingsection .loginformcomponent__loginformsubheading .email-mobile-txt {
+  font-weight: 400;
+}
+.loginformcomponent__rightsection .loginformcomponent__headingsection .loginformcomponent__loginformsubheading .ifl-cp-user-mob {
+  font-weight: 700;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__headingsection .loginformcomponent__loginformsubheading {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1rem;
+    color: #000;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__loginoptions {
+  margin-bottom: 1rem;
+}
+.loginformcomponent__rightsection .loginformcomponent__loginoptions .tablist {
+  gap: 0.5rem;
+}
+.loginformcomponent__rightsection .loginformcomponent__loginoptions .tablist .tablink {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  padding: 12px 0;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5rem;
+  text-align: center;
+  border-radius: 0.5625rem;
+  border: 1px solid rgba(0, 66, 126, 0.2);
+  height: -webkit-fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__loginoptions .tablist .tablink {
+    padding: 13px 0;
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 0.875rem;
+    letter-spacing: -0.0125rem;
+    text-align: center;
+    border-radius: 0.5rem;
+    border: 1px solid #DEDCDD;
+    color: #000;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__loginoptions .tablist .tablink .loginFormTabTooltip {
+  visibility: hidden;
+  width: 478px; /* Maximum width */
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px;
+  top: 50px;
+  font-size: 12px;
+  right: -90px;
+  position: absolute;
+  z-index: 1;
+}
+@media (max-width: 1400px) {
+  .loginformcomponent__rightsection .loginformcomponent__loginoptions .tablist .tablink .loginFormTabTooltip {
+    right: -68px;
+    width: 452px;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__loginoptions .tablist .tablink:hover .loginFormTabTooltip {
+  visibility: visible;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__loginoptions .tablist .tablink:hover .loginFormTabTooltip {
+    visibility: hidden;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__loginoptions .activetablink {
+  border-radius: 0.5625rem;
+  background: #E4F5FC;
+  border: 1px solid #E4F5FC !important;
+  outline: 0;
+  color: #000;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__loginoptions {
+    margin-bottom: 1.5rem;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection {
+  margin-bottom: 1.125rem;
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection.policy-employee-login {
+  margin-top: 10px;
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .ifl-cp-inp-label::after {
+  content: "*";
+  color: red; /* Change color as needed */
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__mobilenumbersubheading {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.015rem;
+  letter-spacing: -0.0125rem;
+  color: #221f20;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__mobilenumbersubheading {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.25rem;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent {
+  width: 100%;
+  height: 44px;
+  border-radius: 0.5rem;
+  border: 1px solid #dedcdd;
+  background: #ffffff;
+  margin: 8px 0px 2px 0px;
+  gap: 5px;
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputleftsection {
+  max-width: 15%;
+  position: relative;
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputleftsection .loginformcomponent__countrycodedropdown {
+  width: 100%;
+  cursor: pointer;
+  gap: 5px;
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputleftsection .loginformcomponent__countrycodedropdown .loginformcomponent__countrycode {
+  width: 70%;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+  letter-spacing: -0.01875rem;
+  color: #221f20;
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputleftsection .loginformcomponent__countrycodedropdownlist {
+  position: absolute;
+  top: 34px;
+  min-width: 511px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  left: -12px;
+  z-index: 1;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputleftsection .loginformcomponent__countrycodedropdownlist {
+    min-width: 327px;
+    top: 34px;
+    left: -13px;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputleftsection .loginformcomponent__countrycodedropdownlist .loginformcomponent__dropdown {
+  padding: 0.5rem 0rem;
+  border: 1px solid #221f20;
+  border-radius: 0.5rem;
+  height: 225px;
+  overflow-y: scroll;
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputleftsection .loginformcomponent__countrycodedropdownlist .loginformcomponent__dropdown::-webkit-scrollbar {
+  width: 5px;
+  border-radius: 36px;
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputleftsection .loginformcomponent__countrycodedropdownlist .loginformcomponent__dropdown::-webkit-scrollbar-thumb {
+  background-color: #D9D9D9;
+  border-radius: 2px;
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputleftsection .loginformcomponent__countrycodedropdownlist .loginformcomponent__dropdown::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputleftsection .loginformcomponent__countrycodedropdownlist .loginformcomponent__dropdown::-webkit-scrollbar-thumb:hover {
+  background-color: #D9D9D9;
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputleftsection .loginformcomponent__countrycodedropdownlist .loginformcomponent__dropdown .loginformcomponent__dropdownlist {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputleftsection {
+    max-width: 25%;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputrightsection {
+  width: 100%;
+  position: relative;
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputrightsection .error-txt {
+  position: absolute;
+  top: 43px;
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputrightsection .right-icon-place {
+  display: none;
+  position: absolute;
+  right: 14px;
+  top: 8px;
+  cursor: pointer;
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputrightsection .loginformcomponent__inputnumberfield {
+  width: 100%;
+  font-family: "Gotham Pro";
+  padding: 0 43px 0 15px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1rem;
+  letter-spacing: -0.01875rem;
+  font-family: "Gotham Pro";
+  border-radius: 0.5rem;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__inputrightsection {
+    width: 75%;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__righticonplaceholder {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .loginformcomponent__righticonplaceholder .loginformcomponent__righticonplaceholdercross {
+  width: 100%;
+  margin-top: 2px;
+}
+.loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .wh-100 {
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__mobilenumbersection .loginformcomponent__inputcomponent .wh-100 {
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__mobilenumbersection {
+    margin-bottom: 1.5rem;
+  }
+}
+.loginformcomponent__rightsection .active-tab {
+  display: block;
+}
+.loginformcomponent__rightsection .loginformcomponent__dateofbirthsection {
+  margin-bottom: 0.0625rem;
+  position: relative;
+}
+.loginformcomponent__rightsection .loginformcomponent__dateofbirthsection .loginformcomponent__dateofbirthsubheading {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.015rem;
+  letter-spacing: -0.0125rem;
+  color: #221f20;
+}
+.loginformcomponent__rightsection .loginformcomponent__dateofbirthsection .loginformcomponent__gateofbirthinputcomponent {
+  width: 100%;
+  height: 2.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid #DEDCDD;
+  background: #FFFFFF;
+  margin: 8px 0px 2px 0px;
+  cursor: pointer;
+}
+.loginformcomponent__rightsection .loginformcomponent__dateofbirthsection .loginformcomponent__gateofbirthinputcomponent::after {
+  content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+  display: block;
+  height: 24px;
+  width: 24px;
+  right: 3%;
+  margin-left: 8px;
+  position: absolute;
+  cursor: pointer;
+  top: 35px;
+  z-index: 0;
+}
+.loginformcomponent__rightsection .loginformcomponent__dateofbirthsection .loginformcomponent__gateofbirthinputcomponent .loginformcomponent__dateofbirthinput {
+  width: 100%;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #221f20;
+  line-height: 1rem;
+  letter-spacing: -0.0125rem;
+  padding: 8px 12px;
+  height: 100%;
+  border-radius: 0.5rem;
+  background: transparent;
+  z-index: 1;
+  position: relative;
+  cursor: pointer;
+  font-family: "Gotham Pro";
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__dateofbirthsection {
+    margin-bottom: 1.5rem;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__getotpbutton {
+  margin-top: 20px;
+  margin-bottom: 0.625rem;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__getotpbutton {
+    margin-bottom: 1.5rem;
+    min-height: 3rem;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__getotpbutton .loginformcomponent__getotpbun {
+  width: 100%;
+  height: 3rem;
+  font-size: 1rem;
+  color: #ffffff;
+  font-weight: 400;
+  line-height: 18.56px;
+  background-color: #19417a;
+  border-radius: 100px;
+  padding: 0px 24px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  border: none;
+  cursor: pointer;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__getotpbutton .loginformcomponent__getotpbun {
+    font-size: 0.875rem;
+    line-height: 1rem;
+    height: 2.5rem;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__facingissuse {
+  margin-bottom: 0.375rem;
+  gap: 0.5rem;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__facingissuse {
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    padding-bottom: 3.3125rem;
+    margin-bottom: 0;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__facingissuse .loginformcomponent__facingissusesubitile {
+  color: #000;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 2rem;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__facingissuse .loginformcomponent__facingissusesubitile {
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    color: #19417a;
+    font-weight: 500;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__facingissuse .loginformcomponent__facingissuseclickhere {
+  font-size: 1rem;
+  line-height: 2rem;
+  font-weight: 500;
+  -webkit-text-decoration-line: underline;
+          text-decoration-line: underline;
+  color: #000;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__facingissuse .loginformcomponent__facingissuseclickhere {
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    color: #19417a;
+    font-weight: 700;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__enterotp {
+  margin-bottom: 2rem;
+}
+.loginformcomponent__rightsection .loginformcomponent__enterotp .loginformcomponent__enterotpsubheading {
+  color: #221f20;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+  letter-spacing: -0.0125rem;
+}
+.loginformcomponent__rightsection .loginformcomponent__enterotp .loginformcomponent__inputcomponent {
+  margin: 8px 0px;
+  gap: 0.5rem;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+.loginformcomponent__rightsection .loginformcomponent__enterotp .loginformcomponent__inputcomponent .otp {
+  max-width: 3.375rem;
+  max-height: 2.625rem;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  border: 1px solid #221f20;
+  padding: 16px 0px;
+  font-size: 0.875rem;
+  line-height: 1.015rem;
+  letter-spacing: -0.0125rem;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.015rem;
+  letter-spacing: -0.0125rem;
+  font-weight: 400;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__enterotp .loginformcomponent__inputcomponent .otp {
+    max-width: 2.375rem;
+    max-height: 2.5rem;
+    padding: 16px 0px;
+  }
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__enterotp {
+    margin-bottom: 1.5rem;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__otpexpired {
+  margin-bottom: 2rem;
+}
+.loginformcomponent__rightsection .loginformcomponent__otpexpired .loginformcomponent__otpexpiredheading {
+  color: #9d9d9d;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 2rem;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__otpexpired .loginformcomponent__otpexpiredheading {
+    text-align: center;
+  }
+}
+.loginformcomponent__rightsection .loginformcomponent__otpexpired .loginformcomponent__otpexpiredheading .expired {
+  color: #000;
+}
+.loginformcomponent__rightsection .loginformcomponent__otpexpired .loginformcomponent__otpexpiredheading #resend-otp {
+  cursor: pointer;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__otpexpired {
+    margin-bottom: 1.5rem;
+  }
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__Authenticationsection .loginformcomponent__images .loginformcomponent__checkimg {
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__Authenticationsection .loginformcomponent__images {
+    width: 152px;
+    height: 152px;
+    padding: 24px;
+    background: rgba(26, 175, 23, 0.14);
+    border-radius: 50%;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__Authenticationsection .loginformcomponent__Authenticationsuccessful .loginformcomponent__heading {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.35rem;
+    text-align: center;
+    color: #1C2945;
+  }
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__Authenticationsection .loginformcomponent__Authenticationsuccessful .loginformcomponent__subheading {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.25rem;
+    letter-spacing: -0.01875rem;
+    text-align: center;
+    padding: 0.75rem;
+    color: #000;
+  }
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .loginformcomponent__Authenticationsection .loginformcomponent__Authenticationsuccessful {
+    padding: 16px 0;
+    margin-top: 56px;
+  }
+}
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection .Authenticatbtn {
+    position: absolute;
+    bottom: 0;
+    margin-bottom: 6rem;
+    padding: 0px 24px;
+  }
+}
+.loginformcomponent .loginbio {
+  display: none;
+}
+@media (max-width: 767px) {
+  .loginformcomponent .loginbio {
+    display: block;
+  }
+  .loginformcomponent .loginbio.dsp-none {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .loginformcomponent .Authentication {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    height: 100vh;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    position: fixed;
+    background-color: #ffffff;
+    top: 0;
+    left: 0;
+    z-index: 99;
+  }
+}
+.loginformcomponent .mar-top {
+  display: none;
+}
+@media (max-width: 767px) {
+  .loginformcomponent .mar-top {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+  }
+}
+.loginformcomponent .dis-ali-jst {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 767px) {
+  .loginformcomponent {
+    display: block;
+  }
+}
+
+.loginformcomponent__loginviabiomatric {
+  display: none;
+}
+@media (max-width: 767px) {
+  .loginformcomponent__loginviabiomatric {
+    width: 100%;
+    display: block;
+    padding-bottom: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .loginformcomponent__loginviabiomatric.dsp-none {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .loginformcomponent__loginviabiomatric .loginformcomponent__biomatric .loginformcomponent__biomatricimg {
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .loginformcomponent__loginviabiomatric .loginformcomponent__biomatric {
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 767px) {
+  .loginformcomponent__loginviabiomatric .loginformcomponent__biomatricsubheading {
+    font-size: 1rem;
+    line-height: 1.16rem;
+    text-align: center;
+    padding-top: 1rem;
+    color: #19417a;
+    font-weight: 500;
+  }
+}
+
+.continueandrevokpopup {
+  position: fixed;
+  background: rgba(14, 13, 13, 0.82);
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+}
+.continueandrevokpopup .continueandrevokpopup__revokepolicy {
+  position: relative;
+  max-width: 536px;
+  padding: 48px 32px;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 12.439px;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
+}
+.continueandrevokpopup .continueandrevokpopup__revokepolicy .continueandrevokpopup__revokepolicyheading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.continueandrevokpopup .continueandrevokpopup__revokepolicy .continueandrevokpopup__revokepolicyheading .continueandrevokpopup__popupheading .continueandrevokpopup__continuesubhead {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 33.6px;
+}
+.continueandrevokpopup .continueandrevokpopup__revokepolicy .continueandrevokpopup__revokepolicyheading .continueandrevokpopup__popupsubheading .continueandrevokpopup__revokesubheading {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 33.6px;
+}
+.continueandrevokpopup .continueandrevokpopup__revokepolicy .continueandrevokpopup__yesornobtns {
+  gap: 24px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+.continueandrevokpopup .continueandrevokpopup__revokepolicy .continueandrevokpopup__yesornobtns .logincontainer__nobtn {
+  border-radius: 0.75rem;
+  border: 1px solid #f26522;
+  min-width: 13.9375rem;
+  background-color: #ffffff;
+  padding: 18px 37px;
+  text-align: center;
+  color: #f26522;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+}
+.continueandrevokpopup .continueandrevokpopup__revokepolicy .continueandrevokpopup__yesornobtns .logincontainer__yrsbtn {
+  border-radius: 0.75rem;
+  border: 1px solid #f26522;
+  min-width: 13.9375rem;
+  background-color: #f26522;
+  padding: 18px 37px;
+  text-align: center;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+}
+
+.facingIssuesModal {
+  /* display: none;
+
+  // position: absolute;
+
+  position: fixed;
+
+  z-index: 1003;
+
+  left: 0;
+
+  bottom: 0;
+
+  top: 0;*/
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
+  z-index: 1003;
+}
+@media (max-width: 767px) {
+  .facingIssuesModal {
+    width: 90%;
+  }
+}
+.facingIssuesModal .facingIssuesModalContent {
+  width: 759px;
+  height: 100%;
+  background-color: #ffffff;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  position: relative;
+}
+@media (max-width: 767px) {
+  .facingIssuesModal .facingIssuesModalContent {
+    width: 100%;
+    border-radius: 0.5rem;
+    padding: 1rem 1.5rem 2.5rem 1.5rem;
+  }
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__crossicon .facingIssuesModalContent__crossimg {
+  width: 24px;
+  height: 24px;
+  -o-object-fit: contain;
+     object-fit: contain;
+  cursor: pointer;
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details {
+  margin-top: 1rem;
+  padding-right: 1.0625rem;
+  max-height: 616px;
+  overflow-y: auto;
+}
+@media (max-width: 1400px) {
+  .facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details {
+    max-height: 560px;
+    margin-top: 0rem;
+  }
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details::-webkit-scrollbar {
+  width: 5px;
+  border-radius: 36px;
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details::-webkit-scrollbar-thumb {
+  background-color: #D9D9D9;
+  border-radius: 2px;
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details::-webkit-scrollbar-thumb:hover {
+  background-color: #D9D9D9;
+}
+@media (max-width: 767px) {
+  .facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details {
+    margin-top: 2rem;
+    padding-right: 0;
+  }
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__title {
+  color: #000;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 2.1875rem;
+}
+@media (max-width: 767px) {
+  .facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__title {
+    font-size: 1.25rem;
+    line-height: 1.3125rem;
+  }
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__para {
+  padding-top: 0.5rem;
+  color: #000;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75rem;
+}
+@media (max-width: 767px) {
+  .facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__para {
+    padding-top: 1rem;
+    font-size: 12px;
+    line-height: 16.8px;
+  }
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__suggestioncontent {
+  margin-top: 2rem;
+  padding: 0.625rem;
+}
+@media (max-width: 1400px) {
+  .facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__suggestioncontent {
+    margin-top: 0.625rem;
+  }
+}
+@media (max-width: 767px) {
+  .facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__suggestioncontent {
+    margin-top: 1.125rem;
+    padding: 0rem;
+  }
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__suggestioncontent .facingIssuesModalContent__suggestiontitle {
+  color: #f26522;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 2rem;
+}
+@media (max-width: 767px) {
+  .facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__suggestioncontent .facingIssuesModalContent__suggestiontitle {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__suggestioncontent .facingIssuesModalContent__suggestionpara {
+  color: #000;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 2rem;
+  margin-bottom: 0.9375rem;
+}
+@media (max-width: 1400px) {
+  .facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__suggestioncontent .facingIssuesModalContent__suggestionpara {
+    line-height: 1.75rem;
+  }
+}
+@media (max-width: 767px) {
+  .facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__suggestioncontent .facingIssuesModalContent__suggestionpara {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__suggestioncontent .facingIssuesModalContent__suggestionpara:last-child {
+  margin-bottom: 0rem;
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__socialcontent {
+  margin-top: 2rem;
+  gap: 1.3125rem;
+}
+@media (max-width: 1400px) {
+  .facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__socialcontent {
+    margin-top: 1rem;
+  }
+}
+@media (max-width: 767px) {
+  .facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__socialcontent {
+    margin-top: 2rem;
+    -webkit-box-pack: start;
+        -ms-flex-pack: start;
+            justify-content: start;
+  }
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__socialcontent .facingIssuesModalContent__whatsapp .whatsappimg {
+  width: 49px;
+  height: 49px;
+}
+@media (max-width: 767px) {
+  .facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__socialcontent .facingIssuesModalContent__whatsapp .whatsappimg {
+    width: 41px;
+    height: 41px;
+  }
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__socialcontent .facingIssuesModalContent__iris {
+  cursor: pointer;
+  border-radius: 32.667px;
+  border: 1.361px solid #ececec;
+  padding: 0.75rem 1.25rem 0.625rem 1.25rem;
+  gap: 0.875rem;
+}
+@media (max-width: 767px) {
+  .facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__socialcontent .facingIssuesModalContent__iris {
+    padding: 0.625rem 1.0625rem;
+  }
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__socialcontent .facingIssuesModalContent__iris .facingIssuesModalContent__irisicon .facingIssuesModalContent__irisimg {
+  width: 25px;
+  height: 25px;
+}
+@media (max-width: 767px) {
+  .facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__socialcontent .facingIssuesModalContent__iris .facingIssuesModalContent__irisicon .facingIssuesModalContent__irisimg {
+    width: 21px;
+    height: 21px;
+  }
+}
+.facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__socialcontent .facingIssuesModalContent__iris .facingIssuesModalContent__iristxt {
+  color: #000;
+  font-size: 1.1875rem;
+  font-weight: 400;
+  line-height: 1.701375rem;
+}
+@media (max-width: 767px) {
+  .facingIssuesModal .facingIssuesModalContent .facingIssuesModalContent__details .facingIssuesModalContent__socialcontent .facingIssuesModalContent__iris .facingIssuesModalContent__iristxt {
+    font-size: 1rem;
+    line-height: 1.4375rem;
+  }
+}
+
+.formoverlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 998;
+  opacity: 0.9;
+  background: #000;
+}
+
+.loginformcomponent__dropdowncountrycodeimg {
+  width: 14px;
+  height: 12px;
+}
+.loginformcomponent__dropdowncountrycodeimg .loginformcomponent__ropdownarrow {
+  margin-bottom: 2px;
+}
+
+.btn-disable {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.loginformcomponent__otpincorrect {
+  color: #da3832;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+  letter-spacing: -0.01875rem;
+}
+.visiblity-hdn {
+  visibility: hidden;
+}
+
+.border-red {
+  border: 1px solid #DA3832;
+}
+
+.login-biometric-inp::-webkit-input-placeholder {
+  color: #221f20;
+}
+
+.login-biometric-inp::-moz-placeholder {
+  color: #221f20;
+}
+
+.login-biometric-inp:-ms-input-placeholder {
+  color: #221f20;
+}
+
+.login-biometric-inp::-ms-input-placeholder {
+  color: #221f20;
+}
+
+.login-biometric-inp::placeholder {
+  color: #221f20;
+}
+
+@media (max-width: 767px) {
+  .loginformcomponent__rightsection.biometric-status-popup {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    height: 100%;
+  }
+}
+
+.login_biometric .back-button {
+  display: none;
+}
+@media (max-width: 767px) {
+  .login_biometric .back-button {
+    width: 25%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    gap: 4px;
+  }
+}
+@media (max-width: 767px) {
+  .login_biometric .back-button .back-btn-img {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .login_biometric .back-button .back-btn-img .back-btn {
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .login_biometric .back-button .back {
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: #19417A;
+    line-height: 0.875rem;
+  }
+}

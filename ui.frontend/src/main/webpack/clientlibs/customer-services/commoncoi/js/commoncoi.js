@@ -1,5 +1,6 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
-import { callGetFSurrenderForm } from './api'
+import { callGetFSurrenderForm } from './api';
+import { downloadDocument } from "../../../analytics/js/data-layer";
 
 $(document).ready(function () {
 
@@ -111,6 +112,7 @@ $(document).ready(function () {
             callGetFSurrenderForm().then(function (res) {
                 // console.log(res);
                 if (res.esb_COI_Generic_Resp.code == 200 && res.esb_COI_Generic_Resp.message.toLowerCase() == "success") {
+                    downloadDocument("COI Form","","",window.location.href.split("/").pop().split(".")[0].split("#")[0],"");
                     const base64String = res.esb_COI_Generic_Resp.byteStream; // Assuming x.byteStream contains the Base64 string representing the PDF data
                     $('.error2-txt').remove();
                     if (document.querySelector('.iflloader-section') != "") {

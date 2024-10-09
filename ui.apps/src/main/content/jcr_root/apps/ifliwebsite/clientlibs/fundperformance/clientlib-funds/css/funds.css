@@ -68,7 +68,7 @@
   }
 }
 .ifl-fund-performance .fp-Input .input_wrapper .funds-drp .dropdown_container .dropdown-content {
-  z-index: 1;
+  z-index: 2;
   max-height: 250px;
   overflow-y: scroll;
 }
@@ -92,9 +92,16 @@
   line-height: 25.6px;
   letter-spacing: -0.3px;
   font-weight: 400;
+  cursor: pointer;
+}
+.ifl-fund-performance .fp-Input .input_wrapper .funds-drp .dropdown_container .dropdown-content li.active {
+  background: #FFEFE4;
 }
 .ifl-fund-performance .fp-Input .input_wrapper .funds-drp .dropdown_container .dropdown-content li:hover {
   background: #FFEFE4;
+}
+.ifl-fund-performance .fp-Input .input_wrapper .funds-drp .dropdown_container .dropdown-content li a {
+  cursor: pointer;
 }
 .ifl-fund-performance .pd-tp24-btm16 {
   padding: 24px 0 16px 0;
@@ -252,6 +259,8 @@
 .ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data {
   border-top: 1px solid #DEDCDD;
   border-bottom: 1px solid #DEDCDD;
+  min-height: 201px;
+  height: 100%;
 }
 .ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .limit-data {
   padding: 16px 24px;
@@ -344,6 +353,11 @@
           align-items: center;
   border-bottom: 1px solid #DEDCDD;
   padding: 16px 0;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding-right: 10px;
+  padding-left: 10px;
 }
 .ifl-fund-performance .funds .fund-cards .cards .cards-wrap .fund-data .detailed-data table tbody tr:first-child {
   background: #F4F3F4;
@@ -548,6 +562,7 @@
   opacity: 1;
   height: 40px;
   width: 40px;
+  z-index: 1;
 }
 .ifl-fund-performance .funds .fundslick .slick-prev:hover {
   opacity: 1;
@@ -578,6 +593,7 @@
   right: 20px;
   height: 40px;
   width: 40px;
+  z-index: 1;
 }
 .ifl-fund-performance .funds .fundslick .slick-next::before {
   content: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png");

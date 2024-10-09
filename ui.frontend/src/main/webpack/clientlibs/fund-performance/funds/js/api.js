@@ -2,7 +2,9 @@ import { renderdropdown, individualfundDetails, groupBy } from "./render";
 import { funddropdown } from "./fundfactsheet";
 import { productshtml } from "./productsuggestion";
 import { chartgenerate} from "./apexscript"
-import { inputfieldInteraction } from "../../../analytics/js/data-layer";
+// import { inputfieldInteraction } from "../../../analytics/js/data-layer";
+import { downloadDocument, filterAppy } from "../../../analytics/js/data-layer";
+
 var fundetails = null;
 /**Graphql  api to fetch the Data from fundPerformance content Fragment*/
 export function fundsapiquery(event, dropitem) {
@@ -70,7 +72,8 @@ export function dropdownitems(response) {
     drop.querySelector(".dropdown_wrap .dropdown-content").addEventListener("click", function (event) {
       var fieldName = event.target.closest('.input_wrapper').querySelector(".input_label").innerText.trim();
       var componentName = 'fund performance';
-      inputfieldInteraction(fieldName, componentName, '');
+      // inputfieldInteraction(fieldName, componentName, '');
+      filterAppy(event.target.closest("li").innerText.trim() ,fieldName, componentName, '');
       if (fundetails == null) {
         fundsapiquery(event, dropitem);
       } else {
@@ -94,6 +97,9 @@ export function fundfactsheetsapi(fundname) {
         funddropdown(resp);
       }
     }
+    document.querySelector(".factsheet-card [data-fundpdf]").addEventListener("click",function(e){
+      downloadDocument(e.currentTarget.closest(".factsheet-card").querySelector("li span").innerText.trim(),"","",window.location.href.split("/").pop().split(".")[0].split("#")[0],"")
+    })
   }).catch(function (err) {
     reject(err)
   })
@@ -281,6 +287,9 @@ function calculateDates(interval) {
   switch (interval) {
     case '1 year':
       startDate.setFullYear(endDate.getFullYear() - 1);
+      break;
+    case '2 years':
+      startDate.setFullYear(endDate.getFullYear() - 2);
       break;
     case '3 years':
       startDate.setFullYear(endDate.getFullYear() - 3);

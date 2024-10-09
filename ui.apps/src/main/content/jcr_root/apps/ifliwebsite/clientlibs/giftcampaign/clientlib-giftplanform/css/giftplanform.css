@@ -1,0 +1,1756 @@
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/gift-campaign/giftplanform/css/giftplanform.scss ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.giftplan-components > .cmp-container {
+  display: grid;
+  padding-bottom: 100px;
+  grid-template-areas: "first form" "second form";
+  gap: 7%;
+}
+@media (max-width: 1024px) {
+  .giftplan-components > .cmp-container {
+    grid-template-areas: "first" "form" "second";
+    gap: 0px;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components > .cmp-container {
+    grid-template-areas: "first" "form" "second";
+  }
+}
+.giftplan-components .cmp-container .plan-container {
+  grid-area: first;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .plan-container {
+    width: 100%;
+    height: auto;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    grid-area: first;
+    margin-top: -110px;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .plan-container {
+    width: 100%;
+    height: auto;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    grid-area: first;
+  }
+}
+.giftplan-components .cmp-container .plan-container > .cmp-container {
+  height: auto;
+  max-width: 340px;
+  border-radius: 25.833px;
+  -webkit-box-shadow: 10px 8.333px 21.667px 0px rgba(0, 0, 0, 0.16);
+          box-shadow: 10px 8.333px 21.667px 0px rgba(0, 0, 0, 0.16);
+  padding: 15px 13px;
+  background: #ffffff;
+  position: relative;
+  margin-bottom: 37px;
+  margin-top: -238px;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .plan-container > .cmp-container {
+    margin-top: 0px;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .plan-container > .cmp-container {
+    max-width: 172px;
+    width: 100%;
+    padding: 7px 8px;
+    margin-top: 42px;
+  }
+}
+.giftplan-components .cmp-container .plan-container > .cmp-container .giftplan-ifllogo {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+.giftplan-components .cmp-container .plan-container > .cmp-container .giftplan-ifllogo .cmp-image .cmp-image__image {
+  height: 59px;
+  max-width: 288px;
+  width: 100%;
+  margin-bottom: 9px;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .plan-container > .cmp-container .giftplan-ifllogo .cmp-image .cmp-image__image {
+    max-width: 141px;
+    width: 100%;
+    height: 30px;
+  }
+}
+.giftplan-components .cmp-container .plan-container > .cmp-container .color-txt-wrapper .cmp-text {
+  margin-bottom: 7px;
+}
+.giftplan-components .cmp-container .plan-container > .cmp-container .color-txt-wrapper .cmp-text p {
+  color: var(--IFL-orange, #e95a0c);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.75rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .plan-container > .cmp-container .color-txt-wrapper .cmp-text p {
+    font-size: 0.875rem;
+  }
+}
+.giftplan-components .cmp-container .plan-container > .cmp-container .color-txt-wrapper .cmp-text p .color-txt {
+  color: var(--IFL-Blue, #003f7a);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.75rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .plan-container > .cmp-container .color-txt-wrapper .cmp-text p .color-txt {
+    font-size: 0.875rem;
+  }
+}
+.giftplan-components .cmp-container .plan-container > .cmp-container .design-txt {
+  color: var(--IFL-Blue, #003f7a);
+  text-align: center;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  position: relative;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .plan-container > .cmp-container .design-txt {
+    font-size: 0.4375rem;
+  }
+}
+.giftplan-components .cmp-container .plan-container > .cmp-container .design-txt:after {
+  content: "";
+  border-bottom: 1px dashed black;
+  position: absolute;
+  height: 5px;
+  max-width: 100px;
+  width: 100%;
+  right: 4px;
+  top: 4px;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .plan-container > .cmp-container .design-txt:after {
+    width: 44px;
+    right: 6px;
+    top: 0px;
+  }
+}
+.giftplan-components .cmp-container .plan-container > .cmp-container .design-txt:before {
+  content: "";
+  border-bottom: 1px dashed black;
+  position: absolute;
+  height: 5px;
+  max-width: 100px;
+  width: 100%;
+  left: 3px;
+  top: 2px;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .plan-container > .cmp-container .design-txt:before {
+    width: 44px;
+    left: 5px;
+    top: 0px;
+  }
+}
+.giftplan-components .cmp-container .wise-plan-container {
+  grid-area: second;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .wise-plan-container {
+    padding: 0px;
+  }
+}
+.giftplan-components .cmp-container .wise-plan-container > .cmp-container {
+  max-width: 578px;
+  width: 100%;
+  margin-top: -38px;
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .wise-plan-container > .cmp-container {
+    max-width: unset;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .wise-plan-container > .cmp-container {
+    max-width: unset;
+    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    margin-top: 53px;
+  }
+}
+.giftplan-components .cmp-container .wise-plan-container > .cmp-container .wise-plan-title {
+  margin-bottom: 36px;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .wise-plan-container > .cmp-container .wise-plan-title {
+    margin-bottom: 16px;
+    padding: 0 26px;
+  }
+}
+.giftplan-components .cmp-container .wise-plan-container > .cmp-container .wise-plan-title .cmp-text {
+  color: var(--IFL-orange, #e95a0c);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: normal;
+  max-width: 555px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .wise-plan-container > .cmp-container .wise-plan-title .cmp-text {
+    font-size: 1.281125rem;
+    text-align: center;
+  }
+}
+.giftplan-components .cmp-container .wise-plan-container > .cmp-container .view-all-btn .cmp-button {
+  max-width: 124px;
+  width: 100%;
+  height: 33px;
+  border-radius: 65.571px;
+  background: #003f7a;
+  padding: 5px 7px;
+  color: #ffffff;
+  border: none;
+  font-size: 20px;
+  font-weight: 700;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .wise-plan-container > .cmp-container .view-all-btn .cmp-button {
+    height: 19px;
+    font-size: 0.6875rem;
+    line-height: 16px;
+  }
+}
+.giftplan-components .cmp-container .wise-plan-container > .cmp-container .giftplan-wrapper .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-column-gap: 22px;
+     -moz-column-gap: 22px;
+          column-gap: 22px;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  padding-bottom: 32px;
+  row-gap: 0px;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .wise-plan-container > .cmp-container .giftplan-wrapper .cmp-container {
+    gap: 14px;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+  }
+}
+.giftplan-components .cmp-container .wise-plan-container > .cmp-container .giftplan-wrapper .cmp-container .wise-plan-teaser {
+  width: 29%;
+}
+.giftplan-components .cmp-container .wise-plan-container > .cmp-container .giftplan-wrapper .cmp-container .wise-plan-teaser .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: column-reverse;
+          flex-direction: column-reverse;
+  width: 100%;
+  height: 100%;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .wise-plan-container > .cmp-container .giftplan-wrapper .cmp-container .wise-plan-teaser .cmp-teaser {
+    min-width: 104px;
+    width: 100%;
+    gap: 15px;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .wise-plan-container > .cmp-container .giftplan-wrapper .cmp-container .wise-plan-teaser .cmp-teaser .cmp-teaser__content {
+    max-width: 104px;
+    width: 100%;
+  }
+}
+.giftplan-components .cmp-container .wise-plan-container > .cmp-container .giftplan-wrapper .cmp-container .wise-plan-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+  color: #003f7a;
+  text-align: center;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  margin-bottom: 13px;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .wise-plan-container > .cmp-container .giftplan-wrapper .cmp-container .wise-plan-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__pretitle {
+    font-size: 0.69725rem;
+  }
+}
+.giftplan-components .cmp-container .wise-plan-container > .cmp-container .giftplan-wrapper .cmp-container .wise-plan-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+  color: #003f7a;
+  text-align: center;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .wise-plan-container > .cmp-container .giftplan-wrapper .cmp-container .wise-plan-teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__title {
+    font-size: 0.5423125rem;
+  }
+}
+.giftplan-components .cmp-container .wise-plan-container > .cmp-container .giftplan-wrapper .cmp-container .wise-plan-teaser .cmp-teaser .cmp-teaser__image .cmp-image__image {
+  height: 141px;
+  max-width: 141px;
+  width: 100%;
+  margin-bottom: 26px;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .wise-plan-container > .cmp-container .giftplan-wrapper .cmp-container .wise-plan-teaser .cmp-teaser .cmp-teaser__image .cmp-image__image {
+    max-width: 87px;
+    width: 100%;
+    height: 87px;
+  }
+}
+.giftplan-components .cmp-container .wise-plan-container > .cmp-container .giftplan-wrapper .cmp-container .wise-plan-teaser .show {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+}
+.giftplan-components .cmp-container .wise-plan-container > .cmp-container .giftplan-wrapper .cmp-container .wise-plan-teaser .remove {
+  display: none;
+}
+.giftplan-components .cmp-container .investform {
+  grid-area: form;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container {
+  border-radius: 31px;
+  background: #ffffff;
+  -webkit-box-shadow: 12px 10px 26px 0px rgba(0, 0, 0, 0.16);
+          box-shadow: 12px 10px 26px 0px rgba(0, 0, 0, 0.16);
+  max-width: 609px;
+  width: 100%;
+  height: auto;
+  padding: 37px 26px;
+  position: relative;
+  grid-area: form;
+  margin-top: -238px;
+  background: linear-gradient(148deg, rgb(213, 243, 252) 0%, rgb(255, 255, 255) 60%);
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container {
+    margin-top: 0px;
+    max-width: unset;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container {
+    max-width: unset;
+    width: 100%;
+    padding: 34px 27px;
+    border-radius: 31px;
+    margin-top: 0px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investin-title {
+  color: var(--IFL-orange, #e95a0c);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 24px;
+  text-transform: capitalize;
+  margin-bottom: 27px;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investin-title {
+    font-size: 1.5625rem;
+    line-height: 24px;
+    max-width: 238.955px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .blueline {
+  max-width: 552px;
+  width: 100%;
+  height: 2px;
+  background: #009ee2;
+  margin-bottom: 36px;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .blueline {
+    max-width: unset;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .blueline {
+    max-width: unset;
+    width: 100%;
+    margin-bottom: 27px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  margin-bottom: 33px;
+  gap: 7px;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper {
+    display: block;
+    margin-bottom: 28px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper .name-label {
+  max-width: 63px;
+  width: 100%;
+  color: #003f7a;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper .name-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  max-width: 482px;
+  width: 100%;
+  position: relative;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper .name-wrapper {
+    max-width: unset;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper .name-wrapper {
+    max-width: unset;
+    width: 100%;
+    margin-top: 15px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper .name-wrapper .name-input {
+  width: 100%;
+  border-radius: 31px;
+  padding: 10px 12px;
+  height: 32px;
+  color: var(--IFL-Blue, #003f7a);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  border-radius: 6.981px;
+  border: 0.997px solid #858585;
+  padding-right: 35px;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper .name-wrapper .name-input {
+    max-width: unset;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper .name-wrapper .name-input {
+    height: 32px;
+    padding-right: 32px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper .name-wrapper .name-input::-webkit-input-placeholder {
+  color: #b2b2b2;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper .name-wrapper .name-input::-moz-placeholder {
+  color: #b2b2b2;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper .name-wrapper .name-input:-ms-input-placeholder {
+  color: #b2b2b2;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper .name-wrapper .name-input::-ms-input-placeholder {
+  color: #b2b2b2;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper .name-wrapper .name-input::placeholder {
+  color: #b2b2b2;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper .name-wrapper span {
+  position: absolute;
+  top: 33px;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper .name-wrapper .right-icon-place {
+  height: 24px;
+  width: 24px;
+  position: absolute;
+  right: 2%;
+  margin-left: 8px;
+  display: none;
+  cursor: pointer;
+  top: 5px;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .name-label-wrapper .name-wrapper span {
+  position: absolute;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 11px;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  margin-bottom: 33px;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper {
+    display: block;
+    margin-bottom: 31px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 5px;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper {
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper {
+    margin-bottom: 28px;
+    display: block;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .mobileno {
+  max-width: 96px;
+  width: 100%;
+  color: #003f7a;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper span {
+  position: absolute;
+  top: 31px;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 5px;
+  position: relative;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper {
+    max-width: unset;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper {
+    width: 100%;
+    margin-top: 15px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .dropdown_container {
+  max-width: 66px;
+  width: 100%;
+  height: 32px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  border-radius: 6.328px;
+  border: 0.904px solid #858585;
+  padding: 10px 6px;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .dropdown_container {
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .dropdown_container {
+    max-width: 75px;
+    width: 100%;
+    height: 32px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .dropdown_container::after {
+  content: url("/content/dam/ifliwebsite/gift-campaign/downarrow.png");
+  height: 16px;
+  width: 16px;
+  -webkit-transform: rotate(0deg);
+          transform: rotate(0deg);
+  position: relative;
+  right: 6px;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .dropdown_container .dropdown_wrap {
+  width: 100%;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .dropdown_container .dropdown_wrap .selectedText {
+  text-align: left;
+  color: var(--IFL-Blue, #b2b2b2);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .dropdown_container .dropdown_wrap .blueclr {
+  color: var(--IFL-Blue, #003f7a);
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .dropdown_container .dropdown_wrap .clrwhite {
+  color: #b2b2b2;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .dropdown_container .dropdown_wrap .dropdown-content {
+  width: unset;
+  height: 137px;
+  overflow-y: auto;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .dropdown_container .dropdown_wrap .dropdown-content li {
+  padding: 10px 5px;
+  cursor: pointer;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .dropdown_container .dropdown_wrap .dropdown-content li.flag-num {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 7px;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .dropdown_container .dropdown_wrap .dropdown-content li.flag-num img {
+  width: 20px;
+  height: 15px;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .dropdown_container .dropdown_wrap .dropdown-content li a {
+  color: var(--IFL-Blue, #003f7a);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  cursor: pointer;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .rotate_img::after {
+  content: url("/content/dam/ifliwebsite/gift-campaign/downarrow.png");
+  height: 16px;
+  width: 16px;
+  -webkit-transform: rotate(180deg);
+          transform: rotate(180deg);
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .country-code {
+  max-width: 52px;
+  width: 100%;
+  padding: 5px 3px;
+  border-radius: 6.328px;
+  border: 0.904px solid #858585;
+  color: #003f7a;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .country-code {
+    height: 32px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .cont-wrap {
+  height: 32px;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .cont-wrap {
+    width: 100%;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .cont-wrap .mobnumber {
+  max-width: 187px;
+  width: 100%;
+  border-radius: 6.328px;
+  border: 0.904px solid #858585;
+  padding: 10px 12px;
+  color: #003f7a;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  height: 100%;
+  padding-right: 34px;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .cont-wrap .mobnumber {
+    max-width: unset;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .cont-wrap .mobnumber {
+    max-width: unset;
+    width: 100%;
+    height: 32px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper span {
+  position: absolute;
+  top: 31px;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .mobileno-wrapper .no-code-wrapper .right-icon-place {
+  height: 24px;
+  width: 24px;
+  position: absolute;
+  right: 2%;
+  margin-left: 8px;
+  display: none;
+  cursor: pointer;
+  top: 5px;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 5px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper {
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper {
+    gap: 23px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper .date-label {
+  color: #003f7a;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  max-width: 54px;
+  width: 100%;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper .dateinput-wrapper {
+  width: 100%;
+  color: var(--IFL-Blue, #003f7a);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  position: relative;
+  height: 32px;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper .dateinput-wrapper {
+    max-width: unset;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper .dateinput-wrapper {
+    max-width: unset;
+    width: 100%;
+    height: 32px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper .dateinput-wrapper::after {
+  content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+  display: block;
+  height: 24px;
+  width: 24px;
+  right: 3%;
+  margin-left: 8px;
+  position: absolute;
+  cursor: pointer;
+  top: 3px;
+  opacity: 0.3;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper .dateinput-wrapper .dateinput {
+  max-width: 160px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6.328px;
+  border: 0.904px solid #858585;
+  color: var(--IFL-Blue, #003f7a);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  height: 100%;
+  z-index: 1;
+  position: relative;
+  background: transparent;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper .dateinput-wrapper .dateinput::-webkit-input-placeholder {
+  color: #b2b2b2;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper .dateinput-wrapper .dateinput::-moz-placeholder {
+  color: #b2b2b2;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper .dateinput-wrapper .dateinput:-ms-input-placeholder {
+  color: #b2b2b2;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper .dateinput-wrapper .dateinput::-ms-input-placeholder {
+  color: #b2b2b2;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper .dateinput-wrapper .dateinput::placeholder {
+  color: #b2b2b2;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper .dateinput-wrapper .dateinput {
+    padding: 7px 10px;
+    max-width: unset;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper .dateinput-wrapper .dateinput {
+    padding: 10px 12px;
+    max-width: unset;
+    width: 100%;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .mobile-date-wrapper .dob-wrapper .dateinput-wrapper span {
+  position: absolute;
+  top: 33px;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .email-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 5px;
+  margin-bottom: 33px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .email-wrapper {
+    margin-bottom: 28px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .email-wrapper .emaillabel {
+  color: #003f7a;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  max-width: 83px;
+  width: 100%;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .email-wrapper .emailip-wrapper {
+  max-width: 464px;
+  width: 100%;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  position: relative;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .email-wrapper .emailip-wrapper {
+    max-width: unset;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .email-wrapper .emailip-wrapper {
+    max-width: unset;
+    width: 100%;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .email-wrapper .emailip-wrapper .email-input {
+  border-radius: 6.328px;
+  border: 0.904px solid #858585;
+  width: 100%;
+  color: var(--IFL-Blue, #003f7a);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  width: 100%;
+  padding: 10px 12px;
+  height: 32px;
+  padding-right: 40px;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .email-wrapper .emailip-wrapper .email-input::-webkit-input-placeholder {
+  color: #b2b2b2;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .email-wrapper .emailip-wrapper .email-input::-moz-placeholder {
+  color: #b2b2b2;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .email-wrapper .emailip-wrapper .email-input:-ms-input-placeholder {
+  color: #b2b2b2;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .email-wrapper .emailip-wrapper .email-input::-ms-input-placeholder {
+  color: #b2b2b2;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .email-wrapper .emailip-wrapper .email-input::placeholder {
+  color: #b2b2b2;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .email-wrapper .emailip-wrapper .email-input {
+    height: 32px;
+    padding-right: 33px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .email-wrapper .emailip-wrapper span {
+  position: absolute;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .email-wrapper .emailip-wrapper .right-icon-place {
+  height: 24px;
+  width: 24px;
+  position: absolute;
+  right: 2%;
+  margin-left: 8px;
+  display: none;
+  cursor: pointer;
+  top: 5px;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 25px;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  margin-bottom: 33px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container {
+    display: block;
+    margin-bottom: 28px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  position: relative;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper {
+    gap: unset;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .income-label {
+  color: #003f7a;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .amount-wrapper {
+  width: 73%;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .amount-wrapper {
+    width: 83%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .amount-wrapper {
+    width: 100%;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .amount-wrapper .incomeip {
+  border-radius: 6.328px;
+  border: 0.904px solid #858585;
+  width: 100%;
+  color: var(--IFL-Blue, #003f7a);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  padding: 10px 12px;
+  height: 32px;
+  padding-right: 40px;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .amount-wrapper .incomeip::-webkit-input-placeholder {
+  color: #b2b2b2;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .amount-wrapper .incomeip::-moz-placeholder {
+  color: #b2b2b2;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .amount-wrapper .incomeip:-ms-input-placeholder {
+  color: #b2b2b2;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .amount-wrapper .incomeip::-ms-input-placeholder {
+  color: #b2b2b2;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .amount-wrapper .incomeip::placeholder {
+  color: #b2b2b2;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .amount-wrapper .incomeip {
+    height: 32px;
+    padding-right: 33px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .amount-wrapper .right-icon-place {
+  height: 24px;
+  width: 24px;
+  position: absolute;
+  right: 2%;
+  margin-left: 8px;
+  display: none;
+  cursor: pointer;
+  top: 4px;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .amount-wrapper span {
+  position: absolute;
+  top: 39px;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .dropdown_container {
+  max-width: 175px;
+  width: 100%;
+  height: 32px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  border-radius: 6.328px;
+  border: 0.904px solid #858585;
+  padding: 10px 12px;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .dropdown_container {
+    max-width: unset;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .dropdown_container {
+    max-width: unset;
+    width: 100%;
+    height: 32px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .dropdown_container::after {
+  content: url("/content/dam/ifliwebsite/gift-campaign/downarrow.png");
+  height: 16px;
+  width: 16px;
+  -webkit-transform: rotate(0deg);
+          transform: rotate(0deg);
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .dropdown_container .dropdown_wrap {
+  width: 100%;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .dropdown_container .dropdown_wrap .selectedText {
+  text-align: left;
+  color: var(--IFL-Blue, #b2b2b2);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .dropdown_container .dropdown_wrap .blueclr {
+  color: var(--IFL-Blue, #003f7a);
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .dropdown_container .dropdown_wrap .clrwhite {
+  color: #b2b2b2;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .dropdown_container .dropdown_wrap .dropdown-content li {
+  padding: 14px 16px;
+  cursor: pointer;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .dropdown_container .dropdown_wrap .dropdown-content li a {
+  color: var(--IFL-Blue, #003f7a);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  cursor: pointer;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .income-wrapper .rotate_img::after {
+  content: url("/content/dam/ifliwebsite/gift-campaign/downarrow.png");
+  height: 16px;
+  width: 16px;
+  -webkit-transform: rotate(180deg);
+          transform: rotate(180deg);
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .occupation-cont {
+  width: 94%;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .occupation-cont .dropdown_container {
+  padding: 10px 12px;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .education-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .education-wrapper {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: unset;
+        -ms-flex-pack: unset;
+            justify-content: unset;
+    margin-top: 25px;
+    gap: 10px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .education-wrapper .dropdown_container {
+  max-width: unset;
+  width: 100%;
+  padding: 10px 12px;
+  height: 32px;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .education-wrapper .dropdown_container {
+    max-width: unset;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .education-wrapper .dropdown_container {
+    max-width: unset;
+    width: 100%;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .education-wrapper .dropdown_container .dropdown_wrap li {
+  cursor: pointer;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .income-education-container .education-wrapper .dropdown_container .dropdown_wrap li a {
+  cursor: pointer;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 5px;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  margin-bottom: 27px;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container {
+    display: block;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .income-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 0px;
+  width: 100%;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .income-wrapper .income-label {
+  color: #003f7a;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  max-width: 113px;
+  width: 100%;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .income-wrapper .dropdown_container {
+  max-width: 158px;
+  padding: 8px 8px 8px 8px;
+  gap: 0px;
+  width: 100%;
+  height: 32px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  border-radius: 6.328px;
+  border: 0.904px solid #858585;
+  height: 32px;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .income-wrapper .dropdown_container {
+    max-width: unset;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .income-wrapper .dropdown_container {
+    max-width: unset;
+    width: 100%;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .income-wrapper .dropdown_container::after {
+  content: url("/content/dam/ifliwebsite/gift-campaign/downarrow.png");
+  height: 16px;
+  width: 16px;
+  -webkit-transform: rotate(0deg);
+          transform: rotate(0deg);
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .income-wrapper .dropdown_container .dropdown_wrap {
+  width: 100%;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .income-wrapper .dropdown_container .dropdown_wrap .selectedText {
+  color: var(--IFL-Blue, #b2b2b2);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .income-wrapper .dropdown_container .dropdown_wrap .blueclr {
+  color: var(--IFL-Blue, #003f7a);
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .income-wrapper .dropdown_container .dropdown_wrap .clrwhite {
+  color: #b2b2b2;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .income-wrapper .dropdown_container .dropdown_wrap .selectedText {
+  text-align: left;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .income-wrapper .dropdown_container .dropdown_wrap .dropdown-content li {
+  padding: 14px 16px;
+  cursor: pointer;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .income-wrapper .dropdown_container .dropdown_wrap .dropdown-content li a {
+  color: var(--IFL-Blue, #003f7a);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  cursor: pointer;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .income-wrapper .rotate_img::after {
+  content: url("/content/dam/ifliwebsite/gift-campaign/downarrow.png");
+  height: 16px;
+  width: 16px;
+  -webkit-transform: rotate(180deg);
+          transform: rotate(180deg);
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .gender-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 6px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .gender-container {
+    margin-top: 27px;
+    width: 100%;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .gender-container .gen-label {
+  color: #003f7a;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  max-width: 80px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .gender-container .gen-label {
+    min-width: 78px;
+    width: 100%;
+    margin-right: 5px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .gender-container .male-drop {
+  max-width: 50px;
+  width: 100%;
+  text-align: center;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  padding: 7px 5px;
+  border-radius: 6.328px;
+  border: 0.904px solid #858585;
+  color: #b2b2b2;
+  cursor: pointer;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .gender-container .male-drop {
+    max-width: 160px;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .gender-container .male-drop {
+    max-width: 160px;
+    width: 100%;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .gender-container .female-drop {
+  padding: 7px 5px;
+  color: #b2b2b2;
+  text-align: center;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  max-width: 70px;
+  width: 100%;
+  border-radius: 6.328px;
+  border: 0.904px solid #858585;
+  cursor: pointer;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .gender-container .female-drop {
+    max-width: 160px;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .gender-container .female-drop {
+    max-width: 160px;
+    width: 100%;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .gender-container .other-drop {
+  padding: 7px 5px;
+  color: #b2b2b2;
+  text-align: center;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  max-width: 58px;
+  width: 100%;
+  border-radius: 6.328px;
+  border: 0.904px solid #858585;
+  cursor: pointer;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .gender-container .other-drop {
+    max-width: 160px;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .gender-container .other-drop {
+    max-width: 160px;
+    width: 100%;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .occupation-gender-container .gender-container .active {
+  background: #e95a0c;
+  color: #ffffff;
+  border: none;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .check-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 10px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  margin-bottom: 31px;
+  position: relative;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .check-container {
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .check-container .checkboximg {
+  cursor: pointer;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .check-container .checktxt {
+  color: #000;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .check-container .error-checkbox {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14px;
+  color: #ed1c24;
+  letter-spacing: -0.2px;
+  position: absolute;
+  top: 15px;
+  display: none;
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .check-container .error-checkbox {
+    top: 30px;
+    left: 0;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .submit-contact-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 27px;
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .submit-contact-wrapper .submit-btn {
+  border-radius: 65.571px;
+  background: #003f7a;
+  color: #fff;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.3125rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 24px;
+  text-transform: capitalize;
+  max-width: 158px;
+  width: 100%;
+  height: auto;
+  padding: 7px 12px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  text-align: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  border: none;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .submit-contact-wrapper .submit-btn {
+    max-width: unset;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .submit-contact-wrapper .submit-btn {
+    font-size: 16px;
+    line-height: 18px;
+    max-width: unset;
+    width: 100%;
+    height: 26px;
+    padding: 7px 12px;
+  }
+}
+.giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .submit-contact-wrapper .contact-btn {
+  max-width: 199px;
+  width: 100%;
+  padding: 7px 12px;
+  color: #fff;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.3125rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 24px;
+  background: #e95a0c;
+  border-radius: 65.571px;
+  text-align: center;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  border: none;
+}
+@media (max-width: 1024px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .submit-contact-wrapper .contact-btn {
+    max-width: unset;
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .giftplan-components .cmp-container .investform .cmp-container .investinform .investin-container .investform .submit-contact-wrapper .contact-btn {
+    font-size: 16px;
+    line-height: 18px;
+    max-width: 153px;
+    width: 100%;
+    height: 26px;
+  }
+}
+
+.flex-center > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+@media (max-width: 767px) {
+  .flex-center > .cmp-container {
+    margin-bottom: 0px;
+  }
+}
+.flex-center > .cmp-container .plan-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.flex-center > .cmp-container .plan-container .cmp-container {
+  margin-bottom: 0px;
+  margin-top: -160px;
+}
+@media (max-width: 767px) {
+  .flex-center > .cmp-container .plan-container .cmp-container {
+    margin-top: 0px;
+  }
+}
+
+.thank-you-pop.popOuter {
+  background: rgba(0, 0, 0, 0.7);
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 99;
+  display: none;
+}
+.thank-you-pop.popOuter .popBox {
+  width: 540px;
+  padding: 20px 50px;
+  background: rgb(230, 248, 255);
+  border-radius: 20px;
+  background: linear-gradient(356deg, rgb(230, 248, 255) 0%, rgb(255, 255, 255) 82%);
+  margin-left: calc(50% - 250px);
+  margin-top: 200px;
+}
+@media (max-width: 767px) {
+  .thank-you-pop.popOuter .popBox {
+    width: 90%;
+    margin-left: 5%;
+    padding: 20px;
+  }
+}
+.thank-you-pop.popOuter .popBox .closePop {
+  border: none;
+  background: #e95a0c;
+  border-radius: 100px;
+  width: 40px;
+  height: 40px;
+  display: block;
+  float: right;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  padding: 10px;
+  margin-right: -30px;
+}
+.thank-you-pop.popOuter .popBox .closePop:hover {
+  color: #0a58ca;
+}
+@media (max-width: 767px) {
+  .thank-you-pop.popOuter .popBox .closePop {
+    margin-right: initial;
+  }
+}
+.thank-you-pop.popOuter .popBox .popup-text {
+  color: #003f7a;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 27px;
+}
+.thank-you-pop.popOuter .popBox .popup-text a {
+  color: #003f7a;
+  font-weight: 400;
+  display: inline-block;
+}
+
+.popup-open {
+  overflow: hidden;
+}

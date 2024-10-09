@@ -77,13 +77,17 @@ public class NavUpdateImpl implements NavUpdateService {
 				for (JsonElement element: navjson) {
 					contentFragmentUpdate(session, element, "nav");
 				}
+				logger.info("navdetails Updated Done");
 			}
 			logger.info("navreturn Method call:");
 			String navreturns=navreturn();
 			JsonObject navReturnsObj = JsonParser.parseString(navreturns).getAsJsonObject();
 			JsonArray navreturnsjson = navReturnsObj.getAsJsonArray("getFundIrrDetails");
-			for (JsonElement element: navreturnsjson) {
-				contentFragmentUpdate(session, element, "navreturns");
+			if(navreturnsjson.size() > 0){
+				for (JsonElement element: navreturnsjson) {
+					contentFragmentUpdate(session, element, "navreturns");
+				}
+				logger.info("navreturn Updated Done");
 			}
 
 			return true;
@@ -365,8 +369,8 @@ public class NavUpdateImpl implements NavUpdateService {
 			}
 
 
-			logger.debug("Nav Details: ", navresponseJsonString);
-			logger.info("Nav Details: ", navresponseJsonString);
+			logger.debug("Nav Details::{}"+navresponseJsonString);
+			logger.info("Nav Details::{}"+navresponseJsonString);
 			return navresponseJsonString;
 		} catch (UnsupportedEncodingException e) {
 			logger.error("UnsupportedEncodingException", e.getMessage());
@@ -435,8 +439,8 @@ public class NavUpdateImpl implements NavUpdateService {
 			}
 
 
-			logger.debug("Nav Returns Details: ", navresponseJsonString);
-			logger.info("Nav Returns Details: ", navresponseJsonString);
+			logger.debug("Nav Returns Details:{}"+navresponseJsonString);
+			logger.info("Nav Returns Details:{} "+navresponseJsonString);
 			return navresponseJsonString;
 		} catch (UnsupportedEncodingException e) {
 			logger.error("UnsupportedEncodingException"+e.getMessage());

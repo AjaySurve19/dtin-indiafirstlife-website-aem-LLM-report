@@ -1,0 +1,325 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/gift-campaign/Investment-strategies/css/Investment-strategies.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.investment-strategies-contnr > .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 50px;
+  padding-top: 55px;
+}
+@media (max-width: 767px) {
+  .investment-strategies-contnr > .cmp-container {
+    gap: 44px;
+    padding-top: 29px;
+  }
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-teaser > .cmp-teaser {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: row-reverse;
+          flex-direction: row-reverse;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 25px;
+}
+@media (max-width: 767px) {
+  .investment-strategies-contnr > .cmp-container .invest-strateg-teaser > .cmp-teaser {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: reverse;
+        -ms-flex-direction: column-reverse;
+            flex-direction: column-reverse;
+    gap: 27px;
+  }
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-teaser > .cmp-teaser .cmp-teaser__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+}
+@media (max-width: 767px) {
+  .investment-strategies-contnr > .cmp-container .invest-strateg-teaser > .cmp-teaser .cmp-teaser__content {
+    text-align: center;
+  }
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 38px;
+  text-transform: capitalize;
+}
+@media (max-width: 767px) {
+  .investment-strategies-contnr > .cmp-container .invest-strateg-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__description {
+    font-size: 1.5rem;
+    line-height: 23px;
+    border-bottom: 3px solid var(--IFL-orange, #E95A0C);
+    padding-bottom: 29px;
+  }
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__description p:first-child {
+  color: #003F7A;
+}
+@media (max-width: 767px) {
+  .investment-strategies-contnr > .cmp-container .invest-strateg-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__description p:first-child {
+    color: var(--IFL-orange, #E95A0C);
+    display: inline;
+  }
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__description > h2 {
+  color: var(--IFL-orange, #E95A0C);
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--IFL-orange, #E95A0C);
+}
+@media (max-width: 767px) {
+  .investment-strategies-contnr > .cmp-container .invest-strateg-teaser > .cmp-teaser .cmp-teaser__content .cmp-teaser__description > h2 {
+    color: #003F7A;
+    display: inline;
+    padding-bottom: unset;
+    border-bottom: unset;
+  }
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-teaser > .cmp-teaser .cmp-teaser__image .cmp-image .cmp-image__image {
+  width: inherit;
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs {
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs {
+    padding: 0;
+    background-color: initial;
+    border-radius: unset;
+  }
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .cmp-tabs__tablist {
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -ms-flex-wrap: nowrap;
+      flex-wrap: nowrap;
+  gap: 20px;
+  padding: 18px 25px 39px 20px;
+}
+@media (max-width: 1400px) {
+  .investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .cmp-tabs__tablist {
+    overflow-x: scroll;
+  }
+}
+@media (max-width: 767px) {
+  .investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .cmp-tabs__tablist {
+    padding: 0px 0px 39px 0px;
+  }
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .cmp-tabs__tablist::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 767px) {
+  .investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .cmp-tabs__tablist li:first-child {
+    padding: 20px;
+    font-size: 1.25rem;
+    max-width: initial;
+    width: 169px;
+    min-height: 114px;
+    line-height: inherit;
+    text-align: center;
+  }
+  .investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .cmp-tabs__tablist li:nth-child(2) {
+    padding: 20px;
+    font-size: 1.25rem;
+    max-width: initial;
+    width: 226px;
+    min-height: 114px;
+    line-height: initial;
+  }
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+  color: var(--IFL-Blue, #003F7A);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 35px;
+  border-radius: 21px;
+  border: 1px solid var(--IFL-cyan, #009EE2);
+  background: var(--white, #FFF);
+  -webkit-box-shadow: 7px 6px 11px 0px rgba(0, 0, 0, 0.25);
+          box-shadow: 7px 6px 11px 0px rgba(0, 0, 0, 0.25);
+  max-width: 567px;
+  width: 100%;
+  min-height: 117px;
+  padding: 35px;
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .cmp-tabs__tablist .cmp-tabs__tab.cmp-tabs__tab--active {
+  border-radius: 21px;
+  border: 1px solid #E95A0C;
+  background: var(--IFL-orange, #E95A0C);
+  -webkit-box-shadow: 7px 6px 11px 0px rgba(0, 0, 0, 0.25);
+          box-shadow: 7px 6px 11px 0px rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container {
+  border-radius: 22px;
+  background: #D9D9D9;
+  padding-bottom: 35px;
+}
+@media (max-width: 767px) {
+  .investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container {
+    background: none;
+    border-radius: unset;
+    padding-bottom: 22px;
+  }
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-text .cmp-text {
+  padding: 44px 28px 24px 28px;
+}
+@media (max-width: 767px) {
+  .investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-text .cmp-text {
+    padding: 0px 5px 30px 8px;
+  }
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-text .cmp-text ol {
+  margin-left: 25px;
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-text .cmp-text ol li {
+  color: var(--IFL-Blue, #003F7A);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 34px;
+  text-transform: capitalize;
+  list-style: inherit;
+  padding-bottom: 12px;
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-text .cmp-text ol li::marker {
+  font-weight: 500;
+}
+@media (max-width: 767px) {
+  .investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-text .cmp-text ol li {
+    font-size: 18px;
+    line-height: 22px;
+  }
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-text.invest-table-texts .cmp-text li:last-child {
+  margin-top: 26px;
+  list-style: none;
+  border-radius: 22.074px;
+  border: 1.766px solid #2CC8FF;
+  background: var(--white, #FFF);
+  color: #E95A0C;
+  padding: 21px 29px 9px 24px;
+}
+@media (max-width: 767px) {
+  .investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-text.invest-table-texts .cmp-text li:last-child {
+    padding: 16px 7px 16px 11px;
+  }
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-text.invest-table-texts .cmp-text table tbody tr th {
+  color: #E95A0C;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 25px;
+  border-bottom: 2px dotted #2CC8FF;
+  padding: 8px;
+  border-right: 2px dotted #2CC8FF;
+}
+@media (max-width: 767px) {
+  .investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-text.invest-table-texts .cmp-text table tbody tr th {
+    font-size: 14px;
+    line-height: 13px;
+    padding: 9px;
+  }
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-text.invest-table-texts .cmp-text table tbody tr th:last-child {
+  border-right: none;
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-text.invest-table-texts .cmp-text table tbody tr td {
+  color: #E95A0C;
+  text-align: center;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 17px;
+  padding: 8px;
+  border-bottom: 2px dotted #2CC8FF;
+  border-right: 2px dotted #2CC8FF;
+}
+@media (max-width: 767px) {
+  .investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-text.invest-table-texts .cmp-text table tbody tr td {
+    font-size: 9px;
+    line-height: 9px;
+    padding: 9px;
+  }
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-text.invest-table-texts .cmp-text table tbody tr td:last-child {
+  border-right: none;
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-text.invest-table-texts .cmp-text table tbody tr:last-child td {
+  border: none;
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-text.invest-table-texts .cmp-text table tbody tr:last-child td:first-child {
+  border-right: 2px dotted #2CC8FF;
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-btn {
+  text-align: center;
+}
+.investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-btn .cmp-button {
+  border-radius: 85.442px;
+  background-color: #003F7A;
+  padding: 4px 22px 4px 22px;
+  border: none;
+  color: #ffffff;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 26.061px;
+  font-weight: 700;
+  line-height: 35.864px;
+  text-transform: capitalize;
+}
+@media (max-width: 767px) {
+  .investment-strategies-contnr > .cmp-container .invest-strateg-tabs .cmp-tabs .invest-strateg-tab-contnr .cmp-container .invest-strateg-btn .cmp-button {
+    font-size: 19px;
+    line-height: 28px;
+    padding: 3px 13px 3px 14px;
+  }
+}

@@ -146,6 +146,8 @@ export function lmsLeadCreation() {
 
         let currentDate = new Date();
 
+        let branchCode = document.getElementById('branchCode').value;
+
         // Validate required fields
         if (!firstName || !lastName || !mobileNumber || !email || !obj) {
             return reject(new Error('All fields must be filled.'));
@@ -194,7 +196,7 @@ export function lmsLeadCreation() {
             "OtherReason": "",
             "MeetingEndDateTime": currentDate,
             "MeetingDuration": 0,
-            "BranchCode": obj.branchcode,
+            "BranchCode": branchCode ? branchCode : obj.branchcode,
             "Location": ""
         };
 

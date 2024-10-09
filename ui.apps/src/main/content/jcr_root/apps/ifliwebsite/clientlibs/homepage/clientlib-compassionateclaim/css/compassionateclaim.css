@@ -8,6 +8,7 @@
   -webkit-box-pack: justify;
       -ms-flex-pack: justify;
           justify-content: space-between;
+  gap: 24px;
   position: relative;
 }
 @media (max-width: 767px) {
@@ -189,15 +190,17 @@
     height: 100%;
   }
 }
+.compassionate-claim-main-container .cmp-teaser .cmp-teaser__picture-wrap {
+  width: unset;
+}
 @media (max-width: 1024px) {
-  .compassionate-claim-main-container .cmp-teaser .cmp-teaser__picture img {
+  .compassionate-claim-main-container .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__picture img {
     height: 100%;
     width: 100%;
   }
 }
 @media (max-width: 767px) {
-  .compassionate-claim-main-container .cmp-teaser .cmp-teaser__picture img {
-    height: unset;
-    width: unset;
+  .compassionate-claim-main-container .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__picture img {
+    width: 100%;
   }
 }

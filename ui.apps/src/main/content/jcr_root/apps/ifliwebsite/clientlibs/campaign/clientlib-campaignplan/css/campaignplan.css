@@ -1,0 +1,610 @@
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/campaign/campaign-plan/css/plan-invest.scss ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+*::after,
+*::before {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+html,
+body,
+div,
+span,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+abbr,
+address,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+samp,
+small,
+strong,
+sub,
+sup,
+var,
+b,
+i,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  background: transparent;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+body {
+  font-family: "Gotham Pro", sans-serif;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+input {
+  outline: 0;
+  border: 0;
+}
+
+body,
+html,
+button,
+input {
+  line-height: normal;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+html {
+  font-size: 1rem;
+}
+
+.plan-investment {
+  margin-top: 32px;
+}
+.plan-investment .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 30px;
+}
+@media (max-width: 767px) {
+  .plan-investment .cmp-container {
+    margin-right: -16px;
+  }
+}
+.plan-investment .cmp-container .slick-track {
+  display: -webkit-box !important;
+  display: -ms-flexbox !important;
+  display: flex !important;
+  -webkit-box-orient: horizontal !important;
+  -webkit-box-direction: normal !important;
+      -ms-flex-direction: row !important;
+          flex-direction: row !important;
+  -ms-flex-wrap: nowrap !important;
+      flex-wrap: nowrap !important;
+  -webkit-box-align: stretch !important;
+      -ms-flex-align: stretch !important;
+          align-items: stretch !important;
+  padding-bottom: 2px;
+  margin: unset;
+}
+.plan-investment .cmp-container .slick-track .slick-slide {
+  height: auto !important;
+}
+.plan-investment .cmp-container .teaser {
+  border-radius: 16px;
+  background: #FFEFE4;
+  width: 31.6%;
+  padding: 32px 18px;
+  height: 100%;
+}
+@media (max-width: 767px) {
+  .plan-investment .cmp-container .teaser {
+    width: 100%;
+    margin-right: 16px;
+  }
+}
+.plan-investment .cmp-container .teaser .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: row-reverse;
+          flex-direction: row-reverse;
+  gap: 10px;
+  color: #221F20;
+}
+.plan-investment .cmp-container .teaser .cmp-teaser .cmp-teaser__image img {
+  width: 40px;
+  height: 40px;
+}
+.plan-investment .cmp-container .teaser .cmp-teaser .cmp-teaser__title {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 24px;
+  margin-bottom: 20px;
+}
+.plan-investment .cmp-container .teaser .cmp-teaser .cmp-teaser__description p {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 13.92px;
+}
+.plan-investment .slick-dots {
+  bottom: -32px;
+}
+.plan-investment .slick-dots li.slick-active button:before {
+  background: #F26522;
+  height: 10px;
+  width: 10px;
+  content: "";
+}
+.plan-investment .slick-dots li {
+  width: 10px;
+  height: 10px;
+}
+.plan-investment .slick-dots li button {
+  height: 0px;
+  width: 0px;
+}
+.plan-investment .slick-dots li button:before {
+  background: #D0D0D0;
+  border-radius: 50%;
+  content: "";
+  width: 8px;
+  height: 8px;
+}
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/campaign/campaign-plan/css/plan-option.scss ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+*::after,
+*::before {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+html,
+body,
+div,
+span,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+abbr,
+address,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+samp,
+small,
+strong,
+sub,
+sup,
+var,
+b,
+i,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  background: transparent;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+body {
+  font-family: "Gotham Pro", sans-serif;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+input {
+  outline: 0;
+  border: 0;
+}
+
+body,
+html,
+button,
+input {
+  line-height: normal;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+html {
+  font-size: 1rem;
+}
+
+.plan-maincontainer .plan-tab .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+@media (max-width: 767px) {
+  .plan-maincontainer .plan-tab .cmp-container {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 12px;
+  }
+}
+.plan-maincontainer .plan-tab .cmp-container .tab ul {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 48px;
+  border: 1px solid #DEDCDD;
+  background: #FFF;
+  padding: 4px;
+}
+.plan-maincontainer .plan-tab .cmp-container .tab ul li {
+  color: #221F20;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 16.24px;
+  cursor: pointer;
+  padding: 8px 16px;
+  /* 16.24px */
+}
+.plan-maincontainer .plan-tab .cmp-container .tab ul li.active {
+  border-radius: 100px;
+  background: var(--Brand-orange-True-Orange, #F26E10);
+  color: #fff;
+  padding: 8px 26px;
+}
+.plan-maincontainer .plan-option {
+  margin-top: 77px;
+}
+@media (max-width: 767px) {
+  .plan-maincontainer .plan-option {
+    margin-top: 32px;
+  }
+}
+.plan-maincontainer .plan-option .cmp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 32px;
+}
+@media (max-width: 767px) {
+  .plan-maincontainer .plan-option .cmp-container {
+    margin-right: -16px;
+  }
+}
+.plan-maincontainer .plan-option .cmp-container .slick-track {
+  padding-top: 48px;
+}
+.plan-maincontainer .plan-option .cmp-container .slick-track {
+  display: -webkit-box !important;
+  display: -ms-flexbox !important;
+  display: flex !important;
+  -webkit-box-orient: horizontal !important;
+  -webkit-box-direction: normal !important;
+      -ms-flex-direction: row !important;
+          flex-direction: row !important;
+  -ms-flex-wrap: nowrap !important;
+      flex-wrap: nowrap !important;
+  -webkit-box-align: stretch !important;
+      -ms-flex-align: stretch !important;
+          align-items: stretch !important;
+  padding-bottom: 2px;
+  margin: unset;
+}
+.plan-maincontainer .plan-option .cmp-container .slick-track .slick-slide {
+  height: auto !important;
+}
+.plan-maincontainer .plan-option .cmp-container .teaser {
+  border-radius: 16px;
+  border: 1px solid #B3B0B1;
+  background: #FFF;
+  width: 32%;
+}
+@media (max-width: 767px) {
+  .plan-maincontainer .plan-option .cmp-container .teaser {
+    width: 100%;
+    margin-right: 18px;
+  }
+}
+.plan-maincontainer .plan-option .cmp-container .teaser .cmp-teaser {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: column-reverse;
+          flex-direction: column-reverse;
+}
+.plan-maincontainer .plan-option .cmp-container .teaser .cmp-teaser .cmp-teaser__picture-wrap {
+  padding: 24px 24px 12px;
+}
+.plan-maincontainer .plan-option .cmp-container .teaser .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__picture img {
+  width: 100%;
+}
+.plan-maincontainer .plan-option .cmp-container .teaser .cmp-teaser .cmp-teaser__description {
+  color: #221F20;
+  padding: 0px 24px 24px;
+}
+.plan-maincontainer .plan-option .cmp-container .teaser .cmp-teaser .cmp-teaser__description p {
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16.04px;
+  margin-bottom: 24px;
+}
+.plan-maincontainer .plan-option .cmp-container .teaser .cmp-teaser .cmp-teaser__description ul {
+  gap: 16px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+@media (max-width: 767px) {
+  .plan-maincontainer .plan-option .cmp-container .teaser .cmp-teaser .cmp-teaser__description ul {
+    gap: 14px;
+  }
+}
+.plan-maincontainer .plan-option .cmp-container .teaser .cmp-teaser .cmp-teaser__description ul li {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 22.4px;
+  gap: 8px;
+}
+@media (max-width: 767px) {
+  .plan-maincontainer .plan-option .cmp-container .teaser .cmp-teaser .cmp-teaser__description ul li {
+    font-size: 0.75rem;
+    line-height: 13.92px;
+  }
+}
+.plan-maincontainer .plan-option .cmp-container .teaser .cmp-teaser .cmp-teaser__description ul li img {
+  width: 20px;
+  height: 20px;
+}
+.plan-maincontainer .plan-option .cmp-container .popular-plan {
+  border: none;
+  border-radius: 16px;
+  background: #FFEFE4;
+  padding: 0;
+  margin-top: -45px;
+}
+@media (max-width: 767px) {
+  .plan-maincontainer .plan-option .cmp-container .popular-plan {
+    width: 100%;
+  }
+}
+.plan-maincontainer .plan-option .cmp-container .popular-plan .cmp-teaser .cmp-teaser__picture-wrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: column-reverse;
+          flex-direction: column-reverse;
+  padding: 0;
+}
+.plan-maincontainer .plan-option .cmp-container .popular-plan .cmp-teaser .cmp-teaser__picture-wrap .cmp-teaser__image {
+  padding: 0 24px 12px;
+}
+.plan-maincontainer .plan-option .cmp-container .popular-plan .cmp-teaser .cmp-teaser__picture-wrap .picture-rte {
+  text-align: center;
+  background-color: #FFB17E;
+  border-radius: 8px 8px 0 0;
+  margin-bottom: 14px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+.plan-maincontainer .plan-option .cmp-container .popular-plan .cmp-teaser .cmp-teaser__picture-wrap .picture-rte p {
+  padding: 14px 0;
+  border-radius: 16px 16px 0 0;
+  color: #AA3800;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+@media (max-width: 767px) {
+  .plan-maincontainer .plan-option .cmp-container .popular-plan .cmp-teaser .cmp-teaser__picture-wrap .picture-rte p {
+    padding: 10px 0;
+  }
+}
+.plan-maincontainer .plan-option .cmp-container .popular-plan .cmp-teaser .cmp-teaser__description {
+  padding: 0 24px 24px 24px;
+}
+.plan-maincontainer .plan-option .slick-dots {
+  bottom: -32px;
+}
+.plan-maincontainer .plan-option .slick-dots li.slick-active button:before {
+  background: #F26522;
+  height: 10px;
+  width: 10px;
+  content: "";
+}
+.plan-maincontainer .plan-option .slick-dots li {
+  width: 10px;
+  height: 10px;
+}
+.plan-maincontainer .plan-option .slick-dots li button {
+  height: 0px;
+  width: 0px;
+}
+.plan-maincontainer .plan-option .slick-dots li button:before {
+  background: #D0D0D0;
+  border-radius: 50%;
+  content: "";
+  width: 8px;
+  height: 8px;
+}
+.plan-maincontainer .c-tab {
+  display: none;
+}
+.plan-maincontainer .c-tab.active {
+  display: block;
+}

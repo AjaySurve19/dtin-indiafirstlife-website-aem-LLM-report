@@ -4,6 +4,31 @@ import { ifscCodeDetails, ifscCodeToken, lmsLeadCreation, qrBranchFn } from "./a
 document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
     submitbtnfunctionality();
+
+    const chooseGoalObjMapping = {
+        "Plan your Child’s Future": ["Little Champ Plan", "Long Guaranteed Income Plan", "Wealth Maximiser"],
+        "Plan to Save Tax": ["Money Balance", "Cashback Plan", "Mahajeevan Plus Plan", "Fortune Plus Plan", "Smart Pay Plan", "Guaranteed Benefit Plan", "Smart Save Plan"],
+        "Plan your Retirement": ["Guaranteed Pension Plan", "Guaranteed Annuity Plan", "Long Guaranteed Income Plan", "Guaranteed Retirement Plan"],
+        "Plan for Savings": ["Guaranteed Benefit Plan", "Long Guaranteed Income Plan", "Fortune Plus Plan", "Smart Pay Plan", "Money Balance Plan", "Saral Bachat Bima Plan"],
+        "Plan for Protection": ["Guaranteed Protection Plan", "E term Plus", "Life Plan", "Anytime Plan", "Saral Jeevan Bima Plan"],
+    }
+
+    let chooseGoal = document.querySelectorAll('.qrcode-form .chooseGoal .dropdown-content li')
+    let productDropdownEle = document.querySelector('.qrcode-form .productDropdown .dropdown-content');
+    productDropdownEle.innerHTML = ""
+    chooseGoal.forEach(function (chooseGoalItem) {
+        chooseGoalItem.addEventListener('click', function (e) {
+            Object.keys(chooseGoalObjMapping).forEach(function (item) {
+                if (item == e.currentTarget.getAttribute('data-value')) {
+                    productDropdownEle.innerHTML = ""
+                    chooseGoalObjMapping[item].forEach(function (item) {
+                        productDropdownEle.innerHTML += renderProduct(item)
+                    })
+                }
+            })
+        })
+    })
+
     // Attach the error checking function to click events
     Array.from($('.dropdown_container.qrcodeform-dropdown li')).forEach(function (eleLi) {
         $(eleLi).on('click', function (event) {
@@ -20,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
         })
     })
 
-    $('#ifscCode').on('input', function(e) {
+    $('#ifscCode').on('input', function (e) {
         if (e.target.value == "") {
             $('.staffDropdown .selectedText').html('Select');
             $('.staffDropdown .selectedText').removeAttr('data-obj');
@@ -172,6 +197,11 @@ function crossIconFunctionalityEvents() {
             $(event.target).closest('.input-div').find('.right-icon-place').hide();
         }
     });
+}
+
+function renderProduct(data) {
+    let html = `<li data-value="${data}"><a data-value="${data}">${data}</a></li>`
+    return html;
 }
 
 

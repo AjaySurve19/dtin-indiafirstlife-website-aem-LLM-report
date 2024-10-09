@@ -417,6 +417,7 @@
   border-radius: 18px;
   margin-bottom: 24px;
   width: 100%;
+  height: 296px;
 }
 @media (max-width: 1024px) {
   .result_page-blogs_section .blogs_section-blogs_wrapper .blogs_section-blog_wrapper img {
@@ -569,6 +570,7 @@
   border-radius: 18px;
   margin-bottom: 24px;
   width: 100%;
+  height: 296px;
 }
 @media (max-width: 1024px) {
   .result_page-podcasts_section .podcasts_section-podcasts_wrapper .podcasts_section-podcast_wrapper img {

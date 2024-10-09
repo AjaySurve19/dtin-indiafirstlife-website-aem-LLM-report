@@ -1,0 +1,121 @@
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/campaign/campaign-plan-table/css/campaign-plan-table.scss ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.campaign-plan-comp {
+  margin-top: 24px;
+  margin-bottom: 32px;
+}
+@media (max-width: 767px) {
+  .campaign-plan-comp.box-container {
+    padding: 0 0 0 16px;
+  }
+}
+.campaign-plan-comp .cmp-container .text-introduction {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: -0.3px;
+  line-height: 25.6px;
+  color: #4d4b4c;
+  margin-bottom: 8px;
+}
+.campaign-plan-comp .cmp-container .text-heading-one {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 34.56px;
+  color: #221f20;
+  margin-bottom: 24px;
+}
+@media (max-width: 767px) {
+  .campaign-plan-comp .cmp-container .text-heading-one {
+    margin-bottom: 32px;
+  }
+}
+.campaign-plan-comp .cmp-container .text-heading-two {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+  line-height: 25.92px;
+  color: #221f20;
+  margin-bottom: 6px;
+}
+@media (max-width: 767px) {
+  .campaign-plan-comp .cmp-container .text-heading-two {
+    margin-bottom: 8px;
+  }
+}
+.campaign-plan-comp .cmp-container .text-description {
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 24px;
+  color: #262626;
+  margin-bottom: 40px;
+}
+@media (max-width: 767px) {
+  .campaign-plan-comp .cmp-container .text-description {
+    margin-bottom: 32px;
+  }
+}
+.campaign-plan-comp .cmp-container .text-plan-table-campaign table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+@media (max-width: 767px) {
+  .campaign-plan-comp .cmp-container .text-plan-table-campaign table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+.campaign-plan-comp .cmp-container .text-plan-table-campaign table tbody tr:first-child {
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
+}
+.campaign-plan-comp .cmp-container .text-plan-table-campaign table tbody tr:first-child th {
+  color: var(--Grays-White, #fff);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 24px;
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
+  padding: 24px 16px;
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .campaign-plan-comp .cmp-container .text-plan-table-campaign table tbody tr:first-child th {
+    font-size: 1rem;
+  }
+}
+.campaign-plan-comp .cmp-container .text-plan-table-campaign table tbody tr th:first-child {
+  border-top-left-radius: 23px;
+}
+.campaign-plan-comp .cmp-container .text-plan-table-campaign table tbody tr th:last-child {
+  border-top-right-radius: 23px;
+}
+.campaign-plan-comp .cmp-container .text-plan-table-campaign table tbody tr td {
+  padding: 24px 16px;
+  color: var(--Grays-Black, #221f20);
+  text-align: center;
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 24px;
+  vertical-align: middle;
+  border-bottom: 2px solid #19417a;
+  white-space: nowrap;
+}
+.campaign-plan-comp .cmp-container .text-plan-table-campaign table tbody tr td:first-child {
+  border-left: 2px solid #19417a;
+  border-bottom-left-radius: 23px;
+}
+.campaign-plan-comp .cmp-container .text-plan-table-campaign table tbody tr td:last-child {
+  border-right: 2px solid #19417a;
+  border-bottom-right-radius: 23px;
+}
+@media (max-width: 767px) {
+  .campaign-plan-comp .cmp-container .text-plan-table-campaign table tbody tr td {
+    font-size: 0.875rem;
+  }
+}

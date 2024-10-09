@@ -1,0 +1,94 @@
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/src/index.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js!./node_modules/glob-import-loader/index.js??ruleSet[1].rules[1].use[4]!./src/main/webpack/clientlibs/gift-campaign/giftplan-thankyou/css/giftplan-thankyou.scss ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.thankyoumesg .cmp-text {
+  margin-bottom: 61px;
+  margin-top: 108px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  position: relative;
+}
+@media (max-width: 767px) {
+  .thankyoumesg .cmp-text {
+    margin-top: 37px;
+    margin-bottom: 33px;
+  }
+}
+.thankyoumesg .cmp-text .text-wrap-container {
+  font-size: 2rem;
+  line-height: 32px;
+  font-family: "Gotham Pro", sans-serif;
+  font-weight: 700;
+  color: #003F7A;
+  text-align: center;
+  margin-bottom: 16px;
+}
+@media (max-width: 767px) {
+  .thankyoumesg .cmp-text .text-wrap-container {
+    font-size: 18px;
+    line-height: 18px;
+  }
+}
+.thankyoumesg .cmp-text .text-wrap-container .edit-name {
+  font-size: 2rem;
+  line-height: 32px;
+  font-family: "Gotham Pro", sans-serif;
+  font-weight: 700;
+  color: #003F7A;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .thankyoumesg .cmp-text .text-wrap-container .edit-name {
+    font-size: 18px;
+    line-height: 18px;
+  }
+}
+.thankyoumesg .cmp-text p {
+  font-size: 2rem;
+  line-height: 32px;
+  font-family: "Gotham Pro", sans-serif;
+  font-weight: 700;
+  color: #003F7A;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .thankyoumesg .cmp-text p {
+    font-size: 18px;
+    line-height: 18px;
+  }
+}
+
+.contactdetails .cmp-text {
+  border: 1px solid #003F7A;
+  border-radius: 31px;
+  margin-bottom: 113px;
+}
+@media (max-width: 767px) {
+  .contactdetails .cmp-text {
+    border-radius: 17px;
+    border: 1.7px solid #003F7A;
+  }
+}
+.contactdetails .cmp-text p {
+  font-size: 1.5rem;
+  line-height: 22px 0.97;
+  font-family: "Gotham Pro", sans-serif;
+  font-weight: 400;
+  color: #003F7A;
+  text-align: center;
+  padding: 21px 103px 21px 101px;
+}
+@media (max-width: 767px) {
+  .contactdetails .cmp-text p {
+    font-size: 13px;
+    padding: 17px 9px 12px 8px;
+  }
+}

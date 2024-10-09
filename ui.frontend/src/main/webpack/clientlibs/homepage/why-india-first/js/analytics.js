@@ -8,8 +8,11 @@ try {
     if (viewAllCta) {
         viewAllCta.addEventListener('click', function (event) {
             var ctaText = event.target.textContent.trim();
-            if(!ctaText){
+            if(!ctaText == "" || event.target.previousElementSibling){
                 ctaText = event.target.previousElementSibling.textContent.trim();
+            }
+            else { 
+                ctaText = event.target.closest("a").textContent.trim();
             }
             var ctaTitle = event.target.closest(".teaser").querySelector(".cmp-teaser__pretitle").textContent.trim();
             ctaInteraction(ctaText, ctaTitle, 'why indiafirst life', ' ', ' ');

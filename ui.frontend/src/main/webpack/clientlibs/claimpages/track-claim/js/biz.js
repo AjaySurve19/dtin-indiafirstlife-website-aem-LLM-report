@@ -149,7 +149,6 @@ function tracktype(type) {
     })
 }
 
-
 $(document).ready(function () {
     if (document.querySelector('.claim-banner-form__main-container .life-assured p') != null) {
         let currenttype = document.querySelector('.claim-banner-form__main-container .life-assured p').getAttribute("data-claimtype");

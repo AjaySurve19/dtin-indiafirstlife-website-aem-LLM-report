@@ -402,6 +402,11 @@ button {
     list-style: disc;
     margin-left: 10px;
 }
+.square_points ul,
+.square_points ul li {
+    list-style: square;
+    margin-left: 10px;
+}
 
 .numeric_points ol,
 .numeric_points ol li {
@@ -409,6 +414,31 @@ button {
     margin-left: 10px;
 
 }
+.lower-roman ol,
+.lower-roman ol li {
+    list-style: lower-roman;
+    margin-left: 10px;
+
+}
+.upper-roman ol,
+.upper-roman ol li {
+    list-style: upper-roman;
+    margin-left: 10px;
+
+}
+.lower-alpha ol,
+.lower-alpha ol li {
+    list-style: lower-alpha;
+    margin-left: 10px;
+
+}
+.upper-alpha ol,
+.upper-alpha ol li {
+    list-style: upper-alpha;
+    margin-left: 10px;
+
+}
+
 
 sup {
     vertical-align: super !important;

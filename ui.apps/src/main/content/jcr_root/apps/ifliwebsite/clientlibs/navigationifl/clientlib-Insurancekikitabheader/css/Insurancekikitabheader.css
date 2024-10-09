@@ -20,7 +20,8 @@
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  padding-top: 40px;
+  padding-top: 20px;
+  padding-bottom: 20px;
   -webkit-box-orient: vertical;
   -webkit-box-direction: normal;
       -ms-flex-direction: column;
@@ -62,13 +63,13 @@
   -ms-flex-item-align: stretch;
       align-self: stretch;
 }
-.Insurance-ki-kitab-header-main-container > .cmp-container .Insurance-ki-kitab-header .Inkitab-header-container .header-logo .header-logo-href img {
+.Insurance-ki-kitab-header-main-container > .cmp-container .Insurance-ki-kitab-header .Inkitab-header-container .header-logo .header-logo-href .index-logo-img {
   width: 100%;
   max-width: 366px;
   height: 47px;
 }
 @media (max-width: 767px) {
-  .Insurance-ki-kitab-header-main-container > .cmp-container .Insurance-ki-kitab-header .Inkitab-header-container .header-logo .header-logo-href img {
+  .Insurance-ki-kitab-header-main-container > .cmp-container .Insurance-ki-kitab-header .Inkitab-header-container .header-logo .header-logo-href .index-logo-img {
     width: 100%;
     max-width: 264px;
     height: 32px;
@@ -76,47 +77,159 @@
         flex-shrink: 0;
   }
 }
+.Insurance-ki-kitab-header-main-container > .cmp-container .Insurance-ki-kitab-header .Inkitab-header-container .header-logo .header-logo-href .logo-img {
+  display: none;
+}
+.Insurance-ki-kitab-header-main-container > .cmp-container .Insurance-ki-kitab-header .Inkitab-header-container .header-logo .header-logo-href .logo-img-mobile {
+  display: none;
+}
 .Insurance-ki-kitab-header-main-container > .cmp-container .Insurance-ki-kitab-header .Inkitab-header-container .menu-wrap-header {
+  display: none;
+}
+
+.insurance-kitab-header-blue-bg.box-container {
+  max-width: inherit;
+  padding: 16px 0;
+}
+@media (max-width: 1400px) {
+  .insurance-kitab-header-blue-bg.box-container {
+    padding: 16px;
+  }
+}
+@media (max-width: 767px) {
+  .insurance-kitab-header-blue-bg.box-container {
+    padding: 16px;
+  }
+}
+
+.insurance-kitab-header-blue-bg {
+  width: 100%;
+  background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
+  position: relative;
+}
+@media (max-width: 767px) {
+  .insurance-kitab-header-blue-bg {
+    background-color: #ffffff;
+  }
+}
+.insurance-kitab-header-blue-bg > .cmp-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.insurance-kitab-header-blue-bg > .cmp-container .Inkitab-header-container {
+  width: 100%;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  width: 48px;
-  height: 48px;
-  padding: 12px;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
+  height: auto;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
-  border-radius: 100px;
-  border: 1px solid var(--Grays-Gray-100, #DEDCDD);
-  background: var(--Grays-White, #FFF);
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.insurance-kitab-header-blue-bg > .cmp-container .header-logo .header-logo-href {
+  position: absolute;
+  top: 16px;
+  left: 0;
 }
 @media (max-width: 767px) {
-  .Insurance-ki-kitab-header-main-container > .cmp-container .Insurance-ki-kitab-header .Inkitab-header-container .menu-wrap-header {
-    width: 40px;
-    height: 40px;
-    padding: 8px;
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-        -ms-flex-direction: column;
-            flex-direction: column;
-    -webkit-box-align: end;
-        -ms-flex-align: end;
-            align-items: flex-end;
-    gap: 8px;
-    -ms-flex-negative: 0;
-        flex-shrink: 0;
-    border-radius: 24px;
-    border: 0.4px solid var(--Grays-Gray-100, #DEDCDD);
-    -webkit-box-shadow: 4px 4px 24px 4px rgba(119, 119, 119, 0.15);
-            box-shadow: 4px 4px 24px 4px rgba(119, 119, 119, 0.15);
+  .insurance-kitab-header-blue-bg > .cmp-container .header-logo .header-logo-href {
+    position: unset;
   }
 }
-.Insurance-ki-kitab-header-main-container > .cmp-container .Insurance-ki-kitab-header .Inkitab-header-container .menu-wrap-header img {
-  width: 24px;
-  height: 24px;
-  -ms-flex-negative: 0;
-      flex-shrink: 0;
+.insurance-kitab-header-blue-bg > .cmp-container .header-logo .header-logo-href .index-logo-img {
+  display: none;
+}
+@media (max-width: 767px) {
+  .insurance-kitab-header-blue-bg > .cmp-container .header-logo .header-logo-href .logo-img {
+    display: none;
+  }
+}
+.insurance-kitab-header-blue-bg > .cmp-container .header-logo .header-logo-href .logo-img-mobile {
+  display: none;
+}
+@media (max-width: 767px) {
+  .insurance-kitab-header-blue-bg > .cmp-container .header-logo .header-logo-href .logo-img-mobile {
+    display: block;
+  }
+}
+@media (max-width: 767px) {
+  .insurance-kitab-header-blue-bg > .cmp-container .menu-wrap-header {
+    display: none;
+  }
+}
+
+.insurance-kitab-header-orange-bg.box-container {
+  max-width: inherit;
+  padding: 16px 0;
+}
+@media (max-width: 1400px) {
+  .insurance-kitab-header-orange-bg.box-container {
+    padding: 16px;
+  }
+}
+
+.insurance-kitab-header-orange-bg {
+  width: 100%;
+  background: var(--Brand-orange-Orange-500, #DE6000);
+  position: relative;
+}
+@media (max-width: 767px) {
+  .insurance-kitab-header-orange-bg {
+    background-color: #ffffff;
+  }
+}
+.insurance-kitab-header-orange-bg > .cmp-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.insurance-kitab-header-orange-bg > .cmp-container .Inkitab-header-container {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: auto;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.insurance-kitab-header-orange-bg > .cmp-container .header-logo .header-logo-href {
+  position: absolute;
+  top: 16px;
+  left: 0;
+}
+@media (max-width: 767px) {
+  .insurance-kitab-header-orange-bg > .cmp-container .header-logo .header-logo-href {
+    position: unset;
+  }
+}
+.insurance-kitab-header-orange-bg > .cmp-container .header-logo .header-logo-href .index-logo-img {
+  display: none;
+}
+@media (max-width: 767px) {
+  .insurance-kitab-header-orange-bg > .cmp-container .header-logo .header-logo-href .logo-img {
+    display: none;
+  }
+}
+.insurance-kitab-header-orange-bg > .cmp-container .header-logo .header-logo-href .logo-img-mobile {
+  display: none;
+}
+@media (max-width: 767px) {
+  .insurance-kitab-header-orange-bg > .cmp-container .header-logo .header-logo-href .logo-img-mobile {
+    display: block;
+  }
+}
+@media (max-width: 767px) {
+  .insurance-kitab-header-orange-bg > .cmp-container .menu-wrap-header {
+    display: none;
+  }
 }

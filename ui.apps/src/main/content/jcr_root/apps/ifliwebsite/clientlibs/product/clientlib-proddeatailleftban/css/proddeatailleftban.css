@@ -95,7 +95,7 @@
     font-size: 12px;
   }
 }
-.banner .cmp-container .prod-detl-banleft > .cmp-container .prod-detail-leftupper .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description h1 {
+.banner .cmp-container .prod-detl-banleft > .cmp-container .prod-detail-leftupper .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description h1, .banner .cmp-container .prod-detl-banleft > .cmp-container .prod-detail-leftupper .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description .ifl-title {
   color: var(--grays-black, #221F20);
   font-family: "Gotham Pro", sans-serif;
   font-size: 28px;
@@ -104,7 +104,7 @@
   line-height: 30px;
 }
 @media (max-width: 767px) {
-  .banner .cmp-container .prod-detl-banleft > .cmp-container .prod-detail-leftupper .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description h1 {
+  .banner .cmp-container .prod-detl-banleft > .cmp-container .prod-detail-leftupper .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description h1, .banner .cmp-container .prod-detl-banleft > .cmp-container .prod-detail-leftupper .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description .ifl-title {
     line-height: 24px;
     font-size: 24px;
     font-weight: 500;
@@ -178,6 +178,40 @@
   left: 0;
   position: absolute;
   width: 20px;
+}
+.banner .cmp-container .prod-detl-banleft > .cmp-container .prod-detail-leftupper .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description .single-btn-prodbn {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 252px;
+  height: 48px;
+  padding: 0px 24px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 100px;
+  background: var(--brand-dark-blue-true-dark-blue, #19417A);
+  font-family: "Gotham Pro", sans-serif;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 18px;
+  margin-top: 18px;
+}
+@media (max-width: 767px) {
+  .banner .cmp-container .prod-detl-banleft > .cmp-container .prod-detail-leftupper .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description .single-btn-prodbn {
+    font-size: 0.875rem;
+    line-height: 16px;
+    width: 168px;
+    height: 40px;
+    width: 100%;
+  }
+}
+.banner .cmp-container .prod-detl-banleft > .cmp-container .prod-detail-leftupper .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__description .single-btn-prodbn .single-btn {
+  color: var(--grays-white, #fff);
 }
 .banner .cmp-container .prod-detl-banleft > .cmp-container .prod-detail-leftupper .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container {
   display: -webkit-box;
