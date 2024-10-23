@@ -23,6 +23,9 @@ import org.osgi.service.component.annotations.Reference;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import javax.crypto.Cipher;
+import javax.crypto.spec.IvParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
 import javax.jcr.Node;
 import javax.jcr.NodeIterator;
 import javax.jcr.RepositoryException;
@@ -35,6 +38,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -71,8 +75,15 @@ public class NavUpdateImpl implements NavUpdateService {
 			session = resourceResolver.adaptTo(Session.class);
 			logger.info("navdetails Method call");
 			String navdetails = navdetails();
-			JsonObject navobj = JsonParser.parseString(navdetails).getAsJsonObject();
-			JsonArray navjson = navobj.getAsJsonArray("getFundNavDetails");
+			JsonObject navdecrypt=JsonParser.parseString(navdetails).getAsJsonObject();
+			JsonObject navobj = JsonParser.parseString(decrypt(navdecrypt.get("data").getAsString())).getAsJsonObject();
+			JsonArray navjson = new JsonArray();
+			if(navobj.getAsJsonArray("getFundNavDetails")!=null){
+				navjson=navobj.getAsJsonArray("getFundNavDetails");
+			}else if(navobj.getAsJsonArray("data")!=null){
+				navjson=navobj.getAsJsonArray("data");
+			}
+
 			if(navjson.size() > 0){
 				for (JsonElement element: navjson) {
 					contentFragmentUpdate(session, element, "nav");
@@ -93,6 +104,8 @@ public class NavUpdateImpl implements NavUpdateService {
 			return true;
 		} catch (LoginException e) {
 			logger.error("LoginException",e.getMessage());
+		} catch (Exception e) {
+			throw new RuntimeException(e);
 		} finally {
 			if (resourceResolver != null) {
 				resourceResolver.close();
@@ -336,7 +349,6 @@ public class NavUpdateImpl implements NavUpdateService {
 			HttpPost navpost = new HttpPost(navConfigurationService.getNavDetailsApiUrl());
 			navpost.addHeader("Content-Type", "application/json");
 			navpost.addHeader("Authorization", "Bearer " + accessapi.get("access_token").getAsString());
-			navpost.addHeader("EncryptedIsFalse", "true");
 			JsonObject jsonObject = new JsonObject();
 			LocalDate currentDate = LocalDate.now();
 			LocalDate previousDate = currentDate.minusDays(1);
@@ -347,8 +359,7 @@ public class NavUpdateImpl implements NavUpdateService {
 			String formattedDate = previousDate.format(formatter);
 			jsonObject.addProperty("effectiveDate", formattedDate);
 			logger.info("Effective Date Request :"+jsonObject.toString());
-			logger.debug("Effective Date Request :"+jsonObject.toString());
-			String jsonString = jsonObject.toString();
+			String jsonString = "{\"data\":\""+encrypt(jsonObject.toString())+"\"}";
 			navpost.setEntity(new StringEntity(jsonString));
 			HttpResponse navresp = client.execute(navpost);
 			int navstatusCode = navresp.getStatusLine().getStatusCode();
@@ -378,6 +389,8 @@ public class NavUpdateImpl implements NavUpdateService {
 			logger.error("ClientProtocolException", e.getMessage());
 		} catch (IOException e) {
 			logger.error("IOException", e.getMessage());
+		} catch (Exception e) {
+			throw new RuntimeException(e);
 		}
 		return  "";
 	}
@@ -461,5 +474,29 @@ public class NavUpdateImpl implements NavUpdateService {
 		// Use the format() method to format the number
 		String roundedNumber = df.format(number);
 		return roundedNumber;
+	}
+	private static final String KEY = "tokentokentokentokentokentokenwe"; // 32 bytes for AES-256
+	private static final String IV = "encryptionIntVec"; // 16 bytes for AES
+
+	public static String encrypt(String str) throws Exception {
+		SecretKeySpec secretKey = new SecretKeySpec(KEY.getBytes(StandardCharsets.UTF_8), "AES");
+		IvParameterSpec ivParams = new IvParameterSpec(IV.getBytes(StandardCharsets.UTF_8),0,16);
+
+		Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+		cipher.init(Cipher.ENCRYPT_MODE, secretKey, ivParams);
+
+		byte[] encrypted = cipher.doFinal(str.getBytes(StandardCharsets.UTF_8));
+		return Base64.getEncoder().encodeToString(encrypted);
+	}
+
+	public static String decrypt(String str) throws Exception {
+		SecretKeySpec secretKey = new SecretKeySpec(KEY.getBytes(StandardCharsets.UTF_8), "AES");
+		IvParameterSpec ivParams = new IvParameterSpec(IV.getBytes(StandardCharsets.UTF_8),0,16);
+
+		Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+		cipher.init(Cipher.DECRYPT_MODE, secretKey, ivParams);
+
+		byte[] decrypted = cipher.doFinal(Base64.getDecoder().decode(str));
+		return new String(decrypted, StandardCharsets.UTF_8);
 	}
 }
