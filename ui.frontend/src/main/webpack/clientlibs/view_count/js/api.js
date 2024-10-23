@@ -12,13 +12,23 @@ function callcountapi(){
     let apiUrl = apiConfig.viewCount;
     callPostAPI(apiUrl, requestJson).then(function (resp) {
         //console.log(resp)
-        var views = resp.responseJson.result.count;
-        if (document.querySelectorAll(".podcast-info .info-list").length > 0) {
-            document.querySelectorAll(".podcast-info .info-list")[2].innerHTML = "• " + views + " Views";
-        } else if (document.querySelectorAll(".custom-blog-banner .list-wrapper .listofli").length > 0) {
-            document.querySelectorAll(".custom-blog-banner .list-wrapper .listofli")[2].innerHTML = "• " + views + " Views";
-        }else if (document.querySelector(".treasure-content-container .viewcounts .author-name")!=null) {
-            document.querySelector(".treasure-content-container .viewcounts .author-name").innerHTML =  views + " Views";
+        if (resp.responseJson.result.hasOwnProperty('count')) {
+            var views = resp.responseJson.result.count;
+            if (document.querySelectorAll(".podcast-info .info-list").length > 0) {
+                document.querySelectorAll(".podcast-info .info-list")[2].innerHTML = "• " + views + " Views";
+            } else if (document.querySelectorAll(".custom-blog-banner .list-wrapper .listofli").length > 0) {
+                document.querySelectorAll(".custom-blog-banner .list-wrapper .listofli")[2].innerHTML = "• " + views + " Views";
+            } else if (document.querySelector(".treasure-content-container .viewcounts .author-name") != null) {
+                document.querySelector(".treasure-content-container .viewcounts .author-name").innerHTML = views + " Views";
+            }
+        } else { 
+            if (document.querySelectorAll(".podcast-info .info-list").length > 0) {
+                document.querySelectorAll(".podcast-info .info-list")[2].innerHTML = "• 0 Views";
+            } else if (document.querySelectorAll(".custom-blog-banner .list-wrapper .listofli").length > 0) {
+                document.querySelectorAll(".custom-blog-banner .list-wrapper .listofli")[2].innerHTML = "• 0 Views";
+            } else if (document.querySelector(".treasure-content-container .viewcounts .author-name") != null) {
+                document.querySelector(".treasure-content-container .viewcounts .author-name").innerHTML = "0";
+            }
         }
     })
 }
