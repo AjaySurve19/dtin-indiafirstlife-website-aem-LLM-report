@@ -10,7 +10,7 @@ import { renderClaimDetails } from './render.js'
 export function trackdarapitoken() {
 
     var data = new FormData();
-    data.append("siteidentifier", "api_darapi_tokengenerate");
+    data.append("siteidentifier", "api_gettrackclaimdata_tokengenerate");
 
     var xhr = new XMLHttpRequest();
     xhr.addEventListener("readystatechange", function () {
@@ -57,7 +57,7 @@ function trackclaim(response) {
         }
     });
 
-    xhr.open("POST", apiConfig.track_claim_status);
+    xhr.open("POST", apiConfig.gettrackclaimdata);
     xhr.setRequestHeader("Authorization", "Bearer " + access_token);
     xhr.setRequestHeader("Content-Type", "application/json");
     xhr.send(data);

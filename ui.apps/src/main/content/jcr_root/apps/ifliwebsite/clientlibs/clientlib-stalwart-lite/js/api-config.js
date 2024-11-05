@@ -50,7 +50,8 @@
             "cfrCodeDetails": ocdObj['tyk_ndp_apiDomain'] + "/website_data/cfrMasterDetails",
             "qrBranchDetails": ocdObj['tyk_ndp_apiDomain'] + "/api_fetchqrbranchdetails/",
             "getQrCodeMasterDetails": ocdObj['tyk_ndp_apiDomain'] + "/website_data/getQrCodeMasterDetails",
-            "lmsLeadCreation": ocdObj['tyk_ndp_apiDomain'] + "/api_lmsleadcreation/"
+            "lmsLeadCreation": ocdObj['tyk_ndp_apiDomain'] + "/api_lmsleadcreation/",
+            "gettrackclaimdata": ocdObj['tyk_ndp_apiDomain'] + "/gettrackclaimdata/",
 
         }
         return {
