@@ -1,0 +1,10 @@
+// Configuration created by Apache Sling JCR Installer
+{
+  "apiEndpoint": "https://apig.indiafirstlife.com/gettrackclaimdata/oauth/token",
+  "siteNameIdentifier": "api_gettrackclaimdata_tokengenerate",
+  "clientSecret": "",
+  "authorization": "Basic NzllZDJmYjlkMWIyNDVkNWFjNjk2MTRkZTA5NTZmMzU6T0dFek4yWmpaV0V0WkdWaFppMDBNbVkxTFRneE1HWXRNak14WmpJeE5UQXdZbVF3",
+  "apiKey": "api_gettrackclaimdata_tokengenerate",
+  "clientID": "",
+  "granttype": "client_credentials"
+}
