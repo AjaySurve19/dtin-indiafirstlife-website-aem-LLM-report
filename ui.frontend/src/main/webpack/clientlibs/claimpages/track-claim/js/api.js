@@ -31,7 +31,7 @@ function trackclaim(response) {
 
     var response = JSON.parse(response);
     var access_token = response.access_token;
-    let data = sessionStorage.getItem("trackclaim");
+    let data = { "data": dataAes.encrypt(sessionStorage.getItem("trackclaim")) }
     // let data = JSON.stringify({
     //     "claimType": "PMJJBY",
     //     "masterPolicyNumber": "",
@@ -45,9 +45,10 @@ function trackclaim(response) {
         if (this.readyState === 4) {
             console.log(this.responseText);
             var resp = JSON.parse(this.responseText)
+            resp = JSON.parse(dataAes.decrypt(resp.data))
             if (resp.hasOwnProperty("getTrackClaimData")) {
                 if (resp.getTrackClaimData.length > 0) {
-                    sessionStorage.setItem("trackdetails", this.responseText);
+                    sessionStorage.setItem("trackdetails", JSON.stringify(resp));
                     window.location.href = replaceDomain(document.querySelector(".claim-banner-form #trackButton").getAttribute("data-journey-page"));
                 }
             } else {
@@ -60,7 +61,7 @@ function trackclaim(response) {
     xhr.open("POST", apiConfig.gettrackclaimdata);
     xhr.setRequestHeader("Authorization", "Bearer " + access_token);
     xhr.setRequestHeader("Content-Type", "application/json");
-    xhr.send(data);
+    xhr.send(JSON.stringify(data));
 }
 
 export function uploadomnidocstoken(element) {
