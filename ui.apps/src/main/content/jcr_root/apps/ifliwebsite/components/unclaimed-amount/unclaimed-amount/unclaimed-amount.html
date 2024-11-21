@@ -19,12 +19,18 @@
                                 <sly data-sly-test="${item.name=='tabs'}">
                                     <sly data-sly-list.category="${item.children}">
                                         <sly data-sly-test="${categoryList.count==1}">
-                                            <li data-category="${category.key}" class="active" data-keyplaceholder="${category.keyplaceholder}" data-keylabel="${category.keylabel}" data-dateplace="${category.datekey}" ><a>${category.type}</a></li>
+                                            <li data-category="${category.key}" class="active"
+                                                data-keyplaceholder="${category.keyplaceholder}"
+                                                data-keylabel="${category.keylabel}"
+                                                data-dateplace="${category.datekey}"><a>${category.type}</a></li>
                                         </sly>
                                         <sly data-sly-test="${categoryList.count!=1}">
-                                            <li data-category="${category.key}" data-keyplaceholder="${category.keyplaceholder}" data-keylabel="${category.keylabel}" data-dateplace="${category.datekey}"><a>${category.type}</a></li>
+                                            <li data-category="${category.key}"
+                                                data-keyplaceholder="${category.keyplaceholder}"
+                                                data-keylabel="${category.keylabel}"
+                                                data-dateplace="${category.datekey}"><a>${category.type}</a></li>
                                         </sly>
-                                        
+
                                     </sly>
                                 </sly>
                             </sly>
@@ -43,7 +49,7 @@
                     <!-- <input class="add-input date-pick" type="date" autocomplete="off" placeholder="30/12/2023"
                         value="2023-06-01" min="2001-04-01" max="2090-12-30" required=""> -->
                     <input class="add-input bg-trans" id="cal-inp" type="text" placeholder="DD/MM/YYYY"
-                        data-validation="notEmpty" data-key="${properties.dateDatakey}"
+                        data-key="${properties.dateDatakey}" data-required="${properties.borrowDataRequired}"
                         data-validation="${properties.dateValidation}">
                     <span class="error-txt"></span>
                 </div>
@@ -52,33 +58,40 @@
         </div>
         <div class="unclaimed-amount-sec">
             <div class="unclaimed-cnt" data-sly-test="${properties.policy}">
-                <label class="add-label" for="policy">${properties.policy  @ context='html'}</label>
+                <label class="add-label" for="policy">${properties.policy @ context='html'}</label>
                 <div class="add-control">
                     <input data-key="${properties.policyDatakey}" class="add-input"
                         data-validation="${properties.policyValidation}" type="text" id="policy" autocomplete="off"
-                        maxlength="${properties.policyMaxLength}" placeholder="${properties.policyplace}">
-                        <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place cross-icon">
+                        data-required="${properties.borrowDataRequired}" maxlength="${properties.policyMaxLength}"
+                        placeholder="${properties.policyplace}">
+                    <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
+                        class="right-icon-place cross-icon">
 
                     <span class="error-txt"></span>
                 </div>
             </div>
             <div class="unclaimed-cnt" data-sly-test="${properties.pan}">
-                <label class="add-label"  for="pan">${properties.pan @ context='html'}</label>
+                <label class="add-label" for="pan">${properties.pan @ context='html'}</label>
                 <div class="add-control">
-                    <input data-key="${properties.panDatakey}" data-validation="${properties.panValidation}" data-required="${properties.panDataRequired}"
-                        class="add-input" id="pan" type="text" autocomplete="off" placeholder="${properties.panplace}" maxlength="10">
-                        <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place cross-icon">
+                    <input data-key="${properties.panDatakey}" data-validation="${properties.panValidation}"
+                        data-required="${properties.panDataRequired}" class="add-input" id="pan" type="text"
+                        autocomplete="off" placeholder="${properties.panplace}" maxlength="10">
+                    <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
+                        class="right-icon-place cross-icon">
 
                     <span class="error-txt"></span>
-                </div>  
+                </div>
             </div>
         </div>
         <div class="unclaimed-amount-sec" data-sly-test="${properties.borrow}">
             <div class="unclaimed-cnt">
-                <label class="add-label" for="hraId">${properties.borrow  @ context='html'}</label>
+                <label class="add-label" for="hraId">${properties.borrow @ context='html'}</label>
                 <div class="add-control">
-                    <input class="add-input" type="text" autocomplete="off" maxlength="${properties.borrowMaxlength}" data-required="${properties.borrowDataRequired}" placeholder="${properties.borrowplace}" data-validation="onlyAlpha">
-                    <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="cross-icon-place cross-icon">
+                    <input data-key="customerName" class="add-input" type="text" autocomplete="off"
+                        maxlength="${properties.borrowMaxlength}" data-required="${properties.borrowDataRequired}"
+                        placeholder="${properties.borrowplace}" data-validation="onlyAlpha">
+                    <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
+                        class="cross-icon-place cross-icon">
 
                     <span class="error-txt"></span>
                 </div>
@@ -89,6 +102,10 @@
             <a class="unclaimed-cnt">${properties.cta}</a>
         </div>
 
+        <input data-key="minimumFuzzScore" id="minimumFuzzScore" class="add-input" type="text"
+            data-required="${properties.borrowDataRequired}" value="${properties.minimumFuzzScoreValue}"
+            data-value="${properties.minimumFuzzScoreValue}" hidden>
+        <span class="error-txt validation-error"></span>
         <span class="error-txt getpolicydetails-error"></span>
     </form>
 </div>

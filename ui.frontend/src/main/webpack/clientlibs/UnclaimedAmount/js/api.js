@@ -19,20 +19,25 @@ export function callTokenizationGetUnclaimAmountApi() {
         xhr.open("POST", apiUrl);
         // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
         // xhr.setRequestHeader("Authorization", "Basic ZmY4MmZkYzM5ZDRhNGEzNmEzMTY4M2FiNWY2MGFlZGY6WVdJeU9XRTNZak10WkdGallTMDBNbU0zTFdJeU0yTXRZakE1Tm1WbVptWmhaamhs");
-        
+
         xhr.send(data);
     }).catch(function (error) {
-            console.error('Error in callTokenizationGetCustomerDetails:', error);
-            reject(error);
-        });
+        console.error('Error in callTokenizationGetCustomerDetails:', error);
+        reject(error);
+    });
 }
 
 export function callGetUnclaimAmountApi(access_token) {
     return new Promise(function (resolve, reject) {
+
+        if (document.querySelector('.iflloader-section') != "") {
+            document.querySelector('.iflloader-section').style.display = "block";
+        }
+
         var requestData = generateUnclaimAmountRequest();
 
         var requestJson = {
-            "requestJson": {"data" : requestData},
+            "requestJson": { "data": requestData },
             "headerJson": {
                 "Authorization": "Bearer " + access_token
             }
@@ -42,6 +47,11 @@ export function callGetUnclaimAmountApi(access_token) {
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && resp.responseJson.header.responseMessage == 'SUCCESS' && !resp.responseJson.errorMessage) {
+
+                if (document.querySelector('.iflloader-section') != "") {
+                    document.querySelector('.iflloader-section').style.display = "none";
+                }
+
                 var response = resp.responseJson.response;
                 resolve(response);
             } else {

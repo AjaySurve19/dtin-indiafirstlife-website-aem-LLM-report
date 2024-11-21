@@ -582,6 +582,11 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="Data Required for Borrower/ Member/ Company Name field"
                                                 name="./borrowDataRequired" />
+                                            <minimumFuzzScoreValue
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Text for minimumFuzzScore"
+                                                name="./minimumFuzzScoreValue" />
                                             <cta
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
