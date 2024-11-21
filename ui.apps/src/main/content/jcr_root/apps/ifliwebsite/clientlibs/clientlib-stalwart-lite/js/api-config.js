@@ -20,7 +20,7 @@
             "generateOtpApi":ocdObj['tyk_ndp_apiDomain']+"/api_generic_otpgenerate_module_token/",
             "validateOtpApi":ocdObj['tyk_ndp_apiDomain']+"/api_generic_otpvalidate_module_token/",
             "tokenizationGetUnclaimAmount":ocdObj['tyk_ndp_apiDomain']+"/website_data/oauth/token",
-            "getUnclaimAmount":ocdObj['tyk_ndp_apiDomain']+"/website_data/unclaimAmount",
+            "getUnclaimAmount":ocdObj['tyk_ndp_apiDomain']+"/website_data/unclaimAmountV2",
             "surrenderFormDownload":ocdObj['tyk_ndp_apiDomain']+"/oms_generatereport/",
             "treasurecontent":"/content/ifliwebsite/in/treasurecontent.json",
             "blogs":"/content/ifliwebsite/in/blogs.json",
