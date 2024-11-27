@@ -1,13 +1,13 @@
 <div class="share-link__wrapper">
     <sly data-sly-test="${properties.share}"> <a class="share-link__button" type="button"></a></sly>
-    <sly data-sly-test="${!properties.share}"> <a class="share-link__button" type="button">Share</a></sly>
+    <sly data-sly-test="${!properties.share}"> <a class="share-link__button" data-btntext="${properties.sharetext ? properties.sharetext : 'Share'}" type="button">${properties.sharetext ? properties.sharetext : 'Share'}</a></sly>
    
     <div class="share-link__popup d-none-popup">
-        <a class="share-link__popup-links whatsapp ${properties.whatsAppHide ? 'dsp-none' : ''}" data-share-medium="whatsapp"><img src="/content/dam/ifliwebsite/icons/whatsapp-blue.svg"/><p>Share on WhatsApp</p></a>
-        <a class="share-link__popup-links instagram ${properties.instagramHide ? 'dsp-none' : ''}" data-share-medium="instagram"><img src="/content/dam/ifliwebsite/icons/Instagram-icons.svg"/><p>Share on Instagram</p></a>
-        <a class="share-link__popup-links copylink ${properties.copyLinkHide ? 'dsp-none' : ''}" data-share-medium="copylink"><img src="/content/dam/ifliwebsite/icons/share-link.svg"/><p>Copy link</p></a>
-        <a class="share-link__popup-links linkedIn ${properties.linkedInHide ? 'dsp-none' : ''}" data-share-medium="linkedIn"><img src="/content/dam/ifliwebsite/icons/linkedin-icons.svg"/><p>Share on Linkedin</p></a>
-        <a class="share-link__popup-links facebook ${properties.facebookHide ? 'dsp-none' : ''}" data-share-medium="facebook"><img src="/content/dam/ifliwebsite/icons/facebook-icon.svg"/><p>Share on Facebook</p></a>
-        <a class="share-link__popup-links twitter ${properties.twitterHide ? 'dsp-none' : ''}" data-share-medium="twitter"><img src="/content/dam/ifliwebsite/icons/Twitter-icons.svg"/><p>Share on X</p></a>
+        <a class="share-link__popup-links whatsapp ${properties.whatsAppHide ? 'dsp-none' : ''}" data-share-medium="whatsapp"><img src="/content/dam/ifliwebsite/icons/whatsapp-blue.svg"/><p>${properties.whatsapptext ? properties.whatsapptext : 'Share on WhatsApp'}</p></a>
+        <a class="share-link__popup-links instagram ${properties.instagramHide ? 'dsp-none' : ''}" data-share-medium="instagram"><img src="/content/dam/ifliwebsite/icons/Instagram-icons.svg"/><p>${properties.instagramtext ? properties.instagramtext : 'Share on Instagram'}</p></a>
+        <a class="share-link__popup-links copylink ${properties.copyLinkHide ? 'dsp-none' : ''}" data-share-medium="copylink"><img src="/content/dam/ifliwebsite/icons/share-link.svg"/><p>${properties.copylinktext ? properties.copylinktext : 'Copy link'}</p></a>
+        <a class="share-link__popup-links linkedIn ${properties.linkedInHide ? 'dsp-none' : ''}" data-share-medium="linkedIn"><img src="/content/dam/ifliwebsite/icons/linkedin-icons.svg"/><p>${properties.linkedintext ? properties.linkedintext : 'Share on Linkedin'}</p></a>
+        <a class="share-link__popup-links facebook ${properties.facebookHide ? 'dsp-none' : ''}" data-share-medium="facebook"><img src="/content/dam/ifliwebsite/icons/facebook-icon.svg"/><p>${properties.facebooktext ? properties.facebooktext : 'Share on Facebook'}</p></a>
+        <a class="share-link__popup-links twitter ${properties.twitterHide ? 'dsp-none' : ''}" data-share-medium="twitter"><img src="/content/dam/ifliwebsite/icons/Twitter-icons.svg"/><p>${properties.twitertext ? properties.twitertext : 'Share on X'}</p></a>
     </div>
 </div>

@@ -65,6 +65,41 @@
                 text="Select if facebook Icon Hide"
                 value="{Boolean}true"
                 name="./facebookHide"/>
+            <sharetext
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldLabel="Share text"
+                name="./sharetext"/>
+            <whatsapptext
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldLabel="Whatsapp text"
+                name="./whatsapptext"/>
+            <instagramtext
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldLabel="Instagram text"
+                name="./instagramtext"/>
+            <copylinktext
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldLabel="Copy Link text"
+                name="./copylinktext"/>
+            <linkedintext
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldLabel="Linked in text"
+                name="./linkedintext"/>
+            <facebooktext
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldLabel="Facebook text"
+                name="./facebooktext"/>
+            <twitertext
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldLabel="X text"
+                name="./twitertext"/>
         </items>
     </content>
 </jcr:root>

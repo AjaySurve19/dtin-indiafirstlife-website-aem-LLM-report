@@ -403,6 +403,21 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="gender name text"
                                                 name="./gendertext"/>
+                                            <gendertextmale
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="gender name text male"
+                                                name="./gendertextmale"/>   
+                                            <gendertextfemale
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="gender name text female"
+                                                name="./gendertextfemale"/>
+                                            <gendertextother
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="gender name text others"
+                                                name="./gendertextother"/>
                                         </items>
                                     </column>
                                 </items>

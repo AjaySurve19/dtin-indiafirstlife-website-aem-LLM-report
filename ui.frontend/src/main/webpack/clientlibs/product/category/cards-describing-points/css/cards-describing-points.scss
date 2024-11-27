@@ -59,7 +59,8 @@
 
                 @include mobile {
                     // width: 60%;
-                   width: unset;
+                //    width: unset;
+                max-width: 226px;
                     margin-right: 8px;
                 }
 
@@ -82,8 +83,8 @@
 
                     @include mobile {
                         padding: 24px 16px;
-                        min-height: 232px;
-                        min-width: 226px;
+                        // min-height: 232px;
+                        // min-width: 226px;
                         margin-right: 8px;
                     }
 

@@ -139,7 +139,7 @@ $(document).ready(function () {
                 e.preventDefault();
                 // Show hidden items
                 for (let i = 4; i < planContainerItems.length; i++) {
-                    planContainerItems[i].style.display = 'list-item';
+                    planContainerItems[i].style.display = 'flex';
                 }
                 // Hide Read More link and show Read Less link
                 readMoreLink.style.display = 'none';

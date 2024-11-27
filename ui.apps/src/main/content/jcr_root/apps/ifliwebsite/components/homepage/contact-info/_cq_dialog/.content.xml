@@ -17,6 +17,21 @@
                         fieldLabel="call"
                         name="./call"
                         rootPath="/content/dam/ifliwebsite/"/>
+                     <contacttext
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="contacttext"
+                        name="./contacttext"/>
+                    <iristitle
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="iristitle"
+                        name="./iristitle"/>
+                    <irissubtitle
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="irissubtitle"
+                        name="./irissubtitle"/>
                     <message-img
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
@@ -29,6 +44,11 @@
                         fieldLabel="Whatsapp"
                         name="./whatsapp"
                         rootPath="/content/dam/ifliwebsite/"/>
+                    <whatsApptext
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="whatsApptext"
+                        name="./whatsApptext"/>
                 </items>
             </column>
         </items>

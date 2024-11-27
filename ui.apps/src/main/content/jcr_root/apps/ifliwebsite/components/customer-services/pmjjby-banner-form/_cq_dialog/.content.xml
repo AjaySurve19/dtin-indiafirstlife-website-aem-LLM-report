@@ -143,6 +143,12 @@
                         fieldDescription="Enter Product Label"
                         fieldLabel="Enter Register Account No label text"
                         name="./registerAcNoLabel" />
+                    <registerPlaceholderAcNoLabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Placeholder"
+                        fieldLabel="Enter Register Account No label Placeholder"
+                        name="./registerPlaceholderAcNoLabel" />
                     <colNumNoLabel
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -161,6 +167,12 @@
                         fieldDescription="Enter Product Label"
                         fieldLabel="Enter Register Account No label Max Length"
                         name="./registerAcNoMaxLength" />
+                    <registerAcNoMaxLengthPlaceholder
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Label Placeholder"
+                        fieldLabel="Enter Register Account No label Max Length Placeholder"
+                        name="./registerAcNoMaxLengthPlaceholder" />
                     <colNumNoValidation
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -210,6 +222,12 @@
                         fieldDescription="Enter Product Label"
                         fieldLabel="Enter Policy Label Text"
                         name="./policyLabel" />
+                    <policyLabelPlaceholder
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Product Label Placeholder"
+                        fieldLabel="Enter Policy Label Text Placeholder"
+                        name="./policyLabelPlaceholder" />
                     <downloadText
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
