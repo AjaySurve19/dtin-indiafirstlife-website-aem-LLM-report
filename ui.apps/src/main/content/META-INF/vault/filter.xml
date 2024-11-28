@@ -6,4 +6,9 @@
     <filter root="/apps/ifliwebsite/config"/>
     <filter root="/apps/sling" />
     <filter root="/apps/dam" />
+    <filter root="/oak:index/blog_detail"/>
+    <filter root="/oak:index/expblog"/>
+    <filter root="/oak:index/hreflang"/>
+    <filter root="/oak:index/knowlegecenter"/>
+    <filter root="/oak:index/viewcount"/>
 </workspaceFilter>
