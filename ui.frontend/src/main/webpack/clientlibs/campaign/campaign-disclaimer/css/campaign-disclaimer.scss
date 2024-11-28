@@ -29,6 +29,8 @@
             margin-bottom: 24px;
             cursor: pointer;
             left: 56px;
+            display: flex;
+            align-items: center;
             @include mobile {
               width: 90%;
               height: 28px;
@@ -60,13 +62,24 @@
               height: 28px;
               width: 28px;
               position: absolute;
-              right: 0;
+              right: 5px;
+              top: 4px;
+              @include mobile{
+                top: 0;
+                right: 4px;
+              }
             }
             &.active-icon {
               margin-bottom: 0px;
               &::after {
                 content: "";
                 background-image: url("/content/dam/ifliwebsite/icons/add-campaign-disclaimer.svg");
+                right: 0;
+                top: 8px;
+                @include mobile{
+                  top: 4px;
+                  right: 0;
+                }
               }
             }
           }
