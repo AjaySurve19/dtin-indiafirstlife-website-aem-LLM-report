@@ -124,6 +124,13 @@ $(document).ready(function () {
         let readMoreLink = card.querySelector(".cmp-teaser__action-container a:first-child");
         let readLessLink = card.querySelector(".cmp-teaser__action-container a:nth-child(2)");
     
+        if(planContainerItems.length <= 4){
+            readMoreLink.style.display = "none";
+            readLessLink.style.display = "none";
+        }else {
+           readMoreLink.style.display = "block";
+           readLessLink.style.display = "block";
+        }
         // Check if there are more than 4 list items
         if (planContainerItems.length > 4) {
             // Hide items starting from the 5th one
@@ -139,7 +146,7 @@ $(document).ready(function () {
                 e.preventDefault();
                 // Show hidden items
                 for (let i = 4; i < planContainerItems.length; i++) {
-                    planContainerItems[i].style.display = 'list-item';
+                    planContainerItems[i].style.display = 'flex';
                 }
                 // Hide Read More link and show Read Less link
                 readMoreLink.style.display = 'none';

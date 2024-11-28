@@ -120,10 +120,10 @@
                         </div>
                     </div> */-->
                     <div class="register-wrapper">
-                        <input class="register-input numberType-inputs" type="text" placeholder="Enter Number"
+                        <input class="register-input numberType-inputs" type="text" placeholder="${properties.registerPlaceholderAcNoLabel ? properties.registerPlaceholderAcNoLabel : 'Enter Number'}"
                             data-validation="${properties.registerAcNoValidation}"
                             maxlength="${properties.registerAcNoMaxLength}" id="registerLabel">
-                        <input class="coi-input numberType-inputs dsp-none" type="text" placeholder="Enter Number"
+                        <input class="coi-input numberType-inputs dsp-none" type="text" placeholder="${properties.registerAcNoMaxLengthPlaceholder ? properties.registerAcNoMaxLengthPlaceholder : 'Enter Number' }"
                             data-validation="${properties.colNumNoValidation}"
                             maxlength="${properties.colNumNoMaxLength}" id="colNumberLabel">
                         <span class="error-txt"></span>
@@ -136,7 +136,7 @@
                 <div class="input_wrapper">
                     <label for="searchInput" class="input_label">${properties.policyLabel}</label>
                     <div class="register-wrapper">
-                        <input class="numberType-inputs" id="masterPolicy" maxlength="20" type="text" placeholder="Policy Number"
+                        <input class="numberType-inputs" id="masterPolicy" maxlength="20" type="text" placeholder="${properties.policyLabelPlaceholder ? properties.policyLabelPlaceholder : 'Policy Number' }"
                             data-validation="alphanumberic">
                         <span class="error-txt"></span>
                         <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"

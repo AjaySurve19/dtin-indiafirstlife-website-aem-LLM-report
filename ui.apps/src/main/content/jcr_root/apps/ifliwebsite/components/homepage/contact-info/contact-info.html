@@ -5,7 +5,7 @@
             <img class="icon-img" src="${properties.call}" alt="">
         </div>
         <div class="text-num-wrapper">
-            <p class="buy-online-txt">To buy online</p>
+            <p class="buy-online-txt">${ properties.contacttext ? properties.contacttext : 'To buy online'}</p>
             <a href="tel:${caconfig['com.ifli.website.core.caconfigs.ContactUsConfig'].contactno}" class="buy-number-txt">${caconfig['com.ifli.website.core.caconfigs.ContactUsConfig'].contactno}</a>
         </div>
     </div>
@@ -15,7 +15,7 @@
             <img class="icon-img" src="${properties.whatsapp}" alt="">
         </div>
         <div class="text-num-wrapper">
-            <p class="buy-online-txt">Chat with us on WhatsApp</p>
+            <p class="buy-online-txt">${properties.whatsApptext ? properties.whatsApptext : 'Chat with us on WhatsApp'}</p>
            
             <a class="buy-number-txt" href="https://api.whatsapp.com/send?phone=${caconfig['com.ifli.website.core.caconfigs.ContactUsConfig'].whatsAppno}"  method="get" target="_blank">${caconfig['com.ifli.website.core.caconfigs.ContactUsConfig'].whatsAppno}</a>
         </div>
@@ -26,8 +26,8 @@
             <img class="icon-img" src="${properties.message}" alt="">
         </div>
         <div class="text-num-wrapper">
-            <p class="buy-online-txt">IRIS is here to help!</p>
-            <p class="buy-number-txt">Our Virtual Assistant</p>
+            <p class="buy-online-txt">${properties.iristitle ? properties.iristitle : 'IRIS is here to help!'}</p>
+            <p class="buy-number-txt">${properties.irissubtitle ? properties.irissubtitle : 'Our Virtual Assistant'}</p>
         </div>
     </div>
 </div>
