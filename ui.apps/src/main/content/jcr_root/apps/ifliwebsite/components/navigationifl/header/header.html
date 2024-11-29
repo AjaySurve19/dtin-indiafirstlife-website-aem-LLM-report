@@ -329,8 +329,12 @@
               <sly data-sly-test="${languageDropdown.name=='lang'}">
                 <ul data-sly-list.langItem="${languageDropdown.children}"
                   class="dropdown-content dsp-none lang_dropdown">
-                  <li data-value="${langItem.langattr}"><a href="${langItem.langLink}"
-                      target="${langItem.langTarget ? '_blank' : ''}">${langItem.langname}</a></li>
+                  <li data-value="${langItem.langattr}">
+                    <sly data-sly-use.languageSwitcher="${'com.ifli.website.core.models.LanguageToggleModel' @path=currentPage.path, currentLang=langItem.langattr}">
+                      <a href="${languageSwitcher.currentPagePath}"
+                        target="${langItem.langTarget ? '_blank' : ''}">${langItem.langname}</a>
+                    </sly>
+                    </li>
                   <!--/* <li data-value="hin"><a href="#"></a></li> */-->
                 </ul>
               </sly>
@@ -639,8 +643,13 @@
         <sly data-sly-list.languageDropdown="${resource.children}">
           <sly data-sly-test="${languageDropdown.name=='lang'}">
             <ul data-sly-list.langItem="${languageDropdown.children}" class="dropdown-content dsp-none lang_dropdown">
-              <li data-value="${langItem.langattr}"><a href="${langItem.langLink}"
-                  target="${langItem.langTarget ? '_blank' : ''}">${langItem.langname}</a></li>
+              <li data-value="${langItem.langattr}">
+                <sly data-sly-use.languageSwitcher="${'com.ifli.website.core.models.LanguageToggleModel' @path=currentPage.path, currentLang=langItem.langattr}">
+                  <a href="${languageSwitcher.currentPagePath}" target="${languageSwitcher.currentPagePath ? '_blank' : ''}">
+                  ${langItem.langname}
+                  </a>
+                </sly>
+              </li>
               <!--/* <li data-value="hin"><a href="#">हिं</a></li> */-->
             </ul>
           </sly>
