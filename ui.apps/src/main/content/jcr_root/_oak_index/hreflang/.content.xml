@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
+    compatVersion="{Long}2" async="async"
+    includedPaths="{String}[/content/ifliwebsite/in,/content/ifliwebsite/en]"
+    jcr:primaryType="oak:QueryIndexDefinition"
+    evaluatePathRestrictions="{Boolean}true"
+    reindex="{Boolean}true"
+    type="lucene">
+    <indexRules jcr:primaryType="nt:unstructured">
+      <cq:Page jcr:primaryType="nt:unstructured" indexNodeName="{Boolean}true">
+        <properties jcr:primaryType="nt:unstructured" />
+    </cq:Page>
+    </indexRules>
+    <tika jcr:primaryType="nt:unstructured">
+        <config.xml jcr:primaryType="nt:file">
+            <jcr:content jcr:primaryType="nt:unstructured" />
+        </config.xml>
+    </tika>
+</jcr:root>
+ 
