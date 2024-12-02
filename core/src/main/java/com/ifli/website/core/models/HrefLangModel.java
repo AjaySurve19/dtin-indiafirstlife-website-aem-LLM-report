@@ -105,5 +105,86 @@ public class HrefLangModel{
 		return dataList;
 	}
 
+	public List<Map<String, String>> getAltLanguageList(){
+		List<Map<String, String>> altLangList = new ArrayList<>();
+
+		try{
+			if (Objects.nonNull(resourceResolver) && Objects.nonNull(currentPage)) {
+				String currentPageName = currentPage.getName();
+				String currentPagePath = currentPage.getPath();
+				logger.debug("Current Page Name : {}", currentPageName);
+				logger.debug("Current Page Path : {}", currentPagePath);
+				InheritanceValueMap ivm = new HierarchyNodeInheritanceValueMap(currentPage.getContentResource());
+				Session session = resourceResolver.adaptTo(Session.class);
+				QueryManager queryManager = session.getWorkspace().getQueryManager();
+				String rootPath="/content/ifliwebsite/in";
+				String hrefLangQuery="";
+
+				if (currentPage.getParent().getPath().toString().equals("/content/ifliwebsite/in")) {
+					hrefLangQuery = "SELECT * FROM [cq:PageContent] AS s WHERE ISDESCENDANTNODE(s,'/content/ifliwebsite/in') AND s.[cq:template]='/conf/ifliwebsite/settings/wcm/templates/home-page'";
+				}else {
+					hrefLangQuery="SELECT * FROM [cq:Page] AS s WHERE ISDESCENDANTNODE(s," + "'" +rootPath + "'" + ") and NAME() = " + "'" + currentPageName + "'";
+				}
+
+
+				logger.debug("Query for HrefLang : {}", hrefLangQuery);
+				Query query = queryManager.createQuery(hrefLangQuery, Query.JCR_SQL2);
+				QueryResult queryResult = query.execute();
+				NodeIterator nodeIterator = queryResult.getNodes();
+				while (nodeIterator.hasNext()) {
+					Map<String, String> hrefLangDataMap = new LinkedHashMap<>();
+
+					Node node = nodeIterator.nextNode();
+					String pagepath="";
+					if(node.getPath().contains(JcrConstants.JCR_CONTENT)){
+						pagepath=node.getPath().toString().replace(JcrConstants.JCR_CONTENT,"");
+					}else {
+						pagepath=node.getPath();
+					}
+					Page page = resourceResolver.getResource(pagepath).adaptTo(Page.class);
+
+					hrefLangDataMap.put("contentPath",pagepath);
+					InheritanceValueMap ivmlang=new HierarchyNodeInheritanceValueMap(page.getContentResource());
+					if(getLangCode(pagepath) != "unknown") {
+						if (Objects.nonNull(ivmlang.getInherited("langcode", String.class))) {
+//						hrefLangDataMap.put("langCode",ivmlang.getInherited("langcode",String.class));
+							hrefLangDataMap.put("langCode", getLangCode(pagepath));
+						}
+//						if(hideHrefLang(currentPage.getPath(),pagepath)){
+						altLangList.add(hrefLangDataMap);
+//						}
+					}
+				}
+			}
+
+		} catch (Exception e) {
+			throw new RuntimeException(e);
+		}
+
+		return altLangList;
+	}
+
+
+	public String getLangCode (String pagePath){
+		String langCode="";
+		if(pagePath.startsWith("/content/ifliwebsite/in/en")){
+			langCode="en-in";
+		}else if(pagePath.startsWith("/content/ifliwebsite/in/hi")){
+			langCode="hi-in";
+		}else {
+			langCode="unknown";
+		}
+		return langCode;
+	}
+	public Boolean hideHrefLang(String currentPage,String pagePath){
+		Boolean hideHrefLang = false;
+		if(pagePath.startsWith(currentPage)){
+			hideHrefLang = false;
+		}else{
+			hideHrefLang = true;
+		}
+		return hideHrefLang;
+	}
+
 
 }
