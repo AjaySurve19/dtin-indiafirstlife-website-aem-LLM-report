@@ -8,9 +8,19 @@
 <link rel="shortcut icon" href="/content/dam/ifliwebsite/icons/favicon.png" type="image/x-icon" />
 <sly data-sly-test="${pageProperties.facebookver}"><meta name="facebook-domain-verification" content="${pageProperties.facebookver}" /></sly><sly data-sly-test="${!pageProperties.facebookver}"><meta name="facebook-domain-verification" content="${inheritedPageProperties.facebookver}" /></sly>
 <sly data-sly-test="${pageProperties.gsc}"><meta name="google-site-verification" content="${pageProperties.gsc}" /></sly><sly data-sly-test="${!pageProperties.gsc}"><meta name="google-site-verification" content="${inheritedPageProperties.gsc}" /></sly>
-<!-- <sly data-sly-test="${!wcmmode.edit}">
-<sly data-sly-use.obj="${'com.ifli.website.core.models.HrefLangModel'}"><sly data-sly-test="${obj.getAlternateLanguageLinks}"><sly data-sly-list.item="${obj.getAlternateLanguageLinks}"><link rel="alternate" href="${item.contentPath}" hreflang="${item.langCode}"/></sly></sly><link rel="alternate" href="${currentPage.path}" hreflang="x-default"/></sly>
-</sly> -->
+<!--href-start -->
+<sly data-sly-test="${!wcmmode.edit}">
+    <sly data-sly-use.obj="${'com.ifli.website.core.models.HrefLangModel'}">
+        <sly data-sly-test="${obj.getAltLanguageList}">
+            <sly data-sly-list.item="${obj.getAltLanguageList}">
+                <link rel="alternate" href="${item.contentPath}" hreflang="${item.langCode}" />
+            </sly>
+        </sly>
+        <link rel="alternate" href="${currentPage.path}" hreflang="x-default" />
+    </sly>
+</sly>
+<!--href-end -->
+
 <!--OG Tags Start here -->
 <sly data-sly-test="${ogTags.name=='ogTags'}"><sly data-sly-list="${ogTags.children}"><meta property="${item.propertyName}" content="${item.ogContent}" /></sly></sly>
 <!--OG Tags Ends here -->
