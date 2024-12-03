@@ -8,7 +8,8 @@ import { downloadDocument, filterAppy } from "../../../analytics/js/data-layer";
 var fundetails = null;
 /**Graphql  api to fetch the Data from fundPerformance content Fragment*/
 export function fundsapiquery(event, dropitem) {
-  let lang='_locale: "'+document.getElementsByTagName('html')[0].getAttribute('lang')+'"';
+  // let lang='_locale: "'+document.getElementsByTagName('html')[0].getAttribute('lang')+'"';
+  let lang='_locale: "en"';
   var requestBody = {
     query: `
         {
