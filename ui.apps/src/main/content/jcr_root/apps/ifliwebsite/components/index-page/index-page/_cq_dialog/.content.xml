@@ -72,6 +72,11 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="Search Title"
                                                 name="./Serachtitle"/>
+                                            <noResultFound
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Enter no result found text"
+                                                name="./noResultFound"/>
                                         </items>
                                     </column>
                                 </items>

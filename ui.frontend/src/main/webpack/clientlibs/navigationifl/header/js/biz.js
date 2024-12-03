@@ -1,3 +1,5 @@
+import { replaceContentDomain } from "../../../common/common-style/js/replace-domain";
+
 export function generateSearchResultRequest(searchText) {
     var pageRootPathsArray = $('.pageRootPaths').map(function () {
         return $(this).val().trim();
@@ -8,6 +10,8 @@ export function generateSearchResultRequest(searchText) {
     var cfRootPathsArray = $('.cfRootPaths').map(function () {
         return $(this).val().trim();
     }).get();
+
+    pageRootPathsArray = [replaceContentDomain(pageRootPathsArray[0])]
 
     let searchResultReqObj = {
         "data": {
