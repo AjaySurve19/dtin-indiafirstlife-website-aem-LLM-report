@@ -285,3 +285,15 @@
 
 // container
 // full with profile card
+// for experience fragment 
+.boards_memeber_exp{
+  .experiencefragment{
+    width: 49%;
+    @include mobile{
+      width: 100%;
+    }
+  }
+  .cmp-teaser__picture-wrap{
+    width: unset;
+  }
+}
