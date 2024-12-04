@@ -1,10 +1,11 @@
 import { renderBlogsData } from "./render";
+import { replaceContentDomain } from "../../../common/common-style/js/replace-domain";
 
 /* generateUnclaimAount request */
 export function searchReqObj(currentElement) {
 
     let searchReqObj = {};
-    let basePagePath = currentElement.data('basepagepath');
+    let basePagePath = replaceContentDomain(currentElement.data('basepagepath'));
     let identifier = currentElement.data('identifier');
     let count = currentElement.data('count');
     searchReqObj = {
