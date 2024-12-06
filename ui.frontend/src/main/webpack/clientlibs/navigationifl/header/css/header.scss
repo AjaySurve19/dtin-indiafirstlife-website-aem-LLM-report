@@ -1188,7 +1188,8 @@
             background: #FFF;
 
             @include mobile {
-                justify-content: flex-end;
+                // justify-content: flex-end;
+                justify-content: space-between;
             }
 
             .lang_wrap {
