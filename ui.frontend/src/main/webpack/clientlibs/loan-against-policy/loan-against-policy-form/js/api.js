@@ -386,11 +386,14 @@ export function callTokenizationpolicyDetails() {
 /**Get Policy Detail Fetch data for User Screen */
 export function callPolicyApi(access_token) {
    
+    // Get the current URL of the page
     const currentUrl = window.location.href;
-    const searchParams = new URLSearchParams(new URL(currentUrl).search.replace("+",'$'+"+".charCodeAt()+'$'));
+    const searchParams = new URLSearchParams(new URL(currentUrl).search.replace(/\+/g, '$' + "+".charCodeAt() + '$'));
     let resultValue = searchParams.get('policy');
-    let replaceVar = resultValue.replace('$'+'+'.charCodeAt()+'$','+')
-    resultValue=dataAes.decrypt(replaceVar);
+    if (resultValue) {
+        resultValue = resultValue.replace(/\$43\$/g, '+'); // Replace '$43$' back to '+'
+    }
+    resultValue = dataAes.decrypt(resultValue);
     var requestData = {
         "applicationNumber":"",
         "policyNumber": resultValue,
