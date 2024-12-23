@@ -1,9 +1,8 @@
 $(document).ready(function () {
     const insurancePlanCards = document.querySelectorAll(".insurance-container .cmp-contentfragmentlist article");
-    const insurancePlanCard = document.querySelectorAll(".insurance-productcontainer .cmp-container article");
-    if(insurancePlanCards.length > 1 || insurancePlanCard.length > 1){
+    if(insurancePlanCards.length > 1 ){
         if (window.innerWidth <= 1024) {
-            $('.insurance-container .cmp-contentfragmentlist , .insurance-productcontainer .cmp-container').slick({
+            $('.insurance-container .cmp-contentfragmentlist').slick({
                 responsive: [
                     {
                         breakpoint: 1025,
