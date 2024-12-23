@@ -81,17 +81,7 @@
         }
 
     }
-    .insurance-productcontainer{
-        .cmp-container{
-            .contentfragment{
-                @include mobile{
-                    background: #FFEFE4;
-                    margin-right: 8px;
-                    border-radius: 8px;
-                }
-            }
-        }
-    }
+    
 
     dt.cmp-contentfragment__element-title {
         display: none;
