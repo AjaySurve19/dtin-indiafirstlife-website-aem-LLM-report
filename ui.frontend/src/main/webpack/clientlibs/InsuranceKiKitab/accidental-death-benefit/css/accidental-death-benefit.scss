@@ -61,7 +61,6 @@
 
           .heading {
             .cmp-text {
-              p {
                 font-family: $gotham-pro;
                 font-size: rem(40px);
                 font-weight: map-get($font-weights, medium);
@@ -72,7 +71,7 @@
                   font-size: rem(24px);
                   line-height: 25px;
                 }
-              }
+              
             }
           }
         }
@@ -462,7 +461,7 @@
 
       .accidental-tittle {
         .heading {
-          .cmp-text p {
+          .cmp-text {
             color: var(--Grays-White, #fff);
           }
         }
@@ -774,7 +773,7 @@
 
       .accidental-tittle {
         .heading {
-          .cmp-text p {
+          .cmp-text {
             color: var(--Grays-White, #fff);
           }
         }

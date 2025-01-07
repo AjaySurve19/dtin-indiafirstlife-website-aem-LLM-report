@@ -26,6 +26,7 @@ function renderPolicyDetailsCard(index, customerDetails, policyDetail) {
     let emailID = customerDetails.emailID;
     let policyNumber = policyDetail.policyNumber;
     let planName = policyDetail.productName;
+    let maskedPolicyNum = ('*'.repeat(policyNumber.length - 2) ) + policyNumber.slice(-2);
 
     inputFields.forEach(function(eachField){
         if(!eachField.classList.contains('dsp-none')){
@@ -34,7 +35,7 @@ function renderPolicyDetailsCard(index, customerDetails, policyDetail) {
     })
 
     if(activeTab == "policyNumber"){
-        document.querySelector('.fetcheddata').innerHTML += 'We fetched the details for the Policy Number <span class="fetchemailid">' + policyNumber + '</span>'
+        document.querySelector('.fetcheddata').innerHTML += 'We fetched the details for the Policy Number <span class="fetchemailid">' + maskedPolicyNum + '</span>'
     }
 
     if(activeTab == "mobileNumber"){
@@ -65,7 +66,7 @@ function renderPolicyDetailsCard(index, customerDetails, policyDetail) {
     if (activeTab != 'policyNumber') {
     policyDetailsCardHTML += '<div class="policy-no-wrapper">'   +
     '                       <label for="" class="policy-no-label"> Policy Number</label>'   +
-    '                       <p class="policy-no-value">'+ policyNumber +'</p>'   +
+    '                       <p class="policy-no-value" data-userdata ='+ aes.encrypt(secretKey,policyNumber) +' >'+ maskedPolicyNum +'</p>'   +
     '                   </div>'
     }
 

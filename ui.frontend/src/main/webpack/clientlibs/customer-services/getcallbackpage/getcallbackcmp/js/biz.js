@@ -70,7 +70,7 @@ export function generateCreateCaseRequest(){
             if(activeTab == "policyNumber"){
                 createCaseRequest.policyNumber = inputValue;
             }else{
-                createCaseRequest.policyNumber = (parentPolicyDetailsCard.querySelector('.policy-no-wrapper p')).innerText
+                createCaseRequest.policyNumber = aes.decrypt(secretKey,(parentPolicyDetailsCard.querySelector('.policy-no-wrapper p')).dataset.userdata)
             }        
             if(activeTab == "mobileNumber"){
                 createCaseRequest.mobile = inputValue;
