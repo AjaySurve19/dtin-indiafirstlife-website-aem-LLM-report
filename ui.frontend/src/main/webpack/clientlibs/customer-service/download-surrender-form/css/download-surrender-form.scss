@@ -35,6 +35,9 @@
             .cmp-image__picture {
                 img {
                     width: 100%;
+                    @include mobile{
+                        height: 100%;
+                    }
                 }
             }
         }
