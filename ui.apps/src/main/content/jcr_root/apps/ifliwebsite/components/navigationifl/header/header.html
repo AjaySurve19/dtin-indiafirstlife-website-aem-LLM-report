@@ -645,7 +645,7 @@
             <ul data-sly-list.langItem="${languageDropdown.children}" class="dropdown-content dsp-none lang_dropdown">
               <li data-value="${langItem.langattr}">
                 <sly data-sly-use.languageSwitcher="${'com.ifli.website.core.models.LanguageToggleModel' @path=currentPage.path, currentLang=langItem.langattr}">
-                  <a href="${languageSwitcher.currentPagePath}" target="${languageSwitcher.currentPagePath ? '_blank' : ''}">
+                  <a href="${languageSwitcher.currentPagePath}" target="${langItem.langTarget ? '_blank' : ''}">
                   ${langItem.langname}
                   </a>
                 </sly>
