@@ -1,5 +1,5 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
-import { callGetFSurrenderForm } from './api';
+import { callGetFSurrenderForm, groupDetailsTokan, getCoiWebDataToken, coiPdfGen } from './api';
 import { downloadDocument } from "../../../analytics/js/data-layer";
 
 $(document).ready(function () {
@@ -16,19 +16,6 @@ $(document).ready(function () {
             })
         })
     }
-    // if (document.querySelector(".popup-thankyou") != null) {
-    //     document.querySelector(".popup-thankyou").addEventListener('click', function (event) {
-    //         if (event.target === document.querySelector(".popup-thankyou")) {
-    //             thankYouPopup.style.display = 'none';
-    //             document.body.style.overflow = 'auto'; // Enable scrolling
-    //         } else if (event.target === document.querySelector(".popup-thankyou-section")) {
-    //             thankYouPopup.style.display = 'none';
-    //             document.body.style.overflow = 'auto'; // Enable scrolling
-    //         }
-    //         document.querySelector(".pmjjby-banner-form #cal-inp").value = "";
-    //         document.querySelector(".pmjjby-banner-form .register-wrapper input").value = "";
-    //     })
-    // }
     // Loop through each dropdown container
     $('.dropdown_container').each(function () {
         // Set the default value to the first option within this dropdown
@@ -37,9 +24,9 @@ $(document).ready(function () {
     });
 
     if ($('#registerLabel').hasClass('dsp-none')) {
-        $('#masterPolicy').parents('.left_side_inputs_wrap').css('display','flex');
+        $('#masterPolicy').parents('.left_side_inputs_wrap').css('display', 'flex');
     } else {
-        $('#masterPolicy').parents('.left_side_inputs_wrap').css('display','none');
+        $('#masterPolicy').parents('.left_side_inputs_wrap').css('display', 'none');
     }
 
     Array.from($('#numberType .dropdown_wrap ul li')).forEach(function (ele) {
@@ -61,15 +48,20 @@ $(document).ready(function () {
         $(`.register-wrapper .error-txt`).html('');
         $('.register-wrapper .right-icon-place').hide();
         if (eleID == 'registerLabel') {
-            $('#masterPolicy').parents('.left_side_inputs_wrap').css('display','none');
+            $('#masterPolicy').parents('.left_side_inputs_wrap').css('display', 'none');
             $('#masterPolicy').removeClass('dsp-none');
             $('#masterPolicy').val('');
         } else {
-            $('#masterPolicy').parents('.left_side_inputs_wrap').css('display','flex');
+            $('#masterPolicy').parents('.left_side_inputs_wrap').css('display', 'flex');
             $('#masterPolicy').removeClass('dsp-none');
             $('#masterPolicy').val('');
         }
-    })
+    });
+
+    $("#productName .dropdown_wrap ul li").on("click", function (e) {
+        $(e.currentTarget).parent("ul").find(".active").removeClass("active");
+        $(e.currentTarget).addClass("active");
+    });
 
     $('.download-buttn').on('click', function (event) {
 
@@ -108,44 +100,47 @@ $(document).ready(function () {
         }
 
         if (formvaldation) {
+            groupDetailsTokan().then(function (access_token) {
+                callGetFSurrenderForm(access_token).then(function (res) {
+                    if (res.statusCode == 200 && res.success == "true") {
+                        console.log(res, 'response');
 
-            callGetFSurrenderForm().then(function (res) {
-                // console.log(res);
-                if (res.esb_COI_Generic_Resp.code == 200 && res.esb_COI_Generic_Resp.message.toLowerCase() == "success") {
-                    downloadDocument("COI Form","","",window.location.href.split("/").pop().split(".")[0].split("#")[0],"");
-                    const base64String = res.esb_COI_Generic_Resp.byteStream; // Assuming x.byteStream contains the Base64 string representing the PDF data
-                    $('.error2-txt').remove();
-                    if (document.querySelector('.iflloader-section') != "") {
-                        document.querySelector('.iflloader-section').style.display = "none";
+                        const requestBody = requestGenerate(res, $("#productName .active").data("value"))
 
+                        getCoiWebDataToken().then(function (response) {
+                            console.log(response);
+                            coiPdfGen(response, requestBody).then(function (res) {
+                                console.log(res); // remove this later
+                                if (res.status == 200 && res.message.includes("Successfully")) {
+                                    downloadDocument("COI Form", "", "", window.location.href.split("/").pop().split(".")[0].split("#")[0], "");
+                                    const base64String = res?.fileContent; // Assuming x.byteStream contains the Base64 string representing the PDF data
+                                    $('.error2-txt').remove();
+                                    if (document.querySelector('.iflloader-section') != "") {
+                                        document.querySelector('.iflloader-section').style.display = "none";
+
+                                    }
+                                    document.querySelector('.popup-thankyou').style.display = 'block';
+                                    document.body.style.overflow = 'hidden';
+                                    let pdfName = $('.colNumberLabel').hasClass('dsp-none') ? $('.register-wrapper #registerLabel').val() : $('.register-wrapper #colNumberLabel').val();
+                                    downloadPdf(base64String, `${pdfName}.pdf`);
+                                    $('.input_wrapper').find('input').val('');
+                                    $('.input_wrapper').find('.right-icon-place').css('display', 'none')
+                                } else {
+                                    console.log('Error');
+                                    if (document.querySelector('.iflloader-section') != "") {
+                                        document.querySelector('.iflloader-section').style.display = "none";
+
+                                    }
+                                    document.querySelector('.popup-thankyou').style.display = 'none'; 9
+                                }
+                            })
+                        }).catch(function (err) {
+                            console.log(err)
+                        });
                     }
-                    document.querySelector('.popup-thankyou').style.display = 'block';
-                    document.body.style.overflow = 'hidden';
-                    let pdfName = $('.colNumberLabel').hasClass('dsp-none') ? $('.register-wrapper #registerLabel').val() : $('.register-wrapper #colNumberLabel').val();
-                    downloadPdf(base64String, `${pdfName}.pdf`);
-                    $('.input_wrapper').find('input').val('');
-                    $('.input_wrapper').find('.right-icon-place').css('display','none')
-                } else {
-                    console.log('Error');
-                    if (document.querySelector('.iflloader-section') != "") {
-                        document.querySelector('.iflloader-section').style.display = "none";
-
-                    }
-                    document.querySelector('.popup-thankyou').style.display = 'none';
-                    // Check if any error messages with class 'error2-txt' exist
-                    var existingErrorMessages = document.querySelectorAll('.pmjjby-banner-right .error2-txt');
-                    if (existingErrorMessages.length >= 1) {
-                        // If more than one error message exists, remove all except one
-                        existingErrorMessages.forEach(function (error) {
-                            error.remove();
-                         })
-                    } else if (existingErrorMessages.length === 0) {
-                        // If no error messages exist, append the error message
-                        $('.pmjjby-banner-subheading').after(`<span class="error2-txt">${res.esb_COI_Generic_Resp.msg}</span>`);
-                     }
-                }
-            }).catch(function (error) {
-                console.error(error);
+                }).catch(function (error) {
+                    console.error(error);
+                });
             });
         }
 
@@ -345,4 +340,390 @@ function formatDate(date) {
     month = month < 10 ? '0' + month : month;
 
     return day + '/' + month + '/' + year;
+}
+
+function requestGenerate(data, identifer) {
+    var requestData = {};
+    let transactionArray = [];
+
+    switch (identifer) {
+        case "GCL":
+            requestData = {
+                "triggerName": "IFL_OnDemand_GCL",
+                "to": [],
+                "cc": [],
+                "bcc": [],
+                "mobileNumber": data.getGroupCoiResponse.data[0]?.mobileNo,
+                "communicationCode": "0",
+                "attachementRequired": "yes",
+                "isPdfRequired": true,
+                "data": {
+                    "HeaderName": "",
+                    "UIN": data.getGroupCoiResponse.data[0]?.UIN,
+                    "Address": data.getGroupCoiResponse.data[0]?.addressLine01 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine02 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine03 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine04 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine05,
+                    "MobileNo": data.getGroupCoiResponse.data[0]?.mobileNo,
+                    "MasterPolicyholderName": data.getGroupCoiResponse.data[0]?.masterPolicyHolderName,
+                    "MasterPolicyNo": data.getGroupCoiResponse.data[0]?.masterPolicyNumber,
+                    "BaseSumAssured": data.getGroupCoiResponse.data[0]?.baseSumAssured,
+                    "BasePremiumPaid": data.getGroupCoiResponse.data[0]?.basePremiumPaid,
+                    "PremiumPayingFrequency": data.getGroupCoiResponse.data[0]?.premiumPayingFrequency,
+                    "COINumber": data.getGroupCoiResponse.data[0]?.coiNo,
+                    "MemberNumber": data.getGroupCoiResponse.data[0]?.memberNumber,
+                    "MemberAge": data.getGroupCoiResponse.data[0]?.memberAge,
+                    "JointMemberName": data.getGroupCoiResponse.data[0]?.jointMember,
+                    "JointMemberDOB": data.getGroupCoiResponse.data[0]?.jointMemberDOB,
+                    "DateOfBirth": data.getGroupCoiResponse.data[0]?.memberDateOfBirth,
+                    "Gender": data.getGroupCoiResponse.data[0]?.memberGender,
+                    "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
+                    "PercentageShare": data.getGroupCoiResponse.data[0]?.percentageShare,
+                    "AgeOfNominee": data.getGroupCoiResponse.data[0]?.nomineeAge,
+                    "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.relationshipOfNominee,
+                    "AppointeeName": data.getGroupCoiResponse.data[0]?.appointeeName,
+                    "RelationshipOfAppointee": data.getGroupCoiResponse.data[0]?.relationshipOfAppointee,
+                    "JointLifeSumAssured": data.getGroupCoiResponse.data[0]?.jointLifeSumAssured,
+                    "GroupCriticalRiderSumAssured": data.getGroupCoiResponse.data[0]?.riderDetails[0]?.depnt1[0]?.rider1[0]?.riderSumAssured,
+                    "GroupCriticalRiderPremium": data.getGroupCoiResponse.data[0]?.riderDetails[0]?.depnt1[0]?.rider1[0]?.riderPremium,
+                    "GroupDisabilityRiderSumAssured": "",
+                    "GroupDisabilityRiderPremium": "",
+                    "GroupAdditionalTermRiderSumAssured": "",
+                    "GroupAdditionalTermRiderPremium": "",
+                    "GroupAdditionalSpouseRiderSumAssured": "",
+                    "GroupAdditionalSpouseRiderPremium": "",
+                    "GroupProtectionAccidentalRiderSumAssured": "",
+                    "GroupProtectionAccidentalRiderPremium": "",
+                    "GroupProtectionTerminalRiderSumAssured": "",
+                    "GroupProtectionTerminalRiderPremium": "",
+                    "TotalRiderPremium": "",
+                    "TotalPremium": "",
+                    "coverSchedule": data.getGroupCoiResponse.data[0]?.coverSchedule
+                }
+            };
+            break;
+        case "GLP":
+            requestData = {
+                "triggerName": "IFL_OnDemand_GLP",
+                "to": [],
+                "cc": [],
+                "bcc": [],
+                "mobileNumber": data.getGroupCoiResponse.data[0]?.mobileNo,
+                "communicationCode": "0",
+                "attachementRequired": "yes",
+                "isPdfRequired": true,
+                "data": {
+                    "HeaderName": "",
+                    "UIN": data.getGroupCoiResponse.data[0]?.UIN,
+                    "Address": data.getGroupCoiResponse.data[0]?.addressLine01 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine02 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine03 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine04 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine05,
+                    "MobileNo": data.getGroupCoiResponse.data[0]?.mobileNo,
+                    "MasterPolicyholderName": data.getGroupCoiResponse.data[0]?.masterPolicyHolderName,
+                    "MasterPolicyNo": data.getGroupCoiResponse.data[0]?.masterPolicyNumber,
+                    "BaseSumAssured": data.getGroupCoiResponse.data[0]?.baseSumAssured,
+                    "premiumPaid": data.getGroupCoiResponse.data[0]?.basePremiumPaid,
+                    "PremiumPayingFrequency": data.getGroupCoiResponse.data[0]?.premiumPayingFrequency,
+                    "COINumber": data.getGroupCoiResponse.data[0]?.coiNo,
+                    "MemberNumber": data.getGroupCoiResponse.data[0]?.memberNumber,
+                    "MemberAge": data.getGroupCoiResponse.data[0]?.memberAge,
+                    "JointMemberName": data.getGroupCoiResponse.data[0]?.jointMember,
+                    "jointborrowerDOB": data.getGroupCoiResponse.data[0]?.jointMemberDOB,
+                    // "DateOfBirth": data.getGroupCoiResponse.data[0]?.memberDateOfBirth,
+                    // "Gender": data.getGroupCoiResponse.data[0]?.memberGender,
+                    // "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
+                    // "PercentageShare": data.getGroupCoiResponse.data[0]?.percentageShare,
+                    // "AgeOfNominee": data.getGroupCoiResponse.data[0]?.nomineeAge,
+                    "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.relationshipOfNominee,
+                    // "AppointeeName": data.getGroupCoiResponse.data[0]?.appointeeName,
+                    // "RelationshipOfAppointee": data.getGroupCoiResponse.data[0]?.relationshipOfAppointee,
+                    "JointLifeSumAssured": data.getGroupCoiResponse.data[0]?.jointLifeSumAssured,
+                    "GroupCriticalRiderSumAssured": data.getGroupCoiResponse.data[0]?.riderDetails[0]?.depnt1[0]?.rider1[0]?.riderSumAssured,
+                    "GroupCriticalRiderPremium": data.getGroupCoiResponse.data[0]?.riderDetails[0]?.depnt1[0]?.rider1[0]?.riderPremium,
+                    "typeOfCover": data.getGroupCoiResponse.data[0]?.typeOfCover,
+                    "loanNo": data.getGroupCoiResponse.data[0]?.loanNo,
+                    "Nominee": [
+                        {
+                            "NomineeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[0].bnfname,
+                            "PercentageShare": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[0].bfnper,
+                            "AgeOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[0].bnfage,
+                            "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[0].bnfrel,
+                            "AppointeeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[0].bnfappname,
+                            "RelationshipOfAppointee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[0].bnfrelapp,
+                        },
+                        {
+                            "NomineeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[1].bnfname,
+                            "PercentageShare": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[1].bfnper,
+                            "AgeOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[1].bnfage,
+                            "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[1].bnfrel,
+                            "AppointeeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[1].bnfappname,
+                            "RelationshipOfAppointee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[1].bnfrelapp,
+                        },
+                        {
+                            "NomineeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[2].bnfname,
+                            "PercentageShare": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[2].bfnper,
+                            "AgeOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[2].bnfage,
+                            "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[2].bnfrel,
+                            "AppointeeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[2].bnfappname,
+                            "RelationshipOfAppointee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[2].bnfrelapp,
+                        },
+                        {
+                            "NomineeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[3].bnfname,
+                            "PercentageShare": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[3].bfnper,
+                            "AgeOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[3].bnfage,
+                            "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[3].bnfrel,
+                            "AppointeeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[3].bnfappname,
+                            "RelationshipOfAppointee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[3].bnfrelapp,
+                        }
+                    ],
+                    "borrowerName": data.getGroupCoiResponse.data[0]?.borrowerName,
+                    "borrowerDOB": data.getGroupCoiResponse.data[0]?.borrowerDOB,
+                    "borrowerGender": data.getGroupCoiResponse.data[0]?.borrowerGender,
+                    "borrowerMemberID": data.getGroupCoiResponse.data[0]?.borrowerMemberID,
+                    "jointborrowerName": data.getGroupCoiResponse.data[0]?.jointborrowerName,
+                    "jointborrowerGender": data.getGroupCoiResponse.data[0]?.jointborrowerGender,
+                    "jointborrowerMemberID": data.getGroupCoiResponse.data[0]?.jointborrowerMemberID,
+                    "thirdBorrowerName": data.getGroupCoiResponse.data[0]?.thirdBorrowerName,
+                    "thirdBorrowerDOB": data.getGroupCoiResponse.data[0]?.thirdBorrowerDOB,
+                    "thirdBorrowerGender": data.getGroupCoiResponse.data[0]?.thirdBorrowerGender,
+                    "fourthBorrowerName": data.getGroupCoiResponse.data[0]?.fourthBorrowerName,
+                    "fourthBorrowerDOB": data.getGroupCoiResponse.data[0]?.fourthBorrowerDOB,
+                    "fourthBorrowerGender": data.getGroupCoiResponse.data[0]?.fourthBorrowerGender,
+                    "SumAssured": data.getGroupCoiResponse.data[0]?.sumassured,
+                    "PLANNO": data.getGroupCoiResponse.data[0]?.benefitOption,
+                    "PAYMTH": data.getGroupCoiResponse.data[0]?.paymth,
+                    "coverTerm": data.getGroupCoiResponse.data[0]?.coverTerm,
+                    "premiumPaymentTerm": data.getGroupCoiResponse.data[0]?.premiumPaymentTerm,
+                    "Pay_Frequency": data.getGroupCoiResponse.data[0]?.premiumPayingFrequency,
+                    "coverCommencementDate": data.getGroupCoiResponse.data[0]?.coverCommencementDate,
+                    "coverEndDate": data.getGroupCoiResponse.data[0]?.coverEndDate,
+                    "MORDUR": data.getGroupCoiResponse.data[0]?.mordur,
+                    "PDUEDAT": data.getGroupCoiResponse.data[0]?.pduedat,
+                    "DPREM01": data.getGroupCoiResponse.data[0]?.dprem01,
+                    "JointLifeSumAssured": data.getGroupCoiResponse.data[0]?.jointLifeSumAssured,
+                    "GroupDisabilityRiderSumAssured": "",
+                    "GroupDisabilityRiderPremium": "",
+                    "GroupAdditionalTermRiderSumAssured": "",
+                    "GroupAdditionalTermRiderPremium": "",
+                    "GroupAdditionalSpouseRiderSumAssured": "",
+                    "GroupAdditionalSpouseRiderPremium": "",
+                    "GroupProtectionAccidentalRiderSumAssured": "",
+                    "GroupProtectionAccidentalRiderPremium": "",
+                    "GroupProtectionTerminalRiderSumAssured": "",
+                    "GroupProtectionTerminalRiderPremium": "",
+                    "TotalRiderPremium": "",
+                    "TotalPremium": "",
+                    // "Transaction": data.getGroupCoiResponse.data[0]?.loanScheduler
+                }
+            };
+            // let transactionArray = [];
+            data.getGroupCoiResponse.data[0].loanScheduler.forEach(function(e){transactionArray.push({
+                "Loan_in_Years": "",
+                "Loan_Term_Years": e.mrtamnth,
+                "Loan_Amount": e.suminsu
+            })});
+            requestData.data.Transaction = transactionArray;
+            break;
+        case "Health":
+            requestData = {
+                "triggerName": "IFL_OnDemand_Hospicare",
+                "to": [],
+                "cc": [],
+                "bcc": [],
+                "mobileNumber": data.getGroupCoiResponse.data[0]?.mobileNo,
+                "communicationCode": "0",
+                "attachementRequired": "yes",
+                "isPdfRequired": true,
+                "data": {
+                    "HeaderName": data.getGroupCoiResponse.data[0]?.masterPolicyHolder,
+                    "UIN": data.getGroupCoiResponse.data[0]?.UIN,
+                    "Address": data.getGroupCoiResponse.data[0]?.addressLine01 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine02 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine03 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine04 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine05,
+                    "MasterPolicyholderName": data.getGroupCoiResponse.data[0]?.memberName,
+                    "MasterPolicyNo": data.getGroupCoiResponse.data[0]?.masterPolicyNo,
+                    "BaseSumAssured": data.getGroupCoiResponse.data[0]?.sumAssured,
+                    "InstallmentPremium": data.getGroupCoiResponse.data[0]?.installmentPremium,
+                    "PaymentFrequency": data.getGroupCoiResponse.data[0]?.premiumPaymentFrequency,
+                    "COINumber": data.getGroupCoiResponse.data[0]?.coiNo,
+                    "MemberNumber": data.getGroupCoiResponse.data[0]?.memberNo,
+                    "MemberAge": data.getGroupCoiResponse.data[0]?.memberAge,
+
+                    "ReferenceNumber": data.getGroupCoiResponse.data[0]?.applicationNo,
+                    "NumberCashBenefit": data.getGroupCoiResponse.data[0]?.noofHospitalCashBenefitDuringTermOfThePolicy,
+                    "PolicyPeriod": data.getGroupCoiResponse.data[0]?.policyPeriod,
+                    "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
+                    "PercentageShare": data.getGroupCoiResponse.data[0]?.nomineePercentage,
+                    "AgeOfNominee": data.getGroupCoiResponse.data[0]?.ageOfNominee,
+                    "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.relationshipOfNominee,
+                    "AppointeeName": data.getGroupCoiResponse.data[0]?.appointeeName,
+                    "relationshipOfNominee": data.getGroupCoiResponse.data[0]?.relationshipOfAppointeeWithNominee,
+                    "PolicyCommensementDate": data.getGroupCoiResponse.data[0]?.policyCommencementDate ,
+                    "RiskCommensementDate":data.getGroupCoiResponse.data[0]?.memberRiskCommencementDate ,
+                    "RiskCessationDate": data.getGroupCoiResponse.data[0]?.memberRiskCessationDate,
+                    "PremiumDuteDate": data.getGroupCoiResponse.data[0]?.premiumDueDate,
+                    "TotalPremium": data.getGroupCoiResponse.data[0]?.totalPremium
+                }
+            };
+            break;
+        case "Micro":
+            requestData = {
+                "triggerName": "IFL_OnDemand_Micro",
+                "to": [],
+                "cc": [],
+                "bcc": [],
+                "mobileNumber": data.getGroupCoiResponse.data[0]?.mobileNo,
+                "communicationCode": "0",
+                "attachementRequired": "yes",
+                "isPdfRequired": true,
+                "data": {
+                    "HeaderName": "",
+                    "UIN": data.getGroupCoiResponse.data[0]?.UIN,
+                    "Address": data.getGroupCoiResponse.data[0]?.addressLine01 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine02 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine03 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine04 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine05,
+                    "MasterPolicyholderName": data.getGroupCoiResponse.data[0]?.masterPolicyHolderName,
+                    "MasterPolicyNo": data.getGroupCoiResponse.data[0]?.masterPolicyNumber,
+                    "CoverType": data.getGroupCoiResponse.data[0]?.CoverType,
+                    "LoanNo": data.getGroupCoiResponse.data[0]?.loanNo,
+                    "DateOfBirth": data.getGroupCoiResponse.data[0]?.memberDateOfBirth,
+                    "JointBorrowerDateOfBirth": data.getGroupCoiResponse.data[0]?.borrowerDOB,
+                    "Gender": data.getGroupCoiResponse.data[0]?.memberGender,
+                    "JointBorrowerGender": data.getGroupCoiResponse.data[0].jointborrowerGender,
+                    "MemberNumber": data.getGroupCoiResponse.data[0]?.memberNumber,
+                    "PrimaryBorrowerName": data.getGroupCoiResponse.data[0]?.borrowerName,
+                    "loanType": data.getGroupCoiResponse.data[0]?.loanType,
+                    "DateOfBirth": data.getGroupCoiResponse.data[0]?.borrowerDOB,
+                    "Gender": data.getGroupCoiResponse.data[0]?.borrowerGender,
+                    "MemberNumber": data.getGroupCoiResponse.data[0]?.borrowerMemberID,
+                    "JointBorrowerName": data.getGroupCoiResponse.data[0]?.secondaryBorrowerName,
+                    "JointBorrowerDateOfBirth": data.getGroupCoiResponse.data[0]?.jointMemberDOB,
+                    "JointBorrowerGender": data.getGroupCoiResponse.data[0]?.jointborrowerGender,
+                    "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
+                    "PercentageShare": data.getGroupCoiResponse.data[0]?.percentageShare,
+                    "AgeOfNominee": data.getGroupCoiResponse.data[0]?.nomineeAge,
+                    "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.relationshipOfNominee,
+                    "AppointeeName": data.getGroupCoiResponse.data[0]?.appointeeName,
+                    "RelationshipOfAppointee": data.getGroupCoiResponse.data[0]?.relationshipOfAppointee,
+                    "coiNo": data.getGroupCoiResponse.data[0]?.coiNo,
+                    "loanAccountNumber": data.getGroupCoiResponse.data[0]?.loanNo,
+                    "LoanAmount": data.getGroupCoiResponse.data[0]?.cvrLoanAmt,
+                    "Out_loan_term": data.getGroupCoiResponse.data[0]?.coverTerm,
+        
+                    "DPREM01": data.getGroupCoiResponse.data[0]?.dprem01,
+                    "DPREM02": data.getGroupCoiResponse.data[0]?.dprem02,
+                    "SumAssured": data.getGroupCoiResponse.data[0]?.sumassured,
+                    "SumAssuredType": data.getGroupCoiResponse.data[0]?.typeOfCover,
+                    "CoverType": data.getGroupCoiResponse.data[0]?.typeOfCover,
+                    "InterestRate": data.getGroupCoiResponse.data[0]?.interestRate,
+                    "PAYMTH": data.getGroupCoiResponse.data[0]?.paymth,
+                    "CoverTerms": data.getGroupCoiResponse.data[0]?.coverTerm,
+                    "PremiumPayment": data.getGroupCoiResponse.data[0]?.premiumPaymentTerm,
+                    "Terms": data.getGroupCoiResponse.data[0]?.coverTerm,
+                    "PaymentFrequency": data.getGroupCoiResponse.data[0]?.premiumPayingFrequency,
+                    "coverCommencementDate": data.getGroupCoiResponse.data[0]?.coverCommencementDate,
+                    "CoverCeasingDate": data.getGroupCoiResponse.data[0]?.coverEndDate,
+                    "PremiumDuteDate": data.getGroupCoiResponse.data[0]?.pduedat,
+                    "LastPremiumDuteDate": data.getGroupCoiResponse.data[0]?.pduedat,
+                    "JointLifeSumAssured": data.getGroupCoiResponse.data[0]?.sumassuredJointBorrower,
+                    "JointBorrowerSumAssured": data.getGroupCoiResponse.data[0]?.sumassuredJointBorrower,
+
+
+                    "JointMemberNumber":data.getGroupCoiResponse.data[0]?.jointborrowerMemberID,
+                    // "SumAssured": "",
+                    "JointLifeSumAssured": data.getGroupCoiResponse.data[0]?.jointLifeSumAssured,
+                    // "JointBorrowerSumAssured": "",
+                    // "SumAssuredType": "",
+                    "CoverageOption": "",
+                    "InstallmentPremium": "",
+                    "InstallmentPremium2": "",
+                    // "InterestRate": "",
+                    "PaymentMode": "",
+                    // "PremiumPayment": "",
+                    // "PaymentFrequency": "",
+                    // "CoverTerms": "",
+                    // "Terms": "",
+                    // "PrimaryBorrowerName": "",
+                    // "JointBorrowerName": "",
+                    "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
+                    "PercentageShare": data.getGroupCoiResponse.data[0]?.percentageShare,
+                    "AgeOfNominee": data.getGroupCoiResponse.data[0]?.nomineeAge,
+                    "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.relationshipOfNominee,
+                    "AppointeeName": data.getGroupCoiResponse.data[0]?.appointeeName,
+                    "RelationshipOfAppointee": data.getGroupCoiResponse.data[0]?.relationshipOfAppointee,
+                    // "CoverCeasingDate": "",
+                    // "PremiumDuteDate": "",
+                    // "LastPremiumDuteDate": "",
+                    "TotalPremium": "",
+                    // "Transaction": data.getGroupCoiResponse.data[0]?.loanScheduler
+                }
+            };
+            // let transactionArray = [];
+            data.getGroupCoiResponse.data[0].loanScheduler.forEach(function(e){transactionArray.push({
+                "Loan_in_Years": "",
+                "Loan_Term_Years": e.mrtamnth,
+                "Loan_Amount": e.suminsu
+            })});
+            requestData.data.Transaction = transactionArray;
+            break;
+        case "GTL":
+            requestData = {
+                "triggerName": "IFL_OnDemand_GTL",
+                "to": [],
+                "cc": [],
+                "bcc": [],
+                "mobileNumber": data.getGroupCoiResponse.data[0]?.mobileNo,
+                "communicationCode": "0",
+                "attachementRequired": "yes",
+                "isPdfRequired": true,
+                "data": {
+                    // "HeaderName": "",
+                    "UIN": data.getGroupCoiResponse.data[0]?.UIN,
+                    "Address": data.getGroupCoiResponse.data[0]?.addressLine01 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine02 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine03 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine04 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine05,
+                    "MasterPolicyholderName": data.getGroupCoiResponse.data[0]?.masterPolicyHolderName,
+                    "MobileNo": data.getGroupCoiResponse.data[0]?.mobileNo,
+                    "MasterPolicyNo": data.getGroupCoiResponse.data[0]?.masterPolicyNumber,
+                    "BaseSumAssured": data.getGroupCoiResponse.data[0]?.sumassured,
+                    "CoverType": "",
+                    "LoanNo": "",
+                    "DateOfBirth": data.getGroupCoiResponse.data[0]?.borrowerDOB,
+                    "JointBorrowerDateOfBirth": "",
+                    "JointMemberName": data.getGroupCoiResponse.data[0]?.jointBorrowerName,
+                    "JointMemberDOB": data.getGroupCoiResponse.data[0]?.secondaryBorrowerDOB,
+                    "Gender": data.getGroupCoiResponse.data[0]?.borrowerGender,
+                    "JointBorrowerGender": "",
+                    "MemberNumber": data.getGroupCoiResponse.data[0]?.memberNumber,
+                    "HeaderName": data.getGroupCoiResponse.data[0]?.memberName,
+                    "MemberAge": data.getGroupCoiResponse.data[0]?.memberAge,
+                    "JointMemberNumber": "",
+                    "SumAssured": data.getGroupCoiResponse.data[0]?.sumassuredJointBorrower,
+                    "JointLifeSumAssured": data.getGroupCoiResponse.data[0]?.jointLifeSumAssured,
+                    "JointBorrowerSumAssured": "",
+                    "SumAssuredType": "",
+                    "CoverageOption": "",
+                    "InstallmentPremium": "",
+                    "InstallmentPremium2": "",
+                    "InterestRate": "",
+                    "PaymentMode": "",
+                    "PremiumPayment": "",
+                    "PaymentFrequency": "",
+                    "BasePremiumPaid": data.getGroupCoiResponse.data[0]?.basePremiumPaid,
+                    "PayPremiumingFrequency": data.getGroupCoiResponse.data[0]?.premiumPayingFrequency,
+                    "COINumber": data.getGroupCoiResponse.data[0]?.coiNo,
+                    "CoverTerms": "",
+                    "Terms": "",
+                    "PrimaryBorrowerName": "",
+                    "JointBorrowerName": "",
+                    "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
+                    "PercentageShare": data.getGroupCoiResponse.data[0]?.percentageShare,
+                    "AgeOfNominee": data.getGroupCoiResponse.data[0]?.nomineeAge,
+                    "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.relationshipOfNominee,
+                    "AppointeeName": data.getGroupCoiResponse.data[0]?.appointeeName,
+                    "RelationshipOfAppointee": data.getGroupCoiResponse.data[0]?.relationshipOfAppointee,
+                    "CoverCeasingDate": "",
+                    "PremiumDuteDate": "",
+                    "LastPremiumDuteDate": "",
+                    "TotalPremium": data.getGroupCoiResponse.data[0]?.totalPremiumAmount,
+                    "PremiumPayingFrequency": data.getGroupCoiResponse.data[0]?.premiumPayingFrequency,
+                }
+            };
+            break;
+        default:
+            console.log("Identifier Not Found")
+            break;
+    }
+
+
+    return requestData;
 }

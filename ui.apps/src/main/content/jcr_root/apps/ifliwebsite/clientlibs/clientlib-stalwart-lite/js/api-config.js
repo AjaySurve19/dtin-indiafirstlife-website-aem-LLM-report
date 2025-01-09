@@ -52,6 +52,8 @@
             "getQrCodeMasterDetails": ocdObj['tyk_ndp_apiDomain'] + "/website_data/getQrCodeMasterDetails",
             "lmsLeadCreation": ocdObj['tyk_ndp_apiDomain'] + "/api_lmsleadcreation/",
             "gettrackclaimdata": ocdObj['tyk_ndp_apiDomain'] + "/gettrackclaimdata/",
+            "getGroupCoiDetails": ocdObj['tyk_ndp_apiDomain'] + "/getgroupcoidetails/",
+            "coiWebHooks": ocdObj['tyk_ndp_apiDomain'] + "/website_data/getFciWebhookDetails",
 
         }
         return {
