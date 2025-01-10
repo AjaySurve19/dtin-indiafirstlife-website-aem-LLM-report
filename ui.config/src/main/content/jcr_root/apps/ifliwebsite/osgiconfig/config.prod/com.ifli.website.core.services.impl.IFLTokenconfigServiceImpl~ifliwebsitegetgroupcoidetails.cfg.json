@@ -1,0 +1,8 @@
+// Configuration created by Apache Sling JCR Installer
+{
+  "apiEndpoint":"https://apig.indiafirstlife.com/getgroupcoidetails/",
+  "siteNameIdentifier":"api_coi_tokenization",
+  "authorization":"Basic Yzc3YjdlOGIwZWEzNDIxZGE3NDdlYjQ4YjY5NzhjZjQ6WkRsbFlXRmlaVGd0TlRka05DMDBOalZsTFRreFl6Z3RZamMzWVRGaU9XRm1NVEpo",
+  "apiKey":"api_coi_tokenization",
+  "granttype":"client_credentials"
+}
