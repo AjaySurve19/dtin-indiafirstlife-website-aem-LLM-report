@@ -16,6 +16,22 @@ $(document).ready(function () {
             })
         })
     }
+
+    $("#productName ul li:first-child").addClass('active')
+
+    // if (document.querySelector(".popup-thankyou") != null) {
+    //     document.querySelector(".popup-thankyou").addEventListener('click', function (event) {
+    //         if (event.target === document.querySelector(".popup-thankyou")) {
+    //             thankYouPopup.style.display = 'none';
+    //             document.body.style.overflow = 'auto'; // Enable scrolling
+    //         } else if (event.target === document.querySelector(".popup-thankyou-section")) {
+    //             thankYouPopup.style.display = 'none';
+    //             document.body.style.overflow = 'auto'; // Enable scrolling
+    //         }
+    //         document.querySelector(".pmjjby-banner-form #cal-inp").value = "";
+    //         document.querySelector(".pmjjby-banner-form .register-wrapper input").value = "";
+    //     })
+    // }
     // Loop through each dropdown container
     $('.dropdown_container').each(function () {
         // Set the default value to the first option within this dropdown
@@ -98,7 +114,6 @@ $(document).ready(function () {
         if (validcounter == document.querySelectorAll(".pmjjby-banner-form .left_side_inputs_wrap input").length) {
             formvaldation = true;
         }
-
         if (formvaldation) {
             groupDetailsTokan().then(function (access_token) {
                 callGetFSurrenderForm(access_token).then(function (res) {
@@ -111,6 +126,7 @@ $(document).ready(function () {
                             console.log(response);
                             coiPdfGen(response, requestBody).then(function (res) {
                                 console.log(res); // remove this later
+                                $('.errorRemove').remove();
                                 if (res.status == 200 && res.message.includes("Successfully")) {
                                     downloadDocument("COI Form", "", "", window.location.href.split("/").pop().split(".")[0].split("#")[0], "");
                                     const base64String = res?.fileContent; // Assuming x.byteStream contains the Base64 string representing the PDF data
@@ -131,7 +147,12 @@ $(document).ready(function () {
                                         document.querySelector('.iflloader-section').style.display = "none";
 
                                     }
-                                    document.querySelector('.popup-thankyou').style.display = 'none'; 9
+                                    if (res?.msg) {
+                                        $('.left_side_wrapper').before(`<span class="error2-txt errorRemove">${res?.msg}</span>`)
+                                    } else {
+                                        $('.left_side_wrapper').before(`<span class="error2-txt errorRemove">${'Somthing is Wrong'}</span>`)
+                                    }
+                                    document.querySelector('.popup-thankyou').style.display = 'none';
                                 }
                             })
                         }).catch(function (err) {
@@ -143,7 +164,6 @@ $(document).ready(function () {
                 });
             });
         }
-
     });
 
     crossIconFunctionalityEvents();
@@ -437,40 +457,6 @@ function requestGenerate(data, identifer) {
                     "GroupCriticalRiderPremium": data.getGroupCoiResponse.data[0]?.riderDetails[0]?.depnt1[0]?.rider1[0]?.riderPremium,
                     "typeOfCover": data.getGroupCoiResponse.data[0]?.typeOfCover,
                     "loanNo": data.getGroupCoiResponse.data[0]?.loanNo,
-                    "Nominee": [
-                        {
-                            "NomineeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[0].bnfname,
-                            "PercentageShare": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[0].bfnper,
-                            "AgeOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[0].bnfage,
-                            "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[0].bnfrel,
-                            "AppointeeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[0].bnfappname,
-                            "RelationshipOfAppointee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[0].bnfrelapp,
-                        },
-                        {
-                            "NomineeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[1].bnfname,
-                            "PercentageShare": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[1].bfnper,
-                            "AgeOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[1].bnfage,
-                            "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[1].bnfrel,
-                            "AppointeeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[1].bnfappname,
-                            "RelationshipOfAppointee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[1].bnfrelapp,
-                        },
-                        {
-                            "NomineeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[2].bnfname,
-                            "PercentageShare": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[2].bfnper,
-                            "AgeOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[2].bnfage,
-                            "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[2].bnfrel,
-                            "AppointeeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[2].bnfappname,
-                            "RelationshipOfAppointee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[2].bnfrelapp,
-                        },
-                        {
-                            "NomineeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[3].bnfname,
-                            "PercentageShare": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[3].bfnper,
-                            "AgeOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[3].bnfage,
-                            "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[3].bnfrel,
-                            "AppointeeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[3].bnfappname,
-                            "RelationshipOfAppointee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0].bnf1[3].bnfrelapp,
-                        }
-                    ],
                     "borrowerName": data.getGroupCoiResponse.data[0]?.borrowerName,
                     "borrowerDOB": data.getGroupCoiResponse.data[0]?.borrowerDOB,
                     "borrowerGender": data.getGroupCoiResponse.data[0]?.borrowerGender,
@@ -512,12 +498,37 @@ function requestGenerate(data, identifer) {
                 }
             };
             // let transactionArray = [];
-            data.getGroupCoiResponse.data[0].loanScheduler.forEach(function(e){transactionArray.push({
-                "Loan_in_Years": "",
-                "Loan_Term_Years": e.mrtamnth,
-                "Loan_Amount": e.suminsu
-            })});
+            data.getGroupCoiResponse.data[0].loanScheduler.forEach(function (e) {
+                transactionArray.push({
+                    "Loan_in_Years": "",
+                    "Loan_Term_Years": e.mrtamnth,
+                    "Loan_Amount": e.suminsu
+                })
+            });
             requestData.data.Transaction = transactionArray;
+            let nominees = [];
+
+            // Get the bnfcryDetails array (which contains multiple nominee details)
+            const bnfcryDetails = data.getGroupCoiResponse.data[0]?.bnfcryDetails || [];
+
+            if (bnfcryDetails.length > 0) {
+                // Loop through each bnfcryDetails item (which could contain multiple nominees)
+                nominees = bnfcryDetails.flatMap((bnfcry) =>
+                    (bnfcry?.bnf1 || []).map(bnf => ({
+                        "NomineeName": bnf.bnfname,
+                        "PercentageShare": bnf.bfnper,
+                        "AgeOfNominee": bnf.bnfage,
+                        "RelationshipOfNominee": bnf.bnfrel,
+                        "AppointeeName": bnf.bnfappname,
+                        "RelationshipOfAppointee": bnf.bnfrelapp
+                    }))
+                );
+            } else {
+                nominees = [];  // If bnfcryDetails is empty, set nominees as an empty array.
+            }
+
+            requestData.data.Nominee = nominees
+            // console.log(nominees);
             break;
         case "Health":
             requestData = {
@@ -551,8 +562,8 @@ function requestGenerate(data, identifer) {
                     "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.relationshipOfNominee,
                     "AppointeeName": data.getGroupCoiResponse.data[0]?.appointeeName,
                     "relationshipOfNominee": data.getGroupCoiResponse.data[0]?.relationshipOfAppointeeWithNominee,
-                    "PolicyCommensementDate": data.getGroupCoiResponse.data[0]?.policyCommencementDate ,
-                    "RiskCommensementDate":data.getGroupCoiResponse.data[0]?.memberRiskCommencementDate ,
+                    "PolicyCommensementDate": data.getGroupCoiResponse.data[0]?.policyCommencementDate,
+                    "RiskCommensementDate": data.getGroupCoiResponse.data[0]?.memberRiskCommencementDate,
                     "RiskCessationDate": data.getGroupCoiResponse.data[0]?.memberRiskCessationDate,
                     "PremiumDuteDate": data.getGroupCoiResponse.data[0]?.premiumDueDate,
                     "TotalPremium": data.getGroupCoiResponse.data[0]?.totalPremium
@@ -600,7 +611,7 @@ function requestGenerate(data, identifer) {
                     "loanAccountNumber": data.getGroupCoiResponse.data[0]?.loanNo,
                     "LoanAmount": data.getGroupCoiResponse.data[0]?.cvrLoanAmt,
                     "Out_loan_term": data.getGroupCoiResponse.data[0]?.coverTerm,
-        
+
                     "DPREM01": data.getGroupCoiResponse.data[0]?.dprem01,
                     "DPREM02": data.getGroupCoiResponse.data[0]?.dprem02,
                     "SumAssured": data.getGroupCoiResponse.data[0]?.sumassured,
@@ -620,7 +631,7 @@ function requestGenerate(data, identifer) {
                     "JointBorrowerSumAssured": data.getGroupCoiResponse.data[0]?.sumassuredJointBorrower,
 
 
-                    "JointMemberNumber":data.getGroupCoiResponse.data[0]?.jointborrowerMemberID,
+                    "JointMemberNumber": data.getGroupCoiResponse.data[0]?.jointborrowerMemberID,
                     // "SumAssured": "",
                     "JointLifeSumAssured": data.getGroupCoiResponse.data[0]?.jointLifeSumAssured,
                     // "JointBorrowerSumAssured": "",
@@ -650,11 +661,13 @@ function requestGenerate(data, identifer) {
                 }
             };
             // let transactionArray = [];
-            data.getGroupCoiResponse.data[0].loanScheduler.forEach(function(e){transactionArray.push({
-                "Loan_in_Years": "",
-                "Loan_Term_Years": e.mrtamnth,
-                "Loan_Amount": e.suminsu
-            })});
+            data.getGroupCoiResponse.data[0].loanScheduler.forEach(function (e) {
+                transactionArray.push({
+                    "Loan_in_Years": "",
+                    "Loan_Term_Years": e.mrtamnth,
+                    "Loan_Amount": e.suminsu
+                })
+            });
             requestData.data.Transaction = transactionArray;
             break;
         case "GTL":
