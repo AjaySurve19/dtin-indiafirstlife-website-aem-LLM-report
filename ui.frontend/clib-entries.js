@@ -117,6 +117,7 @@ const commonComponents = {
   giftcitygraphcomp: SOURCE_ROOT + '/clientlibs/gift-city/gift-city-graph-comp/main.ts',
   qrcodecomp: SOURCE_ROOT + '/clientlibs/qrcode/qrcode-comp/main.ts',
   giftcitythankyou: SOURCE_ROOT + '/clientlibs/gift-city/gift-city-thankyou/main.ts',
+  incometaxcampaign: SOURCE_ROOT + '/clientlibs/incometax-campaign/main.ts',
 }
 
 const learnOverviewComponents = {

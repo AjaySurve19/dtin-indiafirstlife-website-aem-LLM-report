@@ -129,11 +129,39 @@
     .dropdown_section {
       .dropdown_container {
         .selectedText {
-          color: $Aubergine;
-          font-family: "Devanagari MT";
-          font-size: rem(18px);
-          font-weight: map-get($font-weights, bold);
+          // color: $Aubergine;
+          // font-family: "Devanagari MT";
+          // font-size: rem(18px);
+          // font-weight: map-get($font-weights, bold);
         }
+      }
+    }
+  }
+}
+
+.campaign-header {
+  .dropdown_container {
+    &::after {
+      height: 21px;
+    }
+    .lang_dropdown {
+      @include mobile {
+        left: auto;
+      }
+    }
+  }
+}
+
+.ubi-image {
+  .header-logo {
+    .logo-image {
+      width: 366px;
+      height: 70px;
+  
+      @include mobile {
+        width: 264px;
+        height: 65px;
+        object-fit: cover;
       }
     }
   }
