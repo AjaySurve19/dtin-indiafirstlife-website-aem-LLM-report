@@ -214,8 +214,7 @@ const cliArray = [
   { name: 'giftcitygraphcomp', module: 'gift-city' },
   { name: 'giftcitythankyou', module: 'gift-city' },
   { name: 'qrcodecomp', module: 'qrcode' },
-
-
+  { name: 'incometaxcampaign', module: 'incometaxcampaign' },
 
 
 ]

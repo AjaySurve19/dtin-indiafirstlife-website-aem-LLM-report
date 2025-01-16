@@ -1,0 +1,123 @@
+@import "./../../common/common-style/css/responsive";
+@import "./../../common/common-style/css/fonts";
+@import "./../../common/common-style/css/color";
+
+.it-campaign-banner {
+
+    .teaser-with-picture-tag {
+        border-radius: 16px;
+        background: linear-gradient(126deg, #E16E38 -5.23%, #DA3832 117.52%);
+        @include mobile{
+            border-radius: 12px;
+        }
+
+        .cmp-teaser {
+            display: flex;
+            justify-content: space-between;
+            font-family: $gotham-pro;
+
+            .cmp-teaser__content {
+                padding-bottom: 40px;
+                padding-left: 64px;
+                padding-top: 40px;
+                @include mobile {
+                    padding-top: 16px;
+                    padding-left: 16px;
+                    padding-bottom: 16px;
+                   
+                }
+
+                .cmp-teaser__title {
+                    color: #fff;
+                    font-size: rem(28px);
+                    font-style: normal;
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 30.24px;
+                    padding-bottom: 11px;
+
+                    @include mobile {
+                        font-size: rem(19px);
+                        line-height: 20.52px;
+                        /* 20.52px */
+                        padding-bottom: 12px;
+                    }
+
+                }
+
+                .cmp-teaser__description {
+                    color: #FFF;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 22.4px;
+                    /* 22.4px */
+                    padding-bottom: 16px;
+
+                    @include mobile {
+                        font-size: rem(11px);
+                        line-height: 16.5px;
+                        padding-bottom: 12px;
+                    }
+                }
+
+                .cmp-teaser__action-link {
+                    border-radius: 100px;
+                    background:  #19417A;
+                    padding: 10.5px 24px;
+                    color:  #FFF;
+                    font-size: rem(16px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 18.56px;
+                    padding-right: 64px;
+                    position: relative;
+                    display: inline-flex;
+                    @include mobile{
+                        font-size:rem(12px);
+                        line-height: 13.92px; /* 13.92px */
+                        padding: 10.5px 4px 10.5px 14px;
+                        padding-right: 42px;
+
+                    }
+                    &::after{
+                        height: 24px;
+                        // content: url("/content/dam/ifliwebsite/banner/incometax-campaign/white-arrow.svg");
+                        content: url("/content/dam/ifliwebsite/banner/incometax-campaign/white-arrow.svg");
+                        width: 24px;
+                        position: absolute;
+                        top: 8px;
+                        right: 24px;
+                        transform: scale(1);
+                        @include mobile{
+                            right: 13px;
+                            top:6px;
+                            width:20px;
+                            height: 20px;
+                        }
+                    }
+                }
+            }
+            .cmp-teaser__picture-wrap{
+                display: flex;
+                justify-content: end;
+                .cmp-teaser__image{
+                    max-width:399px;
+                    // max-height: 221px;
+                    @include mobile{
+                        max-width: 190px;
+                        // max-height: 214px;
+                    }
+
+                    img{
+
+                       width: 100%;
+                        height: 100%;
+                        @include mobile{
+                            max-width: 190px;
+                            width: unset;
+                            border-radius: 0 12px 12px 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

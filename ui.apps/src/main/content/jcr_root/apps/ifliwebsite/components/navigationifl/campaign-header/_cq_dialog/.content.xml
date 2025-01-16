@@ -173,6 +173,14 @@
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                 fieldLabel="Product Link"
                                                                                 name="./prodcutButtonLink"/>
+                                                                            <hideHelpButton
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                fieldLabel="Product Link"
+                                                                                text="Hide Help Button"
+                                                                                uncheckedValue="false"
+                                                                                value="true"
+                                                                                name="./hideHelpButton"/>
                                                                             <HelpButtonText
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"

@@ -13,7 +13,7 @@
                 </a>
             </div>
             <div class="dropdown_section">
-                <div class="dropdown_container login-dropdwn-evt rotate_img" data-sly-test="${properties.activeLang}">
+                <div class="dropdown_container login-dropdwn-evt " data-sly-test="${properties.activeLang}">
                     <div class="dropdown_wrap">
                         <p class="selectedText">${properties.activeLang}</p>
                         <sly data-sly-list.languageDropdown="${resource.children}">
@@ -30,7 +30,7 @@
                     </div>
                 </div>
             </div>
-            <div class="buttons white-btn campaign-header-button ${properties.showIconInMobile ? 'without-text' : ''}" id="${properties.HelpButtonID}">
+            <div data-sly-test="${!properties.hideHelpButton}" class="buttons white-btn campaign-header-button ${properties.showIconInMobile ? 'without-text' : ''}" id="${properties.HelpButtonID}">
                 <a href="${properties.HelpButtonLink}" class="logo-href">
                     <img src="${properties.helpLogo}" alt="" class="button-img" data-sly-test="${properties.helpLogo}">
                     <span data-sly-test="${properties.HelpButtonText}" class="${properties.showIconInMobile ? 'mobile-dsp-none' : ''}">${properties.HelpButtonText}</span>

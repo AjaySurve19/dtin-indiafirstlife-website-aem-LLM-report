@@ -1,4 +1,4 @@
-import { headerctaClick } from "../../../analytics/js/data-layer";
+import { headerctaClick, selectLanguage} from "../../../analytics/js/data-layer";
 
 document.addEventListener('DOMContentLoaded', function () {
     $('.campaign-header-button').on('click', function (event) {
@@ -19,5 +19,10 @@ document.addEventListener('DOMContentLoaded', function () {
         let ctaText = "help center";
         let componentName = "header";
         headerctaClick(ctaText, componentName, "");
+    });
+    $(".campaign-header-wrapper .dropdown_section .dropdown-content li").on('click',function(event){
+        let selectedLanguage = event.currentTarget.dataset.value;
+        let componentName = "header";
+        selectLanguage(selectedLanguage,componentName,'');
     });
 })
