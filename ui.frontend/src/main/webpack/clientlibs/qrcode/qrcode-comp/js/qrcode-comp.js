@@ -5,12 +5,22 @@ document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
     submitbtnfunctionality();
 
+    $('#branchCode, #ifscCode').on('input', function () {
+        let inputValue = $(this).val();
+        // Capitalize the entire input value
+        inputValue = inputValue.toUpperCase();
+        $(this).val(inputValue);
+    });
+
+    $('.input-div.firstName input').attr('tabindex', 2);
+    $('.input-div.lastName input').attr('tabindex', 3);
+
     const chooseGoalObjMapping = {
-        "Plan your Child’s Future": ["Little Champ Plan", "Long Guaranteed Income Plan", "Wealth Maximiser"],
-        "Plan to Save Tax": ["Money Balance", "Cashback Plan", "Mahajeevan Plus Plan", "Fortune Plus Plan", "Smart Pay Plan", "Guaranteed Benefit Plan", "Smart Save Plan"],
-        "Plan your Retirement": ["Guaranteed Pension Plan", "Guaranteed Annuity Plan", "Long Guaranteed Income Plan", "Guaranteed Retirement Plan"],
-        "Plan for Savings": ["Guaranteed Benefit Plan", "Long Guaranteed Income Plan", "Fortune Plus Plan", "Smart Pay Plan", "Money Balance Plan", "Saral Bachat Bima Plan"],
-        "Plan for Protection": ["Guaranteed Protection Plan", "E term Plus", "Life Plan", "Anytime Plan", "Saral Jeevan Bima Plan"],
+        "Plan your Child’s Future": ["IndiaFirst Life Little Champ Plan", "IndiaFirst Life Long Guaranteed Income Plan", "IndiaFirst Life Wealth Maximizer Plan"],
+        "Plan to Save Tax": ["IndiaFirst Money Balance Plan", "Cashback Plan", "IndiaFirst Life Mahajeevan Plus Plan", "IndiaFirst Life Smart Pay Plan", "IndiaFirst Life Guaranteed Benefit Plan", "IndiaFirst Smart Save Plan"],
+        "Plan your Retirement": ["IndiaFirst Life Guaranteed Pension Plan", "IndiaFirst Life Guaranteed Annuity Plan", "IndiaFirst Life Long Guaranteed Income Plan", "IndiaFirst Guaranteed Retirement Plan"],
+        "Plan for Savings": ["IndiaFirst Life Guaranteed Benefit Plan", "IndiaFirst Life Long Guaranteed Income Plan", "IndiaFirst Life Fortune Plus Plan", "IndiaFirst Life Smart Pay Plan", "IndiaFirst Money Balance Plan", "IndiaFirst Life Saral Bachat Bima Plan"],
+        "Plan for Protection": ["IndiaFirst Life Guaranteed Protection Plan", "IndiaFirst Life e-Term Plus Plan", "IndiaFirst Life Plan", "IndiaFirst Anytime Plan", "IndiaFirst Life Saral Jeevan Bima Plan"],
     }
 
     let chooseGoal = document.querySelectorAll('.qrcode-form .chooseGoal .dropdown-content li')
@@ -29,53 +39,55 @@ document.addEventListener('DOMContentLoaded', function () {
         })
     })
 
-    // Attach the error checking function to click events
-    Array.from($('.dropdown_container.qrcodeform-dropdown li')).forEach(function (eleLi) {
-        $(eleLi).on('click', function (event) {
-            let curTarget = event.target.closest('li');
-            if ($(curTarget).attr('data-value').toLowerCase() == 'select') {
-                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').next().addClass('dsp-block');
-                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').next().text('This field is required');
-                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').addClass('error-active');
-            } else {
-                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').next().addClass('dsp-none');
-                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').next().text('');
-                $(curTarget).parents('.dropdown_container.qrcodeform-dropdown').removeClass('error-active');
+    if (document.getElementById('branchCode')) {
+        let branchCode = document.getElementById('branchCode');
+        $('#branchCode').on('input', function () {
+            let branchCodeDetailsObj = {
+                "qrId": '',
+                "branchCode": branchCode.value,
+                "bmCode": "",
+                "ifscCode": ""
+            }
+            if (branchCode.value !== "" && branchCode.value.length >= 5) {
+                qrBranchFn(branchCodeDetailsObj);
             }
         })
-    })
+    }
 
-    $('#ifscCode').on('input', function (e) {
-        if (e.target.value == "") {
-            $('.staffDropdown .selectedText').html('Select');
-            $('.staffDropdown .selectedText').removeAttr('data-obj');
-            $('.staffDropdown .dropdown-content').html('');
-            $('.apiError').text('');
-        }
-    })
-
-    document.getElementById('ifscCode').addEventListener('input', async function (event) {
-        const ifscCodeEle = event.target;
-        const originalValue = ifscCodeEle.value;
-        const upperCaseValue = originalValue.toUpperCase();
-
-        ifscCodeEle.value = upperCaseValue;
-
-        if (upperCaseValue.length > 10) {
-            try {
-                const accessToken = await ifscCodeToken();
-                const res = await ifscCodeDetails(accessToken, upperCaseValue);
-                console.log(res.data[0]);
-
-                const branchCodeDetails = res.data[0];
-                qrBranchFn(branchCodeDetails);
-            } catch (error) {
-                console.error('An error occurred:', error);
+    // Check if the #ifscCode element exists in the DOM
+    if (document.getElementById('ifscCode')) {
+        $('#ifscCode').on('input', function (e) {
+            if (e.target.value == "") {
+                $('.staffDropdown .selectedText').html('Select');
+                $('.staffDropdown .selectedText').removeAttr('data-obj');
+                $('.staffDropdown .dropdown-content').html('');
+                $('.apiError').text('');
             }
-        } else {
-            console.log('IFSC code value not valid');
-        }
-    });
+        });
+
+        document.getElementById('ifscCode').addEventListener('input', async function (event) {
+            const ifscCodeEle = event.target;
+            const originalValue = ifscCodeEle.value;
+            const upperCaseValue = originalValue.toUpperCase();
+
+            ifscCodeEle.value = upperCaseValue;
+
+            if (upperCaseValue.length > 10) {
+                try {
+                    const accessToken = await ifscCodeToken();
+                    const res = await ifscCodeDetails(accessToken, upperCaseValue);
+                    console.log(res.data[0]);
+
+                    const branchCodeDetails = res.data[0];
+                    qrBranchFn(branchCodeDetails);
+                } catch (error) {
+                    console.error('An error occurred:', error);
+                }
+            } else {
+                console.log('IFSC code value not valid');
+            }
+        });
+    }
 
     let links = document.querySelectorAll('.qrcode-btns-main-cont .qrcode-btns-teaser .cmp-teaser__action-link');
 
@@ -98,6 +110,29 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
     });
+
+    $(document).ready(function () {
+        // Delegate the event to the parent container
+        $(document).on('click', '.dropdown_container.qrcodeform-dropdown:visible li', function (event) {
+            let curTarget = event.target.closest('li'); // Get the clicked 'li' element
+            let dropdownContainer = $(curTarget).closest('.dropdown_container.qrcodeform-dropdown');
+            let errorMessageContainer = dropdownContainer.next(); // The element that holds error messages
+
+            // Check if the selected value is 'select'
+            if ($(curTarget).attr('data-value').toLowerCase() === 'select') {
+                // Show error message
+                errorMessageContainer.addClass('dsp-block');
+                errorMessageContainer.text('This field is required');
+                dropdownContainer.addClass('error-active');
+            } else {
+                // Hide error message
+                errorMessageContainer.removeClass('dsp-block');
+                errorMessageContainer.text('');
+                dropdownContainer.removeClass('error-active');
+            }
+        });
+    });
+
 });
 
 
@@ -107,6 +142,11 @@ function submitbtnfunctionality() {
     if (submitBtn) {
         submitBtn.addEventListener("click", function (event) {
             event.preventDefault();
+
+            // Validate form inputs
+            var form = $(this).closest(".qrcode-form").find(".input-wrapper");
+            var formValidation = isFormValid(form);
+
             // Validate dropdowns
             Array.from($('.dropdown_container.qrcodeform-dropdown:visible')).forEach(function (ele) {
                 if ($(ele).find('.selectedText').text().toLowerCase() == 'select') {
@@ -120,10 +160,6 @@ function submitbtnfunctionality() {
                     $(ele).removeClass('error-active');
                 }
             })
-
-            // Validate form inputs
-            var form = $(this).closest(".qrcode-form").find(".input-wrapper");
-            var formValidation = isFormValid(form);
 
             if (formValidation) {
                 console.log("form is valid");
@@ -145,7 +181,7 @@ function submitbtnfunctionality() {
                     $('.input-wrapper .right-icon-place').hide();
                     $('.qrcodeform-dropdown .selectedText').html('Select');
                     $('.qrcodeform-dropdown .selectedText').removeAttr('data-obj');
-                    $('.qrcodeform-dropdown .dropdown-content').html('');
+                    // $('.qrcodeform-dropdown .dropdown-content').html('');
                 }).catch(function (e) {
                     console.error(e)
 

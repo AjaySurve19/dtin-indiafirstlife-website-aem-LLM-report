@@ -97,7 +97,8 @@ export function qrBranchFn(branchCodeDetails) {
                 if (xhr.status >= 200 && xhr.status < 300) {
                     try {
                         const response = JSON.parse(xhr.responseText);
-                        renderDropdown(response.qrBranchList, branchCodeDetails);
+                        renderDropdown(response?.qrBranchList[0], branchCodeDetails);
+                        localStorage.setItem('obj', JSON.stringify(response.qrBranchList[0]))
                         resolve(response); // Resolve the promise with the response
                     } catch (error) {
                         console.error('Error parsing response:', error);
@@ -142,11 +143,47 @@ export function lmsLeadCreation() {
         let staffName = document.querySelector('.qrcode-form .staffDropdown .selectedText').textContent.trim();
         if (staffName === "Select") staffName = null;
 
-        let obj = JSON.parse(document.querySelector('.qrcode-form .staffDropdown .selectedText').dataset.obj);
+        // Check if the `.staffDropdown` is visible
+        const staffDropdown = document.querySelector('.qrcode-form .staffDropdown');
+        let isVisible = staffDropdown && staffDropdown.offsetParent !== null; // Ensure the element is visible
+
+        // const branchCodeEle = document.querySelector('.qrcode-form .branchCode');
+        // if (branchCodeEle !== null) {
+        //     isVisible = branchCodeEle && branchCodeEle.offsetParent !== null; // Ensure the element is visible
+        // }
+
+        let obj = null;
+
+        if (isVisible) {
+            // Try to get the object from the `data-obj` attribute of `.selectedText`
+            const selectedText = staffDropdown.querySelector('.selectedText');
+            if (selectedText && selectedText.dataset.obj) {
+                try {
+                    obj = JSON.parse(selectedText.dataset.obj);
+                } catch (e) {
+                    console.error('Error parsing data-obj attribute:', e);
+                }
+            }
+        } else {
+            // If the element is not visible, try to retrieve `obj` from localStorage
+            const storedObj = localStorage.getItem('obj');
+            if (storedObj) {
+                try {
+                    const parsedObj = JSON.parse(storedObj);
+                    obj = parsedObj;
+                } catch (e) {
+                    console.error('Error parsing object from localStorage:', e);
+                }
+            }
+        }
 
         let currentDate = new Date();
 
-        let branchCode = document.getElementById('branchCode').value;
+        let branchCode = document.getElementById('branchCode');
+
+        if (branchCode !== null && branchCode !== undefined) {
+            branchCode = branchCode.value
+        }
 
         // Validate required fields
         if (!firstName || !lastName || !mobileNumber || !email || !obj) {
@@ -154,13 +191,14 @@ export function lmsLeadCreation() {
         }
 
         let requestData = {
-            "SPCode": obj.spcode,
+            // "SPCode": obj.spcode ? obj.spcode : obj.spCode,
+            "SPCode": "B0088188",
             "Email": email,
             "ProductName": productName,
             "UploadBill": "",
             "ApplicationRemarks": "",
-            "ChannelCode": obj.channelcode,
-            "ModifiedBy": obj.bmcode,
+            "ChannelCode": obj?.channelcode ? obj?.channelcode : obj?.channelCode || obj?.channelCode,
+            "ModifiedBy": obj?.bmcode ? obj?.bmcode : obj?.bdmAgentCode,
             "Reason": "",
             "AgencyLead": "",
             "LeadStatus": "New Customer",
@@ -178,15 +216,15 @@ export function lmsLeadCreation() {
             "MobileNo": mobileNumber,
             "PremiumCollected": 0,
             "AdvisorName": "",
-            "CreatedBy": obj.bmcode,
+            "CreatedBy": obj?.bmcode ? obj?.bmcode : obj?.bdmAgentCode,
             "FirstName": firstName,
             "Applicationno": "",
             "ActivityID": 0,
             "SourceName": "QRCODE",
             "IncomeGroup": "",
             "SalutationName": salutationName,
-            "LGCode": obj.lgCode,
-            "AssignedTo": obj.bmcode,
+            "LGCode": obj?.lgCode,
+            "AssignedTo": obj?.bmcode ? obj?.bmcode : obj?.bdmAgentCode,
             "ExpectedPremium": 0,
             "Profession": "",
             "Campaign": "QR",
@@ -196,7 +234,7 @@ export function lmsLeadCreation() {
             "OtherReason": "",
             "MeetingEndDateTime": currentDate,
             "MeetingDuration": 0,
-            "BranchCode": branchCode ? branchCode : obj.branchcode,
+            "BranchCode": branchCode ? branchCode : obj?.branchcode,
             "Location": ""
         };
 
@@ -212,6 +250,7 @@ export function lmsLeadCreation() {
                 if (xhr.status === 200) {
                     const response = JSON.parse(xhr.responseText);
                     resolve(response);
+                    localStorage.removeItem('obj')
                 } else {
                     if (document.querySelector('.iflloader-section') != "") {
                         document.querySelector('.iflloader-section').style.display = "none";
