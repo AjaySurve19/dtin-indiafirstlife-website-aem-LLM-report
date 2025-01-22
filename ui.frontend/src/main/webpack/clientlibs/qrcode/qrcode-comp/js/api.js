@@ -76,10 +76,6 @@ export function qrBranchFn(branchCodeDetails) {
     return new Promise(function (resolve, reject) {
         console.log('branchCode', branchCodeDetails);
         $('.apiError').text('');
-        $('.staffDropdown .selectedText').html('Select');
-        $('.staffDropdown .selectedText').removeAttr('data-obj');
-        $('.staffDropdown .dropdown-content').html('');
-        $('.apiError').text('');
 
         const requestData = JSON.stringify({
             "qrbranchCode": branchCodeDetails.branchCode
@@ -96,6 +92,9 @@ export function qrBranchFn(branchCodeDetails) {
             if (xhr.readyState === 4) {
                 if (xhr.status >= 200 && xhr.status < 300) {
                     try {
+                        $('.staffDropdown .selectedText').html('Select');
+                        $('.staffDropdown .selectedText').removeAttr('data-obj');
+                        $('.staffDropdown .dropdown-content').html('');
                         const response = JSON.parse(xhr.responseText);
                         renderDropdown(response?.qrBranchList[0], branchCodeDetails);
                         localStorage.setItem('obj', JSON.stringify(response.qrBranchList[0]))
@@ -257,7 +256,7 @@ export function lmsLeadCreation() {
                     }
                     const response = JSON.parse(xhr.responseText);
                     $('.apiError').text(response?.Responsemessage);
-                    reject(new Error(`Request failed with status ${xhr.status}: ${xhr.statusText}`));
+                    // reject(new Error(`Request failed with status ${xhr.status}: ${xhr.statusText}`));
                 }
             }
         };
