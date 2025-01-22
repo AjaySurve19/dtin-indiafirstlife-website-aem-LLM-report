@@ -1765,3 +1765,16 @@ export function lapSubmit(policyNo,emailId,mobileNo,eligibleloanAmount,requiredl
         }
     })
 }
+
+export function pwaiconClick(ctaText,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"pwaiconClick",
+        "data":{
+            "ctaText":ctaText,
+            "componentName":componentName
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
