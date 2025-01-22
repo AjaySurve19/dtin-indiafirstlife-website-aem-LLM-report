@@ -1,0 +1,240 @@
+@import '../../common/common-style/css/color';
+@import '../../common/common-style/css/responsive';
+@import '../../common/common-style/css/fonts';
+
+
+.sip-calci{
+    .content-cont{
+        width: 100%;
+        &>.cmp-container{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            @include tab{
+                flex-direction: column-reverse;
+            }
+            @include mobile{
+                flex-direction: column-reverse;
+            }
+        }
+    }
+    &-mob-title{
+        display: none;
+        @include tab{
+            display: block;
+            margin-bottom : 25px;
+        }
+        @include mobile{
+            display: block;
+            margin-bottom : 25px;
+        }
+        .cmp-text{
+            p,h1,h2,h3,h4,h5,h6{
+                @include tab{
+                    font-family: $gotham-pro;
+                    color: $Aubergine;
+                    font-weight: map-get($font-weights, medium );
+                    font-size: rem(24px);
+                    line-height: 25.92px;
+                }
+                @include mobile{
+                    font-family: $gotham-pro;
+                    color: $Aubergine;
+                    font-weight: map-get($font-weights, medium );
+                    font-size: rem(24px);
+                    line-height: 25.92px;
+                }
+            }
+        }
+    }
+    .calc-formula{
+        flex-basis: 40%;
+        .cmp-teaser__content{
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            @include mobile{
+                margin-bottom: 32px;
+            }
+            .cmp-teaser__description{
+                ul {
+                    list-style: none;
+                    // margin-top: 32px;
+                    // padding-left: 22px;
+                    li {
+                        list-style: none;
+                        color: $Aubergine;
+                        font-family: $gotham-pro;
+                        font-size: rem(16px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 25.6px;
+                        letter-spacing: -0.3px;
+                        @include mobile{
+                            font-size: rem(14px);
+                            line-height: 19.6px;
+                            letter-spacing: -0.2px;
+                            font-weight: map-get($font-weights, regular);
+                        }
+                        /* 22.4px */
+                    }
+                }
+                p {
+                    color: $Aubergine;
+                    font-family: $gotham-pro;
+                    font-size: rem(16px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 25.6px;
+                    letter-spacing: -0.3px;
+                    @include mobile{
+                        font-size: rem(14px);
+                        line-height: 19.6px;
+                        letter-spacing: -0.2px;
+                        font-weight: map-get($font-weights, regular);
+                    }
+                }
+            }
+            .cmp-teaser__pretitle{
+                color: $Aubergine;
+                font-family: $gotham-pro;
+                font-size: rem(32px);
+                font-weight: map-get($font-weights, medium );
+                line-height: 34.56px;
+                @include mobile{
+                    display: none;
+                }
+            }
+            .cmp-teaser__title{
+                color: $Aubergine;
+                font-family: $gotham-pro;
+                font-size: rem(16px);
+                font-weight: map-get($font-weights, regular );
+                line-height: 25.6px;
+                letter-spacing: -0.3px;
+            }
+        }
+        .cmp-teaser__image{
+            display: none;
+        }
+    }
+    &-teaser{
+        flex-basis: 50%;
+        position: relative;
+        @include tab{
+            width: 100%;
+        }
+        .cmp-teaser{
+            @include tab{
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+            }
+            @include mobile{
+                display: flex;
+                flex-direction: column-reverse;
+            }
+        }
+        .cmp-teaser__content{
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            height: 680px;
+            padding: 251px 40px 252px 297px;
+            background-repeat: no-repeat;
+            background-position: right;
+            background-size: 100% 100%;
+            @include tab{
+                background-size: 0%;
+                padding: 0px;
+                height: auto;
+            }
+            @include mobile{
+                background-size: 0%;
+                padding: 0px;
+                height: auto;
+            }
+            .cmp-teaser__title{
+                padding: 16px 29px;
+                padding-left: 19px;
+                background: $white-1;
+                border-radius: 80px;
+                width: max-content;
+                font-family: $gotham-pro;
+                font-size: rem(18px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 24px;
+                color: $Aubergine;
+                @include tab{
+                    box-shadow: 0px 7.33px 14.66px 0px #F2E2D0E5;
+                }
+                @include mobile{
+                    box-shadow: 0px 7.33px 14.66px 0px #F2E2D0E5;
+                    width: 100%;
+                    text-align: center;
+                }
+            }
+            .cmp-teaser__description{
+                @include mobile{
+                    margin-bottom: 32px;
+                }
+                p{
+                    color: $white-1;
+                    font-family: $gotham-pro;
+                    font-size: rem(12px);
+                    line-height: 16px;
+                    font-weight: map-get($font-weights, light);
+                    @include tab{
+                        color: $Aubergine;
+                    }
+                    @include mobile{
+                        color: $Aubergine;
+                        font-size: rem(14px);
+                        line-height: 19.6px;
+                        letter-spacing: -0.2px;
+                        font-weight: map-get($font-weights, regular);
+                    }
+                }
+                ul{
+                    list-style: disc;
+                    padding-left: 22px;
+                    li{
+                        list-style: disc;
+                        color: $white-1;
+                        font-family: $gotham-pro;
+                        font-size: rem(12px);
+                        line-height: 16px;
+                        font-weight: map-get($font-weights, light);
+                        @include tab{
+                            color: $Aubergine;
+                        }
+                        @include mobile{
+                            color: $Aubergine;
+                            font-size: rem(14px);
+                            line-height: 19.6px;
+                            letter-spacing: -0.2px;
+                            font-weight: map-get($font-weights, regular);
+                        }
+                    }
+                }
+            }
+        }
+        .cmp-teaser__picture-wrap{
+            position: absolute;
+            top: 163px;
+            left: -64px;
+            width: fit-content;
+            @include tab{
+                position: unset;
+            }
+            @include mobile{
+                position: unset;
+                width: 100%;
+                margin-bottom: 25px;
+            }
+            img{
+                @include mobile{
+                    width: 100%;
+                }
+            }
+        }
+    }
+}

@@ -433,7 +433,7 @@
 
         .csr_title {
           .cmp-text {
-            p {
+            p,h1,h2,h3,h4,h5,h6 {
               color: #000;
               font-family: $gotham-pro;
               font-size: rem(32px);
@@ -518,7 +518,7 @@
 
         .heading_text {
           .cmp-text {
-            p {
+            p,h1,h2,h3,h4,h5,h6 {
               color: $honorable-blue;
               font-family: $gotham-pro;
               font-size: rem(24px);

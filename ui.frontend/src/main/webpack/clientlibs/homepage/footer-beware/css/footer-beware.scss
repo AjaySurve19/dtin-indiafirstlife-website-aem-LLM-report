@@ -312,4 +312,12 @@
     }
 }
     }
+    &.mpdt-40{
+        padding-top: 8px;
+        padding-bottom: 40px;
+        @include mobile{
+            padding-top: 40px;
+            padding-bottom: 0px;
+        }
+    }
 }

@@ -35,6 +35,14 @@ function applySlickIfNeeded() {
             initializeSlick(this);
         }
     });
+    $('.three-card-row .cmp-container').each(function() {
+        if (window.matchMedia("(max-width: 767px)").matches) 
+        {
+            if($(this).find('.cmp-teaser').length > 1){
+                initializeSlick(this);
+            }
+        }
+    });
 }
 
 applySlickIfNeeded();
