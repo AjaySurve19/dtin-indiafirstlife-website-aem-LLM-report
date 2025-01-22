@@ -282,3 +282,34 @@
 .no-margin-bottom{
     margin-bottom: 0;
 }
+
+.org-patch {
+    .cmp-container{
+        border-radius: 16px;
+    .text{
+    
+    padding: 24px 48px;
+
+    @include mobile {
+        padding: 24px 16px;
+    }
+
+    .cmp-text {
+        overflow: hidden;
+        color: #FFF;
+        font-family: $gotham-pro;
+        font-size: rem(14px);
+        font-weight: map-get($font-weights, regular);
+        line-height: 19.6px;
+        /* 19.6px */
+        letter-spacing: -0.2px;
+        @include mobile{
+            font-size: rem(12px);
+            font-weight: map-get($font-weights, regular);
+            line-height: 16px;
+            letter-spacing: -0.1px;
+        }
+    }
+}
+    }
+}
