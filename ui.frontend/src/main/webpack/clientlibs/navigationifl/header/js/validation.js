@@ -112,7 +112,11 @@ function nameValidation(event) {
         if (!pattern.test(currentValue.trimEnd())) {
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").removeClass("d-none");
-            $(currentElement).find(".error-txt").text("Please enter valid name");
+            if ($(currentElement).find('input').data('key').toLowerCase() == 'name') {
+                $(currentElement).find(".error-txt").text("Please enter first name & last name");
+            } else {
+                $(currentElement).find(".error-txt").text("Please enter valid name");
+            }
             fvc.querySelector("input").classList.add("error-active");
             fvc.classList.remove("valid");
         } else {
@@ -123,7 +127,11 @@ function nameValidation(event) {
         }
     } else {
         $(currentElement).find(".error-txt").addClass("d-block");
-        $(currentElement).find(".error-txt").text("Please enter name");
+        if ($(currentElement).find('input').data('key').toLowerCase() == 'name') {
+            $(currentElement).find(".error-txt").text("Please enter first name & last name");
+        } else {
+            $(currentElement).find(".error-txt").text("Please enter name");
+        }
         fvc.querySelector("input").classList.add("error-active");
         fvc.classList.remove("valid");
     }
