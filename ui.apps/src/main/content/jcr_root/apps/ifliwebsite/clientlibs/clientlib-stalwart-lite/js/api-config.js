@@ -54,7 +54,6 @@
             "gettrackclaimdata": ocdObj['tyk_ndp_apiDomain'] + "/gettrackclaimdata/",
             "getGroupCoiDetails": ocdObj['tyk_ndp_apiDomain'] + "/getgroupcoidetails/",
             "coiWebHooks": ocdObj['tyk_ndp_apiDomain'] + "/website_data/getFciWebhookDetails",
-            "newsletterFormData": ocdObj['tyk_ndp_apiDomain'] + "/website_data/saveNewsLetterData",
 
         }
         return {
