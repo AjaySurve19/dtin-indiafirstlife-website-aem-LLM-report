@@ -565,7 +565,7 @@ function requestGenerate(data, identifer) {
                     "MemberAge": data.getGroupCoiResponse.data[0]?.memberAge,
                     "ReferenceNumber": data.getGroupCoiResponse.data[0]?.applicationNo,
                     "NumberCashBenefit": data.getGroupCoiResponse.data[0]?.noofHospitalCashBenefitDuringTermOfThePolicy,
-                    "PolicyPeriod": data.getGroupCoiResponse.data[0]?.policyPeriod,
+                    "PolicyPeriod": data.getGroupCoiResponse.data[0]?.coverTerm,
                     "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
                     "PercentageShare": data.getGroupCoiResponse.data[0]?.nomineePercentage,
                     "AgeOfNominee": data.getGroupCoiResponse.data[0]?.ageOfNominee,
