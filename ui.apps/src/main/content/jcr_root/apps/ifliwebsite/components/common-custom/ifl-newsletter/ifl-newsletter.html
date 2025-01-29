@@ -1,0 +1,16 @@
+<div class="newsletter-main-container">
+    <div class="newsletter-title" data-sly-test="${properties.nwsltrMainTitle}">${properties.nwsltrMainTitle @ context='html'}</div>
+    <div class="newsletter-form">
+        <div class="newsletter-form-wrapper">
+            <label for="nwsltrEmail" class="policylabel" data-sly-test="${properties.nwsltrEmailLabel}">${properties.nwsltrEmailLabel}</label>
+            <div class="input_wrapper">
+                <input type="text" class="newsletter-email " placeholder="${properties.nwsltrEmailPlaceholder}" data-validation="emailaddressValidation" id="nwsltrEmail">
+                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place cross-icon">
+                <span class="error-txt"></span>
+            </div>
+        </div>
+        <div class="newsletter-submit-button--wrapper">
+            <button type="button" class="newsletter-submit-button" id="newsletterFormButton" data-sly-test="${properties.nwsltrButton}">${properties.nwsltrButton}</button>
+        </div>
+    </div>
+</div>
