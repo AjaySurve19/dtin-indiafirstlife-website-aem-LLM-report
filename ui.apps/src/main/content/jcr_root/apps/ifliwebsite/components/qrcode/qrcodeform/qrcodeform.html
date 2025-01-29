@@ -1,6 +1,6 @@
 <div class="qrcodeform-container">
-    <h4 class="qrcode-title">Help us serve you better!</h5>
-        <p class="qrcode-text">Swiftly and easily manage your insurance policy right here.</p>
+    <h4 class="qrcode-title">${properties.qrTitle}</h5>
+        <p class="qrcode-text">${properties.qrsubHeading}</p>
         <form class="qrcode-form">
             <sly data-sly-list="${resource.children}">
                 <sly data-sly-test="${item.name=='inputMultifield'}">
@@ -11,7 +11,9 @@
                                     <sly data-sly-list.inputItemInner="${item.children}">
                                         <div class="input-div ${inputItemInner.inputId}"
                                             data-sly-test="${inputItemInner.inputLabel}">
-                                            <label for="${inputItemInner.inputId}">${inputItemInner.inputLabel}</label>
+                                            <label for="${inputItemInner.inputId}">${inputItemInner.inputLabel
+                                                @context='html'} <span data-sly-test="${inputItemInner.requiredInput}"
+                                                    class="required-astrics">*</span></label>
                                             <input type="text" class="qrcode-form-input ${inputItemInner.inputId}"
                                                 data-validation="${inputItemInner.inputValidation}"
                                                 id="${inputItemInner.inputId}"
@@ -25,7 +27,9 @@
                                 </sly>
                             </sly>
                             <div class="input-div ${inputItem.hideSelectCheck ? '' : 'dsp-none'}">
-                                <label for="">${inputItem.selectLabel}</label>
+                                <label for="">${inputItem.selectLabel @context='html'} <span
+                                        data-sly-test="${inputItem.requiredSelect}"
+                                        class="required-astrics">*</span></label>
                                 <div class="dropdown_container qrcodeform-dropdown ${inputItem.selectID}">
                                     <div class="dropdown_wrap">
                                         <p class="selectedText">Select</p>
