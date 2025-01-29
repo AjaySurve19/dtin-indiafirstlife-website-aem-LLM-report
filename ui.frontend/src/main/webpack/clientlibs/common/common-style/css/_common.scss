@@ -1137,3 +1137,9 @@ sub {
         object-fit: unset !important;
     }
 }
+
+.fx-dir-col--dsk-mob{
+    &>.cmp-container{
+        flex-direction: column;
+    }
+}
