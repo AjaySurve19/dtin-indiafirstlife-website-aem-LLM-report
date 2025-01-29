@@ -215,7 +215,7 @@ const cliArray = [
   { name: 'giftcitythankyou', module: 'gift-city' },
   { name: 'qrcodecomp', module: 'qrcode' },
   { name: 'incometaxcampaign', module: 'incometaxcampaign' },
-  { name: 'iflnewsletterform', module: 'iflnewsletterform' },
+  { name: 'sipcalcicomp', module: 'sipcalcicomp' },  { name: 'iflnewsletterform', module: 'iflnewsletterform' },
 
 
 ]

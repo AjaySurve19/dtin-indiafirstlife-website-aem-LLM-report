@@ -183,6 +183,173 @@
                     }
                 }
             }
+            &.three-card-row{
+                padding-top: 16px;
+                @include mobile{
+                    padding-top: 8px;
+                }
+                .cmp-container{
+                    justify-content: space-between;
+                    @include mobile{
+                        margin-bottom: 0px;
+                    }
+                    .teaser{
+                        width: 32%;
+                        @include mobile{
+                            width: 100%;
+                        }
+                        .cmp-teaser{
+                            flex-direction: row-reverse;
+                            align-items: center;
+                            padding: 40px 16px;
+                            gap: 16px;
+                            @include mobile{
+                                flex-direction: row-reverse;
+                                flex-wrap: nowrap;
+                                align-items: center;
+                                gap: 10px;
+                                padding: 32px 18px;
+                            }
+                            .cmp-teaser__content{
+                                gap: 12px;
+                                display: flex;
+                                flex-direction: column;
+                                .cmp-teaser__title{
+                                    font-family: $gotham-pro;
+                                    font-size: rem(24px);
+                                    font-weight: map-get($font-weights, medium );
+                                    line-height: 25.92px;
+                                    @include mobile{
+                                        font-size: rem(18px);
+                                        line-height: 24px;
+                                    }
+                                }
+                                .cmp-teaser__description{
+                                    p{
+                                        font-family: "Gotham Pro", sans-serif;
+                                        font-size: rem(14px);
+                                        font-weight: map-get($font-weights, regular );
+                                        line-height: 22.4px;
+                                        @include mobile{
+                                            line-height: 19.6px;
+                                            letter-spacing: -0.2px;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    .slick-next {
+                        position: absolute;
+                        top: -62px;
+                        left: unset;
+                        right: 20px;
+                        z-index: 1;
+            
+                        &::before {
+                            content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
+                            display: block;
+                            height: 40px;
+                            width: 40px;
+                            opacity: 1;
+                        }
+            
+                        &.slick-disabled::before {
+                            cursor: auto;
+                            opacity: 0.25;
+                        }
+                    }
+                    .slick-prev {
+                        position: absolute;
+                        top: -62px;
+                        left: unset;
+                        right: 84px;
+                        z-index: 1;
+            
+                        &::before {
+                            content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
+                            display: block;
+                            height: 40px;
+                            width: 40px;
+                            opacity: 1;
+                        }
+            
+                        &.slick-disabled {
+                            cursor: auto;
+            
+                            &::before {
+                                opacity: 0.25;
+                            }
+                        }
+                    }
+            
+                    .slick-list {
+                        margin: 0 -12px;
+            
+                        @include mobile {
+                            // margin: 0 -4px;
+                            margin-right: -16px;
+                        }
+            
+                        .slick-track {
+                            display: flex;
+                            // padding: 32px 0 0 0;
+            
+                            @include mobile {
+                                padding-bottom: 40px;
+                                padding-top: 0;
+                            }
+            
+                            .slick-slide {  
+                                height: auto;
+                                min-height: inherit;
+                                margin: 0 12px;
+            
+            
+                                @include mobile {
+                                    margin: 0 12px;
+                                    width: 100%;
+                                    // max-width: 303px;
+                                    // max-width: 226px;
+                                    // min-height: 378px;
+                                }
+                            }
+                        }
+                    }
+                    .slick-dots {
+                        bottom: -16px;
+                
+                        li.slick-active button:before {
+                            background: #F26522;
+                            height: 10px;
+                            width: 10px;
+                            content: "";
+                
+                        }
+                
+                        li {
+                            width: 10px;
+                            height: 10px;
+                
+                            button {
+                                height: 0px;
+                                width: 0px;
+                
+                                &:before {
+                                    background: #FFEFE4; // Its specific color is in its respective class below how-to-buybg
+                                    border-radius: 50%;
+                                    content: "";
+                                    width: 8px;
+                                    height: 8px;
+                                    opacity: 1;
+                                }
+                            }
+                
+                
+                        }
+                    }
+                }
+            }
         }
 
         .how-to-buy-main {
