@@ -16,7 +16,7 @@ try {
     if (calculatepremiumButton) {
         calculatepremiumButton.forEach(function (element) { 
             element.addEventListener('click', function (event) {
-                calculatepremiumClick(planName, planType,document.querySelector(".explore-our-term-plan-container .explore-our-term-plan-teaser-text p").innerHTML, '');
+                calculatepremiumClick(planName, planType,document.querySelector(".explore-our-term-plan-container .explore-our-term-plan-teaser-text").innerText.trim(), '');
             });    
         })
         
@@ -25,7 +25,7 @@ try {
     if (learnMoreButton) {
         learnMoreButton.forEach(function (element) {
             element.addEventListener('click', function (event) {
-                learnmoreClick(planName, planType,document.querySelector(".explore-our-term-plan-container .explore-our-term-plan-teaser-text p").innerHTML, '');
+                learnmoreClick(planName, planType,document.querySelector(".explore-our-term-plan-container .explore-our-term-plan-teaser-text").innerText.trim(), '');
             });
         })
     }
