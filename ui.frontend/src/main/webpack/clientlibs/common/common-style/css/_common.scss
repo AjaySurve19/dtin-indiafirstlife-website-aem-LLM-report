@@ -1301,3 +1301,9 @@ sub {
         }
     }
 }
+
+.fx-dir-col--dsk-mob{
+    &>.cmp-container{
+        flex-direction: column;
+    }
+}

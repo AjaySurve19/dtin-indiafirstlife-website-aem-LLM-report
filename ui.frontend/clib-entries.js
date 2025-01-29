@@ -119,6 +119,7 @@ const commonComponents = {
   giftcitythankyou: SOURCE_ROOT + '/clientlibs/gift-city/gift-city-thankyou/main.ts',
   incometaxcampaign: SOURCE_ROOT + '/clientlibs/incometax-campaign/main.ts',
   sipcalcicomp: SOURCE_ROOT + '/clientlibs/sip-calci/main.ts',
+  iflnewsletterform: SOURCE_ROOT + '/clientlibs/ifl-newsletter-form/main.ts',
 }
 
 const learnOverviewComponents = {
