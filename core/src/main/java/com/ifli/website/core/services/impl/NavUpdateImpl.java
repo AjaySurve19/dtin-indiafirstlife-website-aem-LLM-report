@@ -93,9 +93,18 @@ public class NavUpdateImpl implements NavUpdateService {
 			logger.info("navreturn Method call:");
 			String navreturns=navreturn();
 			JsonObject navReturnsObj = JsonParser.parseString(navreturns).getAsJsonObject();
-			JsonArray navreturnsjson = navReturnsObj.getAsJsonArray("getFundIrrDetails");
+			JsonObject jsonObj = JsonParser.parseString(decrypt(navReturnsObj.get("data").getAsString())).getAsJsonObject();
+			JsonArray navreturnsjson = new JsonArray();
+			if(jsonObj.getAsJsonArray("getFundNavDetails")!=null){
+				navreturnsjson = navobj.getAsJsonArray("getFundNavDetails");
+			}else if(navobj.getAsJsonArray("data")!=null){
+				navreturnsjson = navobj.getAsJsonArray("data");
+			}
+
+			logger.info("navreturnsjson json created:",navreturnsjson.size());
 			if(navreturnsjson.size() > 0){
 				for (JsonElement element: navreturnsjson) {
+					logger.info("element {}",element.getAsString());
 					contentFragmentUpdate(session, element, "navreturns");
 				}
 				logger.info("navreturn Updated Done");
@@ -103,8 +112,9 @@ public class NavUpdateImpl implements NavUpdateService {
 
 			return true;
 		} catch (LoginException e) {
-			logger.error("LoginException",e.getMessage());
+			logger.error("LoginException",e.getStackTrace());
 		} catch (Exception e) {
+			logger.error("NavUpdate RuntimeException {}", e.getStackTrace());
 			throw new RuntimeException(e);
 		} finally {
 			if (resourceResolver != null) {
@@ -384,12 +394,13 @@ public class NavUpdateImpl implements NavUpdateService {
 			logger.info("Nav Details::{}"+navresponseJsonString);
 			return navresponseJsonString;
 		} catch (UnsupportedEncodingException e) {
-			logger.error("UnsupportedEncodingException", e.getMessage());
+			logger.error("navdetails UnsupportedEncodingException {}", e.getStackTrace());
 		} catch (ClientProtocolException e) {
-			logger.error("ClientProtocolException", e.getMessage());
+			logger.error("navdetails ClientProtocolException {}", e.getStackTrace());
 		} catch (IOException e) {
-			logger.error("IOException", e.getMessage());
+			logger.error("navdetails IOException {}", e.getStackTrace());
 		} catch (Exception e) {
+			logger.error("navdetails RuntimeException {}", e.getStackTrace());
 			throw new RuntimeException(e);
 		}
 		return  "";

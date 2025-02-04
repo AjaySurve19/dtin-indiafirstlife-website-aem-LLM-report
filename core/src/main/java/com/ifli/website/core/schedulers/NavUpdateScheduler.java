@@ -136,7 +136,7 @@ public class NavUpdateScheduler implements Runnable{
 				logger.info("pack node path {}", pack.getNode().getPath());
 				logger.info("is node exists {}", session.nodeExists(pack.getNode().getPath()));
 			}catch (Exception e){
-				logger.error("Exception {}", e);
+				logger.error("Exception {}", e.getStackTrace());
 			}
 
 			packageManager.assemble(pack, listener);
@@ -147,15 +147,15 @@ public class NavUpdateScheduler implements Runnable{
 				logger.info("replication Done");
 			}
 		} catch (RepositoryException e) {
-			logger.error("RepositoryException: "+e.getMessage());
+			logger.error("RepositoryException: "+e.getStackTrace());
 		} catch (IOException e) {
-			logger.error("IOException: "+e.getMessage());
+			logger.error("IOException: "+e.getStackTrace());
 		} catch (PackageException e) {
-			logger.error("PackageException: "+e.getMessage());
+			logger.error("PackageException: "+e.getStackTrace());
 		} catch (ReplicationException e) {
-			logger.error("ReplicationException: "+e.getMessage());
+			logger.error("ReplicationException: "+e.getStackTrace());
 		} catch (LoginException e) {
-			logger.error("LoginException: "+e.getMessage());
+			logger.error("LoginException: "+e.getStackTrace());
 		}finally {
 			if (pack!=null) {
 				pack.close();
