@@ -190,8 +190,8 @@ export function lmsLeadCreation() {
         }
 
         let requestData = {
-            // "SPCode": obj.spcode ? obj.spcode : obj.spCode,
-            "SPCode": "B0088188",
+            "SPCode": obj.spcode ? obj.spcode : obj.spCode,
+            // "SPCode": "B0088188",
             "Email": email,
             "ProductName": productName,
             "UploadBill": "",
