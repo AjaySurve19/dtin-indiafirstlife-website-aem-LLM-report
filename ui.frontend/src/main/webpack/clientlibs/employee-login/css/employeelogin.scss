@@ -1,29 +1,29 @@
-@import '../../common/common-style/css/color';
-@import '../../common/common-style/css/responsive';
-@import '../../common/common-style/css/fonts';
-
+@import "../../common/common-style/css/color";
+@import "../../common/common-style/css/responsive";
+@import "../../common/common-style/css/fonts";
 
 .ifl-cp-container {
     float: unset !important;
     margin: 0 auto;
     max-width: 1280px;
     width: 100%;
-    @include mobile{
+
+    @include mobile {
         padding: 0 16px;
     }
 }
+
 .img-contain {
     -o-object-fit: contain;
     object-fit: contain;
 }
+
 .img-wh {
     height: 100%;
     width: 100%;
 }
 
-
-.loginformcomponent{
-
+.loginformcomponent {
     width: 100%;
 
     position: relative;
@@ -32,58 +32,31 @@
 
     padding-bottom: 20px;
 
-
-
     input:-webkit-autofill,
-
     select:-webkit-autofill,
-
-    textarea:-webkit-autofill{
-
+    textarea:-webkit-autofill {
         -webkit-text-fill-color: $primary-black;
 
         -webkit-box-shadow: 0 0 0px 1000px $primary-white inset;
-
     }
 
+    @include mobile {}
 
-
-
-
-    @include mobile{
-
-    }
-
-    &__leftsection{
-
+    &__leftsection {
         width: 50%;
 
-        .loginformcomponent__loginformbannerpr{
-
+        .loginformcomponent__loginformbannerpr {
             height: rem(500px);
 
             position: relative;
-
-           
-
         }
 
-
-
-        @include mobile{
-
+        @include mobile {
             display: none;
-
         }
-
-       
-
     }
 
-
-
-    &__rightsection{
-
+    &__rightsection {
         width: 40%;
 
         // height: 100vh;
@@ -94,42 +67,28 @@
 
         justify-content: center;
 
-        @include mobile{
-
+        @include mobile {
             width: 100%;
 
             height: 100%;
-
         }
 
-
-
-        &.dsp-none{
-
+        &.dsp-none {
             display: none;
-
         }
 
-
-
-        .loginformcomponent__headingsection{
-
+        .loginformcomponent__headingsection {
             margin-bottom: rem(16px);
 
             //     max-width: rem(519px);
 
-            @include mobile{
-
+            @include mobile {
                 padding: 24px 0px;
 
                 margin-bottom: 0;
-
             }
 
-
-
-            .loginformcomponent__loginformheading{
-
+            .loginformcomponent__loginformheading {
                 font-size: rem(32px);
 
                 font-weight: map-get($font-weights, medium);
@@ -138,10 +97,7 @@
 
                 line-height: rem(34.56px);
 
-   
-
-                @include mobile{
-
+                @include mobile {
                     font-size: rem(20px);
 
                     // font-weight: map-get($font-weights, regular);
@@ -151,15 +107,10 @@
                     color: #221f20;
 
                     margin-bottom: 16px;
-
                 }
-
             }
 
-   
-
-            .loginformcomponent__loginformsubheading{
-
+            .loginformcomponent__loginformsubheading {
                 margin-top: rem(8px);
 
                 color: $primary-black;
@@ -170,54 +121,37 @@
 
                 line-height: rem(32px);
 
-                .email-mobile-txt{
-
+                .email-mobile-txt {
                     font-weight: map-get($font-weights, regular);
-
                 }
 
-                .ifl-cp-user-mob{
-
+                .ifl-cp-user-mob {
                     font-weight: map-get($font-weights, bold);
-
                 }
 
-   
-
-                @include mobile{
-
+                @include mobile {
                     // max-width: rem(327px);
 
                     font-size: rem(14px);
 
-                    font-weight: map-get($font-weights, regular);    
+                    font-weight: map-get($font-weights, regular);
 
                     line-height: rem(16px);
 
                     color: #000;
-
                 }
-
             }
-
-           
-
         }
 
-
-
-        .loginformcomponent__loginoptions{  
-
+        .loginformcomponent__loginoptions {
             // max-width: rem(519px);
 
             margin-bottom: rem(16px);
 
-            .tablist{
-
+            .tablist {
                 gap: rem(8px);
 
-                .tablink{
-
+                .tablink {
                     flex: 1;
 
                     padding: 12px 0;
@@ -234,7 +168,7 @@
 
                     border-radius: rem(9px);
 
-                    border: 1px solid rgba(0, 66, 126, 0.20);
+                    border: 1px solid rgba(0, 66, 126, 0.2);
 
                     height: fit-content;
 
@@ -244,10 +178,7 @@
 
                     display: inline-block;
 
-
-
-                    @include mobile{
-
+                    @include mobile {
                         padding: 13px 0;
 
                         font-size: rem(12px);
@@ -264,17 +195,16 @@
 
                         border-radius: rem(8px);
 
-                        border: 1px solid #DEDCDD;
+                        border: 1px solid #dedcdd;
 
                         color: $primary-black;
-
                     }
 
-                    .loginFormTabTooltip{
-
+                    .loginFormTabTooltip {
                         visibility: hidden;
 
-                        width: 478px; /* Maximum width */
+                        width: 478px;
+                        /* Maximum width */
 
                         background-color: black;
 
@@ -296,112 +226,76 @@
 
                         z-index: 1;
 
-
-
-                        @include laptop{
-
+                        @include laptop {
                             right: -68px;
 
                             width: 452px;
-
                         }
-
                     }
 
-                    &:hover .loginFormTabTooltip{
-
+                    &:hover .loginFormTabTooltip {
                         visibility: visible;
 
- 
-
-                        @include mobile{
-
+                        @include mobile {
                             visibility: hidden;
-
                         }
-
-
-
                     }
-
                 }
-
             }
 
-           
-
-            .activetablink{
-
+            .activetablink {
                 border-radius: rem(9px);
 
-                background: #E4F5FC;
+                background: #e4f5fc;
 
-                border: 1px solid #E4F5FC !important;
+                border: 1px solid #e4f5fc !important;
 
                 outline: 0;
 
                 color: #000;
-
             }
 
-           
-
-            @include mobile{
-
+            @include mobile {
                 margin-bottom: rem(24px);
-
             }
-
         }
 
-
-
-        .loginformcomponent__mobilenumbersection{
-
+        .loginformcomponent__mobilenumbersection {
             margin-bottom: rem(18px);
 
-            &.policy-employee-login{
+            &.policy-employee-login {
                 margin-top: 10px;
             }
-            .ifl-cp-inp-label{
+
+            .ifl-cp-inp-label {
                 &::after {
                     content: "*";
-                    color: red; /* Change color as needed */
+                    color: red;
+                    /* Change color as needed */
                 }
             }
-                
-              
 
-            .loginformcomponent__mobilenumbersubheading{
-
+            .loginformcomponent__mobilenumbersubheading {
                 font-size: rem(14px);
 
                 font-weight: map-get($font-weights, regular);
 
-                line-height: rem( 16.24px );
+                line-height: rem(16.24px);
 
                 letter-spacing: rem(-0.2px);
 
                 color: #221f20;
 
-
-
-                @include mobile{
-
+                @include mobile {
                     font-size: rem(14px);
 
                     font-weight: map-get($font-weights, regular);
 
                     line-height: rem(20px);
-
                 }
-
             }
 
-
-
-            .loginformcomponent__inputcomponent{
-
+            .loginformcomponent__inputcomponent {
                 width: 100%;
 
                 height: 44px;
@@ -418,320 +312,199 @@
 
                 gap: 5px;
 
-                    .loginformcomponent__inputleftsection{
+                .loginformcomponent__inputleftsection {
+                    max-width: 15%;
 
-                        max-width: 15%;
+                    position: relative;
 
-                        position: relative;
-
-                        .loginformcomponent__countrycodedropdown{
-
-                            width: 100%;
-
-                            // position: relative;
-
-                            cursor: pointer;
-
-                            gap: 5px;
-
-                            .loginformcomponent__countrycode{
-
-                                width: 70%;
-
-                                font-size: rem(16px);
-
-                                font-weight: map-get($font-weights, medium);
-
-                                line-height: rem(24px);
-
-                                letter-spacing: rem(-0.3px);
-
-                                color: #221f20;
-
-                                @include mobile{    
-
-
-
-                                }
-
-                            }
-
-
-
-                            @include mobile{
-
-
-
-                            }
-
-                        }
-
-
-
-                        .loginformcomponent__countrycodedropdownlist{
-
-                            position: absolute;
-
-                            top: 34px;
-
-                            // width: 576px;
-
-                            min-width: 511px;
-
-                            background-color: $primary-white;
-
-                            border-radius: 8px;
-
-                            // border:1px solid #221f20;
-
-                            left: -12px;
-
-                            z-index: 1;
-
-                            @include mobile{
-
-                                min-width: 327px;
-
-                                top: 34px;
-
-                                left: -13px;
-
-                            }
-
-                       
-
-                            .loginformcomponent__dropdown{
-
-                                padding: rem(8px) rem(0px);
-
-                                border: 1px solid #221f20;
-
-                                border-radius: rem(8px);
-
-                                height: 225px;
-
-                                overflow-y: scroll;
-
-                                // -ms-overflow-style: none;  /* IE and Edge */
-
-                                //   scrollbar-width: none;  /* Firefox */
-
-
-
-                                  &::-webkit-scrollbar {
-
-                                    width: 5px;
-
-                                    border-radius: 36px;
-
-                                  }
-
-                                &::-webkit-scrollbar-thumb{
-
-                                    background-color: #D9D9D9;
-
-                                    border-radius: 2px;
-
-                                }  
-
-                                &::-webkit-scrollbar-track{
-
-                                    background-color: transparent;
-
-                                }
-
-                                &::-webkit-scrollbar-thumb:hover{
-
-                                    background-color: #D9D9D9;
-
-                                }
-
-                                 
-
-                               
-
-                                .loginformcomponent__dropdownlist{
-
-                                    padding: rem(12px) rem(16px);
-
-                                    cursor: pointer;
-
-                                    .loginformcomponent__countrycodelist{
-
-                                       
-
-                                        @include mobile{
-
-
-
-                                        }
-
-                                    }
-
-                                    @include mobile{
-
-
-
-                                    }
-
-                                }
-
-
-
-                                @include mobile{
-
-
-
-                                }
-
-                            }
-
-
-
-                           
-
-                           
-
-                        }
-
-                        @include mobile{
-
-                            max-width: 25%;
-
-                        }
-
-                    }
-
-
-
-                    .loginformcomponent__inputrightsection{
-
-                        // width: 85%;
+                    .loginformcomponent__countrycodedropdown {
                         width: 100%;
-                        position: relative;
 
-                        .error-txt{
-                            position: absolute;
-                            top: 43px;
-                        }
-                        .right-icon-place{
-                            display: none;
-                            position: absolute;
-                            right: 14px;
-                            top: 8px;
-                            cursor: pointer;
-                        }
-                        .loginformcomponent__inputnumberfield{
+                        // position: relative;
 
-                            width: 100%;
+                        cursor: pointer;
 
-                            font-family: "Gotham Pro";
+                        gap: 5px;
 
-                            padding: 0 43px 0 15px;
+                        .loginformcomponent__countrycode {
+                            width: 70%;
 
                             font-size: rem(16px);
 
-                            font-weight: map-get($font-weights, bold);
+                            font-weight: map-get($font-weights, medium);
 
-                            line-height: rem(16px);
+                            line-height: rem(24px);
 
                             letter-spacing: rem(-0.3px);
 
-                            font-family:"Gotham Pro";
+                            color: #221f20;
 
-                            border-radius: rem(8px);                            
+                        }
 
-                            @include mobile{
+                    }
 
+                    .loginformcomponent__countrycodedropdownlist {
+                        position: absolute;
 
+                        top: 34px;
+
+                        // width: 576px;
+
+                        min-width: 511px;
+
+                        background-color: $primary-white;
+
+                        border-radius: 8px;
+
+                        // border:1px solid #221f20;
+
+                        left: -12px;
+
+                        z-index: 1;
+
+                        @include mobile {
+                            min-width: 327px;
+
+                            top: 34px;
+
+                            left: -13px;
+                        }
+
+                        .loginformcomponent__dropdown {
+                            padding: rem(8px) rem(0px);
+
+                            border: 1px solid #221f20;
+
+                            border-radius: rem(8px);
+
+                            height: 225px;
+
+                            overflow-y: scroll;
+
+                            // -ms-overflow-style: none;  /* IE and Edge */
+
+                            //   scrollbar-width: none;  /* Firefox */
+
+                            &::-webkit-scrollbar {
+                                width: 5px;
+
+                                border-radius: 36px;
+                            }
+
+                            &::-webkit-scrollbar-thumb {
+                                background-color: #d9d9d9;
+
+                                border-radius: 2px;
+                            }
+
+                            &::-webkit-scrollbar-track {
+                                background-color: transparent;
+                            }
+
+                            &::-webkit-scrollbar-thumb:hover {
+                                background-color: #d9d9d9;
+                            }
+
+                            .loginformcomponent__dropdownlist {
+                                padding: rem(12px) rem(16px);
+
+                                cursor: pointer;
+
+                                .loginformcomponent__countrycodelist {}
 
                             }
 
                         }
-
-                        @include mobile{
-
-                            width: 75%;
-
-                        }
-
                     }
 
-                    .loginformcomponent__righticonplaceholder{
+                    @include mobile {
+                        max-width: 25%;
+                    }
+                }
 
-                        width: rem(24px);
+                .loginformcomponent__inputrightsection {
+                    // width: 85%;
+                    width: 100%;
+                    position: relative;
 
-                        height: rem(24px);
-
-
-
-                        .loginformcomponent__righticonplaceholdercross{
-
-                            width: 100%;
-
-                            margin-top: 2px;
-
-                        }
-
-                        @include mobile{
-
-
-
-                        }
-
+                    .error-txt {
+                        position: absolute;
+                        top: 43px;
                     }
 
+                    .right-icon-place {
+                        display: none;
+                        position: absolute;
+                        right: 14px;
+                        top: 8px;
+                        cursor: pointer;
+                    }
 
-
-                    .wh-100{
-
+                    .loginformcomponent__inputnumberfield {
                         width: 100%;
 
-                        @include mobile{
+                        font-family: "Gotham Pro";
 
-                            width: 100%;
+                        padding: 0 43px 0 15px;
 
-                        }
+                        font-size: rem(16px);
+
+                        font-weight: map-get($font-weights, bold);
+
+                        line-height: rem(16px);
+
+                        letter-spacing: rem(-0.3px);
+
+                        font-family: "Gotham Pro";
+
+                        border-radius: rem(8px);
 
                     }
 
-                @include mobile{
+                    @include mobile {
+                        width: 75%;
+                    }
+                }
 
+                .loginformcomponent__righticonplaceholder {
+                    width: rem(24px);
 
+                    height: rem(24px);
 
+                    .loginformcomponent__righticonplaceholdercross {
+                        width: 100%;
+
+                        margin-top: 2px;
+                    }
+
+                }
+
+                .wh-100 {
+                    width: 100%;
+
+                    @include mobile {
+                        width: 100%;
+                    }
                 }
 
             }
 
-
-
-            @include mobile{
-
+            @include mobile {
                 margin-bottom: rem(24px);
-
             }
-
         }
-        
 
-
-        .active-tab{
-
+        .active-tab {
             display: block;
-
         }
 
-
-
-        .loginformcomponent__dateofbirthsection{
-
+        .loginformcomponent__dateofbirthsection {
             // margin-bottom: rem(32px);
 
             margin-bottom: rem(1px);
             position: relative;
 
-            .loginformcomponent__dateofbirthsubheading{
-
+            .loginformcomponent__dateofbirthsubheading {
                 font-size: rem(14px);
 
                 font-weight: map-get($font-weights, regular);
@@ -741,15 +514,9 @@
                 letter-spacing: rem(-0.2px);
 
                 color: #221f20;
-
-
-
             }
 
-
-
-            .loginformcomponent__gateofbirthinputcomponent{
-
+            .loginformcomponent__gateofbirthinputcomponent {
                 width: 100%;
 
                 height: rem(44px);
@@ -758,31 +525,28 @@
 
                 border-radius: rem(8px);
 
-                border: 1px solid #DEDCDD;
+                border: 1px solid #dedcdd;
 
-                background: #FFFFFF;
+                background: #ffffff;
 
                 margin: 8px 0px 2px 0px;
 
                 cursor: pointer;
 
-                    &::after {
-                        content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
-                        display: block;
-                        height: 24px;
-                        width: 24px;
-                        right: 3%;
-                        margin-left: 8px;
-                        position: absolute;
-                        cursor: pointer;
-                        top: 35px;
-                        z-index: 0;
-                    }
+                &::after {
+                    content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+                    display: block;
+                    height: 24px;
+                    width: 24px;
+                    right: 3%;
+                    margin-left: 8px;
+                    position: absolute;
+                    cursor: pointer;
+                    top: 35px;
+                    z-index: 0;
+                }
 
-
-
-                .loginformcomponent__dateofbirthinput{
-
+                .loginformcomponent__dateofbirthinput {
                     width: 100%;
 
                     font-size: rem(14px);
@@ -805,25 +569,15 @@
                     cursor: pointer;
 
                     font-family: "Gotham Pro";
-
                 }
-
             }
 
-
-
-            @include mobile{
-
+            @include mobile {
                 margin-bottom: rem(24px);
-
             }
-
         }
 
-
-
-        .loginformcomponent__getotpbutton{
-
+        .loginformcomponent__getotpbutton {
             // margin-bottom: rem(32px);
             margin-top: 20px;
 
@@ -835,18 +589,13 @@
 
             width: 100%;
 
-            @include mobile{
-
+            @include mobile {
                 margin-bottom: rem(24px);
 
                 min-height: rem(48px);
-
             }
 
-
-
-            .loginformcomponent__getotpbun{
-
+            .loginformcomponent__getotpbun {
                 width: 100%;
 
                 height: rem(48px);
@@ -875,36 +624,24 @@
 
                 cursor: pointer;
 
-
-
-                @include mobile{
-
+                @include mobile {
                     font-size: rem(14px);
 
                     line-height: rem(16px);
 
                     height: rem(40px);
-
                 }
-
             }
-
         }
 
-
-
-
-
-        .loginformcomponent__facingissuse{
-
+        .loginformcomponent__facingissuse {
             // min-width: rem(519px);
 
             margin-bottom: rem(6px);
 
             gap: rem(8px);
 
-            @include mobile{
-
+            @include mobile {
                 // margin-bottom: 0px;
 
                 justify-content: center;
@@ -912,13 +649,9 @@
                 padding-bottom: rem(53px);
 
                 margin-bottom: 0;
-
             }
 
-
-
-            .loginformcomponent__facingissusesubitile{
-
+            .loginformcomponent__facingissusesubitile {
                 color: $primary-black;
 
                 font-size: rem(16px);
@@ -927,10 +660,7 @@
 
                 line-height: rem(32px);
 
-
-
-                @include mobile{
-
+                @include mobile {
                     font-size: rem(14px);
 
                     line-height: rem(24px);
@@ -938,15 +668,10 @@
                     color: #19417a;
 
                     font-weight: map-get($font-weights, medium);
-
                 }
-
             }
 
-
-
-            .loginformcomponent__facingissuseclickhere{
-
+            .loginformcomponent__facingissuseclickhere {
                 font-size: rem(16px);
 
                 line-height: rem(32px);
@@ -957,8 +682,7 @@
 
                 color: #000;
 
-                @include mobile{
-
+                @include mobile {
                     font-size: rem(14px);
 
                     line-height: rem(24px);
@@ -966,27 +690,14 @@
                     color: #19417a;
 
                     font-weight: map-get($font-weights, bold);
-
                 }
-
             }
-
-
-
-           
-
         }
 
+        .loginformcomponent__enterotp {
+            margin-bottom: rem(32px);
 
-
-        .loginformcomponent__enterotp{
-
-           margin-bottom: rem(32px);
-
-
-
-           .loginformcomponent__enterotpsubheading{
-
+            .loginformcomponent__enterotpsubheading {
                 color: #221f20;
 
                 font-size: rem(12px);
@@ -997,26 +708,16 @@
 
                 letter-spacing: rem(-0.2px);
 
-                @include mobile{
+            }
 
-
-
-                }
-
-           }
-
-
-
-           .loginformcomponent__inputcomponent{
-
+            .loginformcomponent__inputcomponent {
                 margin: 8px 0px;
 
-                gap :rem(8px);
+                gap: rem(8px);
 
                 display: flex;
 
-                .otp{
-
+                .otp {
                     max-width: rem(54px);
 
                     max-height: rem(42px);
@@ -1045,104 +746,58 @@
 
                     font-weight: map-get($font-weights, regular);
 
-                    @include mobile{
-
+                    @include mobile {
                         max-width: rem(38px);
 
                         max-height: rem(40px);
 
                         padding: 16px 0px;
-
                     }
-
                 }
 
+            }
 
-
-                @include mobile{
-
-
-
-                }
-
-           }
-
-
-
-           @include mobile{
-
-            margin-bottom:rem(24px);
-
-           }
-
+            @include mobile {
+                margin-bottom: rem(24px);
+            }
         }
 
-
-
-        .loginformcomponent__otpexpired{
-
+        .loginformcomponent__otpexpired {
             margin-bottom: rem(32px);
 
-            .loginformcomponent__otpexpiredheading{
-
-                color: #9d9d9d  ;
-
+            .loginformcomponent__otpexpiredheading {
+                color: #9d9d9d;
                 font-size: rem(14px);
-
                 font-weight: map-get($font-weights, regular);
-
                 line-height: rem(32px);
 
-                @include mobile{
-
+                @include mobile {
                     text-align: center;
-
                 }
 
-
-
-                .expired{
-
-                    color:#000;
-
+                .expired {
+                    color: #000;
                 }
 
-                #resend-otp{
-
+                #resend-otp {
                     cursor: pointer;
-
                 }
-
             }
 
-
-
-            @include mobile{
-
+            @include mobile {
                 margin-bottom: rem(24px);
-
             }
-
         }
 
-
-
-        .loginformcomponent__Authenticationsection{
-
-            .loginformcomponent__images{
-
-                    .loginformcomponent__checkimg{
-
-                        @include mobile{
-
-                            width: 100%;
-
-                        }
-
+        .loginformcomponent__Authenticationsection {
+            .loginformcomponent__images {
+                .loginformcomponent__checkimg {
+                    @include mobile {
+                        width: 100%;
                     }
+                }
 
                 @include mobile {
-
                     width: 152px;
 
                     height: 152px;
@@ -1154,87 +809,54 @@
                     border-radius: 50%;
 
                     margin: 0 auto;
+                }
+            }
 
+            .loginformcomponent__Authenticationsuccessful {
+                .loginformcomponent__heading {
+                    @include mobile {
+                        font-size: rem(20px);
+
+                        font-weight: map-get($font-weights, medium);
+
+                        line-height: rem(21.6px);
+
+                        text-align: center;
+
+                        color: #1c2945;
+                    }
                 }
 
+                .loginformcomponent__subheading {
+                    @include mobile {
+                        font-size: rem(14px);
+
+                        font-weight: map-get($font-weights, regular);
+
+                        line-height: rem(20px);
+
+                        letter-spacing: rem(-0.3px);
+
+                        text-align: center;
+
+                        padding: rem(12px);
+
+                        color: #000;
+                    }
+                }
+
+                @include mobile {
+                    padding: 16px 0;
+
+                    margin-top: 56px;
+                }
             }
 
-
-
-            .loginformcomponent__Authenticationsuccessful{
-
-               
-
-                    .loginformcomponent__heading{
-
-                        @include mobile{
-
-                            font-size: rem(20px);
-
-                            font-weight: map-get($font-weights, medium);
-
-                            line-height:rem(21.6px);
-
-                            text-align: center;
-
-                            color: #1C2945;
-
-
-
-                        }
-
-                    }
-
-
-
-                    .loginformcomponent__subheading{
-
-                        @include mobile {
-
-                            font-size: rem(14px);
-
-                            font-weight: map-get($font-weights, regular);
-
-                            line-height: rem(20px);
-
-                            letter-spacing: rem(-0.3px);
-
-                            text-align: center;
-
-                            padding: rem(12px);
-
-                            color: #000;
-
-                        }
-
-                    }
-
-
-
-                    @include mobile{
-
-                        padding: 16px 0;
-
-                        margin-top: 56px;
-
-                    }
-
-            }
-
-            @include mobile{
-
-            }
-
+            @include mobile {}
         }
 
-
-
-        .Authenticatbtn{
-
-
-
-            @include mobile{
-
+        .Authenticatbtn {
+            @include mobile {
                 position: absolute;
 
                 bottom: 0;
@@ -1242,45 +864,24 @@
                 margin-bottom: rem(96px);
 
                 padding: 0px 24px;
-
             }
-
         }
-
-
-
-       
-
     }
 
-
-
-    .loginbio{
-
+    .loginbio {
         display: none;
 
-        @include mobile{
-
+        @include mobile {
             display: block;
 
-
-
-            &.dsp-none{
-
+            &.dsp-none {
                 display: none;
-
             }
-
         }
-
     }
 
-
-
-    .Authentication{
-
-        @include mobile{
-
+    .Authentication {
+        @include mobile {
             display: flex;
 
             height: 100vh;
@@ -1298,21 +899,15 @@
             left: 0;
 
             z-index: 99;
-
         }
-
     }
 
-   
-
-    .mar-top{
-
+    .mar-top {
         // margin-top: rem(103px);
 
         display: none;
 
-        @include mobile{
-
+        @include mobile {
             display: flex;
 
             flex-direction: column;
@@ -1320,99 +915,55 @@
             align-items: center;
 
             justify-content: center;
-
         }
-
-
-
     }
 
-
-
-    .dis-ali-jst{
-
+    .dis-ali-jst {
         display: flex;
 
         align-items: center;
-
-
-
     }
 
-
-
-    @include mobile{
-
+    @include mobile {
         display: block;
-
     }
-
-   
-
 }
 
-
-
-.loginformcomponent__loginviabiomatric{
-
+.loginformcomponent__loginviabiomatric {
     display: none;
 
-    @include mobile{
-
+    @include mobile {
         width: 100%;
 
         display: block;
 
         padding-bottom: 24px;
-
     }
 
-   
-
-    &.dsp-none{
-
-        @include mobile{
-
+    &.dsp-none {
+        @include mobile {
             display: none;
-
         }
-
     }
 
-
-
-    .loginformcomponent__biomatric{
-
-
-
-        .loginformcomponent__biomatricimg{
-
-            @include mobile{
-
+    .loginformcomponent__biomatric {
+        .loginformcomponent__biomatricimg {
+            @include mobile {
                 width: 100%;
-
             }
-
         }
 
-        @include mobile{
-
+        @include mobile {
             width: rem(48px);
 
             height: rem(48px);
 
             margin: 0 auto;
-
         }
-
     }
 
-
-
-    .loginformcomponent__biomatricsubheading{
-
-        @include mobile{
-
+    .loginformcomponent__biomatricsubheading {
+        @include mobile {
             font-size: rem(16px);
 
             line-height: rem(18.56px);
@@ -1424,21 +975,11 @@
             color: #19417a;
 
             font-weight: map-get($font-weights, medium);
-
         }
-
     }
-
-   
-
-   
-
-
-
 }
 
-.continueandrevokpopup{
-
+.continueandrevokpopup {
     position: fixed;
 
     background: rgba(14, 13, 13, 0.82);
@@ -1451,18 +992,11 @@
 
     right: 0;
 
-    z-index:999;
+    z-index: 999;
 
+    @include mobile {}
 
-
-    @include mobile{
-
-
-
-    }
-
-    .continueandrevokpopup__revokepolicy{
-
+    .continueandrevokpopup__revokepolicy {
         position: relative;
 
         max-width: 536px;
@@ -1483,90 +1017,46 @@
 
         transform: translate(-50%, -50%);
 
-        @include mobile{
+        @include mobile {}
 
-
-
-        }
-
-        .continueandrevokpopup__revokepolicyheading{
-
+        .continueandrevokpopup__revokepolicyheading {
             text-align: center;
 
             margin-bottom: 32px;
 
-            @include mobile{
+            @include mobile {}
 
+            .continueandrevokpopup__popupheading {
 
-
-            }
-
-            .continueandrevokpopup__popupheading{
-
-                @include mobile{
-
-
-
-                }
-
-                .continueandrevokpopup__continuesubhead{
-
+                .continueandrevokpopup__continuesubhead {
                     font-size: 24px;
 
                     font-weight: map-get($font-weights, bold);
 
                     line-height: 33.6px;
-
                 }
-
             }
 
+            .continueandrevokpopup__popupsubheading {
 
-
-            .continueandrevokpopup__popupsubheading{
-
-                @include mobile{
-
-
-
-                }
-
-
-
-                .continueandrevokpopup__revokesubheading{
-
+                .continueandrevokpopup__revokesubheading {
                     font-size: 24px;
 
                     font-weight: map-get($font-weights, regular);
 
                     line-height: 33.6px;
-
                 }
-
             }
-
-
-
         }
 
-
-
-        .continueandrevokpopup__yesornobtns{
-
+        .continueandrevokpopup__yesornobtns {
             gap: 24px;
 
             justify-content: center;
 
-            @include mobile{
+            @include mobile {}
 
-
-
-            }
-
-
-
-            .logincontainer__nobtn{
-
+            .logincontainer__nobtn {
                 border-radius: rem(12px);
 
                 border: 1px solid #f26522;
@@ -1588,13 +1078,9 @@
                 font-weight: map-get($font-weights, regular);
 
                 line-height: rem(24px);
-
             }
 
-
-
-            .logincontainer__yrsbtn{
-
+            .logincontainer__yrsbtn {
                 border-radius: rem(12px);
 
                 border: 1px solid #f26522;
@@ -1616,19 +1102,12 @@
                 font-weight: map-get($font-weights, regular);
 
                 line-height: rem(24px);
-
             }
-
         }
-
-
-
     }
-
 }
 
 .facingIssuesModal {
-
     /* display: none;
 
     // position: absolute;
@@ -1656,557 +1135,322 @@
     z-index: 1003;
 
     @include mobile {
+        //   top: unset;
 
-    //   top: unset;
+        // top: 12%;
 
-    // top: 12%;
-
-    width: 90%;
-
+        width: 90%;
     }
-
- 
 
     .facingIssuesModalContent {
-
-      width: 759px;
-
-      height: 100%;
-
-      background-color: $primary-white;
-
-      border-radius: rem(24px);
-
-    //   padding: rem(46px) rem(43px) rem(0) rem(71px);
-
-      padding: rem(32px);
-
-      position: relative;
-
- 
-
-      @include mobile{
-
-          width: 100%;
-
-        //   height: auto;
-
-          border-radius: rem(8px);
-
-          padding: rem(16px) rem(24px) rem(40px) rem(24px);
-
-      }
-
- 
-
-      .facingIssuesModalContent__crossicon {
-
-        .facingIssuesModalContent__crossimg {
-
-          width: 24px;
-
-          height: 24px;
-
-          object-fit: contain;
-
-          cursor: pointer;
-
-        }
-
-      }
-
-      .facingIssuesModalContent__details {
-
-        margin-top: rem(16px);
-
-        padding-right: rem(17px);
-
-        max-height: 616px;
-
-        overflow-y: auto;
-
-        @include laptop{
-
-            max-height: 560px;
-
-            margin-top: rem(0px);
-
-        }
-
-        &::-webkit-scrollbar {
-
-            width: 5px;
-
-            border-radius: 36px;
-
-          }
-
-        &::-webkit-scrollbar-thumb{
-
-            background-color: #D9D9D9;
-
-            border-radius: 2px;
-
-        }  
-
-        &::-webkit-scrollbar-track{
-
-            background-color: transparent;
-
-        }
-
-        &::-webkit-scrollbar-thumb:hover{
-
-            background-color: #D9D9D9;
-
-        }
-
- 
-
-        @include mobile{
-
-          margin-top: rem(32px);
-
-          padding-right: 0;
-
-        //   max-height: 500px;
-
-        }
-
-        .facingIssuesModalContent__title {
-
-          color: #000;
-
-          font-size: rem(32px);
-
-          font-weight: map-get($font-weights, medium);
-
-          line-height: rem(35px);
-
- 
-
-          @include mobile{
-
-              font-size: rem(20px);
-
-              line-height: rem(21px);
-
-          }
-
-        }
-
-        .facingIssuesModalContent__para {
-
-          padding-top: rem(8px);
-
-          color: $primary-black;
-
-          font-size: 14px;
-
-          font-weight: map-get($font-weights, regular);
-
-          line-height: rem(28px);
-
- 
-
-          @include mobile{
-
-                padding-top: rem(16px);
-
-                font-size: 12px;
-
-                line-height:16.8px;
-
-          }
-
-        }
-
-        .facingIssuesModalContent__suggestioncontent {
-
-          margin-top: rem(32px);
-
-          padding: rem(10px);
-
-          @include laptop{
-
-            margin-top: rem(10px);
-
-          }
-
- 
-
-          @include mobile{
-
-              margin-top: rem(18px);
-
-              padding: rem(0);
-
-          }
-
-          .facingIssuesModalContent__suggestiontitle {
-
-            color: #f26522;
-
-            font-size: 18px;
-
-            font-weight: map-get($font-weights, medium);
-
-            line-height: rem(32px);
-
-            @include mobile{
-
-              font-size: rem(16px);
-
-              line-height: rem(24px);
-
-            }
-
-          }
-
-          .facingIssuesModalContent__suggestionpara {
-
-            color: $primary-black;
-
-            font-size: 18px;
-
-            font-weight: map-get($font-weights, medium);
-
-            line-height: rem(32px);
-
-            margin-bottom: rem(15px);
-
-            @include laptop{
-
-                line-height: rem(28px);
-
-            }
-
-            @include mobile{
-
-              font-size: rem(16px);
-
-              line-height: rem(24px);
-
-            }
-
-            &:last-child {
-
-              margin-bottom: rem(0px);
-
-            }
-
-          }
-
-        }
-
-        .facingIssuesModalContent__socialcontent {
-
-          margin-top: rem(32px);
-
-          gap: rem(21px);
-
-
-
-          @include laptop{
-
-            margin-top: rem(16px);
-
-          }
-
- 
-
-         @include mobile {
-
-          margin-top: rem(32px);
-
-          justify-content: start;
-
-         }
-
-          .facingIssuesModalContent__whatsapp {
-
-            .whatsappimg {
-
-              width: 49px;
-
-              height: 49px;
-
- 
-
-              @include mobile{
-
-                  width: 41px;
-
-                  height: 41px;
-
-              }
-
-            }
-
-          }
-
-          .facingIssuesModalContent__iris {
-
-            cursor: pointer;
-
-            border-radius: 32.667px;
-
-            border: 1.361px solid #ececec;
-
-            padding: rem(12px) rem(20px) rem(10px) rem(20px);
-
-            gap: rem(14px);
-
- 
-
-            @include mobile{
-
-              padding: rem(10px) rem(17px);
-
-            }
-
-            .facingIssuesModalContent__irisicon {
-
-              .facingIssuesModalContent__irisimg {
-
-                width: 25px;
-
-                height: 25px;
-
- 
-
-                @include mobile{
-
-                  width: 21px;
-
-                  height: 21px;
-
-                }
-
-              }
-
-            }
-
-            .facingIssuesModalContent__iristxt {
-
-              color: #000;
-
-              font-size: rem(19px);
-
-              font-weight: map-get($font-weights, regular);
-
-              line-height: rem(27.222px);
-
- 
-
-              @include mobile {
-
-                  font-size: rem(16px);
-
-                  line-height: rem(23px);
-
-              }
-
-            }
-
-          }
-
-        }
-
-      }
-
- 
-
-    }
-
-  }
-
-
-
-  .formoverlay {
-
-    display: none;
-
-    position: fixed;
-
-    top: 0;
-
-    left: 0;
-
-    width: 100%;
-
-    height: 100%;
-
-    z-index: 998;
-
-    opacity: 0.9;
-
-    background: #000;
-
-  }
-
-
-
-  .loginformcomponent__dropdowncountrycodeimg{
-
-    width: 14px;
-
-    height: 12px;
-
-    .loginformcomponent__ropdownarrow{
-
-        margin-bottom: 2px;
-
-    }
-
-  }
-
-  .btn-disable{
-
-    pointer-events: none;
-
-    opacity: 0.5;
-
-  }
-
-
-
-  .loginformcomponent__otpincorrect{
-
-    color: #da3832;
-
-    font-size: rem(12px);
-
-    font-weight: map-get($font-weights, regular);
-
-    line-height: rem(20px);
-
-    letter-spacing: rem(-0.3px);
-
-    @include mobile{
-
-
-
-    }
-
-}
-
-.visiblity-hdn {
-
-    visibility: hidden;
-
-  }
-
- 
-
-  .border-red {
-
-    border: 1px solid #DA3832;
-
-  }
-
-
-
-  .login-biometric-inp::placeholder{
-
-    color: #221f20;
-
-  }
-
-  .loginformcomponent__rightsection{
-
-    &.biometric-status-popup{
-
-        @include mobile{
-
-        display: flex;
-
-        align-items: center;
-
-        justify-content: center;
-
-        flex-direction: column;
+        width: 759px;
 
         height: 100%;
 
+        background-color: $primary-white;
+
+        border-radius: rem(24px);
+
+        //   padding: rem(46px) rem(43px) rem(0) rem(71px);
+
+        padding: rem(32px);
+
+        position: relative;
+
+        @include mobile {
+            width: 100%;
+
+            //   height: auto;
+
+            border-radius: rem(8px);
+
+            padding: rem(16px) rem(24px) rem(40px) rem(24px);
         }
 
-       
+        .facingIssuesModalContent__crossicon {
+            .facingIssuesModalContent__crossimg {
+                width: 24px;
 
-    }
+                height: 24px;
 
-  }
+                object-fit: contain;
 
-  .login_biometric .back-button{
-
-    display: none;
-
-    @include mobile{
-
-        width: 25%;
-
-        display: flex;
-
-        align-items: center;
-
-        gap: 4px;
-
-        // margin: 8px 0px;
-
-        // padding: 0 16px;
-
-
-
-        // &.dsp-none{
-
-        //     display: none;
-
-        // }
-
-    }
-
-
-
-    .back-btn-img{
-
-        @include mobile{
-
-            width: 24px;
-
-            height: 24px;
-
+                cursor: pointer;
+            }
         }
 
+        .facingIssuesModalContent__details {
+            margin-top: rem(16px);
 
+            padding-right: rem(17px);
 
-        .back-btn{
+            max-height: 616px;
 
-            @include mobile{
+            overflow-y: auto;
 
-                width: 100%;
+            @include laptop {
+                max-height: 560px;
 
+                margin-top: rem(0px);
             }
 
-        }
+            &::-webkit-scrollbar {
+                width: 5px;
 
+                border-radius: 36px;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background-color: #d9d9d9;
+
+                border-radius: 2px;
+            }
+
+            &::-webkit-scrollbar-track {
+                background-color: transparent;
+            }
+
+            &::-webkit-scrollbar-thumb:hover {
+                background-color: #d9d9d9;
+            }
+
+            @include mobile {
+                margin-top: rem(32px);
+
+                padding-right: 0;
+
+                //   max-height: 500px;
+            }
+
+            .facingIssuesModalContent__title {
+                color: #000;
+
+                font-size: rem(32px);
+
+                font-weight: map-get($font-weights, medium);
+
+                line-height: rem(35px);
+
+                @include mobile {
+                    font-size: rem(20px);
+
+                    line-height: rem(21px);
+                }
+            }
+
+            .facingIssuesModalContent__para {
+                padding-top: rem(8px);
+                color: $primary-black;
+                font-size: 14px;
+                font-weight: map-get($font-weights, regular);
+                line-height: rem(28px);
+
+                @include mobile {
+                    padding-top: rem(16px);
+                    font-size: 12px;
+                    line-height: 16.8px;
+                }
+            }
+
+            .facingIssuesModalContent__suggestioncontent {
+                margin-top: rem(32px);
+                padding: rem(10px);
+
+                @include laptop {
+                    margin-top: rem(10px);
+                }
+
+                @include mobile {
+                    margin-top: rem(18px);
+                    padding: rem(0);
+                }
+
+                .facingIssuesModalContent__suggestiontitle {
+                    color: #f26522;
+                    font-size: 18px;
+                    font-weight: map-get($font-weights, medium);
+                    line-height: rem(32px);
+
+                    @include mobile {
+                        font-size: rem(16px);
+                        line-height: rem(24px);
+                    }
+                }
+
+                .facingIssuesModalContent__suggestionpara {
+                    color: $primary-black;
+                    font-size: 18px;
+                    font-weight: map-get($font-weights, medium);
+                    line-height: rem(32px);
+                    margin-bottom: rem(15px);
+
+                    @include laptop {
+                        line-height: rem(28px);
+                    }
+
+                    @include mobile {
+                        font-size: rem(16px);
+                        line-height: rem(24px);
+                    }
+
+                    &:last-child {
+                        margin-bottom: rem(0px);
+                    }
+                }
+            }
+
+            .facingIssuesModalContent__socialcontent {
+                margin-top: rem(32px);
+                gap: rem(21px);
+
+                @include laptop {
+                    margin-top: rem(16px);
+                }
+
+                @include mobile {
+                    margin-top: rem(32px);
+                    justify-content: start;
+                }
+
+                .facingIssuesModalContent__whatsapp {
+                    .whatsappimg {
+                        width: 49px;
+                        height: 49px;
+
+                        @include mobile {
+                            width: 41px;
+                            height: 41px;
+                        }
+                    }
+                }
+
+                .facingIssuesModalContent__iris {
+                    cursor: pointer;
+                    border-radius: 32.667px;
+                    border: 1.361px solid #ececec;
+                    padding: rem(12px) rem(20px) rem(10px) rem(20px);
+                    gap: rem(14px);
+
+                    @include mobile {
+                        padding: rem(10px) rem(17px);
+                    }
+
+                    .facingIssuesModalContent__irisicon {
+                        .facingIssuesModalContent__irisimg {
+                            width: 25px;
+                            height: 25px;
+
+                            @include mobile {
+                                width: 21px;
+                                height: 21px;
+                            }
+                        }
+                    }
+
+                    .facingIssuesModalContent__iristxt {
+                        color: #000;
+                        font-size: rem(19px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: rem(27.222px);
+
+                        @include mobile {
+                            font-size: rem(16px);
+                            line-height: rem(23px);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.formoverlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 998;
+    opacity: 0.9;
+    background: #000;
+}
+
+.loginformcomponent__dropdowncountrycodeimg {
+    width: 14px;
+    height: 12px;
+
+    .loginformcomponent__ropdownarrow {
+        margin-bottom: 2px;
+    }
+}
+
+.btn-disable {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.loginformcomponent__otpincorrect {
+    color: #da3832;
+    font-size: rem(12px);
+    font-weight: map-get($font-weights, regular);
+    line-height: rem(20px);
+    letter-spacing: rem(-0.3px);
+}
+
+.visiblity-hdn {
+    visibility: hidden;
+}
+
+.border-red {
+    border: 1px solid #da3832;
+}
+
+.login-biometric-inp::placeholder {
+    color: #221f20;
+}
+
+.loginformcomponent__rightsection {
+    &.biometric-status-popup {
+        @include mobile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            height: 100%;
+        }
+    }
+}
+
+.login_biometric .back-button {
+    display: none;
+
+    @include mobile {
+        width: 25%;
+        display: flex;
+        align-items: center;
+        gap: 4px;
     }
 
+    .back-btn-img {
+        @include mobile {
+            width: 24px;
+            height: 24px;
+        }
 
+        .back-btn {
+            @include mobile {
+                width: 100%;
+            }
+        }
+    }
 
-    .back{
-
-        @include mobile{
-
+    .back {
+        @include mobile {
             font-weight: 600;
-
             font-size: rem(12px);
-
-            color: #19417A;
-
+            color: #19417a;
             line-height: rem(14px);
-
         }
-
     }
-
 }

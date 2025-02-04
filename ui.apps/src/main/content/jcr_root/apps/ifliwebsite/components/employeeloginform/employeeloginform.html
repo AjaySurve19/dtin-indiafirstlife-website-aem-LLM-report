@@ -1,111 +1,114 @@
 <section class="bg-white">
-    <div class="ifl-cp-container">
-        <div class="loginformcomponent dsp-flex align-center ">
-            <div class="loginformcomponent__leftsection">
-                <div class="loginformcomponent__loginformbannerpr" data-sly-test="${properties.bannerImg}">
-                    <a href="${properties.bannerImgRedirection}" download="${properties.bannerImgDocDownload}">
-                    <img src="${properties.bannerImg}" alt="login-form-banner" class="loginformcomponent__loginformbannerimg img-wh img-contain">
-                </a>
-                </div>    
-            </div>
+  <div class="ifl-cp-container">
+    <div class="loginformcomponent dsp-flex align-center ">
+      <div class="loginformcomponent__leftsection">
+        <div class="loginformcomponent__loginformbannerpr" data-sly-test="${properties.bannerImg}">
+          <a href="${properties.bannerImgRedirection}" download="${properties.bannerImgDocDownload}">
+            <img src="${properties.bannerImg}" alt="login-form-banner"
+              class="loginformcomponent__loginformbannerimg img-wh img-contain">
+          </a>
+        </div>
+      </div>
 
-            <div class="loginformcomponent__rightsection loginyouracc loginbiomatric" >
-                <div class="loginformcomponent__headingsection" data-id-login="individual">
-                    <h1 class="loginformcomponent__loginformheading">${properties.heading}</h1>
-                    <h2 class="loginformcomponent__loginformsubheading">${properties.subHead}</h2>
-                </div>
-                <div class="loginformcomponent__headingsection dsp-none" data-id-login="non-individual">
-                    <h1 class="loginformcomponent__loginformheading">${properties.headingNonIndividual}</h1>
-                    <h2 class="loginformcomponent__loginformsubheading">${properties.subHeadNonIndividual}</h2>
-                </div>
-                
-                <span class="error-txt employeelogin-form-api-error"></span>
-
-                <!-- POLICY NUMBER -->
-                <div class="loginformcomponent__mobilenumbersection policy-employee-login er-pnt"   data-otpshow="Mobile number +91">
-                    <label class="ifl-cp-inp-label" for="polNum">${properties.policyFieldTxt}</label>
-                    <div class="loginformcomponent__inputcomponent dsp-flex align-center cg-valid">
-                        <div class="loginformcomponent__inputrightsection wh-100 dsp-flex align-center ">
-                            <input type="text"  class="loginformcomponent__inputnumberfield" data-layer="true" data-validation="notEmpty"  placeholder="${properties.placeHolderTxtPolicy}" >
-                            <span class="error-txt"></span>
-                            <img src="${properties.crossIcon}" alt="right-icon-placeholder" class="right-icon-place">
-                        
-                        </div>
-                    </div>
-                </div>
-                <!-- END POLICY NUMBER -->
-
-                <!-- PASSWORD -->
-                <div class="loginformcomponent__mobilenumbersection er-pnt password-employee-login"   data-otpshow="Mobile number +91">
-                    <label class="ifl-cp-inp-label" for="polNum">${properties.passwordFieldTxt}</label>
-                    <div class="loginformcomponent__inputcomponent dsp-flex align-center cg-valid">
-                        <div class="loginformcomponent__inputrightsection wh-100 dsp-flex align-center ">
-                            <input type="password"  class="loginformcomponent__inputnumberfield" data-layer="true" data-validation="notEmpty"  placeholder="${properties.passwordplaceholder}" autocomplete="off" >
-                            <span class="error-txt"></span>
-                            <img src="${properties.crossIcon}" alt="right-icon-placeholder" class="right-icon-place">
-                        
-                        </div>
-                    </div>
-                </div>
-                <!-- END PASSWORD -->
-              
-
-                <div class="loginformcomponent__getotpbutton">
-                    <button class="loginformcomponent__getotpbun ifl-cp-btn-default  get-otp-btn_analytics" id="get-otp-btn" data-sly-test="${properties.otpTxt}">${properties.otpTxt}</button> 
-                    <input type="hidden" data-login-redirect="${properties.loginBtnRedirection}">         
-                </div>
-
-                <div class="loginformcomponent__facingissuse dsp-flex align-center">
-                    <span class="loginformcomponent__facingissusesubitile">${properties.facingIssuesTxt}</span>
-                    <a href="javascript:void(0)" class="loginformcomponent__facingissuseclickhere facingIssue_analytics" data-layer="true">${properties.facingIssuesAnchorTxt}</a>
-                </div>               
-            </div>  
-            
+      <div class="loginformcomponent__rightsection loginyouracc loginbiomatric">
+        <div class="loginformcomponent__headingsection" data-id-login="individual">
+          <h1 class="loginformcomponent__loginformheading">${properties.heading}</h1>
+          <h2 class="loginformcomponent__loginformsubheading">${properties.subHead}</h2>
+        </div>
+        <div class="loginformcomponent__headingsection dsp-none" data-id-login="non-individual">
+          <h1 class="loginformcomponent__loginformheading">${properties.headingNonIndividual}</h1>
+          <h2 class="loginformcomponent__loginformsubheading">${properties.subHeadNonIndividual}</h2>
         </div>
 
-        <!-- Facing Issues Popup -->
-        <div class="facingIssuesModal" id="loginFormFacingIssuesModal">
-            <div class="facingIssuesModalContent">
-              <div class="facingIssuesModalContent__crossicon dsp-flex dsp-flex-just-end">
-                <img class="facingIssuesModalContent__crossimg" id="closeModal" src="${properties.popupCrossIcon}"
-                  alt="${properties.popupCrossAlt}" />
-              </div>
-              <div class="facingIssuesModalContent__details">
-                <h4 class="facingIssuesModalContent__title">${properties.facingPopupTitle}</h4>
-                <p class="facingIssuesModalContent__para">
-                  
-                  ${properties.facingPopupRte @context='html'}
-                </p>
-                <div class="facingIssuesModalContent__suggestioncontent">
-                  <sly data-sly-list.issueList="${resource.children}">
-                    <sly data-sly-test="${issueList.name == 'menuBarMulti'}">
-                      <sly data-sly-list.listItem="${issueList.children}">
-                        <p class="facingIssuesModalContent__suggestiontitle">
-                          <!-- Double-check your email: -->
-                          ${listItem.popupDetailsTitle}
-                        </p>
-                        <p class="facingIssuesModalContent__suggestionpara">
-                          ${listItem.popupDetailsRte @context='html'}
-                        </p>
-                        
-                </div>
-                <div class="facingIssuesModalContent__socialcontent dsp-flex center">
-                  <div class="facingIssuesModalContent__whatsapp" data-sly-test="${properties.popupWhatsappIcon}">
-                    <a href="javascript:void(0)" class="whatsapp-rediect" data-whatsapp-mob="${properties.popupWhatsappRedirectionMob}" data-whatsapp-desk="${properties.popupWhatsappRedirectionDesk}"><img class="whatsappimg" src="${properties.popupWhatsappIcon}"
-                        alt="${properties.popupWhatsappAlt}" /></a>
-                  </div>
-                  <div class="facingIssuesModalContent__iris dsp-flex center irisChatBotInitialize" data-sly-test="${properties.popupIrisIcon}">
-                    <div class="facingIssuesModalContent__irisicon">
-                      <img class="facingIssuesModalContent__irisimg" src="${properties.popupIrisIcon}"
-                        alt="${properties.popupIrisAlt}" />
-                    </div>
-                    <p class="facingIssuesModalContent__iristxt">${properties.popupIrisLabel}</p>
-                  </div>
-                </div>
-              </div>
+        <span class="error-txt employeelogin-form-api-error"></span>
+
+        <div class="loginformcomponent__mobilenumbersection policy-employee-login er-pnt"
+          data-otpshow="Mobile number +91">
+          <label class="ifl-cp-inp-label" for="polNum">${properties.policyFieldTxt}</label>
+          <div class="loginformcomponent__inputcomponent dsp-flex align-center cg-valid">
+            <div class="loginformcomponent__inputrightsection wh-100 dsp-flex align-center ">
+              <input type="text" class="loginformcomponent__inputnumberfield" data-layer="true"
+                data-validation="notEmpty" placeholder="${properties.placeHolderTxtPolicy}">
+              <span class="error-txt"></span>
+              <img src="${properties.crossIcon}" alt="right-icon-placeholder" class="right-icon-place">
+
             </div>
           </div>
-        <!--facing issue popup end-->
+        </div>
+
+        <div class="loginformcomponent__mobilenumbersection er-pnt password-employee-login"
+          data-otpshow="Mobile number +91">
+          <label class="ifl-cp-inp-label" for="polNum">${properties.passwordFieldTxt}</label>
+          <div class="loginformcomponent__inputcomponent dsp-flex align-center cg-valid">
+            <div class="loginformcomponent__inputrightsection wh-100 dsp-flex align-center ">
+              <input type="password" class="loginformcomponent__inputnumberfield" data-layer="true"
+                data-validation="notEmpty" placeholder="${properties.passwordplaceholder}" autocomplete="off">
+              <span class="error-txt"></span>
+              <img src="${properties.crossIcon}" alt="right-icon-placeholder" class="right-icon-place">
+
+            </div>
+          </div>
+        </div>
+
+
+        <div class="loginformcomponent__getotpbutton">
+          <button class="loginformcomponent__getotpbun ifl-cp-btn-default  get-otp-btn_analytics" id="get-otp-btn"
+            data-sly-test="${properties.otpTxt}">${properties.otpTxt}</button>
+          <input type="hidden" data-login-redirect="${properties.loginBtnRedirection}">
+        </div>
+
+        <div class="loginformcomponent__facingissuse dsp-flex align-center">
+          <span class="loginformcomponent__facingissusesubitile">${properties.facingIssuesTxt}</span>
+          <a href="javascript:void(0)" class="loginformcomponent__facingissuseclickhere facingIssue_analytics"
+            data-layer="true">${properties.facingIssuesAnchorTxt}</a>
+        </div>
+      </div>
 
     </div>
+
+    <div class="facingIssuesModal" id="loginFormFacingIssuesModal">
+      <div class="facingIssuesModalContent">
+        <div class="facingIssuesModalContent__crossicon dsp-flex dsp-flex-just-end">
+          <img class="facingIssuesModalContent__crossimg" id="closeModal" src="${properties.popupCrossIcon}"
+            alt="${properties.popupCrossAlt}" />
+        </div>
+        <div class="facingIssuesModalContent__details">
+          <h4 class="facingIssuesModalContent__title">${properties.facingPopupTitle}</h4>
+          <p class="facingIssuesModalContent__para">
+
+            ${properties.facingPopupRte @context='html'}
+          </p>
+          <div class="facingIssuesModalContent__suggestioncontent">
+            <sly data-sly-list.issueList="${resource.children}">
+              <sly data-sly-test="${issueList.name == 'menuBarMulti'}">
+                <sly data-sly-list.listItem="${issueList.children}">
+                  <p class="facingIssuesModalContent__suggestiontitle">
+                    ${listItem.popupDetailsTitle}
+                  </p>
+                  <p class="facingIssuesModalContent__suggestionpara">
+                    ${listItem.popupDetailsRte @context='html'}
+                  </p>
+
+          </div>
+          <div class="facingIssuesModalContent__socialcontent dsp-flex center">
+            <div class="facingIssuesModalContent__whatsapp" data-sly-test="${properties.popupWhatsappIcon}">
+              <a href="javascript:void(0)" class="whatsapp-rediect"
+                data-whatsapp-mob="${properties.popupWhatsappRedirectionMob}"
+                data-whatsapp-desk="${properties.popupWhatsappRedirectionDesk}"><img class="whatsappimg"
+                  src="${properties.popupWhatsappIcon}" alt="${properties.popupWhatsappAlt}" /></a>
+            </div>
+            <div class="facingIssuesModalContent__iris dsp-flex center irisChatBotInitialize"
+              data-sly-test="${properties.popupIrisIcon}">
+              <div class="facingIssuesModalContent__irisicon">
+                <img class="facingIssuesModalContent__irisimg" src="${properties.popupIrisIcon}"
+                  alt="${properties.popupIrisAlt}" />
+              </div>
+              <p class="facingIssuesModalContent__iristxt">${properties.popupIrisLabel}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </section>

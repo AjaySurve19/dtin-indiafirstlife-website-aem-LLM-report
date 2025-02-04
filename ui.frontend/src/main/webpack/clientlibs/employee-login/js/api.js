@@ -10,11 +10,9 @@ export function loginapi() {
     });
 
     var xhr = new XMLHttpRequest();
-    // xhr.withCredentials = true;
 
     xhr.addEventListener("readystatechange", function () {
         if (this.readyState === 4) {
-            // console.log(this.responseText);
             var resp = JSON.parse(this.responseText);
             if (document.querySelector('.iflloader-section') != "") {
                 document.querySelector('.iflloader-section').style.display = "none";
