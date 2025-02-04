@@ -54,7 +54,6 @@
     "copy-report": "node lib/testreportpath.js"
   },
   "dependencies": {
-    "aem-cloud-wdio-sample-project": "file:",
     "axios": "^1.3.4",
     "axios-cookiejar-support": "^4.0.6",
     "copyfiles": "^2.4.1",
