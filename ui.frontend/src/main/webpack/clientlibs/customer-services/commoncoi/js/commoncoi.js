@@ -33,11 +33,11 @@ $(document).ready(function () {
     //     })
     // }
     // Loop through each dropdown container
-    $('.dropdown_container').each(function () {
-        // Set the default value to the first option within this dropdown
-        var defaultOption = $(this).find('.dropdown_wrap .dropdown-content li:first-child').text();
-        $(this).find('.dropdown_wrap .selectedText').text(defaultOption);
-    });
+    // $('.dropdown_container').each(function () {
+    //     // Set the default value to the first option within this dropdown
+    //     var defaultOption = $(this).find('.dropdown_wrap .dropdown-content li:first-child').text();
+    //     $(this).find('.dropdown_wrap .selectedText').text(defaultOption);
+    // });
 
     if ($('#registerLabel').hasClass('dsp-none')) {
         $('#masterPolicy').parents('.left_side_inputs_wrap').css('display', 'flex');
@@ -470,7 +470,7 @@ function requestGenerate(data, identifer) {
                     "fourthBorrowerName": data.getGroupCoiResponse.data[0]?.fourthBorrowerName,
                     "fourthBorrowerDOB": data.getGroupCoiResponse.data[0]?.fourthBorrowerDOB,
                     "fourthBorrowerGender": data.getGroupCoiResponse.data[0]?.fourthBorrowerGender,
-                    "SumAssured": data.getGroupCoiResponse.data[0]?.sumassured,
+                    "SumAssured": data.getGroupCoiResponse.data[0]?.totalsumassured,
                     "PLANNO": data.getGroupCoiResponse.data[0]?.benefitOption,
                     "PAYMTH": data.getGroupCoiResponse.data[0]?.paymth,
                     "coverTerm": data.getGroupCoiResponse.data[0]?.coverTerm,
@@ -505,6 +505,7 @@ function requestGenerate(data, identifer) {
                     "GroupProtectionTerminalRiderPremium": "",
                     "TotalRiderPremium": "",
                     "TotalPremium": "",
+                    "jointsumassured": data.getGroupCoiResponse.data[0]?.jointLifeSumAssured
                     // "Transaction": data.getGroupCoiResponse.data[0]?.loanScheduler
                 }
             };
@@ -565,7 +566,7 @@ function requestGenerate(data, identifer) {
                     "MemberAge": data.getGroupCoiResponse.data[0]?.memberAge,
                     "ReferenceNumber": data.getGroupCoiResponse.data[0]?.applicationNo,
                     "NumberCashBenefit": data.getGroupCoiResponse.data[0]?.noofHospitalCashBenefitDuringTermOfThePolicy,
-                    "PolicyPeriod": data.getGroupCoiResponse.data[0]?.coverTerm,
+                    "PolicyPeriod": data.getGroupCoiResponse.data[0]?.policyPeriod,
                     "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
                     "PercentageShare": data.getGroupCoiResponse.data[0]?.nomineePercentage,
                     "AgeOfNominee": data.getGroupCoiResponse.data[0]?.ageOfNominee,
@@ -667,7 +668,8 @@ function requestGenerate(data, identifer) {
                     // "PremiumDuteDate": "",
                     // "LastPremiumDuteDate": "",
                     "TotalPremium": "",
-                    // "Transaction": data.getGroupCoiResponse.data[0]?.loanScheduler
+                    // "Transaction": data.getGroupCoiResponse.data[0]?.loanScheduler,
+                    "NomineeName": data.getGroupCoiResponse.data[0]?.bnfname,
                 }
             };
             // let transactionArray = [];
@@ -747,7 +749,6 @@ function requestGenerate(data, identifer) {
             console.log("Identifier Not Found")
             break;
     }
-
 
     return requestData;
 }
