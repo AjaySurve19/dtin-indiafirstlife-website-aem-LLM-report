@@ -277,11 +277,13 @@
                             border: 2px solid #19417A;
                             overflow: hidden;
                             margin-bottom: 25px;
-                            @include mobile{
+
+                            @include mobile {
                                 overflow: hidden;
                                 overflow-x: auto;
                                 width: 100%;
                             }
+
                             table {
                                 @include mobile {
                                     border-collapse: collapse;
@@ -289,41 +291,42 @@
                                     overflow-x: scroll;
                                     min-width: 600px;
                                 }
+
                                 tbody {
 
                                     tr {
 
-                                       
+
 
                                         border-radius: 24px;
                                         border-bottom: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #1C2945);
+
                                         &:first-child {
                                             background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
                                             border-radius: 24px;
                                             border: none;
-                                            p{
+
+                                            p {
                                                 color: #fff;
                                                 text-align: center;
                                             }
-                                            td{
-                                              
-                                            }
+
+                                            td {}
                                         }
 
-                                        td{
+                                        td {
                                             margin-left: 4px;
                                             margin-right: 4px;
                                             vertical-align: middle;
-                                            padding: 24px 16px;  
+                                            padding: 24px 16px;
                                             border: 1px solid var(--Brand-Dark-Blue-True-Dark-Blue, #1C2945);
-                                            @include mobile{
-                                             
-                                            }
-                                            p{
+
+                                            @include mobile {}
+
+                                            p {
                                                 margin: 0px;
-                                                &:first-child{
-                                                    
-                                                }
+
+                                                &:first-child {}
                                             }
 
                                         }
@@ -485,6 +488,7 @@
 // Banner Image Shape
 .banner_image_shape {
     overflow: hidden;
+
     .cmp-image__picture {
         position: relative;
 
@@ -529,5 +533,12 @@
                 border-radius: 24px 24px 24px 58px;
             }
         }
+    }
+}
+
+.newsletter-info {
+    .ifl-newsletter {
+        margin-top: 16px;
+        margin-bottom: 32px;
     }
 }
