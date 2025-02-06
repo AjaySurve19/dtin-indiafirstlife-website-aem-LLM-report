@@ -432,7 +432,7 @@ function requestGenerate(data, identifer) {
                 "data": {
                     "HeaderName": "",
                     "UIN": data.getGroupCoiResponse.data[0]?.UIN,
-                    "Address": data.getGroupCoiResponse.data[0]?.addressLine01 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine02 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine03 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine04 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine05,
+                    "Address": data.getGroupCoiResponse.data[0]?.addressLine01 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine02 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine03 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine04 + ', ' + data.getGroupCoiResponse.data[0]?.addressLine05 + ' - ' + data.getGroupCoiResponse.data[0]?.pinCode,
                     "MobileNo": data.getGroupCoiResponse.data[0]?.mobileNo,
                     "MasterPolicyholderName": data.getGroupCoiResponse.data[0]?.masterPolicyHolderName,
                     "MasterPolicyNo": data.getGroupCoiResponse.data[0]?.masterPolicyNumber,
@@ -569,7 +569,7 @@ function requestGenerate(data, identifer) {
                     "PolicyPeriod": data.getGroupCoiResponse.data[0]?.policyPeriod,
                     "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
                     "PercentageShare": data.getGroupCoiResponse.data[0]?.nomineePercentage,
-                    "AgeOfNominee": data.getGroupCoiResponse.data[0]?.ageOfNominee,
+                    "AgeOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0]?.bnf1[0]?.bnfage,
                     "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0]?.bnf1[0]?.bnfrel,
                     "AppointeeName": data.getGroupCoiResponse.data[0]?.appointeeName,
                     "RelationshipOfAppointee": data.getGroupCoiResponse.data[0]?.relationshipOfAppointeeWithNominee,
@@ -577,6 +577,7 @@ function requestGenerate(data, identifer) {
                     "RiskCommensementDate": data.getGroupCoiResponse.data[0]?.memberRiskCommencementDate,
                     "RiskCessationDate": data.getGroupCoiResponse.data[0]?.memberRiskCessationDate,
                     "PremiumDuteDate": data.getGroupCoiResponse.data[0]?.premiumDueDate,
+                    "MobileNo": data.getGroupCoiResponse.data[0]?.mobileNo,
                     "TotalPremium": data.getGroupCoiResponse.data[0]?.totalPremium
                 }
             };
@@ -612,7 +613,7 @@ function requestGenerate(data, identifer) {
                     "JointBorrowerName": data.getGroupCoiResponse.data[0]?.secondaryBorrowerName,
                     "JointBorrowerDateOfBirth": data.getGroupCoiResponse.data[0]?.jointMemberDOB,
                     "JointBorrowerGender": data.getGroupCoiResponse.data[0]?.jointborrowerGender,
-                    "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
+                    // "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
                     "PercentageShare": data.getGroupCoiResponse.data[0]?.percentageShare,
                     "AgeOfNominee": data.getGroupCoiResponse.data[0]?.nomineeAge,
                     "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.relationshipOfNominee,
@@ -658,7 +659,7 @@ function requestGenerate(data, identifer) {
                     // "Terms": "",
                     // "PrimaryBorrowerName": "",
                     // "JointBorrowerName": "",
-                    "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
+                    // "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
                     "PercentageShare": data.getGroupCoiResponse.data[0]?.percentageShare,
                     "AgeOfNominee": data.getGroupCoiResponse.data[0]?.nomineeAge,
                     "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.relationshipOfNominee,
@@ -669,7 +670,7 @@ function requestGenerate(data, identifer) {
                     // "LastPremiumDuteDate": "",
                     "TotalPremium": "",
                     // "Transaction": data.getGroupCoiResponse.data[0]?.loanScheduler,
-                    "NomineeName": data.getGroupCoiResponse.data[0]?.bnfname,
+                    "NomineeName": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0]?.bnf1[0]?.bnfname,
                 }
             };
             // let transactionArray = [];
