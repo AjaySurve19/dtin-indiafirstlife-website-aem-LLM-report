@@ -85,6 +85,7 @@ export var validationobj = {
     /* otpValidation: otpValidation */
     dobValidation: dobValidation,
     onlynumericMobile: onlynumericValidation,
+    emailNew: emailaddressValidationNew,
 };
 
 
@@ -776,6 +777,36 @@ function emailaddressValidation(event) {
     if (currentValue !== "") {
 
         var pattern = /^[\w-\.]+@([A-Za-z-]+\.)+[A-Za-z-]{2,4}$/g;
+
+        if (!pattern.test(currentValue)) {
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").text("Please enter valid e-mail id");
+            fvc.classList.remove("valid");
+            event.currentTarget.classList.add("error-active");
+        } else {
+            $(currentElement).find(".error-txt").text("");
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            fvc.classList.add("valid");
+            event.currentTarget.classList.remove("error-active");
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").text("Please enter e-mail id");
+        event.currentTarget.classList.add("error-active");
+        fvc.classList.remove("valid");
+    }
+}
+
+function emailaddressValidationNew(event) {
+    //GET ALL ELEMENTS
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+    //
+    if (currentValue !== "") {
+
+        var pattern = /^[\w-\.]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}$/g;
 
         if (!pattern.test(currentValue)) {
             $(currentElement).find(".error-txt").addClass("d-block");
