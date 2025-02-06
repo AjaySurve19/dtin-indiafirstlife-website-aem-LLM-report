@@ -154,8 +154,8 @@ export function coiPdfGen(access_token, requestData) {
                 "Authorization": `Bearer ${access_token}`
             }
         };
-        // let apiUrl = apiConfig.getGroupCoiDetails;
-        let apiUrl = "https://uatgcpapi.indiafirstlife.com/website_data/getFciWebhookDetails"; // chnage for auth and prod
+        let apiUrl = apiConfig.coiWebHooks;
+        // let apiUrl = "https://uatgcpapi.indiafirstlife.com/website_data/getFciWebhookDetails"; // chnage for auth and prod
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
 
