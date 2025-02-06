@@ -112,7 +112,7 @@ function nameValidation(event) {
         if (!pattern.test(currentValue.trimEnd())) {
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").removeClass("d-none");
-            if ($(currentElement).find('input').data('key').toLowerCase() == 'name') {
+            if ($(currentElement).find('input').data('key')?.toLowerCase() == 'name') {
                 $(currentElement).find(".error-txt").text("Please enter first name & last name");
             } else {
                 $(currentElement).find(".error-txt").text("Please enter valid name");
@@ -127,7 +127,7 @@ function nameValidation(event) {
         }
     } else {
         $(currentElement).find(".error-txt").addClass("d-block");
-        if ($(currentElement).find('input').data('key').toLowerCase() == 'name') {
+        if ($(currentElement).find('input').data('key')?.toLowerCase() == 'name') {
             $(currentElement).find(".error-txt").text("Please enter first name & last name");
         } else {
             $(currentElement).find(".error-txt").text("Please enter name");
@@ -975,7 +975,7 @@ function dobValidation(event) {
             }
         }
 
-        if ($(currentElement).find('input').data('key') == 'childValidation') {
+        if ($(currentElement).find('input')?.data('key') == 'childValidation') {
             if (isOlderThan18(currentValue)) {
                 $(currentElement).find(".error-txt").removeClass("d-block");
                 $(currentElement).find(".error-txt").css("display", "none");
