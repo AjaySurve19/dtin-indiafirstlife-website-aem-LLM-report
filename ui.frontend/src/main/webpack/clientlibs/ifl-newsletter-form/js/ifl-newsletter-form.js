@@ -1,7 +1,11 @@
 import { isFormValid } from "../../navigationifl/header/js/validation";
 import { apiNewsletterToken } from "./api";
+
+
 document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
+    $('.newsletter-main-container').hide();
+
     $(".newsletter-main-container .newsletter-form #newsletterFormButton").click(function () {
         var form = this.closest(".newsletter-form");
         var useremail = $(form).find("#nwsltrEmail").val();
@@ -10,14 +14,25 @@ document.addEventListener('DOMContentLoaded', function () {
             apiNewsletterToken(useremail)
         }
     });
+
+    let langIdentifier = document.documentElement.lang;
+
+    $('.newsletter-main-container').each(function () {
+        if ($(this).data('langidentifier') == langIdentifier) {
+            $(this).show();
+        }
+    })
 })
+
 function crossIconFunctionalityEvents() {
     var crossIcons = $('.newsletter-form-wrapper .input_wrapper .right-icon-place');
     var inputFields = $('.newsletter-form-wrapper .input_wrapper input');
+
     // Event handler for cross icon clicks
     crossIcons.on('click', function (event) {
         var inputWrapper = $(event.target).closest('.input_wrapper');
         var inputField = inputWrapper.find('input');
+
         // Check if the input field's ID is 'dateinput'
         if (inputField.attr('id') !== 'dateinput') {
             inputField.val('');
@@ -26,9 +41,11 @@ function crossIconFunctionalityEvents() {
             $(this).hide();
         }
     });
+
     // Event handler for input changes
     inputFields.on('input', function (event) {
         var inputField = $(event.target);
+
         // Check if the input field's ID is 'dateinput'
         if (inputField.attr('id') !== 'dateinput') {
             var crossIcon = inputField.closest('.input_wrapper').find('.right-icon-place');

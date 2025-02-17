@@ -8,7 +8,10 @@ import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.resource.ResourceResolver;
 import org.apache.sling.models.annotations.DefaultInjectionStrategy;
 import org.apache.sling.models.annotations.Model;
+import org.apache.sling.models.annotations.Optional;
 import org.apache.sling.models.annotations.Source;
+import org.osgi.resource.Resource;
+import org.apache.sling.models.annotations.injectorspecific.RequestAttribute;
 import org.apache.sling.models.annotations.injectorspecific.ScriptVariable;
 
 import org.slf4j.Logger;
@@ -27,11 +30,14 @@ import javax.jcr.query.QueryResult;
 import java.util.*;
 
 @SuppressWarnings({"squid:S2221","CQRules:AMSCORE-553","squid:CallToDeprecatedMethod"})
-@Model(adaptables = SlingHttpServletRequest.class, defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
+@Model(adaptables = {SlingHttpServletRequest.class, Resource.class}, defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
 public class HrefLangModel{
 
 	Logger logger = LoggerFactory.getLogger(getClass());
 
+
+	@RequestAttribute
+	private String languageCode;
 
 	@ScriptVariable
 	private Page currentPage;
@@ -42,7 +48,8 @@ public class HrefLangModel{
 
 	@PostConstruct
 	public void init() {
-		getAlternateLanguageLinks();
+
+		getAltLanguageList();
 	}
 
 	public  List<Map<String, String>> getAlternateLanguageLinks() {
@@ -151,7 +158,7 @@ public class HrefLangModel{
 							hrefLangDataMap.put("langCode", getLangCode(pagepath));
 						}
 //						if(hideHrefLang(currentPage.getPath(),pagepath)){
-						altLangList.add(hrefLangDataMap);
+							altLangList.add(hrefLangDataMap);
 //						}
 					}
 				}
@@ -171,6 +178,10 @@ public class HrefLangModel{
 			langCode="en-in";
 		}else if(pagePath.startsWith("/content/ifliwebsite/in/hi")){
 			langCode="hi-in";
+		}else if(pagePath.startsWith("/content/ifliwebsite/in/gu")){
+			langCode="gu-in";
+		}else if(pagePath.startsWith("/gu")){
+			langCode="gu-in";
 		}else {
 			langCode="unknown";
 		}
