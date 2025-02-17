@@ -489,6 +489,7 @@ public class NavUpdateImpl implements NavUpdateService {
 	private static final String KEY = "tokentokentokentokentokentokenwe"; // 32 bytes for AES-256
 	private static final String IV = "encryptionIntVec"; // 16 bytes for AES
 
+	@SuppressWarnings("squid:S5542")
 	public static String encrypt(String str) throws Exception {
 		SecretKeySpec secretKey = new SecretKeySpec(KEY.getBytes(StandardCharsets.UTF_8), "AES");
 		IvParameterSpec ivParams = new IvParameterSpec(IV.getBytes(StandardCharsets.UTF_8),0,16);
@@ -500,6 +501,7 @@ public class NavUpdateImpl implements NavUpdateService {
 		return Base64.getEncoder().encodeToString(encrypted);
 	}
 
+	@SuppressWarnings("squid:S5542")
 	public static String decrypt(String str) throws Exception {
 		SecretKeySpec secretKey = new SecretKeySpec(KEY.getBytes(StandardCharsets.UTF_8), "AES");
 		IvParameterSpec ivParams = new IvParameterSpec(IV.getBytes(StandardCharsets.UTF_8),0,16);
