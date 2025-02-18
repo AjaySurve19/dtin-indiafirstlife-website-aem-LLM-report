@@ -661,7 +661,7 @@ function requestGenerate(data, identifer) {
                     // "JointBorrowerName": "",
                     // "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
                     "PercentageShare": data.getGroupCoiResponse.data[0]?.percentageShare,
-                    "AgeOfNominee": data.getGroupCoiResponse.data[0]?.nomineeAge,
+                    "AgeOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0]?.bnf1[0]?.bnfage,
                     "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0]?.bnf1[0]?.bnfrel,
                     "AppointeeName": data.getGroupCoiResponse.data[0]?.appointeeName,
                     "RelationshipOfAppointee": data.getGroupCoiResponse.data[0]?.relationshipOfAppointee,
@@ -744,6 +744,7 @@ function requestGenerate(data, identifer) {
                     "LastPremiumDuteDate": "",
                     "TotalPremium": data.getGroupCoiResponse.data[0]?.totalPremiumAmount,
                     "PremiumPayingFrequency": `From ${data.getGroupCoiResponse.data[0]?.coverCommencementDate} To ${data.getGroupCoiResponse.data[0]?.coverEndDate}`,
+                    "MaxAge": data.getGroupCoiResponse.data[0]?.max_age,
                 }
             };
             break;
