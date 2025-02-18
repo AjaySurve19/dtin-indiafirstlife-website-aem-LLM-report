@@ -577,7 +577,7 @@ function requestGenerate(data, identifer) {
                     "RiskCommensementDate": data.getGroupCoiResponse.data[0]?.memberRiskCommencementDate,
                     "RiskCessationDate": data.getGroupCoiResponse.data[0]?.memberRiskCessationDate,
                     "PremiumDuteDate": data.getGroupCoiResponse.data[0]?.premiumDueDate,
-                    "MobileNo": data.getGroupCoiResponse.data[0]?.mobileNo,
+                    "MobileNo": data.getGroupCoiResponse.data[0]?.mobileNumber,
                     "TotalPremium": data.getGroupCoiResponse.data[0]?.totalPremium
                 }
             };
