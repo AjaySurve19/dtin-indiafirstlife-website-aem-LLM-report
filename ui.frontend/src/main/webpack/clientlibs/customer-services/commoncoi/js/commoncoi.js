@@ -33,11 +33,11 @@ $(document).ready(function () {
     //     })
     // }
     // Loop through each dropdown container
-    // $('.dropdown_container').each(function () {
-    //     // Set the default value to the first option within this dropdown
-    //     var defaultOption = $(this).find('.dropdown_wrap .dropdown-content li:first-child').text();
-    //     $(this).find('.dropdown_wrap .selectedText').text(defaultOption);
-    // });
+    $('.pmjjby-banner-form .dropdown_container').each(function () {
+        // Set the default value to the first option within this dropdown
+        var defaultOption = $(this).find('.dropdown_wrap .dropdown-content li:first-child').text();
+        $(this).find('.dropdown_wrap .selectedText').text(defaultOption);
+    });
 
     if ($('#registerLabel').hasClass('dsp-none')) {
         $('#masterPolicy').parents('.left_side_inputs_wrap').css('display', 'flex');
@@ -470,7 +470,8 @@ function requestGenerate(data, identifer) {
                     "fourthBorrowerName": data.getGroupCoiResponse.data[0]?.fourthBorrowerName,
                     "fourthBorrowerDOB": data.getGroupCoiResponse.data[0]?.fourthBorrowerDOB,
                     "fourthBorrowerGender": data.getGroupCoiResponse.data[0]?.fourthBorrowerGender,
-                    "SumAssured": data.getGroupCoiResponse.data[0]?.totalsumassured,
+                    "SumAssured": data.getGroupCoiResponse.data[0]?.sumassured,
+                    "totalsumassured": data.getGroupCoiResponse.data[0]?.totalsumassured,
                     "PLANNO": data.getGroupCoiResponse.data[0]?.benefitOption,
                     "PAYMTH": data.getGroupCoiResponse.data[0]?.paymth,
                     "coverTerm": data.getGroupCoiResponse.data[0]?.coverTerm,
@@ -736,7 +737,7 @@ function requestGenerate(data, identifer) {
                     "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
                     "PercentageShare": data.getGroupCoiResponse.data[0]?.percentageShare,
                     "AgeOfNominee": data.getGroupCoiResponse.data[0]?.nomineeAge,
-                    "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.relationshipOfNominee,
+                    "RelationshipOfNominee": data.getGroupCoiResponse.data[0]?.bnfcryDetails[0]?.bnf1[0]?.bnfrel,
                     "AppointeeName": data.getGroupCoiResponse.data[0]?.appointeeName,
                     "RelationshipOfAppointee": data.getGroupCoiResponse.data[0]?.relationshipOfAppointee,
                     "CoverCeasingDate": "",
