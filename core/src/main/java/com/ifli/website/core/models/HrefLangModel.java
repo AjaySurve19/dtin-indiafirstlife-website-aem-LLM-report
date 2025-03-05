@@ -180,8 +180,14 @@ public class HrefLangModel{
 			langCode="hi-in";
 		}else if(pagePath.startsWith("/content/ifliwebsite/in/gu")){
 			langCode="gu-in";
-		}else if(pagePath.startsWith("/gu")){
-			langCode="gu-in";
+		}else if(pagePath.startsWith("/content/ifliwebsite/in/te")){
+			langCode="te-in";
+		}else if(pagePath.startsWith("/content/ifliwebsite/in/mr")){
+			langCode="mr-in";
+		}else if(pagePath.startsWith("/content/ifliwebsite/in/ta")){
+			langCode="ta-in";
+		}else if(pagePath.startsWith("/content/ifliwebsite/in/bn")){
+			langCode="bn-in";
 		}else {
 			langCode="unknown";
 		}
