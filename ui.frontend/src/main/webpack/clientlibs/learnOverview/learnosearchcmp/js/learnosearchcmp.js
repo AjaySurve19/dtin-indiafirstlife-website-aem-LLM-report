@@ -43,12 +43,14 @@ $(document).ready(function () {
     const resultValue = searchParams.get('result');
     $('.learn-bannersearch-input')[0].value = resultValue;
     if (resultValue !== "" && resultValue !== undefined && resultValue !== null) {
+        $('.loader-wrapper').removeClass('dsp-none');
         $('.learnOverview__cards_section').each(function () {
             let currentElement = $(this);
             let identifier = currentElement.data('identifier');
             let visibleCount = currentElement.data('count');
             callGetSearchApiCallBlogs(currentElement).then(function (res) {
                 // console.log(res)
+                $('.loader-wrapper').addClass('dsp-none');
                 let dataDetails = res?.details;
 
                 getAllCardDetails(dataDetails, resultValue, identifier, visibleCount);
@@ -59,6 +61,7 @@ $(document).ready(function () {
     }
 
     $('.learnoview-bannerbtn').on('click', function () {
+        $('.loader-wrapper').removeClass('dsp-none');
         let inputValue = $(this).prev().find('.learn-bannersearch-input').val().toLowerCase().trim();
 
         $('.learnOverview__cards_section').each(function () {
@@ -66,23 +69,24 @@ $(document).ready(function () {
             let identifier = currentElement.data('identifier');
             let visibleCount = currentElement.data('count');
             callGetSearchApiCallBlogs(currentElement).then(function (res) {
+                $('.loader-wrapper').addClass('dsp-none');
                 // console.log(res)
                 let dataDetails = res?.details;
 
-                $('.learno-tabs a').each(function () {
-                    const href = $(this).attr('href');
-                    if (href) {
-                        try {
-                            const updatedHref = new URL(href, window.location.origin);
-                            updatedHref.searchParams.set('result', inputValue);
+                // $('.learno-tabs a').each(function () {
+                //     const href = $(this).attr('href');
+                //     if (href) {
+                //         try {
+                //             const updatedHref = new URL(href, window.location.origin);
+                //             updatedHref.searchParams.set('result', inputValue);
 
-                            // Set the updated href to the <a> element without converting to string
-                            $(this).attr('href', updatedHref.href);
-                        } catch (error) {
-                            console.error('Error processing URL:', error);
-                        }
-                    }
-                });
+                //             // Set the updated href to the <a> element without converting to string
+                //             $(this).attr('href', updatedHref.href);
+                //         } catch (error) {
+                //             console.error('Error processing URL:', error);
+                //         }
+                //     }
+                // });
 
                 getAllCardDetails(dataDetails, inputValue, identifier, visibleCount);
             }).catch(function (error) {
