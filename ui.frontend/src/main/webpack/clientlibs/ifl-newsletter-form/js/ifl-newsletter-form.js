@@ -1,4 +1,5 @@
 import { isFormValid } from "../../navigationifl/header/js/validation";
+import { iflNewsletterSub } from "./analytics";
 import { apiNewsletterToken } from "./api";
 
 
@@ -6,13 +7,14 @@ document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
     $('.newsletter-main-container').hide();
 
-    $(".newsletter-main-container .newsletter-form #newsletterFormButton").click(function () {
+    $(".newsletter-main-container .newsletter-form #newsletterFormButton").click(function (elem) {
         var form = this.closest(".newsletter-form");
         var useremail = $(form).find("#nwsltrEmail").val();
         var newsletterValid = isFormValid($(form));
         if (newsletterValid) {
-            apiNewsletterToken(useremail)
+            apiNewsletterToken(useremail);
         }
+        iflNewsletterSub(elem);
     });
 
     let langIdentifier = document.documentElement.lang;
