@@ -1,0 +1,125 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
+
+.teaser-container-wrapper {
+    .cmp-container {
+        display: flex;
+        gap: 24px;
+        justify-content: center;
+        max-width: 1176px;
+        margin: auto;
+
+        .teaser.card-image-teaser {
+            flex: 1 1 calc(50% - 24px);
+
+            .cmp-teaser {
+                display: flex;
+                flex-direction: column-reverse;
+                background: #F4F3F4;
+                border-radius: 32px;
+                gap: 24px;
+                padding: 24px;
+                height: 100%;
+                width: 100%;
+                justify-content: space-between;
+
+                @include mobile {
+                    gap: 20px;
+                    padding: 24px 12px;
+                }
+            }
+
+
+            .cmp-teaser__content {
+                height: 100%;
+
+                .cmp-teaser__title {
+                    font-family: $gotham-pro;
+                    font-weight: map-get($font-weights, medium);
+                    color: $black-1;
+                    font-size: rem(24px);
+                    line-height: 25.92px;
+                    margin-bottom: 14px;
+                }
+
+                .cmp-teaser__description {
+                    p {
+                        font-family: $gotham-pro;
+                        font-weight: map-get($font-weights, regular);
+                        font-size: rem(14px);
+                        line-height: 19.6px;
+                        color: #010203;
+                        letter-spacing: -0.2px;
+                        // display: -webkit-box;
+                        // -webkit-box-orient: vertical;
+                        // -webkit-line-clamp: 3;
+                        // overflow: hidden;
+                        min-height: 80px;
+                        // max-height: 59px;
+
+                        @include mobile {
+                            display: unset;
+                            overflow: unset;
+                            min-height: unset;
+                            max-height: unset;
+                        }
+                    }
+                }
+
+                .cmp-teaser__action-container {
+                    margin-top: 32px;
+
+                    .cmp-teaser__action-link {
+                        max-height: 48px;
+                        padding: 14.5px 0;
+                        border-radius: 100px;
+                        background: $pumpkin;
+                        color: $white-1;
+                        font-family: $gotham-pro;
+                        font-weight: map-get($font-weights , regular);
+                        font-size: rem(16px);
+                        line-height: 18.56px;
+                        width: 100%;
+                        display: block;
+                        text-align: center;
+                    }
+
+                    @include mobile() {
+                        margin-top: 24px;
+                    }
+                }
+            }
+
+            .cmp-teaser__image {
+                .cmp-image {
+                    height: 100%;
+
+                    .cmp-image__image {
+                        max-height: 255px;
+                        height: 255px;
+                        width: 100%;
+
+                        @include mobile() {
+                            max-height: 201px;
+                            height: 201px;
+                        }
+                    }
+                }
+            }
+
+            @include mobile() {
+                flex: unset;
+            }
+        }
+
+        @include tab() {
+            padding: 0 16px;
+        }
+
+        @include mobile() {
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+    }
+}

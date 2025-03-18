@@ -1,0 +1,95 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
+
+.teaser-image-wrapper {
+    .cmp-teaser {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 92px;
+        padding: 56px 38px 56px 56px;
+        max-width: 1176px;
+        margin: 0 auto;
+
+        .cmp-teaser__picture-wrap {
+            flex: 1 1 calc(100%);
+
+            .cmp-teaser__image {
+                font-size: 0;
+                max-width: 473px;
+                max-height: 468px;
+                height: 100%;
+                width: 100%;
+
+                .cmp-teaser__picture {
+                    img {
+                        width: 100%;
+                        height: 100%;
+                    }
+                }
+
+                @include mobile {
+                    margin: 0 auto;
+                    max-height: 259px;
+                    max-width: 260px;
+                }
+            }
+        }
+
+        .cmp-teaser__content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 518px;
+
+            @include mobile() {
+                gap: 16px;
+                flex-direction: column;
+            }
+
+            .cmp-teaser__title {
+                font-family: $gotham-pro;
+                font-weight: map-get($font-weights, medium);
+                font-size: rem(28px);
+                line-height: 30.24px;
+                color: $black-1;
+                width: 100%;
+
+                @include mobile() {
+                    font-size: rem(24px);
+                    line-height: 25.92px;
+                }
+
+            }
+
+            .cmp-teaser__description {
+                p {
+                    font-family: $gotham-pro;
+                    font-weight: map-get($font-weights, regular);
+                    font-size: rem(14px);
+                    line-height: 19.6px;
+                    color: $black-1;
+                    letter-spacing: -0.2px;
+
+                    @include mobile() {
+                        font-size: rem(14px);
+                        line-height: 20.72px;
+                    }
+                }
+            }
+
+            @include mobile() {
+                max-width: 100%;
+            }
+
+        }
+
+        @include tab() {
+            padding: 0 16px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+    }
+
+}

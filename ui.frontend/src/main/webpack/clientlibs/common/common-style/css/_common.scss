@@ -42,6 +42,10 @@ b {
     overflow: hidden;
 }
 
+.required-astrics{
+    color: red;
+}
+
 .ifl-title {
     .cmp-title__text {
 
@@ -267,6 +271,19 @@ b {
         margin-top: 12px;
     }
 }
+.pdtop-108-mb-65{
+    padding-top: 108px;
+    @include mobile{
+        padding-top: 65px;
+    }
+}
+.pdbtm-108-mb-65{
+    padding-bottom: 108px;
+    @include mobile{
+        padding-bottom: 65px;
+    }
+}
+
 
 .error-txt {
     display: block;
@@ -1168,6 +1185,192 @@ sub {
 
     }
 }   
+
+.esg-pillar-mask1 {
+
+    // image with picture tag
+    &.custom-image-with-picture image {
+        .cmp-image__picture {
+            img {
+                object-fit: cover;
+                object-position: top;
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/esg-pillardesk-mask.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/esg-pillardesk-mask.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+                mask-size: 100% 100%;
+
+
+                @include mobile {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/esg-pillarmob-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/esg-pillarmob-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+                }
+            }
+        }
+
+    }
+
+    // teaser with picture tag
+    &.teaser-with-picture-tag {
+        .cmp-teaser__picture-wrap {
+            .cmp-teaser__picture {
+                img {
+                    object-fit: cover;
+                object-position: top;
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/esg-pillardesk-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/esg-pillardesk-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+
+                    @include mobile {
+                        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/esg-pillarmob-mask.png');
+                        mask-image: url("/content/dam/ifliwebsite/mask-img/esg-pillarmob-mask.png");
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                        mask-size: 100% 100%;
+                    }
+                }
+            }
+        }
+    }
+
+
+
+    // image tag
+    &.image {
+        .cmp-image {
+            img {
+                object-fit: cover;
+                object-position: top;
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/esg-pillardesk-mask.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/esg-pillardesk-mask.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+                mask-size: 100% 100%;
+
+                @include mobile {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/esg-pillarmob-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/esg-pillarmob-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+                }
+            }
+        }
+
+    }
+
+
+}
+.esg-profile-mask1 {
+
+    // image with picture tag
+    &.custom-image-with-picture image {
+        .cmp-image__picture {
+            img {
+                object-fit: cover;
+                object-position: top;
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/esg-profiledesk-mask.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/esg-profiledesk-mask.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+                mask-size: 100% 100%;
+
+
+                @include mobile {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/esg-profilemob-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/esg-profilemob-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+                }
+            }
+        }
+
+    }
+    
+    &.teaser {
+        .cmp-teaser__image {
+            .cmp-image {
+                .cmp-image__image {
+                    object-fit: cover;
+                    object-position: top;
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/esg-profiledesk-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/esg-profiledesk-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+
+                    @include mobile {
+                        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/esg-profilemob-mask.png');
+                        mask-image: url("/content/dam/ifliwebsite/mask-img/esg-profilemob-mask.png");
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                        mask-size: 100% 100%;
+                    }
+                }
+            }
+        }
+    }
+
+
+    // teaser with picture tag
+    &.teaser-with-picture-tag {
+        .cmp-teaser__picture-wrap {
+            .cmp-teaser__picture {
+                img {
+                    object-fit: cover;
+                object-position: top;
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/esg-profiledesk-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/esg-profiledesk-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+
+                    @include mobile {
+                        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/esg-profilemob-mask.png');
+                        mask-image: url("/content/dam/ifliwebsite/mask-img/esg-profilemob-mask.png");
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                        mask-size: 100% 100%;
+                    }
+                }
+            }
+        }
+    }
+
+
+
+    // image tag
+    &.image {
+        .cmp-image {
+            img {
+                object-fit: cover;
+                object-position: top;
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/esg-profiledesk-mask.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/esg-profiledesk-mask.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+                mask-size: 100% 100%;
+
+                @include mobile {
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/esg-profilemob-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/esg-profilemob-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+                }
+            }
+        }
+
+    }
+
+
+}
 
 .director-mask1-mobile {
 

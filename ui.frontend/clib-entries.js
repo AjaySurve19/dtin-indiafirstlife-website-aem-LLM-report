@@ -132,6 +132,13 @@ const learnOverviewComponents = {
   learnosearchcmp: SOURCE_ROOT + '/clientlibs/learnOverview/learnosearchcmp/main.ts',
 
 }
+const esgPageComponents = {
+  pointercards: SOURCE_ROOT + '/clientlibs/esg-page/pointer-cards/main.ts',
+  stakeholdermanagementteaser: SOURCE_ROOT + '/clientlibs/esg-page/stakeholder-management-teaser/main.ts',
+  teaserflexcards: SOURCE_ROOT + '/clientlibs/esg-page/teaser-flex-cards/main.ts',
+  downloadreport: SOURCE_ROOT + '/clientlibs/esg-page/download-report/main.ts',
+  esgbanner: SOURCE_ROOT + '/clientlibs/esg-page/esg-banner/main.ts',
+}
 
 const aboutUsComponent = {
   aboutUsTabs: SOURCE_ROOT + '/clientlibs/aboutUs/aboutUsTabs/main.ts',
@@ -205,7 +212,8 @@ const templateEntries = {
   ...sitemapComponent,
   ...trackapplication,
   ...campaign,
-  ...languages
+  ...languages,
+  ...esgPageComponents
 }
 
 module.exports = { templateEntries };

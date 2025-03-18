@@ -1,0 +1,242 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
+
+.esg-banner {
+    padding-top: 16px;
+
+    .cmp-container {
+        margin-bottom: 54px;
+
+        @include mobile {
+            margin-bottom: 32px;
+            margin-right: -10px;
+        }
+    }
+
+    .teaser {
+        margin-right: 10px;
+
+        .cmp-teaser__picture-wrap {
+            position: relative;
+
+            .cmp-teaser__image {
+                height: 432px;
+
+                @include mobile {
+                    height: 228px;
+                }
+
+                .cmp-teaser__picture {
+                    position: relative;
+                    height: 100%;
+                    display: block;
+                    &::after {
+                        border-radius: 24px;
+                        background: #00000066;
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        content: '';
+                        width: 100%;
+                        height: 100%;
+                    }
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        border-radius: 24px;
+                    }
+                }
+
+            }
+
+            .picture-rte {
+                position: absolute;
+                top: 41%;
+                left: 38%;
+                max-width: 404px;
+                position: absolute;
+                color: #FFF;
+                text-align: center;
+                font-size: rem(56px);
+                font-style: normal;
+                font-weight: map-get($font-weights, regular);
+                line-height: 64.96px;
+
+                /* 64.96px */
+                @include mobile {
+                    top: 34%;
+                    left: 17%;
+                    max-width: 226px;
+                    font-size: rem(32px);
+                    font-style: normal;
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 34.56px;
+                }
+            }
+        }
+    }
+
+    .slick-dotted{
+        .slick-dots {
+            position: absolute;
+            bottom: 36px;
+    
+            @include mobile {
+                bottom: 24px;
+            }
+    
+            li {
+                width: 8.182px;
+                height: 4.091px;
+    
+                button {
+                    width: 100%;
+                    height: 100%;
+    
+                    &:before {
+                        width: 100%;
+                        height: 100%;
+                        background: #FFD0AF;
+                        opacity: 1;
+                    }
+                }
+    
+                &.slick-active {
+                    width: 57.273px;
+                    height: 4.091px;
+    
+                    button {
+                        width: 100%;
+                        height: 100%;
+    
+                        &::before {
+                            width: 100%;
+                            height: 100%;
+                            background: #F3792B;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+}
+
+.esg-bannertext {
+    padding: 0 29.5px;
+    padding-bottom: 29px;
+
+    @include mobile {
+        padding: unset;
+    }
+
+    .cmp-text {
+        display: flex;
+        gap: 40px;
+
+        @include mobile {
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        h3 {
+            color: #000;
+            font-size: rem(32px);
+            font-weight: map-get($font-weights, medium);
+            line-height: 34.56px;
+
+            /* 34.56px */
+            @include mobile {
+                font-size: rem(24px);
+                // font-weight: map-get($font-weights, regular);
+                line-height: 25.92px;
+            }
+
+        }
+
+        p {
+            color: #000;
+            font-weight: map-get($font-weights, regular);
+            line-height: 25.6px;
+            letter-spacing: -0.3px;
+            width: calc(100%);
+
+            @include mobile {
+                font-size: 14px;
+                line-height: 20.72px;
+
+
+            }
+        }
+    }
+}
+
+.esg-bannerteaserwithicon {
+    margin-bottom: 30px;
+
+    @include mobile {
+        margin-bottom: 28px;
+    }
+
+    .cmp-teaser {
+        display: flex;
+        flex-direction: row-reverse;
+        gap: 53px;
+        justify-content: space-between;
+
+        @include mobile {
+            flex-direction: column-reverse;
+            gap: 23px;
+        }
+
+        .cmp-teaser__content {
+            .cmp-teaser__description {
+                p {
+                    color: #000;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 20.72px;
+                    max-width: 648px;
+                }
+            }
+        }
+
+        .cmp-teaser__picture-wrap {
+            width: 475px;
+            display: flex;
+            gap: 24px;
+            align-items: center;
+
+            @include mobile {
+                width: 100%;
+                gap: 16px;
+            }
+
+            img {
+                width: 55px;
+                height: 55px;
+                margin-bottom: 10px;
+
+                @include mobile {
+                    margin-bottom: unset;
+                }
+            }
+
+            .picture-rte {
+                color: #000;
+                font-size: rem(32px);
+                font-weight: map-get($font-weights, medium);
+                line-height: 34.56px;
+
+                @include mobile {
+                    font-size: rem(24px);
+                    line-height: 25.92px;
+                }
+            }
+        }
+    }
+
+}
