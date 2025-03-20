@@ -213,7 +213,7 @@ const templateEntries = {
   ...trackapplication,
   ...campaign,
   ...languages,
-  ...esgPageComponents
+  ...esgPageComponents,
 }
 
 module.exports = { templateEntries };
