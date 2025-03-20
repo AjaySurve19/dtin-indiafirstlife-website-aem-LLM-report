@@ -392,6 +392,17 @@
     }
 }
 
+.text-align-center .got-a-quote-container .cmp-container .got-a-quote-comp-teaser .cmp-teaser .cmp-teaser__image .cmp-image .cmp-image__image{
+    margin-top: unset;
+}
+.text-align-center.banner-customer-serv .banner-left-texts p{
+    text-align: center;
+    @include mobile{
+        text-align: left;
+    }
+}
+
+
 // .banner-customer-serv {
 //     .got-a-quote-container {
 //         .rotate-img {
