@@ -106,7 +106,9 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 			logger.error("InvalidQueryException"+e.getMessage());
 		} catch (RepositoryException e) {
 			logger.error("RepositoryException"+e.getMessage());
-		}finally {
+		}  catch (Exception e) {
+			logger.error("Exception",e);
+		} finally {
 			resourceResolver.close();
 			if(session.isLive()){
 				session.logout();
@@ -395,7 +397,7 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 		} catch (RepositoryException e) {
 			logger.error("RepositoryException"+e);
 		} catch (Exception e) {
-			logger.error("Exception"+e);
+			logger.error("Exception",e);
 		}finally {
 			resourceResolver.close();
 			if(session.isLive()){
