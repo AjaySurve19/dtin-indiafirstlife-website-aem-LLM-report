@@ -344,7 +344,13 @@
                                         fieldLabel="Write JSON/LD scripts with tags"
                                         name="./scriptsjson"
                                         rows="{Long}15"/>
-
+                                    <scriptsjsonHead
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
+                                        cols="{Long}15"
+                                        fieldLabel="Write JSON/LD scripts with tags Head"
+                                        name="./scriptsjsonHead"
+                                        rows="{Long}15"/>
                                 </items>
                             </column>
                         </items>
