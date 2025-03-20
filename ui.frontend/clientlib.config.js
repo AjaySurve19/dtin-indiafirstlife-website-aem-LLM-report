@@ -216,6 +216,11 @@ const cliArray = [
   { name: 'qrcodecomp', module: 'qrcode' },
   { name: 'incometaxcampaign', module: 'incometaxcampaign' },
   { name: 'sipcalcicomp', module: 'sipcalcicomp' },  { name: 'iflnewsletterform', module: 'iflnewsletterform' },
+  { name: 'esgbanner', module: 'esgPageComponents' },
+  { name: 'downloadreport', module: 'esgPageComponents' },
+  { name: 'teaserflexcards', module: 'esgPageComponents' },
+  { name: 'stakeholdermanagementteaser', module: 'esgPageComponents' },
+  { name: 'pointercards', module: 'esgPageComponents' },
 
 
 ]

@@ -1,0 +1,87 @@
+<div class="download-report-wrapper">
+
+    <div class="download-report-image">
+        <img src="${properties.imagePath}" alt="ESG Performance">
+    </div>
+
+    <div class="download-report-title">
+        <h2>${properties.titleField}</h2>
+    </div>
+
+    <div class="download-report-desc">
+        <p>${properties.fieldDescription}</p>
+    </div>
+
+    <div class="download-report-card-container">
+        <div class="input_wrapper" data-dropdown-key="currentfolder_name" data-click="true">
+            <label for="year-dropdown" class="input_label">Select Year</label>
+            <div class="year-dropdown" id="year-dropdown">
+                <div class="dropdown_container">
+                    <div class="dropdown_wrap">
+                        <p class="selectedText">2022-2023</p>
+                        <ul class="dropdown-content dsp-none">
+                            <!-- <li>2022-2023</li>
+                            <li>2023-2024</li>
+                            <li>2024-2025</li>
+                            <li>2020-2021</li> -->
+                            <sly data-sly-list.list1="${resource.listChildren}">
+                                <sly data-sly-test="${list1.name == 'dropdownesgmultifield'}">
+                                    <sly data-sly-list.listItem1="${list1.children}">
+                                        <li data-id="${listItem1.dataID}" value="${listItem1.drpValue}"><a>${listItem1.drpText}</a>
+                                        </li>
+                                    </sly>
+                                </sly>
+                            </sly>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <sly data-sly-list.list="${resource.listChildren}">
+            <sly data-sly-test="${list.name == 'finalcialYearMultifield'}">
+                <sly data-sly-list.listItem="${list.children}">
+                    <a href="${listItem.pdfLink}" class="download-report-card dsp-none" id="${listItem.pdfID}">
+                        <div class="download-report-card-title">
+                            <h3>${listItem.pdfTitle}</h3>
+                        </div>
+                        <div class="download-report-card-image">
+                            <img src="/content/dam/ifliwebsite/esg/down-arrow-orange.svg" alt="Download">
+                        </div>
+                    </a>
+                </sly>
+            </sly>
+        </sly>
+        
+    </div>
+    
+    <!-- <sly data-sly-list.item="${resource.children}">
+                <sly data-sly-test="${item.name=='downloadReportPDF'}">
+                    <sly data-sly-list.card="${item.children}">
+                        <a href="${card.pdfLink}" class="download-report-card">
+                            <div class="download-report-card-title">
+                                <h3>${card.pdfTitle}</h3>
+                            </div>
+                            <div class="download-report-card-image">
+                                <img src="${card.pdfImagePath}" alt="Download">
+                            </div>
+                        </a>
+                    </sly>
+                </sly>
+            </sly> -->
+    <!-- <a href="#" class="download-report-card">
+                <div class="download-report-card-title">
+                    <h3>BRSR Report FY 22-23</h3>
+                </div>
+                <div class="download-report-card-image">
+                    <img src="/content/dam/ifliwebsite/esg-page/esp-page1/esg-download.svg" alt="Download">
+                </div>
+            </a>
+            <a href="#" class="download-report-card">
+                <div class="download-report-card-title">
+                    <h3>BRSR Report FY 22-23</h3>
+                </div>
+                <div class="download-report-card-image">
+                    <img src="/content/dam/ifliwebsite/esg-page/esp-page1/esg-download.svg" alt="Download">
+                </div>
+            </a> -->
+</div>

@@ -1,0 +1,207 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
+
+
+.download-report-wrapper {
+    display: grid;
+    justify-content: space-between;
+    max-width: 1176px;
+    margin: 0 auto;
+    grid-template-areas: 'image title'
+        'image description'
+        'image card';
+    grid-template-rows: auto 1fr;
+
+    .download-report-image {
+        max-width: 376px;
+        max-height: 408px;
+        width: 100%;
+        height: 100%;
+        grid-area: image;
+
+        img {
+            width: 100%;
+            height: 100%;
+        }
+
+        @include mobile() {
+            max-width: 276px;
+            max-height: 299px;
+            grid-column: unset;
+            margin: 0 auto 12px;
+        }
+    }
+
+
+    .download-report-title {
+        grid-area: title;
+        margin-bottom: 20px;
+
+        h2 {
+            font-family: $gotham-pro;
+            font-weight: map-get($font-weights, medium);
+            font-size: rem(28px);
+            line-height: 30.24px;
+            color: $black-1;
+
+            @include mobile() {
+                font-size: rem(24px);
+                line-height: 25.92px;
+            }
+        }
+
+        @include mobile() {
+            margin-bottom: 12px;
+        }
+    }
+
+    .download-report-desc {
+        grid-area: description;
+        max-width: 581px;
+
+        p {
+            font-family: $gotham-pro;
+            font-weight: map-get($font-weights, regular);
+            font-size: rem(14px);
+            line-height: 19.6px;
+            color: $black-1;
+            letter-spacing: -0.2px;
+            
+            @include mobile() {
+                font-size: rem(14px);
+                line-height: 20.72px;
+            }
+        }
+
+        @include mobile() {
+            margin-bottom: 20px;
+        }
+    }
+
+    .download-report-card-container {
+        display: flex;
+        gap: 24px;
+        flex-direction: column;
+        grid-area: card;
+
+        .input_wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            .input_label {
+                color: #221f20;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: map-get($font-weights, regular);
+                line-height: 19.6px;
+            }
+
+            .dropdown_container {
+                display: flex;
+                padding: 10px 16px;
+                justify-content: space-between;
+                align-items: center;
+                align-self: stretch;
+                border-radius: 8px;
+                border: 1px solid #dedcdd;
+                background: #fff;
+                width: 100%;
+                max-height: 44px;
+
+                @include mobile() {
+                    width: 100%;
+                }
+
+                .dropdown_wrap {
+                    .selectedText {
+                        color: #221f20;
+                        font-family: $gotham-pro;
+                        font-size: rem(14px);
+                        font-weight: map-get($font-weights, medium);
+                        line-height: 16.24px;
+                        letter-spacing: -0.2px;
+                    }
+
+                    .dropdown-content {
+                        top: 48px;
+                        padding: 8px 0px;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        align-self: stretch;
+                        border-radius: 8px;
+                        border: 1px solid rgba(0, 0, 0, 0.1);
+                        background: #fff;
+                        max-height: 210px;
+
+                        &.overflow-scroll {
+                            overflow-y: scroll;
+                        }
+
+
+                        li {
+                            display: flex;
+                            height: 48px;
+                            padding: 12px 16px;
+                            align-items: center;
+                            gap: 12px;
+                            align-self: stretch;
+                            color: #221f20;
+                            font-family: $gotham-pro;
+                            font-size: rem(16px);
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 25.6px;
+                            letter-spacing: -0.3px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .download-report-card {
+            border: 0.4px solid #DEDCDD;
+            padding: 12px 16px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-height: 60px;
+            width: 100%;
+
+            &.dsp-none {
+                display: none;
+            }
+
+            .download-report-card-title h3 {
+                font-family: $gotham-pro;
+                font-weight: map-get($font-weights, medium);
+                font-size: rem(16px);
+                line-height: 18.56px;
+                color: $Aubergine;
+            }
+
+            .download-report-card-image img {
+                width: 36px;
+                height: 36px;
+            }
+
+            @include mobile() {
+                flex: unset;
+                width: 100%;
+            }
+        }
+    }
+
+    @include tab() {
+        padding: 0 16px;
+    }
+
+    @include mobile() {
+        grid-template-areas: "title"
+            'image'
+            "description"
+            "card";
+        grid-template-columns: unset;
+    }
+}

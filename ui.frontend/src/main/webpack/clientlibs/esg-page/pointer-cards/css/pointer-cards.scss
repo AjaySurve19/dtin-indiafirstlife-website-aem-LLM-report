@@ -1,0 +1,346 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/responsive';
+@import '../../../common/common-style/css/fonts';
+
+.pointer-card{
+    >.cmp-container{
+        display: flex;
+        flex-direction: column;
+        gap: 64px;
+        @include mobile{
+            gap: 24px;
+        }
+    }
+    &-heading{
+        >.cmp-container{
+            display: flex;
+            justify-content: space-between;
+            gap: 233px;
+            @include mobile{
+                flex-direction: column;
+                gap: 24px;
+            }
+        }
+        .cmp-title{
+            &__text{
+                font-family: $gotham-pro;
+                font-weight: map-get($font-weights, medium );
+                color : $Aubergine;
+                font-size: rem(48px);
+                line-height: 55.68px;
+                letter-spacing: 0px;
+                @include mobile{
+                    font-size: rem(24px);
+                    line-height: 25.92px;
+                }
+            }
+        }
+        .text{
+            flex-basis: 55%;
+            @include mobile{
+                flex-basis: auto;
+            }
+        }
+        .cmp-text{
+            p,h1,h2,h3,h4,h5,h6{
+                font-family: $gotham-pro;
+                font-weight: map-get( $font-weights, regular );
+                color: $black-1;
+                font-size: rem(16px);
+                line-height: 25.6px;
+                letter-spacing: -0.3px;
+            }
+        }
+    }
+    &_card{
+        padding: 32px 24px 24px;
+        flex-basis: calc((100% - 32px) / 3);
+        border-radius: 24px;
+        @include mobile{
+            flex-basis: auto;
+            padding: 20px;
+            max-width: 279px;
+        }
+        .cmp-teaser{
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 12px;
+            &__content{
+                display: flex;
+                flex-direction: column;
+                gap: 24px;
+                @include mobile{
+                    gap: 20px;
+                }
+            }
+            &__title{
+                font-family: $gotham-pro;
+                font-weight: map-get($font-weights, medium );
+                font-size: rem(24px);
+                line-height: 24.92px;
+                letter-spacing: 0px;
+                color: $Aubergine;
+                @include mobile{
+                    font-size: rem(20px);
+                    line-height: 21.6px;
+                }
+            }
+            &__description{
+                ul{
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                    @include mobile{
+                        gap: 8px;
+                    }
+                    li{
+                        font-family: $gotham-pro;
+                        font-weight: map-get($font-weights, regular );
+                        font-size: rem(14px);
+                        line-height: 19.6px;
+                        letter-spacing: -0.2px;
+                        color: $Aubergine;
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        @include mobile{
+                            font-size: rem(12px);
+                            line-height: 13.92px;
+                        }
+                    }
+                }
+            }
+        }
+        &--wrapper{
+            >.cmp-container{
+                display: flex;
+                flex-wrap: wrap;
+                gap: 16px;
+                @include mobile{
+                    flex-direction: column;
+                    gap: 16px;
+                }
+            }
+            &.pointer-cards-slick-init{
+                >.cmp-container{
+                    @include mobile{
+                        flex-wrap: nowrap;
+                    }
+                    .pointer-card_card{
+                        @include mobile{
+                            flex-basis: auto;
+                            height: auto;
+                        }
+                        .cmp-teaser__picture-wrap{
+                            display: flex;
+                            gap: 12px;
+                            align-items: center;
+                            .picture-rte{
+                                p,h1,h2,h3,h4,h5,h6{
+                                    font-family: $gotham-pro;
+                                    font-weight: map-get($font-weights, medium );
+                                    font-size: rem(24px);
+                                    line-height: 24.92px;
+                                    letter-spacing: 0px;
+                                    color: $Aubergine;
+                                    @include mobile{
+                                        font-size: rem(20px);
+                                        line-height: 21.6px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                .slick-track{
+                    display: flex;
+                }
+                // .slick-list{
+                //     margin: 0px -16px 0px -16px;
+                // }
+                // .slick-slide{
+                //     margin: 0 8px;
+                // }
+            }
+        }
+        &.green-pointers{
+            background-color: #DDF7E1;
+            .cmp-teaser__description{
+                ul{
+                    li{
+                        &::before{
+                            content: url("/content/dam/ifliwebsite/icons/green-tick-bullet.png");
+                        }
+                    }
+                }
+            }
+        }
+        &.blue-pointers{
+            background-color: #C7E0F8;
+            .cmp-teaser__description{
+                ul{
+                    li{
+                        &::before{
+                            content: url("/content/dam/ifliwebsite/icons/blue-tick-bullet.png");
+                        }
+                    }
+                }
+            }
+        }
+        &.orange-pointers{
+            background-color: #FFEFE4;
+            .cmp-teaser__description{
+                ul{
+                    li{
+                        &::before{
+                            content: url("/content/dam/ifliwebsite/icons/orange-tick-bullet.png");
+                        }
+                    }
+                }
+            }
+        }
+        &.cardwimg-card{
+            background-color: #FFFFFF;
+            box-shadow: 4px 4px 25px 0px #0000001A;
+            @include mobile{
+                box-shadow: 4px 4px 25px 0px #0000000D;
+            }
+            .cmp-teaser__description{
+                ul{
+                    li{
+                        &::before{
+                            content: url("/content/dam/ifliwebsite/icons/orange-tick-bullet.png");
+                            
+                            @include mobile() {
+                                width: 12px;
+                                height: 12px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    &.cardwimg{
+        &>.cmp-container{
+            gap: 32px;
+        }
+        .cmp-teaser{
+            gap: 20px;
+            .cmp-teaser__content{
+                gap: 18px;
+
+                @include mobile() {
+                    gap: 19px;
+                }
+            }
+        }
+        .pointer-card-heading{
+            display: flex;
+            justify-content: center;
+            margin-top: 72px;
+            @include mobile{
+                margin-top: 32px;
+            }
+            &>.cmp-container{
+                flex-direction: column;
+                max-width: 764px;
+                gap: 16px;
+                text-align: center;
+                @include mobile{
+                    gap: 12px;
+                }
+                .cmp-title{
+                    &__text{
+                        font-size: rem(32px);
+                        line-height: 34.56px;
+                        letter-spacing: 0px;
+                        @include mobile{
+                            font-size: rem(24px);
+                            line-height: 25.92px;
+                        }
+                    }
+                }
+                .cmp-text{
+                    p,h1,h2,h3,h4,h5,h6{
+                        font-size: rem(14px);
+                        line-height: 20.72px;
+                        letter-spacing: 0px;
+                    }
+                }
+            }
+        }
+        .pointer-card_card--wrapper{
+            margin-bottom: 72px;
+            @include mobile{
+                margin-bottom: 28px;
+            }
+            .slick-track{
+                gap: 8px;
+            }
+            .cardwimg-card{
+                .cmp-teaser__title{
+                    font-size: 20px;
+                    line-height: 23.2px;
+                    letter-spacing: 0px;
+                    @include  mobile{
+                        font-size: 20px;
+                        line-height: 21.6px;
+                    }
+                }
+                .cmp-teaser__picture-wrap{
+                    width: 100%;
+                    .cmp-teaser__image{
+                        width: 100%;
+                        img{
+                            width: 100%;
+                            height: auto;
+                            max-height: 163px;
+                            @include mobile{
+                                width: 239px;
+                                height: 117px;
+                                object-fit: cover;  
+                            }
+                        }
+                    }
+                }
+            }
+            .slick-dots {
+                position: absolute;
+                bottom: -25px;
+            
+                li {
+                    width: 8px;
+                    height: 8px;
+            
+                    button {
+                        width: 100%;
+                        height: 100%;
+            
+                        &:before {
+                            width: 100%;
+                            height: 100%;
+                            background: rgb(41 41 41 / 66%);;
+                            border-radius: 50px;
+                        }
+                    }
+            
+                    &.slick-active {
+            
+                        button {
+                            width: 100%;
+                            height: 100%;
+            
+                            &::before {
+                                width: 100%;
+                                height: 100%;
+                                background: #F3792B;
+                                border-radius: 50px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
