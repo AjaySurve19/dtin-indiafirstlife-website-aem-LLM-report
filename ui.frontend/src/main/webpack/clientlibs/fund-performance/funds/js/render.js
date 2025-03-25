@@ -103,9 +103,10 @@ export function renderdropdown(event, dropitem,response) {
                 selcteddata=selcteddata[currentdrop];
             }
            
-            for (var i = 0; i < selcteddata.length;i++) { 
-                renderfundcardshtml(selcteddata[i]);
-            }
+            // for (var i = 0; i < selcteddata.length;i++) { 
+            //     renderfundcardshtml(selcteddata[0]);
+            // }
+            renderfundcardshtml(selcteddata[0]);
             viewAllBtn();
             checkreturns();
             slickcardsinit();

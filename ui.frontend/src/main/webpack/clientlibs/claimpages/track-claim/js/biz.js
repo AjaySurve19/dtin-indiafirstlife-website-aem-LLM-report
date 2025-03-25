@@ -120,7 +120,7 @@ $(".track_claimback").click(function (event) {
     currenturl = currenturl.split("/");
     if (window.location.href.includes("wcmmode=disabled")) {
         window.location.href = window.location.href.replace("/" + currenturl[currenturl.length - 1], ".html");
-    } else { 
+    } else {
         window.location.href = window.location.href.replace("/" + currenturl[currenturl.length - 1], "");
     }
     sessionStorage.removeItem("trackclaim");
