@@ -2,6 +2,7 @@ import { branchapi, callTokenizationApiIFLI } from "./api";
 import { filterCard } from "./render";
 import { branchLocatorAnalyticsDropdown, branchLocatorAnalytics } from "./analytics";
 import { isFormValid } from "../../../navigationifl/header/js/validation";
+import { extractValuesFromUrl } from "./render";
 /**Overflow to the cards Section */
 export function toggleOverflow() {
   //---1 for scroll on desktop
@@ -63,7 +64,6 @@ document.addEventListener("DOMContentLoaded", function () {
       cityVal = '';
     }
 
-    // Append the state and city to the URL
     appendStateAndCity(stateVal, cityVal, url);
   });
   smsbookSlotButtonClickEvent();

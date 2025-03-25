@@ -1,7 +1,8 @@
 /**Render Dropdown */
-import { dropdownclick, toggleOverflow, initSlick,initializeSMSPopup,smscrossIconFunctionalityEvents,smsgenderSelectionEvent,smsbookSlotButtonClickEvent} from "./branch-locator";
+import { dropdownclick, toggleOverflow, initSlick, initializeSMSPopup, smscrossIconFunctionalityEvents, smsgenderSelectionEvent, smsbookSlotButtonClickEvent } from "./branch-locator";
 import { branchLocatorCardAnalytics } from "./analytics";
 import { initMap, markerclick } from "./map-init";
+import { getCityAndState } from "./branch-locator";
 var citiesByState = {};
 /**Render State Dropdown in Alphabetical order */
 export function rendercityDropdown(resp) {
@@ -27,8 +28,10 @@ export function rendercityDropdown(resp) {
     for (let j = 0; j < sortedStates.length; j++) {
         statedrop += '<li  data-value="' + sortedStates[j].toLowerCase() + '"><a data-value="' + sortedStates[j].toLowerCase() + '">' + sortedStates[j] + '</a></li>';
     }
+    localStorage.setItem('citiesByState', JSON.stringify(citiesByState))
     document.querySelector(".bldropdown-title #states").innerHTML += statedrop;
     document.querySelector(".input-dropdown .dropdown_container .dropdown_wrap #states").addEventListener("click", function (event) { dropdownclick(event, citiesByState) });
+    getCityAndStateFn();
 }
 var branchdata, apiresp;
 /**Render Cards HTML */
@@ -71,9 +74,9 @@ export function rendercards(resp) {
             (branchdata[j].hasOwnProperty('work_timings') ? branchdata[j].work_timings : '') +
             '</p></div>';
         cardshtml += '<div>';
-        if(branchdata[j].hasOwnProperty('distance')){
-        cardshtml += '<img src="/content/dam/ifliwebsite/icons/locator-sym.svg" alt="locator-sym">';
-        cardshtml += '<span class="time-dist distance">' + (branchdata[j].hasOwnProperty('distance') ? branchdata[j].distance : '') + '</span>';
+        if (branchdata[j].hasOwnProperty('distance')) {
+            cardshtml += '<img src="/content/dam/ifliwebsite/icons/locator-sym.svg" alt="locator-sym">';
+            cardshtml += '<span class="time-dist distance">' + (branchdata[j].hasOwnProperty('distance') ? branchdata[j].distance : '') + '</span>';
         }
         cardshtml += '</div>';
         cardshtml += '</div>';
@@ -82,7 +85,7 @@ export function rendercards(resp) {
         cardshtml += '<div class="phone-btn">';
         cardshtml += '<div class="img-phone">';
         cardshtml += '<span><img src="/content/dam/ifliwebsite/icons/call-us-icons.svg" alt="call-img"></span>';
-        cardshtml += '<span><p><a href=tel:'+(branchdata[j].hasOwnProperty('primary_contact_no') ? branchdata[j].primary_contact_no : '')+'>' + (branchdata[j].hasOwnProperty('primary_contact_no') ? branchdata[j].primary_contact_no : '') + '</a></p></span>';
+        cardshtml += '<span><p><a href=tel:' + (branchdata[j].hasOwnProperty('primary_contact_no') ? branchdata[j].primary_contact_no : '') + '>' + (branchdata[j].hasOwnProperty('primary_contact_no') ? branchdata[j].primary_contact_no : '') + '</a></p></span>';
         cardshtml += '<div class="sms-img">';
         cardshtml += '<img src="/content/dam/ifliwebsite/icons/mesgicon.svg" alt="">';
         cardshtml += '</div>';
@@ -109,12 +112,12 @@ export function rendercards(resp) {
             var longitude = parseFloat(this.getAttribute('data-long'));
             var cityName = this.innerText;
             markerclick(cityName, latitude, longitude);
-            branchLocatorCardAnalytics(element,true);
+            branchLocatorCardAnalytics(element, true);
         });
     });
     document.querySelectorAll('.branchlocator-card .card .phone-btn .img-phone').forEach(function (button) {
-        button.addEventListener('click', function(element){
-            branchLocatorCardAnalytics(element,false);
+        button.addEventListener('click', function (element) {
+            branchLocatorCardAnalytics(element, false);
         });
     });
     toggleOverflow(); // Check initially
@@ -142,6 +145,71 @@ export function rendercards(resp) {
     $(window).on('resize', function () {
         initSlick();
     });
+}
+
+function getCityAndStateFn() {
+    let result = extractValuesFromUrl(new URL(location.href).href);
+    if (result != null && result != "") {
+        if (result?.state != "" && result.city != "") {
+            let cityStateObj = localStorage.getItem('citiesByState');
+
+            if (cityStateObj) {
+                cityStateObj = JSON.parse(localStorage.getItem('citiesByState'))
+            }
+            // console.log(result);
+            // console.log(cityStateObj);
+
+            // Select the necessary dropdown elements only once
+            const stateDropdown = document.querySelector(".input-dropdown .dropdown_container .dropdown_wrap #states");
+            const cityDropdown = document.querySelector(".input-dropdown .dropdown_container .dropdown_wrap #Cities");
+            const locationButton = document.querySelector('.locateme');
+
+            // Loop through state list items
+            stateDropdown.querySelectorAll('li').forEach(function (stateItem) {
+                const stateValue = stateItem.getAttribute('data-value').toLowerCase();
+
+                // Check if the state's value matches
+                if (stateValue === result.state) {
+                    // Simulate the click to select the state
+                    stateItem.click();
+
+                    setTimeout(() => {
+                        // Now, look for the city after the state is selected
+                        cityDropdown.querySelectorAll('li').forEach(function (cityItem) {
+                            const cityValue = cityItem.getAttribute('data-value').toLowerCase();
+
+                            // Check if the city's value matches
+                            if (cityValue === result.city) {
+                                // Simulate the click to select the city
+                                cityItem.click();
+
+                                // Click the 'locateme' button once both state and city are selected
+                                locationButton.click();
+                            }
+                        });
+                    }, 1500)
+                }
+            });
+        }
+    }
+}
+
+export function extractValuesFromUrl(url) {
+    // Define a regex pattern to match the desired values in the URL with slashes and without .html
+    const pattern = /branch-locator\/(\w+)\/(\w+)/;
+
+    // Use match() to find the values
+    const match = url.match(pattern);
+
+    if (match) {
+        // Return the extracted values (maharashtra, mumbai)
+        return {
+            state: match[1],
+            city: match[2]
+        };
+    } else {
+        return null;
+    }
 }
 
 /**Click Function of Locate me button to identify current Location */
@@ -206,7 +274,7 @@ function locatecards(currentLat, currentLng) {
     };
 
     // Sort the array using the custom sorting function
-    map.data.branchLocatorList.items=map.data.branchLocatorList.items.sort(customSort);
+    map.data.branchLocatorList.items = map.data.branchLocatorList.items.sort(customSort);
     rendercards(map)
     initMap(map);
 }
