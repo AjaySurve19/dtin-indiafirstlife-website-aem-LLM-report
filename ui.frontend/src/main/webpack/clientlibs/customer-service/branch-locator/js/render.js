@@ -31,7 +31,9 @@ export function rendercityDropdown(resp) {
     localStorage.setItem('citiesByState', JSON.stringify(citiesByState))
     document.querySelector(".bldropdown-title #states").innerHTML += statedrop;
     document.querySelector(".input-dropdown .dropdown_container .dropdown_wrap #states").addEventListener("click", function (event) { dropdownclick(event, citiesByState) });
-    getCityAndStateFn();
+    setTimeout(function () {
+        getCityAndStateFn();
+    }, 1000)
 }
 var branchdata, apiresp;
 /**Render Cards HTML */
@@ -150,14 +152,12 @@ export function rendercards(resp) {
 function getCityAndStateFn() {
     let result = extractValuesFromUrl(new URL(location.href).href);
     if (result != null && result != "") {
-        if (result?.state != "" && result.city != "") {
+        // Check if we have both state and city in the result
+        if (result.state != "" && result.city != "") {
             let cityStateObj = localStorage.getItem('citiesByState');
-
             if (cityStateObj) {
-                cityStateObj = JSON.parse(localStorage.getItem('citiesByState'))
+                cityStateObj = JSON.parse(cityStateObj);
             }
-            // console.log(result);
-            // console.log(cityStateObj);
 
             // Select the necessary dropdown elements only once
             const stateDropdown = document.querySelector(".input-dropdown .dropdown_container .dropdown_wrap #states");
@@ -187,7 +187,31 @@ function getCityAndStateFn() {
                                 locationButton.click();
                             }
                         });
-                    }, 1500)
+                    }, 500);
+                }
+            });
+        } else if (result.state != "") {
+            // If only state is present
+            let cityStateObj = localStorage.getItem('citiesByState');
+            if (cityStateObj) {
+                cityStateObj = JSON.parse(cityStateObj);
+            }
+
+            // Select the necessary dropdown elements
+            const stateDropdown = document.querySelector(".input-dropdown .dropdown_container .dropdown_wrap #states");
+            const locationButton = document.querySelector('.locateme');
+
+            // Loop through state list items
+            stateDropdown.querySelectorAll('li').forEach(function (stateItem) {
+                const stateValue = stateItem.getAttribute('data-value').toLowerCase();
+
+                // Check if the state's value matches
+                if (stateValue === result.state) {
+                    // Simulate the click to select the state
+                    stateItem.click();
+
+                    // Click the 'locateme' button once the state is selected
+                    locationButton.click();
                 }
             });
         }
@@ -196,7 +220,8 @@ function getCityAndStateFn() {
 
 export function extractValuesFromUrl(url) {
     // Define a regex pattern to match the desired values in the URL with slashes and without .html
-    const pattern = /branch-locator\/(\w+)\/(\w+)/;
+    // const pattern = /branch-locator\/(\w+)\/(\w+)/;
+    const pattern = /branch-locator\/(\w+)(?:\/(\w+))?/;
 
     // Use match() to find the values
     const match = url.match(pattern);
@@ -205,7 +230,7 @@ export function extractValuesFromUrl(url) {
         // Return the extracted values (maharashtra, mumbai)
         return {
             state: match[1],
-            city: match[2]
+            city: match[2] || ""
         };
     } else {
         return null;
@@ -290,6 +315,10 @@ export function filterCard(state, city) {
             }
         }
     }
+    apiresp = localStorage.getItem('branchlist');
+    if (apiresp != "" && apiresp != undefined) {
+        apiresp = JSON.parse(localStorage.getItem('branchlist')).data.branchLocatorList.items
+    }
     apiresp.forEach(c => {
         const stateUL = c.state.toLowerCase();
         const cityUL = c.city.toLowerCase();
@@ -298,6 +327,8 @@ export function filterCard(state, city) {
             if ((selectedCity === cityUL && selectedState == stateUL) || (selectedState === stateUL && selectedCity == '')) {
                 map.data.branchLocatorList.items.push(c);
             }
+        } else if (selectedState != "" && selectedState === stateUL) {
+            map.data.branchLocatorList.items.push(c)
         } else if (selectedState.includes("select") || selectedState == '') {
             map.data.branchLocatorList.items.push(c)
         }

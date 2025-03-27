@@ -40,6 +40,7 @@ export function branchapi() {
 
   callgraphqlAPI(requestBody).then(function (response) {
     branchlist = response;
+    localStorage.setItem('branchlist', JSON.stringify(response))
     rendercityDropdown(response);
     rendercards(response);
     initMap(response);

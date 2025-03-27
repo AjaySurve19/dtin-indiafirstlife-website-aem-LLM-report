@@ -76,6 +76,12 @@ function appendStateAndCity(stateVal, cityVal, url) {
   // Get the current pathname without the .html extension
   let newPathname = url.pathname.replace('.html', '');
 
+  // Remove everything after "/branch-locator" (inclusive) if it's present
+  const branchLocatorIndex = newPathname.indexOf('/branch-locator');
+  if (branchLocatorIndex !== -1) {
+    newPathname = newPathname.slice(0, branchLocatorIndex + '/branch-locator'.length);
+  }
+
   // Add stateVal
   newPathname += `/${stateVal}`;
 
