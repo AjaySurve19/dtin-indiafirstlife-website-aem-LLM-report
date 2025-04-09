@@ -23,6 +23,26 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    $('.gift-city-wrapper .gift-city-left .slider-gift-city >.cmp-container').slick({
+        slidesToShow: 1,        // Number of slides to show at once
+        slidesToScroll: 1,      // Number of slides to scroll at once
+        dots: false,             // Enable dots (bullet points)
+        infinite: false,         // Enable infinite scrolling
+        arrows: false,           // Enable navigation arrows
+        autoplay: true,
+        autoplaySpeed: 2000,
+        responsive: [
+            {
+                breakpoint: 768,
+                settings: {
+                    slidesToShow: 1,   // Adjust number of slides to show on smaller screens
+                    autoplay: true,
+                    autoplaySpeed: 2000,
+                }
+            }
+        ]
+    });
+
     $('.banner-cards .cmp-teaser__link').on('click', function (event) {
         event.preventDefault();
 
@@ -40,7 +60,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         let componentName = "gift city";
         let ctaText = $(this).find('.cmp-teaser__title').text().trim() ? $(this).find('.cmp-teaser__title').text().trim() : ""
-        ctaInteraction(ctaText,'',componentName,'','');
+        ctaInteraction(ctaText, '', componentName, '', '');
     });
 
 
