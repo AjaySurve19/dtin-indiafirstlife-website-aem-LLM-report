@@ -401,6 +401,10 @@
                             </columns>
                         </items>
                     </text>
+                    <image
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Asset teaser img"
+                        path="[/apps/ifliwebsite/components/image/cq:dialog/content/items/tabs/items/asset,/apps/ifliwebsite/components/image/cq:dialog/content/items/tabs/items/metadata]"/>
                 </items>
             </tabs>
         </items>
