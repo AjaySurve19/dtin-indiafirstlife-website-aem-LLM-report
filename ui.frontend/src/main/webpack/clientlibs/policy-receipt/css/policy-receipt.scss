@@ -1,0 +1,52 @@
+@import "../../common/common-style/css/responsive";
+@import "../../common/common-style/css/fonts";
+@import "../../common/common-style/css/color";
+
+$primary-color: #333;
+$secondary-color: #555;
+$bg-color: #f4f7fa;
+$white-color: white;
+$border-color: #ddd;
+$light-bg-color: #f1f1f1;
+$footer-color: #888;
+$btn-hover-color: #5a66d9;
+
+.policy-receipt-wrapper {
+    width: 50%;
+    margin: 50px auto;
+    background-color: $white-color;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+    @include mobile {
+        width: 100%;
+    }
+
+    .receipt-title {
+        text-align: center;
+        font-size: 24px;
+        margin-bottom: 20px;
+        color: $primary-color;
+    }
+
+    .receipt-section {
+        margin-bottom: 20px;
+
+        label {
+            font-size: 14px;
+            color: $secondary-color;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .value {
+            font-size: 16px;
+            color: $primary-color;
+            padding: 8px;
+            background-color: $light-bg-color;
+            border: 1px solid $border-color;
+            border-radius: 4px;
+        }
+    }
+}

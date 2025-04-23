@@ -153,6 +153,7 @@ const aboutUsComponent = {
   iconWithText: SOURCE_ROOT + '/clientlibs/aboutUs/iconWithText/main.ts',
   halfImageHalfContent: SOURCE_ROOT + '/clientlibs/aboutUs/halfImageHalfContent/main.ts',
   otppopup: SOURCE_ROOT + '/clientlibs/otppopup/main.ts',
+  policyReceipt: SOURCE_ROOT + '/clientlibs/policy-receipt/main.ts',
 }
 
 const podcastComponent = {
