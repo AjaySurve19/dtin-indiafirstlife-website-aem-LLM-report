@@ -221,6 +221,8 @@ const cliArray = [
   { name: 'teaserflexcards', module: 'esgPageComponents' },
   { name: 'stakeholdermanagementteaser', module: 'esgPageComponents' },
   { name: 'pointercards', module: 'esgPageComponents' },
+  { name: 'nps', module: 'nps' },
+  { name: 'npsdump', module: 'npsdump' },
 
 
 ]

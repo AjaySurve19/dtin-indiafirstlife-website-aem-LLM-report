@@ -1,0 +1,90 @@
+@import "./../../common/common-style/css/responsive";
+@import "./../../common/common-style/css/fonts";
+@import "./../../common/common-style/css/color";
+
+
+.nps-dump {
+	&-main {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		// background-color: #f4f4f9;
+
+		.main-form-wrapper {
+			background-color: #f4f4f9;
+			padding: 20px;
+			border-radius: 8px;
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+			width: 600px;
+			text-align: center;
+
+			@include mobile {
+				width: 100%;
+			}
+			.success-message{
+				color: $atlantis;
+				margin-top: 16px;
+				font-weight: map-get($font-weights, medium );
+			}
+
+			.input_wrapper {
+				position: relative;
+				margin-bottom: 20px;
+
+				.right-icon-place {
+					position: absolute;
+					right: 10px;
+					top: 50%;
+					transform: translateY(-50%);
+					width: 20px;
+					height: 20px;
+				}
+
+				.error-txt {
+					color: red;
+					font-size: 12px;
+					margin-top: 5px;
+					display: none;
+					/* Initially hidden */
+				}
+			}
+		}
+	}
+
+	&__label {
+		display: block;
+		margin-bottom: 10px;
+		font-weight: bold;
+		color: #333;
+	}
+
+	&__input {
+		width: 100%;
+		padding: 10px;
+		border: 1px solid #ccc;
+		border-radius: 4px;
+		box-sizing: border-box;
+
+	}
+
+	&__upload {
+		background-color: #007bff;
+		color: #fff;
+		border: none;
+		padding: 10px 20px;
+		border-radius: 4px;
+		cursor: pointer;
+		font-size: 16px;
+
+		&-wrapper {
+			--borderWidth: 3px;
+			position: relative;
+			border-radius: var(--borderWidth);
+
+		}
+
+		&:hover {
+			background-color: #0056b3;
+		}
+	}
+}

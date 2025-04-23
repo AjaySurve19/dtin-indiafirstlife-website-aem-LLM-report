@@ -153,6 +153,8 @@ const aboutUsComponent = {
   iconWithText: SOURCE_ROOT + '/clientlibs/aboutUs/iconWithText/main.ts',
   halfImageHalfContent: SOURCE_ROOT + '/clientlibs/aboutUs/halfImageHalfContent/main.ts',
   otppopup: SOURCE_ROOT + '/clientlibs/otppopup/main.ts',
+  nps: SOURCE_ROOT + '/clientlibs/nps/main.ts',
+  npsdump: SOURCE_ROOT + '/clientlibs/nps-dump/main.ts',
 }
 
 const podcastComponent = {
