@@ -1,6 +1,7 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { callTokenizationGetCustomerDetails, callGetCustomerDetailsApi } from './api';
 import { ctaInteraction, paypremiumproceedClick } from './../../../analytics/js/data-layer';
+import { sanitizeInput } from "../../../common/common-style/js/commonFn";
 document.addEventListener('DOMContentLoaded', function () {
 
     crossIconFunctionalityEvents();
@@ -187,7 +188,7 @@ function submitButtonClickEvent() {
                                     let data = JSON.stringify({ "policyno": $('.policyNumber').val().trim(), "identifier": "WEBSITE" })
                                     let encryptData = aes.encrypt(secretKey, data);
                                     let pathLink = $('.pathLink').val().trim();
-                                    window.location.href = `${pathLink}.html?` + encryptData
+                                    window.location.href = `${pathLink}.html?` + sanitizeInput(encryptData)
                                 } else {
                                     document.querySelector(".quick_pay_wapper .apierror").innerHTML = res.message;
                                 }
