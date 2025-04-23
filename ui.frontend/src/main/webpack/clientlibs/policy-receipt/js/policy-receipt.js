@@ -19,6 +19,10 @@ export function renderReceipt(data) {
             $('#premiumAmount').text('₹ ' + policyDetailsObj?.installmentPremium)
             $('#paymentMode').text(policyDetailsObj?.paymentMethod)
             $('#premiumReceived').text('₹ ' + policyDetailsObj?.totalPremiumPaid)
+            if (policyDetailsObj?.lastPremiumPaidDate == "" || policyDetailsObj?.lastPremiumPaidDate == null) {
+                $('#premiumDate').parent().addClass('dsp-none')
+            }
+            $('#premiumDate').text(formatDateToCustomFormat(policyDetailsObj?.lastPremiumPaidDate))
         } else {
             console.log('Data not recevied')
         }
