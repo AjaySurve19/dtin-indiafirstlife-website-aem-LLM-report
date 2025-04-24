@@ -3,6 +3,7 @@ import { renderSearchResult } from "./render";
 import { getProductName } from "../../../customer-service/askexpert-form/js/biz";
 import { replaceDomain } from "../../../common/common-style/js/replace-domain";
 import { miciconClick, headerinternalSearch, speechtotextSearch } from "../../../analytics/js/data-layer";
+import { sanitizeInput } from "../../../common/common-style/js/commonFn";
 
 /* var header = document.querySelector('.header_container');
 
@@ -149,7 +150,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var inputValue = $(this).next().val().trim();
     var resultPagePath = replaceDomain($('#resultPagePath').val().trim());
     if (inputValue) {
-      window.location.href = `${resultPagePath}?result=${inputValue}`; // Redirect to the result page
+      window.location.href = `${resultPagePath}?result=${sanitizeInput(inputValue)}`; // Redirect to the result page
     }
   })
 
@@ -162,7 +163,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var resultPagePath = replaceDomain($('#resultPagePath').val().trim());
         if (inputValue.length >= 3) {
           if (window.location.href.includes("wcmmode=disabled")) {
-            window.location.href = `${resultPagePath}.html?result=${inputValue}`; // Redirect to the result page
+            window.location.href = `${resultPagePath}.html?result=${sanitizeInput(inputValue)}`; // Redirect to the result page
           } else {
             window.location.href = `${resultPagePath}?result=${inputValue}`;
           }
