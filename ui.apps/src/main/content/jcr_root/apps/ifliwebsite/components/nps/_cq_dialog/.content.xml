@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Loan Against Policy Data"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <column
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                    <left-text
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="cq/gui/components/authoring/dialog/richtext"
+                        fieldLabel="Enter text to show before Dropdown"
+                        name="./leftText"
+                        useFixedInlineToolbar="{Boolean}true">
+                        <rtePlugins jcr:primaryType="nt:unstructured">
+                            <format
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <justify
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <lists
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <paraformat
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <links
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <image
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <findreplace
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <subsuperscript
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <spellcheck
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <misctools
+                                jcr:primaryType="nt:unstructured"
+                                features="*">
+                                <specialCharsConfig jcr:primaryType="nt:unstructured">
+                                    <chars jcr:primaryType="nt:unstructured">
+                                        <copyright
+                                            jcr:primaryType="nt:unstructured"
+                                            entity="&amp;#169;"/>
+                                        <trademark
+                                            jcr:primaryType="nt:unstructured"
+                                            entity="&amp;#8482;"/>
+                                        <registered
+                                            jcr:primaryType="nt:unstructured"
+                                            entity="&amp;#174;"/>
+                                        <emDash
+                                            jcr:primaryType="nt:unstructured"
+                                            entity="&amp;#8212;"/>
+                                        <pound
+                                            jcr:primaryType="nt:unstructured"
+                                            entity="&amp;#163;"/>
+                                        <nbsp
+                                            jcr:primaryType="nt:unstructured"
+                                            entity="&amp;#160;"/>
+                                    </chars>
+                                </specialCharsConfig>
+                            </misctools>
+                            <styles
+                                jcr:primaryType="nt:unstructured"
+                                features="*">
+                                <styles jcr:primaryType="nt:unstructured">
+                                    <plainSpan
+                                        jcr:primaryType="nt:unstructured"
+                                        cssName="defaultSpan"
+                                        text="Default (add span tag)"/>
+                                    <lead
+                                        jcr:primaryType="nt:unstructured"
+                                        cssName="lead"
+                                        text="Lead"/>
+                                </styles>
+                            </styles>
+                            <table
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                        </rtePlugins>
+                        <uiSettings jcr:primaryType="nt:unstructured">
+                            <cui jcr:primaryType="nt:unstructured">
+                                <inline
+                                    jcr:primaryType="nt:unstructured"
+                                    toolbar="[format#bold,format#italic,format#underline,#justify,#lists,subsuperscript#subscript,subsuperscript#superscript,links#modifylink,links#unlink,links#anchor,#image,findreplace#find,findreplace#replace,spellcheck#checktext,misctools#specialchars,misctools#sourceedit,#styles,#paraformat,table#table]">
+                                    <popovers jcr:primaryType="nt:unstructured">
+                                        <justify
+                                            jcr:primaryType="nt:unstructured"
+                                            items="[justify#justifyleft,justify#justifycenter,justify#justifyright]"
+                                            ref="justify"/>
+                                        <lists
+                                            jcr:primaryType="nt:unstructured"
+                                            items="[lists#unordered,lists#ordered,lists#outdent,lists#indent]"
+                                            ref="lists"/>
+                                        <paraformat
+                                            jcr:primaryType="nt:unstructured"
+                                            items="paraformat:getFormats:paraformat-pulldown"
+                                            ref="paraformat"/>
+                                        <styles
+                                            jcr:primaryType="nt:unstructured"
+                                            items="styles:getStyles:styles-pulldown"
+                                            ref="styles"/>
+                                    </popovers>
+                                </inline>
+                            </cui>
+                        </uiSettings>
+                    </left-text>
+                    <default-dropdown-text
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter default dropdown text"
+                        fieldLabel="Dropdown default text"
+                        name="./defaultDropText"/>
+                    <title
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Main Title to show in right side"
+                        fieldLabel="Enter Title"
+                        name="./rightTitle"/>
+                    <fieldlabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="cq/gui/components/authoring/dialog/richtext"
+                        fieldLabel="Enter text to below ttile on right side"
+                        name="./rightDecs"
+                        useFixedInlineToolbar="{Boolean}true">
+                        <rtePlugins jcr:primaryType="nt:unstructured">
+                            <format
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <justify
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <lists
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <paraformat
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <links
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <image
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <findreplace
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <subsuperscript
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <spellcheck
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <misctools
+                                jcr:primaryType="nt:unstructured"
+                                features="*">
+                                <specialCharsConfig jcr:primaryType="nt:unstructured">
+                                    <chars jcr:primaryType="nt:unstructured">
+                                        <copyright
+                                            jcr:primaryType="nt:unstructured"
+                                            entity="&amp;#169;"/>
+                                        <trademark
+                                            jcr:primaryType="nt:unstructured"
+                                            entity="&amp;#8482;"/>
+                                        <registered
+                                            jcr:primaryType="nt:unstructured"
+                                            entity="&amp;#174;"/>
+                                        <emDash
+                                            jcr:primaryType="nt:unstructured"
+                                            entity="&amp;#8212;"/>
+                                        <pound
+                                            jcr:primaryType="nt:unstructured"
+                                            entity="&amp;#163;"/>
+                                        <nbsp
+                                            jcr:primaryType="nt:unstructured"
+                                            entity="&amp;#160;"/>
+                                    </chars>
+                                </specialCharsConfig>
+                            </misctools>
+                            <styles
+                                jcr:primaryType="nt:unstructured"
+                                features="*">
+                                <styles jcr:primaryType="nt:unstructured">
+                                    <plainSpan
+                                        jcr:primaryType="nt:unstructured"
+                                        cssName="defaultSpan"
+                                        text="Default (add span tag)"/>
+                                    <lead
+                                        jcr:primaryType="nt:unstructured"
+                                        cssName="lead"
+                                        text="Lead"/>
+                                </styles>
+                            </styles>
+                            <table
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                        </rtePlugins>
+                        <uiSettings jcr:primaryType="nt:unstructured">
+                            <cui jcr:primaryType="nt:unstructured">
+                                <inline
+                                    jcr:primaryType="nt:unstructured"
+                                    toolbar="[format#bold,format#italic,format#underline,#justify,#lists,subsuperscript#subscript,subsuperscript#superscript,links#modifylink,links#unlink,links#anchor,#image,findreplace#find,findreplace#replace,spellcheck#checktext,misctools#specialchars,misctools#sourceedit,#styles,#paraformat,table#table]">
+                                    <popovers jcr:primaryType="nt:unstructured">
+                                        <justify
+                                            jcr:primaryType="nt:unstructured"
+                                            items="[justify#justifyleft,justify#justifycenter,justify#justifyright]"
+                                            ref="justify"/>
+                                        <lists
+                                            jcr:primaryType="nt:unstructured"
+                                            items="[lists#unordered,lists#ordered,lists#outdent,lists#indent]"
+                                            ref="lists"/>
+                                        <paraformat
+                                            jcr:primaryType="nt:unstructured"
+                                            items="paraformat:getFormats:paraformat-pulldown"
+                                            ref="paraformat"/>
+                                        <styles
+                                            jcr:primaryType="nt:unstructured"
+                                            items="styles:getStyles:styles-pulldown"
+                                            ref="styles"/>
+                                    </popovers>
+                                </inline>
+                            </cui>
+                        </uiSettings>
+                    </fieldlabel>
+                    <direction-img
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                        fieldDescription="Enter Direction Image to show on map"
+                        fieldLabel="Direction Image Link"
+                        name="./directionImg"/>
+                    <direction-alt
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Direction Image Alt"
+                        fieldLabel="Direction Image Alt"
+                        name="./directionAlt"/>
+                    <map-note
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter map note text"
+                        fieldLabel="Map note"
+                        name="./mapNote"/>
+                </items>
+            </column>
+        </items>
+    </content>
+</jcr:root>

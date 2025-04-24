@@ -1,0 +1,227 @@
+<div class="nps-main">
+    <div class="nps-mapcontainer">
+        <!-- <div class="nps-map-drpdown">
+            <div class="nps-label">${properties.leftText @ context="html"}</div>
+            <div class="input_wrapper input_wrapper-drop" data-dropdown-key="nps-state-dropdown">
+                <div class="funds-drp fundoptiondrp">
+                    <div class="dropdown_container">
+                        <div class="dropdown_wrap">
+                            <p class="selectedText">Select a state</p>
+                            <ul class="dropdown-content dsp-none">
+
+                                <li data-state-dropdown="Maharashtra"><a>Maharashtra</a></li>
+                                <li data-state-dropdown="Gujarat"><a>Gujarat</a></li>
+                                <li data-state-dropdown="Rajasthan"><a>Rajasthan</a></li>
+                                <li data-state-dropdown="Goa"><a>Goa</a></li>
+                                <li data-state-dropdown="Karnataka"><a>Karnataka</a></li>
+                                <li data-state-dropdown="Assam"><a>Assam</a></li>
+                                <li data-state-dropdown="Himachal Pradesh"><a>Himachal Pradesh</a></li>
+                                <li data-state-dropdown="Kerala"><a>Kerala</a></li>
+                                <li data-state-dropdown="Haryana"><a>Haryana</a></li>
+                                <li data-state-dropdown="Jharkhand"><a>Jharkhand</a></li>
+                                <li data-state-dropdown="Chhattisgarh"><a>Chhattisgarh</a></li>
+                                <li data-state-dropdown="Delhi"><a>Delhi</a></li>
+                                <li data-state-dropdown="Bihar"><a>Bihar</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+        <div class="direction-img" data-sly-test = "${properties.directionImg}">
+            <img src="${properties.directionImg}" alt="${properties.directionAlt}">
+        </div>
+        <div id="map"></div>
+        <p class="map-note">${properties.mapNote}</p>
+        <!-- <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+            <script type="text/javascript" src="//maps.googleapis.com/maps/api/js?key=AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg" async defer></script> -->
+        <!-- <script src="https://d3js.org/d3.v7.min.js"></script>
+        <script src="https://d3js.org/topojson.v3.min.js"></script> -->
+    </div>
+    <div class="nps-slidermain">
+        <div class="nps-bg">
+            <div class="nps-titlemain">
+                <h2 class="nps-title">${properties.rightTitle}</h2>
+                <div class="nps-map-drpdown">
+                    <div class="nps-label" data-sly-test="${properties.leftText}">${properties.leftText @ context="html"}</div>
+                    <div class="input_wrapper input_wrapper-drop" data-dropdown-key="nps-state-dropdown">
+                        <div class="funds-drp fundoptiondrp">
+                            <div class="dropdown_container">
+                                <div class="dropdown_wrap">
+                                    <p class="selectedText">${properties.defaultDropText ? properties.defaultDropText : 'Select'}</p>
+                                    <ul class="dropdown-content dsp-none">
+        
+                                        <li data-state-dropdown="Maharashtra"><a>Maharashtra</a></li>
+                                        <li data-state-dropdown="Gujarat"><a>Gujarat</a></li>
+                                        <li data-state-dropdown="Rajasthan"><a>Rajasthan</a></li>
+                                        <li data-state-dropdown="Goa"><a>Goa</a></li>
+                                        <li data-state-dropdown="Karnataka"><a>Karnataka</a></li>
+                                        <li data-state-dropdown="Assam"><a>Assam</a></li>
+                                        <li data-state-dropdown="Himachal Pradesh"><a>Himachal Pradesh</a></li>
+                                        <li data-state-dropdown="Kerala"><a>Kerala</a></li>
+                                        <li data-state-dropdown="Haryana"><a>Haryana</a></li>
+                                        <li data-state-dropdown="Jharkhand"><a>Jharkhand</a></li>
+                                        <li data-state-dropdown="Chhattisgarh"><a>Chhattisgarh</a></li>
+                                        <li data-state-dropdown="Delhi"><a>Delhi</a></li>
+                                        <li data-state-dropdown="Bihar"><a>Bihar</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nps-desc">${properties.rightDecs @ context="html"}</div>
+            </div>
+            <div class="nps-slide">
+                <div class="heat-slide" data-state-code="Rajasthan">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Sir had excellent productivity knowledge and explained me about my policy futures and help me to complete my video pre verification call with kyc OTP process.thank you sir</P>
+                    <span>JAGDISH</span>
+                </div>
+                <div class="heat-slide" data-state-code="Assam">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Fully satisfied about my future. He has secured my future. Will do more in future</P>
+                    <span>OMAR MOHD</span>
+                </div>
+                <div class="heat-slide" data-state-code="Himachal Pradesh">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>My life is secured with IndiaFirst</P>
+                    <span>PARAS ANAND</span>
+                </div>
+                <div class="heat-slide" data-state-code="Kerala">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Nice Service</P>
+                    <span>FAYAS CHERIYAKATH</span>
+                </div>
+                <div class="heat-slide" data-state-code="Kerala">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Good Policy</P>
+                    <span>ASWATHY XAVIER</span>
+                </div>
+                <div class="heat-slide" data-state-code="Karnataka">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Good service</P>
+                    <span>UMESH POOJARY</span>
+                </div>
+                <div class="heat-slide" data-state-code="Haryana">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Quick & fast services</P>
+                    <span>PURUSHOTAM SINGH</span>
+                </div>
+                <div class="heat-slide" data-state-code="Himachal Pradesh">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Good Policy</P>
+                    <span>TARVIZ SINGH KUDIAL</span>
+                </div>
+                <div class="heat-slide" data-state-code="Karnataka">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Quick service including response to any queries. Continue and grow in the years to come</P>
+                    <span>KRISHNANANDA RAO KALLE</span>
+                </div>
+                <div class="heat-slide" data-state-code="Jharkhand">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Service is good</P>
+                    <span>SWAPAN KUMAR MISHRA</span>
+                </div>
+                <div class="heat-slide" data-state-code="Haryana">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Excellent</P>
+                    <span>Surender Dharmpal</span>
+                </div>
+                <div class="heat-slide" data-state-code="Andhra Pradesh">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>All good service</P>
+                    <span>AKULA PICCHESWARARAO</span>
+                </div>
+                <div class="heat-slide" data-state-code="Goa">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Good Service</P>
+                    <span>Apolinario Peter Sebastiao Pires</span>
+                </div>
+                <div class="heat-slide" data-state-code="Gujarat">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Indiafirst employee knowledgeable & supportive</P>
+                    <span>NEELAM JAGDISH BAROT</span>
+                </div>
+                <div class="heat-slide" data-state-code="Gujarat">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Indiafirst employee knowledgeable & supportive</P>
+                    <span>NEELAM JAGDISH BAROT</span>
+                </div>
+                <div class="heat-slide" data-state-code="Chhattisgarh">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>It has the good option in withdrawing the amount with interes</P>
+                    <span>DILRAJ KAUR</span>
+                </div>
+                <div class="heat-slide" data-state-code="Delhi">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Sir had excellent productivity knowledge and explained me about my policy futures and help me to complete my video pre verification call with kyc OTP process. Thank you sir</P>
+                    <span>GERU GIRI GOSWAMI</span>
+                </div>
+                <div class="heat-slide" data-state-code="Goa">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Nice Policy </P>
+                    <span>DAMACIANO BARTHOLOMEU FURTADO</span>
+                </div>
+                <div class="heat-slide" data-state-code="Assam">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Fully satisfied about my future. He has secured my future. Will do more in future</P>
+                    <span>OMAR MOHD LASKAR</span>
+                </div>
+                <div class="heat-slide" data-state-code="Delhi">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Ease of doing policy servicing from proposal to issuance</P>
+                    <span>SUNIL TIKOO</span>
+                </div>
+                <div class="heat-slide" data-state-code="Bihar">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>All good</P>
+                    <span>ANAND KUMAR</span>
+                </div>
+                <div class="heat-slide" data-state-code="Jharkhand">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Best experience in Policy purchase</P>
+                    <span>Naresh Kumar</span>
+                </div>
+                <div class="heat-slide" data-state-code="Chhattisgarh">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>First time I know this type of scheme ,I very happy to purchase this polycy</P>
+                    <span>ARBIND KUMAR MINZ</span>
+                </div>
+                <div class="heat-slide" data-state-code="Jammu & Kashmir">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>convenient</P>
+                    <span>TSERING ANGCHUK</span>
+                </div>
+                <div class="heat-slide" data-state-code="Andhra Pradesh">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Good service & product explained  bdm very friendly to supporting to service</P>
+                    <span>MALLALA LAKSHMI</span>
+                </div>
+                <div class="heat-slide" data-state-code="Bihar">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Company plan is interesting,</P>
+                    <span>MADHU KUMARI</span>
+                </div>
+                <div class="heat-slide" data-state-code="Maharashtra">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>I am so happy  for your service and best guidance</P>
+                    <span>BOGHANI SANJAYBHAI DEV</span>
+                </div>
+                <div class="heat-slide" data-state-code="Maharashtra">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Sir had excellent productivity knowledge and explained me about my policy futures and help me to complete my video pre verification call with kyc OTP process. Thank you sir</P>
+                    <span>PRAVIN MAHADEV KADAM</span>
+                </div>
+                <div class="heat-slide" data-state-code="Maharashtra">
+                    <img src="/content/dam/ifliwebsite/in/en/nps/colan.svg" alt="">
+                    <P>Very good service by sales executive at BOB Branch</P>
+                    <span>ANIKET SANJAYRAO DESHPANDE</span>
+                </div>
+
+            </div>
+            <p class="no-result-text dsp-none">No Result Found!!!</p>
+        </div>
+
+    </div>
+</div>

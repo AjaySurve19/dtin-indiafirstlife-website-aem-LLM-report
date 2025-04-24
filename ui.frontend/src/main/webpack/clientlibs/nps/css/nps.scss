@@ -1,0 +1,611 @@
+@import "./../../common/common-style/css/responsive";
+@import "./../../common/common-style/css/fonts";
+@import "./../../common/common-style/css/color";
+
+.nps {
+    font-family: $gotham-pro;
+
+    .nps-main {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+
+        @include mobile {
+            flex-direction: column;
+            margin-top: 32px;
+            padding: 0 8px;
+        }
+
+        .nps-mapcontainer {
+            width: 45%;
+            padding-left: 76px;
+            // padding-top: 38px;
+            position: relative;
+
+            @include mobile {
+                width: 100%;
+                padding-left: 16px;
+                padding-right: 16px;
+                padding-top: unset;
+            }
+            .direction-img{
+                position: absolute;
+                right: 16%;
+                top: 8%;
+                img{
+                    @include mobile{
+                        height: 60px;
+                        width: 60px;
+                    }
+                }
+            }
+            #map {
+                width: 100%;
+                // height: 100vh;
+                // margin-top: 40px;
+                @include mobile{
+                    height: auto;
+                    width: 100%;
+                }
+            }
+            .map-note{
+                font-size: 10px;
+                font-weight: 500;
+                fill: #000;
+                pointer-events: none;
+                position: absolute;
+                bottom: 5%;
+                right: 30%;
+                font-style: italic;
+                @include mobile{
+                    font-size: 6px;
+                }
+            }
+            #regions_div{
+                width: 100%;
+                // height: 100vh;
+                margin-top: 40px;
+                @include mobile{
+                    height: auto;
+                    width: 100%;
+                }
+            }
+    
+            .state {
+                stroke: #333;
+                stroke-width: 0.6;
+            }
+    
+            .highlight {
+                // stroke: gray;
+                stroke: black;
+                stroke-width: 1;
+            }
+            .opct-6{
+                opacity: 0.6;
+                &.highlight{
+                    opacity: 1;
+                }
+            }
+    
+            .label {
+                font-size: 8px;
+                text-anchor: middle;
+                font-weight: 500;
+                fill: #000;
+                pointer-events: none;
+                /* Ensure labels don't block mouse events */
+                @include mobile{
+                    font-size: 5px;
+                }
+            }
+
+            // .nps-map-drpdown {
+            //     display: flex;
+            //     gap: 12px;
+            //     align-items: center;
+
+            //     .nps-label {
+            //         color: #221F20;
+            //         font-size: rem(14px);
+            //         font-weight: map-get($font-weights, regular);
+            //         line-height: 19.6px;
+            //         /* 19.6px */
+            //         letter-spacing: -0.2px;
+            //     }
+
+            //     .input_wrapper {
+            //         max-width: 200px;
+            //         width: 100%;
+
+            //         @include mobile {
+            //             max-width: 160px;
+            //             width: 100%;
+            //         }
+
+
+
+            //         .funds-drp {
+            //             .dropdown_container {
+            //                 justify-content: left;
+
+            //                 width: 100%;
+            //                 padding: 13px 16px;
+            //                 border-radius: 8px;
+            //                 z-index: unset;
+
+            //                 &::after {
+            //                     position: absolute;
+            //                     right: 0;
+            //                     height: 24px;
+            //                     width: 24px;
+            //                     margin-right: 16px;
+
+            //                     @include mobile {
+            //                         right: 10px;
+            //                         margin-right: unset;
+            //                     }
+            //                 }
+
+            //                 .dropdown_wrap {
+            //                     p {
+            //                         text-align: left;
+            //                         font-family: $gotham-pro;
+            //                         font-weight: map-get($font-weights, medium );
+            //                         font-size: rem(14px);
+            //                         line-height: 115.99999999999999%;
+            //                         letter-spacing: -0.2px;
+
+            //                         @include mobile {
+            //                             padding-right: 12px;
+
+            //                         }
+            //                     }
+            //                 }
+
+            //                 .dropdown-content {
+            //                     z-index: 2;
+            //                     max-height: 250px;
+            //                     overflow-y: scroll;
+            //                     border: none;
+            //                     padding: 0;
+            //                     left: 2px;
+
+            //                     // box-shadow: none;
+            //                     &::-webkit-scrollbar {
+            //                         width: 2px;
+            //                         border: none;
+            //                         z-index: 1;
+            //                         padding: 0;
+            //                         /* width of the entire scrollbar */
+            //                     }
+
+            //                     &::-webkit-scrollbar-thumb {
+            //                         background-color: #19417A;
+            //                         border: none;
+            //                         // z-index: 3;
+            //                         padding: 0;
+            //                     }
+
+            //                     ::-webkit-scrollbar-track {
+            //                         border: none;
+            //                         // z-index: 3; 
+            //                         padding: 0;
+            //                     }
+
+            //                     li {
+            //                         padding: 14px 16px;
+            //                         height: 44px;
+            //                         display: flex;
+            //                         align-items: center;
+            //                         font-size: rem(14px);
+            //                         line-height: 19.6px;
+            //                         letter-spacing: -0.3px;
+            //                         font-weight: map-get($font-weights, regular);
+            //                         cursor: pointer;
+
+
+            //                         &.active {
+            //                             background: #FFEFE4;
+            //                             font-weight: map-get($font-weights, medium );
+            //                         }
+
+            //                         &:hover {
+            //                             background: #FFEFE4;
+            //                         }
+
+            //                         a {
+            //                             cursor: pointer;
+            //                         }
+            //                     }
+
+            //                 }
+
+            //             }
+            //         }
+            //     }
+            // }
+
+        }
+
+        .nps-slidermain {
+            // width: 56%;
+            // width: 55%;
+            background-image: url("/content/dam/ifliwebsite/in/en/nps/npsbg-desktop-images.png");
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+            // min-height: 650px;
+            min-height: 600px;
+            height: 100%;
+            display: flex;
+            // justify-content: center;
+            // align-items: center;
+            padding: 80px 70px;
+            margin-right: 40px;
+            
+            @include mobile {
+                justify-content: unset;
+                padding: 0 11px;
+                // margin-right: 40px;
+                // min-height: 670px;
+                justify-content: center;
+                align-items: center;
+                width: 100%;
+                background-image: url("/content/dam/ifliwebsite/in/en/nps/npsbg-mobile-image.png");
+            }
+
+            .nps-bg {
+                max-width: 536px;
+                // margin-left: 127px;
+
+                @include mobile {
+                    max-width: 100%;
+                    margin-left: 0px;
+
+                }
+                .nps-map-drpdown {
+                    display: flex;
+                    gap: 12px;
+                    align-items: center;
+                    margin-bottom: 16px;
+    
+                    .nps-label {
+                        color: var(--Brand-orange-Orange-50, #FFEFE4);
+                        font-size: rem(18px);
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 24px;
+
+                        /* 133.333% */
+                        @include mobile {
+                            font-size: rem(14px);
+                            line-height: 20.72px;
+                            /* 20.72px */
+                        }
+                    }
+    
+                    .input_wrapper {
+                        max-width: 200px;
+                        width: 100%;
+    
+                        @include mobile {
+                            max-width: 160px;
+                            width: 100%;
+                        }
+    
+    
+    
+                        .funds-drp {
+                            .dropdown_container {
+                                justify-content: left;
+    
+                                width: 100%;
+                                padding: 13px 16px;
+                                border-radius: 8px;
+                                z-index: unset;
+    
+                                &::after {
+                                    position: absolute;
+                                    right: 0;
+                                    height: 24px;
+                                    width: 24px;
+                                    margin-right: 16px;
+    
+                                    @include mobile {
+                                        right: 10px;
+                                        margin-right: unset;
+                                    }
+                                }
+    
+                                .dropdown_wrap {
+                                    p {
+                                        text-align: left;
+                                        font-family: $gotham-pro;
+                                        font-weight: map-get($font-weights, medium );
+                                        font-size: rem(14px);
+                                        line-height: 115.99999999999999%;
+                                        letter-spacing: -0.2px;
+    
+                                        @include mobile {
+                                            padding-right: 12px;
+    
+                                        }
+                                    }
+                                }
+    
+                                .dropdown-content {
+                                    z-index: 2;
+                                    max-height: 250px;
+                                    overflow-y: scroll;
+                                    border: none;
+                                    padding: 0;
+                                    left: 2px;
+    
+                                    // box-shadow: none;
+                                    &::-webkit-scrollbar {
+                                        width: 2px;
+                                        border: none;
+                                        z-index: 1;
+                                        padding: 0;
+                                        /* width of the entire scrollbar */
+                                    }
+    
+                                    &::-webkit-scrollbar-thumb {
+                                        background-color: #19417A;
+                                        border: none;
+                                        // z-index: 3;
+                                        padding: 0;
+                                    }
+    
+                                    ::-webkit-scrollbar-track {
+                                        border: none;
+                                        // z-index: 3; 
+                                        padding: 0;
+                                    }
+    
+                                    li {
+                                        padding: 14px 16px;
+                                        height: 44px;
+                                        display: flex;
+                                        align-items: center;
+                                        font-size: rem(14px);
+                                        line-height: 19.6px;
+                                        letter-spacing: -0.3px;
+                                        font-weight: map-get($font-weights, regular);
+                                        cursor: pointer;
+    
+    
+                                        &.active {
+                                            background: #FFEFE4;
+                                            font-weight: map-get($font-weights, medium );
+                                        }
+    
+                                        &:hover {
+                                            background: #FFEFE4;
+                                        }
+    
+                                        a {
+                                            cursor: pointer;
+                                        }
+                                    }
+    
+                                }
+    
+                            }
+                        }
+                    }
+                }
+                .no-result-text {
+                    color: var(--Brand-orange-Orange-50, #FFEFE4);
+                    font-family: $gotham-pro;
+                    font-size: rem(24px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 24px;
+
+                    /* 133.333% */
+                    @include mobile {
+                        font-size: rem(18px);
+                        line-height: 20.72px;
+                        /* 20.72px */
+                    }
+                }
+            }
+
+            .nps-titlemain {
+                padding-bottom: 24px;
+
+                .nps-title {
+                    color: #FFEFE4;
+                    font-size: rem(40px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 46.4px;
+                    /* 46.4px */
+                    padding-bottom: 20px;
+
+                    @include mobile {
+                        font-size: rem(28px);
+                        line-height: 30.24px;
+                        /* 30.24px */
+                    }
+                }
+
+                .nps-desc {
+                    color: var(--Brand-orange-Orange-50, #FFEFE4);
+                    font-size: rem(18px);
+                    font-weight: map-get($font-weights, regular);
+                    line-height: 24px;
+
+                    /* 133.333% */
+                    @include mobile {
+                        font-size: rem(14px);
+                        line-height: 20.72px;
+                        /* 20.72px */
+                    }
+                }
+            }
+
+            .nps-slide {
+                .slick-prev {
+                    z-index: 2;
+                    right: 0px;
+                    // top: 0px;
+                    // left: 100%;
+                    top: 90%;
+                    left: 67%;
+                    bottom: 100%;
+                    margin-left: -146px;
+                    height: 32px;
+                    width: 32px;
+
+                    @include mobile {
+                        display: none;
+                    }
+
+                    &::before {
+                        // content: url("/content/dam/ifliwebsite/icons/left-arrow-btn.png");
+                        content: "";
+                        background: url("/content/dam/ifliwebsite/icons/white-prev-arrow.png");
+                        background-size: 32px 32px;
+                        height: 100%;
+                        width: 100%;
+                        position: absolute;
+                        // left: 43px;
+                        left: 30%;
+                        opacity: 1;
+                        margin-top: 40px;
+
+                        @include mobile {
+                        //     display: none;
+                        left: 130%;
+                        }
+                    }
+                }
+
+                .slick-next {
+                    margin: 0px;
+                    margin-right: 44px;
+                    top: 90%;
+                    left: 52%;
+                    height: 32px;
+                    width: 32px;
+                    &::before {
+                        // content: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png");
+                        content: "";
+                        background: url("/content/dam/ifliwebsite/icons/right-arrow-btn.png");
+                        background-size: 32px 32px;
+                        height: 100%;
+                        width: 100%;
+                        z-index: 1;
+                        position: absolute;
+                        opacity: 1;
+                        margin-top: 40px;
+                        left: -3px;
+
+                        // @include mobile {
+                        //     display: none;
+                        // }
+                    }
+                }
+
+                .slick-disabled {
+                    opacity: 0.25;
+                    cursor: auto;
+                }
+
+                .nps__sliders {
+                    display: flex;
+                    gap: 16px;
+                    margin-right: 16px;
+
+                    @include mobile {
+                        flex-direction: column;
+                        margin-right: 0px;
+                    }
+
+                }
+                .heat-slide {
+                    border-radius: 24px;
+                    background: #F1F3FC;
+                    padding: 16px 32px;
+                    color: #19417A;
+                    font-size: rem(14px);
+                    // max-width: 260px;
+
+                    @include mobile {
+                        max-width: 100%;
+                    }
+
+                    img {
+                        padding-bottom: 4px;
+                    }
+
+                    p {
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 19.6px;
+                        letter-spacing: -0.2px;
+                        padding-bottom: 17px;
+                        padding-right: 4px;
+                        overflow-y: auto;
+                        height: 100px;
+                        max-height: 200px;
+                        &::-webkit-scrollbar
+                        {
+                            width: 4px;
+                            background-color: #F5F5F5;
+                            border-radius: 10px;
+                            &-track{
+                                -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+                                border-radius: 10px;
+                                background-color: #F5F5F5;
+                            }
+                            &-thumb{
+                                border-radius: 10px;
+                                -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
+                                background-color: #555;
+                            }
+                        }
+                    }
+
+                    span {
+                        font-weight: map-get($font-weights, regular);
+                        line-height: 16.24px;
+                        text-transform: capitalize;
+                        /* 16.24px */
+                    }
+                }
+
+                .slick-dots {
+                    li {
+                        border-radius: 50%;
+                        height: 10px;
+                        width: 10px;
+                        background: #FFFFFF;
+                        margin-right: 16px;
+
+                        &.slick-active {
+                            background: #FFB17E;
+                            height: 10px;
+                            width: 10px;
+                        }
+                    }
+
+                }
+
+            }
+            
+        }
+        .slick-slide{
+            margin-left:  8px;
+            margin-right:  8px;
+            height: auto;
+            max-height: 260px; 
+        }
+        
+        .slick-list {
+            margin-left: -8px;
+            margin-right: -8px;
+        }
+        .slick-track{
+            display: flex;
+        }
+    }
+}
