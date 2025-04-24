@@ -1,11 +1,12 @@
 import { callGetSearchResultApi } from "./api";
 import { renderSearchPageFn,renderTabsSearch} from "./render";
+import { getSanitizedQueryParam } from "../../../common/common-style/js/commonFn";
 
 $(document).ready(function () {
     tabclicks();
     const currentUrl = window.location.href;
     const searchParams = new URLSearchParams(new URL(currentUrl).search);
-    const resultValue = searchParams.get('result');
+    const resultValue = getSanitizedQueryParam('result');
     console.log(resultValue);
     if (resultValue != "" && resultValue != undefined) {
         $('.search-result-text').text(resultValue);

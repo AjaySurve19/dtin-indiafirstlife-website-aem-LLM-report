@@ -1,2 +1,2 @@
 #base=js
-jquery.js
+jquery.min.js
