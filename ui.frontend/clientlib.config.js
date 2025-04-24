@@ -223,6 +223,8 @@ const cliArray = [
   { name: 'pointercards', module: 'esgPageComponents' },
   { name: 'nps', module: 'nps' },
   { name: 'npsdump', module: 'npsdump' },
+  { name: 'policyReceipt', module: 'policy-receipt' },
+
 
 
 ]

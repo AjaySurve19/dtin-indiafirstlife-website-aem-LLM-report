@@ -155,6 +155,7 @@ const aboutUsComponent = {
   otppopup: SOURCE_ROOT + '/clientlibs/otppopup/main.ts',
   nps: SOURCE_ROOT + '/clientlibs/nps/main.ts',
   npsdump: SOURCE_ROOT + '/clientlibs/nps-dump/main.ts',
+  policyReceipt: SOURCE_ROOT + '/clientlibs/policy-receipt/main.ts',
 }
 
 const podcastComponent = {
