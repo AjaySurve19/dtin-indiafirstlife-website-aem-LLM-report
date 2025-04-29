@@ -20,6 +20,9 @@
                                 <p class="customer-name">${dataMap[item]['customerName']}</p>
                                 <div class="customer-profession">${dataMap[item]['customerProfession'] @context='html'}
                                 </div>
+                                <div data-sly-test="${dataMap[item]['redirectionLinkText']}" class="know-more-cta-wrapper">
+                                    <a href="${dataMap[item]['redirectionUrl']}.html" target="${dataMap[item]['redirectionLinkTarget'] ? '_blank': ''}" class="know-more-cta">${dataMap[item]['redirectionLinkText']}</a>
+                                </div>
                                 <div class="reverse-colon-wrap">
                                     <img class="reverse-colon-img"
                                         src="/content/dam/ifliwebsite/icons/double_quotes.jpg" alt="">
@@ -52,6 +55,9 @@
                                     <p class="customer-name">${dataMap['customerName']}</p>
                                     <div class="customer-profession">${dataMap['customerProfession']
                                         @context='html'}
+                                    </div>
+                                    <div data-sly-test="${dataMap['redirectionLinkText']}" class="know-more-cta-wrapper">
+                                        <a href="${dataMap['redirectionUrl']}" class="know-more-cta" target="${dataMap['redirectionLinkTarget'] ? '_blank': ''}">${dataMap['redirectionLinkText']}</a>
                                     </div>
                                     <div class="reverse-colon-wrap">
                                         <img class="reverse-colon-img"
