@@ -13,7 +13,7 @@
     height: 100%;
     background-color: rgba(0, 0, 0, 0.5);
     /* Semi-transparent background */
-    // display: flex;
+    /* display: flex; */
     justify-content: center;
     align-items: center;
     z-index: 16;
@@ -25,10 +25,10 @@
     .askexpert-form {
         border-radius: 16px;
         background: var(--Grays-White, #FFF);
-        // max-width: 486px;
+        /* max-width: 486px; */
         max-width: 520px;
         width: 100%;
-        // padding: 32px 24px;
+        /* padding: 32px 24px; */
         padding: 28px;
         @include mobile {
             padding: 16px 24px 24px 24px;
@@ -318,7 +318,7 @@
             margin-bottom: 16px;
             display: flex;
             flex-direction: column;
-            // gap: 8px;
+            /* gap: 8px; */
             position: relative;
 
             .message-label {
@@ -378,11 +378,11 @@
                 padding: 12px 14px;
                 border-radius: 8px;
                 border: 0.6px solid #DEDCDD;
-                // width: 193px;
+                /* width: 193px; */
                 right: 0;
                 left: auto;
-                // padding: 8px 0;
-                // border: none;
+                /* padding: 8px 0; */
+                /* border: none; */
                 .dropdown-content{
                     height: 100px;
                     overflow-y: scroll;
@@ -391,7 +391,7 @@
                 li {
                     padding: unset;
 
-                    // padding: 12px 16px;
+                    /* padding: 12px 16px; */
                     a {
                         color: $Aubergine;
                         font-family: $gotham-pro;
@@ -402,7 +402,7 @@
                         width: 100%;
                         display: block;
                         padding: 12px 16px;
-                        // padding: 17px 36px;
+                        /* padding: 17px 36px; */
 
                     }
                 }
