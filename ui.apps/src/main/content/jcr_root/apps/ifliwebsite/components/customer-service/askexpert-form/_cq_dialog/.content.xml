@@ -153,7 +153,57 @@
                             </items>
                         </field>
                     </gender-multifield>
-
+                    <req-type-label
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add request type dropdown label"
+                        fieldLabel="Add request type dropdown label"
+                        name="./rqtypeDropdownLabel" />
+                    <req-type-default
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Add request type dropdown default value"
+                        fieldLabel="Add request type dropdown default value"
+                        name="./rqtypeDropdowndefault" />
+                    <req-type-multifield
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true"
+                        fieldLabel="Request Type Dropdown">
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            name="./reqTypeMulti">
+                            <items jcr:primaryType="nt:unstructured">
+                                <columns
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <req-type-dropdown-text
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Enter Dropdown text"
+                                            name="./rqtypeDropdown" />
+                                        <req-type-dropdown-value
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Enter Dropdown value"
+                                            name="./rqtypeDropdownVal" />
+                                    </items>
+                                </columns>
+                            </items>
+                        </field>
+                    </req-type-multifield>
+                    <user-msg-label
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Enter user message textfield label"
+                        name="./usermessageLabel" />
+                    <user-msg-placeholder
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Enter user message textfield placeholder"
+                        name="./usermessagePlaceholder" />
                     <booknowbtn
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"

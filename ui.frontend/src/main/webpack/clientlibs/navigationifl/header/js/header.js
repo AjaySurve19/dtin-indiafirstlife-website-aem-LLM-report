@@ -44,7 +44,11 @@ if (dropdown.length > 0) {
           if (document.getElementById('navbar-overlay-evt') && document.getElementById('navbar-overlay-evt').length > 0) {
             document.getElementById('navbar-overlay-evt').classList.add('dsp-none')
           }
-          document.querySelector("body").style.overflow = "auto";
+          if(event.target.closest(".dropdown_container"))
+            if(event.target.querySelector('.dropdown-content').closest("#reqtypedropdown") == null)
+            {
+              document.querySelector("body").style.overflow = "auto";
+            }
           selectContainer.classList.remove("dsp-none");
           event.target.closest(".dropdown_container").classList.add("rotate_img");
           closeDropdown(selectContainer);

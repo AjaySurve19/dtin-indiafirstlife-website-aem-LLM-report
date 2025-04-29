@@ -62,7 +62,28 @@
 
                 </div>
             </div>
-
+            <div class="request-type_wrapper">
+                <label for="searchInput" class="input_label" data-sly-test="${properties.rqtypeDropdownLabel}">${properties.rqtypeDropdownLabel}</label>
+                <div class="dropdown_container" id="reqtypedropdown">
+                    <div class="dropdown_wrap">
+                        <p class="selectedText">${properties.rqtypeDropdowndefault}</p>
+                        <ul class="dropdown-content req-type dsp-none" data-sly-list.requestmulti="${resource.children}">
+                            <sly data-sly-test="${requestmulti.name == 'reqTypeMulti'}">
+                                <sly data-sly-list.requestelem="${requestmulti.children}">
+                                    <li data-value="${requestelem.rqtypeDropdownVal}" class="${requestelemList.count == 1 ? 'active' : ''} ">
+                                        <a>${requestelem.rqtypeDropdown}</a>
+                                    </li>
+                                </sly>
+                            </sly>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="message-wrapper" data-sly-test="${properties.usermessageLabel || properties.usermessagePlaceholder}">
+                <label for="usermessage" class="message-label">${properties.usermessageLabel}</label>
+                <textarea type="text" placeholder="${properties.usermessagePlaceholder ? properties.usermessagePlaceholder : ''}" class="message-input" id="usermessage"></textarea>
+                <span class="error-txt"></span>
+            </div>
             <div class="bookcall-timeslot-wrapper">
                 <button class="bookslot-btn"> ${properties.booknowbtn}</button>
                 <button class="timeslot-btn"> ${properties.timeslotbtn}</button>
@@ -72,6 +93,7 @@
 
 
         </div>
+
 
     </div>
 </div>

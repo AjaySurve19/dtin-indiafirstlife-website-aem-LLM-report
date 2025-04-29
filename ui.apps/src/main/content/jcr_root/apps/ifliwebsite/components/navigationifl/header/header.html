@@ -508,12 +508,18 @@
         </sly>
       </div>
       <div data-sly-test="${properties.rightCtaTitle || properties.rightCtaLink }" class="ask-expert-section" id="ask-expertheader">
-        <a href="${properties.rightCtaLink}" target="${properties.rightCtaTarget ? '_blank' : ''}">
-          <p>${properties.rightCtaTitle}</p>
-          <img src="/content/dam/ifliwebsite/header/light-blue-arrow-btn.svg" class="blue-arrow" width="24px"
-            height="24px" alt="blue arrow">
-        </a>
-
+        <sly data-sly-test="${!properties.animatedButton}">
+          <a href="${properties.rightCtaLink}" target="${properties.rightCtaTarget ? '_blank' : ''}">
+            <p>${properties.rightCtaTitle}</p>
+            <img src="/content/dam/ifliwebsite/header/light-blue-arrow-btn.svg" class="blue-arrow" width="24px"
+              height="24px" alt="blue arrow">
+          </a>
+        </sly>
+        <div data-sly-test="${properties.animatedButton}" class="ask-expert-animated_wrapper">
+          <a href="${properties.rightCtaLink}" target="${properties.rightCtaTarget ? '_blank' : ''}" class="ask-expert-animated">
+            <span>${properties.rightCtaTitle}</span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -640,20 +646,36 @@
     <div class="dropdown_container lang_wrap" data-sly-test="${properties.activeLang}">
       <div class="dropdown_wrap">
         <p class="selectedText">${properties.activeLang}</p>
-        <sly data-sly-list.languageDropdown="${resource.children}">
+         <sly data-sly-list.languageDropdown="${resource.children}">
           <sly data-sly-test="${languageDropdown.name=='lang'}">
             <ul data-sly-list.langItem="${languageDropdown.children}" class="dropdown-content dsp-none lang_dropdown">
+              
               <li data-value="${langItem.langattr}">
                 <sly data-sly-use.languageSwitcher="${'com.ifli.website.core.models.LanguageToggleModel' @path=currentPage.path, currentLang=langItem.langattr}">
-                  <a href="${languageSwitcher.currentPagePath}" target="${langItem.langTarget ? '_blank' : ''}">
+        
+                <a href="${languageSwitcher.currentPagePath}" target="${langItem.langTarget ? '_blank' : ''}">
                   ${langItem.langname}
-                  </a>
-                </sly>
-              </li>
-              <!--/* <li data-value="hin"><a href="#">हिं</a></li> */-->
+                </a>
+              </sly>
+
+              </li>  
+              <!-- <li data-value="hin"><a href="#">हिं</a></li>  -->
             </ul>
           </sly>
+          
         </sly>
+        <!-- <sly data-sly-list.languageDropdown="${resource.children}">
+          <sly data-sly-test="${languageDropdown.name=='lang'}">
+            <ul data-sly-list.langItem="${languageDropdown.children}" class="dropdown-content dsp-none lang_dropdown">
+              
+              <li data-value="${langItem.langattr}">
+                <a href="${langItem.langLink}" target="${langItem.langTarget ? '_blank' : ''}">
+                  ${langItem.langname}
+                </a></li>  
+              <li data-value="hin"><a href="#">हिं</a></li> 
+            </ul>
+          </sly>
+        </sly> -->
       </div>
     </div>
     <div class="search_wrapper">
@@ -1203,11 +1225,18 @@
                 </div>
               </div>
             </div>
-            <a data-sly-test="${properties.rightCtaTitle || properties.rightCtaLink }" href="${properties.rightCtaLink}"
-              target="${properties.rightCtaTarget ? '_blank' : ''}" class="ask-expert-div ask-expert-section"  >
-              <span>${properties.rightCtaTitle}</span>
-              <img src="/content/dam/ifliwebsite/header/Arrow-Button-dark.svg" alt="arrow">
-            </a>
+            <sly data-sly-test="${!properties.animatedButton}">
+              <a data-sly-test="${properties.rightCtaTitle || properties.rightCtaLink }" href="${properties.rightCtaLink}"
+                target="${properties.rightCtaTarget ? '_blank' : ''}" class="ask-expert-div ask-expert-section"  >
+                <span>${properties.rightCtaTitle}</span>
+                <img src="/content/dam/ifliwebsite/header/Arrow-Button-dark.svg" alt="arrow">
+              </a>
+            </sly>
+            <!-- <div data-sly-test="${properties.animatedButton}" class="ask-expert-animated_wrapper">
+              <a href="${properties.rightCtaLink}" target="${properties.rightCtaTarget ? '_blank' : ''}" class="ask-expert-animated ask-expert-div ask-expert-section">
+                <span>${properties.rightCtaTitle}</span>
+              </a>
+            </div> -->
             <div class="navbar-image-section">
               <img src="${properties.hamCardImage}" alt="drop-header-img">
               <div class="navbar-image__quest-div">
