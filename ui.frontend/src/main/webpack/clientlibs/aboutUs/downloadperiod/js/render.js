@@ -122,14 +122,20 @@ export function rendercards(event, dropitem) {
 /*Cards HTML*/
 export function rendercardsHTML(card) {
     let cardsinnerHTML = '';
+    const pdfType = card.onlinePDF == "true" ? true : false;
     let publishDate = card.date ? toChangeDateFormate(card.date) : "";
     let investorImage = card.investorImage || card.default || '';
     let investorName = card.name || '';
     let cardUrl = card.url + '.coredownload.inline.pdf' || '';
     let cardHeading = card.heading || '';
     const openPdfNewTab = document.querySelector('.openPdfNewTab').value === 'true' ? ' target="_blank"' : '';
+    const cardTarget = card.target;
+    const target = cardTarget === 'true' ? 'target="_blank"' : openPdfNewTab;
+    if (pdfType) {
+        cardUrl = card.url;
+    }
 
-    cardsinnerHTML = '<a href="' + (cardUrl || '#') + '" class="pdfCard_redirect '+(cardHeading ? '' : 'dsp-none')+'" '+ (openPdfNewTab) + '>' +
+    cardsinnerHTML = '<a href="' + (cardUrl || '#') + '" class="pdfCard_redirect '+(cardHeading ? '' : 'dsp-none')+'" '+ (target) + '>' +
         '       <div class="pdfCards">' +
         '           <div class="pdfCard_title ' + (cardHeading ? '' : 'dsp-none') + '">' +
         '               <span>' + cardHeading + '</span>' +
