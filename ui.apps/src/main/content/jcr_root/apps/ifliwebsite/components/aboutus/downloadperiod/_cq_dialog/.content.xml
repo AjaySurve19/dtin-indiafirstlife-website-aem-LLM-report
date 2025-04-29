@@ -105,6 +105,62 @@
                         text="Select if want to open PDF into New Tab"
                         uncheckedValue="false"
                         value="true"/>
+                    <card-multifield
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true"
+                        fieldLabel="Card Details">
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            name="./cardDetails">
+                            <items jcr:primaryType="nt:unstructured">
+                                <columns
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <current-folder
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Current Folder Name(Month)"
+                                            name="./currentFolder"/>
+                                        <parent-folder
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Parent Folder Name(Year)"
+                                            name="./parentFolder"/>
+                                        <redirect-url
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Redirection Link"
+                                            name="./redirectUrl"/>
+                                        <date
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Date"
+                                            name="./date"/>
+                                        <heading
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Heading"
+                                            name="./heading"/>
+                                        <authorName
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Author Name"
+                                            name="./authorName"/>
+                                        <tab-target-blank
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                            name="./tabTargetBlank"
+                                            text="Select if link is external?(For Online Link)"
+                                            uncheckedValue="false"
+                                            value="true"/>
+                                    </items>
+                                </columns>
+                            </items>
+                        </field>
+                    </card-multifield>
                 </items>
             </column>
         </items>
