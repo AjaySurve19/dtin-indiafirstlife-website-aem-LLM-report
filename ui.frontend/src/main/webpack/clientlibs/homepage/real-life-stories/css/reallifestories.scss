@@ -266,6 +266,7 @@
                     font-size: rem(14px);
                     font-weight: map-get($font-weights, regular);
                     line-height: 15.68px;
+                    margin-bottom: 8px;
 
                     @include mobile {
                         font-size: rem(14px);
@@ -289,6 +290,23 @@
                     }
                 }
 
+                .know-more-cta{
+                    background: #00427e;
+                    border: none;
+                    color: #fff;
+                    // align-items: center;
+                    border-radius: 24px;
+                    display: inline-block;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, regular );
+                    height: 40px;
+                    line-height: 16px;
+                    padding: 12px 24px;
+                    @include mobile{
+                        width: 100%;
+                    }
+                }
             }
         }
     }

@@ -126,4 +126,20 @@
         <input type="hidden" value="${properties.folderpath}" class="folderpath">
         <input type="hidden" value="${properties.openPdfNewTab}" class="openPdfNewTab">
     </div>
+    <sly data-sly-list="${resource.children}">
+        <sly data-sly-test="${item.name=='cardDetails'}">
+            <div data-sly-list.cardDetails="${item.children}" class="dsp-none card-details">
+                <div class="render-cards">
+                    <input type="text"  name="currentfolder_name" value="${cardDetails.currentFolder}">
+                    <input type="text"  name="parent_folder_name" value="${cardDetails.parentFolder}">
+                    <input type="text"  name="date" value="${cardDetails.date}">
+                    <input type="text"  name="url" value="${cardDetails.redirectUrl}">
+                    <input type="text"  name="heading" value="${cardDetails.heading}">
+                    <input type="text"  name="name" value="${cardDetails.authorName}">
+                    <input type="text"  name="target" value="${cardDetails.tabTargetBlank}">
+                    <input type="text"  name="onlinePDF" value="true">
+                </div>
+            </div>
+        </sly>
+    </sly>
 </div>
