@@ -3,6 +3,7 @@ import { toChangeDateFormate } from "./biz";
 
 var pdfdetails;
 document.addEventListener('DOMContentLoaded', function () {
+    cardDetails();
     apipdfDetail();
 });
 
@@ -12,7 +13,10 @@ export function renderddropdown(resp) {
     document.querySelectorAll(".download_period-wrapper .input_wrapper[data-dropdown-key]").forEach(function (drop) {
         let dropitem = drop.getAttribute("data-dropdown-key").trim();
 
-        const currentFolderNamesArray = resp.responseJson.map(function (item) {
+        let renderdCards = JSON.parse(localStorage.getItem('cardDetails'));
+        let totalcards = [...resp.responseJson, ...renderdCards];
+
+        const currentFolderNamesArray = totalcards.map(function (item) {
             return item[dropitem];
         });
         sortRenderdropdown(currentFolderNamesArray, drop);
@@ -32,7 +36,9 @@ export function renderddropdown(resp) {
 /**Render HTML dropdown and compare dropdown and render cards */
 export function rendercards(event, dropitem) {
     document.querySelector(".download_period-wrapper .lowerLayer_flex").innerHTML = '';
+    let renderdCards = JSON.parse(localStorage.getItem('cardDetails'));
     let cards = pdfdetails.responseJson;
+    cards = [...cards, ...renderdCards];
 
     let selectedtarget = event.target.closest(".input_wrapper").getAttribute("data-dropdown-key");
 
@@ -240,3 +246,22 @@ function customSort(itemA, itemB) {
 }
 
 
+function cardDetails(){
+    const cardBlocks  = document.querySelectorAll('.card-details .render-cards');
+    const cardDetailsArray = [];
+    cardBlocks.forEach(card => {
+        const inputs = card.querySelectorAll('input');
+        const cardData = {};
+
+        inputs.forEach(input => {
+            const key = input.name;
+            const value = input.value;
+            if(value){
+                cardData[key] = value;
+            }
+        });
+
+        cardDetailsArray.push(cardData);
+    });
+    localStorage.setItem('cardDetails', JSON.stringify(cardDetailsArray));
+}
