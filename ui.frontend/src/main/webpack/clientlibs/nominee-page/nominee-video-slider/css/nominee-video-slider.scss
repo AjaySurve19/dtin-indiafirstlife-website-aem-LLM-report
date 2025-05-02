@@ -1,0 +1,285 @@
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/responsive';
+@import "./../../nominee-common/css/nominee-common";
+
+/*video slider Start*/
+.Empower {
+	background-image: url("/content/dam/ifliwebsite/nominee-page/videobox_background.png");
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-repeat: no-repeat;
+
+	& .Empower-row {
+		width: 80pc;
+		margin: 0 auto;
+		padding: 5% 0;
+
+		& .Empower-content {
+			margin-bottom: 30px;
+		}
+
+		& .flex-container {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			/* flex-flow: row wrap; */
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-content: center;
+			height: 100%;
+			padding: 0px;
+			gap: 5px;
+
+			& .item1 {
+				width: 80%;
+
+				& .main {
+					& img {
+						width: 8%;
+						height: auto;
+						margin-bottom: 10px;
+					}
+
+					& h2 {
+						font-size: 42px;
+						line-height: 47px;
+						color: $secondry-color;
+						text-align: left;
+						margin-bottom: 10px;
+					}
+
+					& p {
+						font-size: 16px;
+						line-height: 24px;
+						text-align: left;
+					}
+				}
+			}
+
+			& .item2 {
+				width: 15%;
+				align-self: flex-end;
+
+				& .arrow-container {
+					& button {
+						margin: 0px 5px;
+					}
+
+					& .prev2,
+					.next2 {
+						display: inline-block;
+						width: 50px;
+						height: 50px;
+						border: 2px solid $lightblue-color;
+						color: $lightblue-color;
+						background-color: transparent;
+						border-radius: 300px;
+						font-size: 20px;
+						font-weight: bold;
+						cursor: pointer;
+					}
+
+					& .prev3,
+					.next3 {
+						display: inline-block;
+						width: 50px;
+						height: 50px;
+						border: 2px solid $Primary-color;
+						color: $Primary-color;
+						background-color: transparent;
+						border-radius: 300px;
+						font-size: 20px;
+						font-weight: bold;
+						cursor: pointer;
+					}
+
+					& [aria-disabled="true"] {
+						opacity: 0.5;
+						cursor: initial;
+					}
+				}
+			}
+		}
+
+		& .slide1,
+		.slide2 {
+			& .content1 {
+				display: block !important;
+				margin: 20px 0px;
+				border-radius: 20px;
+				width: 90% !important;
+				margin: auto;
+
+				& .mask {
+					padding-bottom: 0px;
+					background-position: center;
+					mask-size: contain;
+					mask-repeat: no-repeat;
+					width: 100%;
+					height: auto;
+				}
+
+				& img {
+					width: 100%;
+					height: auto;
+					margin-bottom: 0px;
+					cursor: pointer;
+				}
+
+				& .play {
+					position: absolute;
+					top: 25%;
+					left: 12%;
+
+					& img {
+						width: 40px;
+					}
+				}
+
+				& .box-content {
+					padding: 10px;
+
+					& img {
+						width: 15%;
+						margin-bottom: 10px;
+					}
+
+					& h4 {
+						font-size: 18px;
+						line-height: 24px;
+						margin-bottom: 10px;
+						color: $secondry-color;
+					}
+
+					& p {
+						font-size: 14px;
+						line-height: 21px;
+						color: #000;
+					}
+				}
+			}
+		}
+	}
+}
+
+@media screen and (max-width: $breakpoint1280) {
+	.Empower {
+		& .Empower-row {
+			width: 80%;
+			margin: 0 auto;
+			padding: 5% 0;
+		}
+	}
+}
+
+@media screen and (max-width: $breakpoint1220) {
+	.Empower {
+		& .Empower-row {
+			& .Empower-content {
+				& .item2 {
+					& .arrow-container {
+
+						& .prev2,
+						.next2,
+						.prev3,
+						.next3 {
+							width: 40px !important;
+							height: 40px !important;
+							cursor: pointer;
+						}
+
+						& [aria-disabled="true"] {
+							opacity: 0.5;
+							cursor: initial;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+@media screen and (max-width: $breakpoint799) {
+	.Empower {
+        & .item1 {
+			width: 100% !important;
+			& .main {
+				& h2 {
+					font-size: 30px!important;
+					line-height: 36px!important;
+				}
+				& p {
+					font-size: 14px!important;
+					line-height: 21px!important;
+				}
+			}
+		}
+		& .item2 {
+			width: 100% !important;
+			padding-top: 20px !important;
+		}
+	}
+}
+/*video slider Start*/
+
+
+//modal Css//
+.modal {
+	display: none;
+	/* Hidden by default */
+	position: fixed;
+	/* Stay in place */
+	z-index: 1;
+	/* Sit on top */
+	padding-top: 100px;
+	/* Location of the box */
+	left: 0;
+	top: 0;
+	width: 100%;
+	/* Full width */
+	height: 100%;
+	/* Full height */
+	overflow: auto;
+	/* Enable scroll if needed */
+	background-color: rgb(0, 0, 0);
+	/* Fallback color */
+	background-color: rgba(0, 0, 0, 0.49);
+	/* Black w/ opacity */
+
+	& .modal-content {
+		background-color: #000000;
+		margin: auto;
+		padding: 20px;
+		width: 60%;
+		border-radius: 10px;
+		height: 60%;
+
+		& iframe {
+			width: 100%;
+			height: 90%;
+		}
+
+		& .close {
+			color: $lightblue-color;
+			float: right;
+			font-size: 28px;
+			font-weight: bold;
+		}
+
+		& .close:hover,
+		.close:focus {
+			color: #fff;
+			text-decoration: none;
+			cursor: pointer;
+		}
+	}
+}
+@media only screen and (max-width: $breakpoint799) {
+	.modal {
+		& .modal-content {
+			width: 80%;
+			height: auto;
+		}
+	}
+}

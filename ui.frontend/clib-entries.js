@@ -203,6 +203,15 @@ const sitemapComponent = {
   sitemap: SOURCE_ROOT + '/clientlibs/sitemap/main.ts',
 }
 
+const nomineeComponents = {
+  nomineecommon: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-common/main.ts',
+  nomineeheader: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-header/main.ts',
+  nomineenavigator: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-navigator/main.ts',
+  nomineeblogbanner: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-blog-banner/main.ts',
+  nomineeallblogs: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-all-blogs/main.ts',
+  nomineevideoslider: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-video-slider/main.ts',
+}
+
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
   ...adobeAnalyticsTracking,
@@ -217,6 +226,7 @@ const templateEntries = {
   ...campaign,
   ...languages,
   ...esgPageComponents,
+  ...nomineeComponents
 }
 
 module.exports = { templateEntries };

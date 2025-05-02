@@ -224,7 +224,13 @@ const cliArray = [
   { name: 'nps', module: 'nps' },
   { name: 'npsdump', module: 'npsdump' },
   { name: 'policyReceipt', module: 'policy-receipt' },
-
+  { name: 'nomineecommon', module: 'nomineeComponents' },  
+  { name: 'nomineeheader', module: 'nomineeComponents' },  
+  { name: 'nomineenavigator', module: 'nomineeComponents' },  
+  { name: 'nomineeblogbanner', module: 'nomineeComponents' },  
+  { name: 'nomineeallblogs', module: 'nomineeComponents' },  
+  { name: 'nomineevideoslider', module: 'nomineeComponents' },  
+  { name: 'nomineecomponents', embed: ['ifliwebsite.nomineecommon','ifliwebsite.nomineeheader','ifliwebsite.nomineeblogbanner','ifliwebsite.nomineeallblogs','ifliwebsite.nomineenavigator','ifliwebsite.nomineevideoslider'], dependencies: ['iflwebsite.slick-old','iflwebsite.nominee-page-thirdparty']},  
 
 
 ]

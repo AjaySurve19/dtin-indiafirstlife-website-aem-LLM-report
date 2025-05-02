@@ -1,0 +1,104 @@
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/responsive';
+
+// Variables
+$Primary-color: #ed6625;
+$secondry-color: #0d4a7d;
+$lightblue-color: #00afef;
+$gray-color: #515151;
+$bg-light-color: #ffffff;
+$black-color: #121212;
+
+$all-blog: url("images/blog_background.png");
+$video-box: url("images/videobox_background.png");
+
+//Nav Variables
+$content-width: 1000px;
+$nav-height: 50px;
+$nav-background: #fff;
+$nav-font-color: #0c0c0c;
+$link-hover-color: #f8b500;
+
+//Breakpoint Variables
+$breakpoint1440: 1440px;
+$breakpoint1280: 1280px;
+$breakpoint1220: 1220px;
+$breakpoint992: 992px;
+$breakpoint799: 799px;
+$breakpoint599: 599px;
+$breakpoint499: 499px;
+$breakpoint299: 299px;
+
+* {
+	padding: 0px;
+	margin: 0px;
+	font-family: $gotham-pro;
+	scroll-behavior: smooth;
+}
+
+.mg-tp-100{
+	margin-top: 100px;
+	@include mobile{
+		margin-top: 70px;
+	}
+}
+
+//modal Css//
+.modal {
+	display: none;
+	/* Hidden by default */
+	position: fixed;
+	/* Stay in place */
+	z-index: 1;
+	/* Sit on top */
+	padding-top: 100px;
+	/* Location of the box */
+	left: 0;
+	top: 0;
+	width: 100%;
+	/* Full width */
+	height: 100%;
+	/* Full height */
+	overflow: auto;
+	/* Enable scroll if needed */
+	background-color: rgb(0, 0, 0);
+	/* Fallback color */
+	background-color: rgba(0, 0, 0, 0.49);
+	/* Black w/ opacity */
+
+	& .modal-content {
+		background-color: #000000;
+		margin: auto;
+		padding: 20px;
+		width: 60%;
+		border-radius: 10px;
+		height: 60%;
+
+		& iframe {
+			width: 100%;
+			height: 90%;
+		}
+
+		& .close {
+			color: $lightblue-color;
+			float: right;
+			font-size: 28px;
+			font-weight: bold;
+		}
+
+		& .close:hover,
+		.close:focus {
+			color: #fff;
+			text-decoration: none;
+			cursor: pointer;
+		}
+	}
+}
+@media only screen and (max-width: $breakpoint799) {
+	.modal {
+		& .modal-content {
+			width: 80%;
+			height: auto;
+		}
+	}
+}

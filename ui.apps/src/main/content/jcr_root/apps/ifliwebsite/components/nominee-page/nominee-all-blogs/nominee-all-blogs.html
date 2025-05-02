@@ -1,0 +1,51 @@
+<!--/* slidder start*/-->
+<section class="slider1">
+    <div class="slidder-row">
+        <div class="slidder-content">
+            <div class="flex-container">
+                <div class="item1">
+                    <div class="main">
+                        <img src="/content/dam/ifliwebsite/nominee-page/top_border.png">
+                        <h2>${properties.titleText}</h2>
+                        ${properties.mainDesc @ context='html'}
+                    </div>
+                </div>
+                <div class="item2">
+                    <div class="arrow-container">
+                        <button class="prev"><i class="fas fa-chevron-left"></i></button>
+                        <button class="next"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <sly data-sly-list.allblogcard="${resource.children}">
+            <sly data-sly-test="${allblogcard.name == 'cardMulti'}">
+                <div data-sly-list.card="${allblogcard.children}" class="slide">
+                    <div class="${card.cardImgPosition ? 'content2': 'content1'}">
+                        <div data-sly-test="${card.cardImgPosition}" class="mask" style="mask-image: url(/content/dam/ifliwebsite/nominee-page/mask1.png);">
+                            <img src="${card.cardImg}">
+                        </div>
+                        <div class="box-content">
+                            <img src="/content/dam/ifliwebsite/nominee-page/top_border2.png">
+                            <h4>${card.cardTitle}</h4>
+                            ${card.cardDesc @ context='html'}
+                            <div class="cta">
+                                <a href="${card.cardctaLink}" target="${card.cardctaTarget ? '_blank' : ''}">
+                                    <button>
+                                        <span>${card.cardctaText}</span>
+                                        <i class="fas fa-long-arrow-alt-right" style="font-size:20px;margin-left:5px;vertical-align: middle;"></i>
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+                        <div data-sly-test="${!card.cardImgPosition}" class="mask" style="mask-image: url(/content/dam/ifliwebsite/nominee-page/mask1.png);">
+                            <img src="${card.cardImg}">
+                        </div>
+                    </div>
+                </div>
+            </sly>
+        </sly>
+    </div>
+</section>
+<!--/* slidder End*/-->

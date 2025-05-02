@@ -1,0 +1,284 @@
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/responsive';
+@import "./../../nominee-common/css/nominee-common";
+
+/* All Blogs Section css Start */
+.slider1 {
+	background-image: url("/content/dam/ifliwebsite/nominee-page/blog_background.png");
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-repeat: no-repeat;
+
+	& .slidder-row {
+		width: 80pc;
+		margin: 0 auto;
+		padding: 5% 0;
+
+		& .slidder-content {
+			margin-bottom: 30px;
+		}
+
+		& .flex-container {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			/* flex-flow: row wrap; */
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-content: center;
+			height: 100%;
+			padding: 0px;
+			gap: 5px;
+
+			& .item1 {
+				width: 80%;
+
+				& .main {
+					& img {
+						width: 8%;
+						height: auto;
+						margin-bottom: 10px;
+					}
+
+					& h2 {
+						font-size: 42px;
+						line-height: 47px;
+						color: $secondry-color;
+						text-align: left;
+						margin-bottom: 10px;
+					}
+
+					& p {
+						font-size: 16px;
+						line-height: 24px;
+						text-align: left;
+					}
+				}
+			}
+
+			& .item2 {
+				width: 15%;
+				align-self: flex-end;
+
+				& .arrow-container {
+					& button {
+						margin: 0px 5px;
+					}
+
+					& .prev,
+					.next {
+						display: inline-block;
+						width: 50px;
+						height: 50px;
+						border: 2px solid $secondry-color;
+						color: $secondry-color;
+						background-color: transparent;
+						border-radius: 300px;
+						font-size: 20px;
+						font-weight: bold;
+						cursor: pointer;
+					}
+
+					& [aria-disabled="true"] {
+						opacity: 0.5;
+						cursor: initial;
+					}
+				}
+			}
+		}
+
+		& .slide {
+
+			& .slick-track {
+				position: relative;
+				top: 0;
+				left: 0;
+				display: block;
+				margin-left: 0;
+				margin-right: auto;
+			}
+
+			& .content1 {
+				display: block !important;
+				margin: 20px 0px;
+				background-image: linear-gradient(0deg, rgba(0, 0, 255, 0) 10%, rgba(255, 255, 255, 1) 20%);
+				border-radius: 20px;
+				width: 95% !important;
+				margin: auto;
+				border-bottom-left-radius: 15%;
+
+
+				& .mask {
+					padding-bottom: 0px;
+					background-position: center;
+					mask-size: contain;
+					mask-repeat: no-repeat;
+					width: 100%;
+					height: auto;
+				}
+
+				& img {
+					width: 100%;
+					height: auto;
+					margin-bottom: 0px;
+				}
+
+				& .box-content {
+					padding: 30px 40px;
+
+					& img {
+						width: 15%;
+						margin-bottom: 10px;
+					}
+
+					& h4 {
+						font-size: 18px;
+						line-height: 24px;
+						margin-bottom: 10px;
+						color: $secondry-color;
+					}
+
+					& p {
+						font-size: 14px;
+						line-height: 21px;
+						color: #000;
+					}
+
+					& .cta {
+						padding-top: 10px;
+
+						& button {
+							padding: 8px 0;
+							width: 130px;
+							background-color: transparent;
+							border: 0px;
+							color: $Primary-color;
+							font-size: 14px;
+							line-height: 21px;
+							cursor: pointer;
+							text-align: left;
+						}
+					}
+				}
+			}
+
+			& .content2 {
+				display: block !important;
+				margin: 20px 0px;
+				background-image: linear-gradient(0deg, rgb(255, 255, 255) 50%, rgba(0, 0, 255, 0) 63%);
+				border-radius: 20px;
+				width: 95% !important;
+				margin: auto;
+				border-top-left-radius: 15%;
+
+
+				& .mask {
+					padding-bottom: 0px;
+					background-position: center;
+					mask-size: contain;
+					mask-repeat: no-repeat;
+					width: 100%;
+					height: auto;
+				}
+
+				& img {
+					width: 100%;
+					height: auto;
+					margin-bottom: 0px;
+				}
+
+				& .box-content {
+					padding: 30px 40px;
+
+					& img {
+						width: 15%;
+						margin-bottom: 10px;
+					}
+
+					& h4 {
+						font-size: 18px;
+						line-height: 24px;
+						margin-bottom: 10px;
+						color: $secondry-color;
+					}
+
+					& p {
+						font-size: 14px;
+						line-height: 21px;
+						color: #000;
+					}
+
+					& .cta {
+						padding-top: 10px;
+
+						& button {
+							padding: 8px 0;
+							width: 130px;
+							background-color: transparent;
+							border: 0px;
+							color: $Primary-color;
+							font-size: 14px;
+							line-height: 21px;
+							cursor: pointer;
+							text-align: left;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+@media screen and (max-width: $breakpoint1280) {
+	.slider1 {
+		& .slidder-row {
+			width: 80%;
+			margin: 0 auto;
+			padding: 5% 0;
+		}
+	}
+}
+
+@media screen and (max-width: $breakpoint1220) {
+	.slider1 {
+		& .item2 {
+			& .arrow-container {
+
+				& .prev,
+				.next {
+					width: 40px !important;
+					height: 40px !important;
+				}
+			}
+		}
+	}
+}
+
+@media screen and (max-width: $breakpoint799) {
+	.slider1 {
+		& .item1 {
+			width: 100% !important;
+
+			& .main {
+				& h2 {
+					font-size: 30px !important;
+					line-height: 36px !important;
+				}
+
+				& p {
+					font-size: 14px !important;
+					line-height: 21px !important;
+					text-align: left;
+				}
+			}
+		}
+
+		& .item2 {
+			width: 100% !important;
+			padding-top: 20px !important;
+		}
+	}
+}
+
+/* All Blogs Section css End */
