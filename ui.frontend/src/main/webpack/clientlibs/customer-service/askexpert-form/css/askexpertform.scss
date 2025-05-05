@@ -155,6 +155,7 @@
                     border: 1px solid var(--Grays-Gray-100, #DEDCDD);
                     background: var(--Grays-White, #FFF);
                     padding: 10px 12px;
+                    padding-right: 32px;
                     height: 44px;
 
                     &::placeholder {
@@ -174,8 +175,24 @@
                     height: 24px;
                     position: absolute;
                     right: 2.5%;
-                    top: 38px;
+                    top: 32px;
                     cursor: pointer;
+                }
+            }
+            @include mobile{
+                overflow-y: auto;
+                height: 100%;
+                max-height: 450px;
+                padding-right: 8px;
+            }
+            &::-webkit-scrollbar {
+                @include mobile{
+                    width: 2px;
+                }
+            }
+            &::-webkit-scrollbar-thumb {
+                @include mobile{
+                    background-color: #19417a;
                 }
             }
         }
@@ -256,6 +273,9 @@
                         font-weight: map-get($font-weights, medium);
                         line-height: 23px;
                         letter-spacing: -0.2px;
+                        @include mobile{
+                            line-height: 12px;
+                        }
                     }
 
 
@@ -406,9 +426,29 @@
 
                     }
                 }
+                &.rotate_img::after{
+                    height: 24px;
+                }
 
                 @include tab {
                     left: 0;
+                }
+            }
+        }
+        .mobile-email-wrapper{
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: center;
+            @include mobile{
+                flex-direction: column;
+            }
+            .name-wrapper{
+                flex-basis: 50%;
+                @include mobile{
+                    flex-basis: auto;
+                    width: 100%;
+                    gap: 8px;
                 }
             }
         }
