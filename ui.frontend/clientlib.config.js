@@ -230,7 +230,9 @@ const cliArray = [
   { name: 'nomineeblogbanner', module: 'nomineeComponents' },  
   { name: 'nomineeallblogs', module: 'nomineeComponents' },  
   { name: 'nomineevideoslider', module: 'nomineeComponents' },  
-  { name: 'nomineecomponents', embed: ['ifliwebsite.nomineecommon','ifliwebsite.nomineeheader','ifliwebsite.nomineeblogbanner','ifliwebsite.nomineeallblogs','ifliwebsite.nomineenavigator','ifliwebsite.nomineevideoslider'], dependencies: ['iflwebsite.slick-old','iflwebsite.nominee-page-thirdparty']},  
+  { name: 'nomineebigimage', module: 'nomineeComponents' },  
+  { name: 'nomineeconversation', module: 'nomineeComponents' },  
+  { name: 'nomineecomponents', embed: ['ifliwebsite.nomineecommon','ifliwebsite.nomineeheader','ifliwebsite.nomineeblogbanner','ifliwebsite.nomineeallblogs','ifliwebsite.nomineenavigator','ifliwebsite.nomineevideoslider','ifliwebsite.nomineebigimage','ifliwebsite.nomineeconversation'], dependencies: ['iflwebsite.slick-old','iflwebsite.nominee-page-thirdparty']},  
 
 
 ]

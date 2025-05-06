@@ -210,6 +210,8 @@ const nomineeComponents = {
   nomineeblogbanner: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-blog-banner/main.ts',
   nomineeallblogs: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-all-blogs/main.ts',
   nomineevideoslider: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-video-slider/main.ts',
+  nomineebigimage: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-big-image/main.ts',
+  nomineeconversation: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-conversation/main.ts',
 }
 
 const templateEntries = {

@@ -1,0 +1,29 @@
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/responsive';
+@import "./../../nominee-common/css/nominee-common";
+
+.main_info {
+	padding: 5% 0;
+
+	& .main_info_row {
+		width: 80%;
+		margin: 0 auto;
+
+		& .info_text {
+			& p {
+				font-size: 14px;
+				line-height: 21px;
+				color: $secondry-color;
+				text-align: center;
+				padding-bottom: 10px;
+			}
+		}
+
+		& .info_img {
+			& img {
+				width: 100%;
+				height: auto;
+			}
+		}
+	}
+}
