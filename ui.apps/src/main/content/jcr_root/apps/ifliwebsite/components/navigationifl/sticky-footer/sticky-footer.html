@@ -1,6 +1,16 @@
-<!-- sticky-footer-html-start -->
+<!--/* ask-an-expert-html-start */-->
 
-<div class="sticky-footer">
+<div data-sly-test="${ properties.rightCtaTitle || properties.rightCtaLink }" class="ask-expert-animated_wrapper">
+    <a href="${properties.rightCtaLink}" target="${properties.rightCtaTarget ? '_blank' : ''}" class="ask-expert-section ask-expert-animated">
+        <span>${properties.rightCtaTitle}</span>
+    </a>
+</div>
+
+<!--/* ask-an-expert-html-end */-->
+
+<!--/* sticky-footer-html-start */-->
+
+<div class="sticky-footer bg-ask-expert">
     <div class="sticky-footer-wrapper">
         <sly data-sly-list.variable="${resource.listChildren}">
             <sly data-sly-test="${variable.name == 'footermenu'}">
@@ -18,7 +28,7 @@
 
     </div>
 </div>
-<!-- sticky-footer-fadepopup-html-start -->
+<!--/* sticky-footer-fadepopup-html-start */-->
 <div class="fade-sticky-popup d-none" id="chat-popup">
     <div class="sticky-popup fade-popup">
 
@@ -50,7 +60,7 @@
 
     </div>
 </div>
-<!-- sticky-footer-fadepopup-html-end -->
+<!--/* sticky-footer-fadepopup-html-end */-->
 
 
-<!-- sticky-footer-html-end -->
+<!--/* sticky-footer-html-end */-->
