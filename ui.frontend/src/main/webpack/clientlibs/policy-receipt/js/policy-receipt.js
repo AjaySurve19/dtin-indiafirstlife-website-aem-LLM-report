@@ -1,11 +1,34 @@
 import { callTokenizationpolicyDetails } from "./api";
 
 document.addEventListener('DOMContentLoaded', function () {
-    callTokenizationpolicyDetails();
+
+    // Get the current URL of the page
+    const currentUrl = window.location.href;
+    const searchParams = new URLSearchParams(new URL(currentUrl).search.replace(/\+/g, '$' + "+".charCodeAt() + '$'));
+    let resultValue = searchParams.get('PolicyNo');
+
+    if (resultValue != "") {
+        callTokenizationpolicyDetails(resultValue);
+    }
+
 })
 
 
 export function renderReceipt(data) {
+
+    const payments = data?.getPolicyDetailsResponse?.payments;
+
+    // Step 1: Find the latest payment
+    const latestPayment = payments.reduce((latest, current) => {
+        const latestDate = new Date(latest.paymentDate);
+        const currentDate = new Date(current.paymentDate);
+        return currentDate > latestDate ? current : latest;
+    });
+
+    // Step 2: Extract required info
+    console.log("Latest Payment Date:", latestPayment.paymentDate);
+    console.log("Amount:", latestPayment.amount);
+
 
     if (data.hasOwnProperty('getPolicyDetailsResponse')) {
         if (data.getPolicyDetailsResponse.hasOwnProperty('policyDetails') && Array.isArray(data.getPolicyDetailsResponse.policyDetails)) {
@@ -18,7 +41,7 @@ export function renderReceipt(data) {
             $('#policyTerm').text(policyDetailsObj?.policyTerm + ' Years')
             $('#premiumAmount').text('₹ ' + policyDetailsObj?.installmentPremium)
             $('#paymentMode').text(policyDetailsObj?.paymentMethod)
-            $('#premiumReceived').text('₹ ' + policyDetailsObj?.totalPremiumPaid)
+            $('#premiumReceived').text('₹ ' + latestPayment?.amount)
             if (policyDetailsObj?.lastPremiumPaidDate == "" || policyDetailsObj?.lastPremiumPaidDate == null) {
                 $('#premiumDate').parent().addClass('dsp-none')
             }

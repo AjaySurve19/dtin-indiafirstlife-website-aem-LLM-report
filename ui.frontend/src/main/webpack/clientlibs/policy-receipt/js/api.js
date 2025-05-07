@@ -1,7 +1,7 @@
 import { renderReceipt } from "./policy-receipt";
 
 /**Get Policy Detail Token for User Screen */
-export function callTokenizationpolicyDetails() {
+export function callTokenizationpolicyDetails(resultValue) {
 
     let apiUrl = apiConfig.tokenbasedapi;
     // var data = "grant_type=client_credentials";
@@ -12,7 +12,7 @@ export function callTokenizationpolicyDetails() {
     xhr.addEventListener("readystatechange", function () {
         if (this.readyState === 4) {
             var token = JSON.parse(this.responseText).access_token;
-            callPolicyApi(token);
+            callPolicyApi(token, resultValue);
         }
     });
 
@@ -20,12 +20,12 @@ export function callTokenizationpolicyDetails() {
     xhr.send(data);
 }
 /**Get Policy Detail Fetch data for User Screen */
-function callPolicyApi(access_token) {
+function callPolicyApi(access_token, resultValue) {
 
     // Get the current URL of the page
-    const currentUrl = window.location.href;
-    const searchParams = new URLSearchParams(new URL(currentUrl).search.replace(/\+/g, '$' + "+".charCodeAt() + '$'));
-    let resultValue = searchParams.get('PolicyNo');
+    // const currentUrl = window.location.href;
+    // const searchParams = new URLSearchParams(new URL(currentUrl).search.replace(/\+/g, '$' + "+".charCodeAt() + '$'));
+    // let resultValue = searchParams.get('PolicyNo');
 
     var requestData = {
         "applicationNumber": "",
