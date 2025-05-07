@@ -1014,7 +1014,7 @@ function npsGraphQLCall() {
                             "type": "Polygon",
                             "id": "DL",
                             "properties": {
-                                "name": "NCT of Delhi",
+                                "name": "Delhi",
                                 "rating": "8.3"
                             },
                             "arcs": [
@@ -16791,13 +16791,26 @@ function npsGraphQLCall() {
                 onStateSelection(d.properties.name);
             });
         
-        // Add labels
+        /* Add labels */
+        var labelOffsets = {
+            "Dadara & Nagar Havelli": { dx: 0, dy: 3 },
+            "Chandigarh": { dx: 2, dy: 7 },
+            "punjab": { dx: -5, dy: -7 },
+            "West Bengal": { dx: 10, dy: 0 },
+            "Goa": { dx: -18, dy: 0 },
+            "Uttarakhand": { dx: 15, dy: 0 },
+            "Nagaland": { dx: 7, dy: 0 },
+            "Mizoram": { dx: 0, dy: 5 }
+        };
+
         svg.selectAll(".label")
             .data(states)   
             .enter().append("text")
             .attr("class", "label")
             .attr("transform", function (d) {
-                return "translate(" + path.centroid(d) + ")";
+                const [x, y] = path.centroid(d);
+                const offset = labelOffsets[d.properties.name] || { dx: 0, dy: 0 };
+                return "translate(" + (x + offset.dx) + "," + (y + offset.dy) + ")";
             })
             .text(function (d) {
                 return d.properties.name;
