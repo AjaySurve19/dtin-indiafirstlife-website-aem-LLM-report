@@ -6,7 +6,7 @@
             <img src="${properties.blogBannerLogo}" alt="${properties.blogBannerLogo}">
             <h4>${properties.blogBannerTitle}</h4>
             <p>${properties.blogBannerSubtitle}</p>
-            <div class="cta">
+            <div data-sly-test="${properties.blogBannerBtnLink || properties.blogBannerBtnText}" class="cta">
                 <img src="/content/dam/ifliwebsite/nominee-page/banner_cta.png">
                 <a href="${properties.blogBannerBtnLink}" target="${properties.blogBannerBtnTarget ? properties.blogBannerBtnTarget : ''}">
                     <div class="cta-text">
@@ -30,7 +30,7 @@
             <h4>${properties.blogBannerTitle}</h4>
             <p>${properties.blogBannerSubtitle}</p>
         </div>
-        <div class="cta">
+        <div data-sly-test="${properties.blogBannerBtnLink || properties.blogBannerBtnText}" class="cta">
             <img src="/content/dam/ifliwebsite/nominee-page/banner_cta.png">
             <a href="${properties.blogBannerBtnLink}" target="${properties.blogBannerBtnTarget ? properties.blogBannerBtnTarget : ''}">
                 <div class="cta-text">

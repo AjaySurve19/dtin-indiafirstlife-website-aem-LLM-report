@@ -5,162 +5,60 @@
                 <nav class="navbarslide">
 
                     <div class="vl"></div>
-                    <ul>
-                        <li>
-                            <a href="#section1" class="nav-link">
-                                <img src="/content/dam/ifliwebsite/nominee-page/location.png" alt="">
-                                Factors to Consider When<br> Choosing a Nominee</a>
-                            <ul style="padding-left: 15%;">
-                                <li><a href="#sub1" class="nav-link active">Financial Dependency</a></li>
-                                <li><a href="#sub2" class="nav-link active">Age of the Nominee</a></li>
-                                <li><a href="#sub3" class="nav-link active">Multiple Nominees & Percentage
-                                        Allocation</a></li>
-                                <li><a href="#sub4" class="nav-link active">Updating the Nominee at Various Life
-                                        Stages</a></li>
+                    <sly data-sly-list.allheading="${resource.children}">
+                        <sly data-sly-test="${allheading.name == 'headingMulti'}">
+                            <ul data-sly-list.heading="${allheading.children}">
+                                <sly data-sly-test.headingIdLeft="${'section{0}' @ format =[headingList.count]}">
+                                    <li>
+                                        <a href="#${headingIdLeft}" class="nav-link">
+                                            <img src="/content/dam/ifliwebsite/nominee-page/location.png" alt="nominee-location-pin">
+                                            ${heading.headingTitle}
+                                        </a>
+                                        <sly data-sly-list.allSubheading="${heading.children}">
+                                            <sly data-sly-test="${allSubheading.name == 'subheadingMulti'}">
+                                                <ul data-sly-list.subheading="${allSubheading.children}">
+                                                    <sly data-sly-test.subheadingIdLeft="${'section{0}_subsection{1}' @ format =[headingList.count,subheadingList.count]}">
+                                                        <ul style="padding-left: 15%;">
+                                                            <li><a href="#${subheadingIdLeft}" class="nav-link active">${subheading.subheadingTitle}</a></li>
+                                                        </ul>
+                                                    </sly>
+                                                </ul>
+                                            </sly>
+                                        </sly>
+                                    </li>
+                                </sly>
                             </ul>
-                        </li>
-                        <li>
-                            <a href="#section2" class="nav-link active">
-                                <img src="/content/dam/ifliwebsite/nominee-page/location.png" alt="">
-                                Who Can Be Your<br> Nominee?</a>
-                            <ul style="padding-left: 15%;">
-                                <li><a href="#sub5" class="nav-link active">Parents</a></li>
-                                <li><a href="#sub6" class="nav-link active">Spouse</a></li>
-                                <li><a href="#sub7" class="nav-link active">Children</a></li>
-                                <li><a href="#sub8" class="nav-link active">Siblings or Other Dependents</a></li>
-                                <li><a href="#sub9" class="nav-link active">Trust</a></li>
-                                <li><a href="#sub10" class="nav-link active">Friends or Unrelated Individuals (Live-in
-                                        Partners)</a></li>
-                            </ul>
-                        </li>
-                        <li>
-                            <a href="#section3" class="nav-link">
-                                <img src="/content/dam/ifliwebsite/nominee-page/location.png" alt="">
-                                The Legacy of Love</a>
-                        </li>
-                    </ul>
+                        </sly>
+                    </sly>
                 </nav>
             </div>
             <div class="item2">
-                <div class="content">
-                    <section id="section1" class="section">
-                        <p>To prepare for a better future in the face of uncertainties, many people opt for life
-                            insurance. But what happens when the time comes for them to receive what was meant for them?
-                            Choosing the right nominee ensures that the financial security you intended for your family
-                            reaches them seamlessly. This decision is not just about paperwork; it’s about love,
-                            foresight, and responsibility
-                        </p>
-                        <h1>Factors to Consider When Choosing a Nominee </h1>
-                        <ul>
-                            <section id="sub1" class="section">
-                                <li>
-                                    <strong>Financial Dependency </strong><br>
-                                    Who depends on you the most? Your nominee should be someone who will face financial
-                                    hardship without your support. Consider their future needs and how the insurance
-                                    payout can help them sustain their life goals.
-                                </li>
-                            </section>
-                            <section id="sub2" class="section">
-                                <li>
-                                    <strong>Age of the Nominee </strong><br>
-                                    If you are nominating children, remember that a minor i.e. below 18 years cannot
-                                    directly claim the benefit. In such cases, appointing a trustworthy guardian is
-                                    crucial to ensure smooth fund management.
-                                </li>
-                            </section>
-                            <section id="sub3" class="section">
-                                <li>
-                                    <strong>Multiple Nominees & Percentage Allocation</strong><br>
-                                    If you have multiple dependents, you can nominate more than one person and allocate
-                                    specific percentages to each. This ensures a fair distribution of the benefits as
-                                    per your priorities.
-                                </li>
-                            </section>
-                            <section id="sub4" class="section">
-                                <li>
-                                    <strong>Updating the Nominee at Various Life Stages
-                                    </strong><br>
-                                    Life evolves—marriages happen, children are born, responsibilities shift. Regularly
-                                    reviewing and updating your nominee details ensures that your policy reflects your
-                                    current priorities.
-                                </li>
-                            </section>
-                        </ul>
-                    </section>
-                    <section id="section2" class="section">
-                        <h1>Who Can Be Your Nominee? </h1>
-                        <ul>
-                            <section id="sub5">
-                                <li>
-                                    <strong>Parents</strong><br>
-                                    For many, parents are the first pillars of strength. If they are financially
-                                    dependent on you, nominating them can ensure they live comfortably, even in your
-                                    absence. It is a way of repaying their years of sacrifice and unconditional love.
-                                </li>
-                            </section>
-                            <section id="sub6">
-                                <li>
-                                    <strong>Spouse </strong><br>
-                                    A spouse is often the one who stands by you through life’s ups and downs. If your
-                                    partner is financially dependent or is responsible for managing the household,
-                                    choosing them as your nominee ensures they have the means to sustain themselves and
-                                    the family.
-                                </li>
-                            </section>
-                            <section id="sub7">
-                                <li>
-                                    <strong>Children</strong><br>
-                                    Our children carry our dreams forward. Whether they are young or pursuing higher
-                                    education, ensuring their financial security through nomination gives them the
-                                    foundation to chase their aspirations without worry.
-                                </li>
-                            </section>
-                            <section id="sub8">
-                                <li>
-                                    <strong>Siblings or Other Dependents
-                                    </strong><br>
-                                    In many Indian households, responsibilities extend beyond immediate family. A
-                                    younger sibling’s education or a dependent relative’s healthcare could be in your
-                                    hands. If they rely on you, nominating them ensures their well-being remains
-                                    safeguarded.
-                                </li>
-                            </section>
-                            <section id="sub9">
-                                <li>
-                                    <strong>Trust
-                                    </strong><br>
-                                    For those with substantial assets or specific plans for wealth distribution, setting
-                                    up a trust as a nominee can help secure your family’s financial future in a
-                                    structured manner, minimising complications.
-                                </li>
-                            </section>
-                            <section id="sub10">
-                                <li>
-                                    <strong>Friends or Unrelated Individuals (Live-in Partners)
-                                    </strong><br>
-                                    While life insurance traditionally prioritizes family, some modern relationships
-                                    sometimes don’t fit conventional norms. If you share your life with a close
-                                    friend or a live-in partner, ensuring their financial well-being through
-                                    nomination can be a deeply thoughtful decision. To have better chances of your
-                                    wishes being honored, also consider creating a legal Will stating the same
-                                    intentions as your life insurance nomination.
-                                </li>
-                            </section>
-                        </ul>
-                    </section>
-                    <section id="section3" class="section">
-                        <h1>The Legacy of Love </h1>
-                        <p>Choosing the right nominee is more than a financial decision – it is an emotional commitment.
-                            It is about ensuring that your parents live with dignity, your spouse finds strength in
-                            security, your children pursue their dreams without hesitation, and your loved ones never
-                            feel abandoned.
-                        </p>
-                        <p>Take a moment today to make the right choice, so that when the time comes, your family
-                            receives not just financial aid but the reassurance that you always had their best interests
-                            at heart.
-                        </p>
-                    </section>
-                </div>
+                <sly data-sly-list.allheading="${resource.children}">
+                    <sly data-sly-test="${allheading.name == 'headingMulti'}">
+                        <div data-sly-list.heading="${allheading.children}" class="content">
+                            <sly data-sly-test.headingIdRight="${'section{0}' @ format =[headingList.count]}">
+                                <section id="${headingIdRight}" class="section">
+                                    ${properties.mainDesc @ context='html'}
+                                    <h1>${heading.headingTitle}</h1>
+                                    <sly data-sly-list.allSubheading="${heading.children}">
+                                        <sly data-sly-test="${allSubheading.name == 'subheadingMulti'}">
+                                            <ul data-sly-list.subheading="${allSubheading.children}">
+                                                <sly data-sly-test.subheadingIdRight="${'section{0}_subsection{1}' @ format =[headingList.count,subheadingList.count]}">
+                                                    <section id="subheadingIdRight" class="section">
+                                                        <li>
+                                                            <strong>${subheading.subheadingTitle}</strong><br>
+                                                            ${subheading.subheadingDesc @ context='html'}
+                                                        </li>
+                                                    </section>
+                                                </sly>
+                                            </ul>
+                                        </sly>
+                                    </sly>
+                                </section>
+                            </sly>
+                        </div>
+                    </sly>
+                </sly>
             </div>
         </div>
     </div>
