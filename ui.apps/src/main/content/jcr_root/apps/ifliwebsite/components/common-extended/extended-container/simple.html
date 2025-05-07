@@ -21,7 +21,7 @@
          aria-label="${container.accessibilityLabel}"
          role="${container.roleAttribute}"
          style="${container.backgroundStyle @ context='styleString'}"
-         itemscope="" itemtype="https://schema.org/FAQPage">
+         itemscope="">
         <sly data-sly-test.isAllowedApplicable="${allowed.isApplicable}"
              data-sly-use.allowedTemplate="allowedcomponents.html"
              data-sly-call="${allowedTemplate.allowedcomponents @ title=allowed.title, components=allowed.components}"></sly>
