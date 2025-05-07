@@ -1510,3 +1510,29 @@ sub {
         flex-direction: column;
     }
 }
+
+
+// PRODUCT DISCONTINUED
+.product-discontinued-tesear {
+    &.teaser {
+        &::before {
+            content: var(--tag-content, "Product is Discontinued");
+            display: inline-block;
+            background-color: #ED1C241A;
+            padding: 5px 10px;
+            color: #ED1C24;
+            border-radius: 3px;
+            font-weight: bold;
+            border-radius: 15px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            font-family: $gotham-pro;
+            font-weight: map-get($font-weights, regular);
+            font-size: 14px;
+            line-height: 115.99999999999999%;
+            letter-spacing: -0.2px;
+        }
+    }
+}
+
+// PRODUCT DISCONTINUED
