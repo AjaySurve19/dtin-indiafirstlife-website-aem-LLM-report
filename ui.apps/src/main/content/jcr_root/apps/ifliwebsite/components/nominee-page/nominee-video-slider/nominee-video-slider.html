@@ -1,47 +1,56 @@
 <section class="Empower">
-    <div class="Empower-row">
-        <div class="Empower-content">
-            <div class="flex-container">
-                <div class="item1">
-                    <div class="main">
-                        <img src="/content/dam/ifliwebsite/nominee-page/top_border.png">
-                        <h2>${properties.titleText}</h2>
-                        ${properties.mainDesc @ context='html'}
-                    </div>
-                </div>
-                <div class="item2">
-                    <div class="arrow-container">
-                        <button class="${properties.slickBtnColor? 'prev3' : 'prev2'} "><i class="fas fa-chevron-left"></i></button>
-                        <button class="${properties.slickBtnColor? 'prev3' : 'next2'}"><i class="fas fa-chevron-right"></i></button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <sly data-sly-list.videoSlider="${resource.children}">
-            <sly data-sly-test="${videoSlider.name == 'videoCards'}">
-                <div data-sly-list.videoCard="${videoSlider.children}" class="slide1">
-                    <div class="content1">
-                        <button class="myBtn_multi" style="background-color: transparent!important;border:0!important;">
-                            <img src="${videoCard.cardImg}" alt="${videoCard.cardImgAlt}">
-                        </button>
-                        <div class="box-content">
-                            <h4>${videoCard.cardTitle}</h4>
+    <sly data-sly-list.compMain="${resource.children}">
+        <sly data-sly-test="${compMain.name == 'compMulti'}">
+            <div class="Empower-row" data-sly-list.comp="${compMain.children}">
+                <div class="Empower-content">
+                    <div class="flex-container">
+                        <div class="item1">
+                            <div class="main">
+                                <img src="/content/dam/ifliwebsite/nominee-page/top_border.png">
+                                <h2>${properties.titleText}</h2>
+                                ${properties.mainDesc @ context='html'}
+                            </div>
+                        </div>
+                        <div class="item2">
+                            <div class="arrow-container">
+                                <button class="${properties.slickBtnColor? 'prev3' : 'prev2'} "><i class="fas fa-chevron-left"></i></button>
+                                <button class="${properties.slickBtnColor? 'prev3' : 'next2'}"><i class="fas fa-chevron-right"></i></button>
+                            </div>
                         </div>
                     </div>
                 </div>
+
+                <sly data-sly-list.videoSlider="${comp.children}">
+                    <sly data-sly-test="${videoSlider.name == 'videoCards'}">
+                        <div data-sly-list.videoCard="${videoSlider.children}" class="slide1">
+                            <div class="content1">
+                                <button class="myBtn_multi" style="background-color: transparent!important;border:0!important;">
+                                    <img src="${videoCard.cardImg}" alt="${videoCard.cardImgAlt}">
+                                </button>
+                                <div class="box-content">
+                                    <h4>${videoCard.cardTitle}</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </sly>
+                </sly>
+            </div>
+        </sly>
+    </sly>
+    <sly data-sly-list.compMainVid="${resource.children}">
+        <sly data-sly-test="${compMainVid.name == 'compMulti'}">
+            <sly data-sly-list.compVid="${compMainVid.children}">
+                <sly data-sly-list.videoPopup="${compVid.children}">
+                    <sly data-sly-test="${videoPopup.name == 'videoCards'}">
+                        <div data-sly-repeat.popup="${videoPopup.children}" class="modal modal_multi">
+                            <div class="modal-content">
+                                <span class="close close_multi">×</span>
+                                <iframe src="${popup.videoLink}" title="Iframe Example" style="border: 0;"></iframe>
+                            </div>
+                        </div>
+                    </sly>
+                </sly>
             </sly>
         </sly>
-    </div>
-</section>
-
-<sly data-sly-list.videoPopup="${resource.children}">
-    <sly data-sly-test="${videoPopup.name == 'videoCards'}">
-        <div data-sly-repeat.popup="${videoPopup.children}" class="modal modal_multi">
-            <div class="modal-content">
-                <span class="close close_multi">×</span>
-                <iframe src="${popup.videoLink}" title="Iframe Example" style="border: 0;"></iframe>
-            </div>
-        </div>
     </sly>
-</sly>
+</section>

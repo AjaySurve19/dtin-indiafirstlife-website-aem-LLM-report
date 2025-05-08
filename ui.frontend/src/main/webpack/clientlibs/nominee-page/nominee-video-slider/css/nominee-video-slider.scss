@@ -17,6 +17,9 @@
 
 		& .Empower-content {
 			margin-bottom: 30px;
+			&:nth-child(3) {
+				margin-top: 5%;
+			}
 		}
 
 		& .flex-container {
