@@ -372,12 +372,12 @@
                                                                         </inline>
                                                                     </cui>
                                                                 </uiSettings>
-                                                            </heading-desc>
+                                                            </subheading-desc>
                                                         </items>
                                                     </column>
                                                 </items>
                                             </field>
-                                        </heading-multifield>
+                                        </sub-heading-multifield>
                                     </items>
                                 </column>
                             </items>
