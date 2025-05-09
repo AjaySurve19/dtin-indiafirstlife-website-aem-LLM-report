@@ -44,7 +44,7 @@
                                         <sly data-sly-test="${allSubheading.name == 'subheadingMulti'}">
                                             <ul data-sly-list.subheading="${allSubheading.children}">
                                                 <sly data-sly-test.subheadingIdRight="${'section{0}_subsection{1}' @ format =[headingList.count,subheadingList.count]}">
-                                                    <section id="subheadingIdRight" class="section">
+                                                    <section id="${subheadingIdRight}" class="section">
                                                         <li>
                                                             <strong>${subheading.subheadingTitle}</strong><br>
                                                             ${subheading.subheadingDesc @ context='html'}
