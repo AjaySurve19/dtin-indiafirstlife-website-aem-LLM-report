@@ -69,6 +69,10 @@ function npsGraphQLCall() {
             // Create the paragraph element with comment
             const p = document.createElement('p');
             p.innerText = data.npsComment.plaintext || 'No comments available';
+            const imgInside = document.createElement('img');
+            imgInside.setAttribute('src', '/content/dam/ifliwebsite/in/en/nps/colan.svg');
+            imgInside.setAttribute('alt', 'close');
+            imgInside.classList.add('invert-close');
             
             // Create the span element with full name
             const span = document.createElement('span');
@@ -77,6 +81,7 @@ function npsGraphQLCall() {
             // Append the elements to the slide
             slide.appendChild(img);
             slide.appendChild(p);
+            slide.appendChild(imgInside);
             slide.appendChild(span);
             
             // Append the slide to the nps-slide container
