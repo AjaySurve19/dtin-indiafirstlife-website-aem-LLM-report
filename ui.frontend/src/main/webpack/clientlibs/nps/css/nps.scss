@@ -536,6 +536,7 @@
                     padding: 16px 32px;
                     color: #19417A;
                     font-size: rem(14px);
+                    position: relative;
                     // max-width: 260px;
 
                     @include mobile {
@@ -544,17 +545,24 @@
 
                     img {
                         padding-bottom: 4px;
+                        &.invert-close{
+                            transform: rotate(180deg);
+                            position: absolute;
+                            bottom: 28%;
+                            right: 38px;
+                        }
                     }
 
                     p {
                         font-weight: map-get($font-weights, regular);
                         line-height: 19.6px;
                         letter-spacing: -0.2px;
-                        padding-bottom: 17px;
+                        /* padding-bottom: 17px; */
                         padding-right: 4px;
                         overflow-y: auto;
                         height: 100px;
                         max-height: 200px;
+                        margin-bottom: 16px;
                         &::-webkit-scrollbar
                         {
                             width: 4px;

@@ -69,6 +69,10 @@ function npsGraphQLCall() {
             // Create the paragraph element with comment
             const p = document.createElement('p');
             p.innerText = data.npsComment.plaintext || 'No comments available';
+            const imgInside = document.createElement('img');
+            imgInside.setAttribute('src', '/content/dam/ifliwebsite/in/en/nps/colan.svg');
+            imgInside.setAttribute('alt', 'close');
+            imgInside.classList.add('invert-close');
             
             // Create the span element with full name
             const span = document.createElement('span');
@@ -77,6 +81,7 @@ function npsGraphQLCall() {
             // Append the elements to the slide
             slide.appendChild(img);
             slide.appendChild(p);
+            slide.appendChild(imgInside);
             slide.appendChild(span);
             
             // Append the slide to the nps-slide container
@@ -1014,7 +1019,7 @@ function npsGraphQLCall() {
                             "type": "Polygon",
                             "id": "DL",
                             "properties": {
-                                "name": "NCT of Delhi",
+                                "name": "Delhi",
                                 "rating": "8.3"
                             },
                             "arcs": [
@@ -16791,13 +16796,26 @@ function npsGraphQLCall() {
                 onStateSelection(d.properties.name);
             });
         
-        // Add labels
+        /* Add labels */
+        var labelOffsets = {
+            "Dadara & Nagar Havelli": { dx: 0, dy: 3 },
+            "Chandigarh": { dx: 2, dy: 7 },
+            "punjab": { dx: -5, dy: -7 },
+            "West Bengal": { dx: 10, dy: 0 },
+            "Goa": { dx: -18, dy: 0 },
+            "Uttarakhand": { dx: 15, dy: 0 },
+            "Nagaland": { dx: 7, dy: 0 },
+            "Mizoram": { dx: 0, dy: 5 }
+        };
+
         svg.selectAll(".label")
             .data(states)   
             .enter().append("text")
             .attr("class", "label")
             .attr("transform", function (d) {
-                return "translate(" + path.centroid(d) + ")";
+                const [x, y] = path.centroid(d);
+                const offset = labelOffsets[d.properties.name] || { dx: 0, dy: 0 };
+                return "translate(" + (x + offset.dx) + "," + (y + offset.dy) + ")";
             })
             .text(function (d) {
                 return d.properties.name;
