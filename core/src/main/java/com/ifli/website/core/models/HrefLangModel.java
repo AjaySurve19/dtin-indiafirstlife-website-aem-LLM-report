@@ -184,11 +184,13 @@ public class HrefLangModel{
 			langCode="te-in";
 		}else if(pagePath.startsWith("/content/ifliwebsite/in/mr")){
 			langCode="mr-in";
-		}else if(pagePath.startsWith("/content/ifliwebsite/in/ta")){
-			langCode="ta-in";
-		}else if(pagePath.startsWith("/content/ifliwebsite/in/bn")){
-			langCode="bn-in";
-		}else {
+		}
+		// else if(pagePath.startsWith("/content/ifliwebsite/in/ta")){
+		// 	langCode="ta-in";
+		// }else if(pagePath.startsWith("/content/ifliwebsite/in/bn")){
+		// 	langCode="bn-in";
+		// }
+		else {
 			langCode="unknown";
 		}
 		return langCode;
