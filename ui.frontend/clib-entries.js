@@ -214,6 +214,8 @@ const nomineeComponents = {
   nomineeconversation: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-conversation/main.ts',
   nomineeinfo: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-info/main.ts',
   nomineeinfoslider: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-info-slider/main.ts',
+  nomineebanner: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-banner/main.ts',
+  nomineewealth: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-wealth/main.ts',
 }
 
 const templateEntries = {

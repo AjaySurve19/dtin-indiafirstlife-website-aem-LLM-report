@@ -151,7 +151,7 @@
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                             name="./cardImgPosition"
-                                            text="Check to show image below content"
+                                            text="Check to show image above content"
                                             value="{Boolean}true"/>
                                         <title
                                             jcr:primaryType="nt:unstructured"

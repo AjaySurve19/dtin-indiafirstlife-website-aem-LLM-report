@@ -1,0 +1,144 @@
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/responsive';
+@import "./../../nominee-common/css/nominee-common";
+
+.wealth {
+	background-image: url("/content/dam/ifliwebsite/nominee-page/videobox_background.png");
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-repeat: no-repeat;
+
+	.wealth-main {
+		width: 80pc;
+		margin: 0 auto;
+
+		& img {
+			width: 100%;
+			background-size: cover;
+		}
+	}
+
+	.flex-container {
+		display: flex;
+		justify-content: space-evenly;
+		align-items: center;
+		/* flex-flow: row wrap; */
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-content: stretch;
+		height: 100%;
+		padding: 5% 0;
+		gap: 5px;
+	}
+
+	.flex-container>div {
+		border-radius: 5px;
+		padding: 8px;
+	}
+
+	.item1 {
+		/* flex:0 1 auto; */
+		align-self: center;
+		width: 42%;
+	}
+
+	.item2 {
+		/* flex:0 1 auto; */
+		align-self: center;
+		width: 42%;
+
+		& img {
+			width: 15%;
+			height: auto;
+			padding: 0px 0px 10px 0px;
+		}
+
+		& h2 {
+			font-size: 29px;
+            line-height: 36px;
+			color: $Primary-color;
+		}
+
+		& p {
+			font-size: 18px;
+			line-height: 21px;
+			color: $gray-color;
+			padding: 15px 0 15px 0;
+		}
+		& hr{
+			color: #a3d8e5;
+		}
+	}
+}
+
+@media screen and (max-width: $breakpoint1280) {
+	.wealth {
+		& .wealth-main {
+			width: 85%;
+		}
+	}
+}
+
+@media screen and (max-width: $breakpoint992) {
+	.wealth {
+		.item2 {
+			& h2 {
+				font-size: 32px;
+				line-height: 37px;
+				color: $Primary-color;
+			}
+
+			& p {
+				font-size: 18px;
+				line-height: 27px;
+				color: $gray-color;
+			}
+		}
+	}
+}
+
+@media screen and (max-width: $breakpoint799) {
+	.wealth {
+		.item2 {
+			& h2 {
+				font-size: 22px;
+				line-height: 28px;
+			}
+
+			& p {
+				font-size: 16px;
+				line-height: 24px;
+			}
+		}
+	}
+}
+
+@media screen and (max-width: $breakpoint499) {
+	.flex-container>div {
+		border-radius: 5px;
+		padding: 0px;
+		width: 100%;
+	}
+
+	.flex-container {
+		display: block;
+	}
+
+	.wealth-main {
+		width: 100%;
+		margin: 0 auto;
+	}
+
+	.item1 {
+		/* flex:0 1 auto; */
+		align-self: center;
+		width: 100% !important;
+	}
+
+	.item2 {
+		/* flex:0 1 auto; */
+		align-self: center;
+		width: 100% !important;
+	}
+}

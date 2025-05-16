@@ -2,7 +2,6 @@
 @import './../../../common/common-style/css/responsive';
 @import "./../../nominee-common/css/nominee-common";
 
-/*video slider Start*/
 .Empower {
 	background-image: url("/content/dam/ifliwebsite/nominee-page/videobox_background.png");
 	background-position: center;
@@ -17,9 +16,7 @@
 
 		& .Empower-content {
 			margin-bottom: 30px;
-			&:nth-child(3) {
-				margin-top: 5%;
-			}
+			margin-top: 5%;
 		}
 
 		& .flex-container {
@@ -123,6 +120,11 @@
 					height: auto;
 				}
 
+				& button {
+					background-color: transparent !important;
+					border: 0 !important;
+				}
+
 				& img {
 					width: 100%;
 					height: auto;
@@ -209,80 +211,18 @@
 			width: 100% !important;
 			& .main {
 				& h2 {
-					font-size: 30px!important;
-					line-height: 36px!important;
+					font-size: 30px !important;
+					line-height: 36px !important;
 				}
 				& p {
-					font-size: 14px!important;
-					line-height: 21px!important;
+					font-size: 14px !important;
+					line-height: 21px !important;
 				}
 			}
 		}
 		& .item2 {
 			width: 100% !important;
 			padding-top: 20px !important;
-		}
-	}
-}
-/*video slider Start*/
-
-
-//modal Css//
-.modal {
-	display: none;
-	/* Hidden by default */
-	position: fixed;
-	/* Stay in place */
-	z-index: 1;
-	/* Sit on top */
-	padding-top: 100px;
-	/* Location of the box */
-	left: 0;
-	top: 0;
-	width: 100%;
-	/* Full width */
-	height: 100%;
-	/* Full height */
-	overflow: auto;
-	/* Enable scroll if needed */
-	background-color: rgb(0, 0, 0);
-	/* Fallback color */
-	background-color: rgba(0, 0, 0, 0.49);
-	/* Black w/ opacity */
-
-	& .modal-content {
-		background-color: #000000;
-		margin: auto;
-		padding: 20px;
-		width: 60%;
-		border-radius: 10px;
-		height: 60%;
-
-		& iframe {
-			width: 100%;
-			height: 90%;
-		}
-
-		& .close {
-			color: $lightblue-color;
-			float: right;
-			font-size: 28px;
-			font-weight: bold;
-		}
-
-		& .close:hover,
-		.close:focus {
-			color: #fff;
-			text-decoration: none;
-			cursor: pointer;
-		}
-	}
-}
-@media only screen and (max-width: $breakpoint799) {
-	.modal {
-		& .modal-content {
-			width: 80%;
-			height: auto;
 		}
 	}
 }

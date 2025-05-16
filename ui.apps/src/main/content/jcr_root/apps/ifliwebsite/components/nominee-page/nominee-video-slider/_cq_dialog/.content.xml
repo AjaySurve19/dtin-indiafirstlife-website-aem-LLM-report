@@ -141,7 +141,7 @@
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                             name="./slickBtnColor"
-                                            text="Check to change next/prev button"
+                                            text="Check for blue next/prev buttons"
                                             value="{Boolean}true"/>
                                         <card-multifield
                                             jcr:primaryType="nt:unstructured"

@@ -12,9 +12,21 @@
                             </div>
                         </div>
                         <div class="item2">
-                            <div class="arrow-container">
-                                <button class="${comp.slickBtnColor? 'prev3' : 'prev2'} "><i class="fas fa-chevron-left"></i></button>
-                                <button class="${comp.slickBtnColor? 'prev3' : 'next2'}"><i class="fas fa-chevron-right"></i></button>
+                            <div data-sly-test="${comp.slickBtnColor}" class="arrow-container">
+                                <button class="prev2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="14" width="8.75" viewBox="0 0 320 512"><path fill="#00afef" d="M34.5 239L228.9 44.7c9.4-9.4 24.6-9.4 33.9 0l22.7 22.7c9.4 9.4 9.4 24.5 0 33.9L131.5 256l154 154.8c9.3 9.4 9.3 24.5 0 33.9l-22.7 22.7c-9.4 9.4-24.6 9.4-33.9 0L34.5 273c-9.4-9.4-9.4-24.6 0-33.9z"/></svg>
+                                </button>
+                                <button class="next2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="14" width="8.75" viewBox="0 0 320 512"><path fill="#00afef" d="M285.5 273L91.1 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.7-22.7c-9.4-9.4-9.4-24.5 0-33.9L188.5 256 34.5 101.3c-9.3-9.4-9.3-24.5 0-33.9l22.7-22.7c9.4-9.4 24.6-9.4 33.9 0L285.5 239c9.4 9.4 9.4 24.6 0 33.9z"/></svg>
+                                </button>
+                            </div>
+                            <div data-sly-test="${!comp.slickBtnColor}" class="arrow-container">
+                                <button class="prev3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="14" width="8.75" viewBox="0 0 320 512"><path fill="#ed6625" d="M34.5 239L228.9 44.7c9.4-9.4 24.6-9.4 33.9 0l22.7 22.7c9.4 9.4 9.4 24.5 0 33.9L131.5 256l154 154.8c9.3 9.4 9.3 24.5 0 33.9l-22.7 22.7c-9.4 9.4-24.6 9.4-33.9 0L34.5 273c-9.4-9.4-9.4-24.6 0-33.9z"/></svg>
+                                </button>
+                                <button class="next3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="14" width="8.75" viewBox="0 0 320 512"><path fill="#ed6625" d="M285.5 273L91.1 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.7-22.7c-9.4-9.4-9.4-24.5 0-33.9L188.5 256 34.5 101.3c-9.3-9.4-9.3-24.5 0-33.9l22.7-22.7c9.4-9.4 24.6-9.4 33.9 0L285.5 239c9.4 9.4 9.4 24.6 0 33.9z"/></svg>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -24,7 +36,7 @@
                     <sly data-sly-test="${videoSlider.name == 'videoCards'}">
                         <div data-sly-list.videoCard="${videoSlider.children}" class="slide1">
                             <div class="content1">
-                                <button class="myBtn_multi" style="background-color: transparent!important;border:0!important;">
+                                <button class="myBtn_multi">
                                     <img src="${videoCard.cardImg}" alt="${videoCard.cardImgAlt}">
                                 </button>
                                 <div class="box-content">
@@ -45,7 +57,7 @@
                         <div data-sly-repeat.popup="${videoPopup.children}" class="modal modal_multi">
                             <div class="modal-content">
                                 <span class="close close_multi">×</span>
-                                <iframe src="${popup.videoLink}" title="Iframe Example" style="border: 0;"></iframe>
+                                <iframe src="${popup.videoLink}" title="Iframe Example"></iframe>
                             </div>
                         </div>
                     </sly>

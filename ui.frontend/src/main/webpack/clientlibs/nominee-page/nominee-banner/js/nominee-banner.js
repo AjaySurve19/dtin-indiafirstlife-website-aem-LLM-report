@@ -42,11 +42,11 @@ if(deviceType == "Desktop"){
 //ShowDesktopComponents();
  
 canvas.width = 1920;//960;
-canvas.height = 1080;//540;
+canvas.height = 900;//540;
  
-const frameCount = 144;
+const frameCount = 156;
 const currentFrame = (index) =>
-  `/content/dam/ifliwebsite/in/en/nominee-page/seq_deskstop/${(
+  `${canvas.dataset.folderLink}/${(
     index + 1
   )
     .toString()
@@ -95,9 +95,9 @@ images[0].onload = render;
 canvas.width = 1080;
 canvas.height = 1920;
  
-const frameCount = 192;
+const frameCount = 200;
 const currentFrame = (index) =>
-  `/content/dam/ifliwebsite/in/en/nominee-page/seq_mob/${(
+  `${canvas.dataset.folderLinkMob}/${(
     index + 1
   )
     .toString()

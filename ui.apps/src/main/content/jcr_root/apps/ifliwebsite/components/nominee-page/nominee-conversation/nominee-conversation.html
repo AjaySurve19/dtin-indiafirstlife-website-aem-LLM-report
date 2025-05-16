@@ -16,11 +16,9 @@
                                         </a>
                                         <sly data-sly-list.allSubheading="${heading.children}">
                                             <sly data-sly-test="${allSubheading.name == 'subheadingMulti'}">
-                                                <ul data-sly-list.subheading="${allSubheading.children}">
+                                                <ul class="ul1" data-sly-list.subheading="${allSubheading.children}">
                                                     <sly data-sly-test.subheadingIdLeft="${'section{0}_subsection{1}' @ format =[headingList.count,subheadingList.count]}">
-                                                        <ul style="padding-left: 15%;">
-                                                            <li><a href="#${subheadingIdLeft}" class="nav-link active">${subheading.subheadingTitle}</a></li>
-                                                        </ul>
+                                                        <li><a href="#${subheadingIdLeft}" class="nav-link active">${subheading.subheadingTitle}</a></li>
                                                     </sly>
                                                 </ul>
                                             </sly>
@@ -38,7 +36,9 @@
                         <div data-sly-list.heading="${allheading.children}" class="content">
                             <sly data-sly-test.headingIdRight="${'section{0}' @ format =[headingList.count]}">
                                 <section id="${headingIdRight}" class="section">
-                                    ${properties.mainDesc @ context='html'}
+                                    <sly data-sly-test="${headingList.count == 1}">
+                                        ${properties.mainDesc @ context='html'}
+                                    </sly>
                                     <h1>${heading.headingTitle}</h1>
                                     <sly data-sly-list.allSubheading="${heading.children}">
                                         <sly data-sly-test="${allSubheading.name == 'subheadingMulti'}">
@@ -54,6 +54,7 @@
                                             </ul>
                                         </sly>
                                     </sly>
+                                    ${heading.headingDesc @ context='html'}
                                 </section>
                             </sly>
                         </div>

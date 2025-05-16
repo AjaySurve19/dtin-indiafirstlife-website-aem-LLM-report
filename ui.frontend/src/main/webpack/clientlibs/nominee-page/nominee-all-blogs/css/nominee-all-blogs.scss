@@ -2,7 +2,6 @@
 @import './../../../common/common-style/css/responsive';
 @import "./../../nominee-common/css/nominee-common";
 
-/* All Blogs Section css Start */
 .slider1 {
 	background-image: url("/content/dam/ifliwebsite/nominee-page/blog_background.png");
 	background-position: center;
@@ -80,6 +79,15 @@
 						cursor: pointer;
 					}
 
+					& .fas {
+						font-weight: 900;
+
+						& .fa-chevron-right::before {
+							content: "\f054";
+						}
+					}
+
+
 					& [aria-disabled="true"] {
 						opacity: 0.5;
 						cursor: initial;
@@ -110,6 +118,7 @@
 
 
 				& .mask {
+					mask-image: url(/content/dam/ifliwebsite/nominee-page/mask1.png);
 					padding-bottom: 0px;
 					background-position: center;
 					mask-size: contain;
@@ -158,6 +167,10 @@
 							line-height: 21px;
 							cursor: pointer;
 							text-align: left;
+
+							& svg {
+								vertical-align: middle;
+							}
 						}
 					}
 				}
@@ -174,6 +187,7 @@
 
 
 				& .mask {
+					mask-image: url(/content/dam/ifliwebsite/nominee-page/mask1.png);
 					padding-bottom: 0px;
 					background-position: center;
 					mask-size: contain;
@@ -222,6 +236,10 @@
 							line-height: 21px;
 							cursor: pointer;
 							text-align: left;
+
+							& svg {
+								vertical-align: middle;
+							}
 						}
 					}
 				}
@@ -280,5 +298,3 @@
 		}
 	}
 }
-
-/* All Blogs Section css End */

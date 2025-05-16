@@ -31,6 +31,10 @@
 					width: 100%;
 					padding-top: 0px;
 
+					& .ul1 {
+						padding-left: 15%;
+					}
+
 					& .img1 {
 						position: absolute;
 						top: 14%;
@@ -147,11 +151,21 @@
 							}
 						}
 
+						& .disclosure {
+							list-style: disclosure-closed;
+						}
+
 						& p {
 							font-size: 16px;
 							line-height: 21px;
 							margin-bottom: 10px;
 							color: $gray-color;
+						}
+
+						& .font12 {
+							padding-top: 5%;
+							font-size: 10px;
+							line-height: 14px;
 						}
 
 						& h1 {
