@@ -40,6 +40,7 @@
                                         ${properties.mainDesc @ context='html'}
                                     </sly>
                                     <h1>${heading.headingTitle}</h1>
+                                    ${heading.headingDescBeforeSub @ context='html'}
                                     <sly data-sly-list.allSubheading="${heading.children}">
                                         <sly data-sly-test="${allSubheading.name == 'subheadingMulti'}">
                                             <ul data-sly-list.subheading="${allSubheading.children}">
