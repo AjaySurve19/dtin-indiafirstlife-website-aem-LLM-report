@@ -67,6 +67,78 @@
                         name="./blogBannerBtnTarget"
                         text="Check if the link should open in a new tab"
                         value="{Boolean}true"/>
+                    <share-btn-whatsapp
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Leave empty for default text"
+                        fieldLabel="Enter Text for whatsapp in share menu"
+                        name="./whatsapptext"/>
+                    <share-btn-whatsapp-hide
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        name="./whatsAppHide"
+                        text="Check to hide whatsapp from share menu"
+                        value="{Boolean}true"/>
+                    <share-btn-instagram
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Leave empty for default text"
+                        fieldLabel="Enter Text for instagram in share menu"
+                        name="./instagramtext"/>
+                    <share-btn-instagram-hide
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        name="./instagramHide"
+                        text="Check to hide instagram from share menu"
+                        value="{Boolean}true"/>
+                    <share-btn-copylink
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Leave empty for default text"
+                        fieldLabel="Enter Text for copylink in share menu"
+                        name="./copylinktext"/>
+                    <share-btn-copylink-hide
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        name="./copyLinkHide"
+                        text="Check to hide copylink from share menu"
+                        value="{Boolean}true"/>
+                    <share-btn-linkedin
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Leave empty for default text"
+                        fieldLabel="Enter Text for linkedin in share menu"
+                        name="./linkedintext"/>
+                    <share-btn-linkedin-hide
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        name="./linkedInHide"
+                        text="Check to hide linkedin from share menu"
+                        value="{Boolean}true"/>
+                    <share-btn-facebook
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Leave empty for default text"
+                        fieldLabel="Enter Text for facebook in share menu"
+                        name="./facebooktext"/>
+                    <share-btn-facebook-hide
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        name="./facebookHide"
+                        text="Check to hide facebook from share menu"
+                        value="{Boolean}true"/>
+                    <share-btn-twitter
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Leave empty for default text"
+                        fieldLabel="Enter Text for twitter in share menu"
+                        name="./twitertext"/>
+                    <share-btn-twitter-hide
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        name="./twitterHide"
+                        text="Check to hide twitter from share menu"
+                        value="{Boolean}true"/>
                 </items>
             </column>
         </items>
