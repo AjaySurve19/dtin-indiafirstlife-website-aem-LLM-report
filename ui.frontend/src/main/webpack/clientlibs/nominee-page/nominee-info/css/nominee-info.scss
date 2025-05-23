@@ -3,7 +3,7 @@
 @import "./../../nominee-common/css/nominee-common";
 
 .blog_video {
-	background-image: url("images/videobox_background.png");
+	background-image: url("/content/dam/ifliwebsite/nominee-page/videobox_background.png");
 	background-position: center;
 	background-repeat: no-repeat;
 	background-size: cover;
@@ -48,6 +48,11 @@
 		/* flex:0 1 auto; */
 		align-self: center;
 		width: 42%;
+
+		& button{
+			background-color: transparent!important;
+			border:0!important;
+		}
 
 		& img {
 			width: 100%;
