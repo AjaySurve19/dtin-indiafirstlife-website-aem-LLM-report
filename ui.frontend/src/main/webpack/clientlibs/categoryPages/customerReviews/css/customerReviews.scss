@@ -1,0 +1,454 @@
+@import "../../../common/common-style/css/responsive";
+@import "../../../common/common-style/css/fonts";
+@import "../../../common/common-style/css/color";
+
+
+.customerReviews-wrapper {
+
+    .slick-track {
+        @include mobile {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: stretch !important;
+            padding-bottom: 2px;
+            margin: unset;
+
+        }
+
+        .slick-slide {
+            @include mobile {
+                height: auto !important;
+            }
+        }
+
+        // padding: 0 16px;
+    }
+
+    .slick-list {
+        margin: 0 -12px;
+        margin-right: -16px;
+    }
+
+
+    .card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 32px 20px;
+        gap: 24px;
+        width: 100%;
+        border: 1px solid #DEDCDD;
+        border-radius: 16px;
+        margin: 0 10px;
+
+        @include mobile {
+            margin: 0 5px;
+            padding: 16px 10px;
+        }
+
+
+        &__rating {
+            display: flex;
+            gap: 2px;
+            font-size: 1.2em;
+            width: 16px;
+            height: 16px;
+            margin-bottom: 10px;
+
+            .star {
+                color: #F26E10; // Gold color for stars
+            }
+
+            .star-empty {
+                color: #221F20;
+            }
+        }
+
+        &__title {
+            font-family: $gotham-pro;
+            font-weight: map-get($font-weights, medium);
+            font-size: rem(16px);
+            line-height: 115.99999999999999%;
+            letter-spacing: 0px;
+            vertical-align: middle;
+            color: #221F20;
+
+            @include mobile {
+                font-size: rem(14px);
+                line-height: 115.99999999999999%;
+                letter-spacing: 0px;
+                vertical-align: middle;
+            }
+        }
+
+        &__testimonial {
+            margin-bottom: 15px;
+            font-family: $gotham-pro;
+            font-weight: map-get($font-weights, regular);
+            font-size: rem(14px);
+            line-height: 160%;
+            letter-spacing: 0px;
+            vertical-align: middle;
+            color: #221F20;
+
+            @include mobile {
+                font-size: rem(12px);
+                line-height: 115.99999999999999%;
+                letter-spacing: 0px;
+                vertical-align: middle;
+            }
+
+        }
+
+        &__author {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.9rem;
+            // color: #777;
+
+            &-name {
+                font-family: $gotham-pro;
+                font-weight: map-get($font-weights, bold);
+                font-size: rem(12px);
+                line-height: 16px;
+                letter-spacing: -0.1px;
+                text-align: center;
+                vertical-align: middle;
+                color: #221F20;
+
+                @include mobile {
+                    font-size: rem(12px);
+                    line-height: 16px;
+                    letter-spacing: -0.1px;
+                    text-align: center;
+                    vertical-align: middle;
+                }
+            }
+
+            &-location {
+                font-family: $gotham-pro;
+                font-weight: map-get($font-weights, regular);
+                font-size: rem(12px);
+                line-height: 16px;
+                letter-spacing: -0.1px;
+                vertical-align: middle;
+                margin-top: 5px;
+                color: #221F20;
+
+                @include mobile {
+                    font-size: rem(12px);
+                    line-height: 16px;
+                    letter-spacing: -0.1px;
+                    vertical-align: middle;
+                }
+            }
+        }
+    }
+
+    .slick-prev {
+        position: absolute;
+        left: 90%;
+        top: -46px;
+        bottom: 144px;
+        z-index: 1;
+
+        @include mobile {
+            left: 73%;
+        }
+
+        &::before {
+            content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
+            opacity: 1;
+            @include mobile{
+                display: block;
+                width: 32px;
+                height: 32px;
+            }
+
+        }
+    }
+
+    .slick-next {
+        position: absolute;
+        right: 4%;
+        top: -46px;
+        z-index: 1;
+        bottom: 144px;
+
+        &::before {
+            content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
+            opacity: 1;
+            @include mobile{
+                display: block;
+                width: 32px;
+                height: 32px;
+            }
+
+        }
+    }
+
+    .slick-dots {
+        @include mobile {
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        li {
+            width: 8px;
+            height: 8px;
+            margin: 0;
+
+            button {
+                height: inherit;
+                width: inherit;
+
+                &::before {
+                    font-size: rem(32px);
+                    background: #FFEFE4;
+                    opacity: 1;
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    // color: #F4F3F4; //COMENTED BECAUSE DOTS WERE NOT VISIBLE
+                }
+            }
+
+            &.slick-active {
+                button {
+                    &::before {
+                        width: 10px;
+                        height: 10px;
+                        background: $pumpkin;
+                    }
+                }
+            }
+        }
+    }
+
+    .slick-disabled {
+        cursor: auto;
+        opacity: 0.25;
+    }
+}
+
+.customerReviews-title {
+    font-family: $gotham-pro;
+    font-style: normal;
+    font-weight: map-get($font-weights, medium);
+    font-size: 32px;
+    line-height: 108%;
+    margin-bottom: 20px;
+
+    @include mobile {
+        font-size: rem(18px);
+        line-height: 24px;
+        letter-spacing: 0px;
+        vertical-align: middle;
+        max-width: 205px;
+        width: 100%;
+    }
+}
+
+.feedback-section {
+    >.cmp-container {
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .button {
+            .cmp-button {
+                padding: 15px 75px;
+                font-family: $gotham-pro;
+                font-weight: map-get($font-weights, regular);
+                font-size: 16px;
+                line-height: 115.99999999999999%;
+                letter-spacing: 0px;
+                background-color: #19417A;
+                color: #FFFFFF;
+                border-radius: 100px;
+                border: unset;
+                margin-top: 28px;
+
+                @include mobile {
+                    margin: 28px auto 0;
+                    display: block;
+                    text-align: center;
+                    width: 100%;
+                    // padding: 15px;
+                }
+            }
+        }
+    }
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    display: none;
+}
+
+.feedback-modal {
+    background-color: #fff;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    // border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.modal-header h2 {
+    color: #221F20;
+    font-family: $gotham-pro;
+    font-weight: map-get($font-weights, medium);
+    font-size: rem(24px);
+    line-height: 108%;
+    letter-spacing: 0px;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #888;
+    cursor: pointer;
+    padding: 5px;
+    line-height: 1;
+}
+
+.close-button:hover {
+    color: #555;
+}
+
+.modal-body {
+    padding: 25px;
+    padding-top: 0;
+}
+
+.question {
+    color: #221F20;
+    margin-bottom: 10px;
+    font-family: $gotham-pro;
+    font-weight: map-get($font-weights, regular);
+    font-size: rem(14px);
+    line-height: 140%;
+    letter-spacing: -0.2px;
+}
+
+.star-rating {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+/* Styling for the SVG stars */
+.star-rating .star {
+    width: 35px;
+    /* Size of the star icons */
+    height: 35px;
+    fill: none;
+    /* No internal fill by default, only stroke */
+    stroke: #3B3939;
+    /* Color of the star outline */
+    stroke-width: 1px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Hover effect for stars */
+.star-rating .star:hover {
+    fill: #ffc107;
+    /* Fill color on hover */
+    stroke: #ffc107;
+    /* Outline color on hover */
+}
+
+/* When a star is 'selected' (e.g., via JavaScript) */
+/* .star-rating .star.selected {
+    fill: #ffc107;
+    stroke: #ffc107;
+} */
+
+
+.instruction {
+    color: #221F20;
+    margin-bottom: 15px;
+    font-family: $gotham-pro;
+    font-weight: map-get($font-weights, regular);
+    font-size: rem(14px);
+    line-height: 140%;
+    letter-spacing: -0.2px;
+}
+
+.feedback-textarea {
+    width: calc(100% - 20px);
+    min-height: 108px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    resize: vertical;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.feedback-textarea::placeholder {
+    color: #aaa;
+}
+
+.feedback-textarea:focus {
+    border-color: #ff8c00;
+}
+
+.modal-footer {
+    padding: 20px 25px;
+    // border-top: 1px solid #eee;
+    text-align: center;
+    padding-top: 0;
+}
+
+.submit-button {
+    background-color: #F26E10;
+    color: #fff;
+    border: none;
+    border-radius: 100px;
+    padding: 12px 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    width: 100%;
+    // max-width: 300px;
+    font-family: $gotham-pro;
+    font-weight: map-get($font-weights, medium);
+    font-size: rem(16px);
+    line-height: 115.99999999999999%;
+    letter-spacing: 0px;
+    vertical-align: middle;
+}
+
+.submit-button:hover {
+    background-color: #F26E10;
+}
