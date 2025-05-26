@@ -1,3 +1,78 @@
 @import "./../../../common/common-style/css/responsive";
 @import "./../../../common/common-style/css/fonts";
 @import "./../../../common/common-style/css/color";
+
+.quiz{
+    &-main{
+        width: 357.261px;
+        height: 162px;
+        flex-shrink: 0;
+        background-image: url("/content/dam/ifliwebsite/quiz-popup/main-quiz-bg.png");
+        padding: 14px 26px 14px 20px;
+        display: flex;
+        gap: 20px;
+        position: fixed;
+        bottom: 90px;
+        right: 11px;
+        z-index: 100;
+
+        &__close{
+            width: 20px;
+            height: 20px;
+            position: absolute;
+            top: 5px;
+            right: 8px;
+        }
+    }
+    &-img{
+        width: 150px;
+        &__wrapper{
+            display: flex;
+            align-items: center;
+        }
+    }
+    &-content{
+        &__wrapper{
+            display: flex;
+            flex-direction: column;
+        }
+        &__title{
+            color: #1A437A;
+            font-family: $gotham-pro;
+            font-size: rem(16px);
+            font-style: normal;
+            font-weight: map-get($font-weights, medium );
+            line-height: 18.56px;
+            letter-spacing: -0.2px;
+            margin-bottom: 8px;
+        }
+        &__desc{
+            color: #000;
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-style: normal;
+            font-weight: map-get($font-weights, regular );
+            line-height: 19.6px;
+            letter-spacing: -0.2px;
+            margin-bottom: 16px;
+        }
+        &__button{
+            display: flex;
+            width: 129.019px;
+            height: 34px;
+            padding: 0px 24px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            border-radius: 100px;
+            background: #19417A;
+            color: $white-1;
+            font-family: $gotham-pro;
+            font-size: rem(12px);
+            font-style: normal;
+            font-weight: map-get($font-weights, regular );
+            line-height: 3.92px;
+            cursor: pointer;
+        }
+    }
+}
