@@ -108,14 +108,16 @@ if (window.matchMedia("(max-width: 768px)").matches) {
     const btn = document.querySelector(".banner_mob .main-banner-mob .share-link__wrapper .share-link__button");
 
     // Share must be triggered by "user activation"
-    btn.addEventListener("click", async () => {
-        try {
-            await navigator.share(shareData);
-            console.log("Share successful");
-        } catch (err) {
-            console.log("Error during sharing:", err);  // Fixed typo and added error detail
-        }
-    });
+    if(btn){
+        btn.addEventListener("click", async () => {
+            try {
+                await navigator.share(shareData);
+                console.log("Share successful");
+            } catch (err) {
+                console.log("Error during sharing:", err);  // Fixed typo and added error detail
+            }
+        });
+    }
 } else {
     console.log("Not match the size");
 }
