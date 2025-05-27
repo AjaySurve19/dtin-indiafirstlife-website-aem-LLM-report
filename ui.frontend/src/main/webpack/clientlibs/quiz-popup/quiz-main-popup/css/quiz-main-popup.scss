@@ -152,3 +152,45 @@
     bottom: 0;
     z-index: 99;
 }
+
+.quiz-start{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    top: 0px;
+    left: 0px;
+    &-wrapper{
+        display: flex;
+        width: 986px;
+        padding: 56px 40px;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        border-radius: 20px;
+        background: #FFF;
+    }
+    .image-wrapper{
+        display: flex;
+        flex-direction: column;
+        background-image: url("/content/dam/ifliwebsite/quiz-popup/start-popup-logo-bg.png");
+        background-size: 100% 100%;
+        width: 478px;
+        height: 278.537px;
+        .ifl-logo{
+            width: 130.543px;
+            height: 56.671px;
+        }
+        .india-in-min-img{
+            width: 241px;
+        }
+    }
+    .quiz-close{
+        position: absolute;
+        right: 16px;
+        top: 32px;
+    }
+}
