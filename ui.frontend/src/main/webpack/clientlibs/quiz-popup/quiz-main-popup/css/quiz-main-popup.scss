@@ -51,12 +51,14 @@
                 position: unset;
             }
             .quiz-content__desc{
-                margin-bottom: 0px;
-                color: #000;
-                font-size: rem(14px);
-                font-style: normal;
-                font-weight: map-get($font-weights, regular );
-                line-height: 148%;
+                p{
+                    margin-bottom: 0px;
+                    color: #000;
+                    font-size: rem(14px);
+                    font-style: normal;
+                    font-weight: map-get($font-weights, regular );
+                    line-height: 148%;
+                }
             }
             .quiz-content__title{
                 margin-bottom: 8px;
@@ -112,14 +114,16 @@
             margin-bottom: 8px;
         }
         &__desc{
-            color: #000;
-            font-family: $gotham-pro;
-            font-size: rem(14px);
-            font-style: normal;
-            font-weight: map-get($font-weights, regular );
-            line-height: 19.6px;
-            letter-spacing: -0.2px;
-            margin-bottom: 16px;
+            p{
+                color: #000;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-style: normal;
+                font-weight: map-get($font-weights, regular );
+                line-height: 19.6px;
+                letter-spacing: -0.2px;
+                margin-bottom: 16px;
+            }
         }
         &__button{
             display: flex;
@@ -164,6 +168,7 @@
     top: 0px;
     left: 0px;
     &-wrapper{
+        position: absolute;
         display: flex;
         width: 986px;
         padding: 56px 40px;
@@ -176,6 +181,7 @@
     .image-wrapper{
         display: flex;
         flex-direction: column;
+        align-items: center;
         background-image: url("/content/dam/ifliwebsite/quiz-popup/start-popup-logo-bg.png");
         background-size: 100% 100%;
         width: 478px;
@@ -183,9 +189,56 @@
         .ifl-logo{
             width: 130.543px;
             height: 56.671px;
+            margin-top: 14px;
+            margin-bottom: 27px;
         }
         .india-in-min-img{
             width: 241px;
+        }
+    }
+    .content-wrapper{
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: 39px;
+        .start-title{
+            color: #1A437A;
+            text-align: center;
+            font-family: $gotham-pro;
+            font-size: rem(40px);
+            font-style: normal;
+            font-weight: map-get($font-weights, medium );
+            line-height: 46.4px;
+        }
+        .start-desc{
+            p,h1,h2,h3,h4,h5,h6{
+                color: #000;
+                text-align: center;
+                font-family: $gotham-pro;
+                font-size: rem(24px);
+                font-style: normal;
+                font-weight: map-get($font-weights, regular );
+                line-height: 38.4px;
+                letter-spacing: -0.3px;
+            }
+        }
+        .start-btn{
+            display: flex;
+            width: 129.019px;
+            height: 34px;
+            padding: 0px 24px;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            border-radius: 100px;
+            background: #19417A;
+            color: $white-1;
+            font-family: $gotham-pro;
+            font-size: rem(12px);
+            font-style: normal;
+            font-weight: map-get($font-weights, regular );
+            line-height: 3.92px;
+            cursor: pointer;
         }
     }
     .quiz-close{
