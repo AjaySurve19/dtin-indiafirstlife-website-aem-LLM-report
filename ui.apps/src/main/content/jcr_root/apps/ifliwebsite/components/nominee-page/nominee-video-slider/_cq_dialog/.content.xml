@@ -177,6 +177,12 @@
                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                 fieldLabel="Enter Video link"
                                                                 name="./videoLink"/>
+                                                            <video-tag
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                name="./videoTag"
+                                                                text=" check if the video is internal"
+                                                                value="{Boolean}true"/>
                                                         </items>
                                                     </column>
                                                 </items>

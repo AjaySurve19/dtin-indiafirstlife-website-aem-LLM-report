@@ -34,6 +34,12 @@ for (i = 0; i < modal_btn_multi.length; i++)
     span_close_multi[i].onclick = function() {
         var ElementIndex = this.getAttribute('data-index');
         modalparent[ElementIndex].style.display = "none";
+        if(this.closest(".modal-content").querySelector("iframe")){
+            this.closest(".modal-content").querySelector("iframe").src = this.closest(".modal-content").querySelector("iframe").src;
+        }
+        else{
+            this.closest(".modal-content").querySelector("video").pause();
+        }
     };
 
 }
