@@ -210,6 +210,10 @@ const categoryPages = {
   termInsuranceForm: SOURCE_ROOT + '/clientlibs/categoryPages/term-insurance-form/main.ts',
 }
 
+const supportPages = {
+    supportSlider: SOURCE_ROOT + '/clientlibs/supportPages/supportSlider/main.ts',
+}
+
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
   ...adobeAnalyticsTracking,
@@ -225,6 +229,7 @@ const templateEntries = {
   ...languages,
   ...esgPageComponents,
   ...categoryPages,
+  ...supportPages
 }
 
 module.exports = { templateEntries };
