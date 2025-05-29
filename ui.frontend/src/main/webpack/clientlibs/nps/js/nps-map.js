@@ -96,6 +96,53 @@ function npsGraphQLCall() {
         $(".nps-main .nps-slidermain .nps-slide").css("display","none");
     }
     }
+    function changeSlides(obj) {
+        let npsSlide = document.querySelector(".nps-slide");
+        // Clear all existing slides
+        const heatSlides = npsSlide.querySelectorAll('.heat-slide');
+        heatSlides.forEach(slide => slide.remove());
+    if(obj.length){
+        // Create new slides from 
+        $(".nps-main .nps-slidermain .no-result-text").addClass("dsp-none");
+        $(".nps-main .nps-slidermain .nps-slide").css("display","");
+        obj.forEach(data => {
+            const slide = document.createElement('div');
+            slide.classList.add('heat-slide');
+            slide.setAttribute('data-state-code', data.state);
+            
+            // Create the image element
+            const img = document.createElement('img');
+            img.setAttribute('src', '/content/dam/ifliwebsite/in/en/nps/colan.svg');
+            img.setAttribute('alt', '');
+            
+            // Create the paragraph element with comment
+            const p = document.createElement('p');
+            p.innerText = data.npsComment.plaintext || 'No comments available';
+            const imgInside = document.createElement('img');
+            imgInside.setAttribute('src', '/content/dam/ifliwebsite/in/en/nps/colan.svg');
+            imgInside.setAttribute('alt', 'close');
+            imgInside.classList.add('invert-close');
+            
+            // Create the span element with full name
+            const span = document.createElement('span');
+            span.innerText = data.fullName;
+            
+            // Append the elements to the slide
+            slide.appendChild(img);
+            slide.appendChild(p);
+            slide.appendChild(imgInside);
+            slide.appendChild(span);
+            
+            // Append the slide to the nps-slide container
+            $(npsSlide).slick('slickAdd',slide);
+        });
+    
+    }
+    else{
+        $(".nps-main .nps-slidermain .no-result-text").removeClass("dsp-none");
+        $(".nps-main .nps-slidermain .nps-slide").css("display","none");
+    }
+    }
     function renderStateList(stateData) {
         var ulElement = document.querySelector("[data-dropdown-key=\"nps-state-dropdown\"] .dropdown_container .dropdown-content");
         
@@ -139,7 +186,7 @@ function npsGraphQLCall() {
     };
     callgraphqlAPI(requestBodyState).then(function (response) {
         console.log(response);
-        renderSlides(response.data.npsCommentsModelList.items);
+        changeSlides(response.data.npsCommentsModelList.items);
     })
     }
     var requestBody = {query: `
