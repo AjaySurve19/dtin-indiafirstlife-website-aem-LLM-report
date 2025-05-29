@@ -57,7 +57,7 @@
 <sly data-sly-list.item="${resource.children}">
     <sly data-sly-test="${item.name=='disclaimer_multi'}">
         <sly data-sly-list.disclaimer="${item.children}">
-            <div data-bonus-type="${disclaimer.type}" class="tabel-end-disclaimer" style="display: none;">
+            <div data-bonus-type="${disclaimer.type}" class="tabel-end-disclaimer" style="display: none;" data-year="${disclaimer.year}">
             <p >${disclaimer.disclaimerdiscrition @ context='html'}</p>
         </div>
         </sly>
