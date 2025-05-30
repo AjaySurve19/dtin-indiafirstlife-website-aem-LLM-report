@@ -67,6 +67,12 @@
                         name="./blogBannerBtnTarget"
                         text="Check if the link should open in a new tab"
                         value="{Boolean}true"/>
+                    <hide-share-button
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        name="./hideShareBtn"
+                        text="Check to hide share button"
+                        value="{Boolean}true"/>
                     <share-btn-whatsapp
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"

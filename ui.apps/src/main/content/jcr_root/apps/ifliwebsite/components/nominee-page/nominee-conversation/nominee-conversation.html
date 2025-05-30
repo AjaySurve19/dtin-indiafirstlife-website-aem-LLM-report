@@ -39,7 +39,7 @@
                                     <sly data-sly-test="${headingList.count == 1}">
                                         ${properties.mainDesc @ context='html'}
                                     </sly>
-                                    <h1>${heading.headingTitle}</h1>
+                                    <h3>${heading.headingTitle}</h3>
                                     ${heading.headingDescBeforeSub @ context='html'}
                                     <sly data-sly-list.allSubheading="${heading.children}">
                                         <sly data-sly-test="${allSubheading.name == 'subheadingMulti'}">

@@ -27,7 +27,7 @@
 				height: auto;
 			}
 
-			& h4 {
+			& h1 {
 				font-size: 42px;
 				line-height: 63px;
 				color: $Primary-color;
@@ -55,7 +55,7 @@
 					left: 25%;
 					top: 10px;
 
-					& h1 {
+					& h4 {
 						color: $nav-background;
 						font-size: 20px;
 						line-height: 26px;
@@ -66,6 +66,12 @@
 							margin-right: 10px; /* added for spacing */
 							vertical-align: middle;
 						}
+					}
+				}
+				&.book-of-imp-cta{
+					width: 200px;
+					.cta-text{
+						left: 13%;
 					}
 				}
 			}
@@ -154,7 +160,7 @@
 					padding-bottom: 5%;
 				}
 
-				& h4 {
+				& h1 {
 					font-size: 32px;
 					line-height: 42px;
 					color: $Primary-color;
@@ -181,7 +187,7 @@
 						left: 25%;
 						top: 10px;
 
-						& h1 {
+						& h4 {
 							top: 10px;
 							color: $nav-background;
 							font-size: 20px;
@@ -205,7 +211,7 @@
 			& .banner-text {
 				width: 40%;
 
-				& h4 {
+				& h1 {
 					font-size: 30px;
 					line-height: 36px;
 					color: $Primary-color;
@@ -230,7 +236,7 @@
 						left: 25%;
 						top: 10px;
 
-						& h1 {
+						& h4 {
 							font-size: 20px;
 							line-height: 26px;
 						}
@@ -257,7 +263,7 @@
 					padding-bottom: 0%;
 				}
 
-				& h4 {
+				& h1 {
 					font-size: 19px;
 					line-height: 27px;
 					color: $Primary-color;
@@ -284,7 +290,7 @@
 						left: 20%;
 						top: 8px;
 
-						& h1 {
+						& h4 {
 							font-size: 20px;
 							line-height: 26px;
 						}
@@ -307,7 +313,7 @@
 					padding-bottom: 3%;
 				}
 
-				& h4 {
+				& h1 {
 					font-size: 14px;
 					line-height: 21px;
 					color: $Primary-color;
@@ -335,7 +341,7 @@
 						left: 16%;
 						top: 6px;
 
-						& h1 {
+						& h4 {
 							font-size: 16px;
 							line-height: 21px;
 						}
@@ -453,7 +459,7 @@
 					margin-inline: auto;
 					width: fit-content;
 
-					& h1 {
+					& h4 {
 						font-size: 14px;
 						line-height: 21px;
 						color: $bg-light-color;
@@ -556,7 +562,7 @@
 					margin-inline: auto;
 					width: fit-content;
 
-					& h1 {
+					& h4 {
 						font-size: 14px;
 						line-height: 21px;
 						color: $bg-light-color;
