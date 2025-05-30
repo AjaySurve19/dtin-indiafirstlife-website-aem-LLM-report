@@ -80,6 +80,7 @@
                 font-style: normal;
                 font-weight: map-get($font-weights, medium );
                 line-height: 18.56px;
+                cursor: pointer;
             }
         }
 
@@ -184,6 +185,8 @@
             height: 100%;
             width: 100%;
             padding: 0px 16px;
+            gap: 84px;
+            border-radius: unset;
         }
     }
     .image-wrapper{
@@ -220,6 +223,9 @@
         align-items: center;
         flex-direction: column;
         gap: 39px;
+        @include mobile{
+            gap: 0px;
+        }
         .start-title{
             color: #1A437A;
             text-align: center;
@@ -228,6 +234,11 @@
             font-style: normal;
             font-weight: map-get($font-weights, medium );
             line-height: 46.4px;
+            @include mobile{
+                font-size: rem(28px);
+                line-height: 30.24px;
+                margin-bottom: 24px;
+            }
         }
         .start-desc{
             p,h1,h2,h3,h4,h5,h6{
@@ -239,6 +250,12 @@
                 font-weight: map-get($font-weights, regular );
                 line-height: 38.4px;
                 letter-spacing: -0.3px;
+                @include mobile{
+                    font-size: rem(14px);
+                    line-height: 19.6px;
+                    letter-spacing: -0.2px;
+                    margin-bottom: 64px;
+                }
             }
         }
         .start-btn{
@@ -258,6 +275,11 @@
             font-weight: map-get($font-weights, regular );
             line-height: 3.92px;
             cursor: pointer;
+            @include mobile{
+                width: 100%;
+                height: 48px;
+                line-height: 18.56px;
+            }
         }
     }
     .quiz-close{
