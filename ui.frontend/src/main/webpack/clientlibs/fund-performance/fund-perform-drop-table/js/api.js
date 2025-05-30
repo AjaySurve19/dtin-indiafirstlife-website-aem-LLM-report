@@ -376,15 +376,11 @@ function renderTable() {
   });
 
   // Handle disclaimer visibility
-  const isTerminalBonus = type_of_bonus?.toUpperCase() === 'TERMINAL BONUS DECLARATION';
-
   document.querySelectorAll(".tabel-end-disclaimer").forEach(disclaimer => {
     const matchByYear = disclaimer.getAttribute("data-year") === year;
     const matchByBonus = disclaimer.getAttribute("data-bonus-type") === type_of_bonus;
 
-    disclaimer.style.display = (isTerminalBonus && matchByYear) || (!isTerminalBonus && matchByBonus)
-      ? "block"
-      : "none";
+    disclaimer.style.display = (matchByYear && matchByBonus) ? "block" : "none";
   });
 }
 
