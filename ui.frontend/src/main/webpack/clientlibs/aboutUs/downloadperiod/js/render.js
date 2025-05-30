@@ -10,11 +10,14 @@ document.addEventListener('DOMContentLoaded', function () {
 export function renderddropdown(resp) {
     pdfdetails = resp;
 
+    let renderdCards = JSON.parse(localStorage.getItem('cardDetails'));
+    let totalcards = [...resp.responseJson, ...renderdCards];
+    let latestcards = latestcard(totalcards);
+    const latestCard = latestcards[0];
+
+
     document.querySelectorAll(".download_period-wrapper .input_wrapper[data-dropdown-key]").forEach(function (drop) {
         let dropitem = drop.getAttribute("data-dropdown-key").trim();
-
-        let renderdCards = JSON.parse(localStorage.getItem('cardDetails'));
-        let totalcards = [...resp.responseJson, ...renderdCards];
 
         const currentFolderNamesArray = totalcards.map(function (item) {
             return item[dropitem];
@@ -24,12 +27,35 @@ export function renderddropdown(resp) {
             rendercards(event, dropitem);
         });
     });
-    document.querySelectorAll(".download_period-wrapper .input_wrapper[data-click]").forEach(function (element) {
-        let elementselect = element.getAttribute("data-click").trim();
-        if (elementselect == "true") {
-            element.querySelector(".dropdown_wrap .dropdown-content li").click();
-        }
-    });
+
+    const monthWrapper = document.querySelector('.input_wrapper[data-dropdown-key="currentfolder_name"]');
+    const monthList = [...monthWrapper.querySelectorAll(".dropdown-content li a")];
+    const monthMatch = monthList.find(el => el.textContent.trim().toLowerCase() === latestCard.currentfolder_name.toLowerCase());
+ 
+    if (monthMatch) {
+        monthWrapper.querySelector('.selectedText').innerHTML = monthMatch.textContent;
+        const event = new MouseEvent("click", { bubbles: true });
+        monthMatch.closest("li").dispatchEvent(event);
+    }
+
+    const yearWrapper = document.querySelector('.input_wrapper[data-dropdown-key="parent_folder_name"]');
+    const yearList = [...yearWrapper.querySelectorAll(".dropdown-content li a")];
+    const yearMatch = yearList.find(el => el.textContent.trim().toLowerCase() === latestCard.parent_folder_name.toLowerCase());
+
+    if (yearMatch) {
+        yearWrapper.querySelector('.selectedText').innerHTML = yearMatch.textContent;
+        // Simulate manual event to trigger month dropdown update
+        const event = new MouseEvent("click", { bubbles: true });
+        yearMatch.closest("li").dispatchEvent(event);
+    }
+
+
+    // document.querySelectorAll(".download_period-wrapper .input_wrapper[data-click]").forEach(function (element) {
+    //     let elementselect = element.getAttribute("data-click").trim();
+    //     if (elementselect == "true") {
+    //         element.querySelector(".dropdown_wrap .dropdown-content li").click();
+    //     }
+    // });
 }
 
 
@@ -186,8 +212,8 @@ function sortRenderdropdown(currentFolderNamesArray, drop) {
         "mar": 2,
         "apr": 3,
         "may": 4,
-        "jun": 5,
-        "jul": 6,
+        "june": 5,
+        "july": 6,
         "aug": 7,
         "sep": 8,
         "oct": 9,
@@ -229,7 +255,7 @@ function customSort(itemA, itemB) {
             return [parseInt(matchYear[1]), parseInt(matchYear[1]), 'year'];
         } else if (matchMonthDay) {
             const month = matchMonthDay[1].toLowerCase();
-            const monthIndex = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(month);
+            const monthIndex = ['jan', 'feb', 'mar', 'apr', 'may', 'june', 'july', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(month);
             return [monthIndex, parseInt(matchMonthDay[2]), 'month-day'];
         } else {
             return [];
@@ -270,4 +296,27 @@ function cardDetails(){
         cardDetailsArray.push(cardData);
     });
     localStorage.setItem('cardDetails', JSON.stringify(cardDetailsArray));
+}
+
+function latestcard(data){
+    const monthMap = {
+        jan: 1, feb: 2, mar: 3, apr: 4,
+        may: 5, june: 6, july: 7, aug: 8,
+        sep: 9, oct: 10, nov: 11, dec: 12
+    };
+
+    data.forEach(item => {
+        const year = parseInt(item.parent_folder_name || "0");
+        const month = monthMap[(item.currentfolder_name || "").toLowerCase()] || 1;
+        // Default to the first of the month
+        item.dateObj = new Date(year, month - 1, 1);
+    });
+
+    data.sort((a, b) => b.dateObj - a.dateObj);
+
+    data.forEach(item => delete item.dateObj);
+
+    const response = data;
+
+    return response;  
 }
