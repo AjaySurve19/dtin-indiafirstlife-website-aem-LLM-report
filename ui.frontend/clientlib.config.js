@@ -228,6 +228,8 @@ const cliArray = [
   { name: 'termInsuranceForm', module: 'term-insurance-revamp'},
   { name: 'documentTable', module: 'term-insurance-revamp'},
   {name: 'newInsurance', module: 'term-insurance-revamp'},
+  {name: 'supportPageCommon', module: 'support-pages'},
+  // {name: 'tabsWithImg', module: 'support-pages'},
 
 
 

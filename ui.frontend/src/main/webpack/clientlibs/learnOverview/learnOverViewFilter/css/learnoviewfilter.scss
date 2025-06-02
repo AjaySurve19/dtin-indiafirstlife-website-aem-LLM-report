@@ -206,3 +206,20 @@
   opacity: 0.5;
   pointer-events: none;
 }
+
+.left-right-arrow{
+  .nav-left-arrow, .nav-right-arrow{
+    width: 24px;
+    height: 24px;
+  }
+  .nav-left-arrow{
+    padding-left: unset;
+    margin-left: 15px;
+    margin-top: 13px;
+  }
+  .nav-right-arrow{
+    padding-right: unset;
+    margin-right: 15px;
+    margin-top: 13px;
+  }
+}

@@ -109,3 +109,16 @@
         } 
     }
 }
+
+.five-crore-term-plan{
+    .image {
+        .cq-dd-image{
+            display: block;
+            margin: 0 auto;
+            max-width: 546px;
+            @include mobile{
+                max-width: 343px;
+            }
+        }
+    }
+}
