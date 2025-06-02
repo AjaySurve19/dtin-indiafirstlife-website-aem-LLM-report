@@ -26,4 +26,30 @@ $(document).ready(function () {
             }]
         });
     }
+    $(".supportSlider-section .supportSlider-container .cmp-container").slick({
+        slidesToShow: 3.5,
+        slidesToScroll: 1,
+        infinite: false,
+        dots: false,
+        arrows: true,
+        responsive: [
+          {
+            breakpoint: 1024,
+            settings: {
+              slidesToShow: 3.5,
+              slidesToScroll: 1,
+  
+            }
+          },
+          {
+            breakpoint: 768,
+            settings: {
+              slidesToShow: 1.2,
+              arrows: true,
+              dots: false,
+              slidesToScroll: 1
+            }
+          }]
+    });
+
 });

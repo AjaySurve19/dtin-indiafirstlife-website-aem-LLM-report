@@ -230,7 +230,6 @@ const cliArray = [
   {name: 'newInsurance', module: 'term-insurance-revamp'},
   {name: 'supportPageCommon', module: 'support-pages'},
   // {name: 'tabsWithImg', module: 'support-pages'},
-  {name: 'supportSlider', module: 'support-pages'},
 
 
 

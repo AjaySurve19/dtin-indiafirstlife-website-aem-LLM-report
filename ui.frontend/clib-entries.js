@@ -213,7 +213,6 @@ const categoryPages = {
 const supportPages = {
   supportPageCommon: SOURCE_ROOT + '/clientlibs/supportPages/supportPageCommon/main.ts',
   // tabsWithImg : SOURCE_ROOT + '/clientlibs/supportPages/tabsWithImg/main.ts',
-  supportSlider: SOURCE_ROOT + '/clientlibs/supportPages/supportSlider/main.ts',
 }
 
 const templateEntries = {
