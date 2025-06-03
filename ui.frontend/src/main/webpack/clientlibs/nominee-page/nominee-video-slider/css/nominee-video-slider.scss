@@ -78,6 +78,9 @@
 						font-size: 20px;
 						font-weight: bold;
 						cursor: pointer;
+						&.slick-hidden{
+							display: none;
+						}
 					}
 
 					& .prev3,
@@ -92,6 +95,9 @@
 						font-size: 20px;
 						font-weight: bold;
 						cursor: pointer;
+						&.slick-hidden{
+							display: none;
+						}
 					}
 
 					& [aria-disabled="true"] {
