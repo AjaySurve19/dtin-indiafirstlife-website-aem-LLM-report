@@ -51,5 +51,48 @@ $(document).ready(function () {
             }
           }]
     });
-
+    const faqSection = document.querySelector(".faq-component .faq-view-all-btn .contentfragmentlist .cmp-contentfragmentlist");
+    if(faqSection){
+        const articles = faqSection.querySelectorAll("article");
+        const maxVisible = 5;
+    
+        if (articles.length > maxVisible) {
+            articles.forEach((article, index) => {
+                if (index >= maxVisible) {
+                    article.style.display = "none";
+                }
+            });
+    
+            const btnWrapper = document.createElement("div");
+            btnWrapper.classList.add("view-all-faq-btn-wrapper");
+    
+            const viewAllBtn = document.createElement("button");
+            viewAllBtn.className = "view-all-faq-btn";
+            viewAllBtn.innerHTML = `View All FAQ's <img src="/content/dam/ifliwebsite/icons/down-arrow.png" alt="arrow"/>`;
+    
+            btnWrapper.appendChild(viewAllBtn);
+            faqSection.parentNode.appendChild(btnWrapper);
+    
+            let currentVisibleCount = maxVisible;
+    
+            viewAllBtn.addEventListener("click", function () {
+                const remaining = articles.length - currentVisibleCount;
+                const showCount = Math.min(5, remaining);
+    
+                for (let i = currentVisibleCount; i < currentVisibleCount + showCount; i++) {
+                    if (articles[i]) {
+                        articles[i].style.display = "block";
+                    }
+                }
+    
+                currentVisibleCount += showCount;
+    
+                if (currentVisibleCount >= articles.length) {
+                    viewAllBtn.style.display = "none";
+                }
+            });
+        }
+    
+    }
+ 
 });
