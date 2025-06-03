@@ -34,7 +34,7 @@
 
                 <sly data-sly-list.videoSlider="${comp.children}">
                     <sly data-sly-test="${videoSlider.name == 'videoCards'}">
-                        <div data-sly-list.videoCard="${videoSlider.children}" class="slide1">
+                        <div data-sly-list.videoCard="${videoSlider.children}" class="${comp.slickBtnColor ? 'slide1' : 'slide2'}">
                             <div class="content1">
                                 <button class="myBtn_multi">
                                     <img src="${videoCard.cardImg}" alt="${videoCard.cardImgAlt}">
