@@ -958,13 +958,6 @@
                                                 text="Select if link is external?"
                                                 uncheckedValue="false"
                                                 value="true" />
-                                            <animated-button
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
-                                                name="./animatedButton"
-                                                text="Select if Cta is animated"
-                                                uncheckedValue="false"
-                                                value="true" />
                                         </items>
                                     </column>
                                 </items>
