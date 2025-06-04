@@ -200,6 +200,7 @@
         @include mobile{
             width: 341.859px;
             height: 237.111px;
+            margin-top: 50px;
         }
         .ifl-logo{
             width: 130.543px;
@@ -286,5 +287,8 @@
         position: absolute;
         right: 16px;
         top: 32px;
+        @include mobile{
+            top: 20px;
+        }
     }
 }
