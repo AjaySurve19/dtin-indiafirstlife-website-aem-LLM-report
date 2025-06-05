@@ -154,14 +154,16 @@
         z-index: 1;
 
         @include mobile {
-            left: 73%;
+            left: 77%;
         }
 
         &::before {
             content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
             opacity: 1;
+            display: block;
+            width: 48px;
+            height: 48px;
             @include mobile{
-                display: block;
                 width: 32px;
                 height: 32px;
             }
@@ -179,8 +181,10 @@
         &::before {
             content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
             opacity: 1;
+            display: block;
+            width: 48px;
+            height: 48px;
             @include mobile{
-                display: block;
                 width: 32px;
                 height: 32px;
             }
