@@ -90,6 +90,12 @@
                                                                     fieldDescription="Type of Bonus"
                                                                     fieldLabel="Type of Bonus"
                                                                     name="./type"/>
+                                                                <year
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldDescription="Type of Bonus"
+                                                                    fieldLabel="Year"
+                                                                    name="./year"/>
                                                                 <disclaimerdiscrition
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="cq/gui/components/authoring/dialog/richtext"

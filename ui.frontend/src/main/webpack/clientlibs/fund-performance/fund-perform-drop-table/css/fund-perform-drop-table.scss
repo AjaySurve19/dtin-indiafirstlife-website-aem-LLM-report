@@ -16,6 +16,10 @@
       max-width: 411px;
       width: 100%;
 
+      // &#years {
+      //   display: none;
+      // }
+
       @include mobile {
         max-width: 100%;
         width: 100%;
