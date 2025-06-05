@@ -153,7 +153,7 @@ public class HrefLangModel{
 					hrefLangDataMap.put("contentPath",pagepath);
 					InheritanceValueMap ivmlang=new HierarchyNodeInheritanceValueMap(page.getContentResource());
 					/* Added Condition to not to show hreflang for other languages*/
-					if(pagepath.contains("/te/knowledge-center") || pagepath.contains("/mr/knowledge-center") || pagepath.contains("/hi/knowledge-center") || pagepath.contains("/gu/knowledge-center") || pagepath.contains("/ta/knowledge-center")){
+					if(pagepath.contains("/te/knowledge-center") || pagepath.contains("/mr/knowledge-center") || pagepath.contains("/gu/knowledge-center") || pagepath.contains("/ta/knowledge-center")){
 						String[] pageNodes = pagepath.split("/");
 						if(pageNodes.length <= 7){
 							if(getLangCode(pagepath) != "unknown") {
