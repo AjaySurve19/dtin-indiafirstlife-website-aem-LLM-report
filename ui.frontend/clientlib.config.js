@@ -224,6 +224,7 @@ const cliArray = [
   { name: 'nps', module: 'nps' },
   { name: 'npsdump', module: 'npsdump' },
   { name: 'policyReceipt', module: 'policy-receipt' },
+  { name: 'policyContainer', module: 'gift-city'},
 
 
 

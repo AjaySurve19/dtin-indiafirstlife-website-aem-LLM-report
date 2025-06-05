@@ -209,6 +209,16 @@
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                 fieldLabel="Helo Center Button ID"
                                                                                 name="./HelpButtonID"/>
+                                                                            <MyPolicyButtonText
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                fieldLabel="My Policy Button Text"
+                                                                                name="./MyPolicyButtonText"/>
+                                                                            <MyPolicyButtonLink
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                fieldLabel="My Policy Link"
+                                                                                name="./MyPolicyButtonLink"/>
                                                                         </items>
                                                                     </column>
                                                                 </items>

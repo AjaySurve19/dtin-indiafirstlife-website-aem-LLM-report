@@ -12,6 +12,14 @@
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="granite/ui/components/coral/foundation/container">
                 <items jcr:primaryType="nt:unstructured">
+                    <giftcity
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        composite="{Boolean}true"
+                        fieldDescription="Select this to activate Gift City Form"
+                        name="./giftcity"
+                        text="Select this to activate Gift City Form"
+                        value="{Boolean}true" />
                     <!-- tabs multifield  -->
                     <tabsmultissection
                         jcr:primaryType="nt:unstructured"

@@ -6,6 +6,7 @@ import { trackapplicationProceed } from "../../../analytics/js/data-layer";
 
 document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
+    otpCursorShift();
 });
 
 // calender
@@ -537,4 +538,74 @@ function crossIconFunctionalityEvents() {
 
 
 
+}
+
+//gift city
+
+$(".gift-city-login").click(function (event) {
+    var form = $(this).parent();
+    var formvaldation = isFormValid(form);
+    if (formvaldation) {
+        if ($('[data-tab="emailTab"]:visible').length > 0) {
+            callTokenizationGetEmailMobileApi().then(function (access_token) {
+                console.log(access_token);
+
+                callGetEmailMobileApi(access_token, 'email').then(function (res) {
+                    console.log(res);
+                    if (res.hasOwnProperty('getPolicySummaryResponse')) {
+                        let applicationResData = res?.getPolicySummaryResponse;
+                        //localStorage.ha
+                        localStorage.setItem('applicationRes', JSON.stringify(res));
+
+                        getApplicationResp(applicationResData, 'emailMobile');
+                        localStorage.removeItem('applicationRes');
+                    }
+                    else {
+                        if (document.querySelector('.iflloader-section') != "") {
+                            if (document.querySelector('.iflloader-section').style.display == 'block') {
+                                document.querySelector('.iflloader-section').style.display = "none";
+                            }
+                        }
+
+                        document.querySelector(".tracktab-section .apierror").innerHTML = res.message;
+                    }
+                }).catch(function (error) {
+                    console.error(error);
+                })
+            }).catch(function (error) {
+                console.error(error);
+            })
+
+        } else if ($('[data-tab="policyNo"]:visible').length > 0) {
+
+           
+        }
+    }
+})
+
+function otpCursorShift() {
+    var otpInputs = document.querySelectorAll('.otp');
+    if (otpInputs.length > 0) {
+        otpInputs.forEach(function (eachOtpInput, index) {
+            eachOtpInput.addEventListener('input', function () {
+                this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*?)\..*/g, '$1');
+                var maxLength = parseInt(this.getAttribute('maxlength'));
+                var currentLength = this.value.length;
+                if (currentLength >= maxLength) {
+                    var nextInput = this.nextElementSibling;
+                    if (nextInput !== null) {
+                        nextInput.focus();
+                    }
+                }
+            });
+            eachOtpInput.addEventListener('keydown', function (event) {
+                if (event.keyCode === 8 && this.value.length === 0) {
+                    var previousInput = this.previousElementSibling;
+                    if (previousInput !== null && index > 0) {
+                        previousInput.focus();
+                    }
+                }
+            })
+        })
+    }
 }

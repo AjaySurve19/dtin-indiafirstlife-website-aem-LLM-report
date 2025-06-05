@@ -1,0 +1,73 @@
+$border-color: #dedcdd;
+$bg-light-yellow: #fff6e4;
+$highlight-yellow: #e4a607;
+$text-color-dark: #221f20;
+$bg-golden: #e3cd8e;
+
+.my-policy-container {
+  .ifl-cp-after-login-container.my-policy-fff-bg {
+    border: 1px solid $border-color;
+
+    .my-policies-title-content {
+      .active-class {
+        background-color: $bg-light-yellow;
+        border-bottom: 3px solid $highlight-yellow;
+      }
+    }
+
+    .my-policies-wrapper {
+      .common-my-policies-section {
+        .right-content-active-status-section .right-content-active-status {
+          .active-img-content img {
+            width: 100%;
+            height: auto;
+          }
+
+          .active-content-title {
+            color: $text-color-dark;
+          }
+        }
+
+        .right-content-lapsed-status-section,
+        .right-content-matured-status-section {
+          display: none;
+        }
+      }
+
+      .my-policies-details-section {
+        .policies-details-content {
+          display: block;
+
+          .policies-details-title {
+            font-weight: bold;
+          }
+
+          .policies-details-para {
+            color: $text-color-dark;
+          }
+        }
+      }
+
+      .my-policies-details-accordian-section {
+        display: block;
+
+        .my-policies-details-accordian-title {
+          font-weight: bold;
+          justify-content: space-between;
+        }
+
+        .my-policies-details-accordian-data {
+          .policy-info-content {
+            .policy-info-title {
+              font-weight: bold;
+            }
+
+            .policy-info-para {
+              color: $text-color-dark;
+            }
+          }
+        }
+      }
+    }
+  }
+}
