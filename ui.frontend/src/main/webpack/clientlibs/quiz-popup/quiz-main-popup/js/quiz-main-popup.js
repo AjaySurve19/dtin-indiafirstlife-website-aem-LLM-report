@@ -17,14 +17,34 @@ mainPopup.find(".quiz-content__button").on("click", function (e) {
     $(e.currentTarget.closest(".quiz-main")).css("display", "none");
     startPopup.css("display", "flex");
     popupBackdrop.css("display", "block");
+    $("body").css("overflow","hidden");
 });
 
-
-clsoeButtons.on("click",function(event){
+function closePopups(event){
     mainPopup.css("display","none");
     startPopup.css("display","none");
     popupBackdrop.css("display","none");
+    $("body").css("overflow","auto");
     if(event.currentTarget.closest(".quiz-main")){
         sessionStorage.setItem('quizPopup', 'true');
     }
+}
+
+clsoeButtons.on("click",function(event){
+    closePopups(event);
+});
+
+startPopup.find(".start-btn").on("click",function(event){
+    startPopup.find(".content-wrapper").css("display","none");
+    startPopup.find(".countdown-wrapper").css("display","flex");
+    let countdown = 3;
+    let interval = setInterval(() => {
+        countdown--;
+        if (countdown > 0) {
+            startPopup.find(".countdown-wrapper .countdown-time").text(countdown);
+        } else {
+            clearInterval(interval);
+            closePopups(event);
+            console.log("Quiz Start");
+        }}, 1000);
 });

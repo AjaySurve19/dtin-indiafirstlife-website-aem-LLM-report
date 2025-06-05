@@ -283,6 +283,31 @@
             }
         }
     }
+    .countdown-wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        align-items: center;
+        .countdown-text{
+            color: #000;
+            text-align: center;
+            font-family: $gotham-pro;
+            font-size: 24px;
+            font-style: normal;
+            font-weight: map-get($font-weights, normal );
+            line-height: 38.4px;
+            letter-spacing: -0.3px;
+        }
+        .countdown-time{
+            color: #FFB17E;
+            text-align: center;
+            font-family: $gotham-pro;
+            font-size: 150px;
+            font-style: normal;
+            font-weight: map-get($font-weights, bold );
+            line-height: normal;
+        }
+    }
     .quiz-close{
         position: absolute;
         right: 16px;
