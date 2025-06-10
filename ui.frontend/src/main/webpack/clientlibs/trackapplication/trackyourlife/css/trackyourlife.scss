@@ -329,6 +329,9 @@
                         line-height: 2rem;
                         margin-bottom: 0.5rem;
                         color: #000;
+                        @include mobile{
+                            font-size: rem(14px);
+                        }
                     }
                 }
                 .loginformcomponent__enterotp{
@@ -359,6 +362,9 @@
                             max-width: 3.375rem;
                             padding: 16px 0px;
                             text-align: center;
+                            @include mobile{
+                                max-width: calc((100% - 40px) / 6);
+                            }
                         }
                     }
                 }

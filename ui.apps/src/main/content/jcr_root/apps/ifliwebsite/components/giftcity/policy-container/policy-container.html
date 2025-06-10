@@ -1,108 +1,595 @@
-<div class="content-area">
-  <main class="main-content">
-      <div class="my-policies-header">
-          <h2>My Policies</h2>
-          <div class="tabs">
-              <button class="tab active">
-                  <span class="icon">1</span>
-                  <span class="text">Policies</span>
-              </button>
-              <button class="tab">
-                  <span class="icon">2</span>
-                  <span class="text">Endorsements</span>
-              </button>
-              <button class="tab">
-                  <span class="icon">3</span>
-                  <span class="text">Claims</span>
-              </button>
-              <button class="tab">
-                  <span class="icon">4</span>
-                  <span class="text">Invoices</span>
-              </button>
-          </div>
-      </div>
+<section class="policy-details-tabs" id="policydetails" style="display:none">
+    <div class="policy-tab">
+        <a class="policy-tab__items active" data-tab-item="1">Policy Number 1</a>
+        <a class="policy-tab__items" data-tab-item="2">Policy Number 2</a>
+        <a class="policy-tab__items" data-tab-item="3">Policy Number 3</a>
+    </div>
+    <div class="policy-tab__container-wrapper">
+        <div class="policy-tab__container" data-tab-container="1">
+            <div class="my-policy-container">
+                <div class="ifl-cp-after-login-container my-policy-fff-bg">
+                    <div class="heading-filter-wrapper dsp-flex">
+                        <p class="policy-heading">Policy Summary</p>
 
-      <div class="policy-summary-card">
-          <h3>Policy Summary</h3>
-          <div class="summary-grid">
-              <div>
-                  <h4>Policy Type</h4>
-                  <p>Motor Policy</p>
-              </div>
-              <div>
-                  <h4>Policy Number</h4>
-                  <p>MP0000001</p>
-              </div>
-              <div>
-                  <h4>Start Date</h4>
-                  <p>01 Jan 2023</p>
-              </div>
-              <div>
-                  <h4>End Date</h4>
-                  <p>31 Dec 2023</p>
-              </div>
-          </div>
+                        <!-- filter section start -->
+                        <div class="my-policies-filter-section dsp-flex center dsp-flex-just-end">
+                            <!-- <p class="my-policies-filter-title">Filter</p> -->
+                            <div class="my-policies-filter-img-content">
+                                <img class="my-pfilter-icon"
+                                    src="/content/dam/ifliwebsite/icons/filter-icon.svg"
+                                    alt="filter-icon">
+                            </div>
+                            <div class="my-policies-filter-content dsp-none">
+                                <p class="my-policies-filter-subtitle">Filter</p>
+                                <div class="my-policies-filter-details dsp-flex center">
+                                    <input type="checkbox" class="filter-checkbox" id="active">
+                                    <label for="filter-active" class="checkmark-filter">Active</label>
+                                </div>
+                                <div class="my-policies-filter-details dsp-flex center">
+                                    <input type="checkbox" class="filter-checkbox" id="matured">
+                                    <label for="filter-matured" class="checkmark-filter">Matured</label>
+                                </div>
+                                <!-- <div class="my-policies-filter-details dsp-flex center">
+                    <input type="checkbox" class="filter-checkbox" >
+                    <label for="filter-inactive" class="checkmark-filter">Inactive</label>
+                    </div> -->
+                                <div class="my-policies-filter-details dsp-flex center">
+                                    <input type="checkbox" class="filter-checkbox" id="inactive">
+                                    <label for="filter-inactive" class="checkmark-filter">Inactive</label>
+                                </div>
+                                <div class="filter-apply-btn-container">
+                                    <button class="filter-apply-btn">Apply</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- filter section end -->
+                        <!-- my-policies details start -->
+                    </div>
+                    <div class="my-policies-wrapper-container check-dbl-btn">
+                        <div class="my-policies-wrapper ulip in force iden_20502248 show-border" id=""
+                            data-status="in force" data-card-policy="20502248">
+                            <!-- common div start -->
+                            <div class="common-my-policies-section" id="all-policies">
+                                <div class="right-content-active-status-section dsp-block">
+                                    <div class="right-content-active-status center">
+                                        <div class="active-img-content">
+                                            <img class="img-wh img-contain"
+                                                src="/content/dam/ifliwebsite/icons/active-icon.svg"
+                                                alt="active-icon">
+                                        </div>
+                                        <p class="active-content-title">Active</p>
+                                    </div>
+                                </div>
+                                <div class="right-content-lapsed-status-section dsp-none">
+                                    <div class="right-content-lapsed-status center">
+                                        <div class="lapsed-img-content">
+                                            <img class="img-wh img-contain"
+                                                src="/content/dam/ifliwebsite/icons/Lapsed.svg"
+                                                alt="Lapsed">
+                                        </div>
+                                        <p class="lapsed-content-title">Inactive</p>
+                                    </div>
+                                </div>
+                                <div class="right-content-matured-status-section dsp-none">
+                                    <div class="right-content-matured-status center">
+                                        <div class="matured-img-content">
+                                            <img class="img-wh img-contain"
+                                                src="/content/dam/ifliwebsite/icons/yellow-info-icon.svg"
+                                                alt="matured-icon">
+                                        </div>
+                                        <p class="matured-content-title">Matured</p>
+                                    </div>
+                                </div>
+                                <!-- policies title and status section start -->
+                                <div class="my-policies-details-status-section">
+                                    <!-- status active section start -->
+                                    <div class="policies-title-status-content">
+                                        <p class="left-content-title"> Indiafirst Life Radiance Smart Invest Plan </p>
+                                    </div>
 
-          <div class="policy-details-section">
-              <h4>IndusInd LIV Radiance Smart Invest Plan</h4>
-              <div class="policy-amounts">
-                  <div class="amount-item">
-                      <span class="label">Gross Premium</span>
-                      <span class="value">₹ 2,00,000</span>
-                  </div>
-                  <div class="amount-item">
-                      <span class="label">Net Premium</span>
-                      <span class="value">₹ 1,80,000</span>
-                  </div>
-                  <div class="amount-item">
-                      <span class="label">GST</span>
-                      <span class="value">₹ 20,000</span>
-                  </div>
-              </div>
-          </div>
+                                    <div class="raise_sr_rhs dsp-none ">
+                                        <div class="raise_sr_rhs_query w-100 dsp-flex">
+                                            <span data-sly-test="" class="raise_sr_rhs_query-icon">
+                                                <img src="/content/dam/IFLcustomerportal/info-banner-icons/alert-state-popup-info-icon.svg"
+                                                    class="h-100 w-100" alt="">
+                                            </span>
+                                            <div class="raise_sr_rhs_query-text dsp-flex col">
+                                                <h2 class="heading dsp-flex">Policy for Son’s Education</h2>
+                                                <p class="sub-heading query-subtext">Your payment - is not paid please
+                                                    renew
+                                                    policy &amp; pay the amount</p>
+                                            </div>
+                                        </div>
+                                    </div>
 
-          <div class="policy-info-list">
-              <h4>Policy Information</h4>
-              <ul>
-                  <li>
-                      <span class="info-label">Policy Holder:</span>
-                      <span class="info-value">John Doe</span>
-                  </li>
-                  <li>
-                      <span class="info-label">Policy Status:</span>
-                      <span class="info-value">Active</span>
-                  </li>
-                  <li>
-                      <span class="info-label">Premium Due:</span>
-                      <span class="info-value">₹ 0.00</span>
-                  </li>
-                  <li>
-                      <span class="info-label">Next Payment Due:</span>
-                      <span class="info-value">N/A</span>
-                  </li>
-                  <li>
-                      <span class="info-label">Renewal Date:</span>
-                      <span class="info-value">31 Dec 2024</span>
-                  </li>
-                  <li>
-                      <span class="info-label">Product Name:</span>
-                      <span class="info-value">LIV Radiance Smart Invest Plan</span>
-                  </li>
-                  <li>
-                      <span class="info-label">Sum Assured:</span>
-                      <span class="info-value">₹ 10,00,000</span>
-                  </li>
-                  <li>
-                      <span class="info-label">Nominee:</span>
-                      <span class="info-value">Jane Doe</span>
-                  </li>
-              </ul>
-          </div>
+                                    <!-- status active section end -->
+                                    <!-- policies holder details start -->
+                                    <div class="my-policies-details-section">
+                                        <div class="policies-details-first-section dsp-flex w-100 wrap">
+                                            <div class="policies-details-content" style="display: block;">
+                                                <p class="policies-details-title">Policy Number</p>
+                                                <p class="policies-details-para"> 20502248 </p>
+                                            </div>
+                                            <div class="policies-details-content" style="display: block;">
+                                                <p class="policies-details-title">Sum Assured</p>
+                                                <p class="policies-details-para"> ₹4,20,000</p>
+                                            </div>
+                                            <div class="policies-details-content " style="display: block;">
+                                                <label class="policies-details-title">Next Due Premium Amount
 
-          <div class="action-buttons">
-              <button class="btn primary">View Details</button>
-              <button class="btn secondary">Download Policy</button>
-          </div>
-      </div>
-  </main>
-</div>
+                                                </label>
+                                                <p class="policies-details-para"> -</p>
+                                            </div>
+                                            <div class="policies-details-content " style="display: block;">
+                                                <label class="policies-details-title">Total Premium Amount <span
+                                                        class="ifl-cp-bottom-tooltip">i<div
+                                                            class="bottom-tooltip-container">
+                                                            <p>Amount is exclusive of GST</p>
+                                                            <i></i>
+                                                        </div></span>
+                                                </label>
+                                                <p class="policies-details-para"> ₹5,000</p>
+                                            </div>
+                                            <div class="policies-details-content" style="display: block;">
+                                                <p class="policies-details-title">Next Due Date</p>
+                                                <p class="policies-details-para">15 Jan 2024</p>
+                                            </div>
+                                            <div class="policies-details-content" style="display: block;">
+                                                <p class="policies-details-title">Payment Frequency</p>
+                                                <p class="policies-details-para"> Monthly </p>
+                                            </div>
+                                            <div class="policies-details-content" style="display: block;">
+                                                <p class="policies-details-title">Premium Term</p>
+                                                <p class="policies-details-para"> 10</p>
+                                            </div>
+                                            <div class="policies-details-content" style="display: block;">
+                                                <p class="policies-details-title">Policy Term</p>
+                                                <p class="policies-details-para"> 10</p>
+                                            </div>
+                                            <div class="policies-details-content" style="display: block;">
+                                                <p class="policies-details-title">Maturity Date</p>
+                                                <p class="policies-details-para">15 Feb 2033</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- policies holder details end -->
+                                    <!-- policies accordian start -->
+                                    <div class="my-policies-details-accordian-section" style="display: block;">
+                                        <div class="my-policies-details-accordian-wrappper">
+                                            <div class="my-policies-details-accordian-content-wrappper">
+                                                <p class="my-policies-details-accordian-title dsp-flex center just-between"
+                                                    data-layer="true"> Policy Information </p>
+                                                <div class="my-policies-details-accordian-data active">
+                                                    <div class="policy-info-section dsp-flex wrap">
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Policy Number:</p>
+                                                            <p class="policy-info-para pl-number-evt">20502248</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Issue Date:</p>
+                                                            <p class="policy-info-para issue-date-evt">15 Feb 2023</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Policy Status:</p>
+                                                            <p class="policy-info-para pl-status-evt">Active</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Sum Assured:</p>
+                                                            <p class="policy-info-para sum-assured-evt">₹4,20,000</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Policy Term:</p>
+                                                            <p class="policy-info-para pl-term-evt">10</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Premium Term:</p>
+                                                            <p class="policy-info-para premium-term-evt">10 Years</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Payment Frequency:</p>
+                                                            <p class="policy-info-para premium-freq-evt">Monthly</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Premium Amount:</p>
+                                                            <p class="policy-info-para premium-amt-evt">₹0</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Total Paid:</p>
+                                                            <p class="policy-info-para tatal-premium-paid-evt">₹55,000
+                                                            </p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Policy Nickname</p>
+                                                            <p class="policy-info-para pl-nickname-evt">-</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Rider Name</p>
+                                                            <p class="policy-info-para rider-name-evt">-</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Rider Sum Assured</p>
+                                                            <p class="policy-info-para rider-sum-assured-evt">₹0</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="my-policies-details-accordian-content-wrappper">
+                                                <p class="my-policies-details-accordian-title dsp-flex center just-between"
+                                                    data-layer="true"> Life Assured </p>
+                                                <div class="my-policies-details-accordian-data dsp-none">
+                                                    <div class="policy-info-section dsp-flex wrap">
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Name</p>
+                                                            <p class="policy-info-para no-life-assured-evt">
+                                                                ANANTHAKRISHNAN
+                                                                RAMARAJAN</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Email ID</p>
+                                                            <p class="policy-info-para email-id-evt">
+                                                                akshay.gavkar@deptagency.com
+                                                            </p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">DOB</p>
+                                                            <p class="policy-info-para dob-evt">22 Sep 1984</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Mobile Number</p>
+                                                            <p class="policy-info-para mobile-number-evt">7738870177</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="my-policies-details-accordian-content-wrappper">
+                                                <p class="my-policies-details-accordian-title dsp-flex center just-between"
+                                                    data-layer="true"> Proposer Details </p>
+                                                <div class="my-policies-details-accordian-data dsp-none">
+                                                    <div class="policy-info-section dsp-flex wrap">
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Policy Holder Name</p>
+                                                            <p class="policy-info-para not-pl-holder-evt">
+                                                                ANANTHAKRISHNAN
+                                                                RAMARAJAN
+                                                            </p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Proposer Name:</p>
+                                                            <p class="policy-info-para proposer-name-evt">
+                                                                ANANTHAKRISHNAN
+                                                                RAMARAJAN
+                                                            </p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">PAN No:</p>
+                                                            <p class="policy-info-para pan-number-evt">ANDPA8357N</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Education</p>
+                                                            <p class="policy-info-para education-evt">Graduate</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">DOB</p>
+                                                            <p class="policy-info-para dob-evt">22 Sep 1984</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Mobile Number</p>
+                                                            <p class="policy-info-para mobile-number-evt">7738870177</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Email ID</p>
+                                                            <p class="policy-info-para email-id-evt">
+                                                                akshay.gavkar@deptagency.com
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="my-policies-details-accordian-content-wrappper">
+                                                <p class="my-policies-details-accordian-title dsp-flex center just-between"
+                                                    data-layer="true"> Payment Information </p>
+                                                <div class="my-policies-details-accordian-data dsp-none">
+                                                    <div class="policy-info-section dsp-flex wrap">
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Next Premium Payment Date:</p>
+                                                            <p class="policy-info-para next-pp-date-evt">15 Jan 2024</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Premium Amount Due:</p>
+                                                            <p class="policy-info-para premium-amt-due-evt">₹0</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Payment Method:</p>
+                                                            <p class="policy-info-para pay-method-evt">Auto Debit</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Account Number:</p>
+                                                            <p class="policy-info-para acc-num-evt">XXXXXXXXXX1797</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Bank Name:</p>
+                                                            <p class="policy-info-para bank-name-evt">HDFC BANK -
+                                                                CHENNAI -
+                                                                MYLAPORE
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="my-policies-details-accordian-content-wrappper">
+                                                <p class="my-policies-details-accordian-title dsp-flex center just-between"
+                                                    data-layer="true">Fund Details/Fund Value Subscription </p>
+                                                <div class="my-policies-details-accordian-data dsp-none">
+                                                    <p class="subscribe_fund_txt  subscribe_fund_link"
+                                                        data-policy="20502248"
+                                                        data-linkredirect="/content/IFLcustomerportal/in/en/fund-value-subscription.html">
+                                                        Subscribe
+                                                        SMS</p>
+                                                    <div class="policy-info-section dsp-flex wrap"></div>
+                                                    <div class="bg-color-handle white-bg dsp-flex">
+                                                        <div class="parent">
+                                                            <div class="policy-info-contentt dsp-flex">
+                                                                <p class="policy-title">Total Invested</p>
+                                                                <p class="policy-para total-fund-alloc-evt">55000.00</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="parent">
+                                                            <div class="policy-info-contentt dsp-flex">
+                                                                <p class="policy-title">Current Fund Value</p>
+                                                                <p class="policy-para total-fund-alloc-evt">59712</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="parent">
+                                                            <div class="policy-info-contentt dsp-flex">
+                                                                <p class="policy-title">Total Profit and Loss</p>
+                                                                <p class="policy-para total-fund-alloc-evt">4712</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="policy-info-section dsp-flex wrap">
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Fund Name:</p>
+                                                            <p class="policy-info-para total-fund-alloc-evt">Debt 1</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">No. Of Units</p>
+                                                            <p class="policy-info-para total-fund-alloc-evt">1264</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Fund Value</p>
+                                                            <p class="policy-info-para total-fund-alloc-evt">28309</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Fund Allocation:</p>
+                                                            <p class="policy-info-para total-fund-alloc-evt">47.41%</p>
+                                                        </div>
+
+
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Fund Name:</p>
+                                                            <p class="policy-info-para total-fund-alloc-evt">Equity 1
+                                                            </p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">No. Of Units</p>
+                                                            <p class="policy-info-para total-fund-alloc-evt">451</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Fund Value</p>
+                                                            <p class="policy-info-para total-fund-alloc-evt">18778</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Fund Allocation:</p>
+                                                            <p class="policy-info-para total-fund-alloc-evt">31.45%</p>
+                                                        </div>
+
+
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Fund Name:</p>
+                                                            <p class="policy-info-para total-fund-alloc-evt">Value</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">No. Of Units</p>
+                                                            <p class="policy-info-para total-fund-alloc-evt">275</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Fund Value</p>
+                                                            <p class="policy-info-para total-fund-alloc-evt">12625</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Fund Allocation:</p>
+                                                            <p class="policy-info-para total-fund-alloc-evt">21.14%</p>
+                                                        </div>
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="my-policies-details-accordian-content-wrappper">
+                                                <p class="my-policies-details-accordian-title dsp-flex center just-between"
+                                                    data-layer="true"> Nominee Details </p>
+                                                <div class="my-policies-details-accordian-data dsp-none">
+                                                    <div class="nomieeWrapper">
+                                                        <h3>Nominee Details 1</h3>
+                                                        <div class="policy-info-section dsp-flex wrap">
+                                                            <div class="policy-info-content">
+                                                                <p class="policy-info-title">Name:</p>
+                                                                <p class="policy-info-para pl-name-evt"> RAMARAJAN
+                                                                    APPUSWAMY
+                                                                </p>
+                                                            </div>
+                                                            <div class="policy-info-content">
+                                                                <p class="policy-info-title">Relationship:</p>
+                                                                <p class="policy-info-para pl-relationship-evt">Father
+                                                                </p>
+                                                            </div>
+                                                            <div class="policy-info-content">
+                                                                <p class="policy-info-title">Allocation</p>
+                                                                <p class="policy-info-para pl-allocation-evt">100%</p>
+                                                            </div>
+                                                            <div class="policy-info-content">
+                                                                <p class="policy-info-title">Date of Birth:</p>
+                                                                <p class="policy-info-para dob-evt">08 Oct 1951</p>
+                                                            </div>
+                                                        </div>
+                                                        <h3>Appointee</h3>
+                                                        <div class="policy-info-section dsp-flex wrap">
+                                                            <div class="policy-info-content">
+                                                                <p class="policy-info-title">Name:</p>
+                                                                <p class="policy-info-para pl-name-evt"> raj Kumar </p>
+                                                            </div>
+                                                            <div class="policy-info-content">
+                                                                <p class="policy-info-title">Relationship:</p>
+                                                                <p class="policy-info-para pl-relationship-evt"> </p>
+                                                            </div>
+                                                            <div class="policy-info-content">
+                                                                <p class="policy-info-title">Mobile Number :</p>
+                                                                <p class="policy-info-para pl-allocation-evt"> 0</p>
+                                                            </div>
+                                                            <div class="policy-info-content">
+                                                                <p class="policy-info-title">Date of Birth:</p>
+                                                                <p class="policy-info-para dob-evt">15 Jun 1980</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="my-policies-details-accordian-content-wrappper">
+                                                <p class="my-policies-details-accordian-title dsp-flex center just-between"
+                                                    data-layer="true"> Accrued Bonus </p>
+                                                <div class="my-policies-details-accordian-data dsp-none">
+                                                    <div class="policy-info-section dsp-flex wrap">
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Guaranteed Addition</p>
+                                                            <p class="policy-info-para pl-guaranteed-evt">₹0</p>
+                                                        </div>
+                                                        <div class="policy-info-content">
+                                                            <p class="policy-info-title">Revisionary</p>
+                                                            <p class="policy-info-para pl-revisionary-evt">₹0</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- policies accordian end -->
+                                    <!-- btn section start -->
+                                    <div class="my-policies-btn-section" style="display: block;">
+                                        <div class="nominee-btn-wrapper dsp-flex" data-policy="20502248">
+                                            <button class="cancel-btn my-policies-hide-btn view_hide_analytics"
+                                                data-analytics="Hide Details" data-layer="true">
+                                                Hide Details
+                                            </button>
+                                            <button data-check-pol="20502248"
+                                                class="update-btn update-btn-hni my-policies-pay-premium   cp_payredirect "
+                                                data-paycheck="false" data-redirect="15 Jan 2024"> Pay Now</button>
+                                        </div>
+                                    </div>
+                                    <!-- btn section end -->
+                                </div>
+                                <!-- policies title and status section end -->
+                                <!-- btn view details start -->
+                                <div class="my-policies-view-details-btn-section">
+                                    <div class="nominee-btn-wrapper mob-flex-100 dsp-flex" data-policy="20502248">
+                                        <button
+                                            class="cancel-btn d-btn my-policies-view-details-btn view_hide_analytics"
+                                            data-analytics="View details" data-layer="true" style="display: none;">
+                                            View details
+                                        </button>
+                                        <button data-check-pol="20502248"
+                                            class="update-btn update-btn-hni d-btn re-new-btn cp_payredirect  "
+                                            data-paycheck="false" data-redirect="15 Jan 2024" style="display: none;">Pay
+                                            Now</button>
+                                    </div>
+                                    <div>
+                                        <!-- btn view details end  -->
+                                        <!-- policies pdf download section start -->
+                                        <div class="my-policies-download-pdf-section" style="display: block;">
+                                            <div class="my-policies-download-pdf-title">You may also want to know</div>
+                                            <div class="my-policies-download-pdf-content">
+                                                <ul class="download-pdf-lists dsp-flex center wrap w-100">
+                                                    <li data-analytics="Download Statement"
+                                                        data-href="/content/IFLcustomerportal/in/en/download-statement-page.html"
+                                                        data-layer="true"
+                                                        class="download-pdf-details mypolicy_quickLinks_analytics center dsp-flex   "
+                                                        data-policy="20502248">
+                                                        <img class="download-pdf-icon "
+                                                            src="/content/dam/ifliwebsite/icons/download-pdf.svg"
+                                                            alt="download-pdf">
+                                                        <a data-href="/content/IFLcustomerportal/in/en/download-statement-page.html"
+                                                            class="download-pdf-title">Download Statement</a>
+                                                    </li>
+                                                    <li data-analytics="Email Policy Summary"
+                                                        data-href="/content/IFLcustomerportal/in/en/download-statement-page.html"
+                                                        data-layer="true"
+                                                        class="download-pdf-details mypolicy_quickLinks_analytics center dsp-flex   "
+                                                        data-policy="20502248">
+                                                        <img class="download-pdf-icon "
+                                                            src="/content/dam/ifliwebsite/icons/contract-blue-icon.svg"
+                                                            alt="download-pdf">
+                                                        <a data-href="/content/IFLcustomerportal/in/en/download-statement-page.html"
+                                                            class="download-pdf-title">Email Policy Summary</a>
+                                                    </li>
+                                                    <li data-analytics="Payment History"
+                                                        data-href="/content/IFLcustomerportal/in/en/download-statement-page.html"
+                                                        data-layer="true"
+                                                        class="download-pdf-details mypolicy_quickLinks_analytics center dsp-flex   "
+                                                        data-policy="20502248">
+                                                        <img class="download-pdf-icon "
+                                                            src="/content/dam/ifliwebsite/icons/contract-blue-icon.svg"
+                                                            alt="download-pdf">
+                                                        <a data-href="/content/IFLcustomerportal/in/en/download-statement-page.html"
+                                                            class="download-pdf-title">Payment History</a>
+                                                    </li>
+                                                    <li data-analytics="Download Premium Receipt"
+                                                        data-href="/content/IFLcustomerportal/in/en/download-statement-page.html"
+                                                        data-layer="true"
+                                                        class="download-pdf-details mypolicy_quickLinks_analytics center dsp-flex   "
+                                                        data-policy="20502248">
+                                                        <img class="download-pdf-icon "
+                                                            src="/content/dam/ifliwebsite/icons/contract-blue-icon.svg"
+                                                            alt="download-pdf">
+                                                        <a data-href="/content/IFLcustomerportal/in/en/download-statement-page.html"
+                                                            class="download-pdf-title">Download Premium Receipt</a>
+                                                    </li>
+                                                    <li data-analytics="Policy Document Download"
+                                                        data-href="/content/IFLcustomerportal/in/en/download-statement-page.html"
+                                                        data-layer="true"
+                                                        class="download-pdf-details mypolicy_quickLinks_analytics center dsp-flex   "
+                                                        data-policy="20502248">
+                                                        <img class="download-pdf-icon "
+                                                            src="/content/dam/ifliwebsite/icons/download-pdf.svg"
+                                                            alt="download-pdf">
+                                                        <a data-href="/content/IFLcustomerportal/in/en/download-statement-page.html"
+                                                            class="download-pdf-title">Policy Document Download</a>
+                                                    </li>
+                                                    <li data-analytics="Autopay Enable" data-href="javascript:void(0)"
+                                                        data-layer="true"
+                                                        class="download-pdf-details mypolicy_quickLinks_analytics center dsp-flex   si_mandate_redirect"
+                                                        data-policy="20502248">
+                                                        <img class="download-pdf-icon "
+                                                            src="/content/dam/ifliwebsite/icons/download-pdf.svg"
+                                                            alt="download-pdf">
+                                                        <a data-href="javascript:void(0)"
+                                                            class="download-pdf-title">Autopay
+                                                            Enable</a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <!-- policies pdf download section end -->
+                                    </div>
+                                    <!-- common div end -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="my-policies-other-content dsp-none"></div>
+                    </div>
+                    <!-- my-policies details end -->
+                </div>
+            </div>
+        </div>
+        <div class="policy-tab__container" data-tab-container="2" style="display: none;"></div>
+        <div class="policy-tab__container" data-tab-container="3" style="display: none;"></div>
+    </div>
+</section>

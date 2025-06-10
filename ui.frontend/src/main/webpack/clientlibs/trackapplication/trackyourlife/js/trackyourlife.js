@@ -609,3 +609,13 @@ function otpCursorShift() {
         })
     }
 }
+
+$("#giftform").on("click",function(e){
+    $("#giftverifyotp").css("display","block");
+    $(e.currentTarget).css("display","none");
+});
+
+$("#giftverifyotp").on("click",function(e){
+    $(e.currentTarget).css("display","none");
+    $("#policydetails").css("display","flex");
+});
