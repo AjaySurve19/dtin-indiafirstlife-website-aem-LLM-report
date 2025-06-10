@@ -194,10 +194,6 @@
 .talk-to-advisory {
     font-family: $gotham-pro;
 
-    @include mobile {
-        display: none;
-    }
-
     >.cmp-container {
         background: #EDF4FD;
         border-radius: 16px;

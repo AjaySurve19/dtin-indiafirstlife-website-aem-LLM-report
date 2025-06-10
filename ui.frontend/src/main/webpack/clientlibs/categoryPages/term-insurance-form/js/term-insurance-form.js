@@ -1,7 +1,167 @@
+import { isFormValid } from "../../../navigationifl/header/js/validation";
+import { callTokenization, callGetLeadCreationApi } from "./api";
+
 document.addEventListener('DOMContentLoaded', function () {
 
     dobCalenderInitialization();
     crossIconFunctionalityEvents();
+    let cookieObj = {};
+
+    const allWrappers = document.querySelectorAll(".term-insurance-form .input-wrapper");
+
+    const proceedBtn = document.getElementById("proceed-btn");
+    const quoteBtn = document.getElementById("personalized-quote");
+     // Show only first 3 input-wrapper elements
+     allWrappers.forEach((wrapper, index) => {
+        wrapper.classList.toggle("visible", index < 3);
+    });
+
+    proceedBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        e.preventDefault(); // Prevent form submission
+        var form = $('.term-insurance-form:visible');
+        var formvaldation = isFormValid(form);
+        
+        if (form.find('input').hasClass('error-active')) {
+            formvaldation = false
+        }
+
+        if (formvaldation) {
+
+            var input = form[0].querySelectorAll('input');
+
+            input.forEach(function (inputEle) {
+                if (inputEle && inputEle.type == 'text') {
+                    var inputName = inputEle.name;
+                    var inputValue = inputEle.value;
+
+                    // Check if the input has a value
+                    if (inputValue.trim() !== "") {
+                        // Store the input value in the object with its key name
+                        cookieObj[inputName] = inputValue;
+                    }
+                }
+            });
+
+            var dropdowns = form[0].querySelectorAll('.dropdown_container');
+
+            dropdowns.forEach(function (dropdown) {
+                // Get the class used to determine the key
+                var classList = Array.from(dropdown.classList).filter(cls => cls !== 'dropdown_container' && cls !== 'term-campaign-dropdown');
+
+                if (classList.length > 0) {
+                    // Convert kebab-case class to camelCase key
+                    var key = classList[0].replace(/-([a-z])/g, (_, char) => char.toUpperCase());
+
+                    // Find the <li> or <a> element with class 'active'
+                    var activeItem = dropdown.querySelector('li.active a');
+                    if (activeItem && activeItem.dataset.value) {
+                        cookieObj[key] = activeItem.dataset.value;
+                    }
+                }
+            });
+
+
+            // Toggle visibility: show remaining, hide first 3
+            allWrappers.forEach((wrapper, index) => {
+                wrapper.classList.toggle("visible", index >= 3);
+            });
+
+            // Optionally hide the first 3
+            allWrappers.forEach((wrapper, index) => {
+                if (index < 3) wrapper.classList.remove("visible");
+            });
+
+            proceedBtn.style.display = "none";
+            quoteBtn.style.display = "block";
+            document.querySelector('.checkbox-wrapper').style.display = "block";
+
+        }
+
+    });
+
+    quoteBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        e.preventDefault(); // Prevent form submission
+        var form = $('.term-insurance-form:visible');
+        var formvaldation = isFormValid(form);
+        
+        if (form.find('input').hasClass('error-active')) {
+            formvaldation = false
+        }
+
+        if (formvaldation) {
+
+            var input = form[0].querySelectorAll('input');
+
+            input.forEach(function (inputEle) {
+                if (inputEle && inputEle.type == 'text') {
+                    var inputName = inputEle.name;
+                    var inputValue = inputEle.value;
+
+                    // Check if the input has a value
+                    if (inputValue.trim() !== "") {
+                        // Store the input value in the object with its key name
+                        cookieObj[inputName] = inputValue;
+                    }
+                }
+            });
+
+            var dropdowns = form[0].querySelectorAll('.dropdown_container');
+
+            dropdowns.forEach(function (dropdown) {
+                // Get the class used to determine the key
+                var classList = Array.from(dropdown.classList).filter(cls => cls !== 'dropdown_container' && cls !== 'term-campaign-dropdown');
+
+                if (classList.length > 0) {
+                    // Convert kebab-case class to camelCase key
+                    var key = classList[0].replace(/-([a-z])/g, (_, char) => char.toUpperCase());
+
+                    // Find the <li> or <a> element with class 'active'
+                    var activeItem = dropdown.querySelector('li.active a');
+                    if (activeItem && activeItem.dataset.value) {
+                        cookieObj[key] = activeItem.dataset.value;
+                    }
+                }
+            });
+
+
+
+            let objString = JSON.stringify(cookieObj);
+            if (localStorage.hasOwnProperty('cookieObj')) {
+                localStorage.removeItem('cookieObj')
+            }
+            localStorage.setItem('cookieObj', objString);
+            cookieObj = {};
+            document.cookie = "*.indiafirst.com=" + encodeURIComponent(objString) + "; domain=*." +
+            location.hostname.split('.').reverse()[1] + "." +
+            location.hostname.split('.').reverse()[0] + "; path=/"
+
+            callTokenization().then(function (access_token) {
+            
+                callGetLeadCreationApi(access_token).then(function (res) {
+                    console.log(res);
+
+                    var elememt = "";
+                    if (e.currentTarget != null) {
+                        elememt = e.currentTarget;
+                    } else {
+                        elememt = e.target;
+                    }
+
+                    if (elememt.hasAttribute("data-sucess-redirect")) {
+                        location.href = elememt.getAttribute("data-sucess-redirect");
+                    }
+                    form[0].reset();
+                }).catch(function (error) {
+                    console.log(error);
+                })
+
+            }).catch(function (error) {
+                console.error(error);
+            })
+        }
+    });
 
 
 });

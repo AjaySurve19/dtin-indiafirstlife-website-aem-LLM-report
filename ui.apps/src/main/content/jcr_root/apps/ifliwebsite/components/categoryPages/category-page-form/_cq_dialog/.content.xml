@@ -179,11 +179,21 @@
                     </items>
                 </field>
             </checkboxMultifield>
+            <proceedButtonName
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldLabel="Enter Proceed Button Name"
+                name="./proceedButtonName"/>
             <buttonName
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                 fieldLabel="Enter Button Name"
                 name="./buttonName"/>
+            <buttonRedirect
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldLabel="buttonRedirect"
+                name="./buttonRedirect"/>
         </items>
     </content>
 </jcr:root>

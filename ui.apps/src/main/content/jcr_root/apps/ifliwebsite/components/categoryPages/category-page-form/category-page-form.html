@@ -16,6 +16,7 @@
                                             <input type="text" class="term-insurance-form-input ${inputItemInner.termInputId}"
                                                 data-validation="${inputItemInner.termInputValidation}"
                                                 id="${inputItemInner.termInputId}"
+                                                name="${inputItemInner.termInputId}"
                                                 placeholder="${inputItemInner.termInputPlaceholder}"
                                                 maxlength="${inputItemInner.termInputMaxLength}">
                                             <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
@@ -56,6 +57,8 @@
                     </sly>
                 </sly>
             </sly>
+            <button class="proceed-btn" id="proceed-btn"
+            data-sly-test="${properties.proceedButtonName}">${properties.proceedButtonName}</button>
             <sly data-sly-list="${resource.children}">
                 <sly data-sly-test="${item.name=='checkboxMultifield'}">
                     <sly data-sly-list.listItem="${item.children}">
@@ -73,7 +76,7 @@
                     </sly>
                 </sly>
             </sly>
-            <button class="personalized-quote" id="personalized-quote"
+            <button class="personalized-quote" id="personalized-quote" data-sucess-redirect="${properties.buttonRedirect}"
                 data-sly-test="${properties.buttonName}">${properties.buttonName}</button>
         </form>
     </div>
