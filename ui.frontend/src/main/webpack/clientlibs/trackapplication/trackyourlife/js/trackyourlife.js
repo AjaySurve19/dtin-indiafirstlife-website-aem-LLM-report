@@ -610,12 +610,12 @@ function otpCursorShift() {
     }
 }
 
-$("#giftform").on("click",function(e){
+$(".gift-city #giftform .gift-city-login").on("click",function(e){
     $("#giftverifyotp").css("display","block");
-    $(e.currentTarget).css("display","none");
+    $(e.currentTarget.closest("#giftform")).css("display","none");
 });
 
-$("#giftverifyotp").on("click",function(e){
-    $(e.currentTarget).css("display","none");
+$(".gift-city #giftverifyotp .loginformcomponent__getotpbun").on("click",function(e){
+    $(e.currentTarget.closest("#giftverifyotp")).css("display","none");
     $("#policydetails").css("display","flex");
 });
