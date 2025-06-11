@@ -1,5 +1,5 @@
 <div class="trackyourlife">
-    <div class="left-track-section" id="giftform">
+    <div class="left-track-section" id="${properties.giftcity == 'true' ? 'giftform' : ''}">  <!-- gift city id added -->
         <div class="tracklife-header">
             <sly data-sly-resource="${'header' @resourceType='/apps/ifliwebsite/components/title'}" />
         </div>
@@ -69,8 +69,8 @@
 
 
     </div>
-
-    <div class="veryfyotp" id="giftverifyotp" style="display: none;">
+    <!-- Gft city otp start -->
+    <div class="veryfyotp" id="${properties.giftcity == 'true' ? 'giftverifyotp' : ''}" style="display: none;"> 
         <div class="loginformcomponent__headingsection">
             <h1 class="loginformcomponent__loginformheading">OTP Verification </h1>
             <h2 class="loginformcomponent__loginformsubheading" data-otptextauthmob="mobile number" data-otptextauthemail=" email id" data-otptextauthandtext="and">Verify the 6-digit code sent to your registered <span class="ifl-cp-user-mob" id="otpscreen-data"><span class="email-mobile-txt">mobile number</span> +91 <span class="ifl-cp-user-mob">XXXXXXX177</span><span class="email-mobile-txt"> and email id</span> <span class="ifl-cp-user-mob">XXXXXXXXXXXXX@deptagency.com</span></span></h2>
@@ -100,5 +100,46 @@
         <div class="loginformcomponent__getotpbutton">
             <button class="loginformcomponent__getotpbun login-otp-verify-btn_analytics" id="validate-otp">Verify OTP</button>
         </div>  
+    </div>
+    <!-- Gft city otp end -->
+
+</div>
+
+<div class="surrender-otp-popup" id="popup">
+    <div class="otp-popup form-popup">
+        <div class="close-pop">
+            <img class="close-btn" id="closePopupBtn" src="/content/dam/ifliwebsite/icons/discard-black.svg"
+                alt="closebtn">
+        </div>
+        <div class="mobile-wrap dsp-none"><span></span></div>
+        <div class="otp-heading">
+            <h6>${properties.verifyotp}</h6>
+            <p>${properties.textdigit}<span class="otp-mobile-number">+91 98802 15501</span></p>
+        </div>
+        <div class="sur-frm-wrps">
+            <div class="otp-validation">
+                <p>${properties.enterotp}</p>
+                <div class="otp-input-wrapper input_wrapper" data-validation="otpValidation">
+                    <input type="text" class="otp-inputs" maxlength="1" id="otpfirstfield">
+                    <input type="text" class="otp-inputs" maxlength="1">
+                    <input type="text" class="otp-inputs" maxlength="1">
+                    <input type="text" class="otp-inputs" maxlength="1">
+                    <input type="text" class="otp-inputs" maxlength="1">
+                    <input type="text" class="otp-inputs" maxlength="1">
+                </div>
+                <span class="error-txt error-pop api-error"></span>
+                <p class="otp-timer"><span>OTP will expire in </span><span class="expired">60</span> seconds</p>
+                <div class="error-pop-mobn dsp-none">Did not receive OTP? <a class="resend-otp" href="#">Resend</a>
+                </div>
+            </div>
+            <div class="otp-btn">
+                <button class=" cancel-btn dsp-none">${properties.cancelbtn}</button>
+                <button class="verify-btn " id="openPopupBtn">${properties.verifyotpbtn}</button>
+                <!-- <button class="verify-btn" id="verify-otp-btn">Verify OPT</button> -->
+
+            </div>
+            <p class="face-issues">${properties.faceingissue}<a
+                    href="${properties.clicklink}">${properties.clickhere}</a></p>
+        </div>
     </div>
 </div>
