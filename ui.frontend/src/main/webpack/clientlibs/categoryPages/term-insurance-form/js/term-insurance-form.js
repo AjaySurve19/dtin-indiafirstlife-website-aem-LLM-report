@@ -1,5 +1,6 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
-import { callTokenization, callGetLeadCreationApi } from "./api";
+// import { callTokenization, callGetLeadCreationApi } from "./api";
+import { callTokenization, callGetLeadCreationApi, callTokenLead, callGoalsHome } from "./api";
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -138,7 +139,6 @@ document.addEventListener('DOMContentLoaded', function () {
             location.hostname.split('.').reverse()[0] + "; path=/"
 
             callTokenization().then(function (access_token) {
-            
                 callGetLeadCreationApi(access_token).then(function (res) {
                     console.log(res);
 
@@ -149,8 +149,38 @@ document.addEventListener('DOMContentLoaded', function () {
                         elememt = e.target;
                     }
 
-                    if (elememt.hasAttribute("data-sucess-redirect")) {
-                        location.href = elememt.getAttribute("data-sucess-redirect");
+                    if (elememt.hasAttribute("data-sucess-redirect")  && elememt.getAttribute("data-sucess-redirect") != "null" && elememt.getAttribute("data-sucess-redirect") != "") {
+                        // callTokenLead().then(function (access_token) {
+                            // let popupParentEle = elememt.parentElement.parentElement;
+                            // callGoalsHome(access_token, res, popupParentEle).then(function (res) {
+                            //     console.log(res);
+
+                            //     let detailsObj = aes.decrypt(secretKey, res.response);
+                            //     detailsObj = JSON.parse(detailsObj);
+
+                            //     let basicDetailsObj = {};
+
+                            //     let productKey = popupParentEle.parentElement.parentElement.dataset.productkey;
+                            //     let productId = popupParentEle.querySelector('input[name=productId]').value;
+                            //     let productName = popupParentEle.querySelector('input[name=productName]').value;
+                            //     let planCode = popupParentEle.querySelector('input[name=planCode]').value;
+
+                            //     basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
+
+                            //     console.log(basicDetailsObj);
+
+                            //     let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
+
+                            //     location.href = redirectionLink + "?details=" + encryptBasicDetailsObj;
+                            // }).catch(function (error) {
+                            //     console.error(error);
+                            // })
+                        // }).catch(function (error) {
+                            // console.error(error);
+                        // })
+
+
+                        // location.href = elememt.getAttribute("data-sucess-redirect");
                     }
                     form[0].reset();
                 }).catch(function (error) {
