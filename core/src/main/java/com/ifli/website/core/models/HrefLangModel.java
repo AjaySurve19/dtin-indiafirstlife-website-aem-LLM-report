@@ -185,8 +185,9 @@ public class HrefLangModel{
 		}else if(pagePath.startsWith("/content/ifliwebsite/in/mr")){
 			langCode="mr-in";
 		}
-		// else if(pagePath.startsWith("/content/ifliwebsite/in/ta")){
-		// 	langCode="ta-in";
+		else if(pagePath.startsWith("/content/ifliwebsite/in/ta")){
+			langCode="ta-in";
+		}
 		// }else if(pagePath.startsWith("/content/ifliwebsite/in/bn")){
 		// 	langCode="bn-in";
 		// }
