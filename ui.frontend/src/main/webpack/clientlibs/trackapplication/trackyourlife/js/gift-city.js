@@ -55,6 +55,11 @@ $(".gift-city #giftverifyotp .loginformcomponent__getotpbutton #validate-otp").o
                 console.log(resp);
                 let giftCityPolicyLocatorData = JSON.stringify(resp.policyLocator);
                 sessionStorage.setItem("giftCityPolicyLocatorData", giftCityPolicyLocatorData);
+                let redirectionLink = $("#giftform").attr("data-gift-city-redirection");
+                if(redirectionLink){
+                    let fullDomain = window.location.origin;
+                    window.location.href = fullDomain + redirectionLink;
+                }
             });
         });
         

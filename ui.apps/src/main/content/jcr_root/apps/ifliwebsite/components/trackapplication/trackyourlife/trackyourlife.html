@@ -1,5 +1,5 @@
 <div class="trackyourlife">
-    <div class="left-track-section" id="${properties.giftcity == 'true' ? 'giftform' : ''}">  <!-- gift city id added -->
+    <div class="left-track-section" id="${properties.giftcity == 'true' ? 'giftform' : ''}"  data-gift-city-redirection = ${properties.giftCityPageLink}>  <!-- gift city id added -->
         <div class="tracklife-header">
             <sly data-sly-resource="${'header' @resourceType='/apps/ifliwebsite/components/title'}" />
         </div>
