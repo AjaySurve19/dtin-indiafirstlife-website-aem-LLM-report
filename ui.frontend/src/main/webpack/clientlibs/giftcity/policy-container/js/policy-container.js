@@ -8,7 +8,8 @@ function clickEvtTabs(){
         $(event.currentTarget).addClass("active");
         $(`.policy-tab__container-wrapper .policy-tab__container[data-tab-container="${event.currentTarget.dataset.tabItem}"]`).css("display", "block");
     });
-
+}
+function clickAccordianEvent(){
     $(".my-policy-container .my-policies-details-accordian-title").on("click", function (event) {
         /* $(".my-policy-container .my-policies-details-accordian-title").removeClass("active");
         $(".my-policy-container .my-policies-details-accordian-data").addClass("dsp-none"); */
@@ -132,11 +133,11 @@ function renderPolicyDetailsHtml(jsonres,index) {
         <div class="policies-details-first-section dsp-flex w-100 wrap">
             <div class="policies-details-content" style="display: block;">
                 <p class="policies-details-title">Policy Number</p>
-                <p class="policies-details-para"> 20502248 </p>
+                <p class="policies-details-para">${policyInfo['Policy Number']}</p>
             </div>
             <div class="policies-details-content" style="display: block;">
                 <p class="policies-details-title">Sum Assured</p>
-                <p class="policies-details-para"> ₹4,20,000</p>
+                <p class="policies-details-para">${policyInfo['Sum Assured']}</p>
             </div>
             <div class="policies-details-content " style="display: block;">
                 <label class="policies-details-title">Next Due Premium Amount
@@ -160,19 +161,19 @@ function renderPolicyDetailsHtml(jsonres,index) {
             </div>
             <div class="policies-details-content" style="display: block;">
                 <p class="policies-details-title">Payment Frequency</p>
-                <p class="policies-details-para"> Monthly </p>
+                <p class="policies-details-para">${policyInfo['Payment Frequency']}</p>
             </div>
             <div class="policies-details-content" style="display: block;">
                 <p class="policies-details-title">Premium Term</p>
-                <p class="policies-details-para"> 10</p>
+                <p class="policies-details-para">${policyInfo['Premium Term']}</p>
             </div>
             <div class="policies-details-content" style="display: block;">
                 <p class="policies-details-title">Policy Term</p>
-                <p class="policies-details-para"> 10</p>
+                <p class="policies-details-para">${policyInfo['Policy Term']}</p>
             </div>
             <div class="policies-details-content" style="display: block;">
                 <p class="policies-details-title">Maturity Date</p>
-                <p class="policies-details-para">15 Feb 2033</p>
+                <p class="policies-details-para">-</p>
             </div>
         </div>
     </div>`;
@@ -239,8 +240,8 @@ function renderPolicyDetailsHtml(jsonres,index) {
     var lifeAssure = jsonres.TranxResponse["Life Assured"][0];
     if(lifeAssure){
         var lifeAssurehtml = `<div class="my-policies-details-accordian-content-wrappper">
-            <p class="my-policies-details-accordian-title dsp-flex center just-between active" data-layer="true"> Life Assured </p>
-            <div class="my-policies-details-accordian-data">
+            <p class="my-policies-details-accordian-title dsp-flex center just-between" data-layer="true"> Life Assured </p>
+            <div class="my-policies-details-accordian-data dsp-none">
                 <div class="policy-info-section dsp-flex wrap">
                     <div class="policy-info-content">
                         <p class="policy-info-title">Name</p>
@@ -263,7 +264,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
                 </div>
             </div>
         </div>`
-
+        accordianWrapper.innerHTML += lifeAssurehtml;
         // console.log(lifeAssurehtml);
     }
 
@@ -271,23 +272,29 @@ function renderPolicyDetailsHtml(jsonres,index) {
 
     /* paymentInfo Html */
     var paymentInfo = jsonres.TranxResponse['Payment Info'][0];
-    var paymentInfohtml = `<div class="my-policies-details-accordian-content-wrappper">
-        <p class="my-policies-details-accordian-title dsp-flex center just-between active" data-layer="true"> Life Assured </p>
-        <div class="my-policies-details-accordian-data">
-            <div class="policy-info-section dsp-flex wrap">
-                <div class="policy-info-content">
-                    <p class="policy-info-title">Premium Amount Date</p>
-                    <p class="policy-info-para no-life-assured-evt">${paymentInfo['Premium Amount Date']}</p>
+    if(paymentInfo){
+        var paymentInfohtml = `<div class="my-policies-details-accordian-content-wrappper">
+            <p class="my-policies-details-accordian-title dsp-flex center just-between" data-layer="true"> Life Assured </p>
+            <div class="my-policies-details-accordian-data dsp-none">
+                <div class="policy-info-section dsp-flex wrap">
+                    <div class="policy-info-content">
+                        <p class="policy-info-title">Premium Amount Date</p>
+                        <p class="policy-info-para no-life-assured-evt">${paymentInfo['Premium Amount Date']}</p>
+                    </div>
+                    
                 </div>
-                
             </div>
-        </div>
-    </div>`;
+        </div>`;
+        accordianWrapper.innerHTML += paymentInfohtml;
+        // console.log(paymentInfohtml);
+    }
 
-    // console.log(paymentInfohtml);
 
     var proposalDetails = jsonres.TranxResponse['Proposer'][0];
-    var proposalDetailsHtml = `<div class="my-policies-details-accordian-data dsp-none">
+    if(proposalDetails){
+    var proposalDetailsHtml = `<div class="my-policies-details-accordian-content-wrappper">
+                        <p class="my-policies-details-accordian-title dsp-flex center just-between" data-layer="true"> Proposer Details </p>
+                        <div class="my-policies-details-accordian-data dsp-none">
                 <div class="policy-info-section dsp-flex wrap">
                     <div class="policy-info-content">
                         <p class="policy-info-title">Policy Holder Name</p>
@@ -324,12 +331,16 @@ function renderPolicyDetailsHtml(jsonres,index) {
                         </p>
                     </div>
                 </div>
+            </div>
             </div>`;
 
+            accordianWrapper.innerHTML += proposalDetailsHtml;
             // console.log(proposalDetailsHtml);
+    }
 
     /* nomineeDetails Html */
     var nomineeDetails = jsonres.TranxResponse['Nominee Details'];
+    if(nomineeDetails){
     var nomineehtml = "";
     nomineeDetails.forEach((nominee, index) => {
         nomineehtml += `<div class="nomieeWrapper">
@@ -361,10 +372,13 @@ function renderPolicyDetailsHtml(jsonres,index) {
             </div>`
     });
     var nomineeDetailsHtml = `<div class="my-policies-details-accordian-data">${nomineehtml}</div>`;
+    /* accordianWrapper.innerHTML += nomineeDetailsHtml; */
     // // console.log(nomineeDetailsHtml);
+    }
 
      /* fundDetails Html */
     var fundDetails = jsonres.TranxResponse['Fund Details'];
+    if(fundDetails){
     var fundhtml = "";
     fundDetails.forEach((fundData, index) => {
         fundhtml += `
@@ -390,6 +404,8 @@ function renderPolicyDetailsHtml(jsonres,index) {
     });
     var fundDetailsHtml = `<div class="my-policies-details-accordian-data"> ${nomineehtml}   </div>`;
     // // console.log(fundDetailsHtml);
+    /* accordianWrapper.innerHTML += fundDetailsHtml; */
+}
 
 
 
@@ -399,5 +415,5 @@ function renderPolicyDetailsHtml(jsonres,index) {
     showBorderWrapper.append(commonMyPolicySection);
     policyWrapperContainer.append(showBorderWrapper);
     mainContainer.append(policyWrapperContainer);
-    
+    clickAccordianEvent();
 }
