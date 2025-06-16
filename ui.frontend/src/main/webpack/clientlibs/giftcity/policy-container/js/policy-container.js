@@ -133,11 +133,11 @@ function renderPolicyDetailsHtml(jsonres,index) {
         <div class="policies-details-first-section dsp-flex w-100 wrap">
             <div class="policies-details-content" style="display: block;">
                 <p class="policies-details-title">Policy Number</p>
-                <p class="policies-details-para">${policyInfo['Policy Number']}</p>
+                <p class="policies-details-para">${policyInfo['Policy Number'] ? policyInfo['Policy Number'] : 'NA'}</p>
             </div>
             <div class="policies-details-content" style="display: block;">
                 <p class="policies-details-title">Sum Assured</p>
-                <p class="policies-details-para">${policyInfo['Sum Assured']}</p>
+                <p class="policies-details-para"> $${policyInfo['Sum Assured'] ? policyInfo['Sum Assured'] : 'NA'}</p>
             </div>
             <div class="policies-details-content " style="display: block;">
                 <label class="policies-details-title">Next Due Premium Amount
@@ -146,18 +146,13 @@ function renderPolicyDetailsHtml(jsonres,index) {
                 <p class="policies-details-para"> -</p>
             </div>
             <div class="policies-details-content " style="display: block;">
-                <label class="policies-details-title">Total Premium Amount <span
-                        class="ifl-cp-bottom-tooltip">i<div
-                            class="bottom-tooltip-container">
-                            <p>Amount is exclusive of GST</p>
-                            <i></i>
-                        </div></span>
+                <label class="policies-details-title">Total Premium Amount
                 </label>
-                <p class="policies-details-para"> ₹5,000</p>
+                <p class="policies-details-para"> ${policyInfo['Premium Amount'] ? policyInfo['Premium Amount'] : policyInfo['Premium Amount']}</p>
             </div>
             <div class="policies-details-content" style="display: block;">
-                <p class="policies-details-title">Next Due Date</p>
-                <p class="policies-details-para">15 Jan 2024</p>
+                <p class="policies-details-title">Due Date</p>
+                <p class="policies-details-para">-</p>
             </div>
             <div class="policies-details-content" style="display: block;">
                 <p class="policies-details-title">Payment Frequency</p>
@@ -188,8 +183,8 @@ function renderPolicyDetailsHtml(jsonres,index) {
 
     if (policyInfo) {
         policyDetailshtml   = `<div class="my-policies-details-accordian-content-wrappper">
-        <p class="my-policies-details-accordian-title dsp-flex center just-between active" data-layer="true"> Policy Information </p>
-        <div class="my-policies-details-accordian-data active">
+        <p class="my-policies-details-accordian-title dsp-flex center just-between" data-layer="true"> Policy Information </p>
+        <div class="my-policies-details-accordian-data dsp-none">
             <div class="policy-info-section dsp-flex wrap">
                 <div class="policy-info-content">
                     <p class="policy-info-title">Policy Number:</p>
@@ -205,7 +200,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
                 </div>
                 <div class="policy-info-content">
                     <p class="policy-info-title">Sum Assured:</p>
-                    <p class="policy-info-para sum-assured-evt">${policyInfo['Sum Assured']}</p>
+                    <p class="policy-info-para sum-assured-evt">${policyInfo['Sum Assured'] ? policyInfo['Sum Assured'] : 'NA'}</p>
                 </div>
                 <div class="policy-info-content">
                     <p class="policy-info-title">Policy Term:</p>
@@ -227,7 +222,22 @@ function renderPolicyDetailsHtml(jsonres,index) {
                     <p class="policy-info-title">Total Paid:</p>
                     <p class="policy-info-para tatal-premium-paid-evt">${policyInfo['Total Paid']}
                     </p>
-                </div>                
+                </div>
+                <div class="policy-info-content">
+                    <p class="policy-info-title">Policy Nick Name:</p>
+                    <p class="policy-info-para tatal-premium-paid-evt">NA
+                    </p>
+                </div>
+                <div class="policy-info-content">
+                    <p class="policy-info-title">Rider Name:</p>
+                    <p class="policy-info-para tatal-premium-paid-evt">NA
+                    </p>
+                </div>
+                <div class="policy-info-content">
+                    <p class="policy-info-title">Rider Sum Assured:</p>
+                    <p class="policy-info-para tatal-premium-paid-evt">NA
+                    </p>
+                </div>             
             </div>
         </div>
     </div>`;
@@ -258,7 +268,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
                         <p class="policy-info-para dob-evt"> ${lifeAssure['DOB']}</p>
                     </div>
                     <div class="policy-info-content">
-                        <p class="policy-info-title">Mobile Number</p>
+                        <p class="policy-info-title">Country code/Mobile number</p>
                         <p class="policy-info-para mobile-number-evt"> ${lifeAssure['Country Code/Mobile Number']}</p>
                     </div>
                 </div>
@@ -274,18 +284,30 @@ function renderPolicyDetailsHtml(jsonres,index) {
     var paymentInfo = jsonres.TranxResponse['Payment Info'][0];
     if(paymentInfo){
         var paymentInfohtml = `<div class="my-policies-details-accordian-content-wrappper">
-            <p class="my-policies-details-accordian-title dsp-flex center just-between" data-layer="true"> Life Assured </p>
+            <p class="my-policies-details-accordian-title dsp-flex center just-between" data-layer="true">Payment Information</p>
             <div class="my-policies-details-accordian-data dsp-none">
                 <div class="policy-info-section dsp-flex wrap">
                     <div class="policy-info-content">
                         <p class="policy-info-title">Premium Amount Date</p>
                         <p class="policy-info-para no-life-assured-evt">${paymentInfo['Premium Amount Date']}</p>
                     </div>
+                    <div class="policy-info-content">
+                        <p class="policy-info-title">Payment Method</p>
+                        <p class="policy-info-para no-life-assured-evt">NA</p>
+                    </div>
+                    <div class="policy-info-content">
+                        <p class="policy-info-title">Account Number</p>
+                        <p class="policy-info-para no-life-assured-evt">NA</p>
+                    </div>
+                    <div class="policy-info-content">
+                        <p class="policy-info-title">Bank Name</p>
+                        <p class="policy-info-para no-life-assured-evt">NA</p>
+                    </div>
                     
                 </div>
             </div>
         </div>`;
-        accordianWrapper.innerHTML += paymentInfohtml;
+        
         // console.log(paymentInfohtml);
     }
 
@@ -309,7 +331,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
                         </p>
                     </div>
                     <div class="policy-info-content">
-                        <p class="policy-info-title">PAN No:</p>
+                        <p class="policy-info-title">Passport number:</p>
                         <p class="policy-info-para pan-number-evt">${proposalDetails['Pasport Number/PAN Number']}</p>
                     </div>
                     <div class="policy-info-content">
@@ -321,7 +343,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
                         <p class="policy-info-para dob-evt">${proposalDetails['DOB']}</p>
                     </div>
                     <div class="policy-info-content">
-                        <p class="policy-info-title">Mobile Number</p>
+                        <p class="policy-info-title">Country code/Mobile number</p>
                         <p class="policy-info-para mobile-number-evt">${proposalDetails['Country Code/Mobile Number']}</p>
                     </div>
                     <div class="policy-info-content">
@@ -335,6 +357,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
             </div>`;
 
             accordianWrapper.innerHTML += proposalDetailsHtml;
+            accordianWrapper.innerHTML += paymentInfohtml;
             // console.log(proposalDetailsHtml);
     }
 
@@ -344,7 +367,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
     var nomineehtml = "";
     nomineeDetails.forEach((nominee, index) => {
         nomineehtml += `<div class="nomieeWrapper">
-                <h3>Nominee Details 1</h3>
+                <h3>${nominee['Role']}</h3>
                 <div class="policy-info-section dsp-flex wrap">
                     <div class="policy-info-content">
                         <p class="policy-info-title">Name:</p>
@@ -371,8 +394,11 @@ function renderPolicyDetailsHtml(jsonres,index) {
                 
             </div>`
     });
-    var nomineeDetailsHtml = `<div class="my-policies-details-accordian-data">${nomineehtml}</div>`;
-    /* accordianWrapper.innerHTML += nomineeDetailsHtml; */
+    var nomineeDetailsHtml = `<div class="my-policies-details-accordian-content-wrappper">
+                                <p class="my-policies-details-accordian-title dsp-flex center just-between" data-layer="true"> Nominee Details </p>
+                                <div class="my-policies-details-accordian-data  dsp-none">${nomineehtml}</div>
+                            </div>`;
+    
     // // console.log(nomineeDetailsHtml);
     }
 
@@ -393,7 +419,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
                 </div>
                 <div class="policy-info-content">
                     <p class="policy-info-title">Fund Value</p>
-                    <p class="policy-info-para total-fund-alloc-evt">${fundData['Current Fund Value']}</p>
+                    <p class="policy-info-para total-fund-alloc-evt">${fundData['Current Fund Value'] ? fundData['Current Fund Value'] : 'NA'}</p>
                 </div>
                 <div class="policy-info-content">
                     <p class="policy-info-title">Fund Allocation:</p>
@@ -402,9 +428,13 @@ function renderPolicyDetailsHtml(jsonres,index) {
 
             </div>`
     });
-    var fundDetailsHtml = `<div class="my-policies-details-accordian-data"> ${nomineehtml}   </div>`;
+    var fundDetailsHtml = `<div class="my-policies-details-accordian-content-wrappper">
+                                <p class="my-policies-details-accordian-title dsp-flex center just-between" data-layer="true"> Fund Details/Fund Value Subscription </p>
+                                    <div class="my-policies-details-accordian-data dsp-none"> ${fundhtml}</div>
+                            </div>`;
     // // console.log(fundDetailsHtml);
-    /* accordianWrapper.innerHTML += fundDetailsHtml; */
+    accordianWrapper.innerHTML += fundDetailsHtml;
+    accordianWrapper.innerHTML += nomineeDetailsHtml;
 }
 
 

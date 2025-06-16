@@ -94,6 +94,7 @@ export function giftCityGetOtp(access_token,email,policyNumber) {
 
 export function giftCityVarifyOtp(access_token,email,policyNumber,otp) {
     return new Promise(function (resolve, reject) {
+        $("#giftverifyotp .error-txt").text('');
 
         var requestData = 
 {
@@ -142,11 +143,16 @@ export function giftCityVarifyOtp(access_token,email,policyNumber,otp) {
         callPostAPI(apiUrl, requestJson)
             .then(function (resp) {
                 let decResp = JSON.parse(aes.decrypt(secretKey, resp.responseJson.response));
-                if (resp.statusCode == 200 && decResp.verifyOTP.ResponseStatus.includes("OTP Validated Successfully")) {
+                if (resp.statusCode == 200 && decResp?.verifyOTP?.ResponseStatus?.includes("OTP Validated Successfully")) {
+                    $("#giftverifyotp .error-txt").text('');
                     resolve(decResp);
                 } else {
                     /* apiError.textContent = resp.responseJson.ESBOTP.ResponseStatus;
                     apiError.style.display = 'block'; */
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+                    }
+                    $("#giftverifyotp .error-txt").text(decResp?.responseStatus?.replace("_"," "));
                     reject();
                 }
             })

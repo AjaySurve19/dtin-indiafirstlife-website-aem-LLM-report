@@ -231,6 +231,29 @@
                                             }
                                         }
                                     }
+                                    .nomieeWrapper{
+                                        border-bottom: 1px solid #c8c6c7;
+                                        padding-bottom: 24px;
+                                        &:first-child{
+                                            h3:first-child{
+                                                margin-top: 8px;
+                                            }
+                                        }
+                                        &:last-child{
+                                            border-bottom: none;
+                                            padding-bottom: 0;
+                                        }
+                                        h3{
+                                            font-size: 12px;
+                                            font-weight: 500;
+                                            line-height: 16px;
+                                            margin-top: 24px;
+                                        }
+                                        .policy-info-section{
+                                            margin-top: 24px;
+                                            padding-top: 0;
+                                        }
+                                    }
                                 }
                             }
                         }

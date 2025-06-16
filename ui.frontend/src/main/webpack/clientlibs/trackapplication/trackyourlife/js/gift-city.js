@@ -66,6 +66,38 @@ $(".gift-city #giftverifyotp .loginformcomponent__getotpbutton #validate-otp").o
 });
 /* gift  city otp end */
 
+/* Gift city otp resend */
+
+$(".gift-city #giftverifyotp .resend-otp").on("click", function (e) {
+    $('#giftverifyotp .loginformcomponent__enterotp .loginformcomponent__inputcomponent .otp').val('');
+    $('#giftverifyotp .error-txt').text('');
+    resetTimer();
+    var form = $("#giftform .tracktab-form .wrapper.active");
+    var formvaldation = isFormValid(form);
+    if (formvaldation) {
+        giftCityToken().then(function (access_token) {
+            let email='';
+            let policyNo ='';
+            if($("#giftform .tracktab-form .wrapper.active").attr("data-tab") == "policyNo"){
+                policyNo = $("#giftform .tracktab-form .wrapper.active .appno-input").val();
+            }
+            else if($("#giftform .tracktab-form .wrapper.active").attr("data-tab") == "emailTab"){
+                email = $("#giftform .tracktab-form .wrapper.active .appno-input").val();
+            }
+            giftCityGetOtp(access_token, email, policyNo).then(function (resp) {
+                if (document.querySelector('.iflloader-section') != "") {
+                    document.querySelector('.iflloader-section').style.display = "none";
+                }
+                let decResp = JSON.parse(aes.decrypt(secretKey,resp.responseJson.response));
+                $("#giftverifyotp .loginformcomponent__loginformsubheading .ifl-cp-user-mob").text(decResp.EmailID);
+                openOtpPopup();
+            });
+        });
+    }
+});
+
+/* Gift city otp resend */
+
 /* otp cursor shift */
 function otpCursorShift() {
     var otpInputs = document.querySelectorAll('#giftverifyotp .loginformcomponent__enterotp .loginformcomponent__inputcomponent .otp');
