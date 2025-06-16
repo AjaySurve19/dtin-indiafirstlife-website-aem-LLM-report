@@ -137,7 +137,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
             </div>
             <div class="policies-details-content" style="display: block;">
                 <p class="policies-details-title">Sum Assured</p>
-                <p class="policies-details-para"> $${policyInfo['Sum Assured'] ? policyInfo['Sum Assured'] : 'NA'}</p>
+                <p class="policies-details-para"> ${policyInfo['Sum Assured'] ? policyInfo['Sum Assured'] : 'NA'}</p>
             </div>
             <div class="policies-details-content " style="display: block;">
                 <label class="policies-details-title">Next Due Premium Amount
@@ -148,7 +148,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
             <div class="policies-details-content " style="display: block;">
                 <label class="policies-details-title">Total Premium Amount
                 </label>
-                <p class="policies-details-para"> ${policyInfo['Premium Amount'] ? policyInfo['Premium Amount'] : policyInfo['Premium Amount']}</p>
+                <p class="policies-details-para"> $${policyInfo['Premium Amount'] ? policyInfo['Premium Amount'] : policyInfo['Premium Amount']}</p>
             </div>
             <div class="policies-details-content" style="display: block;">
                 <p class="policies-details-title">Due Date</p>
