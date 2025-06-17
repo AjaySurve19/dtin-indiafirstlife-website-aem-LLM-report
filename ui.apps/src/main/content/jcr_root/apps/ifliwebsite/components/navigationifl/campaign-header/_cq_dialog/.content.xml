@@ -197,6 +197,13 @@
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                 fieldLabel="Help for Logo"
                                                                                 name="./HelpButtonLink"/>
+                                                                            <HelpButtonTarget
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                name="./HelpButtonTarget"
+                                                                                text="Open link in new tab"
+                                                                                uncheckedValue="false"
+                                                                                value="true"/>
                                                                             <showIconInMobile
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
@@ -219,6 +226,13 @@
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                 fieldLabel="My Policy Link"
                                                                                 name="./MyPolicyButtonLink"/>
+                                                                            <MyPolicyButtonTarget
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                name="./MyPolicyButtonTarget"
+                                                                                text="Open link in new tab"
+                                                                                uncheckedValue="false"
+                                                                                value="true"/>
                                                                         </items>
                                                                     </column>
                                                                 </items>
