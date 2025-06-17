@@ -31,6 +31,7 @@ export function giftCityToken() {
 export function giftCityGetOtp(access_token,email,policyNumber) {
     return new Promise(function (resolve, reject) {
 
+        $(".gift-city #giftform .apierror").text('');
         var requestData = 
 {
     "header": [
@@ -76,11 +77,17 @@ export function giftCityGetOtp(access_token,email,policyNumber) {
 
         callPostAPI(apiUrl, requestJson)
             .then(function (resp) {
-                if (resp.statusCode == 200) {
+                var decResp = JSON.parse(aes.decrypt(secretKey,resp.responseJson.response));
+                if (resp.statusCode == 200 && decResp.statusCode == 200) {
                     resolve(resp);
                 } else {
                     /* apiError.textContent = resp.responseJson.ESBOTP.ResponseStatus;
                     apiError.style.display = 'block'; */
+                    console.error(decResp?.message);
+                    $(".gift-city #giftform .apierror").text(decResp?.message);
+                    if (document.querySelector('.iflloader-section') != "") {
+                        document.querySelector('.iflloader-section').style.display = "none";
+                    }
                     reject();
                 }
             })

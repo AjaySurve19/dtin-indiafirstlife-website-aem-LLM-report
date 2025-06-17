@@ -72,12 +72,12 @@
     <!-- Gft city otp start 11-06-2025 -->
     <div class="veryfyotp" id="${properties.giftcity == 'true' ? 'giftverifyotp' : ''}" style="display: none;"> 
         <div class="loginformcomponent__headingsection">
-            <h1 class="loginformcomponent__loginformheading">OTP Verification </h1>
-            <h2 class="loginformcomponent__loginformsubheading" data-otptextauthmob="mobile number" data-otptextauthemail=" email id" data-otptextauthandtext="and">Verify the 6-digit code sent to your registered <span class="email-mobile-txt">email id</span> <span class="ifl-cp-user-mob">XXXXXXXXXXXXX@gmail.com</span></span></h2>
+            <h1 class="loginformcomponent__loginformheading">${properties.otpTitle} </h1>
+            <h2 class="loginformcomponent__loginformsubheading" data-otptextauthmob="mobile number" data-otptextauthemail=" email id" data-otptextauthandtext="and">${properties.otpDesc} <span class="email-mobile-txt">email id</span> <span class="ifl-cp-user-mob">XXXXXXXXXXXXX@gmail.com</span></span></h2>
         </div>
 
         <div class="loginformcomponent__enterotp">
-            <span class="loginformcomponent__enterotpsubheading">Enter OTP</span>
+            <span class="loginformcomponent__enterotpsubheading">${properties.otpInputLabel}</span>
               
             <form action="" class="loginformcomponent__inputcomponent" id="login-otp-inputs">
                 <input class="otp onlynumberinput" type="text" maxlength="1" data-validation="notEmpty">
@@ -91,14 +91,14 @@
         </div> 
 
         <div class="loginformcomponent__otpexpired">
-            <p class="loginformcomponent__otpexpiredheading"><span>OTP will expire in 60 seconds  </span><span class="expired">00:59</span></p>
+            <p class="loginformcomponent__otpexpiredheading"><span>${properties.otpTimerText} </span><span class="expired">60</span></p>
         </div>
         <div class="error-pop-mobn dsp-none">Did not receive OTP? 
             <a class="resend-otp" href="#">Resend</a>
         </div>
 
         <div class="loginformcomponent__getotpbutton">
-            <button class="loginformcomponent__getotpbun login-otp-verify-btn_analytics" id="validate-otp">Verify OTP</button>
+            <button class="loginformcomponent__getotpbun login-otp-verify-btn_analytics" id="validate-otp">${properties.otpBtn}</button>
         </div>  
     </div>
     <!-- Gft city otp end 11-06-2025 -->

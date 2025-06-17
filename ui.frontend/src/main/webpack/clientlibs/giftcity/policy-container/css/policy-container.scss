@@ -6,7 +6,7 @@
         flex-direction: column;
     }
     .policy-tab{
-        flex-basis: 20%;
+        flex-basis: 15%;
         display: flex;
         flex-direction: column;
         gap: 16px;
@@ -47,7 +47,7 @@
         }
     }
     .policy-tab__container-wrapper{
-        flex-basis: 80%;
+        flex-basis: 85%;
         display: flex;
         justify-content: center;
     }
@@ -61,7 +61,7 @@
     }
     .ifl-cp-after-login-container{
         margin: 0 auto;
-        max-width: 956px;
+        max-width: 1020px;
         width: 100%;
         &.my-policy-fff-bg{
             background: #fff;
@@ -252,6 +252,50 @@
                                         .policy-info-section{
                                             margin-top: 24px;
                                             padding-top: 0;
+                                        }
+                                    }
+                                    .funds-common-section{
+                                        background: #fff;
+                                        border-radius: 8px;
+                                        display: flex;
+                                        justify-content: space-between;
+                                        padding: 16px 8px;
+                                        @include mobile{
+                                            flex-wrap: wrap;
+                                            padding: 8px 4px;
+                                        }
+                                        .parent{
+                                            border-left: 1px solid #ffd0af;
+                                            padding: 0px 12px;
+                                            width: 50%;
+                                            @include mobile{
+                                                padding: 0px;
+                                                width: 118px;
+                                            }
+                                            .policy-info-contentt{
+                                                display: flex;
+                                                flex-direction: column;
+                                                gap: 12px;
+                                                padding: 0px 12px 8px;
+                                                .policy-title{
+                                                    font-size: 12px;
+                                                    font-weight: 500;
+                                                    line-height: 14px;
+                                                }
+                                                .policy-para{
+                                                    word-wrap: break-word;
+                                                    hyphens: auto;
+                                                    overflow-wrap: break-word;
+                                                    width: 100%;
+                                                    max-width: 200px;
+                                                    font-size: 0.875rem;
+                                                    font-weight: 500;
+                                                    line-height: 1.015rem;
+                                                    @include mobile{
+                                                        font-size: 0.75rem;
+                                                    }
+                                                }
+                                            }
                                         }
                                     }
                                 }

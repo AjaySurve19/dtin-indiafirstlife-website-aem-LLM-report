@@ -18,6 +18,10 @@ function clickAccordianEvent(){
     });
 }
 
+function getTotalFundsValue(fundDetails,keyName) {
+    return fundDetails.reduce((total, fund) => total + fund[keyName], 0);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     if (sessionStorage.getItem("giftCityPolicyLocatorData")) {
         giftCityToken().then(function (access_token) {
@@ -81,7 +85,7 @@ function renderPolicyTabs(data) {
 function renderPolicyDetailsHtml(jsonres,index) {
 
     /* policyInfo Html */
-    var policyInfo = jsonres.TranxResponse["Policy Information"][0];
+    var policyInfo = jsonres?.TranxResponse["Policy Information"][0];
     var mainContainer = document.querySelector(`[data-tab-container="${index+1}"] .my-policy-container .ifl-cp-after-login-container`);
     var policyDetailshtml ;
 
@@ -247,7 +251,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
     }
 
     /* lifeAssure Html */
-    var lifeAssure = jsonres.TranxResponse["Life Assured"][0];
+    var lifeAssure = jsonres?.TranxResponse["Life Assured"][0];
     if(lifeAssure){
         var lifeAssurehtml = `<div class="my-policies-details-accordian-content-wrappper">
             <p class="my-policies-details-accordian-title dsp-flex center just-between" data-layer="true"> Life Assured </p>
@@ -281,7 +285,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
     
 
     /* paymentInfo Html */
-    var paymentInfo = jsonres.TranxResponse['Payment Info'][0];
+    var paymentInfo = jsonres?.TranxResponse['Payment Info'][0];
     if(paymentInfo){
         var paymentInfohtml = `<div class="my-policies-details-accordian-content-wrappper">
             <p class="my-policies-details-accordian-title dsp-flex center just-between" data-layer="true">Payment Information</p>
@@ -312,7 +316,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
     }
 
 
-    var proposalDetails = jsonres.TranxResponse['Proposer'][0];
+    var proposalDetails = jsonres?.TranxResponse['Proposer'][0];
     if(proposalDetails){
     var proposalDetailsHtml = `<div class="my-policies-details-accordian-content-wrappper">
                         <p class="my-policies-details-accordian-title dsp-flex center just-between" data-layer="true"> Proposer Details </p>
@@ -362,7 +366,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
     }
 
     /* nomineeDetails Html */
-    var nomineeDetails = jsonres.TranxResponse['Nominee Details'];
+    var nomineeDetails = jsonres?.TranxResponse['Nominee Details'];
     if(nomineeDetails){
     var nomineehtml = "";
     nomineeDetails.forEach((nominee, index) => {
@@ -403,9 +407,32 @@ function renderPolicyDetailsHtml(jsonres,index) {
     }
 
      /* fundDetails Html */
-    var fundDetails = jsonres.TranxResponse['Fund Details'];
+    var fundDetails = jsonres?.TranxResponse['Fund Details'];
+    var totalInvested = getTotalFundsValue(fundDetails,"Total Invested");
+    var totalFundValue = getTotalFundsValue(fundDetails,"Current Fund Value");
+    var valueDiff = totalFundValue - totalInvested;
     if(fundDetails){
     var fundhtml = "";
+    var fundsCommonSection = `<div class="funds-common-section">
+                            <div class="parent">
+                              <div class="policy-info-contentt dsp-flex">
+                                <p class="policy-title">Total Invested</p>
+                                <p class="policy-para total-fund-alloc-evt">${totalInvested}</p>
+                              </div>
+                            </div>
+                            <div class="parent">
+                              <div class="policy-info-contentt dsp-flex">
+                                <p class="policy-title">Current Fund Value</p>
+                                <p class="policy-para total-fund-alloc-evt">${totalFundValue}</p>
+                              </div>
+                            </div>
+                            <div class="parent">
+                              <div class="policy-info-contentt dsp-flex">
+                                <p class="policy-title">Total Profit and Loss</p>
+                                <p class="policy-para total-fund-alloc-evt">${valueDiff}</p>
+                              </div>
+                            </div>
+                          </div>`;
     fundDetails.forEach((fundData, index) => {
         fundhtml += `
         <div class="policy-info-section dsp-flex wrap">
@@ -430,7 +457,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
     });
     var fundDetailsHtml = `<div class="my-policies-details-accordian-content-wrappper">
                                 <p class="my-policies-details-accordian-title dsp-flex center just-between" data-layer="true"> Fund Details/Fund Value Subscription </p>
-                                    <div class="my-policies-details-accordian-data dsp-none"> ${fundhtml}</div>
+                                    <div class="my-policies-details-accordian-data dsp-none">${fundsCommonSection} ${fundhtml}</div>
                             </div>`;
     // // console.log(fundDetailsHtml);
     accordianWrapper.innerHTML += fundDetailsHtml;
