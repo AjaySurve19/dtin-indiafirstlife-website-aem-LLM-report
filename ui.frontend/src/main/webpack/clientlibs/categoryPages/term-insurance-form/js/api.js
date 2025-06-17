@@ -1,5 +1,6 @@
 
 import { generateLeadCreationRequest } from "./biz";
+import { generateGoalsLeadCreation } from "./biz";
 
 export function callTokenization() {
     return new Promise(function (resolve, reject) {
@@ -11,7 +12,6 @@ export function callTokenization() {
         var xhr = new XMLHttpRequest();
 
         xhr.addEventListener("readystatechange", function () {
-            debugger;
             if (this.readyState === 4) {
                 var access_token = JSON.parse(this.responseText).access_token;
                 resolve(access_token);
@@ -119,7 +119,6 @@ export function callGetLeadCreationApi(access_token) {
 
 export function callTokenLead() {
     return new Promise(function (resolve, reject) {
-        debugger;
         let apiUrl = apiConfig.tokenbasedapi;
         //var data = "grant_type=client_credentials";
         var data = new FormData();
@@ -145,9 +144,9 @@ export function callTokenLead() {
     });
 }
 
-export function callGoalsHome(access_token, res, popupParentEle) {
+export function callGoalsHome(access_token, res) {
     return new Promise(function (resolve, reject) {
-        var requestData = generateGoalsLeadCreation(res, popupParentEle);
+        var requestData = generateGoalsLeadCreation(res);
 
         var requestJson = {
             "requestJson": {

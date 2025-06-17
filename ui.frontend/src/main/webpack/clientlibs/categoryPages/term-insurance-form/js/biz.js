@@ -1,5 +1,4 @@
 export function generateLeadCreationRequest() {
-    debugger;
     let cookieObj = localStorage.getItem('cookieObj');
 
     if (cookieObj) {
@@ -65,22 +64,21 @@ export function generateLeadCreationRequest() {
 
 
 export function generateGoalsLeadCreation(res) {
-
-    let leadId = res.Message.split(" ").pop();
+    let leadId = res.leadCreation.Message.split(" ").pop();
     let cookieObj = localStorage.getItem('cookieObj');
 
     if (cookieObj) {
         cookieObj = JSON.parse(localStorage.getItem('cookieObj'));
     }
 
-    let fullName = cookieObj?.yourName.split(" ");
+    let fullName = cookieObj?.fullname.split(" ");
     let firstName = fullName[0].trim();
     let lastName = fullName[1].trim();
     let productId = document.querySelector('input[name=productId]').value;
     let productName = document.querySelector('input[name=productName]').value;
     let planCode = document.querySelector('input[name=planCode]').value;
-    let cookieGender = cookieObj.comments_what_do_you_identify_.toLowerCase().includes('male') ? 'Male' :
-        cookieObj.comments_what_do_you_identify_.toLowerCase().includes('female') ? 'Female' : 'Others';
+    let cookieGender = cookieObj.gender.toLowerCase() == "male" ? 'Male' :
+        cookieObj.gender.toLowerCase() == "female" ? 'Female' : 'Others';
 
     // Array of Choice objects
     // const educationOptions = [
@@ -123,22 +121,25 @@ export function generateGoalsLeadCreation(res) {
     //     mappedChoicesOccupation[choice.value] = choice.key;
     // });
 
-    let labelText = $('#residentSelect')
-        .parents('.child-plan-form-wrapper')
-        .find('label')
-        .text()
-        ?.toLowerCase();
+    // let labelText = $('#residentSelect')
+    //     .parents('.child-plan-form-wrapper')
+    //     .find('label')
+    //     .text()
+    //     ?.toLowerCase();
 
-    let residentialstatus = cookieObj?.[labelText] ?? null;
+    // let residentialstatus = cookieObj?.[labelText] ?? null;
 
-    const ageProofMapping = {
-        RNT: "PC",
-        NRI: "PC",
-        OCI: "PS",
-        FNIO: "PS",
-        PIO: "PS"
-    };
+    // const ageProofMapping = {
+    //     RNT: "PC",
+    //     NRI: "PC",
+    //     OCI: "PS",
+    //     FNIO: "PS",
+    //     PIO: "PS"
+    // };
 
+    let isSmoking = cookieObj.smoking 
+    ? (cookieObj.smoking.toLowerCase() === "yes" ? 'yes' : 'no') 
+    : '';
 
     let requestObj = {
         "analyticsId": "analyticsId",
@@ -161,7 +162,7 @@ export function generateGoalsLeadCreation(res) {
                 "fullName": firstName + " " + lastName,
                 "countryCode": "91",
                 "mobileNumber": cookieObj.mobileNo,
-                "dateOfBirth": convertDateFormat(cookieObj.yourBDay),
+                "dateOfBirth": convertDateFormat(cookieObj.dateinput),
                 "emailId": cookieObj.email,
                 "gender": cookieGender,
                 "buyFor": "Myself",
@@ -178,15 +179,15 @@ export function generateGoalsLeadCreation(res) {
                 "utm_content": "",
                 "utm_source": "",
                 "utm_campaign": "",
-                "isSmoker": cookieObj?.comments_smoker ? cookieObj.comments_smoker.includes('Yes') ? "Y" : "N" : "",
+                "isSmoker": isSmoking,
                 "whatsappDisclaimer": false,
                 "pincode": cookieObj?.pincode,
                 "City": "",
-                "occupation": mappedChoicesOccupation[cookieObj?.occupation],
-                "educationType": mappedChoices[cookieObj?.education],
+                "occupation": cookieObj?.occupation,
+                "educationType": cookieObj?.educationalQualification,
                 "annualIncome": "",
-                "smoking": cookieObj?.comments_smoker ? cookieObj.comments_smoker.includes('Yes') ? "Y" : "N" : "",
-                "residentialstatus": ageProofMapping[residentialstatus] || 0
+                "smoking": isSmoking,
+                "residentialstatus": cookieObj.resident || 0,
             },
             "insuredPerson": {}
         }

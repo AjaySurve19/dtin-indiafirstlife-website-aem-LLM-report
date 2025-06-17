@@ -21,13 +21,22 @@ document.addEventListener('DOMContentLoaded', function () {
         e.stopPropagation();
         e.preventDefault(); // Prevent form submission
         var form = $('.term-insurance-form:visible');
-        var formvaldation = isFormValid(form);
+        var formvalidation = isFormValid(form);
         
         if (form.find('input').hasClass('error-active')) {
-            formvaldation = false
+            formvalidation = false
         }
 
-        if (formvaldation) {
+        dropdownValidation();
+
+        $('.dropdown_container.term-campaign-dropdown:visible').each(function () {
+            console.log(this.classList.contains('error-active'))
+            if (this.classList.contains('error-active')) {
+                formvalidation = false;
+            }
+        });
+
+        if (formvalidation) {
 
             var input = form[0].querySelectorAll('input');
 
@@ -85,13 +94,22 @@ document.addEventListener('DOMContentLoaded', function () {
         e.stopPropagation();
         e.preventDefault(); // Prevent form submission
         var form = $('.term-insurance-form:visible');
-        var formvaldation = isFormValid(form);
+        var formvalidation = isFormValid(form);
         
         if (form.find('input').hasClass('error-active')) {
-            formvaldation = false
+            formvalidation = false
         }
 
-        if (formvaldation) {
+        dropdownValidation();
+
+        $('.dropdown_container.term-campaign-dropdown:visible').each(function () {
+            console.log(this.classList.contains('error-active'))
+            if (this.classList.contains('error-active')) {
+                formvalidation = false;
+            }
+        });
+
+        if (formvalidation) {
 
             var input = form[0].querySelectorAll('input');
 
@@ -141,7 +159,7 @@ document.addEventListener('DOMContentLoaded', function () {
             callTokenization().then(function (access_token) {
                 callGetLeadCreationApi(access_token).then(function (res) {
                     console.log(res);
-                    var res = JSON.parse(aes.decrypt(secretKey,res));  // will write after api success
+                    var res = JSON.parse(aes.decrypt(secretKey,res.response));  // will write after api success
 
                     var elememt = "";
                     if (e.currentTarget != null) {
@@ -151,37 +169,34 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
 
                     if (elememt.hasAttribute("data-sucess-redirect")  && elememt.getAttribute("data-sucess-redirect") != "null" && elememt.getAttribute("data-sucess-redirect") != "") {
-                        // callTokenLead().then(function (access_token) {
-                            // let popupParentEle = elememt.parentElement.parentElement;
-                            // callGoalsHome(access_token, res, popupParentEle).then(function (res) {
-                            //     console.log(res);
+                        let redirectionLink = elememt.getAttribute("data-sucess-redirect");
+                        callTokenLead().then(function (access_token) {
+                            callGoalsHome(access_token, res).then(function (res) {
+                                console.log(res);
 
-                            //     let detailsObj = aes.decrypt(secretKey, res.response);
-                            //     detailsObj = JSON.parse(detailsObj);
+                                let detailsObj = aes.decrypt(secretKey, res.response);
+                                detailsObj = JSON.parse(detailsObj);
 
-                            //     let basicDetailsObj = {};
+                                let basicDetailsObj = {};
 
-                            //     let productKey = popupParentEle.parentElement.parentElement.dataset.productkey;
-                            //     let productId = popupParentEle.querySelector('input[name=productId]').value;
-                            //     let productName = popupParentEle.querySelector('input[name=productName]').value;
-                            //     let planCode = popupParentEle.querySelector('input[name=planCode]').value;
+                                let productKey = document.querySelector('input[name=productkey]').value;
+                                let productId = document.querySelector('input[name=productId]').value;
+                                let productName = document.querySelector('input[name=productName]').value;
+                                let planCode = document.querySelector('input[name=planCode]').value;
 
-                            //     basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
+                                basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
-                            //     console.log(basicDetailsObj);
+                                console.log(basicDetailsObj);
 
-                            //     let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
+                                let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
-                            //     location.href = redirectionLink + "?details=" + encryptBasicDetailsObj;
-                            // }).catch(function (error) {
-                            //     console.error(error);
-                            // })
-                        // }).catch(function (error) {
-                            // console.error(error);
-                        // })
-
-
-                        // location.href = elememt.getAttribute("data-sucess-redirect");
+                                location.href = redirectionLink + "?details=" + encryptBasicDetailsObj;
+                            }).catch(function (error) {
+                                console.error(error);
+                            })
+                        }).catch(function (error) {
+                            console.error(error);
+                        })
                     }
                     form[0].reset();
                 }).catch(function (error) {
@@ -193,6 +208,21 @@ document.addEventListener('DOMContentLoaded', function () {
             })
         }
     });
+
+    Array.from($('.dropdown_container.term-campaign-dropdown li')).forEach(function (eleLi) {
+        $(eleLi).on('click', function (event) {
+            let curTarget = event.target.closest('li');
+            if ($(curTarget).attr('data-value').toLowerCase() == 'select') {
+                $(curTarget).parents('.dropdown_container.term-campaign-dropdown').next().addClass('dsp-block');
+                $(curTarget).parents('.dropdown_container.term-campaign-dropdown').next().text('This field is required');
+                $(curTarget).parents('.dropdown_container.term-campaign-dropdown').addClass('error-active');
+            } else {
+                $(curTarget).parents('.dropdown_container.term-campaign-dropdown').next().addClass('dsp-none');
+                $(curTarget).parents('.dropdown_container.term-campaign-dropdown').next().text('');
+                $(curTarget).parents('.dropdown_container.term-campaign-dropdown').removeClass('error-active');
+            }
+        })
+    })
 
 
 });
@@ -457,4 +487,88 @@ function crossIconFunctionalityEvents() {
             $(event.target).closest('.input-div').find('.right-icon-place').hide();
         }
     });
+}
+
+function generateBasicPayload(detailsObj, productKey, productId, productName, planCode) {
+
+    let basicDetailsObj = {};
+
+    // if (productKey == "RSIP") {
+    //     basicDetailsObj.basicDetails.policyHolder.disclamer2 = true
+    // }
+    // if (productKey == "GPP") {
+    //     basicDetailsObj.basicDetails.policyHolder.disclamer2 = true
+    //     basicDetailsObj.basicDetails.policyHolder.isWithOutDetail = false
+    // }
+
+    return basicDetailsObj = {
+        "analyticsId": "analyticsId",
+        "channelName": "channelName",
+        "channelId": "channelId",
+        "leadId": detailsObj.basicDetails.policyHolder.leadId,
+        "mobileNumber": detailsObj.basicDetails.policyHolder.mobileNumber,
+        "emailId": detailsObj.basicDetails.policyHolder.emailId,
+        "productId": productId,
+        "productName": productName,
+        "planCode": planCode,
+        "dateOfBirth": detailsObj.basicDetails.policyHolder.dateOfBirth ? convertDateFormat(detailsObj.basicDetails.policyHolder.dateOfBirth) : detailsObj.basicDetails.policyHolder.dateOfBirth,
+        "userStage": "basic_info",
+        "nvestId": "nvestId",
+        "applicationNumber": detailsObj.applicationNo,
+        "branchCode": "",
+        "basicDetails": {
+            "policyHolder": {
+                "fullName": detailsObj.basicDetails.policyHolder.fullName,
+                "countryCode": detailsObj.basicDetails.policyHolder.countryCode,
+                "mobileNumber": detailsObj.basicDetails.policyHolder.mobileNumber,
+                "dateOfBirth": detailsObj.basicDetails.policyHolder.dateOfBirth ? convertDateFormat(detailsObj.basicDetails.policyHolder.dateOfBirth) : detailsObj.basicDetails.policyHolder.dateOfBirth,
+                "emailId": detailsObj.basicDetails.policyHolder.emailId,
+                "gender": detailsObj.basicDetails.policyHolder.gender,
+                "buyFor": detailsObj.basicDetails.policyHolder.buyFor,
+                "disclamer1": true,
+                "isSmoker": detailsObj.basicDetails.policyHolder.isSmoker,
+                "proposalType": "Individual",
+                "leadId": detailsObj.basicDetails.policyHolder.leadId,
+                "firstname": detailsObj.basicDetails.policyHolder.firstname,
+                "lastname": detailsObj.basicDetails.policyHolder.lastname,
+                "middlename": detailsObj.basicDetails.policyHolder.middlename,
+                "lead_source": "Website Buy Online",
+                "utm_content": "",
+                "utm_source": "",
+                "utm_campaign": "",
+                "dateofPolicyStart": new Date().toISOString(),
+                "whatsappDisclaimer": false,
+                "pincode": detailsObj?.basicDetails?.policyHolder?.pincode,
+                "City": detailsObj?.basicDetails?.policyHolder?.City,
+                "occupation": detailsObj?.basicDetails?.policyHolder?.occupation,
+                "educationType": detailsObj?.basicDetails?.policyHolder?.educationType,
+                "annualIncome": detailsObj?.basicDetails?.policyHolder?.annualIncome,
+                "smoking": detailsObj?.basicDetails?.policyHolder?.smoking ? detailsObj?.basicDetails?.policyHolder?.smoking.includes('yes') ? "Y" : "N" : "",
+                "residentialstatus": detailsObj?.basicDetails?.policyHolder?.residentialstatus
+            },
+            "insuredPerson": {}
+        }
+    }
+}
+
+function convertDateFormat(dateString) {
+    // Split the date by '-'
+    let parts = dateString.split('-');
+
+    // Return the new formatted date as 'yyyy-mm-dd'
+    return `${parts[0]}-${parts[2]}-${parts[1]}`;
+}
+
+function dropdownValidation() {
+    Array.from($('.dropdown_container.term-campaign-dropdown:visible')).forEach(function (ele) {
+        if ($(ele).find('.selectedText').text().toLowerCase() == 'select') {
+            $(ele).next().addClass('dsp-block');
+            $(ele).next().text('This field is required');
+            $(ele).addClass('error-active');
+        } else {
+            $(ele).next().addClass('dsp-none');
+            $(ele).next().text('');
+            $(ele).removeClass('error-active');
+        }
+    })
 }
