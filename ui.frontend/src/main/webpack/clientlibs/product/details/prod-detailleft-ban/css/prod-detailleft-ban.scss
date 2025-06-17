@@ -507,6 +507,7 @@
                                                 width: 286px;
                                                 @include mobile{
                                                     width: 47%;
+                                                    padding: 12px 12px 12px 45px;
                                                 }
                                             }
                                             li::before {

@@ -24,3 +24,55 @@
         </sly>
 </div>
 </div>
+
+<div class="overlay">
+    <div class="feedback-modal">
+        <div class="modal-header">
+            <h2>We Value your opinion</h2>
+            <img src="/content/dam/ifliwebsite/icons/formcrossicon.svg" alt="" class="desk-close-btn close-button">
+        </div>
+
+        <div class="modal-body">
+            <p class="question">${properties.feedbackTitle}</p>
+            <div class="star-rating">
+                <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                    </polygon>
+                </svg>
+                <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                    </polygon>
+                </svg>
+                <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                    </polygon>
+                </svg>
+                <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                    </polygon>
+                </svg>
+                <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                    </polygon>
+                </svg>
+            </div>
+
+            <p class="instruction">${properties.feedbackQuestion}</p>
+            <textarea class="feedback-textarea" placeholder="${properties.feedbackQuestionPlaceholder}"></textarea>
+        </div>
+
+        <div class="modal-footer">
+            <button class="submit-button">${properties.feedbackButton}</button>
+        </div>
+    </div>
+</div>

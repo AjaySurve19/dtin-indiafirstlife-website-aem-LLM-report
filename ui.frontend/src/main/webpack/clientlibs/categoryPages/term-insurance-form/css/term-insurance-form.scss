@@ -25,13 +25,16 @@
             padding-top: 28px;
 
             .input-wrapper{
-                display: flex;
-                align-items: flex-start;
-                gap: 16px;
-                margin-bottom: 16px;
-
+                display: none;
+                &.visible {
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 16px;
+                    margin-bottom: 16px;
+                }
+                
                 @include mobile{
-                    display: block;
+                    display: none;
                 }
 
                 .input-div{
@@ -161,6 +164,7 @@
                 }
             }
             .checkbox-wrapper{
+                display: none;
                 margin-top: 28px;
                 .checkbox-div {
                     display: flex;
@@ -246,6 +250,12 @@
                 }
             }
             .personalized-quote{
+                display: none;
+                @include mobile{
+                    display: none;
+                }
+            }
+            .personalized-quote ,.proceed-btn{
                 padding: 15px 75px;
                 font-family: $gotham-pro;
                 font-weight: map-get($font-weights, regular);
@@ -260,7 +270,7 @@
 
                 @include mobile{
                     margin: 28px auto 0;
-                    display: block; 
+                    // display: block; 
                     text-align: center;
                     width: 100%;
                     padding: 15px;

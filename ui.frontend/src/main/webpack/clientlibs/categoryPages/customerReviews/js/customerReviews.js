@@ -91,8 +91,8 @@ $('.feedback-section >.cmp-container .button .cmp-button').on('click', function 
     $('.overlay').css('display', 'flex');
 })
 
-$('.desk-close-btn.close-button').on('click', function () {
+$('.desk-close-btn.close-button').on('click', function (e) {
     e.preventDefault();
-    $('body').css('overflow', 'none');
+    $('body').css('overflow', 'auto');
     $('.overlay').css('display', 'none');
 })

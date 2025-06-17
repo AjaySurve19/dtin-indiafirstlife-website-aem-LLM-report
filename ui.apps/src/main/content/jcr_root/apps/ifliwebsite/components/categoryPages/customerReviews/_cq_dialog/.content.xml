@@ -178,6 +178,31 @@
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Enter Card Author Location"
                                     name="./cardAuthorLocation"/>
+                                <feedbackTitle
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                    fieldLabel="Enter Feedback Title"
+                                    name="./feedbackTitle"/>
+                                <feedbackRating
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                    fieldLabel="Enter Feedback Rating"
+                                    name="./feedbackRating"/>
+                                <feedbackQuestion
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                    fieldLabel="Enter Feedback Question"
+                                    name="./feedbackQuestion"/>
+                                <feedbackQuestionPlaceholder
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                    fieldLabel="Enter Feedback Question Placeholder"
+                                    name="./feedbackQuestionPlaceholder"/>
+                                <feedbackButton
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                    fieldLabel="Enter Feedback Button Text"
+                                    name="./feedbackButton"/>
                             </items>
                         </columns>
                     </items>
