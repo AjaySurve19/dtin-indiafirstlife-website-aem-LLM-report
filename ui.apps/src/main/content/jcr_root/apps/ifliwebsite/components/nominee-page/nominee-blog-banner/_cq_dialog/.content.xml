@@ -21,6 +21,11 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Banner main image alt"
                         name="./blogBannerMainImageAlt"/>
+                    <banner-img-dsk-title
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Banner main image title"
+                        name="./blogBannerMainImageTitle"/>
                     <banner-img-mob
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
@@ -31,6 +36,11 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Mobile Banner main image Alt"
                         name="./blogBannerMainMobAlt"/>
+                    <banner-img-mob-title
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Mobile Banner main image title"
+                        name="./blogBannerMainMobTitle"/>
                     <logo-img
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
