@@ -209,6 +209,14 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    const amountin = document.querySelector('#incomeip[data-validation="onlynumeric"]');
+
+    if (amountin) {
+        amountin.addEventListener('input', function (event) {
+            formatAndValidateAmountInput(event.currentTarget);
+        });
+    }
+
     Array.from($('.dropdown_container.term-campaign-dropdown li')).forEach(function (eleLi) {
         $(eleLi).on('click', function (event) {
             let curTarget = event.target.closest('li');
@@ -571,4 +579,14 @@ function dropdownValidation() {
             $(ele).removeClass('error-active');
         }
     })
+}
+
+function formatAndValidateAmountInput(input) {
+    let value = input.value.replace(/[^\d]/g, '');
+    value = value.replace(/^0+/, '');
+    value = Number(value).toLocaleString('en-IN');
+    if (value == '0') {
+        value = '';
+    }
+    input.value = value;
 }
