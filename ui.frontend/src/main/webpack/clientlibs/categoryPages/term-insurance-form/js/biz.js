@@ -18,6 +18,13 @@ export function generateLeadCreationRequest() {
     let firstName = fullName[0].trim();
     let lastName = fullName[1].trim();
 
+    let formattedIncome = cookieObj.incomeip;
+    let incomeFormatted = "0.00";
+    if (formattedIncome) {
+        let cleanIncome = formattedIncome.replace(/,/g, '');
+       incomeFormatted = parseFloat(cleanIncome).toFixed(2);
+    }
+
     let leadCreationReqObj = {
         "source": "Homepage Goals",
         "DOB": cookieObj.dateinput,
@@ -26,7 +33,8 @@ export function generateLeadCreationRequest() {
         "middlename": "",
         "lastname": lastName,
         "mobileNumber": cookieObj.mobileNo,
-        "income": cookieObj.incomeip,
+        // "income": "",
+        "income": incomeFormatted,
         // "income": cookieObj.income ? Number(cookieObj.income.replace(/,/g, '')) : "",
         "gender": cookieObj.gender,
         "AnnualSavingsRequiredforCRM": "",
