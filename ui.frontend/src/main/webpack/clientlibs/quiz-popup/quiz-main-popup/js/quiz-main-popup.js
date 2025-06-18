@@ -37,12 +37,16 @@ clsoeButtons.on("click",function(event){
 startPopup.find(".start-btn").on("click",function(event){
     startPopup.find(".content-wrapper").css("display","none");
     startPopup.find(".countdown-wrapper").css("display","flex");
-    let countdown = 3;
+    let countdown = 4;
     let interval = setInterval(() => {
         countdown--;
-        if (countdown > 0) {
-            startPopup.find(".countdown-wrapper .countdown-time").text(countdown);
-        } else {
+        if (countdown > 1) {
+            startPopup.find(".countdown-wrapper .countdown-time").text(countdown-1);
+        }
+        else if(countdown == 1){
+            startPopup.find(".countdown-wrapper .countdown-time").text("GO");
+        }
+        else {
             clearInterval(interval);
             closePopups(event);
             console.log("Quiz Start");
