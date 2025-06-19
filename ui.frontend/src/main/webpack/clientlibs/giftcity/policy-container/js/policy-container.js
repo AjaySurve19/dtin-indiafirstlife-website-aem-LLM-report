@@ -37,6 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 giftCityPolicyDetailsApi(access_token, email, policyNo).then(function (resp) {
                     console.log(resp);
                     renderPolicyDetailsHtml(resp,index);
+                    $(".greetings-section #greetings-name").text(resp.TranxResponse['Proposer'][0]['Policy Holder Name']);
                 });
             });
         });
@@ -220,7 +221,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
                 </div>
                 <div class="policy-info-content">
                     <p class="policy-info-title">Premium Amount:</p>
-                    <p class="policy-info-para premium-amt-evt">${policyInfo['Premium Amount']}</p>
+                    <p class="policy-info-para premium-amt-evt">$${policyInfo['Premium Amount']}</p>
                 </div>
                 <div class="policy-info-content">
                     <p class="policy-info-title">Total Paid:</p>
@@ -411,6 +412,9 @@ function renderPolicyDetailsHtml(jsonres,index) {
     var totalInvested = getTotalFundsValue(fundDetails,"Total Invested");
     var totalFundValue = getTotalFundsValue(fundDetails,"Current Fund Value");
     var valueDiff = totalFundValue - totalInvested;
+    if(valueDiff > 0){
+        valueDiff = `+${valueDiff}`;
+    }
     if(fundDetails){
     var fundhtml = "";
     var fundsCommonSection = `<div class="funds-common-section">
@@ -442,7 +446,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
                 </div>
                 <div class="policy-info-content">
                     <p class="policy-info-title">No. Of Units</p>
-                    <p class="policy-info-para total-fund-alloc-evt">${fundData['No of Units']}</p>
+                    <p class="policy-info-para total-fund-alloc-evt">${Math.trunc(fundData['No of Units'])}</p>
                 </div>
                 <div class="policy-info-content">
                     <p class="policy-info-title">Fund Value</p>
@@ -450,7 +454,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
                 </div>
                 <div class="policy-info-content">
                     <p class="policy-info-title">Fund Allocation:</p>
-                    <p class="policy-info-para total-fund-alloc-evt">${fundData['Fund Allocation']}</p>
+                    <p class="policy-info-para total-fund-alloc-evt">${fundData['Fund Allocation']}%</p>
                 </div>
 
             </div>`
