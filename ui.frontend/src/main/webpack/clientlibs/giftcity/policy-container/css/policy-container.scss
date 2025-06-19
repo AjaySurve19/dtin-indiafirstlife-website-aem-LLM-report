@@ -425,13 +425,14 @@
     width: 100%;
 }
 .greetings-section{
+    margin: 16px 0px;
     .greetings-title{
         color: #221f20;
         font-size: 32px;
         font-weight: 500;
         line-height: 26px;
         @include mobile{
-            font-size: 28px;
+            font-size: 24px;
             line-height: 21px;
         }
     }
