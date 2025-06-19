@@ -82,6 +82,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (index < 3) wrapper.classList.remove("visible");
             });
 
+            document.querySelector('.term-form-title.second-screen-title').classList.remove('dsp-none');
+            document.querySelector('.term-form-title.first-screen-title').classList.add('dsp-none');
             proceedBtn.style.display = "none";
             quoteBtn.style.display = "block";
             document.querySelector('.checkbox-wrapper').style.display = "block";
@@ -209,7 +211,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    const amountin = document.querySelector('#incomeip[data-validation="onlynumeric"]');
+    const amountin = document.querySelector('#incomeip[data-validation="annualIncomeValidation"]');
 
     if (amountin) {
         amountin.addEventListener('input', function (event) {

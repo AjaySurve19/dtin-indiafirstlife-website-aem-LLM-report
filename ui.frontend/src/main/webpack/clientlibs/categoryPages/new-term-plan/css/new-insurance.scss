@@ -211,7 +211,7 @@
                 }
 
                 .cmp-teaser__content {
-                    padding: 90px 0px;
+                    padding: 90px 13.1% 90px 0px;
                     width: 60%;
 
                     .cmp-teaser__pretitle {
@@ -265,8 +265,8 @@
 
                         a:first-child {
                             display: flex;
-                            // width: 100%;
-                            width: 286px;
+                            width: 100%;
+                            // width: 286px;
                             height: 64px;
                             padding: 0px 24px;
                             justify-content: center;
@@ -283,7 +283,7 @@
                             @include mobile {
                                 font-size: rem(14px);
                                 line-height: 16px;
-                                width: 350px;
+                                // width: 350px;
                                 height: 40px;
                             }
 
@@ -291,8 +291,8 @@
 
                         a:last-child {
                             display: flex;
-                            // width: 100%;
-                            width: 286px;
+                            width: 100%;
+                            // width: 286px;
                             height: 64px;
                             padding: 0px 24px;
                             justify-content: center;
@@ -309,7 +309,7 @@
                             @include mobile {
                                 font-size: rem(14px);
                                 line-height: 16px;
-                                width: 350px;
+                                // width: 350px;
                                 height: 40px;
                             }
                         }

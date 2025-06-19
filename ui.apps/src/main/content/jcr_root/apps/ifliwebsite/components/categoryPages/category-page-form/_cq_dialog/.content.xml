@@ -12,6 +12,11 @@
                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                 fieldLabel="Enter Form Title"
                 name="./termFormTitle"/>
+            <formTitleSecond
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldLabel="Enter Screen Two Form Title"
+                name="./formTitleSecond"/>
             <inputMultifield
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
