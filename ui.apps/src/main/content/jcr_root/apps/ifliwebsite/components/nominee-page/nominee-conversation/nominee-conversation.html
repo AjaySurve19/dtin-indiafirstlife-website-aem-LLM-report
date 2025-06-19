@@ -65,3 +65,30 @@
         </div>
     </div>
 </section>
+<script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
+                "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id":"${currentPage.path @context='scriptComment'}" },
+                "headline":"${details['blogtitle'] @context='scriptComment'}",
+                "description":"${details['blog_desc'] @context='scriptComment'}",
+                "image":"${details['featuredImage'] @context='scriptComment'}",
+                "author": {
+                "@type": "Person",
+                "name": "${details['authorName'] @context='scriptComment'}",
+                "url": "/content/ifliwebsite/in/en/about-us/board-of-directors"
+                },
+                "publisher": {
+                "@type": "Organization",
+                "name": "IndiaFirst LIfe",
+                "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.indiafirstlife.com/"
+                }
+                },
+                "datePublished":"${details['blog_date'] @context='scriptComment'}",
+                "dateModified":"${details['blog_date'] @context='scriptComment'}"
+                }  
+        </script>
