@@ -40,6 +40,7 @@ $(".gift-city #giftverifyotp .loginformcomponent__getotpbutton #validate-otp").o
             let policyNo ='';
             if($("#giftform .tracktab-form .wrapper.active").attr("data-tab") == "policyNo"){
                 policyNo = $("#giftform .tracktab-form .wrapper.active .appno-input").val();
+                email = $("#giftverifyotp .loginformcomponent__loginformsubheading .ifl-cp-user-mob").text();
             }
             else if($("#giftform .tracktab-form .wrapper.active").attr("data-tab") == "emailTab"){
                 email = $("#giftform .tracktab-form .wrapper.active .appno-input").val();

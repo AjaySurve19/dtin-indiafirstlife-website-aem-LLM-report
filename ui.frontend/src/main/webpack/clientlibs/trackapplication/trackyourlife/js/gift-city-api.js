@@ -116,7 +116,7 @@ export function giftCityVarifyOtp(access_token,email,policyNumber,otp) {
     "data": [
         {
             "POLICYNUMBER": `${policyNumber}`,
-            "Emailid": `${email}`
+            "Emailid": `${policyNumber ? '' : email}`
         }
     ],
     "userLogData": {

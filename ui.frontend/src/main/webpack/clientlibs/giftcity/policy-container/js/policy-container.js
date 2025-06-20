@@ -208,7 +208,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
                 </div>
                 <div class="policy-info-content">
                     <p class="policy-info-title">Policy Term:</p>
-                    <p class="policy-info-para pl-term-evt">${policyInfo['Policy Term']}</p>
+                    <p class="policy-info-para pl-term-evt">${policyInfo['Policy Term']} Years</p>
                 </div>
                 <div class="policy-info-content">
                     <p class="policy-info-title">Premium Term:</p>
