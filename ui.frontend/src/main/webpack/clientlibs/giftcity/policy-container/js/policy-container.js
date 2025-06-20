@@ -152,7 +152,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
             <div class="policies-details-content " style="display: block;">
                 <label class="policies-details-title">Next Premium Payment Date
                 </label>
-                <p class="policies-details-para">$${policyInfo['Next Premium Payment Date'] ? policyInfo['Next Premium Payment Date'] : 'NA'}</p>
+                <p class="policies-details-para">${policyInfo['Next Premium Payment Date'] ? policyInfo['Next Premium Payment Date'] : 'NA'}</p>
             </div>
             <div class="policies-details-content " style="display: block;">
                 <label class="policies-details-title">Total Premium Amount
