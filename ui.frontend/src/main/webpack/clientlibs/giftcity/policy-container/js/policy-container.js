@@ -127,7 +127,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
     
     var policyStatusTitle = 
     `<div class="policies-title-status-content">
-        <p class="left-content-title"> Indiafirst Life Radiance Smart Invest Plan </p>
+        <p class="left-content-title">${policyInfo['Plan Name']}</p>
     </div>`;
 
     detailsStatusSection.innerHTML += policyStatusTitle;
