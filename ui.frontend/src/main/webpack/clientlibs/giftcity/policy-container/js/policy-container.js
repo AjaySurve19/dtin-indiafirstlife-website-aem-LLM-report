@@ -142,12 +142,17 @@ function renderPolicyDetailsHtml(jsonres,index) {
             </div>
             <div class="policies-details-content" style="display: block;">
                 <p class="policies-details-title">Sum Assured</p>
-                <p class="policies-details-para"> ${policyInfo['Sum Assured'] ? Math.round(policyInfo['Sum Assured']) : 'NA'}</p>
+                <p class="policies-details-para"> $${policyInfo['Sum Assured'] ? Math.round(policyInfo['Sum Assured']) : 'NA'}</p>
             </div>
             <div class="policies-details-content " style="display: block;">
                 <label class="policies-details-title">Next Due Premium Amount
                 </label>
                 <p class="policies-details-para">$${policyInfo['Next Due Premium'] ? policyInfo['Next Due Premium'] : 'NA'}</p>
+            </div>
+            <div class="policies-details-content " style="display: block;">
+                <label class="policies-details-title">Next Premium Payment Date
+                </label>
+                <p class="policies-details-para">$${policyInfo['Next Premium Payment Date'] ? policyInfo['Next Premium Payment Date'] : 'NA'}</p>
             </div>
             <div class="policies-details-content " style="display: block;">
                 <label class="policies-details-title">Total Premium Amount
@@ -168,7 +173,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
             </div>
             <div class="policies-details-content" style="display: block;">
                 <p class="policies-details-title">Policy Term</p>
-                <p class="policies-details-para">${policyInfo['Policy Term']}</p>
+                <p class="policies-details-para">${policyInfo['Policy Term']} Years</p>
             </div>
             <div class="policies-details-content" style="display: block;">
                 <p class="policies-details-title">Maturity Date</p>
@@ -204,7 +209,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
                 </div>
                 <div class="policy-info-content">
                     <p class="policy-info-title">Sum Assured:</p>
-                    <p class="policy-info-para sum-assured-evt">${policyInfo['Sum Assured'] ? Math.round(policyInfo['Sum Assured']) : 'NA'}</p>
+                    <p class="policy-info-para sum-assured-evt">$${policyInfo['Sum Assured'] ? Math.round(policyInfo['Sum Assured']) : 'NA'}</p>
                 </div>
                 <div class="policy-info-content">
                     <p class="policy-info-title">Policy Term:</p>
@@ -224,7 +229,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
                 </div>
                 <div class="policy-info-content">
                     <p class="policy-info-title">Total Paid:</p>
-                    <p class="policy-info-para tatal-premium-paid-evt">${policyInfo['Total Paid']}
+                    <p class="policy-info-para tatal-premium-paid-evt">$${policyInfo['Total Paid']}
                     </p>
                 </div>
                 <div class="policy-info-content">
@@ -361,7 +366,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
             </div>`;
 
             accordianWrapper.innerHTML += proposalDetailsHtml;
-            accordianWrapper.innerHTML += paymentInfohtml;
+            /* accordianWrapper.innerHTML += paymentInfohtml; */
             // console.log(proposalDetailsHtml);
     }
 
