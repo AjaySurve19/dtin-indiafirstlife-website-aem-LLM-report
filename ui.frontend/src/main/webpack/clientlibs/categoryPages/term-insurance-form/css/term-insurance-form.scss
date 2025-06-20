@@ -25,16 +25,20 @@
             padding-top: 28px;
 
             .input-wrapper{
-                display: none;
-                &.visible {
-                    display: flex;
-                    align-items: flex-start;
-                    gap: 16px;
-                    margin-bottom: 16px;
-                }
+                // display: none;
+                display: flex;
+                align-items: flex-start;
+                gap: 16px;
+                margin-bottom: 16px;
+                // &.visible {
+                //     display: flex;
+                //     align-items: flex-start;
+                //     gap: 16px;
+                //     margin-bottom: 16px;
+                // }
                 
                 @include mobile{
-                    display: none;
+                    // display: none;
                 }
 
                 .input-div{

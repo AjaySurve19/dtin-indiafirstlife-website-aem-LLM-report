@@ -13,9 +13,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const proceedBtn = document.getElementById("proceed-btn");
     const quoteBtn = document.getElementById("personalized-quote");
      // Show only first 3 input-wrapper elements
-     allWrappers.forEach((wrapper, index) => {
-        wrapper.classList.toggle("visible", index < 3);
-    });
+    // allWrappers.forEach((wrapper, index) => {
+    //     wrapper.classList.toggle("visible", index < 3);
+    // });
 
     proceedBtn.addEventListener("click", function (e) {
         e.stopPropagation();
@@ -73,14 +73,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
             // Toggle visibility: show remaining, hide first 3
-            allWrappers.forEach((wrapper, index) => {
-                wrapper.classList.toggle("visible", index >= 3);
-            });
+            // allWrappers.forEach((wrapper, index) => {
+            //     wrapper.classList.toggle("visible", index >= 3);
+            // });
 
-            // Optionally hide the first 3
-            allWrappers.forEach((wrapper, index) => {
-                if (index < 3) wrapper.classList.remove("visible");
-            });
+            // // Optionally hide the first 3
+            // allWrappers.forEach((wrapper, index) => {
+            //     if (index < 3) wrapper.classList.remove("visible");
+            // });
+
+            
+            document.querySelector('.second-screen-form').classList.remove('dsp-none');
+            document.querySelector('.first-screen-form').classList.add('dsp-none');
 
             document.querySelector('.term-form-title.second-screen-title').classList.remove('dsp-none');
             document.querySelector('.term-form-title.first-screen-title').classList.add('dsp-none');
