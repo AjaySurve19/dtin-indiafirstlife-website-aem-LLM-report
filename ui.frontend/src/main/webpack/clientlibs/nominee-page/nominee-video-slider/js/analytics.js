@@ -7,7 +7,7 @@ try{
     nomineeHeaderLinks.forEach(function(element){
         element.addEventListener('click', function(e){
                 var ctaText = e.currentTarget.nextElementSibling.innerText.trim();
-                var ctaTitle = e.currentTarget.closest(".slick-initialized.slick-slider").previousElementSibling.innerText;
+                var ctaTitle = e.currentTarget.closest(".slick-initialized.slick-slider").previousElementSibling.querySelector('.item1 .main h2').innerText.trim();
                 var componentName = "nominee central";
                 var applicationId='';
                 var productId='';

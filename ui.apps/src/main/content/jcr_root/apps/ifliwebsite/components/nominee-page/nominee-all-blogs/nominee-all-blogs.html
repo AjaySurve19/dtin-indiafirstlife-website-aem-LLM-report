@@ -28,7 +28,7 @@
                         </div>
                         <div class="box-content">
                             <img src="/content/dam/ifliwebsite/nominee-page/top_border2.png">
-                            <a data-sly-unwrap="${!card.cardctaLink}" href="${card.cardctaLink}"><h4>${card.cardTitle}</h4></a>
+                            <a data-sly-unwrap="${!card.cardctaLink}" href="${card.cardctaLink}" class="blog-title"><h4>${card.cardTitle}</h4></a>
                             ${card.cardDesc @ context='html'}
                             <div class="cta">
                                 <a href="${card.cardctaLink}" target="${card.cardctaTarget ? '_blank' : ''}">
