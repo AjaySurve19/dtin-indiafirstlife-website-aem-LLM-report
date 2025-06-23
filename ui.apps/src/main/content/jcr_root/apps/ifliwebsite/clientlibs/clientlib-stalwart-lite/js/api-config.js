@@ -56,6 +56,7 @@
             "coiWebHooks": ocdObj['tyk_ndp_apiDomain'] + "/website_data/getFciWebhookDetails",
             "newsletterFormData": ocdObj['tyk_ndp_apiDomain'] + "/website_data/saveNewsLetterData",
             "npsCsvUpload": "/content/ifliwebsite/in/npscsvservlet.json",
+            "leadCreateApi":ocdObj['tyk_ndp_apiDomain']+"/website_data/createLead",
 
         }
         return {
