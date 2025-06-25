@@ -60,6 +60,8 @@
             "giftCityGetOtp": ocdObj['tyk_ndp_apiDomain'] + "/iflcpoauth/getOTPForNRI",
             "giftCityVarifyOtp": ocdObj['tyk_ndp_apiDomain'] + "/iflcpoauth/verifyOtpNRI",
             "giftCityPolicyDetails": ocdObj['tyk_ndp_apiDomain'] + "/iflcpoauth/getPolicyDetailsNRI",
+            "leadCreateAuth":ocdObj['tyk_ndp_apiDomain']+"/website_data/oauth/token",
+            "leadCreateApi":ocdObj['tyk_ndp_apiDomain']+"/website_data/createLead",
 
         }
         return {
