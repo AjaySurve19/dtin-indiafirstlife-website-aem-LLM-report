@@ -80,6 +80,9 @@
 			.share-link {
 				&__wrapper{
 					position: relative;
+					@include mobile{
+						position: unset;
+					}
 				}
 				&__popup {
 					position: absolute;

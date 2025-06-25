@@ -61,6 +61,12 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Enter Desciption"
                         name="./blogBannerSubtitle"/>
+                    <banner-spacing-fixes
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        text="Check to fix spacing in mobile view"
+                        value="{Boolean}true"
+                        name="./blogBannerTitleSpacing"/>
                     <banner-button-text
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
