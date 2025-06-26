@@ -15,6 +15,16 @@ var userDetailsContainer = document.querySelector(
   ".quiz-start .user-details-container"
 );
 var backdropContainer = document.querySelector(".quiz-backdrop");
+var thankYouContainer = document.querySelector(
+  ".quiz-start .thank-you-container"
+);
+var confirmExitContainer = document.querySelector(
+  ".quiz-start .confirm-exit-container"
+);
+var formFillExitContainer = document.querySelector(
+  ".quiz-start .form-fill-exit-container"
+);
+var fillingFormContainer = document.querySelector(".quiz-start .filling-form-container")
 
 // close icons stored differently because they all have different actions to perform and some might even have complex handle structure
 var participationCloseIcon = participationPromptContainer.querySelector(
@@ -54,6 +64,36 @@ if (letsGo) {
 if (playNowButton) {
   playNowButton.addEventListener("click", (event) => {
     playNowButtonRenderer(event);
+  });
+}
+
+if (participationCloseIcon) {
+  participationCloseIcon.addEventListener("click", (event) => {
+    //just close the popup and everything thats it
+  });
+}
+
+if (countdownCloseIcon) {
+  countdownCloseIcon.addEventListener("click", (event) => {
+    //show the are you sure popup by pausing the timer of countdown
+  });
+}
+
+if (quizCloseIcon) {
+  quizCloseIcon.addEventListener("click", (event) => {
+    //just close the popup and everything thats it
+  });
+}
+
+if (resultCloseIcon) {
+  resultCloseIcon.addEventListener("click", (event) => {
+    //just close the popup and everything thats it
+  });
+}
+
+if (userDetailsCloseIcon) {
+  userDetailsCloseIcon.addEventListener("click", (event) => {
+    //just close the popup and everything thats it
   });
 }
 
@@ -98,5 +138,39 @@ function letsGoRenderer(event) {
   backdropContainer.style.display = "block";
 }
 
-// letsGoRenderer();
+//this function executes when the quiz 1 minute timing is finished
+function quizTimingFinished() {
+  //we will hide the quiz page so that the user can no longer play
+  participationPromptContainer.style.display = "none";
+  countdownContainer.style.display = "none";
+  quizContainer.style.display = "none";
+  resultContainer.style.display = "block";
+}
+
+//this function will show the thank you popup when the user succesfully send the user details
+function thankYouPopup() {
+  participationPromptContainer.style.display = "none";
+  countdownContainer.style.display = "none";
+  quizContainer.style.display = "none";
+  resultContainer.style.display = "none";
+  thankYouContainer.style.display = "block";
+}
+
+//this function will show the are you sure you want to exit popup when the user try to exit during on going quiz
+function areYouSureExitPopup() {
+  participationPromptContainer.style.display = "none";
+  countdownContainer.style.display = "none";
+  quizContainer.style.display = "none";
+  resultContainer.style.display = "none";
+  thankYouContainer.style.display = "none";
+  confirmExitContainer.style.display = "none";
+  formFillExitContainer.style.display = "none";
+  fillingFormContainer.style.display = "block";
+
+}
+
+letsGoRenderer();
 // playNowButtonRenderer();
+// quizTimingFinished();
+// thankYouPopup();
+areYouSureExitPopup();

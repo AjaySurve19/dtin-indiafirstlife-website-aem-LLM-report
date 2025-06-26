@@ -173,10 +173,15 @@
     .countdown-container,
     .quiz-container,
     .result-container,
-    .user-details-container {
+    .user-details-container,
+    .thank-you-container,
+    .confirm-exit-container,
+    .form-fill-exit-container,
+    .filling-form-container {
         position: absolute;
         display: flex;
-        width: 986px;
+        width: 1057px;
+        max-height: 690px;
         padding: 56px 40px;
         flex-direction: column;
         align-items: center;
@@ -189,6 +194,7 @@
 
         @include tab {
             width: 92%;
+            max-height: initial;
         }
 
         @include mobile {
@@ -245,7 +251,8 @@
         .close-icon__wrapper {
             position: absolute;
             right: 16px;
-            top: 32px;
+            top: 16px;
+            cursor: pointer;
 
             @include mobile {
                 top: 20px;
@@ -501,12 +508,13 @@
 
         .mcqQuiz__Container {
             margin-top: 44px;
-            gap:32px;
+            gap: 32px;
             display: flex;
             flex-direction: column;
+
             @include tab {
                 margin-top: 40px;
-                gap:28px;
+                gap: 28px;
             }
 
             .question__wrapper {
@@ -531,8 +539,9 @@
                     display: flex;
                     flex-wrap: wrap;
                     gap: 35px;
-                    @include tab{
-                        gap:8px;
+
+                    @include tab {
+                        gap: 8px;
                     }
 
                     .answer_btn {
@@ -549,12 +558,18 @@
                         line-height: 23px;
                         text-align: center;
                         cursor: pointer;
+
                         @include tab {
                             font-size: 16px;
                             line-height: 18px;
-                            padding:17px;
+                            padding: 17px;
                             width: 100%;
                             max-width: initial;
+                        }
+
+                        &:hover {
+                            background-color: #1A437A;
+                            color: #E5F4F8;
                         }
 
                     }
@@ -562,6 +577,767 @@
             }
         }
 
+    }
+
+    .result-container {
+        .image__container {
+            .image-wrapper {
+                width: 379px;
+                height: 220px;
+
+                .ifl-logo {}
+
+                .india-in-min-img {}
+            }
+        }
+
+        .result-info-container {
+            display: flex;
+            // justify-content: space-between;
+            margin-top: 24px;
+            gap: 20px;
+
+            @include tab {
+                justify-content: center;
+            }
+
+            .left__wrapper {
+                width: 47%;
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                padding-right: 45px;
+
+                @include tab {
+                    display: none;
+                }
+
+                .score-indicator {
+                    width: 237px;
+                    height: 122px;
+                }
+            }
+
+            .right__wrapper {
+                width: 47%;
+                display: flex;
+                flex-direction: column;
+
+                @include tab {
+                    align-items: center;
+                    width: 100%;
+                }
+
+                // gap:8px;
+                .top-10__wrapper {
+                    position: relative;
+                    display: inline-block;
+                    width: fit-content;
+
+                    .top-10-badge {
+                        width: 251px;
+                        height: 59px;
+                    }
+
+                    .floating-top-10__text {
+                        position: absolute;
+                        left: 0;
+                        position: absolute;
+                        top: 40%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        color: white;
+                        font-weight: bold;
+                        font-size: 18px;
+                        pointer-events: none;
+                    }
+                }
+
+                .score-indicator-mobile-version {
+                    display: none;
+
+                    @include tab {
+                        display: flex;
+                        justify-content: center;
+                    }
+
+                    .score-indicator {
+                        width: 208px;
+                        height: auto;
+                    }
+                }
+
+                .score-proper-info__wrapper {
+                    @include tab {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 16px;
+                        margin-top: 20px;
+                    }
+
+                    .score-proper-info-desc,
+                    .score-proper-info-title {
+                        font-size: 16px;
+                        font-style: normal;
+                        line-height: 18px;
+                        letter-spacing: -0.2px;
+                        font-family: $gotham-pro;
+                        font-weight: map-get($font-weights, bold);
+                        color: #000;
+                    }
+
+                    .score-proper-info-title {
+                        color: #1A437A;
+
+                        @include tab {
+                            display: block;
+                            text-align: center;
+                            font-size: 24px;
+                        }
+                    }
+
+                    .score-proper-info-desc {
+                        @include tab {
+                            font-size: 18px;
+                            color: #1A437A;
+                        }
+
+                        span {
+                            color: #1A437A;
+                        }
+
+                    }
+                }
+
+                .play-again__container {
+                    margin-top: 12px;
+
+                    @include tab {
+                        width: 100%;
+                        margin-top: 24px;
+                    }
+
+                    .play-again-btn__wrapper {
+                        @include tab {
+                            display: flex;
+                            justify-content: center;
+                        }
+
+                        .play-again_btn {
+                            display: flex;
+                            width: 283px;
+                            height: 60px;
+                            padding: 0px 24px;
+                            justify-content: center;
+                            align-items: center;
+                            flex-shrink: 0;
+                            border-radius: 100px;
+                            background: #19417A;
+                            color: $white-1;
+                            font-family: $gotham-pro;
+                            font-size: 24px;
+                            font-style: normal;
+                            font-weight: map-get($font-weights, bold);
+                            line-height: 3.92px;
+                            cursor: pointer;
+
+                            @include tab {
+                                width: 100%;
+                                line-height: 18.56px;
+                                font-weight: 400;
+                                max-width: 344px;
+                                height: 48px;
+                            }
+
+                            @include mobile {
+                                font-size: 16px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .banner-containers {
+            width: 100%;
+            margin-top: 35px;
+
+            .slider-container {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+
+                .banner__wrapper {
+                    padding: 30px 37px;
+                    border-radius: 20px;
+                    background: #F17D2A;
+                    height: 176px;
+                    display: flex;
+                    max-width: 860px;
+                    justify-content: space-between;
+
+                    @include mobile {
+                        padding: 25px 15px;
+                        width: 78.13%;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        min-width: 305px;
+                        gap: 27px;
+                        height: 176px;
+                        max-height: 176px;
+                    }
+
+                    .text__wrapper {
+                        width: 70%;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 12px;
+
+                        @include tab {
+                            width: 65%;
+                        }
+
+                        @include mobile {
+                            width: 100%;
+                            align-items: center;
+
+                        }
+
+                        .banner-title__txt {
+                            font-size: 26px;
+                            font-weight: 600;
+                            line-height: 28px;
+                            font-family: $gotham-pro;
+                            color: #FFF;
+
+                            @include tab {
+                                font-size: 24px;
+                                font-weight: 600;
+                                line-height: 26px;
+                                font-family: $gotham-pro;
+                                color: #FFF;
+                            }
+
+                            @include mobile {
+                                font-size: 18px;
+                                line-height: 20px;
+                            }
+                        }
+
+                        .banner-desc__txt {
+                            font-size: 22px;
+                            font-style: normal;
+                            line-height: 24px;
+                            font-family: $gotham-pro;
+                            font-weight: 500;
+                            color: #FFF;
+
+                            @include tab {
+                                font-size: 20px;
+                                line-height: 22px;
+                                font-weight: 400;
+
+                            }
+
+                            @include mobile {
+                                text-align: center;
+                                font-size: 14px;
+                                line-height: 16px;
+                                font-weight: 400;
+                            }
+                        }
+                    }
+
+                    .btn__wrapper {
+                        width: 25%;
+                        justify-content: flex-end;
+                        display: flex;
+                        align-items: center;
+
+                        @include mobile {
+                            width: 100%;
+                            justify-content: center;
+                        }
+
+                        .know-more__btn {
+                            display: flex;
+                            // width: 283px;
+                            height: 66px;
+                            padding: 0px 24px;
+                            justify-content: center;
+                            align-items: center;
+                            flex-shrink: 0;
+                            border-radius: 100px;
+                            background: #19417A;
+                            color: $white-1;
+                            font-family: $gotham-pro;
+                            font-size: 24px;
+                            font-style: normal;
+                            font-weight: map-get($font-weights, bold);
+                            line-height: 3.92px;
+                            cursor: pointer;
+
+                            @include tab {
+                                font-size: 24px;
+                                line-height: 26px;
+                                font-weight: 400;
+                            }
+
+                            @include mobile {
+                                width: 100%;
+                                height: 48px;
+                                line-height: 18.56px;
+                                font-size: 14px;
+                                font-weight: 400;
+                                max-width: 167px;
+                                height: 39px;
+                            }
+                        }
+                    }
+                }
+            }
+
+        }
+
+        .close-icon__wrapper {
+            .quiz-close {}
+        }
+    }
+
+    .thank-you-container {
+        max-width: 708px;
+        height: 295px;
+        padding: 76px 16px;
+
+        @include mobile {
+            width: 91%;
+            max-width: 450px;
+            border-radius: 20px;
+            padding: 72px 16px 13px;
+        }
+
+        .thank-you-main__wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+
+            @include mobile {
+                align-items: center;
+            }
+
+            .right-tick__wrapper {
+                display: flex;
+                justify-content: center;
+
+                .right-tick__img {
+                    width: 65px;
+                    height: auto;
+
+                    @include mobile {
+                        width: 72px;
+                        height: auto;
+                    }
+                }
+            }
+
+            .thank-you__wrapper {
+                @include mobile {
+                    width: 90%;
+                }
+
+                .thank-you-desc__txt {
+                    font-size: 28px;
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: 30px;
+                    color: #1A437A;
+                    font-family: $gotham-pro;
+                    text-align: center;
+
+                    @include mobile {
+                        font-size: 24px;
+                        line-height: 26px;
+                        font-weight: 500;
+                    }
+
+                }
+            }
+        }
+    }
+
+    .confirm-exit-container,
+    .form-fill-exit-container {
+        padding: 88px 16px 44px;
+        max-width: 856px;
+        max-height: 271px;
+
+        @include mobile {
+            padding: 72px 16px 28px;
+            width: 91%;
+            max-width: 450px;
+            border-radius: 20px;
+            max-height: 337px;
+        }
+
+        .confirm-exit-main__wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+
+            @include mobile {
+                gap: 20px;
+            }
+
+            .exit-title-and-desc__wrapper {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+
+                h6,
+                p {
+                    text-align: center;
+                    font-family: $gotham-pro;
+                    font-style: normal;
+                }
+
+                .exit-title__txt {
+                    color: #1A437A;
+                    font-size: 28px;
+                    font-weight: 600;
+                    line-height: 30px;
+
+                    @include mobile {
+                        font-size: 24px;
+                        line-height: 26px;
+                    }
+                }
+
+                .exit-desc__txt {
+                    font-size: 16px;
+                    line-height: 18px;
+                    font-weight: 400;
+                    color: #000;
+
+                    @include mobile {
+                        text-indent: 25px;
+                    }
+                }
+            }
+
+            .exit-cta-btn__wrapper {
+                display: flex;
+                justify-content: center;
+                gap: 20px;
+
+                @include mobile {
+                    flex-wrap: wrap;
+                }
+
+                .exit__btn {
+                    display: flex;
+                    width: 320px;
+                    height: 48px;
+                    padding: 0px 24px;
+                    justify-content: center;
+                    align-items: center;
+                    flex-shrink: 0;
+                    border-radius: 100px;
+                    background: #19417A;
+                    color: $white-1;
+                    font-family: $gotham-pro;
+                    font-size: 16px;
+                    font-style: normal;
+                    font-weight: 400;
+                    cursor: pointer;
+
+                    @include tab {
+                        width: 100%;
+                        line-height: 18.56px;
+                        font-weight: 400;
+                        max-width: 344px;
+                        height: 48px;
+                    }
+
+                    @include mobile {
+                        font-size: 16px;
+                    }
+                }
+            }
+        }
+
+        .close-icon__wrapper {
+            .quiz-close {}
+        }
+    }
+
+
+    .filling-form-container {
+        @include mobile {
+            padding: 41px 17px 47px;
+        }
+
+        .form-main__container {
+            display: flex;
+            justify-content: center;
+
+            @include mobile {
+                margin-top: 15px;
+
+            }
+
+            .form-main-inside__wrapper {
+                max-width: 682px;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .form-headline-title-desc__wrapper {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                align-items: center;
+                margin-bottom: 32px;
+                max-width: 602px;
+
+                @include mobile {
+                    gap: 24px;
+                    margin-bottom: 36px;
+                }
+
+                .form-headline-title__txt {
+                    font-family: $gotham-pro;
+                    font-size: 28px;
+                    font-weight: 500;
+                    line-height: 30px;
+                    color: #19417A;
+                    font-style: normal;
+                    text-align: center;
+
+                    @include mobile {
+                        font-size: 20px;
+                        line-height: 22px;
+                    }
+                }
+
+                .form-headline-desc__txt {
+                    font-family: $gotham-pro;
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 18px;
+                    color: #000;
+                    text-align: center;
+                    font-style: normal;
+                    max-width: 602px;
+
+                    @include mobile {
+                        font-size: 14px;
+                        line-height: 16px;
+                    }
+                }
+            }
+
+            .form-progress-indicator__wrapper {
+                margin-top: 16px;
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                max-width: 626px;
+                align-items: center;
+                width: 100%;
+
+                .form-progress-title__txt {
+                    font-family: $gotham-pro;
+                    font-size: 18px;
+                    font-weight: 500;
+                    line-height: 20px;
+                    color: #19417A;
+                    font-style: normal;
+                    text-align: center;
+
+                    @include mobile {
+                        font-size: 16px;
+                        line-height: 18px;
+                    }
+                }
+
+                .progress-indicator-main-container {
+                    display: flex;
+                    flex-direction: column;
+                    width: 100%;
+                    align-items: center;
+
+                    .progress-indicator-bar__wrapper {
+                        display: flex;
+                        align-items: center;
+                        max-width: 571px;
+                        width: 100%;
+
+                        .progress-step-circles {
+                            cursor: pointer;
+                            height: 20px;
+                            width: 20px;
+                            border-radius: 100%;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+
+                            &.active {
+                                height: 22px;
+                                width: 22px;
+                                background-color: #5571AF;
+                                position: relative;
+                                box-shadow: 0 0 0 2px rgba(85, 113, 175, 0.2);
+
+                                .progress-count {
+                                    top: 50%;
+                                    left: 50%;
+                                    transform: translate(-50%, -50%);
+                                    position: absolute;
+                                    background-color: #19417A;
+                                    color: #fff;
+                                    border-color: #fff;
+                                }
+                            }
+
+                            &.completed {
+                                background-color: #55D768;
+                                position: relative;
+
+                                .progress-count {
+                                    // background-color: #55D768;
+                                    display: none;
+                                    // border-color: #55D768;
+                                    // color:#55D768;
+                                }
+
+                                .right-tick {
+                                    display: inline-flex;
+                                    position: absolute;
+                                    top: 50%;
+                                    left: 50%;
+                                    transform: translate(-50%, -50%);
+                                }
+                            }
+
+                            &:not(.active):not(.completed):hover {
+
+                                .progress-count {
+                                    background-color: #c1c1c1;
+                                    color: #fff;
+                                }
+                            }
+
+                            .progress-count {
+                                font-family: $gotham-pro;
+                                font-size: 10px;
+                                font-weight: 400;
+                                line-height: 12px;
+                                color: #221F20;
+                                font-style: normal;
+                                text-align: center;
+                                width: 20px;
+                                height: 20px;
+                                border-radius: 100%;
+                                border: 2px solid #DEDCDD;
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                            }
+
+                            .right-tick {
+                                display: none;
+                            }
+                        }
+
+                        .progress-step-lines {
+                            display: block;
+                            flex-grow: 1;
+                            height: 1px;
+                            background-color: #DEDCDD;
+
+                            &.completed {
+                                background-color: #55D768;
+                            }
+                        }
+                    }
+
+                    .progress-texts__wrapper {
+                        display: flex;
+                        justify-content: space-between;
+                        width: 100%;
+                        padding-top: 11px;
+
+                        .progress-step__txt {
+                            width: 30%;
+                            font-family: $gotham-pro;
+                            font-size: 14px;
+                            font-weight: 400;
+                            line-height: 16px;
+                            color: #000;
+                            font-style: normal;
+                            text-align: center;
+
+                            &.active {
+                                color: #19417A;
+                            }
+
+                            &.completed{
+                                color:#55D768;
+                            }
+
+                            &:first-child {
+                                text-align: left;
+                            }
+
+                            &:last-child {
+                                text-align: right;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .form-user-input-container {}
+        }
+    }
+
+    .back-icon__wrapper {
+        position: absolute;
+        left: 23px;
+        top: 16px;
+        cursor: pointer;
+        display: flex;
+        gap: 5px;
+
+        .back-icon {
+            width: 23px;
+            height: 23px;
+            border-radius: 100%;
+            background: #F4F3F4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .back__txt {
+            font-family: $gotham-pro;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 16px;
+            color: #19417A;
+            font-style: normal;
+            display: flex;
+            align-items: center;
+        }
+    }
+
+    .close-icon__wrapper {
+        .quiz-close {}
     }
 }
 
