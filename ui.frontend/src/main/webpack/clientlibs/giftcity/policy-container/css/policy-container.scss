@@ -11,7 +11,7 @@
         flex-direction: column;
         gap: 16px;
         text-align: center;
-        padding: 28px 0px;
+        padding: 8px 0px;
         @include mobile{
             border-bottom:1px solid #dedcdd;
             margin-bottom: 1.5rem;
@@ -67,6 +67,7 @@
             background: #fff;
             border-radius: 8px;
             padding: 32px 24px;
+            padding-top: 8px;
         }
         .heading-filter-wrapper{
             -webkit-box-pack: justify;
@@ -426,11 +427,41 @@
 }
 .greetings-section{
     margin: 16px 0px;
+    display: flex;
+    gap: 56px;
+    align-items: center;
+    @include mobile{
+        align-items: unset;
+        flex-direction: column-reverse;
+        gap: 16px;
+    }
+    .policy-tag{
+        flex-basis: 15%;
+        &-wrapper{
+            font-size: 20px;
+            padding-bottom: 2px;
+            cursor: pointer;
+            text-align: left;
+            padding: 12px;
+            background: #00427e;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            .policies-icon{
+                width: 32px;
+                height: 32px;
+            }
+        }
+    }
     .greetings-title{
         color: #221f20;
         font-size: 32px;
         font-weight: 500;
         line-height: 26px;
+        flex-basis: 85%;
         @include mobile{
             font-size: 24px;
             line-height: 21px;
