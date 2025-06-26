@@ -203,6 +203,10 @@ const sitemapComponent = {
   sitemap: SOURCE_ROOT + '/clientlibs/sitemap/main.ts',
 }
 
+const giftcity = {
+  policyContainer : SOURCE_ROOT + '/clientlibs/giftcity/policy-container/main.ts',
+}
+
 const nomineeComponents = {
   nomineecommon: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-common/main.ts',
   nomineeheader: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-header/main.ts',
@@ -232,6 +236,7 @@ const templateEntries = {
   ...campaign,
   ...languages,
   ...esgPageComponents,
+  ...giftcity,
   ...nomineeComponents
 }
 
