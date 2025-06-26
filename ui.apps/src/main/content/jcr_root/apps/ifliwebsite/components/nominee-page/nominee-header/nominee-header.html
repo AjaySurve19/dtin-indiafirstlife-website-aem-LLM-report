@@ -1,0 +1,21 @@
+<!-- nav section-->
+<section class="navigation">
+    <div class="nav-container">
+        <div class="brand">
+            <a href="${properties.logoLink}"><img src="${properties.logoSrc}" alt="${properties.logoAlt}"></a>
+        </div>
+        <nav>
+            <div class="nav-mobile">
+                <a id="nav-toggle" href="#!"><span></span></a>
+            </div>
+            <sly data-sly-list.header="${resource.children}">
+                <sly data-sly-test="${header.name == 'headerlinks'}">
+                    <ul data-sly-list.headerElem="${header.children}" class="nav-list">
+                        <li><a href="${headerElem.link}" target = "${headerElem.target ? headerElem.target : '' }">${headerElem.text}</a></li>
+                    </ul>
+                </sly>
+            </sly>
+        </nav>
+    </div>
+</section>
+<!-- Nav section-->
