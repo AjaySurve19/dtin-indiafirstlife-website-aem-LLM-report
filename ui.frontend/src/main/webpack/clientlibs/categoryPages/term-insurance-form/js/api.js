@@ -29,93 +29,37 @@ export function callTokenization() {
     });
 }
 
-// export function callGetLeadCreationApi(access_token) {
-//     return new Promise(function (resolve, reject) {
-//         var requestData = generateLeadCreationRequest();
-
-//         var requestJson = {
-//             "data": aes.encrypt(secretKey, dataAes.encrypt(JSON.stringify(requestData))),
-//         };
-
-//         let apiUrl = apiConfig.leadCreateApi;
-
-//         // Add Authorization header
-//         const headers = {
-//             "Authorization": "Bearer " + access_token,
-//             "Content-Type": "application/json"
-//         };
-
-//         callPostAPI(apiUrl, requestJson, headers).then(function (resp) {
-//             debugger;
-//             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
-//                 var response = resp.responseJson;
-//                 resolve(response);
-//             } else {
-//                 reject(resp.responseJson.errorMessage);
-//             }
-//         }).catch(function (err) {
-//             console.error(err);
-//             reject("API call failed.");
-//         });
-//     });
-// }
-
-
 export function callGetLeadCreationApi(access_token) {
     return new Promise(function (resolve, reject) {
-        try {
-            const requestData = generateLeadCreationRequest();
-
-            // Encrypt your request data
-
-
-            // const encryptedData = aes.encrypt(secretKey, requestData);
+        var requestData = generateLeadCreationRequest();
         
-            const encryptedData =  aes.encrypt(secretKey, JSON.stringify(requestData));
-            // const encryptedData = dataAes.encrypt(requestData);
-           var requestJson = JSON.stringify({
-            "data": encryptedData
-            });
+        var requestJson = {
+            "requestJson":  {"data": aes.encrypt(secretKey,JSON.stringify(requestData))},
+            "headerJson": {
+                "Authorization": "Bearer " + access_token,
+                "Content-Type": "application/json"
+            }
+        };
+        let apiUrl = apiConfig.leadCreateApi;
+       
+        callPostAPI(apiUrl, requestJson).then(function (resp) {
 
-            // const requestJson = {
-            //     data: JSON.stringify(encryptedData)
-            // };
+            // if (document.querySelector('.iflloader-section') != "") {
+            // document.querySelector('.iflloader-section').style.display = "none";
+            // }
 
-            const apiUrl = apiConfig.leadCreateApi;
-
-            const xhr = new XMLHttpRequest();
-
-            xhr.onreadystatechange = function () {
-                if (xhr.readyState === 4) {
-                    try {
-                        const response = JSON.parse(xhr.responseText);
-
-                        if (xhr.status === 200 && !response.errorMessage) {
-                            resolve(response);
-                        } else {
-                            reject(response.errorMessage || 'Unknown error from server');
-                        }
-                    } catch (parseErr) {
-                        console.error('JSON parse error:', parseErr);
-                        reject('Invalid JSON response from server.');
-                    }
-                }
-            };
-
-            xhr.open("POST", apiUrl);
-            xhr.setRequestHeader("Authorization", "Bearer " + access_token);
-            xhr.setRequestHeader("Content-Type", "application/json");
-
-            // Send encrypted payload
-            xhr.send(requestJson);
-        } catch (err) {
-            console.error('Encryption or preparation error:', err);
-            reject('Request preparation failed.');
-        }
+            if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
+                var response = resp.responseJson;
+                resolve(response);
+            } else {
+                reject(resp.responseJson.errorMessage);
+            }
+        }).catch(function (err) {
+            console.error(err);
+            reject("API call failed.");
+        });
     });
 }
-
-
 
 export function callTokenLead() {
     return new Promise(function (resolve, reject) {
