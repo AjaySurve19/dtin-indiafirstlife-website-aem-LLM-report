@@ -466,7 +466,7 @@ function renderPolicyDetailsHtml(jsonres,index) {
             </div>`
     });
     var fundDetailsHtml = `<div class="my-policies-details-accordian-content-wrappper">
-                                <p class="my-policies-details-accordian-title dsp-flex center just-between" data-layer="true"> Fund Details/Fund Value Subscription </p>
+                                <p class="my-policies-details-accordian-title dsp-flex center just-between" data-layer="true"> Fund Details/Fund Value</p>
                                     <div class="my-policies-details-accordian-data dsp-none">${fundsCommonSection} ${fundhtml}</div>
                             </div>`;
     // // console.log(fundDetailsHtml);
