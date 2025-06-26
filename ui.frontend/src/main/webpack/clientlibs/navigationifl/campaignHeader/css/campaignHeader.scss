@@ -13,7 +13,7 @@
   @include mobile {
     width: 100%;
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
     align-items: flex-start;
     gap: 0;
     padding: 0;
@@ -23,7 +23,7 @@
     @include mobile {
       border-bottom: 0.2px solid #b3b0b1;
       background: #fff;
-      padding: 8px 16px;
+      padding: 16px 16px 8px 16px;
       width: 100%;
     }
 
