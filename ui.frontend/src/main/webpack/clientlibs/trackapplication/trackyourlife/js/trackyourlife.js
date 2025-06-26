@@ -2,19 +2,86 @@ import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { callGetApplicationApi, callTokenizationGetEmailMobileApi, callGetEmailMobileApi, callTokenizationApplicationApi } from "./api";
 import { getApplicationResp } from "./biz";
 import { trackapplicationProceed } from "../../../analytics/js/data-layer";
-import { callOtpTokenApi, callValidateOtpApi } from "./api";
-import { isOtpFormValid } from "../../../navigationifl/header/js/validation";
-import { showOtpErrorMessage } from "./render";
 
 
 document.addEventListener('DOMContentLoaded', function () {
-    // sendOtpButtonClickEvent();
-    resendOtpClickEvent();
-    closeOtpPopup();
-    verifyOtpPopupEvent();
-    otpCursorShift();
     crossIconFunctionalityEvents();
 });
+
+// calender
+// document.addEventListener('DOMContentLoaded', function () {
+//     var currentDate = new Date();
+//     var dateInputs = document.querySelectorAll('.date-ip');
+
+//     dateInputs.forEach(function (dateInput) {
+//         var airDatepicker = new AirDatepicker(dateInput, {
+//             position({ $datepicker, $target, $pointer, done }) {
+//                 let popper = Popper.createPopper($target, $datepicker, {
+//                     placement: 'bottom',
+//                     modifiers: [
+//                         {
+//                             name: 'flip',
+//                             options: {
+//                                 // fallbackPlacements: ['top', 'bottom'],
+//                                 padding: {
+//                                     top: 10
+//                                 },
+//                                 'z-index': 200
+//                             }
+//                         },
+//                         {
+//                             name: 'offset',
+//                             options: {
+//                                 offset: [0, 10]
+//                             }
+//                         },
+//                         {
+//                             name: 'arrow',
+//                             options: {
+//                                 element: $pointer
+//                             }
+//                         }
+//                     ]
+//                 })
+
+//                 return function completeHide() {
+//                     popper.destroy();
+//                     done();
+//                 }
+//             },
+//             onSelect({ datepicker }) {
+//                 var wrapper = datepicker.$datepicker.closest('.date-wrap-cal');
+//                 var calenderInput = wrapper ? wrapper.querySelector('input') : null;
+//                 var errorSpan = wrapper ? wrapper.querySelector('span') : null;
+
+//                 if (calenderInput && errorSpan) {
+//                     if (calenderInput.classList.contains("error-active")) {
+//                         calenderInput.classList.remove("error-active");
+//                         errorSpan.innerHTML = '';
+//                     }
+//                 } else {
+//                     console.error("Error: Date input wrapper or error span not found.");
+//                 }
+//             },
+//             autoClose: true,
+//             // buttons: ['today', 'clear'],
+//             locale: {
+//                 days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+//                 daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+//                 daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+//                 months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+//                 monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+//                 // today: 'Today',
+//                 // clear: 'Clear',
+//                 dateFormat: 'dd/MM/yyyy',
+//                 timeFormat: 'hh:mm aa',
+//                 firstDay: 0
+//             },
+//             maxDate: currentDate,
+//         });
+//         airDatepicker.init();
+//     });
+// });
 
 document.addEventListener('DOMContentLoaded', function () {
     var inputFields = document.querySelectorAll('.date-ip');
@@ -349,29 +416,24 @@ $(".log-in-btn").click(function (event) {
 
                 callGetApplicationApi(access_token).then(function (res) {
                     console.log(res);
-                    /* call OTP */               
-                    let mobileNumber = res?.clientDetailsResponse ? res.clientDetailsResponse[0].mobileNumber : null;
-                    if(mobileNumber){
-                        callOtpTokenApi(mobileNumber);
-                    }
 
-                    if (res.hasOwnProperty('getPolicyDetailsResponse')) {                        
-                        localStorage.setItem('applicationRes', JSON.stringify(res));                          
+                    if (res.hasOwnProperty('getPolicyDetailsResponse')) {
+                        let applicationResData = res?.getPolicyDetailsResponse;
 
-                        /* let applicationResData = res?.getPolicyDetailsResponse;                       
-                        getApplicationResp(applicationResData, 'application'); */
-                        /* localStorage.removeItem('applicationRes'); */   
-                    }else {
+                        localStorage.setItem('applicationRes', JSON.stringify(res));
+
+                        getApplicationResp(applicationResData, 'application');
+                        localStorage.removeItem('applicationRes')
+                    } else {
                         if (document.querySelector('.iflloader-section') != "") {
                             if (document.querySelector('.iflloader-section').style.display == 'block') {
                                 document.querySelector('.iflloader-section').style.display = "none";
                             }
                         }
 
-                        document.querySelector(".tracktab-section .apierror").innerHTML = res.message ? res.message : "Something Went Wrong";
+                        document.querySelector(".tracktab-section .apierror").innerHTML = res.message;
                     }
-                    
-                    
+                    // console.log(applicationResData);
                 }).catch(function (error) {
                     console.error(error);
                 })
@@ -387,26 +449,23 @@ $(".log-in-btn").click(function (event) {
 
                 callGetEmailMobileApi(access_token, 'email').then(function (res) {
                     console.log(res);
-                    /* call OTP */ 
-                    let mobileNumber = res?.clientDetailsResponse ? res.clientDetailsResponse[0].mobileNumber : null;
-                    if(mobileNumber){
-                        callOtpTokenApi(mobileNumber);
-                    }                                    
-
-                    if (res.hasOwnProperty('getPolicyDetailsResponse')) {
+                    if (res.hasOwnProperty('getPolicySummaryResponse')) {
+                        let applicationResData = res?.getPolicySummaryResponse;
+                        //localStorage.ha
                         localStorage.setItem('applicationRes', JSON.stringify(res));
-                        /* localStorage.removeItem('applicationRes'); */
-                    }else {
+
+                        getApplicationResp(applicationResData, 'emailMobile');
+                        localStorage.removeItem('applicationRes');
+                    }
+                    else {
                         if (document.querySelector('.iflloader-section') != "") {
                             if (document.querySelector('.iflloader-section').style.display == 'block') {
                                 document.querySelector('.iflloader-section').style.display = "none";
                             }
                         }
 
-                        document.querySelector(".tracktab-section .apierror").innerHTML = res.message ? res.message : "Something Went Wrong";
-                    }   
-                    
-
+                        document.querySelector(".tracktab-section .apierror").innerHTML = res.message;
+                    }
                 }).catch(function (error) {
                     console.error(error);
                 })
@@ -421,28 +480,21 @@ $(".log-in-btn").click(function (event) {
 
                 callGetEmailMobileApi(access_token, 'mobile').then(function (res) {
                     console.log(res);
-                    /* call OTP */   
-                    let mobileNumber = res?.clientDetailsResponse ? res.clientDetailsResponse[0].mobileNumber : null;
-                    if(mobileNumber){
-                        callOtpTokenApi(mobileNumber);
-                    }                                    
-                    
-                    if (res.hasOwnProperty('getPolicyDetailsResponse')) {                    
+                    if (res.hasOwnProperty('getPolicySummaryResponse')) {
+                        let applicationResData = res?.getPolicySummaryResponse;
+
                         localStorage.setItem('applicationRes', JSON.stringify(res));
-                        
-                        /* let applicationResData = res?.getPolicyDetailsResponse;                   
-                        getApplicationResp(applicationResData, 'emailMobile'); */
-                        /* localStorage.removeItem('applicationRes'); */
-                    }else {
+
+                        getApplicationResp(applicationResData, 'emailMobile');
+                    } else {
                         if (document.querySelector('.iflloader-section') != "") {
                             if (document.querySelector('.iflloader-section').style.display == 'block') {
                                 document.querySelector('.iflloader-section').style.display = "none";
                             }
                         }
 
-                        document.querySelector(".tracktab-section .apierror").innerHTML = res.message ? res.message : "Something Went Wrong";
+                        document.querySelector(".tracktab-section .apierror").innerHTML = res.message;
                     }
-                                      
 
                 }).catch(function (error) {
                     console.error(error);
@@ -485,271 +537,4 @@ function crossIconFunctionalityEvents() {
 
 
 
-}
-
-/* OTP popup outside Click close popup Start */
-function closeOtpPopup() {
-    /*if (otpPopup) {
-       otpPopup.addEventListener('click', function (event) {
-            if (event.target === otpPopup) {
-                clearOtpPopup();
-                otpPopup.style.display = 'none';
-                document.body.style.overflow = 'auto';  
-  
-                clearDownloadSurrenderForm();
-            }
-        });
-    }*/
-    document.querySelectorAll(".thnku-popup .close-pop").forEach(function (e) {
-        e.addEventListener('click', function (event) {
-
-            //clearOtpPopup();
-            otpPopup.style.display = 'none';
-            document.body.style.overflow = 'auto';
-            clearDownloadSurrenderForm();
-        })
-    });
-    document.querySelectorAll(".download-surrender-form .thnku-popup .close-pop").forEach(function (e) {
-        e.addEventListener('click', function (event) {
-
-            //clearOtpPopup();
-            document.querySelector(".download-surrender-form .thnku-popup").style.display = 'none';
-            document.body.style.overflow = 'auto';
-            clearDownloadSurrenderForm();
-        })
-    });
-    document.querySelector(".surrender-otp-popup .otp-btn .cancel-btn").addEventListener('click', function (event) {
-
-        clearOtpPopup();
-        otpPopup.style.display = 'none';
-        document.body.style.overflow = 'auto';
-        clearDownloadSurrenderForm();
-    })
-    document.querySelector(".surrender-otp-popup .close-pop .close-btn").addEventListener('click', function (event) {
-
-        clearOtpPopup();
-        resetTimer();
-        otpPopup.style.display = 'none';
-        document.body.style.overflow = 'auto';
-        clearDownloadSurrenderForm();
-    })
-    document.querySelector(".surrender-otp-popup .mobile-wrap span").addEventListener('click', function (event) {
-
-        clearOtpPopup();
-        otpPopup.style.display = 'none';
-        document.body.style.overflow = 'auto';
-        clearDownloadSurrenderForm();
-    })
-}
-
-function clearOtpPopup() {
-    var otpPopupInputs = document.querySelectorAll('.otp-validation input');
-    var apiError = document.querySelector('.otp-validation .api-error');
-    if (otpPopupInputs.length > 0) {
-        otpPopupInputs.forEach(function (eachInput) {
-            eachInput.value = '';
-            if (eachInput.classList.contains('error-active')) {
-                eachInput.classList.remove('error-active');
-            }
-        });
-    }
-
-    if (apiError) {
-        apiError.innerText = '';
-    }
-}
-
-// Global variable to store timer interval
-let timerInterval;
-
-// Function to handle OTP timer
-export function startOTPTimer() {
-    const timerContainer = document.querySelector('.otp-timer');
-    const timerDisplay = document.querySelector('.otp-timer .expired');
-    const resendButton = document.querySelector('.error-pop-mobn');
-
-    // Show the timer container and hide the resend button
-    showElement(timerContainer);
-    hideElement(resendButton);
-
-    // Set initial time for the timer
-    let remainingTime = 60;
-
-    // Update the timer display every second
-    timerInterval = setInterval(() => {
-        updateTimerDisplay(timerDisplay, remainingTime);
-        remainingTime--;
-
-        // If time is up, stop the timer and show the resend button
-        if (remainingTime < 0) {
-            stopTimer();
-            hideElement(timerContainer);
-            showElement(resendButton);
-        }
-    }, 1000);
-}
-
-// Function to stop the timer
-export function stopTimer() {
-    clearInterval(timerInterval);
-}
-
-// Function to reset the timer
-export function resetTimer() {
-    stopTimer(); // Stop the timer if running
-    const timerDisplay = document.querySelector('.otp-timer .expired');
-
-    // Reset timer display and start a new timer
-    timerDisplay.textContent = 60;
-    startOTPTimer();
-}
-
-// Function to update the timer display
-function updateTimerDisplay(timerDisplay, timeLeft) {
-    timerDisplay.textContent = timeLeft;
-    console.log(timerInterval);
-}
-
-// Function to show an element
-function showElement(element) {
-    element.classList.remove('dsp-none');
-}
-
-// Function to hide an element
-function hideElement(element) {
-    element.classList.add('dsp-none');
-}
-
-/* Resend OTP Click */
-function resendOtpClickEvent() {
-    var resendOtp = document.querySelector('.surrender-otp-popup .resend-otp');
-    if (resendOtp) {
-        resendOtp.addEventListener('click', function (event) {
-            event.preventDefault();
-            let mobileNo = $('.otp-mobile-number').text().split(' ')[1];
-            callOtpTokenApi(mobileNo);
-        })
-    }
-}
-
-/* otp cursor shift */
-function otpCursorShift() {
-    var otpInputs = document.querySelectorAll('.otp-inputs');
-    if (otpInputs.length > 0) {
-        otpInputs.forEach(function (eachOtpInput, index) {
-            eachOtpInput.addEventListener('input', function () {
-                this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*?)\..*/g, '$1');
-                var maxLength = parseInt(this.getAttribute('maxlength'));
-                var currentLength = this.value.length;
-                if (currentLength >= maxLength) {
-                    var nextInput = this.nextElementSibling;
-                    if (nextInput !== null) {
-                        nextInput.focus();
-                    }
-                }
-            });
-            eachOtpInput.addEventListener('keydown', function (event) {
-                if (event.keyCode === 8 && this.value.length === 0) {
-                    var previousInput = this.previousElementSibling;
-                    if (previousInput !== null && index > 0) {
-                        previousInput.focus();
-                    }
-                }
-            })
-        })
-    }
-}
-
-/* Click Events */
-function sendOtpButtonClickEvent() {
-    const sendOtpButton = document.querySelector(".otp-btn");
-    if (sendOtpButton)
-        sendOtpButton.addEventListener("click", function (event) {
-            event.preventDefault();
-
-            var form = $(this).closest("form");
-            var formvaldation = isFormValid(form);
-
-            if (formvaldation) {
-                sendotpClick(event.target.closest(".surrender-form").querySelector("[data-key=\"policyNumber\"]").value, event.target.closest(".surrender-form").querySelector("[data-key=\"dob\"]").value,
-                    event.target.closest(".surrender-form").querySelector("[data-key=\"MobileNo\"]") != null ? event.target.closest(".surrender-form").querySelector("[data-key=\"MobileNo\"]").value : "",
-                    'download surrender form', '');
-                callTokenizationGetCustomerDetails()
-                    .then(function (resp) {
-                        console.log('Tokenization and customer details retrieval successful');
-                    })
-                    .catch(function (error) {
-                        console.error('Error:', error);
-                    });
-            }
-        });
-}
-
-function verifyOtpPopupEvent() {
-    var openThankuPopupBtn = document.getElementById("openPopupBtn");
-    var closethankuPopupBtn = document.getElementById("closePopupBtn");
-    var thankYouPopup = document.getElementById("popupreg");
-
-    /* Open Thank You popup */
-    if (openThankuPopupBtn) {
-        openThankuPopupBtn.addEventListener("click", function () {
-
-            var form = $(this).closest(".sur-frm-wrps");
-            var formvaldation = isOtpFormValid(form);
-            // surrenderformcalreset();
-            if (formvaldation) {
-                if (document.querySelector('.iflloader-section') !== null) {
-                    document.querySelector('.iflloader-section').style.display = "block";
-                }
-                callValidateOtpApi()
-                    .then(function (resp) {
-                        // verifyOTP(document.querySelector("[data-key=\"MobileNo\"]") == null ? JSON.parse(localStorage.getItem("customerPolicyData")).clientDetailsResponse[0].mobileNumber : document.querySelector("[data-key=\"MobileNo\"]").value, "Success", 'verify otp popup', '', '');
-                        //callTokenizationApiLeadCreation();
-                        let applicationRes = localStorage.getItem('applicationRes');
-                        let applicationResData = applicationRes?.getPolicyDetailsResponse;
-                        
-                        getApplicationResp(applicationResData, 'emailMobile');
-                        localStorage.removeItem('applicationRes');
-                        
-                    })
-                    .catch(function (error) {
-                        showOtpErrorMessage(error);
-                        // verifyOTP(document.querySelector("[data-key=\"MobileNo\"]") == null ? JSON.parse(localStorage.getItem("customerPolicyData")).clientDetailsResponse[0].mobileNumber : document.querySelector("[data-key=\"MobileNo\"]").value, "Failure", 'verify otp popup', '', '');
-                    });
-            } else {
-                showOtpErrorMessage("Please Enter OTP");
-            }
-        });
-    }
-
-    /* Close popup thank you popup cross click*/
-    if (closethankuPopupBtn) {
-        closethankuPopupBtn.addEventListener("click", function () {
-            thankYouPopup.style.display = "none";
-            clearDownloadSurrenderForm();
-            // surrenderformcalreset();
-        });
-    }
-
-    /* Close popup if user clicks outside of it */
-    if (thankYouPopup) {
-        thankYouPopup.addEventListener("click", function (event) {
-            if (event.target === thankYouPopup) {
-                thankYouPopup.style.display = "none";
-                clearDownloadSurrenderForm();
-            }
-        });
-    }
-
-}
-
-/* OTP Popup Start */
-const otpPopup = document.getElementById('popup');
-export function openOtpPopup() {
-    if (otpPopup) {
-        otpPopup.style.display = "block";
-        resetTimer();
-        document.querySelector(".surrender-otp-popup #otpfirstfield").focus();
-        document.body.style.overflow = "hidden";  /* Disable scrolling */
-    }
 }
