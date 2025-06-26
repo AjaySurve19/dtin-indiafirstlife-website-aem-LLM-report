@@ -1,0 +1,32 @@
+<section class="blog_video">
+    <div class="blog_video-main">
+        <div class="content">
+            ${properties.mainDesc @ context='html'}
+        </div>
+        <div class="flex-container">
+            <div class="item1">
+                <div class="wealth-img">
+                    <button class="myBtn_multi">
+                        <img src="${properties.rightImg}">
+                    </button>
+                </div>
+            </div>
+            <div class="item2">
+                <div class="wealth-text">
+                    <img src="/content/dam/ifliwebsite/nominee-page/top_border.png"></img>
+                    ${properties.rightDesc @ context='html'}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal modal_multi">
+    <div class="modal-content">
+        <span class="close close_multi">×</span>
+        <iframe data-sly-test="${!properties.videoTag}" src="${properties.popupVideo}" title="Iframe Example"></iframe>
+        <video class="video-tag" data-sly-test="${properties.videoTag}" controls>
+            <source src="${properties.popupVideo}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+</div>
