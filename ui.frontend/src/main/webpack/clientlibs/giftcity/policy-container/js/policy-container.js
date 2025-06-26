@@ -9,8 +9,8 @@ function clickEvtTabs(){
         $(`.policy-tab__container-wrapper .policy-tab__container[data-tab-container="${event.currentTarget.dataset.tabItem}"]`).css("display", "block");
     });
 }
-function clickAccordianEvent(){
-    $(".my-policy-container .my-policies-details-accordian-title").on("click", function (event) {
+function clickAccordianEvent(mainContainer){
+    $(mainContainer).find(".my-policies-details-accordian-title").on("click", function (event) {
         /* $(".my-policy-container .my-policies-details-accordian-title").removeClass("active");
         $(".my-policy-container .my-policies-details-accordian-data").addClass("dsp-none"); */
         $(event.currentTarget).toggleClass("active");
@@ -34,11 +34,13 @@ document.addEventListener("DOMContentLoaded", function () {
             policyLocatorData.TranxResponse["Policy Details"].forEach(function (userData,index) {
                 let email = userData.EMAIL;
                 let policyNo = userData.POLICYNUMBER;
-                giftCityPolicyDetailsApi(access_token, email, policyNo).then(function (resp) {
-                    console.log(resp);
-                    renderPolicyDetailsHtml(resp,index);
-                    $(".greetings-section #greetings-name").text(resp.TranxResponse['Proposer'][0]['Policy Holder Name']);
-                });
+                setTimeout(function () {
+                    giftCityPolicyDetailsApi(access_token, email, policyNo).then(function (resp) {
+                        console.log(resp);
+                        renderPolicyDetailsHtml(resp,index);
+                        $(".greetings-section #greetings-name").text(resp.TranxResponse['Proposer'][0]['Policy Holder Name']);
+                    });
+                }, 2000*index);
             });
         });
     }
@@ -480,5 +482,5 @@ function renderPolicyDetailsHtml(jsonres,index) {
     showBorderWrapper.append(commonMyPolicySection);
     policyWrapperContainer.append(showBorderWrapper);
     mainContainer.append(policyWrapperContainer);
-    clickAccordianEvent();
+    clickAccordianEvent(mainContainer);
 }
