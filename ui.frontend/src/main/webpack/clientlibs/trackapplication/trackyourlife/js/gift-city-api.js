@@ -1,7 +1,9 @@
 export function giftCityToken() {
     return new Promise(function (resolve, reject) {
-        let apiUrl = apiConfig.giftCityToken;
-        var data = "grant_type=client_credentials&client_id=d2741c8f485740e1bba78cb8b4314eef&client_secret=MDBlYjJkZjItZjkyNi00YzllLWFlYWYtYTYwYTU2MDZmMmMy";
+        let apiUrl = apiConfig.tokenbasedapi;
+        var data = new FormData();
+        data.append("siteidentifier", "gift_city_token");
+        /* var data = "grant_type=client_credentials&client_id=d2741c8f485740e1bba78cb8b4314eef&client_secret=MDBlYjJkZjItZjkyNi00YzllLWFlYWYtYTYwYTU2MDZmMmMy"; */
 
         var xhr = new XMLHttpRequest();
 
@@ -18,8 +20,8 @@ export function giftCityToken() {
         });
 
         xhr.open("POST", apiUrl);
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhr.setRequestHeader("Authorization", "Basic ZDI3NDFjOGY0ODU3NDBlMWJiYTc4Y2I4YjQzMTRlZWY6TURCbFlqSmtaakl0WmpreU5pMDBZemxsTFdGbFlXWXRZVFl3WVRVMk1EWm1NbU15");
+        /* xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded"); */
+        /* xhr.setRequestHeader("Authorization", "Basic ZDI3NDFjOGY0ODU3NDBlMWJiYTc4Y2I4YjQzMTRlZWY6TURCbFlqSmtaakl0WmpreU5pMDBZemxsTFdGbFlXWXRZVFl3WVRVMk1EWm1NbU15"); */
 
         xhr.send(data);
     }).catch(function (error) {
