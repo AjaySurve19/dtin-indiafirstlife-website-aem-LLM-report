@@ -82,10 +82,14 @@ export var validationobj = {
     numericValidation: numericValidation,
     coialphanumberic: coialphanumberic,
     onlynumeric: onlynumeric,
-    /* otpValidation: otpValidation */
+    otpValidation: otpValidation,
     dobValidation: dobValidation,
     onlynumericMobile: onlynumericValidation,
+    pincodeValidation: pincodeValidation,
     emailNew: emailaddressValidationNew,
+    dobValidationGoals: dobValidationGoals,
+    annualIncomeValidation: annualIncomeValidation,
+    retirementdobValidationGoals: retirementdobValidationGoals,
 };
 
 
@@ -150,7 +154,7 @@ function firstNameValidation(event) {
     currentValue = _obj.value.replaceAll(/[^A-Za-z\s]/g, '').replaceAll(/(\..*?)\..*/g, '$1').replaceAll(/\s+/g, ' ');
     event.currentTarget.value = currentValue;
     if (currentValue == " ") {
-        event.currentTarget.value = "";    
+        event.currentTarget.value = "";
     }
     var pattern = /^[a-zA-Z\s]+$/;
     if (currentValue !== "" && currentValue != undefined) {
@@ -186,7 +190,7 @@ function lastNameValidation(event) {
     currentValue = _obj.value.replaceAll(/[^A-Za-z\s]/g, '').replaceAll(/(\..*?)\..*/g, '$1').replaceAll(/\s+/g, ' ');
     event.currentTarget.value = currentValue;
     if (currentValue == " ") {
-        event.currentTarget.value = "";    
+        event.currentTarget.value = "";
     }
     var pattern = /^[a-zA-Z\s]+$/;
     if (currentValue !== "" && currentValue != undefined) {
@@ -977,7 +981,13 @@ function dobValidation(event) {
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").css("display", "block");
             $(currentElement).find(".error-txt").removeClass("d-none");
-            $(currentElement).find(".error-txt").text("Please Enter Valid Date of Birth (dd/mm/yyyy)");
+
+            if ($(currentElement).find('input').attr('id') == 'fromDate' || $(currentElement).find('input').attr('id') == 'toDate') {
+                $(currentElement).find(".error-txt").text("Please enter date");
+            } else {
+                $(currentElement).find(".error-txt").text("Please Enter Valid Date of Birth (dd/mm/yyyy)");
+            }
+
             fvc.classList.remove("valid");
             event.currentTarget.classList.add("error-active");
         } else {
@@ -994,7 +1004,11 @@ function dobValidation(event) {
                 $(currentElement).find(".error-txt").addClass("d-block");
                 $(currentElement).find(".error-txt").css("display", "block");
                 $(currentElement).find(".error-txt").removeClass("d-none");
-                $(currentElement).find(".error-txt").text("Please Enter Valid Date of Birth");
+                if ($(currentElement).find('input').attr('id') == 'fromDate' || $(currentElement).find('input').attr('id') == 'toDate') {
+                    $(currentElement).find(".error-txt").text("Please Enter Valid Date");
+                } else {
+                    $(currentElement).find(".error-txt").text("Please Enter Valid Date of Birth");
+                }
                 fvc.classList.remove("valid");
                 event.currentTarget.classList.add("error-active");
             } else {
@@ -1006,7 +1020,7 @@ function dobValidation(event) {
             }
         }
 
-        if ($(currentElement).find('input')?.data('key') == 'childValidation') {
+        if ($(currentElement).find('input').data('key') == 'childValidation') {
             if (isOlderThan18(currentValue)) {
                 $(currentElement).find(".error-txt").removeClass("d-block");
                 $(currentElement).find(".error-txt").css("display", "none");
@@ -1026,7 +1040,132 @@ function dobValidation(event) {
         $(currentElement).find(".error-txt").addClass("d-block");
         $(currentElement).find(".error-txt").css("display", "block");
         $(currentElement).find(".error-txt").removeClass("d-none");
-        $(currentElement).find(".error-txt").text("Please enter date of birth");
+
+        if ($(currentElement).find('input').attr('id') == 'fromDate' || $(currentElement).find('input').attr('id') == 'toDate') {
+            $(currentElement).find(".error-txt").text("Please enter date");
+        } else {
+            $(currentElement).find(".error-txt").text("Please enter date of birth");
+        }
+
+        fvc.classList.remove("valid");
+        event.currentTarget.classList.add("error-active");
+    }
+}
+
+function dobValidationGoals(event) {
+    // Get all elements
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    currentValue = currentValue.trim(); // Trim leading and trailing spaces
+    event.currentTarget.value = currentValue;
+
+    // Regular expression pattern for date of birth in the format "dd/mm/yyyy" with only '/' and numbers
+    var pattern = /^\d{1,2}\/\d{1,2}\/\d{4}$/;
+
+    if (currentValue != "" && currentValue != undefined) {
+        if (!pattern.test(currentValue)) {
+            // If the date format is invalid
+            $(currentElement).find(".error-txt").addClass("d-block").css("display", "block").removeClass("d-none");
+            if ($(currentElement).find('input').attr('id') == 'fromDate' || $(currentElement).find('input').attr('id') == 'toDate') {
+                $(currentElement).find(".error-txt").text("Please enter date");
+            } else {
+                $(currentElement).find(".error-txt").text("Please Enter Valid Date of Birth (dd/mm/yyyy)");
+            }
+
+            fvc.classList.remove("valid");
+            event.currentTarget.classList.add("error-active");
+        } else {
+            // Parse the input date string into a Date object for further validation
+            var parts = currentValue.split('/');
+            var day = parseInt(parts[0], 10);
+            var month = parseInt(parts[1], 10);
+            var year = parseInt(parts[2], 10);
+            var dobDate = new Date(year, month - 1, day);
+
+            // Check if the parsed date is a valid date and not in the future
+            if (isNaN(dobDate.getTime()) || dobDate > new Date()) {
+                // Invalid date or future date
+                $(currentElement).find(".error-txt").addClass("d-block").css("display", "block").removeClass("d-none");
+                if ($(currentElement).find('input').attr('id') == 'fromDate' || $(currentElement).find('input').attr('id') == 'toDate') {
+                    $(currentElement).find(".error-txt").text("Please Enter Valid Date");
+                } else {
+                    $(currentElement).find(".error-txt").text("Please Enter Valid Date of Birth");
+                }
+                fvc.classList.remove("valid");
+                event.currentTarget.classList.add("error-active");
+            } else {
+                // Valid date, check the age limit (18 to 65)
+                var currentDate = new Date();
+                var age = currentDate.getFullYear() - dobDate.getFullYear();
+                var monthDifference = currentDate.getMonth() - dobDate.getMonth();
+                if (monthDifference < 0 || (monthDifference === 0 && currentDate.getDate() < dobDate.getDate())) {
+                    age--; // Adjust age if birthday hasn't occurred yet this year
+                }
+
+                // Check if age is within the valid range (18 to 65)
+                if (age < 18 || age > 65) {
+                    $(currentElement).find(".error-txt").addClass("d-block").css("display", "block").removeClass("d-none");
+                    $(currentElement).find(".error-txt").text("Age should be between 18 and 65 years.");
+                    fvc.classList.remove("valid");
+                    event.currentTarget.classList.add("error-active");
+                } else {
+                    // Valid age within the range
+                    $(currentElement).find(".error-txt").removeClass("d-block").text("");
+                    fvc.classList.add("valid");
+                    event.currentTarget.classList.remove("error-active");
+                }
+            }
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block").css("display", "block").removeClass("d-none");
+        if ($(currentElement).find('input').attr('id') == 'fromDate' || $(currentElement).find('input').attr('id') == 'toDate') {
+            $(currentElement).find(".error-txt").text("Please enter date");
+        } else {
+            $(currentElement).find(".error-txt").text("Please enter date of birth");
+        }
+        fvc.classList.remove("valid");
+        event.currentTarget.classList.add("error-active");
+    }
+}
+
+function pincodeValidation(event) {
+    // GET ALL ELEMENTS
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    currentValue = currentValue.replaceAll(/[^0-9]/g, '').replaceAll(/(\..*?)\..*/g, '$1').trim(); // Trim leading and trailing spaces
+    event.currentTarget.value = currentValue;
+
+    // Regular expression pattern for a 6-digit pincode (postal code)
+    var pattern = /^\d{6}$/;
+
+    if (currentValue != "" && currentValue != undefined) {
+        if (!pattern.test(currentValue)) {
+            // Invalid pincode format (should be exactly 6 digits)
+            $(currentElement).find(".error-txt").addClass("d-block");
+            $(currentElement).find(".error-txt").css("display", "block");
+            $(currentElement).find(".error-txt").removeClass("d-none");
+            $(currentElement).find(".error-txt").text("Please enter a valid 6-digit Pincode");
+            fvc.classList.remove("valid");
+            event.currentTarget.classList.add("error-active");
+        } else {
+            // Pincode is valid (6 digits)
+            $(currentElement).find(".error-txt").removeClass("d-block");
+            $(currentElement).find(".error-txt").text("");
+            fvc.classList.add("valid");
+            event.currentTarget.classList.remove("error-active");
+        }
+    } else {
+        // Empty input
+        $(currentElement).find(".error-txt").addClass("d-block");
+        $(currentElement).find(".error-txt").css("display", "block");
+        $(currentElement).find(".error-txt").removeClass("d-none");
+        $(currentElement).find(".error-txt").text("Please enter Pincode");
         fvc.classList.remove("valid");
         event.currentTarget.classList.add("error-active");
     }
@@ -1046,4 +1185,117 @@ function isOlderThan18(inputDate) {
 
     // Compare the input date with 18 years ago
     return inputDateObj <= eighteenYearsAgo;
+}
+
+
+function annualIncomeValidation(event) {
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value.replaceAll(/[^0-9]/g, '').trim();
+    var fvc = _obj.fvc;
+
+    // Keep the user-visible value formatted
+    // event.currentTarget.value = formatToIndianNumber(currentValue);
+
+    if (currentValue) {
+        if (!/^\d+$/.test(currentValue) || Number(currentValue) < 100000) {
+            $(currentElement).find(".error-txt")
+              .addClass("d-block").removeClass("d-none")
+              .css("display", "block")
+              .text("Enter minimum six figures");
+            fvc.classList.remove("valid");
+            event.currentTarget.classList.add("error-active");
+        } else {
+            $(currentElement).find(".error-txt")
+              .removeClass("d-block").text("");
+            fvc.classList.add("valid");
+            event.currentTarget.classList.remove("error-active");
+        }
+    } else {
+        $(currentElement).find(".error-txt")
+          .addClass("d-block").removeClass("d-none")
+          .css("display", "block")
+          .text("Please enter Annual Income");
+        fvc.classList.remove("valid");
+        event.currentTarget.classList.add("error-active");
+    }
+}
+
+function retirementdobValidationGoals(event) {
+    // Get all elements
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    currentValue = currentValue.trim(); // Trim leading and trailing spaces
+    event.currentTarget.value = currentValue;
+
+    // Regular expression pattern for date of birth in the format "dd/mm/yyyy" with only '/' and numbers
+    var pattern = /^\d{1,2}\/\d{1,2}\/\d{4}$/;
+
+    if (currentValue != "" && currentValue != undefined) {
+        if (!pattern.test(currentValue)) {
+            // If the date format is invalid
+            $(currentElement).find(".error-txt").addClass("d-block").css("display", "block").removeClass("d-none");
+            if ($(currentElement).find('input').attr('id') == 'fromDate' || $(currentElement).find('input').attr('id') == 'toDate') {
+                $(currentElement).find(".error-txt").text("Please enter date");
+            } else {
+                $(currentElement).find(".error-txt").text("Please Enter Valid Date of Birth (dd/mm/yyyy)");
+            }
+
+            fvc.classList.remove("valid");
+            event.currentTarget.classList.add("error-active");
+        } else {
+            // Parse the input date string into a Date object for further validation
+            var parts = currentValue.split('/');
+            var day = parseInt(parts[0], 10);
+            var month = parseInt(parts[1], 10);
+            var year = parseInt(parts[2], 10);
+            var dobDate = new Date(year, month - 1, day);
+
+            // Check if the parsed date is a valid date and not in the future
+            if (isNaN(dobDate.getTime()) || dobDate > new Date()) {
+                // Invalid date or future date
+                $(currentElement).find(".error-txt").addClass("d-block").css("display", "block").removeClass("d-none");
+                if ($(currentElement).find('input').attr('id') == 'fromDate' || $(currentElement).find('input').attr('id') == 'toDate') {
+                    $(currentElement).find(".error-txt").text("Please Enter Valid Date");
+                } else {
+                    $(currentElement).find(".error-txt").text("Please Enter Valid Date of Birth");
+                }
+                fvc.classList.remove("valid");
+                event.currentTarget.classList.add("error-active");
+            } else {
+                // Valid date, check the age limit (45 to 80)
+                var currentDate = new Date();
+                var age = currentDate.getFullYear() - dobDate.getFullYear();
+                var monthDifference = currentDate.getMonth() - dobDate.getMonth();
+                if (monthDifference < 0 || (monthDifference === 0 && currentDate.getDate() < dobDate.getDate())) {
+                    age--; // Adjust age if birthday hasn't occurred yet this year
+                }
+
+                // Check if age is within the valid range (45 to 80)
+                if (age < 45 || age > 80) {
+                    $(currentElement).find(".error-txt").addClass("d-block").css("display", "block").removeClass("d-none");
+                    $(currentElement).find(".error-txt").text("Age should be between 45 and 80 years.");
+                    fvc.classList.remove("valid");
+                    event.currentTarget.classList.add("error-active");
+                } else {
+                    // Valid age within the range
+                    $(currentElement).find(".error-txt").removeClass("d-block").text("");
+                    fvc.classList.add("valid");
+                    event.currentTarget.classList.remove("error-active");
+                }
+            }
+        }
+    } else {
+        $(currentElement).find(".error-txt").addClass("d-block").css("display", "block").removeClass("d-none");
+        if ($(currentElement).find('input').attr('id') == 'fromDate' || $(currentElement).find('input').attr('id') == 'toDate') {
+            $(currentElement).find(".error-txt").text("Please enter date");
+        } else {
+            $(currentElement).find(".error-txt").text("Please enter date of birth");
+        }
+        fvc.classList.remove("valid");
+        event.currentTarget.classList.add("error-active");
+    }
 }
