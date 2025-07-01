@@ -2,7 +2,9 @@ import { headerctaClick, selectLanguage} from "../../../analytics/js/data-layer"
 
 document.addEventListener('DOMContentLoaded', function () {
     $('.campaign-header-button').on('click', function (event) {
-        event.preventDefault();
+    if(!$(event.currentTarget).find("a").attr("href") || $(event.currentTarget).find("a").attr("href") == "#")
+    {
+            event.preventDefault();
 
         // Get the ID of the closest .cmp-teaser
         var teaserId = $(this).closest('.campaign-header-button').attr('id');
@@ -16,6 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 $(this).addClass('center-grid');
             }
         });
+    }
         let ctaText = "help center";
         let componentName = "header";
         headerctaClick(ctaText, componentName, "");

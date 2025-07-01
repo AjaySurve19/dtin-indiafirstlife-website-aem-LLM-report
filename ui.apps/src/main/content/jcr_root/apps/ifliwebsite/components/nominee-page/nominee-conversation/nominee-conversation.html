@@ -1,0 +1,94 @@
+<section class="conversation">
+    <div class="conversation_row">
+        <div class="flex-container">
+            <div class="item1">
+                <nav class="navbarslide">
+
+                    <div class="vl"></div>
+                    <sly data-sly-list.allheading="${resource.children}">
+                        <sly data-sly-test="${allheading.name == 'headingMulti'}">
+                            <ul data-sly-list.heading="${allheading.children}">
+                                <sly data-sly-test.headingIdLeft="${'section{0}' @ format =[headingList.count]}">
+                                    <li>
+                                        <a href="#${headingIdLeft}" class="nav-link">
+                                            <img src="/content/dam/ifliwebsite/nominee-page/location.png" alt="nominee-location-pin">
+                                            ${heading.headingTitle}
+                                        </a>
+                                        <sly data-sly-list.allSubheading="${heading.children}">
+                                            <sly data-sly-test="${allSubheading.name == 'subheadingMulti'}">
+                                                <ul class="ul1" data-sly-list.subheading="${allSubheading.children}">
+                                                    <sly data-sly-test.subheadingIdLeft="${'section{0}_subsection{1}' @ format =[headingList.count,subheadingList.count]}">
+                                                        <li><a href="#${subheadingIdLeft}" class="nav-link active">${subheading.subheadingTitle}</a></li>
+                                                    </sly>
+                                                </ul>
+                                            </sly>
+                                        </sly>
+                                    </li>
+                                </sly>
+                            </ul>
+                        </sly>
+                    </sly>
+                </nav>
+            </div>
+            <div class="item2">
+                <sly data-sly-list.allheading="${resource.children}">
+                    <sly data-sly-test="${allheading.name == 'headingMulti'}">
+                        <div data-sly-list.heading="${allheading.children}" class="content">
+                            <sly data-sly-test.headingIdRight="${'section{0}' @ format =[headingList.count]}">
+                                <section id="${headingIdRight}" class="section">
+                                    <sly data-sly-test="${headingList.count == 1}">
+                                        ${properties.mainDesc @ context='html'}
+                                    </sly>
+                                    <h3>${heading.headingTitle}</h3>
+                                    ${heading.headingDescBeforeSub @ context='html'}
+                                    <sly data-sly-list.allSubheading="${heading.children}">
+                                        <sly data-sly-test="${allSubheading.name == 'subheadingMulti'}">
+                                            <ul data-sly-list.subheading="${allSubheading.children}">
+                                                <sly data-sly-test.subheadingIdRight="${'section{0}_subsection{1}' @ format =[headingList.count,subheadingList.count]}">
+                                                    <section id="${subheadingIdRight}" class="section">
+                                                        <li>
+                                                            <strong>${subheading.subheadingTitle}</strong><br>
+                                                            ${subheading.subheadingDesc @ context='html'}
+                                                        </li>
+                                                    </section>
+                                                </sly>
+                                            </ul>
+                                        </sly>
+                                    </sly>
+                                    ${heading.headingDesc @ context='html'}
+                                </section>
+                            </sly>
+                        </div>
+                    </sly>
+                </sly>
+            </div>
+        </div>
+    </div>
+</section>
+<script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
+                "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id":"${currentPage.path @context='scriptComment'}" },
+                "headline":"${details['blogtitle'] @context='scriptComment'}",
+                "description":"${details['blog_desc'] @context='scriptComment'}",
+                "image":"${details['featuredImage'] @context='scriptComment'}",
+                "author": {
+                "@type": "Person",
+                "name": "${details['authorName'] @context='scriptComment'}",
+                "url": "/content/ifliwebsite/in/en/about-us/board-of-directors"
+                },
+                "publisher": {
+                "@type": "Organization",
+                "name": "IndiaFirst LIfe",
+                "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.indiafirstlife.com/"
+                }
+                },
+                "datePublished":"${details['blog_date'] @context='scriptComment'}",
+                "dateModified":"${details['blog_date'] @context='scriptComment'}"
+                }  
+        </script>

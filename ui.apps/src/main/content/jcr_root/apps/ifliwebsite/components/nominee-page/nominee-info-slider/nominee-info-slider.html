@@ -1,0 +1,38 @@
+<section class="Nominee">
+    <div class="Nominee-main">
+        <div class="content">
+            <img src="/content/dam/ifliwebsite/nominee-page/top_border.png">
+            <h2>${properties.mainHeading}</h2>
+        </div>
+
+        <div class="box">
+            <sly data-sly-list.infoCard="${resource.children}">
+                <sly data-sly-test="${infoCard.name == 'infoCardMulti'}">
+                    <div class="flex-container" data-sly-list.info="${infoCard.children}">
+                        <sly data-sly-test.cardClass="${'item{0}' @ format =[infoList.count]}">
+                            <div class="${cardClass}">
+                                <div class="bg-image">
+                                    <img src="${info.cardBg}" alt="${info.cardBgAlt}">
+                                    <div class="icon-image">
+                                        <img src="${info.cardIcon}" alt="${info.cardIconAlt}">
+                                    </div>
+                                </div>
+                                <div class="main">
+                                    <p>${info.infoText}</p>
+                                </div>
+                                <a data-sly-test="${info.infoCtaLink || info.infoCtaText}" href="${info.infoCtaLink}" target="${info.infoCtaTarget ? '_blank' : ''}" >
+                                    <div class="cta-img">
+                                        <img src="/content/dam/ifliwebsite/nominee-page/cta_background.png">
+                                        <div class="cta-text">
+                                            <p>${info.infoCtaText}</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </sly>
+                    </div>
+                </sly>
+            </sly>
+        </div>
+    </div>
+</section>

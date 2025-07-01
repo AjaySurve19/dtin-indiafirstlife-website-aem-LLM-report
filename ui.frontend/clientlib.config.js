@@ -228,7 +228,21 @@ const cliArray = [
   { name: 'termInsuranceForm', module: 'term-insurance-revamp'},
   { name: 'documentTable', module: 'term-insurance-revamp'},
   {name: 'newInsurance', module: 'term-insurance-revamp'},
+  { name: 'policyContainer', module: 'gift-city'},
 
+  { name: 'nomineecommon', module: 'nomineeComponents' },  
+  { name: 'nomineeheader', module: 'nomineeComponents' },  
+  { name: 'nomineenavigator', module: 'nomineeComponents' },  
+  { name: 'nomineeblogbanner', module: 'nomineeComponents' },  
+  { name: 'nomineeallblogs', module: 'nomineeComponents' },  
+  { name: 'nomineevideoslider', module: 'nomineeComponents' },  
+  { name: 'nomineebigimage', module: 'nomineeComponents' },  
+  { name: 'nomineeconversation', module: 'nomineeComponents' },  
+  { name: 'nomineeinfo', module: 'nomineeComponents' },  
+  { name: 'nomineeinfoslider', module: 'nomineeComponents' },  
+  { name: 'nomineebanner', module: 'nomineeComponents' },  
+  { name: 'nomineewealth', module: 'nomineeComponents' },  
+  { name: 'nomineecomponents', embed: ['ifliwebsite.nomineecommon','ifliwebsite.nomineeheader','ifliwebsite.nomineeblogbanner','ifliwebsite.nomineeallblogs','ifliwebsite.nomineenavigator','ifliwebsite.nomineevideoslider','ifliwebsite.nomineebigimage','ifliwebsite.nomineeconversation','ifliwebsite.nomineeinfo','ifliwebsite.nomineeinfoslider','ifliwebsite.nomineebanner','ifliwebsite.nomineewealth'], dependencies: ['iflwebsite.slick-old','iflwebsite.nominee-page-thirdparty','iflwebsite.aos']},  
 
 
 ]

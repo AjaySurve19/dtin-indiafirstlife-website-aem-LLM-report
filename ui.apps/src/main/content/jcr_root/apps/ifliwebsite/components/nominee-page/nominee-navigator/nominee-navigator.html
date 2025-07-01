@@ -1,0 +1,44 @@
+<!--/* navigate End*/-->
+<section class="navigater" style="background-image:url(${properties.dsktImg @ context='styleString'})">
+    <div class="navigate_container">
+        <div class="flex-container">
+            <div class="item1">
+                <img src="/content/dam/ifliwebsite/nominee-page/top_border.png">
+                <h2>${properties.title}</h2>
+                <p>${properties.desc  @ context='html'}</p>
+                <a href="${properties.link}" target="${properties.target ? '_blank' : '' }">
+                    <div class="cta">
+                        <img src="/content/dam/ifliwebsite/nominee-page/cta_background.png">
+                        <div class="cta-text">
+                            <h3>${properties.ctaText}</h3>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<!--/* navigate End*/-->
+
+<!--/* navigate mob End*/-->
+<section class="navigater_mobile">
+    <div class="navigater_mobile_row">
+        <div class="img_box">
+            <img src="${properties.mobImg}" alt="blog-mob-img">
+        </div>
+        <div class="image_text">
+            <img src="/content/dam/ifliwebsite/nominee-page/top_border.png">
+            <h2>${properties.title}</h2>
+            <p>${properties.desc  @ context='html'}</p>
+            <a href="${properties.link}" target="${properties.target ? '_blank' : '' }">
+                <div class="cta">
+                    <img src="/content/dam/ifliwebsite/nominee-page/cta_background.png">
+                    <div class="cta-text">
+                        <h3>${properties.ctaText}</h3>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+<!--/* navigate mob End*/-->

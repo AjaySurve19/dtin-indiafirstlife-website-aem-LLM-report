@@ -1,0 +1,249 @@
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/responsive';
+@import "./../../nominee-common/css/nominee-common";
+
+.Nominee {
+	background-image: url("/content/dam/ifliwebsite/nominee-page/blog_background.png");
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-repeat: no-repeat;
+	padding: 5% 0;
+
+	& .Nominee-main {
+		width: 80pc;
+		margin: 0 auto;
+
+		& .content {
+			padding-bottom: 20px;
+
+			& img {
+				margin-left: auto;
+				margin-right: auto;
+				display: block;
+				padding-bottom: 15px;
+				width: 9%;
+				height: auto;
+			}
+
+			& h2 {
+				font-size: 42px;
+				line-height: 47px;
+				color: $Primary-color;
+				text-align: center;
+			}
+		}
+
+		.flex-container {
+			display: flex;
+			justify-content: space-evenly;
+			align-items: center;
+			flex-wrap: wrap;
+			height: 100%;
+			padding: 15px;
+			gap: 5px;
+
+			& .item1,
+			.item2,
+			.item3 {
+				width: 292px;
+				height: auto;
+				align-self: center;
+				text-align: center;
+
+				& .bg-image {
+					position: relative;
+					width: 100%;
+					height: auto;
+
+					& img {
+						width: 100%;
+					}
+
+					& .icon-image {
+						position: absolute;
+						top: 54px;
+						left: 0px;
+						width: 100%;
+						height: auto;
+
+						& img {
+							width: 100px;
+						}
+					}
+				}
+
+				& .main p {
+					font-size: 18px;
+					line-height: 21px;
+					color: $secondry-color;
+					font-weight: 500;
+					padding: 10px 0 15px 0px;
+				}
+
+				& .cta-img {
+					position: relative;
+					width: 170px;
+					height: auto;
+					margin: 0 auto;
+					padding-bottom: 20px;
+
+					& img {
+						width: 100%;
+					}
+
+					& .cta-text {
+						position: absolute;
+						top: 20%;
+						left: 0%;
+						width: 100%;
+						height: auto;
+
+						& p {
+							font-size: 16px;
+							color: $bg-light-color;
+							font-weight: 500;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+@media screen and (max-width: $breakpoint1280) {
+	.Nominee {
+		& .Nominee-main {
+			width: 80%;
+		}
+	}
+}
+
+@media screen and (max-width: $breakpoint799) {
+	.Nominee {
+		& .Nominee-main {
+			& .content {
+				& h2 {
+					font-size: 22px;
+					line-height: 28px;
+				}
+			}
+
+			.flex-container {
+
+				& .item1,
+				.item2,
+				.item3 {
+					width: 170px !important;
+					height: auto;
+					align-items: flex-start;
+
+					& .bg-image {
+						& .icon-image {
+							position: absolute;
+							top: 36px;
+							left: 0px;
+							height: auto;
+
+							& img {
+								width: 50px;
+							}
+						}
+					}
+
+					& .main p {
+						font-size: 16px;
+						padding: 5px 0px 10px 0px;
+					}
+
+					& .cta-img {
+						width: 140px;
+						padding-bottom: 20px;
+
+						& img {
+							width: 100%;
+						}
+
+						& .cta-text {
+							top: 17%;
+							left: 0%;
+							width: 100%;
+							height: auto;
+
+							& p {
+								font-size: 14px;
+								color: $bg-light-color;
+								font-weight: 500;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+@media screen and (max-width: $breakpoint499) {
+	.Nominee {
+		& .Nominee-main {
+			& .content {
+				& h2 {
+					font-size: 22px;
+					line-height: 28px;
+				}
+			}
+
+			.flex-container {
+				display: block;
+				display: flex;
+
+				& .item1,
+				.item2,
+				.item3 {
+					width: 200px !important;
+					height: auto;
+
+					& .bg-image {
+						& .icon-image {
+							position: absolute;
+							top: 45px;
+							left: 0px;
+							height: auto;
+
+							& img {
+								width: 50px;
+							}
+						}
+					}
+
+					& .main p {
+						font-size: 16px;
+						padding: 5px 0px 10px 0px;
+					}
+
+					& .cta-img {
+						width: 140px;
+						padding-bottom: 20px;
+
+						& img {
+							width: 100%;
+						}
+
+						& .cta-text {
+							top: 17%;
+							left: 0%;
+							width: 100%;
+							height: auto;
+
+							& p {
+								font-size: 14px;
+								color: $bg-light-color;
+								font-weight: 500;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
