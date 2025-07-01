@@ -324,7 +324,7 @@ function containerManagement(containerToShow = "closeAllPopups") {
 // thankYouPopup();
 // areYouSureExitPopup();
 
-containerManagement(fillingFormContainer);
+// containerManagement(fillingFormContainer);
 
 //stepper functionality from here
 document.querySelectorAll("[data-step-index]").forEach((el) => {
