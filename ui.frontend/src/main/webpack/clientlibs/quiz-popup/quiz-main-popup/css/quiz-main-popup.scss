@@ -1287,6 +1287,7 @@
                             color: #000;
                             font-style: normal;
                             text-align: center;
+                            cursor: pointer;
 
                             &.active {
                                 color: #19417A;
@@ -1317,13 +1318,170 @@
                 }
 
                 .form-main__wrapper {
+                    .basic-details-form-fill-up__wrapper {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 20px 24px;
+
+                        .input__wrapper {
+                            width: 45%;
+
+                            @include mobile {
+                                width: 100%;
+                            }
+
+                            .input-div {
+                                display: flex;
+                                flex-direction: column;
+                                gap: 2px;
+                                position: relative;
+
+                                label {
+                                    font-size: 14px;
+                                    line-height: 19px;
+                                    font-weight: 400;
+                                    color: #221F20;
+                                    font-family: $gotham-pro;
+                                    font-style: normal;
+                                }
+
+                                .campaign-form-input {
+                                    padding: 10px 12px;
+                                    border-radius: 8px;
+                                    border: 1px solid #DEDCDD;
+                                    height: 44px;
+
+                                    &::placeholder {
+                                        font-size: 12px;
+                                        line-height: 14px;
+                                        font-weight: 400;
+                                    }
+                                }
+
+                                .dropdown_container {
+                                    border-radius: 8px;
+                                    padding: 10px 16px;
+                                    display: flex;
+                                    justify-content: space-between;
+                                    height: 44px;
+                                    border: 1px solid #DEDCDD;
+
+                                    .dropdown_wrap {
+                                        // .selectedText {
+                                        //     color: #898587;
+                                        //     font-size: 12px;
+                                        //     line-height: 14px;
+                                        //     font-weight: 400;
+                                        // }
+                                        ul{
+                                            li{
+                                                padding:12px 20px;
+                                                a{
+
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                .right-icon-place {
+                                    cursor: pointer;
+                                    display: none;
+                                    height: 24px;
+                                    margin-left: 8px;
+                                    position: absolute;
+                                    right: 2%;
+                                    top: 27px;
+                                    width: 24px;
+                                    z-index: 1;
+
+                                }
+
+                                .error-txt {}
+                            }
+
+                            .tab-container {
+                                flex-direction: column;
+                                gap: 2px;
+                                display: flex;
+
+                                .tab-tittle {
+                                    font-size: 14px;
+                                    line-height: 19px;
+                                    font-weight: 400;
+                                    color: #221F20;
+                                    font-family: $gotham-pro;
+                                    font-style: normal;
+                                }
+                            }
+
+                            .tab-contents {
+                                height: 44px;
+                                display: flex;
+                                padding: 4px;
+                                border: 1px solid #DEDCDD;
+                                border-radius: 8px;
+                                gap:4px;
+
+                                .tab {
+                                    display: flex;
+                                    width: 33.33%;
+                                    justify-content: center;
+                                    align-items: center;
+                                    gap: 4px;
+                                    cursor: pointer;
+                                    border-radius: 5px;
+
+
+                                    &:hover {
+                                        background-color: #DEDCDD;
+                                    }
+
+                                    &.selected {
+                                        background-color: #00427E;
+
+                                        svg {
+                                            g {
+                                                path {
+                                                    fill: #fff;
+                                                }
+                                            }
+                                        }
+
+                                        .gender-text {
+                                            color: #fff;
+                                        }
+                                    }
+
+                                    svg {
+                                        g {
+                                            path {
+                                                fill: #898587;
+                                            }
+                                        }
+                                    }
+
+                                    .gender-text {
+                                        color: #221F20;
+                                        font-size: 12px;
+                                        line-height: 14px;
+                                        font-weight: 500;
+                                        font-style: normal;
+                                        font-family: $gotham-pro;
+
+                                    }
+                                }
+                            }
+                        }
+                    }
 
                     .radio-btn-questions__wrapper {
                         display: flex;
                         flex-direction: column;
                         gap: 40px;
-                        @include mobile{
-                            gap:32px;
+
+                        @include mobile {
+                            gap: 32px;
                         }
 
                         .mcq-main__wrapper {
@@ -1344,14 +1502,16 @@
                                 gap: 24px 10px;
                                 margin-top: 18px;
 
-                                @include mobile{
-                                    gap:11px 10px;
+                                @include mobile {
+                                    gap: 11px 10px;
                                 }
+
                                 .radio-option {
                                     position: relative;
                                     // max-width: 233px;
                                     width: 47%;
-                                    @include mobile{
+
+                                    @include mobile {
                                         width: 100%;
                                     }
 
@@ -1471,7 +1631,7 @@
 
                         .navigation__btn {
                             display: flex;
-                            width: 292px;
+                            width: 156px;
                             height: 39px;
                             padding: 0px 24px;
                             justify-content: center;
@@ -1493,10 +1653,10 @@
                                 line-height: 18.56px;
                             }
 
-                            &.prev{
-                                color:#221F20;
+                            &.prev {
+                                color: #221F20;
                                 background-color: transparent;
-                                border:1px solid #757172;
+                                border: 1px solid #757172;
                             }
 
                         }

@@ -71,8 +71,10 @@ const closeBtnFormFilling = fillingFormContainer.querySelector(
   ".close-icon__wrapper"
 );
 
-const goBackToTheForm = formFillExitContainer.querySelector('.go-back-to-the-form');
-const yesImSureExitForm = formFillExitContainer.querySelector('.exit__btn');
+const goBackToTheForm = formFillExitContainer.querySelector(
+  ".go-back-to-the-form"
+);
+const yesImSureExitForm = formFillExitContainer.querySelector(".exit__btn");
 
 //timer sesssions variables
 let countdownInterval = null; // to store the interval ID
@@ -324,5 +326,59 @@ function containerManagement(containerToShow = "closeAllPopups") {
 
 containerManagement(fillingFormContainer);
 
-
 //stepper functionality from here
+document.querySelectorAll("[data-step-index]").forEach((el) => {
+  el.addEventListener("click", () => {
+    const clickedIndex = parseInt(el.dataset.stepIndex);
+    updateStep(clickedIndex);
+  });
+});
+
+// Utility function to update progress step UI
+function updateStep(targetIndex) {
+  const allSteps = document.querySelectorAll("[data-step-index]");
+
+  // Check if target index exists
+  const exists = Array.from(allSteps).some(
+    (el) => parseInt(el.dataset.stepIndex) === targetIndex
+  );
+  if (!exists) {
+    console.error(`Step index ${targetIndex} not found`);
+    return;
+  }
+
+  // Remove 'active' from all with current index and mark as 'completed' if we're going forward
+  allSteps.forEach((el) => {
+    const index = parseInt(el.dataset.stepIndex);
+    if (el.classList.contains("active")) {
+      el.classList.remove("active");
+      var elementToShow = document.querySelector(
+        `.form-user-input-container[data-stepperShow="${index}"]`
+      );
+      elementToShow.style.display = "none";
+      if (index < targetIndex) {
+        el.classList.add("completed");
+        if (
+          el.nextElementSibling &&
+          el.nextElementSibling.classList.contains("progress-step-lines")
+        ) {
+          el.nextElementSibling.classList.add("completed");
+        }
+      }
+    }
+    if (index === targetIndex) {
+      el.classList.add("active");
+      //search the container as well here
+      var elementToShow = document.querySelector(
+        `.form-user-input-container[data-stepperShow="${index}"]`
+      );
+      elementToShow.style.display = "block";
+    }
+  });
+}
+
+// Function to get the current active index
+function getCurrentStepIndex() {
+  const active = document.querySelector("[data-step-index].active");
+  return active ? parseInt(active.dataset.stepIndex) : 1;
+}
