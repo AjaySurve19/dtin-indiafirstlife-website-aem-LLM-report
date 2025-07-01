@@ -3,12 +3,14 @@ import { generateLeadCreationRequest, generateGoalsLeadCreation } from "./biz";
 
 export function callTokenization() {
     return new Promise(function (resolve, reject) {
-        let apiUrl = apiConfig.leadCreateAuth;
+        let apiUrl = apiConfig.tokenbasedapi;
+        var data = new FormData();
+        data.append("siteidentifier", "leadCreateAuth");
         //var data = "grant_type=client_credentials";
 
-        var data = "client_id=ff82fdc39d4a4a36a31683ab5f60aedf" +
-                   "&client_secret=YWIyOWE3YjMtZGFjYS00MmM3LWIyM2MtYjA5NmVmZmZhZjhl" +
-                   "&grant_type=client_credentials";
+        // var data = "client_id=ff82fdc39d4a4a36a31683ab5f60aedf" +
+        //            "&client_secret=YWIyOWE3YjMtZGFjYS00MmM3LWIyM2MtYjA5NmVmZmZhZjhl" +
+        //            "&grant_type=client_credentials";
 
         // var data = new FormData();
         // data.append("siteidentifier", "api_sf_tokenization");
@@ -23,8 +25,8 @@ export function callTokenization() {
         });
 
         xhr.open("POST", apiUrl);
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhr.setRequestHeader("Authorization", "Basic ZmY4MmZkYzM5ZDRhNGEzNmEzMTY4M2FiNWY2MGFlZGY6WVdJeU9XRTNZak10WkdGallTMDBNbU0zTFdJeU0yTXRZakE1Tm1WbVptWmhaamhs");
+        // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        // xhr.setRequestHeader("Authorization", "Basic ZmY4MmZkYzM5ZDRhNGEzNmEzMTY4M2FiNWY2MGFlZGY6WVdJeU9XRTNZak10WkdGallTMDBNbU0zTFdJeU0yTXRZakE1Tm1WbVptWmhaamhs");
 
         xhr.send(data);
     }).catch(function (error) {
