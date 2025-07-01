@@ -1193,6 +1193,28 @@
                             align-items: center;
 
                             &.active {
+                                &.completed {
+                                    height: 22px;
+                                    width: 22px;
+                                    background-color: #5571AF;
+                                    position: relative;
+                                    box-shadow: 0 0 0 2px rgba(85, 113, 175, 0.2);
+
+                                    .progress-count {
+                                        top: 50%;
+                                        left: 50%;
+                                        transform: translate(-50%, -50%);
+                                        position: absolute;
+                                        background-color: #19417A;
+                                        color: #fff;
+                                        border-color: #fff;
+                                        display: inline-flex;
+                                    }
+                                    .right-tick{
+                                        display: none;
+                                    }
+                                }
+
                                 height: 22px;
                                 width: 22px;
                                 background-color: #5571AF;
@@ -1291,6 +1313,9 @@
 
                             &.active {
                                 color: #19417A;
+                                &.completed{
+                                    color: #19417A;
+                                }
                             }
 
                             &.completed {
@@ -1367,18 +1392,18 @@
                                     border: 1px solid #DEDCDD;
 
                                     .dropdown_wrap {
+
                                         // .selectedText {
                                         //     color: #898587;
                                         //     font-size: 12px;
                                         //     line-height: 14px;
                                         //     font-weight: 400;
                                         // }
-                                        ul{
-                                            li{
-                                                padding:12px 20px;
-                                                a{
+                                        ul {
+                                            li {
+                                                padding: 12px 20px;
 
-                                                }
+                                                a {}
                                             }
                                         }
                                     }
@@ -1421,7 +1446,7 @@
                                 padding: 4px;
                                 border: 1px solid #DEDCDD;
                                 border-radius: 8px;
-                                gap:4px;
+                                gap: 4px;
 
                                 .tab {
                                     display: flex;
@@ -1591,8 +1616,8 @@
                                                 top: 50%;
                                                 left: 50%;
                                                 transform: translate(-50%, -50%) scale(0);
-                                                width: 8px;
-                                                height: 8px;
+                                                width: 8.5px;
+                                                height: 8.5px;
                                                 border-radius: 50%;
                                                 background-color: #9E9A9B;
                                                 transition: transform 0.2s ease;
@@ -1657,6 +1682,10 @@
                                 color: #221F20;
                                 background-color: transparent;
                                 border: 1px solid #757172;
+                            }
+
+                            &.vis-hidden {
+                                visibility: hidden;
                             }
 
                         }

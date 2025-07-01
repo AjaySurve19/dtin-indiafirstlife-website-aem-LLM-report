@@ -358,6 +358,8 @@ function updateStep(targetIndex) {
       elementToShow.style.display = "none";
       if (index < targetIndex) {
         el.classList.add("completed");
+        console.log(targetIndex);
+        console.log(index);
         if (
           el.nextElementSibling &&
           el.nextElementSibling.classList.contains("progress-step-lines")
@@ -377,8 +379,18 @@ function updateStep(targetIndex) {
   });
 }
 
-// Function to get the current active index
-function getCurrentStepIndex() {
-  const active = document.querySelector("[data-step-index].active");
-  return active ? parseInt(active.dataset.stepIndex) : 1;
-}
+//the below function is for the gender selection tabs
+
+const container = document.querySelector(".step1-gender .tab-contents");
+const tabs = container.querySelectorAll(".tab.gender-tab");
+
+tabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    console.log('inside the function tab')
+    console.log(tab);
+    // Remove 'active' class from all tabs
+    tabs.forEach((t) => t.classList.remove("selected"));
+    // Add 'active' class to the clicked tab
+    tab.classList.add("selected");
+  });
+});
