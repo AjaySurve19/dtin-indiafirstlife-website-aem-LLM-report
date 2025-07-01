@@ -99,6 +99,9 @@ document.addEventListener('DOMContentLoaded', function () {
     quoteBtn.addEventListener("click", function (e) {
         e.stopPropagation();
         e.preventDefault(); // Prevent form submission
+        if (document.querySelector(".iflloader-section") != "" && document.querySelector(".iflloader-section") != null) {
+            document.querySelector(".iflloader-section").style.display ="block";
+        }
         var form = $('.term-insurance-form:visible');
         var formvalidation = isFormValid(form);
         
