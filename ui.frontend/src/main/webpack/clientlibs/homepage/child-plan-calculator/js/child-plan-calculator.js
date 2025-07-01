@@ -1117,6 +1117,16 @@ document.addEventListener("DOMContentLoaded", () => {
         })
     });
 
+    document.querySelectorAll('.child-plan-input[data-validation="annualIncomeValidation"]').forEach((amountin) => {
+
+        amountin.addEventListener('input', function (event) {
+            if (event.currentTarget != null) {
+                formatAndValidateAmountInput(event.currentTarget);
+            }
+
+        })
+    });
+
     $('.child-plan-form-wrrp').each(function () {
         $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
     })
