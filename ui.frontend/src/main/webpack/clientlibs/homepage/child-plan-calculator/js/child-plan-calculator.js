@@ -921,6 +921,10 @@ chidPlanSections.forEach((section) => {
         continueBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             e.preventDefault();
+            if (document.querySelector(".iflloader-section") != "" && document.querySelector(".iflloader-section") != null) {
+                document.querySelector(".iflloader-section").style.display =
+                    "block";
+            }
             var form = $('.child-plan-form:visible');
             var formValidation = isFormValid(form);
 
