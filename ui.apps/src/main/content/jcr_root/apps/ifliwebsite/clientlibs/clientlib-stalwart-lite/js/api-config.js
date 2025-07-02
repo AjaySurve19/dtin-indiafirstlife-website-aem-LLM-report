@@ -55,6 +55,7 @@
             "getGroupCoiDetails": ocdObj['tyk_ndp_apiDomain'] + "/getgroupcoidetails/",
             "coiWebHooks": ocdObj['tyk_ndp_apiDomain'] + "/website_data/getFciWebhookDetails",
             "newsletterFormData": ocdObj['tyk_ndp_apiDomain'] + "/website_data/saveNewsLetterData",
+            "newsletterFormDataV2": ocdObj['tyk_ndp_apiDomain'] + "/website_data/getBulkEventData",
             "npsCsvUpload": "/content/ifliwebsite/in/npscsvservlet.json",
             "giftCityToken": ocdObj['tyk_ndp_apiDomain'] + "/iflcpoauth/oauth/token/",
             "giftCityGetOtp": ocdObj['tyk_ndp_apiDomain'] + "/iflcpoauth/getOTPForNRI",
