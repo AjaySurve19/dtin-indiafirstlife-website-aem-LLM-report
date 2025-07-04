@@ -83,10 +83,31 @@ const countdownTime = document.querySelector(
   ".countdown-wrapper .countdown-time"
 );
 
-//below delete only (DEVELOPMENT PURPOSE ONLY)
-const answerBtn = quizContainer.querySelectorAll(
-  ".buttons__wrapper .answer_btn"
+let quizCountDownInterval = null;
+let quizCountDownValue = 17; //5 minutes = 300;
+let quizIsPaused = false;
+let quizSessionActive = false; // Flag to track if the quiz session is active
+const quizCountDownTime = quizContainer.querySelector(
+  ".timerCountDown__wrapper .timer-tick-tock"
 );
+let scoreCount = 0;
+let leftScoreCount = quizContainer.querySelector(
+  ".score-updater__wrapper .left-score"
+);
+let rightScoreCount = quizContainer.querySelector(
+  ".score-updater__wrapper .right-score"
+);
+
+//api data stored in these variables
+let quizJsonData = null;
+
+/*
+  ██████ ██      ██  ██████ ██   ██     ██      ██ ███████ ████████ ███████ ███    ██ ███████ ██████  ███████ 
+██      ██      ██ ██      ██  ██      ██      ██ ██         ██    ██      ████   ██ ██      ██   ██ ██      
+██      ██      ██ ██      █████       ██      ██ ███████    ██    █████   ██ ██  ██ █████   ██████  ███████ 
+██      ██      ██ ██      ██  ██      ██      ██      ██    ██    ██      ██  ██ ██ ██      ██   ██      ██ 
+ ██████ ███████ ██  ██████ ██   ██     ███████ ██ ███████    ██    ███████ ██   ████ ███████ ██   ██ ███████ 
+*/
 
 if (backBtnFormFilling) {
   backBtnFormFilling.addEventListener("click", (e) => {
@@ -102,6 +123,10 @@ if (closeBtnFormFilling) {
 
 if (yesImSureExit) {
   yesImSureExit.addEventListener("click", (e) => {
+    if (quizSessionActive == true) {
+      //if it is active then kindly close the session
+      resetCountdown();
+    }
     containerManagement("closeAllPopups");
   });
 }
@@ -121,20 +146,16 @@ if (goBackToTheForm) {
 if (goBackToTheGame) {
   goBackToTheGame.addEventListener("click", (e) => {
     //now resume the countdown container here
-    containerManagement(countdownContainer);
-    playNowButtonRenderer();
+    if (quizSessionActive == true) {
+      //this block means the QUIZ CONTAINER is active, so we will bring back the user to the quiz container
+      resumeQuizCountdown();
+      containerManagement(quizContainer);
+    } else {
+      containerManagement(countdownContainer);
+      playNowButtonRenderer();
+    }
   });
 }
-
-if (answerBtn) {
-  answerBtn.forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      containerManagement(resultContainer);
-    });
-  });
-}
-
-//above delete only (DEVELOPMENT PURPOSE ONLY)
 
 // Check if the button exists to prevent errors
 if (knowMore) {
@@ -181,6 +202,10 @@ if (quizCloseIcon) {
   quizCloseIcon.addEventListener("click", (event) => {
     //just close the popup and everything thats it
     //pause the timer
+    if (quizSessionActive == true) {
+      //this block means the quiz container is active hence we will pause the timer
+      pauseQuizCountdown();
+    }
     containerManagement(confirmExitContainer);
   });
 }
@@ -192,37 +217,6 @@ if (resultCloseIcon) {
   });
 }
 
-//this function executes when the user click on "Play Now" button
-// function playNowButtonRenderer() {
-//   console.log("Start button inside participation prompt clicked!");
-//   containerManagement(countdownContainer);
-//   // Hide the content wrapper and show the countdown wrapper
-//   const contentWrapper = document.querySelector(".content-wrapper");
-//   const countdownWrapper = document.querySelector(".countdown-wrapper");
-//   const countdownTime = document.querySelector(
-//     ".countdown-wrapper .countdown-time"
-//   );
-
-//   if (contentWrapper && countdownWrapper && countdownTime) {
-//     contentWrapper.style.display = "none";
-//     countdownWrapper.style.display = "flex";
-
-//     let countdown = 4;
-//     const interval = setInterval(() => {
-//       countdown--;
-//       if (countdown > 1) {
-//         countdownTime.textContent = countdown - 1;
-//       } else if (countdown === 1) {
-//         countdownTime.textContent = "GO";
-//       } else {
-//         clearInterval(interval);
-//         console.log("Quiz has been started");
-//         // Start your quiz logic here
-//         containerManagement(quizContainer);
-//       }
-//     }, 1000);
-//   }
-// }
 function playNowButtonRenderer() {
   console.log("Start button inside participation prompt clicked!");
   containerManagement(countdownContainer);
@@ -243,12 +237,20 @@ function playNowButtonRenderer() {
         countdownTime.textContent = "GO";
       } else {
         clearInterval(countdownInterval);
-        console.log("Quiz has been started");
-        containerManagement(quizContainer);
-
-        // Reset countdownValue if you want fresh start next time
+        // Reset countdownValue because we want fresh start next time
         countdownValue = 4;
         countdownTime.textContent = "3";
+
+        //the main logic is here
+        console.log("The below is the JSON data we are looking for");
+        console.log(quizJsonData);
+        //the below will get the data according to the preferences given to some category
+        const preferenceQuizData =
+          takeRandomQuestionsBasedOnPreferences(quizJsonData);
+        insertAllQuestionsAndOptionsIntoDOM(preferenceQuizData);
+
+        console.log("Quiz has been started");
+        containerManagement(quizContainer);
       }
     }, 1000);
   }
@@ -258,6 +260,16 @@ function playNowButtonRenderer() {
 function letsGoRenderer(event) {
   quizStartPopupContainer.style.display = "block";
   containerManagement(participationPromptContainer);
+  callQuizJsonDataApi()
+    .then((data) => {
+      // Any logic that depends on quizJsonData goes here
+      rawData = data;
+      quizJsonData = rawData?.data?.quizjsonmodelList?.items?.[0]?.quizData;
+    })
+    .catch((error) => {
+      console.error("Failed to load quiz data:", error);
+      // Optionally handle error (e.g., show message to user)
+    });
 }
 
 //this function executes when the quiz 1 minute timing is finished
@@ -299,7 +311,7 @@ function containerManagement(containerToShow = "closeAllPopups") {
     //reseting all the timers
     countdownInterval = null; // to store the interval ID
     countdownValue = 4; // starting countdown number (4 seconds);
-
+    countdownTime.textContent = "3";
     //unlock the body
     document.body.style.overflow = "";
   } else {
@@ -318,14 +330,28 @@ function containerManagement(containerToShow = "closeAllPopups") {
   }
 }
 
-// letsGoRenderer();
-// playNowButtonRenderer();
-// quizTimingFinished();
-// thankYouPopup();
-// areYouSureExitPopup();
+//the below function is for the gender selection tabs
+const container = document.querySelector(".step1-gender .tab-contents");
+const tabs = container.querySelectorAll(".tab.gender-tab");
 
-// containerManagement(fillingFormContainer);
+tabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    console.log("inside the function tab");
+    console.log(tab);
+    // Remove 'active' class from all tabs
+    tabs.forEach((t) => t.classList.remove("selected"));
+    // Add 'active' class to the clicked tab
+    tab.classList.add("selected");
+  });
+});
 
+/*
+███████ ████████ ███████ ██████  ██████  ███████ ██████      
+██         ██    ██      ██   ██ ██   ██ ██      ██   ██     
+███████    ██    █████   ██████  ██████  █████   ██████      
+     ██    ██    ██      ██      ██      ██      ██   ██     
+███████    ██    ███████ ██      ██      ███████ ██   ██     
+*/
 //stepper functionality from here
 document.querySelectorAll("[data-step-index]").forEach((el) => {
   el.addEventListener("click", () => {
@@ -379,18 +405,292 @@ function updateStep(targetIndex) {
   });
 }
 
-//the below function is for the gender selection tabs
+/*
+ ██████  ██    ██ ██ ███████     ██       ██████   ██████  ██  ██████ 
+██    ██ ██    ██ ██    ███      ██      ██    ██ ██       ██ ██      
+██    ██ ██    ██ ██   ███       ██      ██    ██ ██   ███ ██ ██      
+██ ▄▄ ██ ██    ██ ██  ███        ██      ██    ██ ██    ██ ██ ██      
+ ██████   ██████  ██ ███████     ███████  ██████   ██████  ██  ██████ 
+    ▀▀                                                                                                                                  
+*/
+// quiz popup logic starts from here
+function callQuizJsonDataApi() {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", "/graphql/execute.json/ifliwebsite/quizJsonGraphQL", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.setRequestHeader("Accept", "application/json");
 
-const container = document.querySelector(".step1-gender .tab-contents");
-const tabs = container.querySelectorAll(".tab.gender-tab");
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === 4) {
+        if (xhr.status === 200) {
+          try {
+            const response = JSON.parse(xhr.responseText);
+            resolve(response);
+          } catch (e) {
+            reject(`Failed to parse JSON: ${e}`);
+          }
+        } else {
+          reject(`HTTP Error ${xhr.status}: ${xhr.responseText}`);
+        }
+      }
+    };
 
-tabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    console.log('inside the function tab')
-    console.log(tab);
-    // Remove 'active' class from all tabs
-    tabs.forEach((t) => t.classList.remove("selected"));
-    // Add 'active' class to the clicked tab
-    tab.classList.add("selected");
+    xhr.send();
   });
-});
+}
+
+//this function will get the data and insert those questions and options into the dom 90 questions are meant to be appended
+function insertAllQuestionsAndOptionsIntoDOM(quizSelectedData) {
+  const questionsToThrow = sequenceOrderToInsert(quizSelectedData);
+
+  const optionsButton = quizContainer.querySelectorAll(
+    ".buttons__wrapper .answer_btn"
+  );
+
+  optionsButton.forEach((button) => {
+    button.addEventListener("click", (event) => {
+      const selectedBtn = event.target;
+
+      // Check if the button has data-answer="correct"
+      if (selectedBtn.getAttribute("data-answer") === "correct") {
+        scoreCount++;
+        scoreUpdater();
+      }
+
+      renderQuestionsIntoQuestionsWrapper(questionsToThrow);
+    });
+  });
+
+  quizSessionStart();
+  renderQuestionsIntoQuestionsWrapper(questionsToThrow);
+  console.log(questionsToThrow);
+}
+
+//this function will have the logic to throw in particular order as of now we will randomly throw any question so we will destructure the whole object and make it under one array
+function sequenceOrderToInsert(quizSelectedData) {
+  const mixedArray = [
+    ...quizSelectedData.finance,
+    ...quizSelectedData.Innovation_Discovery_History,
+    ...quizSelectedData.Culture,
+    ...quizSelectedData.General_facts_and_trending_topics,
+  ];
+
+  return mixedArray;
+}
+
+function takeRandomQuestionsBasedOnPreferences(quizJsonData) {
+  // Preference percentages
+  const percentageDistribution = {
+    finance: 42,
+    Innovation_Discovery_History: 20,
+    Culture: 19,
+    General_facts_and_trending_topics: 19,
+  };
+
+  const categoryKeys = {
+    finance: "finance",
+    idh: "Innovation_Discovery_History",
+    culture: "Culture",
+    gftt: "General_facts_and_trending_topics",
+  };
+
+  const result = {
+    finance: [],
+    Innovation_Discovery_History: [],
+    Culture: [],
+    General_facts_and_trending_topics: [],
+  };
+
+  // Total available questions
+  const totalAvailable = Object.values(categoryKeys).reduce((sum, key) => {
+    return sum + (quizJsonData[key]?.length || 0);
+  }, 0);
+
+  const totalToPick = Math.min(totalAvailable, 100); // cap at 100 or less if not enough data
+
+  // Calculate how many to pick from each category based on percentage
+  const calculatePickCount = (percent) =>
+    Math.floor((percent / 100) * totalToPick);
+
+  const pickCounts = {
+    finance: calculatePickCount(percentageDistribution.finance),
+    Innovation_Discovery_History: calculatePickCount(
+      percentageDistribution.Innovation_Discovery_History
+    ),
+    Culture: calculatePickCount(percentageDistribution.Culture),
+    General_facts_and_trending_topics: calculatePickCount(
+      percentageDistribution.General_facts_and_trending_topics
+    ),
+  };
+
+  // Due to flooring, we may fall short of totalToPick; fix that by adding extra to largest category
+  const currentTotal = Object.values(pickCounts).reduce((a, b) => a + b, 0);
+  const shortfall = totalToPick - currentTotal;
+  if (shortfall > 0) {
+    // Add shortfall to the category with the highest percentage
+    const maxCategory = Object.keys(percentageDistribution).reduce((a, b) =>
+      percentageDistribution[a] > percentageDistribution[b] ? a : b
+    );
+    pickCounts[maxCategory] += shortfall;
+  }
+
+  // Helper to randomly select `count` unique items from array
+  const getRandomUniqueItems = (arr, count) => {
+    const shuffled = [...arr].sort(() => 0.5 - Math.random());
+    return shuffled.slice(0, Math.min(count, arr.length));
+  };
+
+  // Populate the result object
+  result.finance = getRandomUniqueItems(
+    quizJsonData[categoryKeys.finance],
+    pickCounts.finance
+  );
+  result.Innovation_Discovery_History = getRandomUniqueItems(
+    quizJsonData[categoryKeys.idh],
+    pickCounts.Innovation_Discovery_History
+  );
+  result.Culture = getRandomUniqueItems(
+    quizJsonData[categoryKeys.culture],
+    pickCounts.Culture
+  );
+  result.General_facts_and_trending_topics = getRandomUniqueItems(
+    quizJsonData[categoryKeys.gftt],
+    pickCounts.General_facts_and_trending_topics
+  );
+
+  console.log("the below is the SELECTED DATA ACCORDING TO THE PERCENTAGE ");
+  console.log(result);
+  return result;
+}
+
+function quizSessionStart() {
+  console.log("the quiz session is started");
+  clearInterval(quizCountDownInterval);
+  quizCountDownValue = 17;
+  quizIsPaused = false;
+  quizSessionActive = true; // Quiz session started
+
+  updateQuizCountdownUI(quizCountDownValue);
+  startCountdown();
+}
+
+function startCountdown() {
+  console.log("the quiz countdown thing is started");
+
+  quizCountDownInterval = setInterval(() => {
+    quizCountDownValue--;
+    console.log("TICK TOK, timer is still running");
+    if (quizCountDownValue <= 0) {
+      //quiz timer is finished here so we will reset the timer and take the user to the RESULT container
+      clearInterval(quizCountDownInterval);
+      quizCountDownInterval = null;
+      quizSessionActive = false; // Quiz session ended
+      updateQuizCountdownUI(0);
+      scoreReseter();
+      containerManagement(resultContainer);
+    } else {
+      updateQuizCountdownUI(quizCountDownValue);
+    }
+  }, 1000);
+}
+
+function pauseQuizCountdown() {
+  console.log("the quiz has been PAUSED");
+
+  if (quizCountDownInterval !== null) {
+    clearInterval(quizCountDownInterval);
+    quizCountDownInterval = null;
+    quizIsPaused = true;
+    // Don't touch quizSessionActive here
+  }
+}
+
+function resumeQuizCountdown() {
+  console.log("the quiz session has been RESUMED");
+  if (quizIsPaused && quizCountDownValue > 0) {
+    quizIsPaused = false;
+    startCountdown();
+    // Don't touch quizSessionActive here
+  }
+}
+
+function resetCountdown() {
+  console.log("the quiz IS BEING KILLED HERE");
+  clearInterval(quizCountDownInterval);
+  quizSessionActive = false;
+  quizCountDownInterval = null;
+  quizCountDownValue = 17;
+  quizIsPaused = false;
+  scoreReseter();
+  // Don't touch quizSessionActive here
+  updateQuizCountdownUI(quizCountDownValue);
+}
+
+function updateQuizCountdownUI(secondsLeft) {
+  quizCountDownTime.textContent = secondsLeft.toString();
+}
+
+function renderQuestionsIntoQuestionsWrapper(questionsToThrow) {
+  // Safety check: if there are no more questions, exit early
+  if (questionsToThrow.length === 0) {
+    console.log(
+      "no more questions to show buddy, You are Genius. give your number we will HIRE YOU."
+    );
+    return;
+  }
+
+  // Get container elements
+  const mcQuizContainer = document.querySelector(".mcqQuiz__Container");
+  const questionWrapper = mcQuizContainer.querySelector(".question-title");
+  const answerButtons = mcQuizContainer.querySelectorAll(".answer_btn");
+
+  // Randomly pick a question
+  const randomIndex = Math.floor(Math.random() * questionsToThrow.length);
+  const selectedQuestion = questionsToThrow[randomIndex];
+
+  // Remove the selected question from the array
+  questionsToThrow.splice(randomIndex, 1);
+
+  // Update the question text
+  questionWrapper.textContent = selectedQuestion.question;
+
+  // Update options and set the correct one
+  selectedQuestion.options.forEach((optionText, index) => {
+    const btn = answerButtons[index];
+    btn.textContent = optionText;
+
+    // Remove previous data-answer attributes
+    btn.removeAttribute("data-answer");
+
+    // Set new correct answer
+    if (optionText === selectedQuestion.answer) {
+      btn.setAttribute("data-answer", "correct");
+    }
+  });
+}
+
+function scoreUpdater() {
+  // Convert scoreCount to string and pad it with 0 if it's a single digit
+  const scoreStr = scoreCount.toString().padStart(2, "0");
+
+  // Update the span elements with the appropriate digits
+  leftScoreCount.textContent = scoreStr[0];
+  rightScoreCount.textContent = scoreStr[1];
+}
+
+function scoreReseter() {
+  scoreCount = 0;
+
+  // Reset both to "0"
+  leftScoreCount.textContent = "0";
+  rightScoreCount.textContent = "0";
+}
+
+// letsGoRenderer();
+// playNowButtonRenderer();
+// quizTimingFinished();
+// thankYouPopup();
+// areYouSureExitPopup();
+
+// containerManagement(fillingFormContainer);

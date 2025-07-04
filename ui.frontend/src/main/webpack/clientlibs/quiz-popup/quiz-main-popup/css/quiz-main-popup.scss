@@ -468,14 +468,80 @@
                         font-family: $gotham-pro;
                         line-height: normal;
                         text-align: center;
+
+                        @include tab {
+                            font-size: 16px;
+                            line-height: 18px;
+                        }
                     }
                 }
 
                 .timerCountDown__wrapper {
                     gap: 0px;
+                    justify-content: space-around;
 
                     img {
                         height: 50px;
+                    }
+
+                    .timerCountDownUpdater__wrapper {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        width: 73px;
+                        height: 49px;
+
+                        @include tab {
+                            width: 54px;
+                            height: 40px;
+                        }
+                    }
+                }
+
+                .scoreBoard__wrapper {
+                    .score-updater__wrapper {
+                        width: 73px;
+                        height: 49px;
+                        position: relative;
+                        @include tab {
+                            width: 54px;
+                            height: 40px;
+                        }
+
+                        svg {
+                            width: 73px;
+                            height: 49px;
+
+                            @include tab {
+                                width: 54px;
+                                height: 40px;
+                            }
+
+                        }
+
+                        .left-score,
+                        .right-score {
+                            position: absolute;
+                            top: 16px;
+                            @include tab{
+                                top:15px;
+                            }
+                        }
+
+                        .left-score {
+                            left:12px;
+                            @include tab{
+                                left: 9px;
+                            }
+                        }
+
+                        .right-score {
+                            right:12px;
+                            @include tab{
+                                right: 9px;
+                            }
+                        }
+
                     }
                 }
             }
@@ -509,70 +575,81 @@
 
         .mcqQuiz__Container {
             margin-top: 44px;
-            gap: 32px;
-            display: flex;
-            flex-direction: column;
 
             @include tab {
                 margin-top: 40px;
-                gap: 28px;
             }
 
-            .question__wrapper {
-                .question-title {
-                    color: #1A437A;
-                    font-family: $gotham-pro;
-                    font-size: 32px;
-                    font-style: normal;
-                    font-weight: 600;
-                    line-height: 34px;
-                    text-align: center;
+            .questionAndAnswer__wrapper {
+                gap: 32px;
+                display: flex;
+                flex-direction: column;
 
-                    @include tab {
-                        font-size: 18px;
-                        line-height: 24px;
-                    }
+                @include tab {
+                    gap: 28px;
+
                 }
-            }
 
-            .multipleAnswers__wrapper {
-                .buttons__wrapper {
-                    display: flex;
-                    flex-wrap: wrap;
-                    gap: 35px;
-
-                    @include tab {
-                        gap: 8px;
-                    }
-
-                    .answer_btn {
-                        padding: 24px 17px;
-                        border-radius: 40px;
-                        background: #E5F4F8;
-                        width: 47.22%;
-                        max-width: 473px;
+                .question__wrapper {
+                    .question-title {
                         color: #1A437A;
                         font-family: $gotham-pro;
-                        font-size: 20px;
+                        font-size: 32px;
                         font-style: normal;
                         font-weight: 600;
-                        line-height: 23px;
+                        line-height: 34px;
                         text-align: center;
-                        cursor: pointer;
 
                         @include tab {
-                            font-size: 16px;
-                            line-height: 18px;
-                            padding: 17px;
-                            width: 100%;
-                            max-width: initial;
+                            font-size: 18px;
+                            line-height: 24px;
+                        }
+                    }
+                }
+
+                .multipleAnswers__wrapper {
+                    .buttons__wrapper {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 35px;
+
+                        @include tab {
+                            gap: 8px;
                         }
 
-                        &:hover {
-                            background-color: #1A437A;
-                            color: #E5F4F8;
-                        }
+                        .answer_btn {
+                            padding: 24px 17px;
+                            border-radius: 40px;
+                            background: #E5F4F8;
+                            width: 47.22%;
+                            max-width: 473px;
+                            color: #1A437A;
+                            font-family: $gotham-pro;
+                            font-size: 20px;
+                            font-style: normal;
+                            font-weight: 600;
+                            line-height: 23px;
+                            text-align: center;
+                            cursor: pointer;
 
+                            @include tab {
+                                font-size: 16px;
+                                line-height: 18px;
+                                padding: 17px;
+                                width: 100%;
+                                max-width: initial;
+                            }
+
+                            &:hover {
+                                background-color: #1A437A;
+                                color: #E5F4F8;
+                            }
+
+                            &[data-answer="correct"] {
+                                background-color: #ccffcc;
+                            }
+
+                        }
                     }
                 }
             }
@@ -1210,7 +1287,8 @@
                                         border-color: #fff;
                                         display: inline-flex;
                                     }
-                                    .right-tick{
+
+                                    .right-tick {
                                         display: none;
                                     }
                                 }
@@ -1313,7 +1391,8 @@
 
                             &.active {
                                 color: #19417A;
-                                &.completed{
+
+                                &.completed {
                                     color: #19417A;
                                 }
                             }
