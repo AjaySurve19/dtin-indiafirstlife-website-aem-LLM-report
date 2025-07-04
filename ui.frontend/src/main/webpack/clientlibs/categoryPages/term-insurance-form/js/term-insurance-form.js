@@ -104,6 +104,21 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         var form = $('.term-insurance-form:visible');
         var formvalidation = isFormValid(form);
+        var agreeCheckbox = document.querySelector(".error-checkbox");
+        var checkbox = document.querySelector("#authoriseId");
+        if (!checkbox.checked) {
+                // agreeCheckbox.style.display = "block";
+                agreeCheckbox.classList.add('dsp-block');
+                agreeCheckbox.classList.remove('dsp-none');
+        } else {
+                // agreeCheckbox.style.display = "none";
+                agreeCheckbox.classList.add('dsp-none');
+                agreeCheckbox.classList.remove('dsp-block');
+        }
+
+        if (!checkbox.checked) {
+            formvalidation = false;
+        }
         
         if (form.find('input').hasClass('error-active')) {
             formvalidation = false
