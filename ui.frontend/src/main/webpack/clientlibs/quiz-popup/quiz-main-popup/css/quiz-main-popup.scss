@@ -17,7 +17,7 @@
         position: fixed;
         bottom: 21%;
         right: 11px;
-        z-index: 100;
+        z-index: 1;
 
         @include mobile {
             width: 91.75%;
@@ -181,7 +181,7 @@
         position: absolute;
         display: flex;
         width: 1057px;
-        max-height: 690px;
+        max-height: 700px;
         padding: 56px 40px;
         flex-direction: column;
         overflow: hidden;
@@ -192,10 +192,13 @@
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
+        height: 95%;
 
         @include tab {
             width: 92%;
             max-height: initial;
+            overflow: scroll;
+            padding-bottom: 80px;
         }
 
         @include mobile {
@@ -204,6 +207,8 @@
             padding: 0px 16px;
             gap: 84px;
             border-radius: unset;
+            padding-bottom: 80px;
+
         }
 
         .image__container {
@@ -271,7 +276,7 @@
             display: flex;
             align-items: center;
             flex-direction: column;
-            gap: 39px;
+            gap: 15px;
             margin-top: 40px;
 
             @include mobile {
@@ -285,7 +290,7 @@
                 font-family: $gotham-pro;
                 font-size: rem(40px);
                 font-style: normal;
-                font-weight: map-get($font-weights, medium);
+                font-weight: 600;
                 line-height: 46.4px;
 
                 @include mobile {
@@ -303,7 +308,10 @@
             }
 
             .start-desc {
-
+                width: 75%;
+                @include tab{
+                    width: initial;
+                }
                 p,
                 h1,
                 h2,
@@ -591,6 +599,10 @@
                 }
 
                 .question__wrapper {
+                    min-height: 68px;
+                    @include mobile{
+                        min-height: 48px;
+                    }
                     .question-title {
                         color: #1A437A;
                         font-family: $gotham-pro;
@@ -920,8 +932,8 @@
 
                             @include mobile {
                                 text-align: center;
-                                font-size: 14px;
-                                line-height: 16px;
+                                font-size: 12px;
+                                line-height: 14px;
                                 font-weight: 400;
                             }
                         }
@@ -1168,6 +1180,8 @@
 
             @include mobile {
                 margin-top: 15px;
+                max-height: initial;
+                height: 100%;
 
             }
 
@@ -1426,6 +1440,7 @@
                         display: flex;
                         flex-wrap: wrap;
                         gap: 20px 24px;
+                        justify-content: center;
 
                         .input__wrapper {
                             width: 45%;

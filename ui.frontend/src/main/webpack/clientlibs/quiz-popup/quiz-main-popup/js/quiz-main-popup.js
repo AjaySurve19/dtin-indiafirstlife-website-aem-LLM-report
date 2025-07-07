@@ -39,6 +39,10 @@ const resultCloseIcon = resultContainer.querySelector(
 );
 
 // cta actions buttons
+const quizMainPopupCloseIcon = document.querySelector(
+  ".quiz-main .quiz-main-close__wrapper .quiz-main__close"
+);
+
 const letsGo = document.querySelector(
   ".quiz-start-button__wrapper .right-side_container .quiz-content__button"
 );
@@ -102,16 +106,22 @@ let rightScoreCount = quizContainer.querySelector(
 let quizJsonData = null;
 
 /*
-  ██████ ██      ██  ██████ ██   ██     ██      ██ ███████ ████████ ███████ ███    ██ ███████ ██████  ███████ 
+ ██████ ██      ██  ██████ ██   ██     ██      ██ ███████ ████████ ███████ ███    ██ ███████ ██████  ███████ 
 ██      ██      ██ ██      ██  ██      ██      ██ ██         ██    ██      ████   ██ ██      ██   ██ ██      
 ██      ██      ██ ██      █████       ██      ██ ███████    ██    █████   ██ ██  ██ █████   ██████  ███████ 
 ██      ██      ██ ██      ██  ██      ██      ██      ██    ██    ██      ██  ██ ██ ██      ██   ██      ██ 
  ██████ ███████ ██  ██████ ██   ██     ███████ ██ ███████    ██    ███████ ██   ████ ███████ ██   ██ ███████ 
 */
 
+if (quizMainPopupCloseIcon) {
+  quizMainPopupCloseIcon.addEventListener("click", (e) => {
+    removeMainQuizPromptPopup();
+  });
+}
+
 if (backBtnFormFilling) {
   backBtnFormFilling.addEventListener("click", (e) => {
-    containerManagement(formFillExitContainer);
+    containerManagement(resultContainer);
   });
 }
 
@@ -256,8 +266,17 @@ function playNowButtonRenderer() {
   }
 }
 
+/*
+███    ███ ██ ███████  ██████ 
+████  ████ ██ ██      ██      
+██ ████ ██ ██ ███████ ██      
+██  ██  ██ ██      ██ ██      
+██      ██ ██ ███████  ██████ 
+*/
+
 //this function executes when the user click on "Let's Go" button
 function letsGoRenderer(event) {
+  removeMainQuizPromptPopup();
   quizStartPopupContainer.style.display = "block";
   containerManagement(participationPromptContainer);
   callQuizJsonDataApi()
@@ -344,6 +363,11 @@ tabs.forEach((tab) => {
     tab.classList.add("selected");
   });
 });
+
+//the below function is to remove the mainQuizPromptPopup itself
+function removeMainQuizPromptPopup() {
+  document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob").style.display = "none";
+}
 
 /*
 ███████ ████████ ███████ ██████  ██████  ███████ ██████      
