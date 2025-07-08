@@ -387,7 +387,7 @@ function requestGenerate(data, identifer) {
                     "AddressLine04":data.getGroupCoiResponse.data[0]?.addressLine04,
                     "AddressLine05":data.getGroupCoiResponse.data[0]?.addressLine05,
                     "MobileNo": data.getGroupCoiResponse.data[0]?.mobileNo,
-                    "MasterPolicyholderName": data.getGroupCoiResponse.data[0]?.MasterPolicyholderName,
+                    "MasterPolicyholderName": data.getGroupCoiResponse.data[0]?.masterPolicyHolderName,
                     "MasterPolicyNo": data.getGroupCoiResponse.data[0]?.masterPolicyNumber,
                     "BaseSumAssured": data.getGroupCoiResponse.data[0]?.baseSumAssured,
                     "premiumPaid": data.getGroupCoiResponse.data[0]?.dprem01,
@@ -464,7 +464,7 @@ function requestGenerate(data, identifer) {
                     "TotalRiderPremium": "",
                     "TotalPremium": "",
                     "JointLifeSumAssured": data.getGroupCoiResponse.data[0]?.jointLifeSumAssured,
-                    "coverSchedule": data.getGroupCoiResponse.data[0]?.loanScheduler
+                    "Schedule": data.getGroupCoiResponse.data[0]?.coverSchedule
                 }
             };
             break;
