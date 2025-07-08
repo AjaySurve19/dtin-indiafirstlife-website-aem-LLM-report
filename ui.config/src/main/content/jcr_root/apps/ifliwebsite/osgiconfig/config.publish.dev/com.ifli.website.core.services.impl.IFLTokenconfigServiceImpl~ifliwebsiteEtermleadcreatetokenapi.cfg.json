@@ -1,0 +1,10 @@
+// Configuration created by Apache Sling JCR Installer
+{
+  "apiEndpoint":"https://uatgcpapi.indiafirstlife.com/buyonlineoauth/oauth/token/",
+  "siteNameIdentifier":"eterm-leadCreateAuth",
+  "clientSecret":"MGY4ZDUzYTYtOWUyZS00NDVlLWFkN2MtNTA4NWNmYWIwZDE0",
+  "authorization":"Basic NmIzOGU2YmQ3MmI5NDA0NTliOTJhZjA0ZDRlZmNmYTk6TUdZNFpEVXpZVFl0T1dVeVpTMDBORFZsTFdGa04yTXROVEE0TldObVlXSXdaREUw",
+  "apiKey":"eterm-leadCreateAuth",
+  "clientID":"6b38e6bd72b940459b92af04d4efcfa9",
+  "granttype":"client_credentials"
+}
