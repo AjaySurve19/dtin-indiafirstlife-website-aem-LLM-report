@@ -15,7 +15,7 @@
         display: flex;
         gap: 20px;
         position: fixed;
-        bottom: 21%;
+        bottom: 13%;
         right: 11px;
         z-index: 1;
 
@@ -1494,6 +1494,11 @@
                                         //     font-weight: 400;
                                         // }
                                         ul {
+                                            max-height: 130px;
+                                            overflow: scroll;
+                                            @include mobile{
+                                                max-height: 180px;
+                                            }
                                             li {
                                                 padding: 12px 20px;
 
@@ -1739,6 +1744,14 @@
                                     }
                                 }
 
+                            }
+
+                            .error-txt{
+                                margin-top: 18px;
+                                display: none;
+                                &.dsp-block{
+                                    display: block;
+                                }
                             }
                         }
                     }

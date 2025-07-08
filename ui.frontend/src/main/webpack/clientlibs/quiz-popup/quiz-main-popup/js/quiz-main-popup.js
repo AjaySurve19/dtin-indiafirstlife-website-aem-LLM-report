@@ -1,3 +1,5 @@
+import { isFormValid } from "../../../navigationifl/header/js/validation";
+
 // containers stored
 const quizStartPopupContainer = document.querySelector(
   ".quiz-main-popup .quiz-start"
@@ -88,7 +90,7 @@ const countdownTime = document.querySelector(
 );
 
 let quizCountDownInterval = null;
-let quizCountDownValue = 17; //5 minutes = 300;
+let quizCountDownValue = 7; //5 minutes = 300;
 let quizIsPaused = false;
 let quizSessionActive = false; // Flag to track if the quiz session is active
 const quizCountDownTime = quizContainer.querySelector(
@@ -103,6 +105,7 @@ let rightScoreCount = quizContainer.querySelector(
 );
 
 //api data stored in these variables
+var rawData = null;
 let quizJsonData = null;
 
 /*
@@ -366,7 +369,9 @@ tabs.forEach((tab) => {
 
 //the below function is to remove the mainQuizPromptPopup itself
 function removeMainQuizPromptPopup() {
-  document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob").style.display = "none";
+  document.querySelector(
+    ".quiz-main-popup .quiz-main.quiz-main-mob"
+  ).style.display = "none";
 }
 
 /*
@@ -380,7 +385,9 @@ function removeMainQuizPromptPopup() {
 document.querySelectorAll("[data-step-index]").forEach((el) => {
   el.addEventListener("click", () => {
     const clickedIndex = parseInt(el.dataset.stepIndex);
-    updateStep(clickedIndex);
+
+    //this is where we have to validate that the current page is filled or not properly
+    masterValidater(clickedIndex);
   });
 });
 
@@ -591,7 +598,7 @@ function takeRandomQuestionsBasedOnPreferences(quizJsonData) {
 function quizSessionStart() {
   console.log("the quiz session is started");
   clearInterval(quizCountDownInterval);
-  quizCountDownValue = 17;
+  quizCountDownValue = 7;
   quizIsPaused = false;
   quizSessionActive = true; // Quiz session started
 
@@ -644,7 +651,7 @@ function resetCountdown() {
   clearInterval(quizCountDownInterval);
   quizSessionActive = false;
   quizCountDownInterval = null;
-  quizCountDownValue = 17;
+  quizCountDownValue = 7;
   quizIsPaused = false;
   scoreReseter();
   // Don't touch quizSessionActive here
@@ -718,3 +725,117 @@ function scoreReseter() {
 // areYouSureExitPopup();
 
 // containerManagement(fillingFormContainer);
+
+/*
+██    ██  █████  ██      ██ ██████   █████  ████████ ██  ██████  ███    ██ 
+██    ██ ██   ██ ██      ██ ██   ██ ██   ██    ██    ██ ██    ██ ████   ██ 
+██    ██ ███████ ██      ██ ██   ██ ███████    ██    ██ ██    ██ ██ ██  ██ 
+ ██  ██  ██   ██ ██      ██ ██   ██ ██   ██    ██    ██ ██    ██ ██  ██ ██ 
+  ████   ██   ██ ███████ ██ ██████  ██   ██    ██    ██  ██████  ██   ████ 
+*/
+
+/*this function is the master validator of every stepper pages call this and this function will automatically 
+detect which page is that and automatically validate what it needs to */
+function masterValidater(clickedIndex) {
+  //detect which page is active
+  const stepperPages = fillingFormContainer.querySelectorAll(
+    ".form-user-input-container"
+  );
+
+  console.log(stepperPages);
+  console.log("the above are the stepper pages...");
+  let activePageStepIndex = null;
+  stepperPages.forEach((page) => {
+    // Check if inline style is set to display: block
+    if (page.style.display != "none") {
+      // Get the data-steppershow attribute value
+      activePageStepIndex = page.getAttribute("data-steppershow");
+    }
+  });
+
+  if (activePageStepIndex == "2" || activePageStepIndex == "3") {
+    validateRadioQuestions(activePageStepIndex, clickedIndex);
+  } else if (activePageStepIndex == "1") {
+    firstPageFormValidator(clickedIndex);
+  }
+}
+
+function validateRadioQuestions(activePageStepIndex, clickedIndex) {
+  let container = document.querySelector(
+    `.form-user-input-container[data-stepperShow="${activePageStepIndex}"]`
+  );
+  const allQuestions = container.querySelectorAll(".mcq-main__wrapper");
+  let allAnswered = true;
+
+  allQuestions.forEach((wrapper) => {
+    const radioButtons = wrapper.querySelectorAll('input[type="radio"]');
+    const nameSet = new Set();
+
+    // Collect all unique name attributes in this group
+    radioButtons.forEach((radio) => nameSet.add(radio.name));
+
+    let isAnyChecked = false;
+    nameSet.forEach((name) => {
+      if (wrapper.querySelector(`input[name="${name}"]:checked`)) {
+        isAnyChecked = true;
+      }
+    });
+
+    const errorTxt = wrapper.querySelector(".error-txt");
+
+    if (!isAnyChecked) {
+      allAnswered = false;
+      if (errorTxt) errorTxt.classList.add("dsp-block");
+    } else {
+      if (errorTxt) errorTxt.classList.remove("dsp-block");
+    }
+  });
+
+  if (allAnswered) {
+    console.log("All questions are answered.");
+    //then only we should proceed further.
+    updateStep(clickedIndex);
+  }
+}
+
+function firstPageFormValidator(clickedIndex) {
+  //write the validation code here
+
+  var form = $(".basic-details-form-fill-up__wrapper");
+  console.log("the below is the form chirag");
+  console.log(form);
+  var formValidation = isFormValid(form);
+
+  dropdownValidation();
+
+  $(".dropdown_container.campaign-dropdown:visible").each(function () {
+    console.log(this.classList.contains("error-active"));
+    if (this.classList.contains("error-active")) {
+      formValidation = false;
+    }
+  });
+
+  if (form.find("input").hasClass("error-active")) {
+    formValidation = false;
+  }
+
+  if (formValidation == true) {
+    updateStep(clickedIndex);
+  }
+}
+
+function dropdownValidation() {
+  Array.from($(".dropdown_container.campaign-dropdown:visible")).forEach(
+    function (ele) {
+      if ($(ele).find(".selectedText").text().toLowerCase() == "select") {
+        $(ele).next().addClass("dsp-block");
+        $(ele).next().text("This field is required");
+        $(ele).addClass("error-active");
+      } else {
+        $(ele).next().addClass("dsp-none");
+        $(ele).next().text("");
+        $(ele).removeClass("error-active");
+      }
+    }
+  );
+}

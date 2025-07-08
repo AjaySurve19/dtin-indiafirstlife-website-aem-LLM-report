@@ -287,10 +287,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="form-user-input-container" data-stepperShow="1">
+                <div class="form-user-input-container" style="display:block;" data-stepperShow="1">
                     <!-- <p>basic details</p> -->
                     <div class="form-main__wrapper">
-                        <div class="basic-details-form-fill-up__wrapper">
+                        <form class="basic-details-form-fill-up__wrapper">
                             <div class="input__wrapper">
                                 <div class="input-div fullname">
                                     <label for="fullname">Name</label>
@@ -356,8 +356,8 @@
                             <div class="input__wrapper">
                                 <div class="input-div age">
                                     <label for="age">Age</label>
-                                    <input type="text" class="campaign-form-input fullname" data-validation="age"
-                                        id="age" placeholder="Enter Here">
+                                    <input type="text" class="campaign-form-input fullname"
+                                        data-validation="ageValidation" id="age" placeholder="Enter Here">
                                     <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
                                         alt="right-icon-placeholder" class="right-icon-place">
                                     <span class="error-txt"></span>
@@ -371,17 +371,53 @@
                                             <p class="selectedText">Select</p>
                                             <ul class="dropdown-content life-assured-dropdown dsp-none"
                                                 id="example-dropdown-id">
-                                                <li data-value="option1"><a data-value="option1">Option 1</a></li>
-                                                <li data-value="option2"><a data-value="option2">Option 2</a></li>
-                                                <li data-value="option3"><a data-value="option3">Option 3</a></li>
+                                                <li data-value="andhra-pradesh"><a data-value="andhra-pradesh">Andhra
+                                                        Pradesh</a></li>
+                                                <li data-value="arunachal-pradesh"><a
+                                                        data-value="arunachal-pradesh">Arunachal Pradesh</a></li>
+                                                <li data-value="assam"><a data-value="assam">Assam</a></li>
+                                                <li data-value="bihar"><a data-value="bihar">Bihar</a></li>
+                                                <li data-value="chhattisgarh"><a
+                                                        data-value="chhattisgarh">Chhattisgarh</a></li>
+                                                <li data-value="goa"><a data-value="goa">Goa</a></li>
+                                                <li data-value="gujarat"><a data-value="gujarat">Gujarat</a></li>
+                                                <li data-value="haryana"><a data-value="haryana">Haryana</a></li>
+                                                <li data-value="himachal-pradesh"><a
+                                                        data-value="himachal-pradesh">Himachal Pradesh</a></li>
+                                                <li data-value="jharkhand"><a data-value="jharkhand">Jharkhand</a></li>
+                                                <li data-value="karnataka"><a data-value="karnataka">Karnataka</a></li>
+                                                <li data-value="kerala"><a data-value="kerala">Kerala</a></li>
+                                                <li data-value="madhya-pradesh"><a data-value="madhya-pradesh">Madhya
+                                                        Pradesh</a></li>
+                                                <li data-value="maharashtra"><a data-value="maharashtra">Maharashtra</a>
+                                                </li>
+                                                <li data-value="manipur"><a data-value="manipur">Manipur</a></li>
+                                                <li data-value="meghalaya"><a data-value="meghalaya">Meghalaya</a></li>
+                                                <li data-value="mizoram"><a data-value="mizoram">Mizoram</a></li>
+                                                <li data-value="nagaland"><a data-value="nagaland">Nagaland</a></li>
+                                                <li data-value="odisha"><a data-value="odisha">Odisha</a></li>
+                                                <li data-value="punjab"><a data-value="punjab">Punjab</a></li>
+                                                <li data-value="rajasthan"><a data-value="rajasthan">Rajasthan</a></li>
+                                                <li data-value="sikkim"><a data-value="sikkim">Sikkim</a></li>
+                                                <li data-value="tamil-nadu"><a data-value="tamil-nadu">Tamil Nadu</a>
+                                                </li>
+                                                <li data-value="telangana"><a data-value="telangana">Telangana</a></li>
+                                                <li data-value="tripura"><a data-value="tripura">Tripura</a></li>
+                                                <li data-value="uttar-pradesh"><a data-value="uttar-pradesh">Uttar
+                                                        Pradesh</a></li>
+                                                <li data-value="uttarakhand"><a data-value="uttarakhand">Uttarakhand</a>
+                                                </li>
+                                                <li data-value="west-bengal"><a data-value="west-bengal">West Bengal</a>
+                                                </li>
                                             </ul>
                                         </div>
+
                                     </div>
                                     <span class="error-txt"></span>
                                 </div>
 
                             </div>
-                        </div>
+                        </form>
                         <div class="navigation-btn__wrapper">
                             <a class="navigation__btn prev vis-hidden">Previous</a>
                             <a class="navigation__btn next" data-step-index="2">Next</a>
@@ -442,6 +478,7 @@
                                     </div>
 
                                 </div>
+                                <p class="error-txt">Please Select any one of the following options.</p>
                             </div>
                             <div class="mcq-main__wrapper">
                                 <div class="question__wrapper">
@@ -483,6 +520,7 @@
                                         </label>
                                     </div>
                                 </div>
+                                <p class="error-txt">Please Select any one of the following options.</p>
                             </div>
                             <div class="mcq-main__wrapper">
                                 <div class="question__wrapper">
@@ -531,6 +569,7 @@
                                         </label>
                                     </div>
                                 </div>
+                                <p class="error-txt">Please Select any one of the following options.</p>
                             </div>
                             <div class="mcq-main__wrapper">
                                 <div class="question__wrapper">
@@ -581,6 +620,7 @@
                                         </label>
                                     </div>
                                 </div>
+                                <p class="error-txt">Please Select any one of the following options.</p>
                             </div>
                         </div>
                         <div class="navigation-btn__wrapper">
@@ -649,6 +689,7 @@
                                         </label>
                                     </div>
                                 </div>
+                                <p class="error-txt">Please Select any one of the following options.</p>
                             </div>
                             <div class="mcq-main__wrapper">
                                 <div class="question__wrapper">
@@ -693,6 +734,7 @@
                                         </label>
                                     </div>
                                 </div>
+                                <p class="error-txt">Please Select any one of the following options.</p>
                             </div>
 
                             <div class="mcq-main__wrapper">
@@ -732,6 +774,7 @@
                                         </label>
                                     </div>
                                 </div>
+                                <p class="error-txt">Please Select any one of the following options.</p>
                             </div>
                         </div>
                         <div class="navigation-btn__wrapper">
