@@ -24,7 +24,7 @@ $('.calci-card-section .calci-card-section__wrapper .cmp-container').each(functi
                 {
                     breakpoint: 768,
                     settings: {
-                        slidesToShow: 1.24,
+                        slidesToShow: 1.19,
                         arrows: false,
                         slidesToScroll: 1,
                         dots: true

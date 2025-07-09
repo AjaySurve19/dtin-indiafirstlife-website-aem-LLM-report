@@ -25,16 +25,20 @@
             padding-top: 28px;
 
             .input-wrapper{
-                display: none;
-                &.visible {
-                    display: flex;
-                    align-items: flex-start;
-                    gap: 16px;
-                    margin-bottom: 16px;
-                }
+                // display: none;
+                display: flex;
+                align-items: flex-start;
+                gap: 16px;
+                margin-bottom: 16px;
+                // &.visible {
+                //     display: flex;
+                //     align-items: flex-start;
+                //     gap: 16px;
+                //     margin-bottom: 16px;
+                // }
                 
                 @include mobile{
-                    display: none;
+                    // display: none;
                 }
 
                 .input-div{
@@ -174,8 +178,8 @@
                     position: absolute;
                     opacity: 0;
                     z-index: 1;
-                    // width: 14px;
-                    // height: 14px;
+                    width: 25px;
+                    height: 25px;
                     cursor: pointer;
                 }
                 .checkbox {
@@ -279,3 +283,26 @@
         }
     }
 }
+
+/* Target autofilled inputs, including hover/focus states */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  /* Force text color to ensure readability */
+  -webkit-text-fill-color: #000 !important;
+
+  /* Use inset box-shadow to cover browser's yellow background */
+  -webkit-box-shadow: 0 0 0 1000px white inset !important;
+  box-shadow: 0 0 0 1000px white inset !important;
+
+  /* Ensure no background image remains */
+  background-image: none !important;
+  background-color: white !important;
+}
+

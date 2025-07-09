@@ -42,6 +42,7 @@
             "getPolicyDetailsNDP": ocdObj['tyk_ndp_apiDomain'] + "/getpolicydetail/",
             "loanAgianstPolicy": ocdObj['tyk_ndp_apiDomain'] + "/website_data/loan-agianst-policy",
             "genericCommunication": ocdObj['tyk_ndp_apiDomain'] + "/website_data/genericCommunication",
+            "goalsLead" : ocdObj['tyk_ndp_apiDomain'] + "/buyonlineoauth/stages/basic-details",
             "grp_pdf": ocdObj['tyk_ndp_apiDomain'] + "/website_data/uploadGrpSurrenderForm",
             "nongrp_pdf": ocdObj['tyk_ndp_apiDomain'] + "/website_data/uploadSurrenderForm",
             "omiuploadDoc": ocdObj['tyk_ndp_apiDomain'] + "/buyonlineoauth/service/bpm-upload-omnidoc",
@@ -56,9 +57,14 @@
             "coiWebHooks": ocdObj['tyk_ndp_apiDomain'] + "/website_data/getFciWebhookDetails",
             "newsletterFormData": ocdObj['tyk_ndp_apiDomain'] + "/website_data/saveNewsLetterData",
             "npsCsvUpload": "/content/ifliwebsite/in/npscsvservlet.json",
+            "giftCityToken": ocdObj['tyk_ndp_apiDomain'] + "/iflcpoauth/oauth/token/",
+            "giftCityGetOtp": ocdObj['tyk_ndp_apiDomain'] + "/iflcpoauth/getOTPForNRI",
+            "giftCityVarifyOtp": ocdObj['tyk_ndp_apiDomain'] + "/iflcpoauth/verifyOtpNRI",
+            "giftCityPolicyDetails": ocdObj['tyk_ndp_apiDomain'] + "/iflcpoauth/getPolicyDetailsNRI",
             "leadCreateAuth":ocdObj['tyk_ndp_apiDomain']+"/website_data/oauth/token",
             "leadCreateApi":ocdObj['tyk_ndp_apiDomain']+"/website_data/createLead",
-
+            "etermleadCreateAuth":ocdObj['tyk_ndp_apiDomain']+"/buyonlineoauth/oauth/token/",
+            "etermleadCreateApi":ocdObj['tyk_ndp_apiDomain']+"/buyonlineoauth/service/createLead",
         }
         return {
             apiConfig: apiConfig,

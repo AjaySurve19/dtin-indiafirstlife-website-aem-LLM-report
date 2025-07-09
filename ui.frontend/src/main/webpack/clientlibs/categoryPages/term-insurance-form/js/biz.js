@@ -1,5 +1,4 @@
 export function generateLeadCreationRequest() {
-    debugger;
     let cookieObj = localStorage.getItem('cookieObj');
 
     if (cookieObj) {
@@ -19,17 +18,26 @@ export function generateLeadCreationRequest() {
     let firstName = fullName[0].trim();
     let lastName = fullName[1].trim();
 
+    let formattedIncome = cookieObj.incomeip;
+    let incomeFormatted = "0.00";
+    if (formattedIncome) {
+        let cleanIncome = formattedIncome.replace(/,/g, '');
+       incomeFormatted = parseFloat(cleanIncome).toFixed(2);
+    }
+
     let leadCreationReqObj = {
         "source": "Homepage Goals",
-        "DOB": cookieObj.dateinput,
-        "emailid": cookieObj.email,
+        "DOB": cookieObj.dateinput ? cookieObj.dateinput : "",
+        "emailid": cookieObj.email ? cookieObj.email : "",
         "firstname": firstName,
         "middlename": "",
         "lastname": lastName,
-        "mobileNumber": cookieObj.mobileNo,
-        "income":"",
+        "mobileNumber": cookieObj.mobileNo ? cookieObj.mobileNo : "",
+        // "income": "",
+        "income": incomeFormatted ? incomeFormatted : "",
         // "income": cookieObj.income ? Number(cookieObj.income.replace(/,/g, '')) : "",
-        "gender": cookieObj.gender,
+        "gender": cookieObj.gender ? cookieObj.gender : "",
+        "buyFor": cookieObj.buyFor ? cookieObj.buyFor : "",
         "AnnualSavingsRequiredforCRM": "",
         "applicationno": "",
         "benefitoptions": "",
@@ -65,22 +73,21 @@ export function generateLeadCreationRequest() {
 
 
 export function generateGoalsLeadCreation(res) {
-
-    let leadId = res.Message.split(" ").pop();
+    let leadId = res.leadCreation.Message.split(" ").pop();
     let cookieObj = localStorage.getItem('cookieObj');
 
     if (cookieObj) {
         cookieObj = JSON.parse(localStorage.getItem('cookieObj'));
     }
 
-    let fullName = cookieObj?.yourName.split(" ");
+    let fullName = cookieObj?.fullname.split(" ");
     let firstName = fullName[0].trim();
     let lastName = fullName[1].trim();
     let productId = document.querySelector('input[name=productId]').value;
     let productName = document.querySelector('input[name=productName]').value;
     let planCode = document.querySelector('input[name=planCode]').value;
-    let cookieGender = cookieObj.comments_what_do_you_identify_.toLowerCase().includes('male') ? 'Male' :
-        cookieObj.comments_what_do_you_identify_.toLowerCase().includes('female') ? 'Female' : 'Others';
+    let cookieGender = cookieObj.gender.toLowerCase() == "male" ? 'Male' :
+        cookieObj.gender.toLowerCase() == "female" ? 'Female' : 'Others';
 
     // Array of Choice objects
     // const educationOptions = [
@@ -123,34 +130,37 @@ export function generateGoalsLeadCreation(res) {
     //     mappedChoicesOccupation[choice.value] = choice.key;
     // });
 
-    let labelText = $('#residentSelect')
-        .parents('.child-plan-form-wrapper')
-        .find('label')
-        .text()
-        ?.toLowerCase();
+    // let labelText = $('#residentSelect')
+    //     .parents('.child-plan-form-wrapper')
+    //     .find('label')
+    //     .text()
+    //     ?.toLowerCase();
 
-    let residentialstatus = cookieObj?.[labelText] ?? null;
+    // let residentialstatus = cookieObj?.[labelText] ?? null;
 
-    const ageProofMapping = {
-        RNT: "PC",
-        NRI: "PC",
-        OCI: "PS",
-        FNIO: "PS",
-        PIO: "PS"
-    };
+    // const ageProofMapping = {
+    //     RNT: "PC",
+    //     NRI: "PC",
+    //     OCI: "PS",
+    //     FNIO: "PS",
+    //     PIO: "PS"
+    // };
 
+    let isSmoking = cookieObj.smoking 
+    ? (cookieObj.smoking.toLowerCase() === "yes" ? 'yes' : 'no') 
+    : '';
 
     let requestObj = {
         "analyticsId": "analyticsId",
         "channelName": "channelName",
         "channelId": "channelId",
         "leadId": leadId,
-        "mobileNumber": cookieObj.mobileNo,
-        "emailId": cookieObj.email,
+        "mobileNumber": cookieObj.mobileNo ? cookieObj.mobileNo : "",
+        "emailId": cookieObj.email ? cookieObj.email : "",
         "productId": productId,
         "productName": productName,
         "planCode": planCode,
-        "dateOfBirth": cookieObj.dateinput,
+        "dateOfBirth": cookieObj.dateinput ? cookieObj.dateinput : "",
         "userStage": "basic_info",
         "nvestId": "nvestId",
         "applicationNumber": "",
@@ -160,11 +170,11 @@ export function generateGoalsLeadCreation(res) {
             "policyHolder": {
                 "fullName": firstName + " " + lastName,
                 "countryCode": "91",
-                "mobileNumber": cookieObj.mobileNo,
-                "dateOfBirth": convertDateFormat(cookieObj.yourBDay),
-                "emailId": cookieObj.email,
-                "gender": cookieGender,
-                "buyFor": "Myself",
+                "mobileNumber": cookieObj.mobileNo ? cookieObj.mobileNo : "",
+                "dateOfBirth":cookieObj.dateinput ? convertDateFormat(cookieObj.dateinput) : "",
+                "emailId": cookieObj.email ? cookieObj.email : "",
+                "gender": cookieGender ? cookieGender : "",
+                "buyFor":  cookieObj.buyFor ? cookieObj.buyFor : "",
                 "branchCode": "",
                 "disclamer1": true,
                 "whatsappDisclaimer": true,
@@ -178,15 +188,15 @@ export function generateGoalsLeadCreation(res) {
                 "utm_content": "",
                 "utm_source": "",
                 "utm_campaign": "",
-                "isSmoker": cookieObj?.comments_smoker ? cookieObj.comments_smoker.includes('Yes') ? "Y" : "N" : "",
+                "isSmoker": isSmoking,
                 "whatsappDisclaimer": false,
-                "pincode": cookieObj?.pincode,
+                "pincode": cookieObj?.pincode ? cookieObj?.pincode : "",
                 "City": "",
-                "occupation": mappedChoicesOccupation[cookieObj?.occupation],
-                "educationType": mappedChoices[cookieObj?.education],
-                "annualIncome": "",
-                "smoking": cookieObj?.comments_smoker ? cookieObj.comments_smoker.includes('Yes') ? "Y" : "N" : "",
-                "residentialstatus": ageProofMapping[residentialstatus] || 0
+                "occupation": cookieObj?.occupation,
+                "educationType": cookieObj?.educationalQualification,
+                "annualIncome": cookieObj.incomeip ? cookieObj.incomeip : "",
+                "smoking": isSmoking,
+                "residentialstatus": cookieObj.resident || 0,
             },
             "insuredPerson": {}
         }

@@ -30,6 +30,16 @@
                     </div>
                 </div>
             </div>
+            <div data-sly-test="${properties.newButtonText}" class="buttons white-btn campaign-header-button ${properties.showIconInMobile ? 'without-text' : ''}">
+                <a href="${properties.newButtonLink}" class="logo-href" target="${properties.newButtonTarget ? '_blank' : ''}" data-sly-test="${properties.newButtonLink}">
+                    <span data-sly-test="${properties.newButtonText}">${properties.newButtonText}</span>
+                </a>
+            </div>
+            <div data-sly-test="${properties.MyPolicyButtonText}" class="buttons white-btn campaign-header-button ${properties.showIconInMobile ? 'without-text' : ''}">
+                <a href="${properties.MyPolicyButtonLink}" class="logo-href" target="${properties.MyPolicyButtonTarget ? '_blank' : ''}" data-sly-test="${properties.MyPolicyButtonLink}">
+                    <span data-sly-test="${properties.MyPolicyButtonText}">${properties.MyPolicyButtonText}</span>
+                </a>
+            </div>
             <div data-sly-test="${!properties.hideHelpButton}" class="buttons white-btn campaign-header-button ${properties.showIconInMobile ? 'without-text' : ''}" id="${properties.HelpButtonID}">
                 <a href="${properties.HelpButtonLink}" class="logo-href">
                     <img src="${properties.helpLogo}" alt="" class="button-img" data-sly-test="${properties.helpLogo}">

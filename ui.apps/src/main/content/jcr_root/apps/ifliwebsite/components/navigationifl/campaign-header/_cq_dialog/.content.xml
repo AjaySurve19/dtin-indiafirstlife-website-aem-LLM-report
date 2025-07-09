@@ -209,6 +209,40 @@
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                 fieldLabel="Helo Center Button ID"
                                                                                 name="./HelpButtonID"/>
+                                                                            <MyPolicyButtonText
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                fieldLabel="My Policy Button Text"
+                                                                                name="./MyPolicyButtonText"/>
+                                                                            <MyPolicyButtonLink
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                fieldLabel="My Policy Link"
+                                                                                name="./MyPolicyButtonLink"/>
+                                                                            <MyPolicyButtonTarget
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                name="./MyPolicyButtonTarget"
+                                                                                text="Open link in new tab"
+                                                                                uncheckedValue="false"
+                                                                                value="true"/>
+                                                                            <newButtonText
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                fieldLabel="Button Text"
+                                                                                name="./newButtonText"/>
+                                                                            <newButtonLink
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                fieldLabel="Redirect Link"
+                                                                                name="./newButtonLink"/>
+                                                                            <newButtonTarget
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                name="./newButtonTarget"
+                                                                                text="Open link in new tab"
+                                                                                uncheckedValue="false"
+                                                                                value="true"/>
                                                                         </items>
                                                                     </column>
                                                                 </items>

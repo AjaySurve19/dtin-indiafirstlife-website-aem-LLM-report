@@ -215,6 +215,25 @@ const supportPages = {
   // tabsWithImg : SOURCE_ROOT + '/clientlibs/supportPages/tabsWithImg/main.ts',
 }
 
+const giftcity = {
+  policyContainer : SOURCE_ROOT + '/clientlibs/giftcity/policy-container/main.ts',
+}
+
+const nomineeComponents = {
+  nomineecommon: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-common/main.ts',
+  nomineeheader: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-header/main.ts',
+  nomineenavigator: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-navigator/main.ts',
+  nomineeblogbanner: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-blog-banner/main.ts',
+  nomineeallblogs: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-all-blogs/main.ts',
+  nomineevideoslider: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-video-slider/main.ts',
+  nomineebigimage: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-big-image/main.ts',
+  nomineeconversation: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-conversation/main.ts',
+  nomineeinfo: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-info/main.ts',
+  nomineeinfoslider: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-info-slider/main.ts',
+  nomineebanner: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-banner/main.ts',
+  nomineewealth: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-wealth/main.ts',
+}
+
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
   ...adobeAnalyticsTracking,
@@ -231,6 +250,8 @@ const templateEntries = {
   ...esgPageComponents,
   ...categoryPages,
   ...supportPages,
+  ...giftcity,
+  ...nomineeComponents
 }
 
 module.exports = { templateEntries };

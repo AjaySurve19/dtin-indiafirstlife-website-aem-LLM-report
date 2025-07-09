@@ -1,0 +1,240 @@
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/responsive';
+@import "./../../nominee-common/css/nominee-common";
+
+.conversation {
+	& .conversation_row {
+		width: 80pc;
+		margin: 0 auto;
+		padding: 1% 0;
+
+		& .flex-container {
+			display: flex;
+			justify-content: center;
+			align-items: stretch;
+			/* flex-flow: row wrap; */
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-content: center;
+			height: 100%;
+			padding: 15px;
+			gap: 20px;
+
+			& .item1 {
+				width: 29%;
+				display: block;
+
+				& .navbarslide {
+					position: sticky;
+					left: 0;
+					top: 20%;
+					width: 100%;
+					padding-top: 0px;
+
+					& .ul1 {
+						padding-left: 15%;
+					}
+
+					& .img1 {
+						position: absolute;
+						top: 14%;
+						left: 8%;
+						z-index: -1;
+					}
+
+					& .img2 {
+						position: absolute;
+						bottom: 10%;
+						left: 8%;
+						z-index: -1;
+					}
+
+					& .img3 {
+						position: absolute;
+						bottom: 25%;
+						left: 8%;
+						z-index: -1;
+					}
+
+					& .vl {
+						position: absolute;
+						top: 5%;
+						left: 3%;
+						border-left: 2px dashed $lightblue-color;
+						height: 90%;
+						z-index: -1;
+					}
+
+					& .vl2 {
+						position: absolute;
+						top: 5%;
+						left: 3%;
+						border-left: 2px dashed $lightblue-color;
+						height: 70%;
+						z-index: -1;
+					}
+
+					& .vl3 {
+						position: absolute;
+						top: 5%;
+						left: 3%;
+						border-left: 2px dashed $lightblue-color;
+						height: 70%;
+						z-index: -1;
+					}
+
+					& .vl4 {
+						position: absolute;
+						top: 5%;
+						left: 3%;
+						border-left: 2px dashed $lightblue-color;
+						height: 85%;
+						z-index: -1;
+					}
+
+					& ul {
+						list-style: none;
+						padding: 0;
+						margin: 0;
+						text-align: left;
+
+						& li {
+							padding: 0px;
+
+							& img {
+								padding-right: 10px;
+
+							}
+
+							& a {
+								text-decoration: none;
+								color: $black-color;
+								font-weight: 500;
+								font-size: 16px;
+								line-height: 21px;
+								display: flex;
+								padding: 0px 0 15px 0;
+								transition: 0.3s;
+								align-items: center;
+							}
+
+							& a.active {
+								color: $lightblue-color;
+								font-weight: 500;
+								font-size: 16px;
+								line-height: 21px;
+							}
+						}
+					}
+				}
+			}
+
+			& .item2 {
+				width: 64%;
+
+				& .content {
+					// margin-left: 220px; /* Leave space for sidebar */
+					// width: calc(100% - 220px);
+					// padding: 00px;
+
+					& section {
+						padding-top: 10px;
+
+						& ul {
+							padding-left: 5%;
+
+							& li {
+								font-size: 16px;
+								line-height: 21px;
+								margin-bottom: 10px;
+								color: $gray-color;
+								list-style: initial;
+							}
+						}
+
+						& .disclosure {
+							list-style: disclosure-closed;
+						}
+
+						& p {
+							font-size: 16px;
+							line-height: 21px;
+							margin-bottom: 10px;
+							color: $gray-color;
+						}
+
+						& .font12 {
+							padding-top: 5%;
+							font-size: 10px;
+							line-height: 14px;
+						}
+
+						& h3 {
+							font-size: 22px;
+							line-height: 24px;
+							font-weight: 600;
+							margin: 20px 0 10px 0;
+							color: $secondry-color;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+@media screen and (max-width: $breakpoint1280) {
+	.conversation {
+		& .conversation_row {
+			width: 90% !important;
+			margin: 0 auto;
+		}
+	}
+}
+
+@media screen and (max-width: $breakpoint992) {
+	.conversation {
+		& .conversation_row {
+			max-width: 80% !important;
+
+			& .flex-container {
+				& .item1 {
+					display: none !important;
+				}
+
+				& .item2 {
+					width: 100%;
+				}
+			}
+		}
+	}
+}
+
+@media screen and (max-width: $breakpoint599) {
+	.conversation {
+		& .conversation_row {
+			max-width: 100% !important;
+
+			& .flex-container {
+				& .item2 {
+					& .content {
+						& .section {
+							& h3 {
+								font-size: 16px;
+								line-height: 24px;
+								margin-top: 10px;
+							}
+
+							& p {
+								font-size: 14px;
+								line-height: 21px;
+								margin-bottom: 10px;
+								color: #515151;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

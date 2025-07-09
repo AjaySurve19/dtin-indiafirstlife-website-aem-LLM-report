@@ -1,0 +1,72 @@
+<section class="Empower">
+    <sly data-sly-list.compMain="${resource.children}">
+        <sly data-sly-test="${compMain.name == 'compMulti'}">
+            <div class="Empower-row" data-sly-list.comp="${compMain.children}">
+                <div class="Empower-content">
+                    <div class="flex-container">
+                        <div class="item1">
+                            <div class="main">
+                                <img src="/content/dam/ifliwebsite/nominee-page/top_border.png">
+                                <h2>${comp.titleText}</h2>
+                                ${comp.mainDesc @ context='html'}
+                            </div>
+                        </div>
+                        <div class="item2">
+                            <div data-sly-test="${comp.slickBtnColor}" class="arrow-container">
+                                <button class="prev2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="14" width="8.75" viewBox="0 0 320 512"><path fill="#00afef" d="M34.5 239L228.9 44.7c9.4-9.4 24.6-9.4 33.9 0l22.7 22.7c9.4 9.4 9.4 24.5 0 33.9L131.5 256l154 154.8c9.3 9.4 9.3 24.5 0 33.9l-22.7 22.7c-9.4 9.4-24.6 9.4-33.9 0L34.5 273c-9.4-9.4-9.4-24.6 0-33.9z"/></svg>
+                                </button>
+                                <button class="next2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="14" width="8.75" viewBox="0 0 320 512"><path fill="#00afef" d="M285.5 273L91.1 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.7-22.7c-9.4-9.4-9.4-24.5 0-33.9L188.5 256 34.5 101.3c-9.3-9.4-9.3-24.5 0-33.9l22.7-22.7c9.4-9.4 24.6-9.4 33.9 0L285.5 239c9.4 9.4 9.4 24.6 0 33.9z"/></svg>
+                                </button>
+                            </div>
+                            <div data-sly-test="${!comp.slickBtnColor}" class="arrow-container">
+                                <button class="prev3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="14" width="8.75" viewBox="0 0 320 512"><path fill="#ed6625" d="M34.5 239L228.9 44.7c9.4-9.4 24.6-9.4 33.9 0l22.7 22.7c9.4 9.4 9.4 24.5 0 33.9L131.5 256l154 154.8c9.3 9.4 9.3 24.5 0 33.9l-22.7 22.7c-9.4 9.4-24.6 9.4-33.9 0L34.5 273c-9.4-9.4-9.4-24.6 0-33.9z"/></svg>
+                                </button>
+                                <button class="next3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="14" width="8.75" viewBox="0 0 320 512"><path fill="#ed6625" d="M285.5 273L91.1 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.7-22.7c-9.4-9.4-9.4-24.5 0-33.9L188.5 256 34.5 101.3c-9.3-9.4-9.3-24.5 0-33.9l22.7-22.7c9.4-9.4 24.6-9.4 33.9 0L285.5 239c9.4 9.4 9.4 24.6 0 33.9z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <sly data-sly-list.videoSlider="${comp.children}">
+                    <sly data-sly-test="${videoSlider.name == 'videoCards'}">
+                        <div data-sly-list.videoCard="${videoSlider.children}" class="${comp.slickBtnColor ? 'slide1' : 'slide2'}">
+                            <div class="content1">
+                                <button class="myBtn_multi">
+                                    <img src="${videoCard.cardImg}" alt="${videoCard.cardImgAlt}">
+                                </button>
+                                <div class="box-content">
+                                    <h4>${videoCard.cardTitle}</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </sly>
+                </sly>
+            </div>
+        </sly>
+    </sly>
+    <sly data-sly-list.compMainVid="${resource.children}">
+        <sly data-sly-test="${compMainVid.name == 'compMulti'}">
+            <sly data-sly-list.compVid="${compMainVid.children}">
+                <sly data-sly-list.videoPopup="${compVid.children}">
+                    <sly data-sly-test="${videoPopup.name == 'videoCards'}">
+                        <div data-sly-repeat.popup="${videoPopup.children}" class="modal modal_multi">
+                            <div class="modal-content">
+                                <span class="close close_multi">×</span>
+                                <iframe data-sly-test="${!popup.videoTag}" src="${popup.videoLink}" title="Iframe Example"></iframe>
+                                <video class="video-tag" data-sly-test="${popup.videoTag}" controls>
+                                    <source src="${properties.videoLink}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                        </div>
+                    </sly>
+                </sly>
+            </sly>
+        </sly>
+    </sly>
+</section>

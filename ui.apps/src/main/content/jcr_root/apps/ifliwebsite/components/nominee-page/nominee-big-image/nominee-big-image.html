@@ -1,0 +1,37 @@
+<section class="main_info">
+    <div class="main_info_row">
+        <div data-sly-test="${properties.desc}" class="info_text">
+            ${properties.desc @ context='html'}
+        </div>
+        <div class="info_img">
+            <img src="${properties.imageLink}" alt="${properties.imageAlt}">
+        </div>
+    </div>
+</section>
+<script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
+                "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id":"${currentPage.path @context='scriptComment'}" },
+                "headline":"${details['blogtitle'] @context='scriptComment'}",
+                "description":"${details['blog_desc'] @context='scriptComment'}",
+                "image":"${details['featuredImage'] @context='scriptComment'}",
+                "author": {
+                "@type": "Person",
+                "name": "${details['authorName'] @context='scriptComment'}",
+                "url": "/content/ifliwebsite/in/en/about-us/board-of-directors"
+                },
+                "publisher": {
+                "@type": "Organization",
+                "name": "IndiaFirst LIfe",
+                "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.indiafirstlife.com/"
+                }
+                },
+                "datePublished":"${details['blog_date'] @context='scriptComment'}",
+                "dateModified":"${details['blog_date'] @context='scriptComment'}"
+                }  
+        </script>
