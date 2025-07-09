@@ -1,4 +1,5 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
+import { callTokenization, sendFeedbackFormApi } from "./api";
 
 // containers stored
 const quizStartPopupContainer = document.querySelector(
@@ -77,10 +78,16 @@ const closeBtnFormFilling = fillingFormContainer.querySelector(
   ".close-icon__wrapper"
 );
 
+const thankYouCloseIcon = thankYouContainer.querySelector('.close-icon__wrapper');
+
 const goBackToTheForm = formFillExitContainer.querySelector(
   ".go-back-to-the-form"
 );
 const yesImSureExitForm = formFillExitContainer.querySelector(".exit__btn");
+
+const submitFeedBackFormBtn = fillingFormContainer.querySelector(
+  '.form-user-input-container[data-stepperShow="3"] .form-main__wrapper .navigation-btn__wrapper .submit'
+);
 
 //timer sesssions variables
 let countdownInterval = null; // to store the interval ID
@@ -115,10 +122,20 @@ let quizJsonData = null;
 ██      ██      ██ ██      ██  ██      ██      ██      ██    ██    ██      ██  ██ ██ ██      ██   ██      ██ 
  ██████ ███████ ██  ██████ ██   ██     ███████ ██ ███████    ██    ███████ ██   ████ ███████ ██   ██ ███████ 
 */
-
+if (submitFeedBackFormBtn) {
+  submitFeedBackFormBtn.addEventListener("click", (e) => {
+    validateRadioQuestions("3");
+  });
+}
 if (quizMainPopupCloseIcon) {
   quizMainPopupCloseIcon.addEventListener("click", (e) => {
     removeMainQuizPromptPopup();
+  });
+}
+
+if (thankYouCloseIcon) {
+  thankYouCloseIcon.addEventListener("click", (e) => {
+    containerManagement(resultContainer)
   });
 }
 
@@ -298,11 +315,6 @@ function letsGoRenderer(event) {
 function quizTimingFinished() {
   //we will hide the quiz page so that the user can no longer play
   containerManagement(resultContainer);
-}
-
-//this function will show the thank you popup when the user succesfully send the user details
-function thankYouPopup() {
-  containerManagement(thankYouContainer);
 }
 
 //this function will show the container which the user will pass on param
@@ -760,7 +772,13 @@ function masterValidater(clickedIndex) {
   }
 }
 
-function validateRadioQuestions(activePageStepIndex, clickedIndex) {
+function validateRadioQuestions(activePageStepIndex, clickedIndex = null) {
+  console.log(
+    "validate radio question function is running ",
+    activePageStepIndex,
+    " clickindex is ",
+    clickedIndex
+  );
   let container = document.querySelector(
     `.form-user-input-container[data-stepperShow="${activePageStepIndex}"]`
   );
@@ -793,8 +811,33 @@ function validateRadioQuestions(activePageStepIndex, clickedIndex) {
 
   if (allAnswered) {
     console.log("All questions are answered.");
-    //then only we should proceed further.
-    updateStep(clickedIndex);
+    if (clickedIndex == null && activePageStepIndex == "3") {
+      //this block means that the user has clicked the submit button
+      console.log(
+        "we are on 3rd page and we will call the sumbit api buddy chirag"
+      );
+
+      //before calling the api we will make the data object to sent in api
+      //call api here itself
+      callTokenization()
+        .then(function (access_token) {
+          sendFeedbackFormApi(access_token)
+            .then(function (res) {
+              console.log(res);
+              var res = JSON.parse(aes.decrypt(secretKey, res.response)); // will write after api success
+              containerManagement(thankYouContainer)
+            })
+            .catch(function (error) {
+              console.log(error);
+            });
+        })
+        .catch(function (error) {
+          console.error(error);
+        });
+    } else {
+      //then only we should proceed further.
+      updateStep(clickedIndex);
+    }
   }
 }
 
@@ -838,4 +881,94 @@ function dropdownValidation() {
       }
     }
   );
+}
+
+//this function will gather all the data from the feedback form and put it inside the object
+export function gatherFeedbackDataInObject() {
+  let basicDetails = getFormData();
+  let answersOfTwo = getAnswersOfRadioButtons("2");
+  let answersOfThree = getAnswersOfRadioButtons("3");
+  //if you want to seprate these radio answers then you can easily seprate in future , but as of now the requirement is not there so I'm just Mixing both of them
+  let bothAnswersTwoAndThreeCombined = [...answersOfTwo, ...answersOfThree];
+  let formWholeData = {
+    ...basicDetails,
+    quiz: bothAnswersTwoAndThreeCombined,
+  };
+  console.log("the below data is the formcomplete data");
+  console.log(formWholeData);
+
+  //call the api here and then send the formCompleteData there
+
+  return formWholeData;
+}
+
+//the below function will get the question and answer of all the radio buttons present in every section just pass the index number
+function getAnswersOfRadioButtons(index) {
+  const radioButtonAnswerMainWrapper = document.querySelector(
+    `.form-user-input-container[data-stepperShow="${index}"]`
+  );
+  const wrapper = radioButtonAnswerMainWrapper.querySelector(
+    ".radio-btn-questions__wrapper"
+  );
+  const questions = wrapper.querySelectorAll(".mcq-main__wrapper");
+
+  const results = [];
+  let questionIndex = 1;
+
+  questions.forEach((questionBlock) => {
+    const questionTextElement = questionBlock.querySelector(".question__txt");
+    const questionText = questionTextElement
+      ? questionTextElement.innerText.trim()
+      : `Question ${questionIndex}`;
+
+    const selectedOption = questionBlock.querySelector(
+      'input[type="radio"]:checked'
+    );
+    if (selectedOption) {
+      const label = questionBlock.querySelector(
+        `label[for="${selectedOption.id}"] .radio-text`
+      );
+      const answerText = label ? label.innerText.trim() : "Unknown Answer";
+
+      const questionKey = `question${questionIndex}`;
+      const answerKey = `answer${questionIndex}`;
+
+      results.push({
+        [questionKey]: questionText,
+        [answerKey]: answerText,
+      });
+    }
+
+    questionIndex++;
+  });
+
+  return results;
+}
+
+//the below function will get the user details from basic details section
+function getFormData() {
+  const wrapper = document.querySelector(
+    ".basic-details-form-fill-up__wrapper"
+  );
+  if (!wrapper) return null;
+
+  const name = wrapper.querySelector("#fullname")?.value || "";
+  const age = wrapper.querySelector("#age")?.value || "";
+
+  // Gender
+  const genderTab = wrapper.querySelector(".gender-tab.selected");
+  const gender = genderTab ? genderTab.textContent.trim() : "";
+
+  // State
+  const stateText =
+    wrapper
+      .querySelector(".dropdown_container .selectedText")
+      ?.textContent.trim() || "";
+
+  return {
+    name: name,
+    gender: gender,
+    age: age,
+    state: stateText,
+  };
 }

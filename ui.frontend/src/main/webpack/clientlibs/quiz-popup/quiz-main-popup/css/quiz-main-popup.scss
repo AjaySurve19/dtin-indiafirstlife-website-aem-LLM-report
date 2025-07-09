@@ -1495,7 +1495,7 @@
                                         // }
                                         ul {
                                             max-height: 130px;
-                                            overflow: scroll;
+                                            overflow-y: scroll;
                                             @include mobile{
                                                 max-height: 180px;
                                             }
