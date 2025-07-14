@@ -445,7 +445,7 @@ chidPlanSections.forEach((section) => {
                             } else {
                                 elememt = e.target;
                             }
-                            closeallpopup();
+                            // closeallpopup();
                             if (elememt.hasAttribute("data-sucess-redirect") && elememt.getAttribute("data-sucess-redirect") != "null" && elememt.getAttribute("data-sucess-redirect") != "") {
                                 let redirectionLink = elememt.getAttribute("data-sucess-redirect");
                                 planCreatedAnalytics(e, res.leadCreation.Message.split(" ").pop(), redirectionLink);
