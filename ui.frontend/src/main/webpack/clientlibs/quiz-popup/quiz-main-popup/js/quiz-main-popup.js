@@ -17,6 +17,10 @@ const backdropContainer = document.querySelector(".quiz-backdrop");
 const thankYouContainer = document.querySelector(
   ".quiz-start .thank-you-container"
 );
+const failureFeedbackContainer = document.querySelector(
+  ".quiz-start .failure-feedback-container"
+);
+
 const confirmExitContainer = document.querySelector(
   ".quiz-start .confirm-exit-container"
 );
@@ -40,10 +44,17 @@ const quizCloseIcon = quizContainer.querySelector(
 const resultCloseIcon = resultContainer.querySelector(
   ".close-icon__wrapper .quiz-main__close"
 );
+const failureFeedbackCloseIcon = failureFeedbackContainer.querySelector(
+  ".close-icon__wrapper .quiz-main__close"
+);
 
 // cta actions buttons
 const quizMainPopupCloseIcon = document.querySelector(
   ".quiz-main .quiz-main-close__wrapper .quiz-main__close"
+);
+
+const tryAgainFeedbackFormSending = failureFeedbackContainer.querySelector(
+  ".cta-buttons__wrapper .try-again__btn"
 );
 
 const letsGo = document.querySelector(
@@ -78,7 +89,9 @@ const closeBtnFormFilling = fillingFormContainer.querySelector(
   ".close-icon__wrapper"
 );
 
-const thankYouCloseIcon = thankYouContainer.querySelector('.close-icon__wrapper');
+const thankYouCloseIcon = thankYouContainer.querySelector(
+  ".close-icon__wrapper"
+);
 
 const goBackToTheForm = formFillExitContainer.querySelector(
   ".go-back-to-the-form"
@@ -97,7 +110,7 @@ const countdownTime = document.querySelector(
 );
 
 let quizCountDownInterval = null;
-let quizCountDownValue = 7; //5 minutes = 300;
+let quizCountDownValue = 60; //5 minutes = 300;
 let quizIsPaused = false;
 let quizSessionActive = false; // Flag to track if the quiz session is active
 const quizCountDownTime = quizContainer.querySelector(
@@ -127,6 +140,13 @@ if (submitFeedBackFormBtn) {
     validateRadioQuestions("3");
   });
 }
+
+if (failureFeedbackCloseIcon) {
+  failureFeedbackCloseIcon.addEventListener("click", (e) => {
+    containerManagement("closeAllPopups");
+  });
+}
+
 if (quizMainPopupCloseIcon) {
   quizMainPopupCloseIcon.addEventListener("click", (e) => {
     removeMainQuizPromptPopup();
@@ -135,7 +155,7 @@ if (quizMainPopupCloseIcon) {
 
 if (thankYouCloseIcon) {
   thankYouCloseIcon.addEventListener("click", (e) => {
-    containerManagement(resultContainer)
+    containerManagement(resultContainer);
   });
 }
 
@@ -272,7 +292,7 @@ function playNowButtonRenderer() {
         countdownTime.textContent = "3";
 
         //the main logic is here
-        console.log("The below is the JSON data we are looking for");
+        // console.log("The below is the JSON data we are looking for");
         console.log(quizJsonData);
         //the below will get the data according to the preferences given to some category
         const preferenceQuizData =
@@ -328,6 +348,7 @@ function containerManagement(containerToShow = "closeAllPopups") {
     resultContainer,
     backdropContainer,
     thankYouContainer,
+    failureFeedbackContainer,
     confirmExitContainer,
     formFillExitContainer,
     fillingFormContainer,
@@ -483,31 +504,41 @@ function callQuizJsonDataApi() {
   });
 }
 
+let questionsToThrow = null;
 //this function will get the data and insert those questions and options into the dom 90 questions are meant to be appended
 function insertAllQuestionsAndOptionsIntoDOM(quizSelectedData) {
-  const questionsToThrow = sequenceOrderToInsert(quizSelectedData);
+  questionsToThrow = sequenceOrderToInsert(quizSelectedData);
 
   const optionsButton = quizContainer.querySelectorAll(
     ".buttons__wrapper .answer_btn"
   );
 
   optionsButton.forEach((button) => {
-    button.addEventListener("click", (event) => {
-      const selectedBtn = event.target;
-
-      // Check if the button has data-answer="correct"
-      if (selectedBtn.getAttribute("data-answer") === "correct") {
-        scoreCount++;
-        scoreUpdater();
-      }
-
-      renderQuestionsIntoQuestionsWrapper(questionsToThrow);
-    });
+    button.removeEventListener("click", handleAnswerClick); // Clean up old
+    button.addEventListener("click", handleAnswerClick); // Add new
   });
 
   quizSessionStart();
   renderQuestionsIntoQuestionsWrapper(questionsToThrow);
   console.log(questionsToThrow);
+}
+
+//option click functionality
+function handleAnswerClick(event) {
+  const selectedBtn = event.target;
+
+  // Check if the button has data-answer="correct"
+  if (selectedBtn.getAttribute("data-answer") === "correct") {
+    console.log(
+      "right answer and the answer you selected was ",
+      selectedBtn.text
+    );
+    scoreCount++;
+    scoreUpdater();
+  }
+  console.log("this is the scoreCount ", scoreCount);
+
+  renderQuestionsIntoQuestionsWrapper(questionsToThrow);
 }
 
 //this function will have the logic to throw in particular order as of now we will randomly throw any question so we will destructure the whole object and make it under one array
@@ -601,16 +632,13 @@ function takeRandomQuestionsBasedOnPreferences(quizJsonData) {
     quizJsonData[categoryKeys.gftt],
     pickCounts.General_facts_and_trending_topics
   );
-
-  console.log("the below is the SELECTED DATA ACCORDING TO THE PERCENTAGE ");
-  console.log(result);
   return result;
 }
 
 function quizSessionStart() {
-  console.log("the quiz session is started");
+  // console.log("the quiz session is started");
   clearInterval(quizCountDownInterval);
-  quizCountDownValue = 7;
+  quizCountDownValue = 60;
   quizIsPaused = false;
   quizSessionActive = true; // Quiz session started
 
@@ -619,11 +647,11 @@ function quizSessionStart() {
 }
 
 function startCountdown() {
-  console.log("the quiz countdown thing is started");
+  // console.log("the quiz countdown thing is started");
 
   quizCountDownInterval = setInterval(() => {
     quizCountDownValue--;
-    console.log("TICK TOK, timer is still running");
+    // console.log("TICK TOK, timer is still running");
     if (quizCountDownValue <= 0) {
       //quiz timer is finished here so we will reset the timer and take the user to the RESULT container
       clearInterval(quizCountDownInterval);
@@ -663,7 +691,7 @@ function resetCountdown() {
   clearInterval(quizCountDownInterval);
   quizSessionActive = false;
   quizCountDownInterval = null;
-  quizCountDownValue = 7;
+  quizCountDownValue = 60;
   quizIsPaused = false;
   scoreReseter();
   // Don't touch quizSessionActive here
@@ -675,7 +703,7 @@ function updateQuizCountdownUI(secondsLeft) {
 }
 
 function renderQuestionsIntoQuestionsWrapper(questionsToThrow) {
-  // Safety check: if there are no more questions, exit early
+  // Safety check
   if (questionsToThrow.length === 0) {
     console.log(
       "no more questions to show buddy, You are Genius. give your number we will HIRE YOU."
@@ -683,30 +711,23 @@ function renderQuestionsIntoQuestionsWrapper(questionsToThrow) {
     return;
   }
 
-  // Get container elements
   const mcQuizContainer = document.querySelector(".mcqQuiz__Container");
   const questionWrapper = mcQuizContainer.querySelector(".question-title");
   const answerButtons = mcQuizContainer.querySelectorAll(".answer_btn");
 
-  // Randomly pick a question
   const randomIndex = Math.floor(Math.random() * questionsToThrow.length);
   const selectedQuestion = questionsToThrow[randomIndex];
-
-  // Remove the selected question from the array
   questionsToThrow.splice(randomIndex, 1);
 
-  // Update the question text
+  // Clear previous question content for typewriter effect
   questionWrapper.textContent = selectedQuestion.question;
 
-  // Update options and set the correct one
+  // Update options immediately
   selectedQuestion.options.forEach((optionText, index) => {
     const btn = answerButtons[index];
     btn.textContent = optionText;
-
-    // Remove previous data-answer attributes
     btn.removeAttribute("data-answer");
 
-    // Set new correct answer
     if (optionText === selectedQuestion.answer) {
       btn.setAttribute("data-answer", "correct");
     }
@@ -716,7 +737,6 @@ function renderQuestionsIntoQuestionsWrapper(questionsToThrow) {
 function scoreUpdater() {
   // Convert scoreCount to string and pad it with 0 if it's a single digit
   const scoreStr = scoreCount.toString().padStart(2, "0");
-
   // Update the span elements with the appropriate digits
   leftScoreCount.textContent = scoreStr[0];
   rightScoreCount.textContent = scoreStr[1];
@@ -729,14 +749,6 @@ function scoreReseter() {
   leftScoreCount.textContent = "0";
   rightScoreCount.textContent = "0";
 }
-
-// letsGoRenderer();
-// playNowButtonRenderer();
-// quizTimingFinished();
-// thankYouPopup();
-// areYouSureExitPopup();
-
-// containerManagement(fillingFormContainer);
 
 /*
 ██    ██  █████  ██      ██ ██████   █████  ████████ ██  ██████  ███    ██ 
@@ -816,29 +828,40 @@ function validateRadioQuestions(activePageStepIndex, clickedIndex = null) {
       console.log(
         "we are on 3rd page and we will call the sumbit api buddy chirag"
       );
-
       //before calling the api we will make the data object to sent in api
       //call api here itself
-      callTokenization()
-        .then(function (access_token) {
-          sendFeedbackFormApi(access_token)
-            .then(function (res) {
-              console.log(res);
-              var res = JSON.parse(aes.decrypt(secretKey, res.response)); // will write after api success
-              containerManagement(thankYouContainer)
-            })
-            .catch(function (error) {
-              console.log(error);
-            });
-        })
-        .catch(function (error) {
-          console.error(error);
-        });
+      feedbackFormApiSubmission();
     } else {
       //then only we should proceed further.
       updateStep(clickedIndex);
     }
   }
+}
+
+//this is a pure api function to send the feedback data call it dont change it.
+function feedbackFormApiSubmission() {
+  callTokenization()
+    .then(function (access_token) {
+      sendFeedbackFormApi(access_token)
+        .then(function (res) {
+          //if it reaches this block that means the api send us a success response
+          console.log(res);
+          var res = JSON.parse(aes.decrypt(secretKey, res.response)); // will write after api success
+          containerManagement(thankYouContainer);
+        })
+        .catch(function (error) {
+          tryAgainFeedbackFormSending.addEventListener(
+            "click",
+            feedbackFormApiSubmission,
+            { once: true }
+          );
+          containerManagement(failureFeedbackContainer);
+          console.log(error);
+        });
+    })
+    .catch(function (error) {
+      console.error(error);
+    });
 }
 
 function firstPageFormValidator(clickedIndex) {
@@ -972,3 +995,8 @@ function getFormData() {
     state: stateText,
   };
 }
+
+// document.addEventListener("DOMContentLoaded", function () {
+//   // Your code here
+//   containerManagement(failureFeedbackContainer);
+// });

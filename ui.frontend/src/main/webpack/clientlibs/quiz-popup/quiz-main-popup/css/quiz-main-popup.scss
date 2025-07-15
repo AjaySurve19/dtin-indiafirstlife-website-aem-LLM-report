@@ -175,6 +175,7 @@
     .result-container,
     .user-details-container,
     .thank-you-container,
+    .failure-feedback-container,
     .confirm-exit-container,
     .form-fill-exit-container,
     .filling-form-container {
@@ -309,9 +310,11 @@
 
             .start-desc {
                 width: 75%;
-                @include tab{
+
+                @include tab {
                     width: initial;
                 }
+
                 p,
                 h1,
                 h2,
@@ -511,6 +514,7 @@
                         width: 73px;
                         height: 49px;
                         position: relative;
+
                         @include tab {
                             width: 54px;
                             height: 40px;
@@ -531,21 +535,24 @@
                         .right-score {
                             position: absolute;
                             top: 16px;
-                            @include tab{
-                                top:15px;
+
+                            @include tab {
+                                top: 15px;
                             }
                         }
 
                         .left-score {
-                            left:12px;
-                            @include tab{
+                            left: 12px;
+
+                            @include tab {
                                 left: 9px;
                             }
                         }
 
                         .right-score {
-                            right:12px;
-                            @include tab{
+                            right: 12px;
+
+                            @include tab {
                                 right: 9px;
                             }
                         }
@@ -592,17 +599,18 @@
                 gap: 32px;
                 display: flex;
                 flex-direction: column;
+                overflow-y: auto;
+                max-height: 277px;
+                // padding-bottom: 30px;
 
                 @include tab {
+                    overflow-y: auto;
                     gap: 28px;
+                    padding-bottom: initial;
 
                 }
 
                 .question__wrapper {
-                    min-height: 68px;
-                    @include mobile{
-                        min-height: 48px;
-                    }
                     .question-title {
                         color: #1A437A;
                         font-family: $gotham-pro;
@@ -611,10 +619,15 @@
                         font-weight: 600;
                         line-height: 34px;
                         text-align: center;
+                        white-space: normal; // allow wrapping of words
+                        overflow-wrap: break-word;
+                        min-height: 68px;
 
                         @include tab {
                             font-size: 18px;
                             line-height: 24px;
+                            min-height: 48px;
+
                         }
                     }
                 }
@@ -644,6 +657,8 @@
                             text-align: center;
                             cursor: pointer;
 
+                            // opacity: 0;
+                            // pointer-events: none; // prevent clicks while hidden
                             @include tab {
                                 font-size: 16px;
                                 line-height: 18px;
@@ -658,7 +673,7 @@
                             }
 
                             &[data-answer="correct"] {
-                                background-color: #ccffcc;
+                                color: #b0fbb0;
                             }
 
                         }
@@ -995,7 +1010,8 @@
         }
     }
 
-    .thank-you-container {
+    .thank-you-container,
+    .failure-feedback-container {
         max-width: 708px;
         height: 295px;
         padding: 76px 16px;
@@ -1007,7 +1023,8 @@
             padding: 72px 16px 13px;
         }
 
-        .thank-you-main__wrapper {
+        .thank-you-main__wrapper,
+        .failure-feedback-main__wrapper {
             display: flex;
             flex-direction: column;
             gap: 24px;
@@ -1016,11 +1033,13 @@
                 align-items: center;
             }
 
-            .right-tick__wrapper {
+            .right-tick__wrapper,
+            .wrong-tick__wrapper {
                 display: flex;
                 justify-content: center;
 
-                .right-tick__img {
+                .right-tick__img,
+                .wrong-tick__img {
                     width: 65px;
                     height: auto;
 
@@ -1031,12 +1050,14 @@
                 }
             }
 
-            .thank-you__wrapper {
+            .thank-you__wrapper,
+            .failure-feedback__wrapper {
                 @include mobile {
                     width: 90%;
                 }
 
-                .thank-you-desc__txt {
+                .thank-you-desc__txt,
+                .failure-feedback-desc__txt {
                     font-size: 28px;
                     font-style: normal;
                     font-weight: 600;
@@ -1052,7 +1073,61 @@
                     }
 
                 }
+
+                .failure-feedback-desc__txt {
+                    font-size: 20px;
+                    line-height: 22px;
+                }
             }
+
+            .cta-buttons__wrapper {
+                display: flex;
+                justify-content: center;
+
+                .try-again__btn {
+                    display: flex;
+                    width: 320px;
+                    height: 48px;
+                    padding: 0px 24px;
+                    justify-content: center;
+                    align-items: center;
+                    flex-shrink: 0;
+                    border-radius: 100px;
+                    background: #19417A;
+                    color: $white-1;
+                    font-family: $gotham-pro;
+                    font-size: 16px;
+                    font-style: normal;
+                    font-weight: 400;
+                    cursor: pointer;
+
+                    @include tab {
+                        width: 100%;
+                        line-height: 18.56px;
+                        font-weight: 400;
+                        max-width: 344px;
+                        height: 48px;
+                    }
+
+                    @include mobile {
+                        font-size: 16px;
+                    }
+
+                }
+            }
+        }
+    }
+
+    .failure-feedback-container {
+        max-width: 708px;
+        height: initial;
+        padding: 26px 16px;
+
+        @include mobile {
+            width: 91%;
+            max-width: 450px;
+            border-radius: 20px;
+            padding: 72px 16px 13px;
         }
     }
 
@@ -1496,9 +1571,11 @@
                                         ul {
                                             max-height: 130px;
                                             overflow-y: scroll;
-                                            @include mobile{
+
+                                            @include mobile {
                                                 max-height: 180px;
                                             }
+
                                             li {
                                                 padding: 12px 20px;
 
@@ -1746,10 +1823,11 @@
 
                             }
 
-                            .error-txt{
+                            .error-txt {
                                 margin-top: 18px;
                                 display: none;
-                                &.dsp-block{
+
+                                &.dsp-block {
                                     display: block;
                                 }
                             }
