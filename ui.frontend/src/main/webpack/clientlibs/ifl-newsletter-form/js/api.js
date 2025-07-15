@@ -27,10 +27,10 @@ function newsletterApiCall(access_token,useremail) {
         const requestData = {
     "data": [
         [
-            "test_bulk",
+            "newsletter_prod_data",
             `${useremail}`,
             {
-                "EventName": "test_bulk",
+                "EventName": "newsletter_prod_data",
                 "uniqId": `${useremail}`,
                 "customer_id": `${useremail}`,
                 "mobile": "",
