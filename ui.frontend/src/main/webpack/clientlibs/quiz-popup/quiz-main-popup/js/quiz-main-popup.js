@@ -20,6 +20,9 @@ const thankYouContainer = document.querySelector(
 const failureFeedbackContainer = document.querySelector(
   ".quiz-start .failure-feedback-container"
 );
+const quizCountDownUpdaterWrapper = quizContainer.querySelector(
+  ".timerCountDownUpdater__wrapper"
+);
 
 const confirmExitContainer = document.querySelector(
   ".quiz-start .confirm-exit-container"
@@ -102,6 +105,10 @@ const submitFeedBackFormBtn = fillingFormContainer.querySelector(
   '.form-user-input-container[data-stepperShow="3"] .form-main__wrapper .navigation-btn__wrapper .submit'
 );
 
+const feedbackradioButtons = document.querySelectorAll(
+  '.radio-buttons__wrapper input[type="radio"]'
+);
+
 //timer sesssions variables
 let countdownInterval = null; // to store the interval ID
 let countdownValue = 4; // starting countdown number (4 seconds)
@@ -111,6 +118,7 @@ const countdownTime = document.querySelector(
 
 let quizCountDownInterval = null;
 let quizCountDownValue = 60; //5 minutes = 300;
+let totalTime = quizCountDownValue;
 let quizIsPaused = false;
 let quizSessionActive = false; // Flag to track if the quiz session is active
 const quizCountDownTime = quizContainer.querySelector(
@@ -639,6 +647,7 @@ function quizSessionStart() {
   // console.log("the quiz session is started");
   clearInterval(quizCountDownInterval);
   quizCountDownValue = 60;
+  totalTime = quizCountDownValue;
   quizIsPaused = false;
   quizSessionActive = true; // Quiz session started
 
@@ -648,9 +657,12 @@ function quizSessionStart() {
 
 function startCountdown() {
   // console.log("the quiz countdown thing is started");
-
   quizCountDownInterval = setInterval(() => {
     quizCountDownValue--;
+
+    const rotateBy = ((totalTime - quizCountDownValue) / totalTime) * 360;
+    quizCountDownUpdaterWrapper.style.background = `conic-gradient(red ${rotateBy}deg, transparent 0deg)`;
+
     // console.log("TICK TOK, timer is still running");
     if (quizCountDownValue <= 0) {
       //quiz timer is finished here so we will reset the timer and take the user to the RESULT container
@@ -692,6 +704,7 @@ function resetCountdown() {
   quizSessionActive = false;
   quizCountDownInterval = null;
   quizCountDownValue = 60;
+  totalTime = quizCountDownValue;
   quizIsPaused = false;
   scoreReseter();
   // Don't touch quizSessionActive here
@@ -757,6 +770,13 @@ function scoreReseter() {
  ██  ██  ██   ██ ██      ██ ██   ██ ██   ██    ██    ██ ██    ██ ██  ██ ██ 
   ████   ██   ██ ███████ ██ ██████  ██   ██    ██    ██  ██████  ██   ████ 
 */
+
+// this function is the click event listener of the radio buttons
+feedbackradioButtons.forEach((radio) => {
+  radio.addEventListener("click", () => {
+    console.log(`Clicked a radio button baby: ${radio.value}`);
+  });
+});
 
 /*this function is the master validator of every stepper pages call this and this function will automatically 
 detect which page is that and automatically validate what it needs to */
@@ -998,5 +1018,6 @@ function getFormData() {
 
 // document.addEventListener("DOMContentLoaded", function () {
 //   // Your code here
-//   containerManagement(failureFeedbackContainer);
+//   containerManagement(fillingFormContainer);
+//   console.log(feedbackradioButtons, " this is the feedback radio buttons");
 // });
