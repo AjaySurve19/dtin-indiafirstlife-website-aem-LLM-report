@@ -176,13 +176,13 @@
     </div>     
 </div>
 
-<div class="staffpopup-container dsp-none">
-    <div class="staffpopup-container_contain dsp-none">
+<div class="staffpopup-container">
+    <div class="staffpopup-container_contain">
         <div class="title-box">
             <h1 class="title">Are you an employee of IndiaFirst Life?</h1>
             <img class="cross_Img pointer" src="/content/dam/ifliwebsite/icons/discard-black.svg" alt="cross">
         </div>
-        <div class="form-container">
+        <form class="form-container">
             <div class="input-div">
                 <label for="">Select Employer</label>
                 <div class="dropdown_container term-campaign-dropdown ${selectItem.selectIDTwo}">
@@ -201,16 +201,16 @@
             <div class="input-div">
                 <label for="employeeCodeId">Enter Employee Code</label>
                 <input type="text" class="employee-popup-input"
-                    data-validation="onlynumeric"
+                    data-validation="notEmpty"
                     id=""
                     name=""
-                    placeholder=""
+                    placeholder="Enter Employee Code"
                     maxlength="">
                 <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
                     alt="right-icon-placeholder" class="right-icon-place">
                 <span class="error-txt"></span>
             </div>
-        </div>
+        </form>
         <div class="eterm-ad-confetti-disclaimer">
             <img src="/content/dam/ifliwebsite/icons/confetti.svg" alt="confetti">
             <p>Congratulations! You will get 

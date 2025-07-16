@@ -256,6 +256,10 @@ document.addEventListener('DOMContentLoaded', function () {
         })
     })
 
+    const popupContainer = document.querySelector('.staffpopup-container');
+    const crossIcon = document.querySelector('.cross_Img');
+    const submitBtn = document.querySelector('.primary-btn');
+
     document.querySelectorAll('.radio-input').forEach(radio => {
         radio.addEventListener('click', function () {
             // Remove 'active' from all radio buttons
@@ -266,18 +270,45 @@ document.addEventListener('DOMContentLoaded', function () {
 
             // Check selected value
             const isYesSelected = this.value === 'Y';
-            const popup = document.querySelector('.staffpopup-container');
 
-            if (popup) {
+            if (popupContainer) {
                 if (isYesSelected) {
-                    popup.classList.remove('dsp-none');
+                    popupContainer.style.display = 'flex';
                 } else {
-                    popup.classList.add('dsp-none');
+                    popupContainer.style.display = 'none';
                 }
             }
         });
     });
 
+    crossIcon.addEventListener('click', function () {
+        popupContainer.style.display = 'none';
+    });
+
+    submitBtn.addEventListener('click', function (e) {
+        e.preventDefault(); // prevent form submission
+
+        var form = $('.form-container:visible');
+        var formvalidation = isFormValid(form);
+
+        if (form.find('input').hasClass('error-active')) {
+            formvalidation = false
+        }
+
+        dropdownValidation();
+
+        if (formvalidation) {
+            const form = document.querySelector('.form-container');
+            const employer = form.querySelector('.selectedText')?.textContent.trim();
+            const employeeCode = form.querySelector('.employee-popup-input')?.value.trim();
+
+            localStorage.setItem('staffPopupDetails', JSON.stringify({
+                employer: employer,
+                employeeCode: employeeCode
+            }));
+            popupContainer.style.display = 'none'; 
+        }
+    });
 
 
 });
