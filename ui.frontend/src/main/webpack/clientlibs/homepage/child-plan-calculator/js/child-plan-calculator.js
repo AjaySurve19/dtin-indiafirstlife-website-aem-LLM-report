@@ -1297,6 +1297,9 @@ function resetclose() {
                 if (localStorage.hasOwnProperty('cookieObj')) {
                     localStorage.removeItem('cookieObj')
                 }
+                if (document.querySelector(".iflloader-section") != "" && document.querySelector(".iflloader-section") != null) {
+                    document.querySelector(".iflloader-section").style.display ="none";
+                }
                 // Hide the corresponding popup when close button is clicked
                 const popup = button.closest(".child-plan-calculator");
                 currentPopupIndex = 0;
