@@ -256,6 +256,29 @@ document.addEventListener('DOMContentLoaded', function () {
         })
     })
 
+    document.querySelectorAll('.radio-input').forEach(radio => {
+        radio.addEventListener('click', function () {
+            // Remove 'active' from all radio buttons
+            document.querySelectorAll('.radio').forEach(r => r.classList.remove('active'));
+
+            // Add 'active' class to parent radio div
+            this.closest('.radio').classList.add('active');
+
+            // Check selected value
+            const isYesSelected = this.value === 'Y';
+            const popup = document.querySelector('.staffpopup-container');
+
+            if (popup) {
+                if (isYesSelected) {
+                    popup.classList.remove('dsp-none');
+                } else {
+                    popup.classList.add('dsp-none');
+                }
+            }
+        });
+    });
+
+
 
 });
 

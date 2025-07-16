@@ -119,6 +119,37 @@
                         </sly>
                     </sly>
                 </sly>
+                <sly>
+                    <div class="question-box">
+                        <div class="border-bottom">
+                            <div class="question-main-container">
+                                <div class="question-main-container_left">
+                                    <p class="question-main-container_ques-two"> Are you an employee of IndiaFirst Life?</p>
+                                </div>
+                                <div class="question-main-container_right pointer">
+                                    <div class="radio-container">
+                                        <label class="radio-label"></label>
+                                        <div class="radio-options ">
+                                            <div class="radio-box">
+                                                <div class="radio  ">
+                                                    <input class="radio-input" type="radio" name="indiaFirstStaff.status" value="Y" checked="">
+                                                    <span class="r-value">Yes </span>
+                                                </div>
+                                            </div>
+                                            <div class="radio-box">
+                                                <div class="radio active ">
+                                                    <input class="radio-input" type="radio" name="indiaFirstStaff.status" value="N">
+                                                    <span class="r-value">No </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sub-question-content"></div>
+                        </div>
+                    </div>
+                </sly>
             </div>
             <button class="proceed-btn" id="proceed-btn"
             data-sly-test="${properties.proceedButtonName}">${properties.proceedButtonName}</button>
@@ -142,6 +173,52 @@
             <button class="personalized-quote" id="personalized-quote" data-sucess-redirect="${properties.buttonRedirect}"
                 data-sly-test="${properties.buttonName}">${properties.buttonName}</button>
         </form>
+    </div>     
+</div>
+
+<div class="staffpopup-container dsp-none">
+    <div class="staffpopup-container_contain dsp-none">
+        <div class="title-box">
+            <h1 class="title">Are you an employee of IndiaFirst Life?</h1>
+            <img class="cross_Img pointer" src="/content/dam/ifliwebsite/icons/discard-black.svg" alt="cross">
+        </div>
+        <div class="form-container">
+            <div class="input-div">
+                <label for="">Select Employer</label>
+                <div class="dropdown_container term-campaign-dropdown ${selectItem.selectIDTwo}">
+                    <div class="dropdown_wrap">
+                        <p class="selectedText">Select</p>
+                        <ul class="dropdown-content life-assured-dropdown dsp-none"
+                            id="">
+                            <li data-value="IndiaFirst Life"><a
+                                    data-value="">IndiaFirst Life</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <span class="error-txt"></span>
+            </div>
+            <div class="input-div">
+                <label for="employeeCodeId">Enter Employee Code</label>
+                <input type="text" class="employee-popup-input"
+                    data-validation="onlynumeric"
+                    id=""
+                    name=""
+                    placeholder=""
+                    maxlength="">
+                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                    alt="right-icon-placeholder" class="right-icon-place">
+                <span class="error-txt"></span>
+            </div>
+        </div>
+        <div class="eterm-ad-confetti-disclaimer">
+            <img src="/content/dam/ifliwebsite/icons/confetti.svg" alt="confetti">
+            <p>Congratulations! You will get 
+                <span class="gotham-pro-med ">10%</span> additional discount on first year premium for being a staff.
+            </p>
+        </div>
+        <div class="btn-box">
+            <button class="primary-btn">Submit</button>
+        </div>
     </div>
-       
 </div>
