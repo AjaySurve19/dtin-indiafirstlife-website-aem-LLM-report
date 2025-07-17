@@ -294,10 +294,16 @@
                             max-width: 628px;
                             width: 100%;
                             .question-main-container_ques-two{
-                                color: #221f20;
-                                font-size: 12px;
-                                font-style: normal;
-                                line-height: 14px;
+                                color: $Aubergine;
+                                font-family: $gotham-pro;
+                                font-size: rem(12px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 16px;
+                                letter-spacing: -0.1px;
+                    
+                                @include mobile {
+                                    line-height: 13.92px;
+                                }
                             }
                         }
                         .question-main-container_right{
@@ -311,11 +317,13 @@
                                 flex-direction: column;
                                 gap: 4px;
                                 .radio-label{
-                                    color: #221f20;
+                                    font-family: $gotham-pro;
+                                    color: #221F20;
                                     font-size: 12px;
                                     line-height: 18px;
                                 }
                                 .radio-options {
+                                    font-family: $gotham-pro;
                                     align-items: center;
                                     background: #fff;
                                     border: 1px solid #dedcdd;
@@ -349,11 +357,13 @@
                                                 z-index: 1;
                                             }
                                             .r-value{
+                                                font-family: $gotham-pro;
                                                 color: #221f20;
                                                 font-size: 10px;
                                                 text-align: center;
                                             }
                                             &.active {
+                                                font-family: $gotham-pro;
                                                 background: #00427e;
                                                 border-radius: 5px;
                                                 .r-value{
@@ -409,6 +419,7 @@ select:-webkit-autofill:focus {
     justify-content: center;
     display: none;
     &_contain{
+        font-family: $gotham-pro;
         border-radius: 8px;
         background: #fff;
         max-width: 600px;

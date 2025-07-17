@@ -119,12 +119,12 @@
                         </sly>
                     </sly>
                 </sly>
-                <sly>
+                <sly data-sly-test="${properties.iflEmployeeTitle}">
                     <div class="question-box">
                         <div class="border-bottom">
                             <div class="question-main-container">
                                 <div class="question-main-container_left">
-                                    <p class="question-main-container_ques-two"> Are you an employee of IndiaFirst Life?</p>
+                                    <p class="question-main-container_ques-two">${properties.iflEmployeeTitle}</p>
                                 </div>
                                 <div class="question-main-container_right pointer">
                                     <div class="radio-container">
@@ -133,13 +133,13 @@
                                             <div class="radio-box">
                                                 <div class="radio  ">
                                                     <input class="radio-input" type="radio" name="indiaFirstStaff.status" value="Y" checked="">
-                                                    <span class="r-value">Yes </span>
+                                                    <span class="r-value">${properties.iflEmployeeYes}</span>
                                                 </div>
                                             </div>
                                             <div class="radio-box">
                                                 <div class="radio active ">
                                                     <input class="radio-input" type="radio" name="indiaFirstStaff.status" value="N">
-                                                    <span class="r-value">No </span>
+                                                    <span class="r-value">${properties.iflEmployeeNo}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -179,19 +179,18 @@
 <div class="staffpopup-container">
     <div class="staffpopup-container_contain">
         <div class="title-box">
-            <h1 class="title">Are you an employee of IndiaFirst Life?</h1>
+            <h1 class="title">${properties.popupTitle}</h1>
             <img class="cross_Img pointer" src="/content/dam/ifliwebsite/icons/discard-black.svg" alt="cross">
         </div>
         <form class="form-container">
             <div class="input-div">
-                <label for="">Select Employer</label>
-                <div class="dropdown_container term-campaign-dropdown ${selectItem.selectIDTwo}">
+                <label for="">${properties.selectLabel}</label>
+                <div class="dropdown_container term-campaign-dropdown">
                     <div class="dropdown_wrap">
                         <p class="selectedText">Select</p>
-                        <ul class="dropdown-content life-assured-dropdown dsp-none"
-                            id="">
-                            <li data-value="IndiaFirst Life"><a
-                                    data-value="">IndiaFirst Life</a>
+                        <ul class="dropdown-content life-assured-dropdown dsp-none">
+                            <li data-value="${properties.selectValue}"><a
+                                    data-value="">${properties.selectValue}</a>
                             </li>
                         </ul>
                     </div>
@@ -199,13 +198,13 @@
                 <span class="error-txt"></span>
             </div>
             <div class="input-div">
-                <label for="employeeCodeId">Enter Employee Code</label>
+                <label for="employeeCodeId">${properties.inputLabel}</label>
                 <input type="text" class="employee-popup-input"
-                    data-validation="notEmpty"
+                    data-validation="${properties.inputValidation}"
                     id=""
                     name=""
-                    placeholder="Enter Employee Code"
-                    maxlength="">
+                    placeholder="${properties.inputPlaceholder}"
+                    maxlength="${properties.inputMaxLength}">
                 <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
                     alt="right-icon-placeholder" class="right-icon-place">
                 <span class="error-txt"></span>
@@ -213,12 +212,12 @@
         </form>
         <div class="eterm-ad-confetti-disclaimer">
             <img src="/content/dam/ifliwebsite/icons/confetti.svg" alt="confetti">
-            <p>Congratulations! You will get 
-                <span class="gotham-pro-med ">10%</span> additional discount on first year premium for being a staff.
-            </p>
+            <div>
+                ${properties.discountMsg  @ context='html'}
+            </div>
         </div>
         <div class="btn-box">
-            <button class="primary-btn">Submit</button>
+            <button class="primary-btn">${properties.submitBtnText}</button>
         </div>
     </div>
 </div>

@@ -7,6 +7,9 @@ document.addEventListener('DOMContentLoaded', function () {
     dobCalenderInitialization();
     crossIconFunctionalityEvents();
     let cookieObj = {};
+    if (localStorage.hasOwnProperty('staffPopupDetails')) {
+        localStorage.removeItem('staffPopupDetails');
+    }
 
     const allWrappers = document.querySelectorAll(".term-insurance-form .input-wrapper");
 
@@ -276,12 +279,18 @@ document.addEventListener('DOMContentLoaded', function () {
                     popupContainer.style.display = 'flex';
                 } else {
                     popupContainer.style.display = 'none';
+                    if (localStorage.hasOwnProperty('staffPopupDetails')) {
+                        localStorage.removeItem('staffPopupDetails');
+                    }
+
                 }
             }
         });
     });
 
     crossIcon.addEventListener('click', function () {
+        const form = document.querySelector('.form-container');
+        form.reset();
         popupContainer.style.display = 'none';
     });
 
@@ -306,6 +315,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 employer: employer,
                 employeeCode: employeeCode
             }));
+            form.reset();
             popupContainer.style.display = 'none'; 
         }
     });
@@ -630,7 +640,8 @@ function generateBasicPayload(detailsObj, productKey, productId, productName, pl
                 "educationType": detailsObj?.basicDetails?.policyHolder?.educationType,
                 "annualIncome": detailsObj?.basicDetails?.policyHolder?.annualIncome,
                 "smoking": detailsObj?.basicDetails?.policyHolder?.smoking ? detailsObj?.basicDetails?.policyHolder?.smoking.includes('yes') ? "Y" : "N" : "",
-                "residentialstatus": detailsObj?.basicDetails?.policyHolder?.residentialstatus
+                "residentialstatus": detailsObj?.basicDetails?.policyHolder?.residentialstatus,
+                "indiaFirstStaff": detailsObj.basicDetails.policyHolder.indiaFirstStaff,
             },
             "insuredPerson": {}
         }
