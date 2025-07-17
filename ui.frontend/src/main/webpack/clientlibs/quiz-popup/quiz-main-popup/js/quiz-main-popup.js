@@ -1,5 +1,5 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
-import { callTokenization, sendFeedbackFormApi } from "./api";
+import { callTokenization, sendFeedbackFormApi, sendQuizResult } from "./api";
 
 // containers stored
 const quizStartPopupContainer = document.querySelector(
@@ -121,6 +121,8 @@ let quizCountDownValue = 60; //5 minutes = 300;
 let totalTime = quizCountDownValue;
 let quizIsPaused = false;
 let quizSessionActive = false; // Flag to track if the quiz session is active
+let quizAttemptedQuestions = [];
+let questionsAttemptedCount = 1;
 const quizCountDownTime = quizContainer.querySelector(
   ".timerCountDown__wrapper .timer-tick-tock"
 );
@@ -339,12 +341,6 @@ function letsGoRenderer(event) {
     });
 }
 
-//this function executes when the quiz 1 minute timing is finished
-function quizTimingFinished() {
-  //we will hide the quiz page so that the user can no longer play
-  containerManagement(resultContainer);
-}
-
 //this function will show the container which the user will pass on param
 function containerManagement(containerToShow = "closeAllPopups") {
   // List all containers
@@ -531,11 +527,12 @@ function insertAllQuestionsAndOptionsIntoDOM(quizSelectedData) {
   console.log(questionsToThrow);
 }
 
-//option click functionality
+//option click functionality click answer functionality
 function handleAnswerClick(event) {
   const selectedBtn = event.target;
+  const optionClicked = selectedBtn.text;
 
-  // Check if the button has data-answer="correct"
+  // Check if the button has data-answer="correct" and store that in correctAnswer as well
   if (selectedBtn.getAttribute("data-answer") === "correct") {
     console.log(
       "right answer and the answer you selected was ",
@@ -546,6 +543,15 @@ function handleAnswerClick(event) {
   }
   console.log("this is the scoreCount ", scoreCount);
 
+  const { question, correctAnswer } = quizQuestionCollection(selectedBtn);
+  const attemptedQuestion = {
+    [`question${questionsAttemptedCount}`]: question,
+    [`answer${questionsAttemptedCount}`]: optionClicked,
+    correctAnswer: correctAnswer,
+  };
+  quizAttemptedQuestions.push(attemptedQuestion);
+  questionsAttemptedCount++;
+  //store the quiz question and selected option and answer in an array of object
   renderQuestionsIntoQuestionsWrapper(questionsToThrow);
 }
 
@@ -650,6 +656,8 @@ function quizSessionStart() {
   totalTime = quizCountDownValue;
   quizIsPaused = false;
   quizSessionActive = true; // Quiz session started
+  quizAttemptedQuestions = [];
+  questionsAttemptedCount = 1;
 
   updateQuizCountdownUI(quizCountDownValue);
   startCountdown();
@@ -667,11 +675,16 @@ function startCountdown() {
     if (quizCountDownValue <= 0) {
       //quiz timer is finished here so we will reset the timer and take the user to the RESULT container
       clearInterval(quizCountDownInterval);
+      //create the quiz object which will be contain all the question that the user has attempted and also send the same data as well
       quizCountDownInterval = null;
       quizSessionActive = false; // Quiz session ended
+      console.log(
+        "the quiz is finished and the quiz question is this ",
+        quizAttemptedQuestions
+      );
+      quizQuestionDataApiSubmission();
       updateQuizCountdownUI(0);
       scoreReseter();
-      containerManagement(resultContainer);
     } else {
       updateQuizCountdownUI(quizCountDownValue);
     }
@@ -698,6 +711,7 @@ function resumeQuizCountdown() {
   }
 }
 
+//this function will not only reset the countdown but also reset all the values of quiz which is required in order to run this program
 function resetCountdown() {
   console.log("the quiz IS BEING KILLED HERE");
   clearInterval(quizCountDownInterval);
@@ -706,6 +720,9 @@ function resetCountdown() {
   quizCountDownValue = 60;
   totalTime = quizCountDownValue;
   quizIsPaused = false;
+  quizAttemptedQuestions = [];
+  questionsAttemptedCount = 1;
+
   scoreReseter();
   // Don't touch quizSessionActive here
   updateQuizCountdownUI(quizCountDownValue);
@@ -884,6 +901,40 @@ function feedbackFormApiSubmission() {
     });
 }
 
+//this is a pure api function to send the quiz question data to backend so just call this function dont change anything on it.
+function quizQuestionDataApiSubmission() {
+  callTokenization()
+    .then(function (access_token) {
+      sendQuizResult(access_token)
+        .then(function (res) {
+          //if it reaches this block that means the api send us a success response
+          console.log(res);
+          var res = JSON.parse(aes.decrypt(secretKey, res.response)); // will write after api success
+          console.log("the api has been send this the data of api ", res);
+          let resultHeader = resultContainer.querySelector(
+            ".top-10__wrapper .floating-top-10__text"
+          );
+          let resultOneWordDesc = resultContainer.querySelector(
+            ".score-proper-info__wrapper .score-proper-info-title"
+          );
+          let resultDesc = resultContainer.querySelector(
+            ".score-proper-info__wrapper .score-proper-info-desc"
+          );
+
+          resultHeader.innerText = res.scoreCategory;
+          resultOneWordDesc.innerText = res.header;
+          resultDesc.innerText = res.subHeader;
+          containerManagement(resultContainer);
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
+    })
+    .catch(function (error) {
+      console.error(error);
+    });
+}
+
 function firstPageFormValidator(clickedIndex) {
   //write the validation code here
 
@@ -943,6 +994,14 @@ export function gatherFeedbackDataInObject() {
   //call the api here and then send the formCompleteData there
 
   return formWholeData;
+}
+
+//this function will gather all the questions data in the object so that we can send it after the 1 minute gets finished and the user attempted questions will be sent.
+export function gatherQuizQuestionsDataInObject() {
+  let data = {
+    quiz: quizAttemptedQuestions,
+  };
+  return data;
 }
 
 //the below function will get the question and answer of all the radio buttons present in every section just pass the index number
@@ -1013,6 +1072,28 @@ function getFormData() {
     gender: gender,
     age: age,
     state: stateText,
+  };
+}
+
+//this function will keep adding all the question that the user has attempted
+function quizQuestionCollection(element) {
+  // Find the closest parent with class "questionAndAnswer__wrapper"
+  const wrapper = element.closest(".questionAndAnswer__wrapper");
+
+  if (!wrapper) return null;
+
+  // Get the question text exactly as it is
+  const questionText = wrapper.querySelector(".question-title")?.innerText;
+
+  // Get the correct answer text
+  const correctAnswerElement = wrapper.querySelector(
+    'a[data-answer="correct"]'
+  );
+  const correctAnswerText = correctAnswerElement?.innerText;
+
+  return {
+    question: questionText,
+    correctAnswer: correctAnswerText,
   };
 }
 
