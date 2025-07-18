@@ -473,6 +473,31 @@ function updateStep(targetIndex) {
   });
 }
 
+function hideExtraMcqWrappersAndNavigation() {
+  const wrappers = document.querySelectorAll(".radio-btn-questions__wrapper");
+
+  wrappers.forEach((wrapper) => {
+    const mcqWrappers = wrapper.querySelectorAll(".mcq-main__wrapper");
+
+    mcqWrappers.forEach((div, index) => {
+      if (index > 0) {
+        div.style.display = "none";
+      }
+    });
+
+    // Hide the next sibling navigation button wrapper
+    const nextSibling = wrapper.nextElementSibling;
+    if (
+      nextSibling &&
+      nextSibling.classList.contains("navigation-btn__wrapper")
+    ) {
+      nextSibling.style.display = "none";
+    }
+  });
+}
+
+hideExtraMcqWrappersAndNavigation();
+
 /*
  ██████  ██    ██ ██ ███████     ██       ██████   ██████  ██  ██████ 
 ██    ██ ██    ██ ██    ███      ██      ██    ██ ██       ██ ██      
@@ -792,6 +817,50 @@ function scoreReseter() {
 feedbackradioButtons.forEach((radio) => {
   radio.addEventListener("click", () => {
     console.log(`Clicked a radio button baby: ${radio.value}`);
+
+    // Step 1: Find the current .mcq-main__wrapper (the ancestor of this radio button)
+    const currentMcqWrapper = radio.closest(".mcq-main__wrapper");
+
+    if (!currentMcqWrapper) return;
+
+    // Step 2: Try to get the next .mcq-main__wrapper sibling
+    let nextMcqWrapper = currentMcqWrapper.nextElementSibling;
+
+    while (
+      nextMcqWrapper &&
+      !nextMcqWrapper.classList.contains("mcq-main__wrapper")
+    ) {
+      nextMcqWrapper = nextMcqWrapper.nextElementSibling;
+    }
+
+    if (nextMcqWrapper) {
+      // Step 3: If found, show it
+      nextMcqWrapper.style.display = "block";
+      // Scroll to it smoothly
+      nextMcqWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      // Step 4: If not found, show the .navigation-btn__wrapper after .radio-btn-questions__wrapper
+      const parentWrapper = currentMcqWrapper.closest(
+        ".radio-btn-questions__wrapper"
+      );
+
+      if (parentWrapper) {
+        let nextNavWrapper = parentWrapper.nextElementSibling;
+
+        // Look for the next .navigation-btn__wrapper
+        while (
+          nextNavWrapper &&
+          !nextNavWrapper.classList.contains("navigation-btn__wrapper")
+        ) {
+          nextNavWrapper = nextNavWrapper.nextElementSibling;
+        }
+
+        if (nextNavWrapper) {
+          nextNavWrapper.style.display = "flex";
+          nextNavWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
   });
 });
 
@@ -1099,6 +1168,7 @@ function quizQuestionCollection(element) {
 
 // document.addEventListener("DOMContentLoaded", function () {
 //   // Your code here
+//   hideExtraMcqWrappersAndNavigation();
 //   containerManagement(fillingFormContainer);
 //   console.log(feedbackradioButtons, " this is the feedback radio buttons");
 // });
