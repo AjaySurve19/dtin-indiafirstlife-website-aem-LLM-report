@@ -123,6 +123,13 @@
                             </cui>
                         </uiSettings>
                     </main-desc>
+                    <show-blog
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        name="./showBlogFromAuth"
+                        text="Check to show blogs from api"
+                        cq:description="Keep unchecked to show data from authoring"
+                        value="{Boolean}true"/>
                     <card-multifield
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Card Multifield"
