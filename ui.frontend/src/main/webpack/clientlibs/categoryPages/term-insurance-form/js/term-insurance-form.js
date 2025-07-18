@@ -7,6 +7,9 @@ document.addEventListener('DOMContentLoaded', function () {
     dobCalenderInitialization();
     crossIconFunctionalityEvents();
     let cookieObj = {};
+    if (localStorage.hasOwnProperty('staffPopupDetails')) {
+        localStorage.removeItem('staffPopupDetails');
+    }
 
     const allWrappers = document.querySelectorAll(".term-insurance-form .input-wrapper");
 
@@ -255,6 +258,67 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         })
     })
+
+    const popupContainer = document.querySelector('.staffpopup-container');
+    const crossIcon = document.querySelector('.cross_Img');
+    const submitBtn = document.querySelector('.primary-btn');
+
+    document.querySelectorAll('.radio-input').forEach(radio => {
+        radio.addEventListener('click', function () {
+            // Remove 'active' from all radio buttons
+            document.querySelectorAll('.radio').forEach(r => r.classList.remove('active'));
+
+            // Add 'active' class to parent radio div
+            this.closest('.radio').classList.add('active');
+
+            // Check selected value
+            const isYesSelected = this.value === 'Y';
+
+            if (popupContainer) {
+                if (isYesSelected) {
+                    popupContainer.style.display = 'flex';
+                } else {
+                    popupContainer.style.display = 'none';
+                    if (localStorage.hasOwnProperty('staffPopupDetails')) {
+                        localStorage.removeItem('staffPopupDetails');
+                    }
+
+                }
+            }
+        });
+    });
+
+    crossIcon.addEventListener('click', function () {
+        const form = document.querySelector('.form-container');
+        form.reset();
+        popupContainer.style.display = 'none';
+    });
+
+    submitBtn.addEventListener('click', function (e) {
+        e.preventDefault(); // prevent form submission
+
+        var form = $('.form-container:visible');
+        var formvalidation = isFormValid(form);
+
+        if (form.find('input').hasClass('error-active')) {
+            formvalidation = false
+        }
+
+        dropdownValidation();
+
+        if (formvalidation) {
+            const form = document.querySelector('.form-container');
+            const employer = form.querySelector('.selectedText')?.textContent.trim();
+            const employeeCode = form.querySelector('.employee-popup-input')?.value.trim();
+
+            localStorage.setItem('staffPopupDetails', JSON.stringify({
+                employer: employer,
+                employeeCode: employeeCode
+            }));
+            form.reset();
+            popupContainer.style.display = 'none'; 
+        }
+    });
 
 
 });
@@ -576,7 +640,8 @@ function generateBasicPayload(detailsObj, productKey, productId, productName, pl
                 "educationType": detailsObj?.basicDetails?.policyHolder?.educationType,
                 "annualIncome": detailsObj?.basicDetails?.policyHolder?.annualIncome,
                 "smoking": detailsObj?.basicDetails?.policyHolder?.smoking ? detailsObj?.basicDetails?.policyHolder?.smoking.includes('yes') ? "Y" : "N" : "",
-                "residentialstatus": detailsObj?.basicDetails?.policyHolder?.residentialstatus
+                "residentialstatus": detailsObj?.basicDetails?.policyHolder?.residentialstatus,
+                "indiaFirstStaff": detailsObj.basicDetails.policyHolder.indiaFirstStaff,
             },
             "insuredPerson": {}
         }

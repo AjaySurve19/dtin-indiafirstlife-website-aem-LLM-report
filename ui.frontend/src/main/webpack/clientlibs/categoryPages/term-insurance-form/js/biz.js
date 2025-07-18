@@ -25,6 +25,19 @@ export function generateLeadCreationRequest() {
        incomeFormatted = parseFloat(cleanIncome).toFixed(2);
     }
 
+    let staffPopupDetails = localStorage.getItem('staffPopupDetails');
+    let indiaFirstStaff = { status: "N" };
+
+    if(staffPopupDetails){
+        staffPopupDetails = JSON.parse(localStorage.getItem('staffPopupDetails'));
+        indiaFirstStaff = {
+            status: "Y",
+            employeeCode: staffPopupDetails.employeeCode,
+            employeer: staffPopupDetails.employer
+        };
+    }
+
+
     let leadCreationReqObj = {
         "source": "Homepage Goals",
         "DOB": cookieObj.dateinput ? cookieObj.dateinput : "",
@@ -64,7 +77,8 @@ export function generateLeadCreationRequest() {
         "utm_content": "",
         "utm_medium":cookieObj.utm_medium,
         "VisitorID": "",
-        "comment": commentVal
+        "comment": commentVal,
+        "indiaFirstStaff": indiaFirstStaff,
     }
 
 
@@ -150,6 +164,18 @@ export function generateGoalsLeadCreation(res) {
     ? (cookieObj.smoking.toLowerCase() === "yes" ? 'yes' : 'no') 
     : '';
 
+    let staffPopupDetails = localStorage.getItem('staffPopupDetails');
+    let indiaFirstStaff = { status: "N" };
+
+    if(staffPopupDetails){
+        staffPopupDetails = JSON.parse(localStorage.getItem('staffPopupDetails'));
+        indiaFirstStaff = {
+            status: "Y",
+            employeeCode: staffPopupDetails.employeeCode,
+            employeer: staffPopupDetails.employer
+        };
+    }
+
     let requestObj = {
         "analyticsId": "analyticsId",
         "channelName": "channelName",
@@ -197,6 +223,7 @@ export function generateGoalsLeadCreation(res) {
                 "annualIncome": cookieObj.incomeip ? cookieObj.incomeip : "",
                 "smoking": isSmoking,
                 "residentialstatus": cookieObj.resident || 0,
+                "indiaFirstStaff": indiaFirstStaff,
             },
             "insuredPerson": {}
         }
