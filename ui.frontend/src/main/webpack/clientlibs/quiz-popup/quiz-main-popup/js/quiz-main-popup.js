@@ -994,6 +994,7 @@ function quizQuestionDataApiSubmission() {
           });
           resultOneWordDesc.innerText = res.header;
           resultDesc.innerText = res.subHeader;
+          animateScore(score);
           containerManagement(resultContainer);
         })
         .catch(function (error) {
@@ -1167,9 +1168,9 @@ function quizQuestionCollection(element) {
   };
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-  containerManagement(resultContainer);
-});
+// document.addEventListener("DOMContentLoaded", function () {
+//   containerManagement(resultContainer);
+// });
 
 const score = 55; // Set your score here (0-100)
 
@@ -1193,5 +1194,3 @@ function animateScore(target) {
 
   step();
 }
-
-animateScore(score);
