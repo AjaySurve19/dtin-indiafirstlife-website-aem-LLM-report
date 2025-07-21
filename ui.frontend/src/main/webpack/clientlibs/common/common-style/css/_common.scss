@@ -284,6 +284,15 @@ b {
     }
 }
 
+.pdtb-80-mb{
+    padding-top: 80px;
+    padding-bottom: 80px;
+    @include mobile{
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+}
+
 
 .error-txt {
     display: block;
