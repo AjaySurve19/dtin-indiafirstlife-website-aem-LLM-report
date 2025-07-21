@@ -980,7 +980,7 @@ function quizQuestionDataApiSubmission() {
           console.log(res);
           var res = JSON.parse(aes.decrypt(secretKey, res.response)); // will write after api success
           console.log("the api has been send this the data of api ", res);
-          let resultHeader = resultContainer.querySelector(
+          let resultHeader = resultContainer.querySelectorAll(
             ".top-10__wrapper .floating-top-10__text"
           );
           let resultOneWordDesc = resultContainer.querySelector(
@@ -989,8 +989,9 @@ function quizQuestionDataApiSubmission() {
           let resultDesc = resultContainer.querySelector(
             ".score-proper-info__wrapper .score-proper-info-desc"
           );
-
-          resultHeader.innerText = res.scoreCategory;
+          resultHeader.forEach((el) => {
+            el.innerText = res.scoreCategory;
+          });
           resultOneWordDesc.innerText = res.header;
           resultDesc.innerText = res.subHeader;
           containerManagement(resultContainer);
@@ -1166,9 +1167,31 @@ function quizQuestionCollection(element) {
   };
 }
 
-// document.addEventListener("DOMContentLoaded", function () {
-//   // Your code here
-//   hideExtraMcqWrappersAndNavigation();
-//   containerManagement(fillingFormContainer);
-//   console.log(feedbackradioButtons, " this is the feedback radio buttons");
-// });
+document.addEventListener("DOMContentLoaded", function () {
+  containerManagement(resultContainer);
+});
+
+const score = 55; // Set your score here (0-100)
+
+const progressArc = document.getElementById("progress-arc");
+const scoreDisplay = document.getElementById("score-number");
+
+const fullLength = 282.6; // Stroke length of arc (precalculated)
+
+function animateScore(target) {
+  let current = 0;
+
+  function step() {
+    if (current <= target) {
+      const offset = fullLength * (1 - current / 100);
+      progressArc.style.strokeDashoffset = offset;
+      scoreDisplay.innerText = `${current}%`;
+      current++;
+      requestAnimationFrame(step);
+    }
+  }
+
+  step();
+}
+
+animateScore(score);

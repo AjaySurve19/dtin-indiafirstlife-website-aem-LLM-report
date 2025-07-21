@@ -126,7 +126,7 @@
                         height: 48px;
                         max-height: initial;
                         max-width: initial;
-                        font-size:18px;
+                        font-size: 18px;
                         line-height: 20px;
                     }
                 }
@@ -721,6 +721,8 @@
 
             @include tab {
                 justify-content: center;
+                flex-direction: column;
+                gap:15px;
             }
 
             .left__wrapper {
@@ -731,12 +733,84 @@
                 padding-right: 45px;
 
                 @include tab {
-                    display: none;
+                    width: 100%;
+                    justify-content: center;
+                    padding-right: 0px;
+                    flex-direction: column;
+                    gap:15px;
                 }
 
                 .score-indicator {
                     width: 237px;
                     height: 122px;
+                }
+
+                .top-10__wrapper {
+                    position: relative;
+                    display: inline-block;
+                    width: fit-content;
+                    display: none;
+
+                    @include tab{
+                        display: inline-block;
+                    }
+
+                    .top-10-badge {
+                        width: 251px;
+                        height: 59px;
+                    }
+
+                    .floating-top-10__text {
+                        position: absolute;
+                        left: 0;
+                        position: absolute;
+                        top: 40%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        color: white;
+                        font-weight: bold;
+                        font-size: 18px;
+                        pointer-events: none;
+                    }
+                }
+
+                .score-wrap {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    width: 237px;
+                    height: 122px;
+
+                    .score {
+                        position: relative;
+                        width: 300px;
+                        height: 150px;
+
+                        .meter {
+                            width: 100%;
+                            height: auto;
+                        }
+
+                        .score-text {
+                            position: absolute;
+                            top: 50%;
+                            left: 50%;
+                            transform: translate(-50%, -30%);
+                            text-align: center;
+
+                            .score-number {
+                                font-size: 52px;
+                                font-weight: bold;
+                                color: #000;
+                            }
+
+                            .score-label {
+                                color: #777;
+                                font-size: 18px;
+                            }
+                        }
+
+                    }
                 }
             }
 
@@ -755,6 +829,9 @@
                     position: relative;
                     display: inline-block;
                     width: fit-content;
+                    @include tab{
+                        display: none;
+                    }
 
                     .top-10-badge {
                         width: 251px;
@@ -779,7 +856,7 @@
                     display: none;
 
                     @include tab {
-                        display: flex;
+                        display: none;
                         justify-content: center;
                     }
 
@@ -794,7 +871,7 @@
                         display: flex;
                         flex-direction: column;
                         gap: 16px;
-                        margin-top: 20px;
+                        // margin-top: 20px;
                     }
 
                     .score-proper-info-desc,

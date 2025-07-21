@@ -145,8 +145,39 @@
         </div>
         <div class="result-info-container">
             <div class="left__wrapper">
-                <img class="score-indicator" src="/content/dam/ifliwebsite/quiz-popup/score7.png"
-                    alt="score-indicator-info">
+                <!-- <img class="score-indicator" src="/content/dam/ifliwebsite/quiz-popup/score7.png"
+                    alt="score-indicator-info"> -->
+                <div class="top-10__wrapper">
+                    <img class="top-10-badge" src="/content/dam/ifliwebsite/quiz-popup/top-10.png" alt="top-10-badge">
+                    <span class="floating-top-10__text">Top Score 10</span>
+                </div>
+                <div class="score-wrap">
+                    <div class="score">
+                        <svg viewBox="0 0 200 100" class="meter">
+                            <defs>
+                                <linearGradient id="score-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="red" />
+                                    <stop offset="50%" stop-color="orange" />
+                                    <stop offset="100%" stop-color="green" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Background arc -->
+                            <path d="M10,100 A90,90 0 0,1 190,100" stroke="#e5e5e5" stroke-width="20" fill="none"
+                                stroke-linecap="round" />
+
+                            <!-- Foreground arc -->
+                            <path id="progress-arc" d="M10,100 A90,90 0 0,1 190,100" stroke="url(#score-gradient)"
+                                stroke-width="20" fill="none" stroke-linecap="round" stroke-dasharray="282.6"
+                                stroke-dashoffset="282.6" />
+                        </svg>
+
+                        <div class="score-text">
+                            <div class="score-number" id="score-number">0%</div>
+                            <div class="score-label">Score</div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="right__wrapper">
                 <div class="top-10__wrapper">
@@ -210,7 +241,8 @@
             </div>
             <div class="failure-feedback__wrapper">
                 <p class="failure-feedback-desc__txt">
-                    Sorry, we couldn’t send your feedback. Please click the 'Try Again' button to resend it. We apologize for the inconvenience.
+                    Sorry, we couldn’t send your feedback. Please click the 'Try Again' button to resend it. We
+                    apologize for the inconvenience.
                 </p>
             </div>
             <div class="cta-buttons__wrapper">
