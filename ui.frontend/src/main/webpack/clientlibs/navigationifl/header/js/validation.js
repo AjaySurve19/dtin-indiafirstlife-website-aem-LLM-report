@@ -1277,7 +1277,7 @@ function retirementdobValidationGoals(event) {
                 // Check if age is within the valid range (45 to 80)
                 if (age < 45 || age > 80) {
                     $(currentElement).find(".error-txt").addClass("d-block").css("display", "block").removeClass("d-none");
-                    $(currentElement).find(".error-txt").text("Planning for this goal is available to age group 45 – 80 years. Please re-enter your age or pick a different goal");
+                    $(currentElement).find(".error-txt").text("Eligible age group for this goal is between 45-80 years");
                     fvc.classList.remove("valid");
                     event.currentTarget.classList.add("error-active");
                 } else {
