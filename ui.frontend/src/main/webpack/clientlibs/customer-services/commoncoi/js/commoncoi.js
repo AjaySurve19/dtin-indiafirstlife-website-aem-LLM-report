@@ -369,7 +369,7 @@ function requestGenerate(data, identifer) {
     switch (identifer) {
         case "GCL":
             requestData = {
-                "triggerName": "IFL_OnDemand_GCL",
+                "triggerName": "IFL_OnDemand_GroupCreditLife",
                 "to": [],
                 "cc": [],
                 "bcc": [],
