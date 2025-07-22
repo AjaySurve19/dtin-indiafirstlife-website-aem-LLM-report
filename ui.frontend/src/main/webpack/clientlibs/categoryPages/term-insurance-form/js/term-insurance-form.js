@@ -292,6 +292,19 @@ document.addEventListener('DOMContentLoaded', function () {
         const form = document.querySelector('.form-container');
         form.reset();
         popupContainer.style.display = 'none';
+        const noRadio = document.querySelector('.radio-input[value="N"]');
+        if (noRadio) {
+            document.querySelectorAll('.radio-input').forEach(radio => {
+                radio.checked = false;
+            });
+
+            document.querySelectorAll('.radio').forEach(radioDiv => {
+                radioDiv.classList.remove('active');
+            });
+
+            noRadio.checked = true;
+            noRadio.closest('.radio').classList.add('active');
+        }
     });
 
     submitBtn.addEventListener('click', function (e) {

@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 {
                     breakpoint: 768,
                     settings: {
-                        slidesToShow: 1.8,
+                        slidesToShow: 1.5,
                         arrows: false,
                         dots: true,
                         slidesToScroll: 1
