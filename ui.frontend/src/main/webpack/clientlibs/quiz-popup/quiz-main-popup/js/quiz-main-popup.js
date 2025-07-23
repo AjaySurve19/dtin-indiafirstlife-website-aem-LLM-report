@@ -994,7 +994,8 @@ function quizQuestionDataApiSubmission() {
           });
           resultOneWordDesc.innerText = res.header;
           resultDesc.innerText = res.subHeader;
-          animateScore(score);
+          let highestScore = Number(res.highestScore);
+          animateCalculator(scoreCount, highestScore);
           containerManagement(resultContainer);
         })
         .catch(function (error) {
@@ -1168,25 +1169,21 @@ function quizQuestionCollection(element) {
   };
 }
 
-// document.addEventListener("DOMContentLoaded", function () {
-//   containerManagement(resultContainer);
-// });
-
-const score = 55; // Set your score here (0-100)
-
-const progressArc = document.getElementById("progress-arc");
-const scoreDisplay = document.getElementById("score-number");
-
-const fullLength = 282.6; // Stroke length of arc (precalculated)
-
-function animateScore(target) {
+function animateScore(percentageToIncreaseInGraph) {
+  const progressArc = document.getElementById("progress-arc");
+  const scoreDisplay = document.getElementById("score-number");
+  const fullLength = 282.6; // Stroke length of arc (precalculated)
+  console.log(
+    "the percentageToIncreaseInGraph in this function is ",
+    percentageToIncreaseInGraph
+  );
   let current = 0;
 
   function step() {
-    if (current <= target) {
+    if (current <= percentageToIncreaseInGraph) {
       const offset = fullLength * (1 - current / 100);
       progressArc.style.strokeDashoffset = offset;
-      scoreDisplay.innerText = `${current}%`;
+      // scoreDisplay.innerText = `${current}%`;
       current++;
       requestAnimationFrame(step);
     }
@@ -1194,3 +1191,16 @@ function animateScore(target) {
 
   step();
 }
+
+function animateCalculator(userScore, highestScore) {
+  var percentageToIncreaseInGraph = Math.round(
+    (userScore / highestScore) * 100
+  );
+  animateScore(percentageToIncreaseInGraph);
+  var scoreText = resultContainer.querySelector(".score-wrap #score-number");
+  scoreText.innerText = userScore;
+}
+
+// document.addEventListener("DOMContentLoaded", function () {
+//   containerManagement(resultContainer);
+// });
