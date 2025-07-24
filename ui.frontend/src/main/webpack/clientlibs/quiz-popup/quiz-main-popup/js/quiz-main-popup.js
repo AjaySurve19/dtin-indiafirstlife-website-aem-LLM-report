@@ -708,8 +708,6 @@ function startCountdown() {
         quizAttemptedQuestions
       );
       quizQuestionDataApiSubmission();
-      updateQuizCountdownUI(0);
-      scoreReseter();
     } else {
       updateQuizCountdownUI(quizCountDownValue);
     }
@@ -758,17 +756,21 @@ function updateQuizCountdownUI(secondsLeft) {
 }
 
 function renderQuestionsIntoQuestionsWrapper(questionsToThrow) {
+  const mcQuizContainer = document.querySelector(".mcqQuiz__Container");
+  const questionWrapper = mcQuizContainer.querySelector(".question-title");
+  const answerButtons = mcQuizContainer.querySelectorAll(".answer_btn");
   // Safety check
   if (questionsToThrow.length === 0) {
     console.log(
       "no more questions to show buddy, You are Genius. give your number we will HIRE YOU."
     );
+    questionWrapper.textContent = "";
+    answerButtons.forEach((button) => {
+      button.style.display = "none";
+    });
+    quizCountDownValue = 0;
     return;
   }
-
-  const mcQuizContainer = document.querySelector(".mcqQuiz__Container");
-  const questionWrapper = mcQuizContainer.querySelector(".question-title");
-  const answerButtons = mcQuizContainer.querySelectorAll(".answer_btn");
 
   const randomIndex = Math.floor(Math.random() * questionsToThrow.length);
   const selectedQuestion = questionsToThrow[randomIndex];
@@ -786,6 +788,15 @@ function renderQuestionsIntoQuestionsWrapper(questionsToThrow) {
     if (optionText === selectedQuestion.answer) {
       btn.setAttribute("data-answer", "correct");
     }
+  });
+}
+
+function quizReseter() {
+  const mcQuizContainer = document.querySelector(".mcqQuiz__Container");
+  const answerButtons = mcQuizContainer.querySelectorAll(".answer_btn");
+
+  answerButtons.forEach((button) => {
+    button.style.display = "block";
   });
 }
 
@@ -997,6 +1008,9 @@ function quizQuestionDataApiSubmission() {
           let highestScore = Number(res.highestScore);
           animateCalculator(scoreCount, highestScore);
           containerManagement(resultContainer);
+          updateQuizCountdownUI(0);
+          quizReseter();
+          scoreReseter();
         })
         .catch(function (error) {
           console.log(error);
@@ -1049,6 +1063,14 @@ function dropdownValidation() {
   );
 }
 
+//this function will gather all the questions data in the object so that we can send it after the 1 minute gets finished and the user attempted questions will be sent.
+export function gatherQuizQuestionsDataInObject() {
+  let data = {
+    quiz: quizAttemptedQuestions,
+  };
+  return data;
+}
+
 //this function will gather all the data from the feedback form and put it inside the object
 export function gatherFeedbackDataInObject() {
   let basicDetails = getFormData();
@@ -1066,14 +1088,6 @@ export function gatherFeedbackDataInObject() {
   //call the api here and then send the formCompleteData there
 
   return formWholeData;
-}
-
-//this function will gather all the questions data in the object so that we can send it after the 1 minute gets finished and the user attempted questions will be sent.
-export function gatherQuizQuestionsDataInObject() {
-  let data = {
-    quiz: quizAttemptedQuestions,
-  };
-  return data;
 }
 
 //the below function will get the question and answer of all the radio buttons present in every section just pass the index number
