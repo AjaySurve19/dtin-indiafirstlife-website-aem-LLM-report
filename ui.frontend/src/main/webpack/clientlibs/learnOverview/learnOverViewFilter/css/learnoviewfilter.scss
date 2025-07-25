@@ -211,6 +211,9 @@
   .nav-left-arrow, .nav-right-arrow{
     width: 24px;
     height: 24px;
+    @include mobile{
+      display: none;
+    }
   }
   .nav-left-arrow{
     padding-left: unset;
@@ -229,7 +232,6 @@
     margin-right: 20px;
     @include mobile{
       border-radius: 50px;
-      margin: 0 20px 0 20px;
     }
   }
 }
