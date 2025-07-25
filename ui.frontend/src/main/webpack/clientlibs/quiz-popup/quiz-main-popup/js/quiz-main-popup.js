@@ -699,19 +699,23 @@ function startCountdown() {
     // console.log("TICK TOK, timer is still running");
     if (quizCountDownValue <= 0) {
       //quiz timer is finished here so we will reset the timer and take the user to the RESULT container
-      clearInterval(quizCountDownInterval);
-      //create the quiz object which will be contain all the question that the user has attempted and also send the same data as well
-      quizCountDownInterval = null;
-      quizSessionActive = false; // Quiz session ended
-      console.log(
-        "the quiz is finished and the quiz question is this ",
-        quizAttemptedQuestions
-      );
-      quizQuestionDataApiSubmission();
+      finishedQuizCountdown();
     } else {
       updateQuizCountdownUI(quizCountDownValue);
     }
   }, 1000);
+}
+
+function finishedQuizCountdown() {
+  clearInterval(quizCountDownInterval);
+  //create the quiz object which will be contain all the question that the user has attempted and also send the same data as well
+  quizCountDownInterval = null;
+  quizSessionActive = false; // Quiz session ended
+  console.log(
+    "the quiz is finished and the quiz question is this ",
+    quizAttemptedQuestions
+  );
+  quizQuestionDataApiSubmission();
 }
 
 function pauseQuizCountdown() {
@@ -768,7 +772,7 @@ function renderQuestionsIntoQuestionsWrapper(questionsToThrow) {
     answerButtons.forEach((button) => {
       button.style.display = "none";
     });
-    quizCountDownValue = 0;
+    finishedQuizCountdown();
     return;
   }
 
