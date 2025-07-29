@@ -14,6 +14,9 @@ const countdownContainer = document.querySelector(
 const quizContainer = document.querySelector(".quiz-start .quiz-container");
 const resultContainer = document.querySelector(".quiz-start .result-container");
 const backdropContainer = document.querySelector(".quiz-backdrop");
+const internalBackdropContainer = document.querySelector(
+  ".quiz-internal-backdrop-for-confirmation"
+);
 const thankYouContainer = document.querySelector(
   ".quiz-start .thank-you-container"
 );
@@ -48,6 +51,13 @@ const resultCloseIcon = resultContainer.querySelector(
   ".close-icon__wrapper .quiz-main__close"
 );
 const failureFeedbackCloseIcon = failureFeedbackContainer.querySelector(
+  ".close-icon__wrapper .quiz-main__close"
+);
+const formFillExitContainerCloseIcon = formFillExitContainer.querySelector(
+  ".close-icon__wrapper .quiz-main__close"
+);
+
+const confirmExitContainerCloseIcon = confirmExitContainer.querySelector(
   ".close-icon__wrapper .quiz-main__close"
 );
 
@@ -151,6 +161,12 @@ if (submitFeedBackFormBtn) {
   });
 }
 
+if (formFillExitContainerCloseIcon) {
+  formFillExitContainerCloseIcon.addEventListener("click", (e) => {
+    containerManagement(fillingFormContainer);
+  });
+}
+
 if (failureFeedbackCloseIcon) {
   failureFeedbackCloseIcon.addEventListener("click", (e) => {
     containerManagement("closeAllPopups");
@@ -203,18 +219,28 @@ if (goBackToTheForm) {
   });
 }
 
+if (confirmExitContainerCloseIcon) {
+  confirmExitContainerCloseIcon.addEventListener("click", (e) => {
+    resumeTheQuizGame();
+  });
+}
+
 if (goBackToTheGame) {
   goBackToTheGame.addEventListener("click", (e) => {
-    //now resume the countdown container here
-    if (quizSessionActive == true) {
-      //this block means the QUIZ CONTAINER is active, so we will bring back the user to the quiz container
-      resumeQuizCountdown();
-      containerManagement(quizContainer);
-    } else {
-      containerManagement(countdownContainer);
-      playNowButtonRenderer();
-    }
+    resumeTheQuizGame();
   });
+}
+
+function resumeTheQuizGame() {
+  //now resume the countdown container here
+  if (quizSessionActive == true) {
+    //this block means the QUIZ CONTAINER is active, so we will bring back the user to the quiz container
+    resumeQuizCountdown();
+    containerManagement(quizContainer);
+  } else {
+    containerManagement(countdownContainer);
+    playNowButtonRenderer();
+  }
 }
 
 // Check if the button exists to prevent errors
@@ -351,6 +377,7 @@ function containerManagement(containerToShow = "closeAllPopups") {
     quizContainer,
     resultContainer,
     backdropContainer,
+    internalBackdropContainer,
     thankYouContainer,
     failureFeedbackContainer,
     confirmExitContainer,
@@ -373,6 +400,13 @@ function containerManagement(containerToShow = "closeAllPopups") {
     countdownTime.textContent = "3";
     //unlock the body
     document.body.style.overflow = "";
+  } else if (
+    containerToShow == thankYouContainer ||
+    containerToShow == confirmExitContainer ||
+    containerToShow == formFillExitContainer
+  ) {
+    internalBackdropContainer.style.display = "block";
+    containerToShow.style.display = "block";
   } else {
     // Loop through all containers
     quizStartPopupContainer.style.display = "block";
@@ -1004,12 +1038,12 @@ function quizQuestionDataApiSubmission() {
           let resultDesc = resultContainer.querySelector(
             ".score-proper-info__wrapper .score-proper-info-desc"
           );
+          let highestScore = Number(res.highestScore);
           resultHeader.forEach((el) => {
-            el.innerText = res.scoreCategory;
+            el.innerText = "High Score - " + highestScore;
           });
           resultOneWordDesc.innerText = res.header;
           resultDesc.innerText = res.subHeader;
-          let highestScore = Number(res.highestScore);
           animateCalculator(scoreCount, highestScore);
           containerManagement(resultContainer);
           updateQuizCountdownUI(0);
