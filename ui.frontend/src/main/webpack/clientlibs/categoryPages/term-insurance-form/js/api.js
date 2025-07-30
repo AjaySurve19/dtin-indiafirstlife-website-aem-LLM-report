@@ -5,8 +5,10 @@ import { generateGoalsLeadCreation } from "./biz";
 export function callTokenization() {
     return new Promise(function (resolve, reject) {
         let apiUrl = apiConfig.tokenbasedapi;
+        //var data = "grant_type=client_credentials";
         var data = new FormData();
-        data.append("siteidentifier", "leadCreateAuth");    
+        data.append("siteidentifier", "api_sf_tokenization");
+
         var xhr = new XMLHttpRequest();
 
         xhr.addEventListener("readystatechange", function () {
@@ -17,6 +19,8 @@ export function callTokenization() {
         });
 
         xhr.open("POST", apiUrl);
+       // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        //xhr.setRequestHeader("Authorization", "Basic NzQ3MDJkZDU0NzY5NDlkOWFjM2ExYjhmNGYzNWFhNGY6WWpFNU1HUTVNVFl0TlRSak9DMDBPV1V5TFdJeVlqSXRObVpoWXpJMllqUTNNVGhs");
 
         xhr.send(data);
     }).catch(function (error) {
@@ -28,22 +32,17 @@ export function callTokenization() {
 export function callGetLeadCreationApi(access_token) {
     return new Promise(function (resolve, reject) {
         var requestData = generateLeadCreationRequest();
-        
+
         var requestJson = {
-            "requestJson":  {"data": aes.encrypt(secretKey,JSON.stringify(requestData))},
+            "requestJson": requestData,
             "headerJson": {
                 "Authorization": "Bearer " + access_token,
-                "Content-Type": "application/json"
             }
-        };
-        let apiUrl = apiConfig.leadCreateApi;
-       
+        }
+
+        let apiUrl = apiConfig.leadCreation;
+
         callPostAPI(apiUrl, requestJson).then(function (resp) {
-
-            // if (document.querySelector('.iflloader-section') != "") {
-            // document.querySelector('.iflloader-section').style.display = "none";
-            // }
-
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
                 var response = resp.responseJson;
                 resolve(response);
@@ -52,9 +51,8 @@ export function callGetLeadCreationApi(access_token) {
             }
         }).catch(function (err) {
             console.error(err);
-            reject("API call failed.");
         });
-    });
+    })
 }
 
 export function callTokenLead() {
