@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded', function () {
             callTokenization().then(function (access_token) {
                 callGetLeadCreationApi(access_token).then(function (res) {
                     console.log(res);
-                    var res = JSON.parse(aes.decrypt(secretKey,res.response));  // will write after api success
+                    // var res = JSON.parse(aes.decrypt(secretKey,res.response));  // will write after api success
 
                     var elememt = "";
                     if (e.currentTarget != null) {
