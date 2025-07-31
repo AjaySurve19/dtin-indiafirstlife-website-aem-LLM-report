@@ -240,7 +240,7 @@ const templateEntries = {
   ...languages,
   ...esgPageComponents,
   ...giftcity,
-  ...nomineeComponents
+  ...nomineeComponents,
   ...quizpopup,
 }
 
