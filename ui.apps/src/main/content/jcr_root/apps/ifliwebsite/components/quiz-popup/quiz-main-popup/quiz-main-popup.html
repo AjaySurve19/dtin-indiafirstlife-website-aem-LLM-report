@@ -1,18 +1,18 @@
 <div class="quiz-main quiz-main-mob" style="display: block;">
     <div class="quiz-mob-wrapper">
         <div class="quiz-img__wrapper">
-            <img src="/content/dam/ifliwebsite/quiz-popup/main-quiz-logo.svg" alt="quiz-image" class="quiz-img">
+            <img src="${properties.logoImg ? properties.logoImg : '/content/dam/ifliwebsite/quiz-popup/main-quiz-logo.svg'}" alt="quiz-image" class="quiz-img">
         </div>
         <div class="quiz-content__wrapper">
-            <h3 class="quiz-content__title">Check out <span>India in a Minute</span></h3>
+            <h3 class="quiz-content__title">${properties.maintitle1 ? properties.maintitle1 : 'Check out'}<span>${properties.maintitle2 ? properties.maintitle2 : 'India in a Minute'}</span></h3>
             <div class="quiz-content__desc">
-                <p>Test your knowledge with a small quiz</p>
+                <p> ${properties.maindesc ? properties.maindesc : 'Test your knowledge with a small quiz'}</p>
             </div>
         </div>
     </div>
     <div class="quiz-start-button__wrapper">
         <div class="right-side_container">
-            <a class="quiz-content__button">Let’s Go</a>
+            <a class="quiz-content__button">${properties.mainbtnText ? properties.mainbtnText : 'Let’s Go'}</a>
         </div>
 
     </div>
@@ -203,12 +203,11 @@
             <div class="slider-container">
                 <div class="banner__wrapper">
                     <div class="text__wrapper">
-                        <h6 class="banner-title__txt">Voice out your Choices</h6>
-                        <p class="banner-desc__txt">Dive into the mesmerizing culture, innovation and history of India
-                            and find out India’s Firsts.</p>
+                        <h6 class="banner-title__txt">${properties.resulttitle ? properties.resulttitle : 'Voice out your Choices'}</h6>
+                        <p class="banner-desc__txt">${properties.resultDesc ? properties.resultDesc : 'Dive into the mesmerizing culture, innovation and history of India and find out India’s Firsts.'}</p>
                     </div>
                     <div class="btn__wrapper">
-                        <a class="know-more__btn">Know More</a>
+                        <a class="know-more__btn">${properties.resultbtnText? properties.resultbtnText :'Know More'}</a>
                     </div>
                 </div>
             </div>
@@ -290,12 +289,11 @@
         <div class="form-main__container">
             <div class="form-main-inside__wrapper">
                 <div class="form-headline-title-desc__wrapper">
-                    <h3 class="form-headline-title__txt">Voice out your Choices</h3>
-                    <p class="form-headline-desc__txt">The below survey will help us understand your needs better and
-                        enableto us provide enhanced services</p>
+                    <h3 class="form-headline-title__txt">${properties.feedbackMainTitle ? properties.feedbackMainTitle : 'Voice out your Choices'}</h3>
+                    <p class="form-headline-desc__txt">${properties.feedbackMainDesc ? properties.feedbackMainDesc : 'The below survey will help us understand your needs better and enableto us provide enhanced services'}</p>
                 </div>
                 <div class="form-progress-indicator__wrapper">
-                    <h5 class="form-progress-title__txt">Start by filling below details</h5>
+                    <h5 class="form-progress-title__txt">${properties.stepperTitle ? properties.stepperTitle : 'Start by filling below details'}</h5>
                     <div class="progress-indicator-main-container">
                         <div class="progress-indicator-bar__wrapper">
                             <div class="progress-step-circles active" data-step-index="1">
@@ -345,7 +343,7 @@
                         <form class="basic-details-form-fill-up__wrapper">
                             <div class="input__wrapper">
                                 <div class="input-div fullname">
-                                    <label for="fullname">Name</label>
+                                    <label for="fullname">Your Name</label>
                                     <input type="text" class="campaign-form-input fullname" data-validation="fullname"
                                         id="fullname" placeholder="Enter Here">
                                     <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
@@ -355,7 +353,7 @@
                             </div>
                             <div class="input__wrapper">
                                 <div class="tab-container step1-gender">
-                                    <p class="tab-tittle">What do you identify as?</p>
+                                    <p class="tab-tittle">Your Gender</p>
                                     <div class="tab-contents ">
                                         <div class="tab gender-tab active" id="maleCustomTab">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24"
@@ -417,7 +415,7 @@
                             </div>
                             <div class="input__wrapper">
                                 <div class="input-div">
-                                    <label for="">State</label>
+                                    <label for="">Which part of India are you from?</label>
                                     <div class="dropdown_container campaign-dropdown example-select-id">
                                         <div class="dropdown_wrap">
                                             <p class="selectedText">Select</p>
@@ -480,201 +478,30 @@
                     data-category-name="insurance-purchase-preferences">
                     <!-- <p>Insurance Purchase Preferences</p> -->
                     <div class="form-main__wrapper">
-                        <div class="radio-btn-questions__wrapper">
-                            <div class="mcq-main__wrapper">
-                                <div class="question__wrapper">
-                                    <p class="question__txt">1. Purpose of purchase for insurance?</p>
+                        <div class="radio-btn-questions__wrapper" data-sly-list.feedbackQuestions="${resource.children}">
+                            <sly data-sly-test="${feedbackQuestions.name == 'questionMulti'}">
+                                <div data-sly-repeat.feedbackQuestion="${feedbackQuestions.children}" class="mcq-main__wrapper">
+                                    <sly data-sly-test.questionId="${'ipp-{0}' @ format =[feedbackQuestionList.count]}">
+                                        <div class="question__wrapper">
+                                            <p class="question__txt">${feedbackQuestion.question}</p>
+                                        </div>
+                                        <div class="radio-buttons__wrapper" data-sly-list.options="${feedbackQuestion.children}">
+                                            <sly data-sly-test="${options.name == 'answerOptions'}">
+                                                <div data-sly-repeat.option="${options.children}" class="radio-option">
+                                                    <sly data-sly-test.OptionId="${'ipp-opt-{0}-{1}' @ format =[feedbackQuestionList.count,optionList.count]}">
+                                                        <input type="radio" id="${OptionId}" name="${questionId}" value="${option.OptText}">
+                                                        <label for="${OptionId}" class="radio-label">
+                                                            <span class="radio-custom"></span>
+                                                            <span class="radio-text">${option.OptText}</span>
+                                                        </label>
+                                                    </sly>
+                                                </div>
+                                            </sly>
+                                        </div>
+                                        <p class="error-txt">Please Select any one of the following options.</p>
+                                    </sly>
                                 </div>
-                                <div class="radio-buttons__wrapper">
-                                    <div class="radio-option">
-                                        <input type="radio" id="securing-family" name="purpose" value="securing-family">
-                                        <label for="securing-family" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Securing Family</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="long-term-investment" name="purpose"
-                                            value="long-term-investment">
-                                        <label for="long-term-investment" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Long Term Investment</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="building-retirement" name="purpose"
-                                            value="building-retirement">
-                                        <label for="building-retirement" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Building For Retirement</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="buying-home" name="purpose" value="buying-home">
-                                        <label for="buying-home" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">For Buying a New Home</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="short-term-goals" name="purpose"
-                                            value="short-term-goals">
-                                        <label for="short-term-goals" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">To fulfill short term goals such as a car or a
-                                                vacation</span>
-                                        </label>
-                                    </div>
-
-                                </div>
-                                <p class="error-txt">Please Select any one of the following options.</p>
-                            </div>
-                            <div class="mcq-main__wrapper">
-                                <div class="question__wrapper">
-                                    <p class="question__txt">2. How many years you would like to pay for an insurance
-                                        policy?</p>
-                                </div>
-                                <div class="radio-buttons__wrapper">
-                                    <div class="radio-option">
-                                        <input type="radio" id="3-5-years" name="payment-duration" value="3-5-years">
-                                        <label for="3-5-years" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">3-5 years</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="5-10-years" name="payment-duration" value="5-10-years">
-                                        <label for="5-10-years" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">5-10 years</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="10-20-years" name="payment-duration"
-                                            value="10-20-years">
-                                        <label for="10-20-years" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">10-20 years</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="20-plus-years" name="payment-duration"
-                                            value="20-plus-years">
-                                        <label for="20-plus-years" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">20+ years</span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <p class="error-txt">Please Select any one of the following options.</p>
-                            </div>
-                            <div class="mcq-main__wrapper">
-                                <div class="question__wrapper">
-                                    <p class="question__txt">3. How would you like to buy your life insurance policy?
-                                    </p>
-                                </div>
-                                <div class="radio-buttons__wrapper">
-                                    <div class="radio-option">
-                                        <input type="radio" id="agent" name="buy-method" value="agent">
-                                        <label for="agent" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Life Insurance Agent</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="aggregator" name="buy-method" value="aggregator">
-                                        <label for="aggregator" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Online Aggregators (E.g. PolicyBazaar)</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="company-website" name="buy-method"
-                                            value="company-website">
-                                        <label for="company-website" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Through Company website directly</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="bank" name="buy-method" value="bank">
-                                        <label for="bank" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Through Bank</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="others" name="buy-method" value="others">
-                                        <label for="others" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Others (Open Field)</span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <p class="error-txt">Please Select any one of the following options.</p>
-                            </div>
-                            <div class="mcq-main__wrapper">
-                                <div class="question__wrapper">
-                                    <p class="question__txt">4. What is the minimum amount which you would like to pay
-                                        for a life insurance on a yearly basis</p>
-                                </div>
-                                <div class="radio-buttons__wrapper">
-                                    <div class="radio-option">
-                                        <input type="radio" id="less-than-10000" name="yearly-premium"
-                                            value="less-than-10000">
-                                        <label for="less-than-10000" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Less than 10,000</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="10000-20000" name="yearly-premium" value="10000-20000">
-                                        <label for="10000-20000" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">10,000 - 20,000</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="20000-50000" name="yearly-premium" value="20000-50000">
-                                        <label for="20000-50000" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">20,000 - 50,000</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="50000-100000" name="yearly-premium"
-                                            value="50000-100000">
-                                        <label for="50000-100000" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">50,000 - 1,00,000</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="above-100000" name="yearly-premium"
-                                            value="above-100000">
-                                        <label for="above-100000" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">1,00,000 and above</span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <p class="error-txt">Please Select any one of the following options.</p>
-                            </div>
+                            </sly>
                         </div>
                         <div class="navigation-btn__wrapper">
                             <a class="navigation__btn prev" data-step-index="1">Previous</a>
@@ -686,149 +513,30 @@
                     data-category-name="additional-details">
                     <!-- <p>Additional Detals</p> -->
                     <div class="form-main__wrapper">
-                        <div class="radio-btn-questions__wrapper">
-                            <div class="mcq-main__wrapper">
-                                <div class="question__wrapper">
-                                    <p class="question__txt">1. What would be your next insurance product?</p>
+                        <div class="radio-btn-questions__wrapper" data-sly-list.adfeedbackQuestions="${resource.children}">
+                            <sly data-sly-test="${adfeedbackQuestions.name == 'adquestionMulti'}">
+                                <div data-sly-repeat.adfeedbackQuestion="${adfeedbackQuestions.children}" class="mcq-main__wrapper">
+                                    <sly data-sly-test.adquestionId="${'ad-{0}' @ format =[adfeedbackQuestionList.count]}">
+                                        <div class="question__wrapper">
+                                            <p class="question__txt">${adfeedbackQuestion.question}</p>
+                                        </div>
+                                        <div class="radio-buttons__wrapper" data-sly-list.adoptions="${adfeedbackQuestion.children}">
+                                            <sly data-sly-test="${adoptions.name == 'adanswerOptions'}">
+                                                <div data-sly-repeat.adoption="${adoptions.children}" class="radio-option">
+                                                    <sly data-sly-test.adOptionId="${'ad-opt-{0}-{1}' @ format =[adfeedbackQuestionList.count,adoptionList.count]}">
+                                                        <input type="radio" id="${adOptionId}" name="${adquestionId}" value="${adoption.OptText}">
+                                                        <label for="${adOptionId}" class="radio-label">
+                                                            <span class="radio-custom"></span>
+                                                            <span class="radio-text">${adoption.OptText}</span>
+                                                        </label>
+                                                    </sly>
+                                                </div>
+                                            </sly>
+                                        </div>
+                                        <p class="error-txt">Please Select any one of the following options.</p>
+                                    </sly>
                                 </div>
-                                <div class="radio-buttons__wrapper">
-                                    <div class="radio-option">
-                                        <input type="radio" id="term-insurance" name="next-product"
-                                            value="term-insurance">
-                                        <label for="term-insurance" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Term Insurance</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="ulip" name="next-product" value="ulip">
-                                        <label for="ulip" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">ULIP(Investment)</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="child-plan" name="next-product" value="child-plan">
-                                        <label for="child-plan" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Child Plan</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="retirement-plan" name="next-product"
-                                            value="retirement-plan">
-                                        <label for="retirement-plan" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Retirement Plan</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="guaranteed-return" name="next-product"
-                                            value="guaranteed-return">
-                                        <label for="guaranteed-return" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Guaranteed Return Products</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="savings-plan" name="next-product" value="savings-plan">
-                                        <label for="savings-plan" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Savings Plan</span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <p class="error-txt">Please Select any one of the following options.</p>
-                            </div>
-                            <div class="mcq-main__wrapper">
-                                <div class="question__wrapper">
-                                    <p class="question__txt">2. For an investment product, how would you prefer your
-                                        returns</p>
-                                </div>
-                                <div class="radio-buttons__wrapper">
-                                    <div class="radio-option">
-                                        <input type="radio" id="market-linked" name="return-preference"
-                                            value="market-linked">
-                                        <label for="market-linked" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Linked to the market: This may go high or low basis
-                                                market performance</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="fixed-guaranteed" name="return-preference"
-                                            value="fixed-guaranteed">
-                                        <label for="fixed-guaranteed" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Fixed but guaranteed returns</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="bonus-guaranteed" name="return-preference"
-                                            value="bonus-guaranteed">
-                                        <label for="bonus-guaranteed" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Bonus along with guaranteed returns</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="returns-life-cover" name="return-preference"
-                                            value="returns-life-cover">
-                                        <label for="returns-life-cover" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Good Returns + Adequate Life Cover</span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <p class="error-txt">Please Select any one of the following options.</p>
-                            </div>
-                            <div class="mcq-main__wrapper">
-                                <div class="question__wrapper">
-                                    <p class="question__txt">3. How much coverage would you prefer</p>
-                                </div>
-                                <div class="radio-buttons__wrapper">
-                                    <div class="radio-option">
-                                        <input type="radio" id="less-than-1cr" name="coverage" value="less-than-1cr">
-                                        <label for="less-than-1cr" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">Less than 1 Crore</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="1cr-to-2cr" name="coverage" value="1cr-to-2cr">
-                                        <label for="1cr-to-2cr" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">1 crore to less than 2 crores</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="5cr-and-above" name="coverage" value="5cr-and-above">
-                                        <label for="5cr-and-above" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">5 crores and above</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="radio-option">
-                                        <input type="radio" id="2cr-to-5cr" name="coverage" value="2cr-to-5cr">
-                                        <label for="2cr-to-5cr" class="radio-label">
-                                            <span class="radio-custom"></span>
-                                            <span class="radio-text">2 crores to less than 5 crores</span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <p class="error-txt">Please Select any one of the following options.</p>
-                            </div>
+                            </sly>
                         </div>
                         <div class="navigation-btn__wrapper">
                             <a class="navigation__btn prev" data-step-index="2">Previous</a>
