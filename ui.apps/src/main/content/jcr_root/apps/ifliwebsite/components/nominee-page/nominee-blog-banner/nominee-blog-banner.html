@@ -1,5 +1,5 @@
 <!-- banner content section-->
-<sly data-sly-unwrap="${properties.showBlogFromAuth}" data-sly-use.blogdetails="${'com.ifli.website.core.models.BlogDetailsPageModel' @ identifirepath=currentPage.path}">
+<sly data-sly-use.blogdetails="${'com.ifli.website.core.models.BlogDetailsPageModel' @ identifirepath=currentPage.path}">
 <sly data-sly-list.details="${blogdetails.getBlogDetails['blogdetails']}">
 <section class="banner">
     <div class="main-banner">
@@ -7,6 +7,7 @@
         <div class="banner-text">
             <img src="${properties.blogBannerLogo}" alt="${properties.blogBannerLogo}">
             <h1>${properties.blogBannerTitle ? properties.blogBannerTitle : details['blogtitle']}</h1>
+            <!-- <p data-sly-test="${pageProperties.viewcount}"> Views : ${details['viewcount']}</p> -->
             <p>${properties.blogBannerSubtitle}</p>
             <div data-sly-test="${properties.hideShareBtn}" class="cta book-of-imp-cta">
                 <img src="/content/dam/ifliwebsite/nominee-page/banner_cta2.png">
