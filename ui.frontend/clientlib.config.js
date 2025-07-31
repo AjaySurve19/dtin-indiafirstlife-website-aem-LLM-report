@@ -225,6 +225,7 @@ const cliArray = [
   { name: 'npsdump', module: 'npsdump' },
   { name: 'policyReceipt', module: 'policy-receipt' },
   { name: 'policyContainer', module: 'gift-city'},
+  { name: 'quizpopupmain', module: 'quizpopup' },
 
   { name: 'nomineecommon', module: 'nomineeComponents' },  
   { name: 'nomineeheader', module: 'nomineeComponents' },  

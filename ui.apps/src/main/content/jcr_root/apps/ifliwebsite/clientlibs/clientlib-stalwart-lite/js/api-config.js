@@ -64,6 +64,8 @@
             "leadCreateApi":ocdObj['tyk_ndp_apiDomain']+"/website_data/createLead",
             "etermleadCreateAuth":ocdObj['tyk_ndp_apiDomain']+"/buyonlineoauth/oauth/token/",
             "etermleadCreateApi":ocdObj['tyk_ndp_apiDomain']+"/buyonlineoauth/service/createLead",
+            "saveFeedbackForm": ocdObj['tyk_ndp_apiDomain'] + "/website_data/saveFeedbackForm",
+
         }
         return {
             apiConfig: apiConfig,
