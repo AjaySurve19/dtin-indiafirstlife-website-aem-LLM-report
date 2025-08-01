@@ -184,7 +184,7 @@ function getCityAndStateFn() {
                                 cityItem.click();
 
                                 // Click the 'locateme' button once both state and city are selected
-                                locationButton.click();
+                                // locationButton.click();
                             }
                         });
                     }, 500);
@@ -211,7 +211,7 @@ function getCityAndStateFn() {
                     stateItem.click();
 
                     // Click the 'locateme' button once the state is selected
-                    locationButton.click();
+                    // locationButton.click();
                 }
             });
         }
