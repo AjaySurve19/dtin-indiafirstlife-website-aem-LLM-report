@@ -37,13 +37,11 @@
                 </div>
             </div>
             <div class="content-wrapper">
-                <h3 class="start-title">Are you up for <span>a fun challenge?</span></h3>
+                <h3 class="start-title">${properties.participationtitle ? properties.participationtitle : 'Are you up for a fun challenge?'}</h3>
                 <div class="start-desc">
-                    <p>From culture, to finance, lifestyle to history – take the quiz to find out how much you know of
-                        your
-                        beautiful country!​</p>
+                    <p>${properties.participationdesc ? properties.participationdesc : 'From culture, to finance, lifestyle to history – take the quiz to find out how much you know of your beautiful country!​'}</p>
                 </div>
-                <a class="start-btn">PLAY NOW</a>
+                <a class="start-btn">${properties.participationbtnText ? properties.participationbtnText :'PLAY NOW'}</a>
             </div>
         </div>
         <div class="close-icon__wrapper">
@@ -242,7 +240,7 @@
             </div>
             <div class="thank-you__wrapper">
                 <p class="thank-you-desc__txt">
-                    Thank you for sharing your details. Our team will reach out to you shortly.
+                    ${properties.thankYouMessage ? properties.thankYouMessage : 'Thank you for sharing your details. Our team will reach out to you shortly.'}
                 </p>
             </div>
         </div>
@@ -258,12 +256,11 @@
             </div>
             <div class="failure-feedback__wrapper">
                 <p class="failure-feedback-desc__txt">
-                    Sorry, we couldn’t send your feedback. Please click the 'Try Again' button to resend it. We
-                    apologize for the inconvenience.
+                    ${properties.feedbackFailureMessage ? properties.feedbackFailureMessage : "Sorry, we couldn’t send your feedback. Please click the 'Try Again' button to resend it. We apologize for the inconvenience."}
                 </p>
             </div>
             <div class="cta-buttons__wrapper">
-                <a class="try-again__btn">Try Again</a>
+                <a class="try-again__btn">${properties.feedbackFailureButtonText ? properties.feedbackFailureButtonText : 'Try Again'}</a>
             </div>
         </div>
         <div class="close-icon__wrapper">
@@ -274,12 +271,12 @@
     <div class="confirm-exit-container secondary-popup" style="display: none;">
         <div class="confirm-exit-main__wrapper">
             <div class="exit-title-and-desc__wrapper">
-                <h6 class="exit-title__txt">Are you sure you want to exit the quiz?</h6>
-                <p class="exit-desc__txt">Leaving now means losing your score.</p>
+                <h6 class="exit-title__txt">${properties.confirmExitTitle ? properties.confirmExitTitle : 'Are you sure you want to exit the quiz?'}</h6>
+                <p class="exit-desc__txt">${properties.confirmExitDesc ? properties.confirmExitDesc : 'Leaving now means losing your score.'}</p>
             </div>
             <div class="exit-cta-btn__wrapper">
-                <a class="exit__btn">Yes, I'm sure</a>
-                <a class="go-back-to-the-game_btn">Go back to the game</a>
+                <a class="exit__btn">${properties.ConfirmExitText ? properties.ConfirmExitText : "Yes, I'm sure"}</a>
+                <a class="go-back-to-the-game_btn">${properties.continueButtonText ? properties.continueButtonText : 'Go back to the game'}</a>
             </div>
         </div>
         <div class="close-icon__wrapper">
@@ -290,12 +287,12 @@
     <div class="form-fill-exit-container secondary-popup" style="display: none;">
         <div class="confirm-exit-main__wrapper">
             <div class="exit-title-and-desc__wrapper">
-                <h6 class="exit-title__txt">Are you sure you don't want to fill the form?</h6>
-                <p class="exit-desc__txt">It will just take 5 minutes.</p>
+                <h6 class="exit-title__txt">${properties.confirmfeedbackExitTitle ? properties.confirmfeedbackExitTitle : "Are you sure you don't want to fill the form?"}</h6>
+                <p class="exit-desc__txt">${properties.confirmfeedbackExitDesc ? properties.confirmfeedbackExitDesc : "It will just take 5 minutes."}</p>
             </div>
             <div class="exit-cta-btn__wrapper">
-                <a class="exit__btn">Yes, I'm sure</a>
-                <a class="go-back-to-the-form">Go back to the form</a>
+                <a class="exit__btn">${properties.ConfirmfeedbackExitText ? properties.ConfirmfeedbackExitText : "Yes, I'm sure"}</a>
+                <a class="go-back-to-the-form">${properties.continuefeedbackButtonText ? properties.continuefeedbackButtonText : "Go back to the form"}</a>
             </div>
         </div>
         <div class="close-icon__wrapper">
