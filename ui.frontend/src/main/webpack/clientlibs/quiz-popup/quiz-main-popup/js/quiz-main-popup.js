@@ -452,13 +452,45 @@ function removeMainQuizPromptPopup() {
      ██    ██    ██      ██      ██      ██      ██   ██     
 ███████    ██    ███████ ██      ██      ███████ ██   ██     
 */
+
+//this function will tell you which stepper page is active and it will return number
+function whichStepperPageIsActive() {
+  const elements = document.querySelectorAll("[data-steppershow]");
+
+  for (const el of elements) {
+    const style = window.getComputedStyle(el);
+    if (style.display === "block") {
+      return Number(el.getAttribute("data-steppershow"));
+    }
+  }
+
+  return null;
+}
+
 //stepper functionality from here
 document.querySelectorAll("[data-step-index]").forEach((el) => {
   el.addEventListener("click", () => {
     const clickedIndex = parseInt(el.dataset.stepIndex);
 
-    //this is where we have to validate that the current page is filled or not properly
-    masterValidater(clickedIndex);
+    /*this is where we have to check if he wants to go to the next page or previous page
+    if the user wants to go to the next page then we have to validate that he/she has filled the form or not
+    and if the user wants to go the previous page then we will simply let he/she go
+    */
+
+    const stepperPageActiveNumber = whichStepperPageIsActive();
+    console.log(clickedIndex);
+    console.log(stepperPageActiveNumber);
+    if (stepperPageActiveNumber > clickedIndex) {
+      //this block means user want to go in previous page
+      updateStep(clickedIndex);
+    } else if (stepperPageActiveNumber < clickedIndex) {
+      //this block means user wants to in next page
+      //this is where we have to validate that the current page is filled or not properly
+      masterValidater(clickedIndex);
+    } else {
+      //this block means user is clicking on the same page where he is
+      console.log("user is clicking on the same page");
+    }
   });
 });
 
@@ -869,6 +901,12 @@ feedbackradioButtons.forEach((radio) => {
 
     // Step 1: Find the current .mcq-main__wrapper (the ancestor of this radio button)
     const currentMcqWrapper = radio.closest(".mcq-main__wrapper");
+    const errorTxt = currentMcqWrapper.querySelector(".error-txt");
+    if (errorTxt) {
+      if (errorTxt.classList.contains("dsp-block")) {
+        errorTxt.classList.remove("dsp-block");
+      }
+    }
 
     if (!currentMcqWrapper) return;
 
@@ -885,6 +923,12 @@ feedbackradioButtons.forEach((radio) => {
     if (nextMcqWrapper) {
       // Step 3: If found, show it
       nextMcqWrapper.style.display = "block";
+      const errorTxt = nextMcqWrapper.querySelector(".error-txt");
+      if (errorTxt) {
+        if (errorTxt.classList.contains("dsp-block")) {
+          errorTxt.classList.remove("dsp-block");
+        }
+      }
       // Scroll to it smoothly
       nextMcqWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
     } else {

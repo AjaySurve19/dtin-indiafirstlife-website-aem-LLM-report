@@ -184,10 +184,9 @@
         position: absolute;
         display: flex;
         width: 1057px;
-        max-height: 700px;
-        padding: 56px 40px;
+        // max-height: 700px;
+        padding: 56px 20px 56px 40px;
         flex-direction: column;
-        overflow: hidden;
         align-items: center;
         gap: 40px;
         border-radius: 20px;
@@ -212,6 +211,40 @@
             border-radius: unset;
             padding-bottom: 80px;
 
+        }
+
+        .main-content {
+            overflow-y: auto;
+            max-height: 700px;
+            height: 100%;
+            width: 100%;
+            padding-right: 20px;
+
+            @include tab {
+                max-height: initial;
+            }
+
+            &::-webkit-scrollbar {
+                width: 2px;
+                border: none;
+                z-index: 1;
+                padding: 0;
+                /* width of the entire scrollbar */
+            }
+
+            &::-webkit-scrollbar-thumb {
+                // background-color: #19417A;
+                background: $twilight;
+                border: none;
+                // z-index: 3;
+                padding: 0;
+            }
+
+            ::-webkit-scrollbar-track {
+                border: none;
+                // z-index: 3; 
+                padding: 0;
+            }
         }
 
         .image__container {
@@ -274,8 +307,8 @@
         }
     }
 
-    .secondary-popup{
-        z-index:101;
+    .secondary-popup {
+        z-index: 101;
     }
 
     .participation-prompt {
@@ -445,6 +478,12 @@
     }
 
     .quiz-container {
+        padding-bottom: 0px;
+
+        @include tab {
+            padding-bottom: initial;
+        }
+
         .image__container {
             justify-content: space-between;
 
@@ -609,18 +648,18 @@
         }
 
         .mcqQuiz__Container {
-            margin-top: 44px;
+            margin-top: 30px;
 
             @include tab {
                 margin-top: 40px;
             }
 
             .questionAndAnswer__wrapper {
-                gap: 32px;
+                gap: 28px;
                 display: flex;
                 flex-direction: column;
-                overflow-y: auto;
-                max-height: 277px;
+                // overflow-y: auto;
+                // max-height: 277px;
                 // padding-bottom: 30px;
 
                 @include tab {
@@ -657,10 +696,12 @@
                     .buttons__wrapper {
                         display: flex;
                         flex-wrap: wrap;
-                        gap: 35px;
+                        gap: 22px 35px;
+                        padding-bottom: 10px;
 
                         @include tab {
                             gap: 8px;
+                            padding-bottom: initial;
                         }
 
                         .answer_btn {
@@ -694,7 +735,7 @@
                             }
 
                             &[data-answer="correct"] {
-                                color: #b0fbb0;
+                                // color: #b0fbb0;
                             }
 
                         }
@@ -1113,7 +1154,7 @@
     .failure-feedback-container {
         max-width: 708px;
         height: 295px;
-        padding: 76px 16px;
+        padding: 76px 16px 0px;
 
         @include mobile {
             width: 91%;
@@ -1340,7 +1381,7 @@
 
 
     .filling-form-container {
-        overflow: unset;
+        // overflow: unset;
 
         @include mobile {
             padding: 41px 17px 47px;
@@ -1351,8 +1392,8 @@
             justify-content: center;
 
             max-height: 634px;
-            overflow: auto;
-            scroll-behavior: smooth;
+            // overflow: auto;
+            // scroll-behavior: smooth;
 
             @include mobile {
                 margin-top: 15px;
@@ -1983,6 +2024,8 @@
 
         }
     }
+
+
 
     .back-icon__wrapper {
         position: absolute;
