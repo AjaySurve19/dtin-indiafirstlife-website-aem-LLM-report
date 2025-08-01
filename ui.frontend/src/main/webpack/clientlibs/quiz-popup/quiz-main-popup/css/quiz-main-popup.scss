@@ -963,12 +963,16 @@
                     }
 
                     .play-again-btn__wrapper {
+                        display: flex;
+                        gap: 10px;
+
                         @include tab {
-                            display: flex;
-                            justify-content: center;
+                            flex-direction: column;
+                            align-items: center;
                         }
 
-                        .play-again_btn {
+                        .play-again_btn,
+                        .share_btn {
                             display: flex;
                             width: 200px;
                             height: 50px;

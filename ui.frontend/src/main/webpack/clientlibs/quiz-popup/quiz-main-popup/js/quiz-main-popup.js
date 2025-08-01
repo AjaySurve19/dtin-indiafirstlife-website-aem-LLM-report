@@ -82,6 +82,10 @@ const playAgainButton = resultContainer.querySelector(
   ".result-info-container .right__wrapper .play-again-btn__wrapper .play-again_btn"
 );
 
+const shareButton = resultContainer.querySelector(
+  ".result-info-container .right__wrapper .play-again-btn__wrapper .share_btn"
+);
+
 const knowMore = resultContainer.querySelector(
   ".banner-containers .banner__wrapper .know-more__btn"
 );
@@ -260,6 +264,12 @@ if (letsGo) {
 if (playAgainButton) {
   playAgainButton.addEventListener("click", (event) => {
     playNowButtonRenderer();
+  });
+}
+
+if (shareButton) {
+  shareButton.addEventListener("click", (event) => {
+    shareFunctionality();
   });
 }
 
@@ -443,6 +453,55 @@ function removeMainQuizPromptPopup() {
   document.querySelector(
     ".quiz-main-popup .quiz-main.quiz-main-mob"
   ).style.display = "none";
+}
+
+//the below function is to share the result score it will call a library and then use it and then it will screenshot it and open up the share functionality which is by default in application
+async function shareFunctionality() {
+  // 1. Load html2canvas dynamically if not already available
+  if (typeof html2canvas === "undefined") {
+    await new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src =
+        "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  // 2. Capture and share
+  const div = document.getElementById("capture-area");
+
+  try {
+    const canvas = await html2canvas(div, {
+      useCORS: true,
+      scrollY: -window.scrollY,
+    });
+
+    const blob = await new Promise((resolve) =>
+      canvas.toBlob(resolve, "image/png")
+    );
+    const file = new File([blob], "quiz-result.png", { type: "image/png" });
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        title: "Quiz Result",
+        text: "Check out my quiz result!",
+        files: [file],
+      });
+    } else {
+      // Fallback: download
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(file);
+      link.download = "quiz-result.png";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  } catch (error) {
+    console.error("Error capturing or sharing screenshot:", error);
+    alert("Something went wrong. Try again.");
+  }
 }
 
 /*
