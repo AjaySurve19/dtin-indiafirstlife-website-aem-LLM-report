@@ -59,8 +59,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const url = new URL(storedURL);
 
     let localState = localStorage.getItem('stateVal');
+    
+    let sanitizedLocalState = localState.replace(/[-\s]/g, '').toLowerCase();
+    let sanitizedStateVal = stateVal.replace(/[-\s]/g, '').toLowerCase();
 
-    if (localState != stateVal) {
+    if (sanitizedLocalState != sanitizedStateVal) {
       cityVal = '';
     }
 
