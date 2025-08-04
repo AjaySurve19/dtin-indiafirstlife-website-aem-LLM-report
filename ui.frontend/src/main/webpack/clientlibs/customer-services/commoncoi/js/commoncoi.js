@@ -447,7 +447,6 @@ function requestGenerate(data, identifer) {
                     "Out_loan_term": data.getGroupCoiResponse.data[0]?.coverTerm,
                     "loanType": data.getGroupCoiResponse.data[0]?.loanType,
                     "PremiumPaidLife2": data.getGroupCoiResponse.data[0]?.dprem02,
-                    "LoanAccountNo":data.getGroupCoiResponse.data[0]?.loanNo,
                     "InterestRate":data.getGroupCoiResponse.data[0]?.interestRate,
                     "PaymentMode":data.getGroupCoiResponse.data[0]?.PayMode,
                     "JointBorrowerSumAssured":data.getGroupCoiResponse.data[0]?.sumassuredJointBorrower,
@@ -464,7 +463,17 @@ function requestGenerate(data, identifer) {
                     "TotalRiderPremium": "",
                     "TotalPremium": "",
                     "JointLifeSumAssured": data.getGroupCoiResponse.data[0]?.jointLifeSumAssured,
-                    "Schedule": data.getGroupCoiResponse.data[0]?.coverSchedule
+                    "Schedule": data.getGroupCoiResponse.data[0]?.coverSchedule,
+                    "LoanDetails": [
+                        {
+                            "LoanAccountNo":data.getGroupCoiResponse.data[0]?.loanNo,
+                            "COINo": data.getGroupCoiResponse.data[0]?.coiNo,
+                            "LoanAmount": data.getGroupCoiResponse.data[0]?.sumassured,
+                            "LoanTerm": "",
+                            "LoanInterestRate": "",
+                            "Schedule": data.getGroupCoiResponse.data[0]?.coverSchedule
+                        }
+                    ]
                 }
             };
             break;
