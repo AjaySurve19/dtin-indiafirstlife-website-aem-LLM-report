@@ -462,7 +462,7 @@ async function shareFunctionality() {
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.src =
-        "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";
+        "/etc.clientlibs/ifliwebsite/clientlibs/clientlib-thirdparty/clientlib-html2canvas.lc-63ca8c441f95ac883ccd0fd0e2e9e223-lc.min.js";
       script.onload = resolve;
       script.onerror = reject;
       document.head.appendChild(script);
@@ -500,7 +500,7 @@ async function shareFunctionality() {
     }
   } catch (error) {
     console.error("Error capturing or sharing screenshot:", error);
-    alert("Something went wrong. Try again.");
+    /* alert("Something went wrong. Try again."); */
   }
 }
 
