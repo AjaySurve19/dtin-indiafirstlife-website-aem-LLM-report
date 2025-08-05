@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Breadcrumb"
+    sling:resourceType="cq/gui/components/authoring/dialog"
+    helpPath="https://www.adobe.com/go/aem_cmp_breadcrumb_v3"
+    trackingFeature="core-components:breadcrumb:v3">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <tabs
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/tabs"
+                maximized="{Boolean}true">
+                <items jcr:primaryType="nt:unstructured">
+                    <main-popup
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Main Popup"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        margin="{Boolean}true">
+                        <items jcr:primaryType="nt:unstructured">
+                            <columns
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                margin="{Boolean}true">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <column
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <logo
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                fieldLabel="Enter logo URL"
+                                                name="./logoImg"/>
+                                            <title1
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Enter Title Line 1"
+                                                name="./maintitle1"/>
+                                            <title2
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Enter Title Line 2"
+                                                name="./maintitle2"/>
+                                            <desc
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Enter Description"
+                                                name="./maindesc"/>
+                                            <btn-text
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Enter Button Text"
+                                                name="./mainbtnText"/>
+                                        </items>
+                                    </column>
+                                </items>
+                            </columns>
+                        </items>
+                    </main-popup>
+                    <participation-popup
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Participation Popup"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        margin="{Boolean}true">
+                        <items jcr:primaryType="nt:unstructured">
+                            <columns
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                margin="{Boolean}true">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <column
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <participation-title
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Enter Title"
+                                                name="./participationtitle"/>
+                                            <participation-desc
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Enter Description"
+                                                name="./participationdesc"/>
+                                            <participation-btn-text
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Enter Button Text"
+                                                name="./participationbtnText"/>
+                                        </items>
+                                    </column>
+                                </items>
+                            </columns>
+                        </items>
+                    </participation-popup>
+                    <result-yellow-box
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Result section"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        margin="{Boolean}true">
+                        <items jcr:primaryType="nt:unstructured">
+                            <columns
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                margin="{Boolean}true">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <column
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <result-title
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldDescription="To show in know more box"
+                                                fieldLabel="Enter Title"
+                                                name="./resulttitle"/>
+                                            <result-desc
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldDescription="To show in know more box"
+                                                fieldLabel="Enter Description"
+                                                name="./resultDesc"/>
+                                            <result-btn-text
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldDescription="To show in know more box"
+                                                fieldLabel="Enter Button Text"
+                                                name="./resultbtnText"/>
+                                        </items>
+                                    </column>
+                                </items>
+                            </columns>
+                        </items>
+                    </result-yellow-box>
+                    <feedback-popup
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Feedback Popup"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        margin="{Boolean}true">
+                        <items jcr:primaryType="nt:unstructured">
+                            <columns
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                margin="{Boolean}true">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <column
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <feedback-main-title
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Enter main title"
+                                                name="./feedbackMainTitle"/>
+                                            <feedback-main-desc
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Enter main description"
+                                                name="./feedbackMainDesc"/>
+                                            <stepper-title
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Enter text to show above stepper ui"
+                                                name="./stepperTitle"/>
+                                            <Insurance-purchase-preferences-section
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/accordion">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <section-wrapper
+                                                        jcr:primaryType="nt:unstructured"
+                                                        jcr:title="Insurance Purchase Preferences Questions"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <question-multi
+                                                                jcr:primaryType="nt:unstructured"
+                                                                jcr:title="Questions"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                composite="{Boolean}true">
+                                                                <field
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                                    name="./questionMulti">
+                                                                    <items jcr:primaryType="nt:unstructured">
+                                                                        <column
+                                                                            jcr:primaryType="nt:unstructured"
+                                                                            sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                                            <items jcr:primaryType="nt:unstructured">
+                                                                                <question
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                    fieldLabel="Enter Question"
+                                                                                    name="./question"/>
+                                                                                <answer-options
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    jcr:title="Options"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                                    composite="{Boolean}true">
+                                                                                    <field
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                                                        name="./answerOptions">
+                                                                                        <items jcr:primaryType="nt:unstructured">
+                                                                                            <column
+                                                                                                jcr:primaryType="nt:unstructured"
+                                                                                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                                                                <items jcr:primaryType="nt:unstructured">
+                                                                                                    <Option-text
+                                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                                        fieldLabel="Enter Option Text"
+                                                                                                        name="./OptText"/>
+                                                                                                </items>
+                                                                                            </column>
+                                                                                        </items>
+                                                                                    </field>
+                                                                                </answer-options>
+                                                                            </items>
+                                                                        </column>
+                                                                    </items>
+                                                                </field>
+                                                            </question-multi>
+                                                        </items>
+                                                    </section-wrapper>
+                                                </items>
+                                            </Insurance-purchase-preferences-section>
+                                            <additional-details-section
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/accordion">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <section-wrapper
+                                                        jcr:primaryType="nt:unstructured"
+                                                        jcr:title="Additional Details Section"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <question-multi
+                                                                jcr:primaryType="nt:unstructured"
+                                                                jcr:title="Questions"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                composite="{Boolean}true">
+                                                                <field
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                                    name="./adquestionMulti">
+                                                                    <items jcr:primaryType="nt:unstructured">
+                                                                        <column
+                                                                            jcr:primaryType="nt:unstructured"
+                                                                            sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                                            <items jcr:primaryType="nt:unstructured">
+                                                                                <question
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                    fieldLabel="Enter Question"
+                                                                                    name="./question"/>
+                                                                                <answer-options
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    jcr:title="Options"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                                    composite="{Boolean}true">
+                                                                                    <field
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                                                        name="./adanswerOptions">
+                                                                                        <items jcr:primaryType="nt:unstructured">
+                                                                                            <column
+                                                                                                jcr:primaryType="nt:unstructured"
+                                                                                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                                                                <items jcr:primaryType="nt:unstructured">
+                                                                                                    <Option-text
+                                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                                        fieldLabel="Enter Option Text"
+                                                                                                        name="./OptText"/>
+                                                                                                </items>
+                                                                                            </column>
+                                                                                        </items>
+                                                                                    </field>
+                                                                                </answer-options>
+                                                                            </items>
+                                                                        </column>
+                                                                    </items>
+                                                                </field>
+                                                            </question-multi>
+                                                        </items>
+                                                    </section-wrapper>
+                                                </items>
+                                            </additional-details-section>
+                                        </items>
+                                    </column>
+                                </items>
+                            </columns>
+                        </items>
+                    </feedback-popup>
+                    <popup-content
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Confirmation Popups"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        margin="{Boolean}true">
+                        <items jcr:primaryType="nt:unstructured">
+                            <columns
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                margin="{Boolean}true">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <column
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <thank-you
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/accordion">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <section-wrapper
+                                                        jcr:primaryType="nt:unstructured"
+                                                        jcr:title="Thank you Section"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <thank-you-text
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldLabel="Enter Thank you message"
+                                                                name="./thankYouMessage"/>
+                                                        </items>
+                                                    </section-wrapper>
+                                                </items>
+                                            </thank-you>
+                                            <feedback-form-failure
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/accordion">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <section-wrapper
+                                                        jcr:primaryType="nt:unstructured"
+                                                        jcr:title="Feedback Popup Section"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <feedback-failure-text
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldLabel="Enter Feedback Failure message"
+                                                                name="./feedbackFailureMessage"/>
+                                                            <feedback-failure-try-again
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldLabel="Enter Feedback Failure Button Text"
+                                                                name="./feedbackFailureButtonText"/>
+                                                        </items>
+                                                    </section-wrapper>
+                                                </items>
+                                            </feedback-form-failure>
+                                            <confirm-exit-text
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/accordion">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <section-wrapper
+                                                        jcr:primaryType="nt:unstructured"
+                                                        jcr:title="Confirm Exit Section"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <confirm-exit-title
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldLabel="Enter confirm Exit title"
+                                                                name="./confirmExitTitle"/>
+                                                            <confirm-exit-desc
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldLabel="Enter confirm Exit description"
+                                                                name="./confirmExitDesc"/>
+                                                            <confirm-exit-cta-text
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldLabel="Enter confirm exit button text"
+                                                                name="./ConfirmExitText"/>
+                                                            <confirm-continue-text
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldLabel="Enter continue button text"
+                                                                name="./continueButtonText"/>
+                                                        </items>
+                                                    </section-wrapper>
+                                                </items>
+                                            </confirm-exit-text>
+                                            <confirm-feedback-exit-text
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/accordion">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <section-wrapper
+                                                        jcr:primaryType="nt:unstructured"
+                                                        jcr:title="Confirm Feedback form Exit Section"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <confirmfeedback-exit-title
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldLabel="Enter confirm feedback Exit title"
+                                                                name="./confirmfeedbackExitTitle"/>
+                                                            <confirmfeedback-exit-desc
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldLabel="Enter confirm feedback Exit description"
+                                                                name="./confirmfeedbackExitDesc"/>
+                                                            <confirmfeedback-exit-cta-text
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldLabel="Enter confirm feedback exit button text"
+                                                                name="./ConfirmfeedbackExitText"/>
+                                                            <confirmfeedback-continue-text
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldLabel="Enter continue feedback button text"
+                                                                name="./continuefeedbackButtonText"/>
+                                                        </items>
+                                                    </section-wrapper>
+                                                </items>
+                                            </confirm-feedback-exit-text>
+                                        </items>
+                                    </column>
+                                </items>
+                            </columns>
+                        </items>
+                    </popup-content>
+                </items>
+            </tabs>
+        </items>
+    </content>
+</jcr:root>
