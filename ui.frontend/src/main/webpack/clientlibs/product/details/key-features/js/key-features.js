@@ -47,5 +47,32 @@ function applySlickIfNeeded() {
 
 applySlickIfNeeded();
 
+if ($('.key-features-mainteaser > .cmp-container').length > 0) {
+    $('.feature-term-insurance .key-features-mainteaser > .cmp-container').slick({
+        slidesToShow: 2.1,
+        slidesToScroll: 1,
+        infinite: false,
+        dots: false,
+        arrows: true,
+        responsive: [
+            {
+                breakpoint: 1024,
+                settings: {
+                    slidesToShow: 2.1,
+                    slidesToScroll: 1,
+                }
+            },
+            {
+                breakpoint: 768,
+                settings: {
+                    slidesToShow: 1.3,
+                    arrows: true,
+                    dots: false,
+                    slidesToScroll: 1
+                }
+            }
+        ]
+    });
+}
 
 

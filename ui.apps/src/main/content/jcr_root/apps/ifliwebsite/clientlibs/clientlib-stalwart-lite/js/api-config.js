@@ -42,6 +42,7 @@
             "getPolicyDetailsNDP": ocdObj['tyk_ndp_apiDomain'] + "/getpolicydetail/",
             "loanAgianstPolicy": ocdObj['tyk_ndp_apiDomain'] + "/website_data/loan-agianst-policy",
             "genericCommunication": ocdObj['tyk_ndp_apiDomain'] + "/website_data/genericCommunication",
+            "goalsLead" : ocdObj['tyk_ndp_apiDomain'] + "/buyonlineoauth/stages/basic-details",
             "grp_pdf": ocdObj['tyk_ndp_apiDomain'] + "/website_data/uploadGrpSurrenderForm",
             "nongrp_pdf": ocdObj['tyk_ndp_apiDomain'] + "/website_data/uploadSurrenderForm",
             "omiuploadDoc": ocdObj['tyk_ndp_apiDomain'] + "/buyonlineoauth/service/bpm-upload-omnidoc",

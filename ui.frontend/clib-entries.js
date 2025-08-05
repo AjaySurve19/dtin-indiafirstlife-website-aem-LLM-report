@@ -206,6 +206,13 @@ const quizpopup = {
   quizpopupmain: SOURCE_ROOT + '/clientlibs/quiz-popup/quiz-main-popup/main.ts',
 }
 
+const categoryPages = {
+  customerReviews: SOURCE_ROOT + '/clientlibs/categoryPages/customerReviews/main.ts',
+  documentTable: SOURCE_ROOT + '/clientlibs/categoryPages/documentTable/main.ts',
+  newInsurance:  SOURCE_ROOT + '/clientlibs/categoryPages/new-term-plan/main.ts',
+  termInsuranceForm: SOURCE_ROOT + '/clientlibs/categoryPages/term-insurance-form/main.ts',
+}
+
 const giftcity = {
   policyContainer : SOURCE_ROOT + '/clientlibs/giftcity/policy-container/main.ts',
 }
@@ -239,6 +246,7 @@ const templateEntries = {
   ...campaign,
   ...languages,
   ...esgPageComponents,
+  ...categoryPages,
   ...giftcity,
   ...nomineeComponents,
   ...quizpopup,
