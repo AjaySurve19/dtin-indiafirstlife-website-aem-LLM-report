@@ -1,0 +1,223 @@
+<div class="category-form-wrapper">
+    <div class="api-error"></div>
+    <div class="category-main-container">
+        <span class="term-form-title first-screen-title">${properties.termFormTitle}</span>
+        <span class="term-form-title second-screen-title dsp-none">${properties.formTitleSecond}</span>
+        <form class="term-insurance-form" data-leadsource>
+            <input type="text" name="productkey" value="${properties.productkey}" hidden>
+            <input type="text" name="productId" value="${properties.productId}" hidden>
+            <input type="text" name="productName" value="${properties.productName}" hidden>
+            <input type="text" name="planCode" value="${properties.planCode}" hidden>
+            <div class="first-screen-form">
+                <sly data-sly-list="${resource.children}">
+                    <sly data-sly-test="${item.name=='termInputMultifield'}">
+                        <sly data-sly-list.inputItem="${item.children}">
+                            <div class="input-wrapper">                            
+                                <sly data-sly-list="${inputItem.children}">
+                                    <sly data-sly-test="${item.name=='termInputMultifieldInner'}">
+                                        <sly data-sly-list.inputItemInner="${item.children}">
+                                            <div class="input-div ${inputItemInner.termInputId}"
+                                                data-sly-test="${inputItemInner.termInputLabel}">
+                                                <label for="${inputItemInner.termInputId}">${inputItemInner.termInputLabel}</label>
+                                                <input type="text" class="term-insurance-form-input ${inputItemInner.termInputId}"
+                                                    data-validation="${inputItemInner.termInputValidation}"
+                                                    id="${inputItemInner.termInputId}"
+                                                    name="${inputItemInner.termInputId}"
+                                                    placeholder="${inputItemInner.termInputPlaceholder}"
+                                                    maxlength="${inputItemInner.termInputMaxLength}">
+                                                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                                                    alt="right-icon-placeholder" class="right-icon-place">
+                                                <span class="error-txt"></span>
+                                            </div>
+                                        </sly>
+                                    </sly>
+                                </sly>
+                                <sly data-sly-list="${inputItem.children}">
+                                    <sly data-sly-test="${item.name=='termSelectMultifield'}">
+                                        <sly data-sly-list.selectItem="${item.children}">
+                                            <div class="input-div ${selectItem.termHideSelectCheck ? '' : 'dsp-none'}">
+                                                <label for="">${selectItem.selectLabel}</label>
+                                                <div class="dropdown_container term-campaign-dropdown ${selectItem.selectID}">
+                                                    <div class="dropdown_wrap">
+                                                        <p class="selectedText">Select</p>
+                                                        <ul class="dropdown-content life-assured-dropdown dsp-none"
+                                                            id="${selectDropdown.selectId}">
+                                                            <sly data-sly-list="${selectItem.children}">
+                                                                <sly data-sly-test="${item.name=='selectDropdown'}">
+                                                                    <sly data-sly-list.selectDropdown="${item.children}">
+                                                                        <li data-value="${selectDropdown.selectValue}"><a
+                                                                                data-value="${selectDropdown.selectValue}">${selectDropdown.selectLabel}</a>
+                                                                        </li>
+                                                                    </sly>
+                                                                </sly>
+                                                            </sly>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <span class="error-txt"></span>
+                                            </div>
+                                        </sly>
+                                    </sly>
+                                </sly>
+                            </div>
+                        </sly>
+                    </sly>
+                </sly> 
+            </div>
+            <div class="second-screen-form dsp-none">
+                <sly data-sly-list="${resource.children}">
+                    <sly data-sly-test="${item.name=='termInputMultifieldScreen2'}">
+                        <sly data-sly-list.inputItem="${item.children}">
+                            <div class="input-wrapper">                            
+                                <sly data-sly-list="${inputItem.children}">
+                                    <sly data-sly-test="${item.name=='termInputMultifieldInnerScreenTwo'}">
+                                        <sly data-sly-list.inputItemInner="${item.children}">
+                                            <div class="input-div ${inputItemInner.termInputIdTwo}"
+                                                data-sly-test="${inputItemInner.termInputLabelTwo}">
+                                                <label for="${inputItemInner.termInputIdTwo}">${inputItemInner.termInputLabelTwo}</label>
+                                                <input type="text" class="term-insurance-form-input ${inputItemInner.termInputIdTwo}"
+                                                    data-validation="${inputItemInner.termInputValidationTwo}"
+                                                    id="${inputItemInner.termInputIdTwo}"
+                                                    name="${inputItemInner.termInputIdTwo}"
+                                                    placeholder="${inputItemInner.termInputPlaceholderTwo}"
+                                                    maxlength="${inputItemInner.termInputMaxLengthTwo}">
+                                                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                                                    alt="right-icon-placeholder" class="right-icon-place">
+                                                <span class="error-txt"></span>
+                                            </div>
+                                        </sly>
+                                    </sly>
+                                </sly>
+                                <sly data-sly-list="${inputItem.children}">
+                                    <sly data-sly-test="${item.name=='termSelectMultifieldTwo'}">
+                                        <sly data-sly-list.selectItem="${item.children}">
+                                            <div class="input-div ${selectItem.termHideSelectCheckTwo ? '' : 'dsp-none'}">
+                                                <label for="">${selectItem.selectLabelTwo}</label>
+                                                <div class="dropdown_container term-campaign-dropdown ${selectItem.selectIDTwo}">
+                                                    <div class="dropdown_wrap">
+                                                        <p class="selectedText">Select</p>
+                                                        <ul class="dropdown-content life-assured-dropdown dsp-none"
+                                                            id="${selectDropdownTwo.selectIDTwo}">
+                                                            <sly data-sly-list="${selectItem.children}">
+                                                                <sly data-sly-test="${item.name=='selectDropdownTwo'}">
+                                                                    <sly data-sly-list.selectDropdown="${item.children}">
+                                                                        <li data-value="${selectDropdown.selectValueTwo}"><a
+                                                                                data-value="${selectDropdown.selectValueTwo}">${selectDropdown.selectLabelTwo}</a>
+                                                                        </li>
+                                                                    </sly>
+                                                                </sly>
+                                                            </sly>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <span class="error-txt"></span>
+                                            </div>
+                                        </sly>
+                                    </sly>
+                                </sly>
+                            </div>
+                        </sly>
+                    </sly>
+                </sly>
+                <sly data-sly-test="${properties.iflEmployeeTitle}">
+                    <div class="question-box">
+                        <div class="border-bottom">
+                            <div class="question-main-container">
+                                <div class="question-main-container_left">
+                                    <p class="question-main-container_ques-two">${properties.iflEmployeeTitle}</p>
+                                </div>
+                                <div class="question-main-container_right pointer">
+                                    <div class="radio-container">
+                                        <label class="radio-label"></label>
+                                        <div class="radio-options ">
+                                            <div class="radio-box">
+                                                <div class="radio  ">
+                                                    <input class="radio-input" type="radio" name="indiaFirstStaff.status" value="Y" checked="">
+                                                    <span class="r-value">${properties.iflEmployeeYes}</span>
+                                                </div>
+                                            </div>
+                                            <div class="radio-box">
+                                                <div class="radio active ">
+                                                    <input class="radio-input" type="radio" name="indiaFirstStaff.status" value="N">
+                                                    <span class="r-value">${properties.iflEmployeeNo}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sub-question-content"></div>
+                        </div>
+                    </div>
+                </sly>
+            </div>
+            <button class="proceed-btn" id="proceed-btn"
+            data-sly-test="${properties.proceedButtonName}">${properties.proceedButtonName}</button>
+            <sly data-sly-list="${resource.children}">
+                <sly data-sly-test="${item.name=='checkboxMultifield'}">
+                    <sly data-sly-list.listItem="${item.children}">
+                        <div class="checkbox-wrapper" data-sly-test="${listItem.checkboxLabel}">
+                            <div class="checkbox-div">
+                                <label for="">
+                                    <input type="checkbox" id="${listItem.checkboxID}" value="${listItem.checkboxValue}"
+                                        checked>
+                                    <span class="checkbox"></span>
+                                    <span class="checkbox-label">${listItem.checkboxLabel}</span>
+                                </label>
+                            </div>
+                            <span class="error-checkbox">Please agree to checkbox</span>
+                        </div>
+                    </sly>
+                </sly>
+            </sly>
+            <button class="personalized-quote" id="personalized-quote" data-sucess-redirect="${properties.buttonRedirect}"
+                data-sly-test="${properties.buttonName}">${properties.buttonName}</button>
+        </form>
+    </div>     
+</div>
+
+<div class="staffpopup-container">
+    <div class="staffpopup-container_contain">
+        <div class="title-box">
+            <h1 class="title">${properties.popupTitle}</h1>
+            <img class="cross_Img pointer" src="/content/dam/ifliwebsite/icons/discard-black.svg" alt="cross">
+        </div>
+        <form class="form-container">
+            <div class="input-div">
+                <label for="">${properties.selectLabel}</label>
+                <div class="dropdown_container term-campaign-dropdown">
+                    <div class="dropdown_wrap">
+                        <p class="selectedText">Select</p>
+                        <ul class="dropdown-content life-assured-dropdown dsp-none">
+                            <li data-value="${properties.selectValue}"><a
+                                    data-value="">${properties.selectValue}</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <span class="error-txt"></span>
+            </div>
+            <div class="input-div">
+                <label for="employeeCodeId">${properties.inputLabel}</label>
+                <input type="text" class="employee-popup-input"
+                    data-validation="${properties.inputValidation}"
+                    id=""
+                    name=""
+                    placeholder="${properties.inputPlaceholder}"
+                    maxlength="${properties.inputMaxLength}">
+                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                    alt="right-icon-placeholder" class="right-icon-place">
+                <span class="error-txt"></span>
+            </div>
+        </form>
+        <div class="eterm-ad-confetti-disclaimer">
+            <img src="/content/dam/ifliwebsite/icons/confetti.svg" alt="confetti">
+            <div>
+                ${properties.discountMsg  @ context='html'}
+            </div>
+        </div>
+        <div class="btn-box">
+            <button class="primary-btn">${properties.submitBtnText}</button>
+        </div>
+    </div>
+</div>
