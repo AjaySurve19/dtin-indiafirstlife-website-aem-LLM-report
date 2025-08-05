@@ -147,9 +147,6 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 					stringBuffer.append("AND s.[cq:template]='/conf/ifliwebsite/settings/wcm/templates/podcast-detail-page'");
 				}else  if(identifier.trim().equals("videos")){
 					stringBuffer.append("SELECT * FROM  [dam:Asset] AS s WHERE ISDESCENDANTNODE([" + basepagepath.trim()+"])");
-				}else if(identifier.trim().equals("NomineeBlogs")){
-					stringBuffer.append("SELECT * FROM [cq:PageContent] AS s WHERE ISDESCENDANTNODE([" + basepagepath.trim()+"])");
-					stringBuffer.append("AND s.[cq:template]='/conf/ifliwebsite/settings/wcm/templates/nominee-central-blog-template'");
 				}
 			}
 			logger.info(" Inside Get all getListBlogDetails stringBuffer{}"+stringBuffer);

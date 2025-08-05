@@ -1,7 +1,3 @@
-<sly data-sly-unwrap="${!properties.showBlogFromAuth}" data-sly-use.allblogcardtest="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier='NomineeBlogs',
-    tags='',count='9',
-    basepagepath='/content/ifliwebsite/in/en/nominee-central/blogs',
-    specificpath='',pagepath='',pagetags='',categorypage=''}">
 <!--/* slidder start*/-->
 <section class="slider1">
     <div class="slidder-row">
@@ -23,7 +19,7 @@
             </div>
         </div>
 
-        <sly data-sly-test="${!properties.showBlogFromAuth}" data-sly-list.allblogcard="${resource.children}">
+        <sly data-sly-list.allblogcard="${resource.children}">
             <sly data-sly-test="${allblogcard.name == 'cardMulti'}">
                 <div data-sly-list.card="${allblogcard.children}" class="slide">
                     <div class="${card.cardImgPosition ? 'content2': 'content1'}">
@@ -50,30 +46,6 @@
                 </div>
             </sly>
         </sly>
-        <div data-sly-test="${properties.showBlogFromAuth}" data-sly-list.card="${allblogcardtest.getListBlogDetails['details']}" class="slide">
-            <div class="${cardList.even ? 'content2': 'content1'}">
-                <div data-sly-test="${cardList.even}" class="mask">
-                    <img src="${card.featuredImage}">
-                </div>
-                <div class="box-content">
-                    <img src="/content/dam/ifliwebsite/nominee-page/top_border2.png">
-                    <a data-sly-unwrap="${!card.pageurl}" href="${card.pageurl @ extension='html'}" class="blog-title"><h4>${card.blogtitle}</h4></a>
-                    <p>${card.blog_desc @ context='html'}</p>
-                    <div class="cta">
-                        <a href="${card.pageurl @ extension='html'}">
-                            <button>
-                                <span>Read More</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" height="20" width="30" viewBox="0 0 448 512"><path fill="#ed6625" d="M313.9 216H12c-6.6 0-12 5.4-12 12v56c0 6.6 5.4 12 12 12h301.9v46.1c0 21.4 25.9 32.1 41 17l86.1-86.1c9.4-9.4 9.4-24.6 0-33.9l-86.1-86.1c-15.1-15.1-41-4.4-41 17V216z"/></svg>
-                            </button>
-                        </a>
-                    </div>
-                </div>
-                <div data-sly-test="${cardList.odd}" class="mask">
-                    <img src="${card.featuredImage}">
-                </div>
-            </div>
-        </div>
     </div>
 </section>
-</sly>
 <!--/* slidder End*/-->
