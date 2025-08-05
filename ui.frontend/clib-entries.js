@@ -202,6 +202,9 @@ const languages = {
 const sitemapComponent = {
   sitemap: SOURCE_ROOT + '/clientlibs/sitemap/main.ts',
 }
+const quizpopup = {
+  quizpopupmain: SOURCE_ROOT + '/clientlibs/quiz-popup/quiz-main-popup/main.ts',
+}
 
 const categoryPages = {
   customerReviews: SOURCE_ROOT + '/clientlibs/categoryPages/customerReviews/main.ts',
@@ -245,7 +248,8 @@ const templateEntries = {
   ...esgPageComponents,
   ...categoryPages,
   ...giftcity,
-  ...nomineeComponents
+  ...nomineeComponents,
+  ...quizpopup,
 }
 
 module.exports = { templateEntries };

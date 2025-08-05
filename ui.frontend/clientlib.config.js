@@ -229,6 +229,7 @@ const cliArray = [
   { name: 'documentTable', module: 'term-insurance-revamp'},
   {name: 'newInsurance', module: 'term-insurance-revamp'},
   { name: 'policyContainer', module: 'gift-city'},
+  { name: 'quizpopupmain', module: 'quizpopup' },
 
   { name: 'nomineecommon', module: 'nomineeComponents' },  
   { name: 'nomineeheader', module: 'nomineeComponents' },  
