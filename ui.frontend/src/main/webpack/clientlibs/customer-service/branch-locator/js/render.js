@@ -166,10 +166,11 @@ function getCityAndStateFn() {
 
             // Loop through state list items
             stateDropdown.querySelectorAll('li').forEach(function (stateItem) {
-                const stateValue = stateItem.getAttribute('data-value').toLowerCase();
+                const stateValue = stateItem.getAttribute('data-value').toLowerCase().replace(/[-\s]/g, '');
+                let resultState = result.state.toLowerCase().replace(/[-\s]/g, '');
 
                 // Check if the state's value matches
-                if (stateValue === result.state) {
+                if (stateValue === resultState) {
                     // Simulate the click to select the state
                     stateItem.click();
 
