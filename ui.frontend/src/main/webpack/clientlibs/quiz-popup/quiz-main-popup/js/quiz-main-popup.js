@@ -1152,6 +1152,7 @@ function quizQuestionDataApiSubmission() {
           updateQuizCountdownUI(0);
           quizReseter();
           scoreReseter();
+          $(".quiz-start .slider-container").slick('setPosition');
         })
         .catch(function (error) {
           console.log(error);
