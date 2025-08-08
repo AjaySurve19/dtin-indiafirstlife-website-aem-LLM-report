@@ -64,3 +64,48 @@
         padding-bottom: 32px;
     }
 }
+
+.features-term-insu-container-revamp{
+    background: var(--brand-orange-orange-50, #FFEFE4);
+
+    @include mobile {
+        margin-top: 15px;
+    }
+
+    .cmp-container{
+        gap: 80px !important;
+        @include mobile{
+            gap: 40px !important;
+        }
+    }
+    .image {
+        .cq-dd-image{
+            display: block;
+            margin: 0 auto;
+            max-width: 589px;
+            @include mobile{
+                max-width: 342px;
+            }
+        }
+    }
+    .features-term-insu-container{
+        &.banner{
+            .cmp-container{
+                @include mobile{
+                    flex-direction: column-reverse;
+                }
+                .features-term-insu-teaser {
+                    .cmp-teaser__content {
+                        .cmp-teaser__pretitle {
+                            @include mobile{
+                                font-size: 18px;
+                                line-height: 24px;
+                                letter-spacing: 0px;
+                            }
+                        }
+                    }
+                }
+            }
+        } 
+    }
+}

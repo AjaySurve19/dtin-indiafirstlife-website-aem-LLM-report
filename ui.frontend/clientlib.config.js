@@ -224,7 +224,12 @@ const cliArray = [
   { name: 'nps', module: 'nps' },
   { name: 'npsdump', module: 'npsdump' },
   { name: 'policyReceipt', module: 'policy-receipt' },
+  { name: 'customerReviews', module: 'term-insurance-revamp'},
+  { name: 'termInsuranceForm', module: 'term-insurance-revamp'},
+  { name: 'documentTable', module: 'term-insurance-revamp'},
+  {name: 'newInsurance', module: 'term-insurance-revamp'},
   { name: 'policyContainer', module: 'gift-city'},
+  { name: 'quizpopupmain', module: 'quizpopup' },
 
   { name: 'nomineecommon', module: 'nomineeComponents' },  
   { name: 'nomineeheader', module: 'nomineeComponents' },  
