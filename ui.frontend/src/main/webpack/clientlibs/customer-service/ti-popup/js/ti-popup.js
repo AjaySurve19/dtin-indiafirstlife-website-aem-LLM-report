@@ -4,8 +4,10 @@ document.addEventListener('DOMContentLoaded', function () {
     let crosscloseticontainer = document.querySelector(".ti-popup-main .cross-close-ticontainer");
 
     openticonatiner.addEventListener('click', function () {
-        targetinvestcontainer.style.display = "flex";
-        document.querySelector("body").style.overflow = "hidden";
+        if(targetinvestcontainer){
+            targetinvestcontainer.style.display = "flex";
+            document.querySelector("body").style.overflow = "hidden";
+        }
     });
 
     crosscloseticontainer.addEventListener('click', function () {

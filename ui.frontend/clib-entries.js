@@ -120,6 +120,7 @@ const commonComponents = {
   incometaxcampaign: SOURCE_ROOT + '/clientlibs/incometax-campaign/main.ts',
   sipcalcicomp: SOURCE_ROOT + '/clientlibs/sip-calci/main.ts',
   iflnewsletterform: SOURCE_ROOT + '/clientlibs/ifl-newsletter-form/main.ts',
+  equityPopup: SOURCE_ROOT + '/clientlibs/customer-service/equity-popup/main.ts',
 }
 
 const learnOverviewComponents = {
