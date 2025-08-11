@@ -196,6 +196,7 @@ const cliArray = [
   { name: 'giftplanthankyou', module: 'giftcampaign' },
   { name: 'employeelogin', module: 'common' },
   { name: 'taregetinvestigationpopup', module: 'customerService' },
+  { name: 'equityPopup', module: 'customerService'},
 
   { name: 'hindicommon', module: 'hindi' },
   { name: 'gujraticommon', module: 'gujrati' },
