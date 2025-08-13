@@ -196,6 +196,7 @@ const cliArray = [
   { name: 'giftplanthankyou', module: 'giftcampaign' },
   { name: 'employeelogin', module: 'common' },
   { name: 'taregetinvestigationpopup', module: 'customerService' },
+  { name: 'equityPopup', module: 'customerService'},
 
   { name: 'hindicommon', module: 'hindi' },
   { name: 'gujraticommon', module: 'gujrati' },
@@ -224,7 +225,12 @@ const cliArray = [
   { name: 'nps', module: 'nps' },
   { name: 'npsdump', module: 'npsdump' },
   { name: 'policyReceipt', module: 'policy-receipt' },
+  { name: 'customerReviews', module: 'term-insurance-revamp'},
+  { name: 'termInsuranceForm', module: 'term-insurance-revamp'},
+  { name: 'documentTable', module: 'term-insurance-revamp'},
+  {name: 'newInsurance', module: 'term-insurance-revamp'},
   { name: 'policyContainer', module: 'gift-city'},
+  { name: 'quizpopupmain', module: 'quizpopup' },
 
   { name: 'nomineecommon', module: 'nomineeComponents' },  
   { name: 'nomineeheader', module: 'nomineeComponents' },  

@@ -496,6 +496,14 @@
                                     &:hover {
                                         text-decoration: underline;
                                     }
+
+                                    .new-tag-image{
+                                        img{
+                                            width: 34px;
+                                            height: 15px;
+                                            vertical-align: middle;
+                                        }
+                                    }
                                 }
                             }
 
@@ -1579,6 +1587,18 @@
 
             img {
                 padding-left: 20px;
+            }
+
+            .plan-name-with-tag{
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+
+                .new-tag-image{
+                    width: 34px;
+                    height: 16px;
+                    padding-left: unset;
+                }
             }
         }
     }
