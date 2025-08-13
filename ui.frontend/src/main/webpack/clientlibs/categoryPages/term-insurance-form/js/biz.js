@@ -87,7 +87,7 @@ export function generateLeadCreationRequest() {
 
 
 export function generateGoalsLeadCreation(res) {
-    let leadId = res.leadCreation.Message.split(" ").pop();
+    let leadId = res.Message.split(" ").pop();
     let cookieObj = localStorage.getItem('cookieObj');
 
     if (cookieObj) {
