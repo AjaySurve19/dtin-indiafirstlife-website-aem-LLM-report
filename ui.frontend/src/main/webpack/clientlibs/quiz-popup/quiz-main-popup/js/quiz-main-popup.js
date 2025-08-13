@@ -123,6 +123,10 @@ const feedbackradioButtons = document.querySelectorAll(
   '.radio-buttons__wrapper input[type="radio"]'
 );
 
+const feedbackInputField = document.querySelectorAll(
+  '.quiz-start .filling-form-container .mcq-main__wrapper input[type="text"]'
+);
+
 //timer sesssions variables
 let countdownInterval = null; // to store the interval ID
 let countdownValue = 4; // starting countdown number (4 seconds)
@@ -960,6 +964,69 @@ feedbackradioButtons.forEach((radio) => {
 
     // Step 1: Find the current .mcq-main__wrapper (the ancestor of this radio button)
     const currentMcqWrapper = radio.closest(".mcq-main__wrapper");
+    const errorTxt = currentMcqWrapper.querySelector(".error-txt");
+    if (errorTxt) {
+      if (errorTxt.classList.contains("dsp-block")) {
+        errorTxt.classList.remove("dsp-block");
+      }
+    }
+
+    if (!currentMcqWrapper) return;
+
+    // Step 2: Try to get the next .mcq-main__wrapper sibling
+    let nextMcqWrapper = currentMcqWrapper.nextElementSibling;
+
+    while (
+      nextMcqWrapper &&
+      !nextMcqWrapper.classList.contains("mcq-main__wrapper")
+    ) {
+      nextMcqWrapper = nextMcqWrapper.nextElementSibling;
+    }
+
+    if (nextMcqWrapper) {
+      // Step 3: If found, show it
+      nextMcqWrapper.style.display = "block";
+      const errorTxt = nextMcqWrapper.querySelector(".error-txt");
+      if (errorTxt) {
+        if (errorTxt.classList.contains("dsp-block")) {
+          errorTxt.classList.remove("dsp-block");
+        }
+      }
+      // Scroll to it smoothly
+      nextMcqWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      // Step 4: If not found, show the .navigation-btn__wrapper after .radio-btn-questions__wrapper
+      const parentWrapper = currentMcqWrapper.closest(
+        ".radio-btn-questions__wrapper"
+      );
+
+      if (parentWrapper) {
+        let nextNavWrapper = parentWrapper.nextElementSibling;
+
+        // Look for the next .navigation-btn__wrapper
+        while (
+          nextNavWrapper &&
+          !nextNavWrapper.classList.contains("navigation-btn__wrapper")
+        ) {
+          nextNavWrapper = nextNavWrapper.nextElementSibling;
+        }
+
+        if (nextNavWrapper) {
+          nextNavWrapper.style.display = "flex";
+          nextNavWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+  });
+});
+
+// this function is the click event listener of the radio buttons
+feedbackInputField.forEach((inputField) => {
+  inputField.addEventListener("focusout", () => {
+    console.log(`Entered value in feedback input: ${inputField.value}`);
+
+    // Step 1: Find the current .mcq-main__wrapper (the ancestor of this radio button)
+    const currentMcqWrapper = inputField.closest(".mcq-main__wrapper");
     const errorTxt = currentMcqWrapper.querySelector(".error-txt");
     if (errorTxt) {
       if (errorTxt.classList.contains("dsp-block")) {

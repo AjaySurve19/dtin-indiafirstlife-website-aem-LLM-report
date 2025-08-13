@@ -225,6 +225,13 @@
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                     fieldLabel="Enter Question"
                                                                                     name="./question"/>
+                                                                                <input-field
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                    name="./inputField"
+                                                                                    text="Check this to show textfield"
+                                                                                    uncheckedValue="false"
+                                                                                    value="{Boolean}true"/>
                                                                                 <answer-options
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     jcr:title="Options"
@@ -286,6 +293,13 @@
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                     fieldLabel="Enter Question"
                                                                                     name="./question"/>
+                                                                                    <input-field
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                        name="./inputField"
+                                                                                        text="Check this to show textfield"
+                                                                                        uncheckedValue="false"
+                                                                                        value="{Boolean}true"/>
                                                                                 <answer-options
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     jcr:title="Options"

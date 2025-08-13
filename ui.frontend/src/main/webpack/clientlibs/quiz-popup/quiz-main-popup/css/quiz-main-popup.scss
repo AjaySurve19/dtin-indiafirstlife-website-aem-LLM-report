@@ -2028,6 +2028,24 @@
                                 }
 
                             }
+                            .input-wrapper{
+                                margin-top: 18px;
+                                .input-field{
+                                    background: transparent;
+                                    border: 1px solid #dedcdd;
+                                    border-radius: 8px;
+                                    color: #221f20;
+                                    font-family: $gotham-pro;
+                                    font-size: 14px;
+                                    font-weight: 500;
+                                    letter-spacing: -.2px;
+                                    line-height: 16.24px;
+                                    padding: 14px 1pc;
+                                    position: relative;
+                                    width: 100%;
+                                    z-index: 1;
+                                }
+                            }
 
                             .error-txt {
                                 margin-top: 18px;
