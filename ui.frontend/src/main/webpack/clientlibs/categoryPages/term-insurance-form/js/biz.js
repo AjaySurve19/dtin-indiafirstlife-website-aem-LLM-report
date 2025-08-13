@@ -18,12 +18,12 @@ export function generateLeadCreationRequest() {
     let firstName = fullName[0].trim();
     let lastName = fullName[1].trim();
 
-    let formattedIncome = cookieObj.incomeip;
-    let incomeFormatted = "0.00";
-    if (formattedIncome) {
-        let cleanIncome = formattedIncome.replace(/,/g, '');
-       incomeFormatted = parseFloat(cleanIncome).toFixed(2);
-    }
+    //let formattedIncome = cookieObj.incomeip;
+    // let incomeFormatted = "0.00";
+    // if (formattedIncome) {
+    //     let cleanIncome = formattedIncome.replace(/,/g, '');
+    //    incomeFormatted = parseFloat(cleanIncome).toFixed(2);
+    // }
 
     let staffPopupDetails = localStorage.getItem('staffPopupDetails');
     let indiaFirstStaff = { status: "N" };
@@ -47,7 +47,7 @@ export function generateLeadCreationRequest() {
         "lastname": lastName,
         "mobileNumber": cookieObj.mobileNo ? cookieObj.mobileNo : "",
         // "income": "",
-        "income": incomeFormatted ? incomeFormatted : "",
+        "income": cookieObj.incomeip ? Number(cookieObj.incomeip.replace(/,/g, '')) : "",
         // "income": cookieObj.income ? Number(cookieObj.income.replace(/,/g, '')) : "",
         "gender": cookieObj.gender ? cookieObj.gender : "",
         "buyFor": cookieObj.buyFor ? cookieObj.buyFor : "",
@@ -220,7 +220,7 @@ export function generateGoalsLeadCreation(res) {
                 "City": "",
                 "occupation": cookieObj?.occupation,
                 "educationType": cookieObj?.educationalQualification,
-                "annualIncome": cookieObj.incomeip ? cookieObj.incomeip : "",
+                "annualIncome": cookieObj.incomeip ? Number(cookieObj.incomeip.replace(/,/g, '')) : "",
                 "smoking": isSmoking,
                 "residentialstatus": cookieObj.resident || 0,
                 "indiaFirstStaff": indiaFirstStaff,
