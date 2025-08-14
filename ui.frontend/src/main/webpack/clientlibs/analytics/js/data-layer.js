@@ -1778,3 +1778,63 @@ export function pwaiconClick(ctaText,componentName,productId){
         }
     })
 }
+
+//when user click on play now
+export function quizplaynowctaClick(ctaText,ctaTitle,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"quizplaynowctaClick",
+        "data":{
+            "ctaText":ctaText,
+            "ctaTitle":ctaTitle,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user click on start now india in a minute popup
+export function quizStart(ctaText,ctaTitle,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"quizStart",
+        "data":{
+            "ctaText":ctaText,
+            "ctaTitle":ctaTitle,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user successfully submit the india in a minute quiz
+export function quizComplete(componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"quizComplete",
+        "data":{
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+//when user click on submit on quiz form
+export function quizformSubmit(optedOption,coverageAmount,planName,expectedReturn,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"quizformSubmit",
+        "data":{
+            "optedOption":optedOption,
+            "coverageAmount":coverageAmount,
+            "planName":planName,
+            "expectedReturn":expectedReturn,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
