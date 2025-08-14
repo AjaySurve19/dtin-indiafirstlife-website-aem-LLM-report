@@ -1123,26 +1123,38 @@ function validateRadioQuestions(activePageStepIndex, clickedIndex = null) {
   let allAnswered = true;
 
   allQuestions.forEach((wrapper) => {
-    const radioButtons = wrapper.querySelectorAll('input[type="radio"]');
+    const radioButtons = wrapper.querySelectorAll('input');
     const nameSet = new Set();
+    if(wrapper.dataset.inputType == 'radio'){
+      // Collect all unique name attributes in this group
+      radioButtons.forEach((radio) => nameSet.add(radio.name));
 
-    // Collect all unique name attributes in this group
-    radioButtons.forEach((radio) => nameSet.add(radio.name));
+      let isAnyChecked = false;
+      nameSet.forEach((name) => {
+        if (wrapper.querySelector(`input[name="${name}"]:checked`)) {
+          isAnyChecked = true;
+        }
+      });
 
-    let isAnyChecked = false;
-    nameSet.forEach((name) => {
-      if (wrapper.querySelector(`input[name="${name}"]:checked`)) {
-        isAnyChecked = true;
+      const errorTxt = wrapper.querySelector(".error-txt");
+
+      if (!isAnyChecked) {
+        allAnswered = false;
+        if (errorTxt) errorTxt.classList.add("dsp-block");
+      } else {
+        if (errorTxt) errorTxt.classList.remove("dsp-block");
       }
-    });
-
-    const errorTxt = wrapper.querySelector(".error-txt");
-
-    if (!isAnyChecked) {
-      allAnswered = false;
-      if (errorTxt) errorTxt.classList.add("dsp-block");
-    } else {
-      if (errorTxt) errorTxt.classList.remove("dsp-block");
+    }
+    else if(wrapper.dataset.inputType == 'text'){
+      radioButtons.forEach(function(inp){
+        const errorTxt = wrapper.querySelector(".error-txt");
+        if (inp.value == '') {
+          allAnswered = false;
+          if (errorTxt) errorTxt.classList.add("dsp-block");
+        } else {
+          if (errorTxt) errorTxt.classList.remove("dsp-block");
+        }
+      });
     }
   });
 
