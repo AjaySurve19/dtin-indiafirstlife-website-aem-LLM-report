@@ -1021,12 +1021,11 @@ feedbackradioButtons.forEach((radio) => {
   });
 });
 
-// this function is the click event listener of the radio buttons
+// this function is the event listener of the inputfield
 feedbackInputField.forEach((inputField) => {
   inputField.addEventListener("focusout", () => {
     console.log(`Entered value in feedback input: ${inputField.value}`);
 
-    // Step 1: Find the current .mcq-main__wrapper (the ancestor of this radio button)
     const currentMcqWrapper = inputField.closest(".mcq-main__wrapper");
     const errorTxt = currentMcqWrapper.querySelector(".error-txt");
     if (errorTxt) {
@@ -1037,7 +1036,6 @@ feedbackInputField.forEach((inputField) => {
 
     if (!currentMcqWrapper) return;
 
-    // Step 2: Try to get the next .mcq-main__wrapper sibling
     let nextMcqWrapper = currentMcqWrapper.nextElementSibling;
 
     while (
@@ -1048,7 +1046,6 @@ feedbackInputField.forEach((inputField) => {
     }
 
     if (nextMcqWrapper) {
-      // Step 3: If found, show it
       nextMcqWrapper.style.display = "block";
       const errorTxt = nextMcqWrapper.querySelector(".error-txt");
       if (errorTxt) {
@@ -1059,7 +1056,6 @@ feedbackInputField.forEach((inputField) => {
       // Scroll to it smoothly
       nextMcqWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
-      // Step 4: If not found, show the .navigation-btn__wrapper after .radio-btn-questions__wrapper
       const parentWrapper = currentMcqWrapper.closest(
         ".radio-btn-questions__wrapper"
       );
@@ -1067,7 +1063,6 @@ feedbackInputField.forEach((inputField) => {
       if (parentWrapper) {
         let nextNavWrapper = parentWrapper.nextElementSibling;
 
-        // Look for the next .navigation-btn__wrapper
         while (
           nextNavWrapper &&
           !nextNavWrapper.classList.contains("navigation-btn__wrapper")
