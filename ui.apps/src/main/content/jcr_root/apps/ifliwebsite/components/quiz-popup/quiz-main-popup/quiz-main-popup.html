@@ -516,13 +516,13 @@
                                 data-sly-list.feedbackQuestions="${resource.children}">
                                 <sly data-sly-test="${feedbackQuestions.name == 'questionMulti'}">
                                     <div data-sly-repeat.feedbackQuestion="${feedbackQuestions.children}"
-                                        class="mcq-main__wrapper">
+                                        class="mcq-main__wrapper" data-input-type="${feedbackQuestion.inputField ? 'text' : 'radio'}">
                                         <sly
                                             data-sly-test.questionId="${'ipp-{0}' @ format =[feedbackQuestionList.count]}">
                                             <div class="question__wrapper">
                                                 <p class="question__txt">${feedbackQuestion.question}</p>
                                             </div>
-                                            <div class="radio-buttons__wrapper"
+                                            <div data-sly-test="${!feedbackQuestion.inputField}" class="radio-buttons__wrapper"
                                                 data-sly-list.options="${feedbackQuestion.children}">
                                                 <sly data-sly-test="${options.name == 'answerOptions'}">
                                                     <div data-sly-repeat.option="${options.children}"
@@ -539,7 +539,10 @@
                                                     </div>
                                                 </sly>
                                             </div>
-                                            <p class="error-txt">Please Select any one of the following options.</p>
+                                            <div data-sly-test="${feedbackQuestion.inputField}" class="input-wrapper"> 
+                                                <input type="text" class="input-field" placeholder="${feedbackQuestion.placeholder}" id="${questionId}" >
+                                            </div>
+                                            <p class="error-txt"> ${feedbackQuestion.errorMessage ? feedbackQuestion.errorMessage : 'Please Select any one of the following options.'}</p>
                                         </sly>
                                     </div>
                                 </sly>
@@ -558,13 +561,13 @@
                                 data-sly-list.adfeedbackQuestions="${resource.children}">
                                 <sly data-sly-test="${adfeedbackQuestions.name == 'adquestionMulti'}">
                                     <div data-sly-repeat.adfeedbackQuestion="${adfeedbackQuestions.children}"
-                                        class="mcq-main__wrapper">
+                                        class="mcq-main__wrapper" data-input-type="${adfeedbackQuestion.inputField ? 'text' : 'radio'}">
                                         <sly
                                             data-sly-test.adquestionId="${'ad-{0}' @ format =[adfeedbackQuestionList.count]}">
                                             <div class="question__wrapper">
                                                 <p class="question__txt">${adfeedbackQuestion.question}</p>
                                             </div>
-                                            <div class="radio-buttons__wrapper"
+                                            <div data-sly-test="${!adfeedbackQuestion.inputField}" class="radio-buttons__wrapper"
                                                 data-sly-list.adoptions="${adfeedbackQuestion.children}">
                                                 <sly data-sly-test="${adoptions.name == 'adanswerOptions'}">
                                                     <div data-sly-repeat.adoption="${adoptions.children}"
@@ -581,7 +584,10 @@
                                                     </div>
                                                 </sly>
                                             </div>
-                                            <p class="error-txt">Please Select any one of the following options.</p>
+                                            <div data-sly-test="${adfeedbackQuestion.inputField}" class="input-wrapper"> 
+                                                <input type="text" class=" input-field" placeholder="${adfeedbackQuestion.placeholder}" id="${adquestionId}" >
+                                            </div>
+                                            <p class="error-txt">${adfeedbackQuestion.errorMessage ? adfeedbackQuestion.errorMessage : 'Please Select any one of the following options.'}</p>
                                         </sly>
                                     </div>
                                 </sly>

@@ -123,6 +123,10 @@ const feedbackradioButtons = document.querySelectorAll(
   '.radio-buttons__wrapper input[type="radio"]'
 );
 
+const feedbackInputField = document.querySelectorAll(
+  '.quiz-start .filling-form-container .mcq-main__wrapper input[type="text"]'
+);
+
 //timer sesssions variables
 let countdownInterval = null; // to store the interval ID
 let countdownValue = 4; // starting countdown number (4 seconds)
@@ -1016,6 +1020,69 @@ feedbackradioButtons.forEach((radio) => {
   });
 });
 
+// this function is the click event listener of the radio buttons
+feedbackInputField.forEach((inputField) => {
+  inputField.addEventListener("focusout", () => {
+    console.log(`Entered value in feedback input: ${inputField.value}`);
+
+    // Step 1: Find the current .mcq-main__wrapper (the ancestor of this radio button)
+    const currentMcqWrapper = inputField.closest(".mcq-main__wrapper");
+    const errorTxt = currentMcqWrapper.querySelector(".error-txt");
+    if (errorTxt) {
+      if (errorTxt.classList.contains("dsp-block")) {
+        errorTxt.classList.remove("dsp-block");
+      }
+    }
+
+    if (!currentMcqWrapper) return;
+
+    // Step 2: Try to get the next .mcq-main__wrapper sibling
+    let nextMcqWrapper = currentMcqWrapper.nextElementSibling;
+
+    while (
+      nextMcqWrapper &&
+      !nextMcqWrapper.classList.contains("mcq-main__wrapper")
+    ) {
+      nextMcqWrapper = nextMcqWrapper.nextElementSibling;
+    }
+
+    if (nextMcqWrapper) {
+      // Step 3: If found, show it
+      nextMcqWrapper.style.display = "block";
+      const errorTxt = nextMcqWrapper.querySelector(".error-txt");
+      if (errorTxt) {
+        if (errorTxt.classList.contains("dsp-block")) {
+          errorTxt.classList.remove("dsp-block");
+        }
+      }
+      // Scroll to it smoothly
+      nextMcqWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      // Step 4: If not found, show the .navigation-btn__wrapper after .radio-btn-questions__wrapper
+      const parentWrapper = currentMcqWrapper.closest(
+        ".radio-btn-questions__wrapper"
+      );
+
+      if (parentWrapper) {
+        let nextNavWrapper = parentWrapper.nextElementSibling;
+
+        // Look for the next .navigation-btn__wrapper
+        while (
+          nextNavWrapper &&
+          !nextNavWrapper.classList.contains("navigation-btn__wrapper")
+        ) {
+          nextNavWrapper = nextNavWrapper.nextElementSibling;
+        }
+
+        if (nextNavWrapper) {
+          nextNavWrapper.style.display = "flex";
+          nextNavWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+  });
+});
+
 /*this function is the master validator of every stepper pages call this and this function will automatically 
 detect which page is that and automatically validate what it needs to */
 function masterValidater(clickedIndex) {
@@ -1056,26 +1123,38 @@ function validateRadioQuestions(activePageStepIndex, clickedIndex = null) {
   let allAnswered = true;
 
   allQuestions.forEach((wrapper) => {
-    const radioButtons = wrapper.querySelectorAll('input[type="radio"]');
+    const radioButtons = wrapper.querySelectorAll('input');
     const nameSet = new Set();
+    if(wrapper.dataset.inputType == 'radio'){
+      // Collect all unique name attributes in this group
+      radioButtons.forEach((radio) => nameSet.add(radio.name));
 
-    // Collect all unique name attributes in this group
-    radioButtons.forEach((radio) => nameSet.add(radio.name));
+      let isAnyChecked = false;
+      nameSet.forEach((name) => {
+        if (wrapper.querySelector(`input[name="${name}"]:checked`)) {
+          isAnyChecked = true;
+        }
+      });
 
-    let isAnyChecked = false;
-    nameSet.forEach((name) => {
-      if (wrapper.querySelector(`input[name="${name}"]:checked`)) {
-        isAnyChecked = true;
+      const errorTxt = wrapper.querySelector(".error-txt");
+
+      if (!isAnyChecked) {
+        allAnswered = false;
+        if (errorTxt) errorTxt.classList.add("dsp-block");
+      } else {
+        if (errorTxt) errorTxt.classList.remove("dsp-block");
       }
-    });
-
-    const errorTxt = wrapper.querySelector(".error-txt");
-
-    if (!isAnyChecked) {
-      allAnswered = false;
-      if (errorTxt) errorTxt.classList.add("dsp-block");
-    } else {
-      if (errorTxt) errorTxt.classList.remove("dsp-block");
+    }
+    else if(wrapper.dataset.inputType == 'text'){
+      radioButtons.forEach(function(inp){
+        const errorTxt = wrapper.querySelector(".error-txt");
+        if (inp.value == '') {
+          allAnswered = false;
+          if (errorTxt) errorTxt.classList.add("dsp-block");
+        } else {
+          if (errorTxt) errorTxt.classList.remove("dsp-block");
+        }
+      });
     }
   });
 
@@ -1250,16 +1329,33 @@ function getAnswersOfRadioButtons(index) {
     const questionText = questionTextElement
       ? questionTextElement.innerText.trim()
       : `Question ${questionIndex}`;
-
-    const selectedOption = questionBlock.querySelector(
-      'input[type="radio"]:checked'
-    );
-    if (selectedOption) {
+    var selectedOption;
+    if(questionBlock.dataset.inputType == 'radio'){
+      selectedOption = questionBlock.querySelector(
+        'input[type="radio"]:checked'
+      );
+    }
+    else if(questionBlock.dataset.inputType == 'text'){
+      selectedOption = questionBlock.querySelector(
+        'input[type="text"]'
+      );
+    }
+    if (selectedOption && questionBlock.dataset.inputType == 'radio') {
       const label = questionBlock.querySelector(
         `label[for="${selectedOption.id}"] .radio-text`
       );
       const answerText = label ? label.innerText.trim() : "Unknown Answer";
 
+      const questionKey = `question${questionIndex}`;
+      const answerKey = `answer${questionIndex}`;
+
+      results.push({
+        [questionKey]: questionText,
+        [answerKey]: answerText,
+      });
+    }
+    else if(selectedOption && questionBlock.dataset.inputType == 'text'){
+      const answerText = selectedOption?.value;
       const questionKey = `question${questionIndex}`;
       const answerKey = `answer${questionIndex}`;
 
