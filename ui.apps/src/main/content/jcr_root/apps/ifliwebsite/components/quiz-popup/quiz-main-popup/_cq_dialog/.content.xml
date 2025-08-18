@@ -224,7 +224,9 @@
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                     fieldLabel="Enter Question"
-                                                                                    name="./question"/>
+                                                                                    name="./question"
+                                                                                    required="{Boolean}true"
+                                                                                    requiredMessage="This field is required"/>
                                                                                 <input-field
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
@@ -232,6 +234,17 @@
                                                                                     text="Check this to show textfield"
                                                                                     uncheckedValue="false"
                                                                                     value="{Boolean}true"/>
+                                                                                <input-placeholder
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                    fieldLabel="Enter Input Placeholder"
+                                                                                    name="./placeholder"/>
+                                                                                <error-validation-text
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                    fieldLabel="Enter Validation message"
+                                                                                    fieldDescription="message to show when user enters wrong input or does not select any option"
+                                                                                    name="./errorMessage"/>
                                                                                 <answer-options
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     jcr:title="Options"
@@ -292,14 +305,27 @@
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                     fieldLabel="Enter Question"
-                                                                                    name="./question"/>
-                                                                                    <input-field
-                                                                                        jcr:primaryType="nt:unstructured"
-                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
-                                                                                        name="./inputField"
-                                                                                        text="Check this to show textfield"
-                                                                                        uncheckedValue="false"
-                                                                                        value="{Boolean}true"/>
+                                                                                    name="./question"
+                                                                                    required="{Boolean}true"
+                                                                                    requiredMessage="This field is required"/>
+                                                                                <input-field
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                    name="./inputField"
+                                                                                    text="Check this to show textfield"
+                                                                                    uncheckedValue="false"
+                                                                                    value="{Boolean}true"/>
+                                                                                <input-placeholder
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                    fieldLabel="Enter Input Placeholder"
+                                                                                    name="./placeholder"/>
+                                                                                <error-validation-text
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                    fieldLabel="Enter Validation message"
+                                                                                    fieldDescription="message to show when user enters wrong input or does not select any option"
+                                                                                    name="./errorMessage"/>
                                                                                 <answer-options
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     jcr:title="Options"

@@ -1329,16 +1329,33 @@ function getAnswersOfRadioButtons(index) {
     const questionText = questionTextElement
       ? questionTextElement.innerText.trim()
       : `Question ${questionIndex}`;
-
-    const selectedOption = questionBlock.querySelector(
-      'input[type="radio"]:checked'
-    );
-    if (selectedOption) {
+    var selectedOption;
+    if(questionBlock.dataset.inputType == 'radio'){
+      selectedOption = questionBlock.querySelector(
+        'input[type="radio"]:checked'
+      );
+    }
+    else if(questionBlock.dataset.inputType == 'text'){
+      selectedOption = questionBlock.querySelector(
+        'input[type="text"]'
+      );
+    }
+    if (selectedOption && questionBlock.dataset.inputType == 'radio') {
       const label = questionBlock.querySelector(
         `label[for="${selectedOption.id}"] .radio-text`
       );
       const answerText = label ? label.innerText.trim() : "Unknown Answer";
 
+      const questionKey = `question${questionIndex}`;
+      const answerKey = `answer${questionIndex}`;
+
+      results.push({
+        [questionKey]: questionText,
+        [answerKey]: answerText,
+      });
+    }
+    else if(selectedOption && questionBlock.dataset.inputType == 'text'){
+      const answerText = selectedOption?.value;
       const questionKey = `question${questionIndex}`;
       const answerKey = `answer${questionIndex}`;
 

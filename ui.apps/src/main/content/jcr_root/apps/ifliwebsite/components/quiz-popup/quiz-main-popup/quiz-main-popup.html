@@ -540,9 +540,9 @@
                                                 </sly>
                                             </div>
                                             <div data-sly-test="${feedbackQuestion.inputField}" class="input-wrapper"> 
-                                                <input type="text" class="input-field" placeholder="Enter Answer" id="${questionId}" >
+                                                <input type="text" class="input-field" placeholder="${feedbackQuestion.placeholder}" id="${questionId}" >
                                             </div>
-                                            <p class="error-txt">Please Select any one of the following options.</p>
+                                            <p class="error-txt"> ${feedbackQuestion.errorMessage ? feedbackQuestion.errorMessage : 'Please Select any one of the following options.'}</p>
                                         </sly>
                                     </div>
                                 </sly>
@@ -585,9 +585,9 @@
                                                 </sly>
                                             </div>
                                             <div data-sly-test="${adfeedbackQuestion.inputField}" class="input-wrapper"> 
-                                                <input type="text" class=" input-field" placeholder="Enter Answer" id="${adquestionId}" >
+                                                <input type="text" class=" input-field" placeholder="${adfeedbackQuestion.placeholder}" id="${adquestionId}" >
                                             </div>
-                                            <p class="error-txt">Please Select any one of the following options.</p>
+                                            <p class="error-txt">${adfeedbackQuestion.errorMessage ? adfeedbackQuestion.errorMessage : 'Please Select any one of the following options.'}</p>
                                         </sly>
                                     </div>
                                 </sly>
