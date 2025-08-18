@@ -1,3 +1,4 @@
+import { quizComplete, quizformSubmit } from "../../../analytics/js/data-layer";
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { callTokenization, sendFeedbackFormApi, sendQuizResult } from "./api";
 
@@ -1184,6 +1185,7 @@ function feedbackFormApiSubmission() {
           //if it reaches this block that means the api send us a success response
           console.log(res);
           var res = JSON.parse(aes.decrypt(secretKey, res.response)); // will write after api success
+          quizformSubmit('','','','',"india in a minute popup",'');
           containerManagement(thankYouContainer);
         })
         .catch(function (error) {
@@ -1232,6 +1234,7 @@ function quizQuestionDataApiSubmission() {
           quizReseter();
           scoreReseter();
           $(".quiz-start .slider-container").slick('setPosition');
+          quizComplete('india in a minute popup',''); /* Analytics for result page  */
         })
         .catch(function (error) {
           console.log(error);
@@ -1295,8 +1298,8 @@ export function gatherQuizQuestionsDataInObject() {
 //this function will gather all the data from the feedback form and put it inside the object
 export function gatherFeedbackDataInObject() {
   let basicDetails = getFormData();
-  let answersOfTwo = getAnswersOfRadioButtons("2");
-  let answersOfThree = getAnswersOfRadioButtons("3");
+  let answersOfTwo = getAnswersOfRadioButtons("2",0);
+  let answersOfThree = getAnswersOfRadioButtons("3",answersOfTwo.length);
   //if you want to seprate these radio answers then you can easily seprate in future , but as of now the requirement is not there so I'm just Mixing both of them
   let bothAnswersTwoAndThreeCombined = [...answersOfTwo, ...answersOfThree];
   let formWholeData = {
@@ -1312,7 +1315,7 @@ export function gatherFeedbackDataInObject() {
 }
 
 //the below function will get the question and answer of all the radio buttons present in every section just pass the index number
-function getAnswersOfRadioButtons(index) {
+function getAnswersOfRadioButtons(index,ansoftwoLen) {
   const radioButtonAnswerMainWrapper = document.querySelector(
     `.form-user-input-container[data-stepperShow="${index}"]`
   );
@@ -1322,7 +1325,7 @@ function getAnswersOfRadioButtons(index) {
   const questions = wrapper.querySelectorAll(".mcq-main__wrapper");
 
   const results = [];
-  let questionIndex = 1;
+  let questionIndex = 1 + ansoftwoLen;
 
   questions.forEach((questionBlock) => {
     const questionTextElement = questionBlock.querySelector(".question__txt");

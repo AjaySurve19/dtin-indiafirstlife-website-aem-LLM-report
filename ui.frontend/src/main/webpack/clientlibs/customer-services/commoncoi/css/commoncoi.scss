@@ -140,6 +140,8 @@
 
                                             }
                                             .dropdown-content{
+                                                max-height: 180px;
+                                                overflow-x: auto;
                                                 li{
                                                     padding: 14px 16px;
                                                     width: 100%;
