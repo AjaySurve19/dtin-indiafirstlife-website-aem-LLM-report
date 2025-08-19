@@ -718,6 +718,7 @@
                             line-height: 23px;
                             text-align: center;
                             cursor: pointer;
+                            user-select: none;
 
                             // opacity: 0;
                             // pointer-events: none; // prevent clicks while hidden

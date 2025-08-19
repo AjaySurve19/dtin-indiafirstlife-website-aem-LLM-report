@@ -273,8 +273,9 @@ if (playAgainButton) {
 }
 
 if (shareButton) {
+  var shareMessage = shareButton.dataset.shareMessage;
   shareButton.addEventListener("click", (event) => {
-    shareFunctionality();
+    shareFunctionality(shareMessage);
   });
 }
 
@@ -461,8 +462,11 @@ function removeMainQuizPromptPopup() {
 }
 
 //the below function is to share the result score it will call a library and then use it and then it will screenshot it and open up the share functionality which is by default in application
-async function shareFunctionality() {
+async function shareFunctionality(shareMessage) {
   // 1. Load html2canvas dynamically if not already available
+
+  let messageShare = shareMessage ? shareMessage : 'Check out my quiz result!';
+
   if (typeof html2canvas === "undefined") {
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");
@@ -491,7 +495,7 @@ async function shareFunctionality() {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({
         title: "Quiz Result",
-        text: "Check out my quiz result!",
+        text: messageShare,
         files: [file],
       });
     } else {
