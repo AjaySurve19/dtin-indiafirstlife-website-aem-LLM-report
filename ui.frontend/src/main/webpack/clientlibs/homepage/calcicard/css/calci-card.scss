@@ -451,6 +451,10 @@
                                     }
                                 }
                                 .cmp-teaser__description{
+                                    overflow-y: auto;
+                                    height: 150px;
+                                    scrollbar-width: none;
+
                                     ul {
                                         list-style: none; 
                                         padding-left: 0;
