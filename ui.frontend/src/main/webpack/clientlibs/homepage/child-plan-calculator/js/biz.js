@@ -19,12 +19,12 @@ export function generateLeadCreationRequest() {
     let firstName = fullName[0].trim();
     let lastName = fullName[1].trim();
 
-    let formattedIncome = cookieObj.amountincome;
-    let incomeFormatted = "0.00";
-    if (formattedIncome) {
-        let cleanIncome = formattedIncome.replace(/,/g, '');
-       incomeFormatted = parseFloat(cleanIncome).toFixed(2);
-    }
+    // let formattedIncome = cookieObj.amountincome;
+    // let incomeFormatted = "0.00";
+    // if (formattedIncome) {
+    //     let cleanIncome = formattedIncome.replace(/,/g, '');
+    //    incomeFormatted = parseFloat(cleanIncome).toFixed(2);
+    // }
 
     let leadCreationReqObj = {
         "source": "Homepage Goals",
@@ -34,8 +34,8 @@ export function generateLeadCreationRequest() {
         "middlename": "",
         "lastname": lastName,
         "mobileNumber": cookieObj.mobileNo,
-        "income" : incomeFormatted ? incomeFormatted : "",
-        // "income": cookieObj.income ? Number(cookieObj.income.replace(/,/g, '')) : "",
+        // "income" : incomeFormatted ? incomeFormatted : "",
+        "income": cookieObj.amountincome ? Number(cookieObj.amountincome.replace(/,/g, '')) : "",
         "gender": cookieObj.gender,
         "AnnualSavingsRequiredforCRM": "",
         "applicationno": "",
@@ -72,7 +72,7 @@ export function generateLeadCreationRequest() {
 
 export function generateGoalsLeadCreation(res, popupParentEle) {
 
-    let leadId = res.leadCreation.Message.split(" ").pop();
+    let leadId = res.Message.split(" ").pop();
     let cookieObj = localStorage.getItem('cookieObj');
 
     if (cookieObj) {
@@ -192,7 +192,7 @@ export function generateGoalsLeadCreation(res, popupParentEle) {
                 "City": "",
                 "occupation": mappedChoicesOccupation[cookieObj?.occupation],
                 "educationType": mappedChoices[cookieObj?.education],
-                "annualIncome": cookieObj?.amountincome,
+                "annualIncome": cookieObj.amountincome ? Number(cookieObj.amountincome.replace(/,/g, '')) : "",
                 "smoking": cookieObj?.comments_smoker ? cookieObj.comments_smoker.includes('Yes') ? "Y" : "N" : "",
                 "residentialstatus": residentialstatus ? residentialstatus : "RNT",
             },

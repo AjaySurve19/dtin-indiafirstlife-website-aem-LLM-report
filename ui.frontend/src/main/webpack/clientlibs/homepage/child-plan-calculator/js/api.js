@@ -5,7 +5,10 @@ export function callTokenization() {
     return new Promise(function (resolve, reject) {
         let apiUrl = apiConfig.tokenbasedapi;
         var data = new FormData();
-        data.append("siteidentifier", "leadCreateAuth");
+        // data.append("siteidentifier", "leadCreateAuth");
+        data.append("siteidentifier", "api_sf_tokenization");
+
+
         //var data = "grant_type=client_credentials";
 
         // var data = "client_id=ff82fdc39d4a4a36a31683ab5f60aedf" +
@@ -40,13 +43,22 @@ export function callGetLeadCreationApi(access_token) {
         var requestData = generateLeadCreationRequest();
         
         var requestJson = {
-            "requestJson":  {"data": aes.encrypt(secretKey,JSON.stringify(requestData))},
+            "requestJson": requestData,
             "headerJson": {
                 "Authorization": "Bearer " + access_token,
-                "Content-Type": "application/json"
             }
-        };
-        let apiUrl = apiConfig.leadCreateApi;
+        }
+
+        let apiUrl = apiConfig.leadCreation;
+        
+        // var requestJson = {
+        //     "requestJson":  {"data": aes.encrypt(secretKey,JSON.stringify(requestData))},
+        //     "headerJson": {
+        //         "Authorization": "Bearer " + access_token,
+        //         "Content-Type": "application/json"
+        //     }
+        // };
+        // let apiUrl = apiConfig.leadCreateApi;
        
         callPostAPI(apiUrl, requestJson).then(function (resp) {
 

@@ -68,7 +68,7 @@ chidPlanSections.forEach((section) => {
 
                             callTokenization().then(function (access_token) {
                                 callGetLeadCreationApi(access_token).then(function (res) {
-                                    var res = JSON.parse(aes.decrypt(secretKey,res.response));
+                                    // var res = JSON.parse(aes.decrypt(secretKey,res.response));
                                     console.log(res);
 
                                     var elememt = "";
@@ -80,7 +80,7 @@ chidPlanSections.forEach((section) => {
 
                                     if (elememt.hasAttribute("data-sucess-redirect") && elememt.getAttribute("data-sucess-redirect") != "null" && elememt.getAttribute("data-sucess-redirect") != "") {
                                         console.log(res);
-                                        planCreatedAnalytics(e, res.leadCreation.Message.split(" ").pop(), elememt.getAttribute("data-sucess-redirect"));
+                                        planCreatedAnalytics(e, res.Message.split(" ").pop(), elememt.getAttribute("data-sucess-redirect"));
                                         closeallpopup();
                                         let redirectionLink = elememt.getAttribute("data-sucess-redirect");
                                         if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
@@ -120,7 +120,7 @@ chidPlanSections.forEach((section) => {
                                             let redirectionLink = inputEle.getAttribute("data-redirect");
                                             if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
                                                 callTokenLead().then(function (access_token) {
-                                                    planCreatedAnalytics(e, res.leadCreation.Message.split(" ").pop(), redirectionLink);
+                                                    planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
                                                     closeallpopup();
                                                     var popupParentEle = elememt.parentElement.parentElement;
                                                     callGoalsHome(access_token, res, popupParentEle).then(function (res) {
@@ -265,7 +265,7 @@ chidPlanSections.forEach((section) => {
                     callTokenization().then(function (access_token) {
 
                         callGetLeadCreationApi(access_token).then(function (res) {
-                            var res = JSON.parse(aes.decrypt(secretKey,res.response));
+                            // var res = JSON.parse(aes.decrypt(secretKey,res.response));
                             console.log(res);
 
                             var elememt = "";
@@ -277,7 +277,7 @@ chidPlanSections.forEach((section) => {
 
                             if (elememt.hasAttribute("data-sucess-redirect") && elememt.getAttribute("data-sucess-redirect") != "null" && elememt.getAttribute("data-sucess-redirect") != "") {
                                 console.log(res);
-                                planCreatedAnalytics(e, res.leadCreation.Message.split(" ").pop(), redirectionLink);
+                                planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
                                 let redirectionLink = elememt.getAttribute("data-sucess-redirect");
                                 if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
                                     callTokenLead().then(function (access_token) {
@@ -315,7 +315,7 @@ chidPlanSections.forEach((section) => {
                                     let redirectionLink = inputEle.getAttribute("data-redirect");
                                     if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
                                         callTokenLead().then(function (access_token) {
-                                            planCreatedAnalytics(e, res.leadCreation.Message.split(" ").pop(), redirectionLink);
+                                            planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
                                             closeallpopup();
                                             let popupParentEle = elememt.parentElement.parentElement;
                                             callGoalsHome(access_token, res, popupParentEle).then(function (res) {
@@ -434,7 +434,7 @@ chidPlanSections.forEach((section) => {
 
                     callTokenization().then(function (access_token) {
                         callGetLeadCreationApi(access_token).then(function (res) {
-                            var res = JSON.parse(aes.decrypt(secretKey,res.response));
+                            // var res = JSON.parse(aes.decrypt(secretKey,res.response));
                             console.log(res);
                             // if (localStorage.hasOwnProperty('cookieObj')) {
                             //     localStorage.removeItem('cookieObj')
@@ -448,7 +448,7 @@ chidPlanSections.forEach((section) => {
                             // closeallpopup();
                             if (elememt.hasAttribute("data-sucess-redirect") && elememt.getAttribute("data-sucess-redirect") != "null" && elememt.getAttribute("data-sucess-redirect") != "") {
                                 let redirectionLink = elememt.getAttribute("data-sucess-redirect");
-                                planCreatedAnalytics(e, res.leadCreation.Message.split(" ").pop(), redirectionLink);
+                                planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
                                 if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
                                     callTokenLead().then(function (access_token) {
                                         closeallpopup();
@@ -485,7 +485,7 @@ chidPlanSections.forEach((section) => {
                                     let redirectionLink = inputEle.getAttribute("data-redirect");
                                     if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
                                         callTokenLead().then(function (access_token) {
-                                            planCreatedAnalytics(e, res.leadCreation.Message.split(" ").pop(), redirectionLink);
+                                            planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
                                             closeallpopup();
                                             let popupParentEle = elememt.parentElement.parentElement;
                                             callGoalsHome(access_token, res, popupParentEle).then(function (res) {
@@ -589,7 +589,7 @@ chidPlanSections.forEach((section) => {
             callTokenization().then(function (access_token) {
 
                 callGetLeadCreationApi(access_token).then(function (res) {
-                    var res = JSON.parse(aes.decrypt(secretKey,res.response));
+                    // var res = JSON.parse(aes.decrypt(secretKey,res.response));
                     console.log(res);
                     // cookieObj = {};
                     // if (localStorage.hasOwnProperty('cookieObj')) {
@@ -604,12 +604,12 @@ chidPlanSections.forEach((section) => {
 
                     if (elememt.hasAttribute("data-sucess-redirect") && elememt.getAttribute("data-sucess-redirect") != "null" && elememt.getAttribute("data-sucess-redirect") != "") {
                         console.log(res);
-                        planCreatedAnalytics(e, res.leadCreation.Message.split(" ").pop(), elememt.getAttribute("data-sucess-redirect"));
+                        planCreatedAnalytics(e, res.Message.split(" ").pop(), elememt.getAttribute("data-sucess-redirect"));
                         closeallpopup();
                         let redirectionLink = elememt.getAttribute("data-sucess-redirect");
                         if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
                             callTokenLead().then(function (access_token) {
-                                planCreatedAnalytics(e, res.leadCreation.Message.split(" ").pop(), redirectionLink);
+                                planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
                                 closeallpopup();
                                 let popupParentEle = elememt.parentElement.parentElement;
                                 callGoalsHome(access_token, res, popupParentEle).then(function (res) {
@@ -648,7 +648,7 @@ chidPlanSections.forEach((section) => {
                             }
                             if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
                                 callTokenLead().then(function (access_token) {
-                                    planCreatedAnalytics(e, res.leadCreation.Message.split(" ").pop(), redirectionLink);
+                                    planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
                                     closeallpopup();
                                     let popupParentEle = elememt.parentElement.parentElement;
                                     callGoalsHome(access_token, res, popupParentEle).then(function (res) {
