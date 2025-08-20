@@ -1,3 +1,4 @@
+import { quizComplete, quizformSubmit } from "../../../analytics/js/data-layer";
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 import { callTokenization, sendFeedbackFormApi, sendQuizResult } from "./api";
 
@@ -121,6 +122,10 @@ const submitFeedBackFormBtn = fillingFormContainer.querySelector(
 
 const feedbackradioButtons = document.querySelectorAll(
   '.radio-buttons__wrapper input[type="radio"]'
+);
+
+const feedbackInputField = document.querySelectorAll(
+  '.quiz-start .filling-form-container .mcq-main__wrapper input[type="text"]'
 );
 
 //timer sesssions variables
@@ -268,8 +273,9 @@ if (playAgainButton) {
 }
 
 if (shareButton) {
+  var shareMessage = shareButton.dataset.shareMessage;
   shareButton.addEventListener("click", (event) => {
-    shareFunctionality();
+    shareFunctionality(shareMessage);
   });
 }
 
@@ -456,8 +462,11 @@ function removeMainQuizPromptPopup() {
 }
 
 //the below function is to share the result score it will call a library and then use it and then it will screenshot it and open up the share functionality which is by default in application
-async function shareFunctionality() {
+async function shareFunctionality(shareMessage) {
   // 1. Load html2canvas dynamically if not already available
+
+  let messageShare = shareMessage ? shareMessage : 'Check out my quiz result!';
+
   if (typeof html2canvas === "undefined") {
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");
@@ -486,7 +495,7 @@ async function shareFunctionality() {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({
         title: "Quiz Result",
-        text: "Check out my quiz result!",
+        text: messageShare,
         files: [file],
       });
     } else {
@@ -1016,6 +1025,64 @@ feedbackradioButtons.forEach((radio) => {
   });
 });
 
+// this function is the event listener of the inputfield
+feedbackInputField.forEach((inputField) => {
+  inputField.addEventListener("focusout", () => {
+    console.log(`Entered value in feedback input: ${inputField.value}`);
+
+    const currentMcqWrapper = inputField.closest(".mcq-main__wrapper");
+    const errorTxt = currentMcqWrapper.querySelector(".error-txt");
+    if (errorTxt) {
+      if (errorTxt.classList.contains("dsp-block")) {
+        errorTxt.classList.remove("dsp-block");
+      }
+    }
+
+    if (!currentMcqWrapper) return;
+
+    let nextMcqWrapper = currentMcqWrapper.nextElementSibling;
+
+    while (
+      nextMcqWrapper &&
+      !nextMcqWrapper.classList.contains("mcq-main__wrapper")
+    ) {
+      nextMcqWrapper = nextMcqWrapper.nextElementSibling;
+    }
+
+    if (nextMcqWrapper) {
+      nextMcqWrapper.style.display = "block";
+      const errorTxt = nextMcqWrapper.querySelector(".error-txt");
+      if (errorTxt) {
+        if (errorTxt.classList.contains("dsp-block")) {
+          errorTxt.classList.remove("dsp-block");
+        }
+      }
+      // Scroll to it smoothly
+      nextMcqWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      const parentWrapper = currentMcqWrapper.closest(
+        ".radio-btn-questions__wrapper"
+      );
+
+      if (parentWrapper) {
+        let nextNavWrapper = parentWrapper.nextElementSibling;
+
+        while (
+          nextNavWrapper &&
+          !nextNavWrapper.classList.contains("navigation-btn__wrapper")
+        ) {
+          nextNavWrapper = nextNavWrapper.nextElementSibling;
+        }
+
+        if (nextNavWrapper) {
+          nextNavWrapper.style.display = "flex";
+          nextNavWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+  });
+});
+
 /*this function is the master validator of every stepper pages call this and this function will automatically 
 detect which page is that and automatically validate what it needs to */
 function masterValidater(clickedIndex) {
@@ -1056,26 +1123,38 @@ function validateRadioQuestions(activePageStepIndex, clickedIndex = null) {
   let allAnswered = true;
 
   allQuestions.forEach((wrapper) => {
-    const radioButtons = wrapper.querySelectorAll('input[type="radio"]');
+    const radioButtons = wrapper.querySelectorAll('input');
     const nameSet = new Set();
+    if(wrapper.dataset.inputType == 'radio'){
+      // Collect all unique name attributes in this group
+      radioButtons.forEach((radio) => nameSet.add(radio.name));
 
-    // Collect all unique name attributes in this group
-    radioButtons.forEach((radio) => nameSet.add(radio.name));
+      let isAnyChecked = false;
+      nameSet.forEach((name) => {
+        if (wrapper.querySelector(`input[name="${name}"]:checked`)) {
+          isAnyChecked = true;
+        }
+      });
 
-    let isAnyChecked = false;
-    nameSet.forEach((name) => {
-      if (wrapper.querySelector(`input[name="${name}"]:checked`)) {
-        isAnyChecked = true;
+      const errorTxt = wrapper.querySelector(".error-txt");
+
+      if (!isAnyChecked) {
+        allAnswered = false;
+        if (errorTxt) errorTxt.classList.add("dsp-block");
+      } else {
+        if (errorTxt) errorTxt.classList.remove("dsp-block");
       }
-    });
-
-    const errorTxt = wrapper.querySelector(".error-txt");
-
-    if (!isAnyChecked) {
-      allAnswered = false;
-      if (errorTxt) errorTxt.classList.add("dsp-block");
-    } else {
-      if (errorTxt) errorTxt.classList.remove("dsp-block");
+    }
+    else if(wrapper.dataset.inputType == 'text'){
+      radioButtons.forEach(function(inp){
+        const errorTxt = wrapper.querySelector(".error-txt");
+        if (inp.value == '') {
+          allAnswered = false;
+          if (errorTxt) errorTxt.classList.add("dsp-block");
+        } else {
+          if (errorTxt) errorTxt.classList.remove("dsp-block");
+        }
+      });
     }
   });
 
@@ -1105,6 +1184,7 @@ function feedbackFormApiSubmission() {
           //if it reaches this block that means the api send us a success response
           console.log(res);
           var res = JSON.parse(aes.decrypt(secretKey, res.response)); // will write after api success
+          quizformSubmit('','','','',"india in a minute popup",'');
           containerManagement(thankYouContainer);
         })
         .catch(function (error) {
@@ -1152,6 +1232,8 @@ function quizQuestionDataApiSubmission() {
           updateQuizCountdownUI(0);
           quizReseter();
           scoreReseter();
+          $(".quiz-start .slider-container").slick('setPosition');
+          quizComplete('india in a minute popup',''); /* Analytics for result page  */
         })
         .catch(function (error) {
           console.log(error);
@@ -1215,8 +1297,8 @@ export function gatherQuizQuestionsDataInObject() {
 //this function will gather all the data from the feedback form and put it inside the object
 export function gatherFeedbackDataInObject() {
   let basicDetails = getFormData();
-  let answersOfTwo = getAnswersOfRadioButtons("2");
-  let answersOfThree = getAnswersOfRadioButtons("3");
+  let answersOfTwo = getAnswersOfRadioButtons("2",0);
+  let answersOfThree = getAnswersOfRadioButtons("3",answersOfTwo.length);
   //if you want to seprate these radio answers then you can easily seprate in future , but as of now the requirement is not there so I'm just Mixing both of them
   let bothAnswersTwoAndThreeCombined = [...answersOfTwo, ...answersOfThree];
   let formWholeData = {
@@ -1232,7 +1314,7 @@ export function gatherFeedbackDataInObject() {
 }
 
 //the below function will get the question and answer of all the radio buttons present in every section just pass the index number
-function getAnswersOfRadioButtons(index) {
+function getAnswersOfRadioButtons(index,ansoftwoLen) {
   const radioButtonAnswerMainWrapper = document.querySelector(
     `.form-user-input-container[data-stepperShow="${index}"]`
   );
@@ -1242,23 +1324,40 @@ function getAnswersOfRadioButtons(index) {
   const questions = wrapper.querySelectorAll(".mcq-main__wrapper");
 
   const results = [];
-  let questionIndex = 1;
+  let questionIndex = 1 + ansoftwoLen;
 
   questions.forEach((questionBlock) => {
     const questionTextElement = questionBlock.querySelector(".question__txt");
     const questionText = questionTextElement
       ? questionTextElement.innerText.trim()
       : `Question ${questionIndex}`;
-
-    const selectedOption = questionBlock.querySelector(
-      'input[type="radio"]:checked'
-    );
-    if (selectedOption) {
+    var selectedOption;
+    if(questionBlock.dataset.inputType == 'radio'){
+      selectedOption = questionBlock.querySelector(
+        'input[type="radio"]:checked'
+      );
+    }
+    else if(questionBlock.dataset.inputType == 'text'){
+      selectedOption = questionBlock.querySelector(
+        'input[type="text"]'
+      );
+    }
+    if (selectedOption && questionBlock.dataset.inputType == 'radio') {
       const label = questionBlock.querySelector(
         `label[for="${selectedOption.id}"] .radio-text`
       );
       const answerText = label ? label.innerText.trim() : "Unknown Answer";
 
+      const questionKey = `question${questionIndex}`;
+      const answerKey = `answer${questionIndex}`;
+
+      results.push({
+        [questionKey]: questionText,
+        [answerKey]: answerText,
+      });
+    }
+    else if(selectedOption && questionBlock.dataset.inputType == 'text'){
+      const answerText = selectedOption?.value;
       const questionKey = `question${questionIndex}`;
       const answerKey = `answer${questionIndex}`;
 

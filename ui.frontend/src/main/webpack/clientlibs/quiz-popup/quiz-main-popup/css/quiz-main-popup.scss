@@ -718,6 +718,7 @@
                             line-height: 23px;
                             text-align: center;
                             cursor: pointer;
+                            user-select: none;
 
                             // opacity: 0;
                             // pointer-events: none; // prevent clicks while hidden
@@ -814,7 +815,7 @@
                         transform: translate(-50%, -50%);
                         color: white;
                         font-weight: bold;
-                        font-size: 16px;
+                        font-size: 15px;
                         pointer-events: none;
                     }
                 }
@@ -1013,8 +1014,8 @@
 
             .slider-container {
                 width: 100%;
-                display: flex;
-                justify-content: center;
+                /* display: flex;
+                justify-content: center; */
 
                 .banner__wrapper {
                     padding: 30px 37px;
@@ -1022,7 +1023,7 @@
                     background: #F17D2A;
                     height: 146px;
                     display: flex;
-                    max-width: 860px;
+                    /* max-width: 860px; */
                     justify-content: space-between;
 
                     @include mobile {
@@ -1142,6 +1143,65 @@
                                 font-weight: 400;
                                 max-width: 167px;
                                 height: 39px;
+                            }
+                        }
+                    }
+                }
+                .slick-dots{
+                    @include mobile{
+                        margin-bottom: 24px;
+                    }
+                    li.slick-active button:before {
+                        background: #F26522;
+                        height: 10px;
+                        width: 10px;
+                        content: "";
+                    }
+                    li {
+                        width: 10px;
+                        height: 10px;
+                        button {
+                            height: 0px;
+                            width: 0px;
+                            &:before {
+                                background: #3b3939;
+                                border-radius: 50%;
+                                content: "";
+                                width: 8px;
+                                height: 8px;
+                            }
+                        }
+                    }
+                }
+                .slick-list {
+                    margin: 0 -12px;
+
+                    @include mobile {
+                        margin: 0 -4px;
+                        margin-right: -16px;
+                    }
+
+                    .slick-track {
+                        // display: flex;
+                        display: inline-flex;
+                        // padding: 32px 0 0 0;
+
+                        @include mobile {
+                            padding-bottom: 16px;
+                            padding-top: 0;
+                        }
+
+                        .slick-slide {
+                            height: auto;
+                            min-height: inherit;
+                            margin: 0 12px;
+
+
+                            @include mobile {
+                                margin: 0 4px;
+                                width: 100%;
+                                // max-width: 226px;
+                                // min-height: 378px;
                             }
                         }
                     }
@@ -1968,6 +2028,24 @@
                                     }
                                 }
 
+                            }
+                            .input-wrapper{
+                                margin-top: 18px;
+                                .input-field{
+                                    background: transparent;
+                                    border: 1px solid #dedcdd;
+                                    border-radius: 8px;
+                                    color: #221f20;
+                                    font-family: $gotham-pro;
+                                    font-size: 14px;
+                                    font-weight: 500;
+                                    letter-spacing: -.2px;
+                                    line-height: 16.24px;
+                                    padding: 14px 1pc;
+                                    position: relative;
+                                    width: 100%;
+                                    z-index: 1;
+                                }
                             }
 
                             .error-txt {
