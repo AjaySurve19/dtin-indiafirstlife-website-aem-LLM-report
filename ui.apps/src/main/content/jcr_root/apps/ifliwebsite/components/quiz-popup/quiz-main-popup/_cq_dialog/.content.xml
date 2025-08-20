@@ -111,24 +111,62 @@
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="granite/ui/components/coral/foundation/container">
                                         <items jcr:primaryType="nt:unstructured">
-                                            <result-title
+                                            <hide-share
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                name="./hideShareButton"
+                                                text="Hide Share button"
+                                                uncheckedValue="false"
+                                                value="{Boolean}true"/>
+                                            <share-message
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldDescription="To show in know more box"
-                                                fieldLabel="Enter Title"
-                                                name="./resulttitle"/>
-                                            <result-desc
+                                                fieldDescription="Enter message to show when user shares the result"
+                                                fieldLabel="Enter share message"
+                                                name="./shareMessage"/>
+                                            <result-card
                                                 jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldDescription="To show in know more box"
-                                                fieldLabel="Enter Description"
-                                                name="./resultDesc"/>
-                                            <result-btn-text
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldDescription="To show in know more box"
-                                                fieldLabel="Enter Button Text"
-                                                name="./resultbtnText"/>
+                                                jcr:title="Result Popup Content"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                composite="{Boolean}true">
+                                                <field
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                    name="./resultYellowCard">
+                                                    <items jcr:primaryType="nt:unstructured">
+                                                        <column
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                            <items jcr:primaryType="nt:unstructured">
+                                                                <result-title
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldDescription="To show in know more box"
+                                                                    fieldLabel="Enter Title"
+                                                                    name="./resulttitle"/>
+                                                                <result-desc
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldDescription="To show in know more box"
+                                                                    fieldLabel="Enter Description"
+                                                                    name="./resultDesc"/>
+                                                                <result-btn-text
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldDescription="To show in know more box"
+                                                                    fieldLabel="Enter Button Text"
+                                                                    name="./resultbtnText"/>
+                                                                <result-btn-link
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                    fieldDescription="To show in know more box"
+                                                                    fieldLabel="Enter Button Link"
+                                                                    name="./resultbtnLink"/>
+                                                            </items>
+                                                        </column>
+                                                    </items>
+                                                </field>
+                                            </result-card>
                                         </items>
                                     </column>
                                 </items>
@@ -192,7 +230,27 @@
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                     fieldLabel="Enter Question"
-                                                                                    name="./question"/>
+                                                                                    name="./question"
+                                                                                    required="{Boolean}true"
+                                                                                    requiredMessage="This field is required"/>
+                                                                                <input-field
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                    name="./inputField"
+                                                                                    text="Check this to show textfield"
+                                                                                    uncheckedValue="false"
+                                                                                    value="{Boolean}true"/>
+                                                                                <input-placeholder
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                    fieldLabel="Enter Input Placeholder"
+                                                                                    name="./placeholder"/>
+                                                                                <error-validation-text
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                    fieldLabel="Enter Validation message"
+                                                                                    fieldDescription="message to show when user enters wrong input or does not select any option"
+                                                                                    name="./errorMessage"/>
                                                                                 <answer-options
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     jcr:title="Options"
@@ -253,7 +311,27 @@
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                     fieldLabel="Enter Question"
-                                                                                    name="./question"/>
+                                                                                    name="./question"
+                                                                                    required="{Boolean}true"
+                                                                                    requiredMessage="This field is required"/>
+                                                                                <input-field
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                    name="./inputField"
+                                                                                    text="Check this to show textfield"
+                                                                                    uncheckedValue="false"
+                                                                                    value="{Boolean}true"/>
+                                                                                <input-placeholder
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                    fieldLabel="Enter Input Placeholder"
+                                                                                    name="./placeholder"/>
+                                                                                <error-validation-text
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                    fieldLabel="Enter Validation message"
+                                                                                    fieldDescription="message to show when user enters wrong input or does not select any option"
+                                                                                    name="./errorMessage"/>
                                                                                 <answer-options
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     jcr:title="Options"

@@ -25,6 +25,7 @@ export function replaceContentDomain(url) {
     let isTamilUrl = url.includes('/ta');
     let isTeluguUrl = url.includes('/te');
     let isMarathiUrl = url.includes('/mr');
+    let isBengali = url.includes('/bn');
 
     // Extract the path from the provided URL
     let urlParts = new URL(url);
@@ -56,6 +57,10 @@ export function replaceContentDomain(url) {
     // If it's a Marathi URL, replace '/mr' with the content domain path
     else if (isMarathiUrl) {
         replaceUrl = replaceUrl.replace('/mr', '/content/ifliwebsite/in/mr');
+    }
+    // If it's a Bengali URL, replace '/bn' with the content domain path
+    else if (isBengali) {
+        replaceUrl = replaceUrl.replace('/bn', '/content/ifliwebsite/in/bn');
     }
     // If no language-specific path, default to English content domain
     else {

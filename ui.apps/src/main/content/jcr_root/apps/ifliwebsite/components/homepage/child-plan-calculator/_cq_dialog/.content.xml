@@ -12,6 +12,26 @@
                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                 fieldLabel="All popup ID"
                 name="./goalpopupID"/>
+            <productKey
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldLabel="Enter Product Unqiue Key"
+                name="./productKey"/>
+            <productId
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldLabel="Enter Product ID"
+                name="./productId"/>
+            <productName
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldLabel="Enter Product Name"
+                name="./productName"/>
+            <planCode
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                fieldLabel="Enter Plan Code"
+                name="./planCode"/>
             <childplantittle
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -255,6 +275,16 @@
                                                                         </items>
                                                                     </field>
                                                                 </multifield_checkbox>
+                                                                <future-input-label
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Future input label"
+                                                                    name="./futureinptlabel"/>
+                                                                <future-input-placeholder
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Future input placeholder"
+                                                                    name="./futureinptplaceholder"/>
                                                             </items>
                                                         </columns>
                                                     </items>
@@ -398,16 +428,11 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="child pragraph texts"
                                                 name="./pragphtext"/>
-                                            <gendertext
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldLabel="gender name text"
-                                                name="./gendertext"/>
                                             <gendertextmale
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="gender name text male"
-                                                name="./gendertextmale"/>   
+                                                name="./gendertextmale"/>
                                             <gendertextfemale
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -459,6 +484,11 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="child name input placeholder"
                                                 name="./chnameinput"/>
+                                            <childDobvalidation
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Child date validation"
+                                                name="./childDobvalidation"/>
                                             <yunamelbl
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -469,6 +499,11 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="Your name input placeholder"
                                                 name="./yrplace"/>
+                                            <yourDobvalidation
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Your date validation"
+                                                name="./yourDobvalidation"/>
                                             <extraValidation
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
@@ -495,6 +530,13 @@
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="granite/ui/components/coral/foundation/container">
                                         <items jcr:primaryType="nt:unstructured">
+                                            <isRadioAnnuallyCheck
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                name="./isRadioAnnuallyCheck"
+                                                text="Select for Radio inputs"
+                                                uncheckedValue="false"
+                                                value="{Boolean}true"/>
                                             <Annually_Incomes_Options_multifield
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
@@ -1009,47 +1051,200 @@
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                     fieldLabel="CRM Comment for previous Field()"
                                                                     name="./gndrnmtextcrm"/>
-                                                                    <questionMultifield
+                                                                <questionMultifield
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                    composite="{Boolean}true"
+                                                                    fieldLabel="Question Multifield">
+                                                                    <field
                                                                         jcr:primaryType="nt:unstructured"
-                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
-                                                                        composite="{Boolean}true"
-                                                                        fieldLabel="Question Multifield">
-                                                                        <field
-                                                                            jcr:primaryType="nt:unstructured"
-                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
-                                                                            name="./questionMultifield">
-                                                                            <items jcr:primaryType="nt:unstructured">
-                                                                                <columns
-                                                                                    jcr:primaryType="nt:unstructured"
-                                                                                    sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                                    <items jcr:primaryType="nt:unstructured">
-                                                                                        <ysnotext
-                                                                                            jcr:primaryType="nt:unstructured"
-                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                                            fieldLabel="Your name input placeholder"
-                                                                                            name="./ysnotext"/>
-                                                                                        <crmcomment
-                                                                                            jcr:primaryType="nt:unstructured"
-                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                                            fieldLabel="CRM Comment"
-                                                                                            name="./crmcomment"/>
-                                                                                        <redirectYes
-                                                                                            jcr:primaryType="nt:unstructured"
-                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                                                            fieldLabel="Enter Redirection for Yes"
-                                                                                            name="./redirectYes"
-                                                                                            rootPath="/content/dam/ifliwebsite/"/>
-                                                                                        <redirectNo
-                                                                                            jcr:primaryType="nt:unstructured"
-                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                                                            fieldLabel="Enter Redirection for No"
-                                                                                            name="./redirectNo"
-                                                                                            rootPath="/content/dam/ifliwebsite/"/>
-                                                                                    </items>
-                                                                                </columns>
-                                                                            </items>
-                                                                        </field>
-                                                                    </questionMultifield>
+                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                                        name="./questionMultifield">
+                                                                        <items jcr:primaryType="nt:unstructured">
+                                                                            <columns
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                                                <items jcr:primaryType="nt:unstructured">
+                                                                                    <ysnotext
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Your name input placeholder"
+                                                                                        name="./ysnotext"/>
+                                                                                    <crmcomment
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="CRM Comment"
+                                                                                        name="./crmcomment"/>
+                                                                                    <redirectYes
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                        fieldLabel="Enter Redirection Text for Yes"
+                                                                                        name="./redirectYes"
+                                                                                        rootPath="/content/dam/ifliwebsite/"/>
+                                                                                    <redirectNo
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                        fieldLabel="Enter Redirection Text for No"
+                                                                                        name="./redirectNo"
+                                                                                        rootPath="/content/dam/ifliwebsite/"/>
+                                                                                    <productKeyYes
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                        fieldLabel="Enter ProductKey for Yes Link"
+                                                                                        name="./productKeyYes"
+                                                                                        rootPath="/content/dam/ifliwebsite/"/>
+                                                                                    <productKeyNo
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                        fieldLabel="Enter ProductKey for No Link"
+                                                                                        name="./productKeyNo"/>
+                                                                                  <smokeyes
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Smoke Label Yes"
+                                                                                        name="./smokeyes"/>
+                                                                                    <smokeno
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Smoke Label no"
+                                                                                        name="./smokeno"/>
+                                                                                </items>
+                                                                            </columns>
+                                                                        </items>
+                                                                    </field>
+                                                                </questionMultifield>
+                                                                <educationLabel
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Education Label"
+                                                                    name="./educationLabel"/>
+                                                                <selectOptionsEducation
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                    composite="{Boolean}true"
+                                                                    fieldLabel="Education Select">
+                                                                    <field
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                                        name="./selectOptionsEducation">
+                                                                        <items jcr:primaryType="nt:unstructured">
+                                                                            <columns
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                                                <items jcr:primaryType="nt:unstructured">
+                                                                                    <selectOption
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Select Option Text"
+                                                                                        name="./selectOption"/>
+                                                                                    <selectOptionValue
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Select Option Value Text"
+                                                                                        name="./selectOptionValue"/>
+                                                                                </items>
+                                                                            </columns>
+                                                                        </items>
+                                                                    </field>
+                                                                </selectOptionsEducation>
+                                                                <occupationLabel
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Occupation Label"
+                                                                    name="./occupationLabel"/>
+                                                                <selectOptionsOccupation
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                    composite="{Boolean}true"
+                                                                    fieldLabel="Education Select">
+                                                                    <field
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                                        name="./selectOptionsOccupation">
+                                                                        <items jcr:primaryType="nt:unstructured">
+                                                                            <columns
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                                                <items jcr:primaryType="nt:unstructured">
+                                                                                    <selectOption
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Select Option Text"
+                                                                                        name="./selectOption"/>
+                                                                                    <selectOptionValue
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Select Option Value Text"
+                                                                                        name="./selectOptionValue"/>
+                                                                                </items>
+                                                                            </columns>
+                                                                        </items>
+                                                                    </field>
+                                                                </selectOptionsOccupation>
+                                                                <mobileNumberLabel
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Mobile Number Label"
+                                                                    name="./mobileNumberLabel"/>
+                                                                <mobileNumberValidation
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Mobile Number Validation"
+                                                                    name="./mobileNumberValidation"/>
+                                                                <mobileNumberMaxLength
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Mobile Number MaxLength"
+                                                                    name="./mobileNumberMaxLength"/>
+                                                                <mobileNumberKeyValue
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Mobile Number Key"
+                                                                    name="./mobileNumberKeyValue"/>
+                                                                <mobileNumberName
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Mobile Number Name"
+                                                                    name="./mobileNumberName"/>
+                                                                <mobileNumberplaceHolder
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Mobile Number placeholder"
+                                                                    name="./mobileNumberplaceHolder"/>
+                                                                <residentLabel
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Resident Label"
+                                                                    name="./residentLabel"/>
+                                                                <residentOptions
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                    composite="{Boolean}true"
+                                                                    fieldLabel="Resident Select">
+                                                                    <field
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                                        name="./residentOptions">
+                                                                        <items jcr:primaryType="nt:unstructured">
+                                                                            <columns
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                                                <items jcr:primaryType="nt:unstructured">
+                                                                                    <selectOption
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Select Option Text"
+                                                                                        name="./residentSelectOption"/>
+                                                                                    <selectOptionValue
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Select Option Value Text"
+                                                                                        name="./residentSelectOptionValue"/>
+                                                                                </items>
+                                                                            </columns>
+                                                                        </items>
+                                                                    </field>
+                                                                </residentOptions>
                                                             </items>
                                                         </columns>
                                                     </items>

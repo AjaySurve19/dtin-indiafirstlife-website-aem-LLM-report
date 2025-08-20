@@ -1,7 +1,6 @@
-@import '../../../common/common-style/css/responsive';
-@import '../../../common/common-style/css/fonts';
-@import '../../../common/common-style/css/color';
-
+@import "../../../common/common-style/css/responsive";
+@import "../../../common/common-style/css/fonts";
+@import "../../../common/common-style/css/color";
 
 .child-plan-calculator {
     display: none;
@@ -11,10 +10,9 @@
     .air-datepicker-global-container {
         min-height: 350px;
     }
-    
 
     .child-plan-calculator-container {
-        background: rgba(34, 31, 32, .839);
+        background: rgba(34, 31, 32, 0.839);
         height: 100%;
         left: 0;
         opacity: 1;
@@ -22,7 +20,6 @@
         top: 0;
         width: 100%;
         z-index: 16;
-        
 
         .chid-plan-main-content {
             position: relative;
@@ -38,7 +35,7 @@
             gap: 24px;
             flex-shrink: 0;
             border-radius: 16px;
-            background: var(--Brand-orange-Orange-50, #FFEFE4);
+            background: var(--Brand-orange-Orange-50, #ffefe4);
 
             @include mobile {
                 padding: 24px;
@@ -53,7 +50,7 @@
 
                 .child-plan-tittle {
                     width: 100%;
-                    color: var(--Brand-orange-True-Orange, #F26E10);
+                    color: var(--Brand-orange-True-Orange, #f26e10);
                     font-family: $gotham-pro;
                     font-size: rem(14px);
                     font-style: normal;
@@ -79,12 +76,12 @@
                     position: absolute;
                     top: 15px;
                     right: 15px;
-                    background: url('/content/dam/ifliwebsite/icons/discard-black.svg');
+                    background: url("/content/dam/ifliwebsite/icons/discard-black.svg");
                     background-size: contain;
                     background-repeat: no-repeat;
 
                     @include mobile {
-                        background: url('/content/dam/ifliwebsite/icons/child-plan-Line.svg');
+                        background: url("/content/dam/ifliwebsite/icons/child-plan-Line.svg");
                         width: 30px;
                         height: 4px;
                         right: initial;
@@ -120,7 +117,7 @@
                         align-items: flex-start;
                         gap: 8px;
                         flex: 1 0 0;
-                        border-bottom: 1px solid var(--Grays-Black, #221F20);
+                        border-bottom: 1px solid var(--Grays-Black, #221f20);
                         padding-bottom: 24px;
 
                         @include mobile {
@@ -128,7 +125,7 @@
                         }
 
                         .child-plan-heading {
-                            color: var(--Brand-orange-Orange-900, #6C1F00);
+                            color: var(--Brand-orange-Orange-900, #6c1f00);
                             font-family: $gotham-pro;
                             font-size: 24px;
                             font-style: normal;
@@ -142,7 +139,7 @@
                         }
 
                         .child-plan-text {
-                            color: var(--Grays-Black, #221F20);
+                            color: var(--Grays-Black, #221f20);
                             font-family: $gotham-pro;
                             font-size: rem(14px);
                             font-weight: map-get($font-weights, regular);
@@ -176,7 +173,7 @@
                                 align-self: stretch;
 
                                 .namelabel {
-                                    color: var(--Grays-Black, #221F20);
+                                    color: var(--Grays-Black, #221f20);
                                     font-family: $gotham-pro;
                                     font-size: rem(14px);
                                     font-style: normal;
@@ -192,12 +189,12 @@
                                     gap: 8px;
                                     align-self: stretch;
                                     border-radius: 8px;
-                                    background: var(--Grays-White, #FFF);
+                                    background: var(--Grays-White, #fff);
 
                                     .child-plan-input {
                                         width: 100%;
                                         padding: 10px 12px;
-                                        color: var(--Grays-Black, #221F20);
+                                        color: var(--Grays-Black, #221f20);
                                         font-family: $gotham-pro;
                                         font-size: rem(14px);
                                         font-weight: map-get($font-weights, medium);
@@ -209,7 +206,6 @@
                                         @include mobile() {
                                             padding-right: 40px;
                                         }
-
                                     }
 
                                     .custom-close-btn {
@@ -226,7 +222,7 @@
                                         display: block;
                                         font-size: 9pt;
                                         font-weight: 400;
-                                        letter-spacing: -.2px;
+                                        letter-spacing: -0.2px;
                                         line-height: 14px;
                                         position: absolute;
                                         bottom: -16px;
@@ -235,7 +231,7 @@
                                 }
 
                                 .calender-wrapper::after {
-                                    content: url('/content/dam/ifliwebsite/icons/calender-24img.svg');
+                                    content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
                                     display: block;
                                     height: 24px;
                                     width: 24px;
@@ -254,8 +250,8 @@
                                     gap: 8px;
                                     align-self: stretch;
                                     border-radius: 8px;
-                                    background: var(--Grays-White, #FFF);
-                                    color: var(--Grays-Black, #221F20);
+                                    background: var(--Grays-White, #fff);
+                                    color: var(--Grays-Black, #221f20);
                                     font-family: $gotham-pro;
                                     font-size: rem(14px);
                                     font-weight: map-get($font-weights, medium);
@@ -289,7 +285,7 @@
                                 }
 
                                 .custom-radio input:checked~.checkmark {
-                                    background: #F26522;
+                                    background: #f26522;
                                     border: none;
                                 }
 
@@ -312,6 +308,7 @@
                                     height: 13px;
                                     border-radius: 100%;
                                     background: white;
+
                                     @include mobile {
                                         left: 5.1px;
                                     }
@@ -342,7 +339,7 @@
                                 }
 
                                 .custom-checkbox input:checked~.checkmark {
-                                    background-color: #2196F3;
+                                    background-color: #2196f3;
                                 }
 
                                 .custom-checkbox .checkmark:after {
@@ -365,6 +362,100 @@
                                     transform: rotate(45deg);
                                 }
 
+                                /* Drop down Start*/
+                                .dropdown_container {
+                                    cursor: pointer;
+                                    position: relative;
+                                    display: flex;
+                                    padding: 10px 16px;
+                                    justify-content: space-between;
+                                    align-items: center;
+                                    align-self: stretch;
+                                    border-radius: 8px;
+                                    border: 1px solid var(--Grays-Gray-100, #dedcdd);
+                                    background: var(--Grays-White, #fff);
+                                    width: 100%;
+
+                                    @include mobile {
+                                        max-width: unset;
+                                    }
+                                }
+
+                                .dropdown_container::after {
+                                    content: url("/content/dam/ifliwebsite/icons/arrows-downs.png");
+                                    height: 21px;
+                                }
+
+                                /* Basic styling for the dropdown */
+                                .dropdown_wrap {
+                                    display: inline-block;
+                                }
+
+                                .dropdown_wrap p {
+                                    color: var(--Grays-Black, #221f20);
+                                    font-family: $gotham-pro;
+                                    font-size: rem(14px);
+                                    font-style: normal;
+                                    font-weight: map-get($font-weights, medium);
+                                    line-height: 16.24px;
+                                    letter-spacing: -0.2px;
+                                }
+
+                                .dropdown-content {
+                                    width: 100%;
+                                    position: absolute;
+                                    background: #fff;
+                                    top: 43px;
+                                    box-shadow: 0 8px 1pc rgba(0, 0, 0, 0.2);
+                                    left: 0;
+                                    z-index: 2;
+                                    max-height: 180px;
+                                    overflow-y: auto;
+                                    border: none;
+                                }
+
+                                .dropdown_container .active {
+                                    font-weight: 500;
+                                    background: #ffefe4;
+                                }
+
+                                .dropdown-content li {
+                                    display: flex;
+                                    justify-content: space-between;
+                                    padding: 14px 1pc;
+                                    width: 100%;
+                                    text-align: left;
+                                    text-decoration: none;
+                                }
+
+                                .dropdown-content li a {
+                                    color: #221f20;
+                                    height: 100%;
+                                    width: 100%;
+                                }
+
+                                .dropdown-content li:hover {
+                                    font-weight: 500;
+                                    background: #ffefe4;
+                                }
+
+                                .rotate_img::after {
+                                    content: url("/content/dam/ifliwebsite/icons/arrows-downs.png");
+                                    height: 21px;
+                                    transform: rotate(180deg);
+                                }
+
+                                .drop-wrap {
+                                    width: 100%;
+                                    position: relative;
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 8px;
+                                    align-self: stretch;
+                                    border-radius: 8px;
+                                    flex-direction: column;
+                                    align-items: flex-start;
+                                }
                             }
 
                             /* Style the tabs container */
@@ -379,7 +470,7 @@
                                 justify-content: end;
 
                                 .tab-tittle {
-                                    color: var(--Grays-Black, #221F20);
+                                    color: var(--Grays-Black, #221f20);
                                     font-family: $gotham-pro;
                                     font-size: rem(14px);
                                     font-weight: map-get($font-weights, regular);
@@ -396,7 +487,7 @@
                                     align-items: center;
                                     align-self: stretch;
                                     border-radius: 8px;
-                                    background: var(--Grays-White, #FFF);
+                                    background: var(--Grays-White, #fff);
 
                                     .tab,
                                     .chosenBtn {
@@ -408,7 +499,7 @@
                                         flex: 1 0 0;
                                         align-self: stretch;
                                         border-radius: 4px;
-                                        color: var(--Grays-Black, #221F20);
+                                        color: var(--Grays-Black, #221f20);
                                         text-align: center;
                                         font-family: $gotham-pro;
                                         font-size: rem(12px);
@@ -433,12 +524,12 @@
                                     }
 
                                     .tab.active {
-                                        background: var(--IFL-Dark-blue, #00427E);
+                                        background: var(--IFL-Dark-blue, #00427e);
                                         color: white;
                                     }
 
                                     .chosenBtn.active {
-                                        background: var(--IFL-Dark-blue, #00427E);
+                                        background: var(--IFL-Dark-blue, #00427e);
                                         color: white;
                                     }
 
@@ -456,10 +547,10 @@
 
                                     /* Style the tabs container */
                                 }
-                                &.gender-section{
+
+                                &.gender-section {
                                     width: 100%;
                                 }
-
                             }
 
                             .step1-gender {
@@ -508,7 +599,6 @@
                             @include mobile {
                                 flex-direction: column;
                             }
-
                         }
 
                         .tab-section {
@@ -524,7 +614,6 @@
                             }
                         }
                     }
-
                 }
 
                 .child-plan-form-btn {
@@ -542,8 +631,8 @@
                         justify-content: center;
                         align-items: center;
                         border-radius: 100px;
-                        background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-                        color: var(--Flowkit-White, #FFF);
+                        background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417a);
+                        color: var(--Flowkit-White, #fff);
                         font-family: $gotham-pro;
                         font-size: rem(16px);
                         font-weight: map-get($font-weights, medium);
@@ -567,10 +656,9 @@
                         background: transparent;
                         border-radius: 100px;
                         border: 0.4px solid var(--Grays-Gray-600, #757172);
-                        color: var(--Brand-Dark-Blue-Dark-Blue-1000, #1C2945);
+                        color: var(--Brand-Dark-Blue-Dark-Blue-1000, #1c2945);
                     }
                 }
-
 
                 .popup2,
                 .popup3,
