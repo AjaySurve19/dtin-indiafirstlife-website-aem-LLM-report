@@ -1,0 +1,77 @@
+<div class="customerReviews-title">${properties.customerReviewsTitle}</div>
+<div class="customerReviews-wrapper">
+    <sly data-sly-list.item="${resource.listChildren}">
+        <sly data-sly-test="${item.name == 'cardMultifield'}">
+            <sly data-sly-list.listItem="${item.children}">
+                <sly data-value="${listItem.proddropdownvalue}">
+                    <div class="card" data-sly-test="${listItem.cardTitle}">
+                        <div class="card__rating" data-rating="${listItem.dataRating}">
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star-empty">☆</span>
+                        </div>
+                        <h3 class="card__title">${listItem.cardTitle}</h3>
+                        <div class="card__testimonial">${listItem.cardTestimonial @ context='html'}</div>
+                        <div class="card__author">
+                            <span class="card__author-name">${listItem.cardAuthor}</span>
+                            <span class="card__author-location">${listItem.cardAuthorLocation}</span>
+                        </div>
+                    </div>
+                </sly>
+            </sly>
+        </sly>
+</div>
+
+<div class="overlay">
+    <div class="feedback-modal">
+        <div class="modal-header">
+            <h2>We Value your opinion</h2>
+            <img src="/content/dam/ifliwebsite/icons/formcrossicon.svg" alt="" class="desk-close-btn close-button">
+        </div>
+
+        <div class="modal-body">
+            <p class="question">${properties.feedbackTitle}</p>
+            <div class="star-rating">
+                <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                    </polygon>
+                </svg>
+                <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                    </polygon>
+                </svg>
+                <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                    </polygon>
+                </svg>
+                <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                    </polygon>
+                </svg>
+                <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                    </polygon>
+                </svg>
+            </div>
+
+            <p class="instruction">${properties.feedbackQuestion}</p>
+            <textarea class="feedback-textarea" placeholder="${properties.feedbackQuestionPlaceholder}"></textarea>
+        </div>
+
+        <div class="modal-footer">
+            <button class="submit-button">${properties.feedbackButton}</button>
+        </div>
+    </div>
+</div>

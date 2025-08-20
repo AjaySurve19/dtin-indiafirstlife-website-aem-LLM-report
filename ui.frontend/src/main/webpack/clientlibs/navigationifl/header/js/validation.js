@@ -80,6 +80,7 @@ export var validationobj = {
     panNumber: panCardValidation,
     bankaccountNumber: bankaccountNumberValidation,
     numericValidation: numericValidation,
+    ageValidation:ageValidation,
     coialphanumberic: coialphanumberic,
     onlynumeric: onlynumeric,
     otpValidation: otpValidation,
@@ -646,6 +647,45 @@ function numericValidation(event) {
         fvc.classList.remove("valid");
     }
 }
+
+function ageValidation(event) {
+    var _obj = returnValidationElements(event);
+    var currentElement = _obj.ele;
+    var currentValue = _obj.value;
+    var fvc = _obj.fvc;
+
+    // Remove non-numeric characters
+    var numericValue = currentValue.replace(/[^0-9]/g, '');
+    // Limit to 2 digits
+    numericValue = numericValue.substring(0, 2);
+    event.currentTarget.value = numericValue;
+
+    // Validation
+    if (numericValue === "") {
+        $(currentElement).find(".error-txt")
+            .removeClass("d-none")
+            .addClass("d-block")
+            .text("Please enter your age");
+        fvc.querySelector("input").classList.add("error-active");
+        fvc.classList.remove("valid");
+    } else if (parseInt(numericValue, 10) > 99) {
+        $(currentElement).find(".error-txt")
+            .removeClass("d-none")
+            .addClass("d-block")
+            .text("Age must be between 0 and 99");
+        fvc.querySelector("input").classList.add("error-active");
+        fvc.classList.remove("valid");
+    } else {
+        $(currentElement).find(".error-txt")
+            .removeClass("d-block")
+            .addClass("d-none")
+            .text("");
+        fvc.querySelector("input").classList.remove("error-active");
+        fvc.classList.add("valid");
+    }
+}
+
+
 function onlynumericValidation(event) {
 
     var _obj = returnValidationElements(event);
