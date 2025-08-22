@@ -39,7 +39,7 @@ export function generateLeadCreationRequest() {
 
 
     let leadCreationReqObj = {
-        "source": "Homepage Goals",
+        "source": cookieObj.leadSource ? cookieObj.leadSource : "",
         "DOB": cookieObj.dateinput ? cookieObj.dateinput : "",
         "emailid": cookieObj.email ? cookieObj.email : "",
         "firstname": firstName,
