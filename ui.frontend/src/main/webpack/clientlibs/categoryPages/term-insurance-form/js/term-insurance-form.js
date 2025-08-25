@@ -217,7 +217,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                                 let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
-                                location.href = redirectionLink + "details=" + encryptBasicDetailsObj;
+                                location.href = redirectionLink + (redirectionLink.includes("?") ? "&" : "?") + "details=" + encryptBasicDetailsObj;
                             }).catch(function (error) {
                                 console.error(error);
                             })
