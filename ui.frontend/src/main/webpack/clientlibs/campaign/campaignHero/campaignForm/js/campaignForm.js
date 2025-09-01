@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   submitbtnfunctionality();
   Countrycodematch();
+  sortCountryDropDown()
 
 });
 
@@ -173,6 +174,22 @@ function Countrycodematch() {
       }
     });
   })
+}
+
+function sortCountryDropDown(){
+    const dropdown = document.querySelector('.campaign-form .dropdown-content');
+
+    if (!dropdown) return; 
+    const items = Array.from(dropdown.querySelectorAll('li'));
+
+    items.sort((a, b) => {
+        const countryA = a.getAttribute('data-country')?.toLowerCase() || '';
+        const countryB = b.getAttribute('data-country')?.toLowerCase() || '';
+        return countryA.localeCompare(countryB);
+    });
+
+    dropdown.innerHTML = "";
+    items.forEach(item => dropdown.appendChild(item));
 }
 
 var dropdownOptions = document.querySelectorAll(".country-code-input .country-codeinput .dropdown_wrap .dropdown-content");

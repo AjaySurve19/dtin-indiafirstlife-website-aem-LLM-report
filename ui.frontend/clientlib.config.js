@@ -196,6 +196,7 @@ const cliArray = [
   { name: 'giftplanthankyou', module: 'giftcampaign' },
   { name: 'employeelogin', module: 'common' },
   { name: 'taregetinvestigationpopup', module: 'customerService' },
+  { name: 'equityPopup', module: 'customerService'},
 
   { name: 'hindicommon', module: 'hindi' },
   { name: 'gujraticommon', module: 'gujrati' },
@@ -231,6 +232,7 @@ const cliArray = [
   {name: 'supportPageCommon', module: 'support-pages'},
   {name: 'tabsWithImg', module: 'support-pages'},
   { name: 'policyContainer', module: 'gift-city'},
+  { name: 'quizpopupmain', module: 'quizpopup' },
 
   { name: 'nomineecommon', module: 'nomineeComponents' },  
   { name: 'nomineeheader', module: 'nomineeComponents' },  
