@@ -356,6 +356,27 @@
                     fieldLabel="Enter Email  validation"
                     name="./emailvalidation" />
 
+                    <clientTypeLabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Client Type Label"
+                        fieldLabel="Enter Client Type Label"
+                        name="./clientTypeLabel" />
+
+                    <personalClientLabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Client Type Label"
+                        fieldLabel="Enter Personal Client Label"
+                        name="./personalClientLabel" />
+                    
+                    <corpClientLabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter Client Type Label"
+                        fieldLabel="Enter Corporate Client Label"
+                        name="./corpClientLabel" />
+
                     <issuemesg
                     jcr:primaryType="nt:unstructured"
                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"

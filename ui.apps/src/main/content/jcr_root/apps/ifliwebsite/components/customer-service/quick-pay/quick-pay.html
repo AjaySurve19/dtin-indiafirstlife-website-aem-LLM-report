@@ -53,6 +53,18 @@
                         </div>
                     </div>
                 </div>
+                <div class="left_side_inputs_wrap">
+                    <div class="input_wrapper">
+                        <label for="searchInput" class="input_label">${properties.clientTypeLabel}</label>
+                        <div class="account-type-toggle">
+                            <input type="radio" id="personal" name="accountType" value="Personal Client" checked>
+                            <label for="personal">${properties.personalClientLabel}</label>
+
+                            <input type="radio" id="corporate" name="accountType" value="Corporate Client">
+                            <label for="corporate">${properties.corpClientLabel}</label>
+                        </div>
+                    </div>
+                </div>
               
                 <button class="submit_button" data-sly-test="${properties.formbtn}"><span>${properties.formbtn}</span></button>
                 <span class="error2-txt apierror"></span>

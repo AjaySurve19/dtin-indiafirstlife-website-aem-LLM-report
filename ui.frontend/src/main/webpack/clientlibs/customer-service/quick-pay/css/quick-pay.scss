@@ -226,6 +226,33 @@
                                             cursor: pointer;
                                         }
                                     }
+                                    .account-type-toggle {
+                                        display: flex;
+                                        gap: 10px;
+                                        border: 1px solid #d0d0d0;
+                                        border-radius: 8px;
+                                    }
+
+                                    .account-type-toggle input[type="radio"] {
+                                        display: none;
+                                    }
+
+                                    .account-type-toggle label {
+                                        padding: 10px 20px;
+                                        border-radius: 8px;
+                                        cursor: pointer;
+                                        font-size: 14px;
+                                        font-weight: 500;
+                                        color: #002b5c;
+                                        background: #fff;
+                                        transition: all 0.3s ease;
+                                    }
+
+                                    .account-type-toggle input[type="radio"]:checked + label {
+                                        background: #002b5c; 
+                                        color: #fff;
+                                        border-color: #002b5c;
+                                    }
                                 }
                             }
 
