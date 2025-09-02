@@ -217,6 +217,7 @@ const categoryPages = {
 const supportPages = {
   supportPageCommon: SOURCE_ROOT + '/clientlibs/supportPages/supportPageCommon/main.ts',
   tabsWithImg : SOURCE_ROOT + '/clientlibs/supportPages/tabsWithImg/main.ts',
+  protectTermInsu : SOURCE_ROOT + '/clientlibs/supportPages/protectTermInsu/main.ts',
 }
 
 const giftcity = {
