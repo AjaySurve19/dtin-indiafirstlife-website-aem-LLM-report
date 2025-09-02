@@ -18,7 +18,7 @@
         </div>
     </div>
     <div class="tabContent_section tabContentPadding innerTab">
-        <h3 class="tabContent_section-title">${properties.tabsectionTitle}</h3>
+        <h3 class="tabContent_section-title">${properties.tabsectionTitle ? properties.tabsectionTitle : 'Menu'}</h3>
         <div class="menuTab__section">
             <div role="tablist" class="cmp-tabs__tablist menuTab">
                 <sly data-sly-list.item="${resource.children}">
