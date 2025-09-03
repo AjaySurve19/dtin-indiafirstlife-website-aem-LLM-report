@@ -70,9 +70,17 @@
             line-height: 112%;
             color: $primary-nero;
             cursor: pointer;
+            @include mobile{
+              gap: 8px;
+            }
 
             .tab-icon {
               padding-right: 10px;
+              @include mobile{
+                width: 30px;
+                height: 30px;
+                padding-right: unset;
+              }
             }
 
             &.active {
@@ -121,8 +129,8 @@
             align-items: center;
             justify-content: center;
             width: fit-content;
-            height: 64px;
-            padding: 0 24px;
+            height: 40px;
+            padding: 0 40px;
             border-radius: 100px;
             text-align: center;
             text-decoration: none;
