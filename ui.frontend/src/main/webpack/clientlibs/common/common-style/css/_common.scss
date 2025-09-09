@@ -87,6 +87,14 @@ b {
     }
 }
 
+.d-none__desktop {
+    display: none;
+
+    @include mobile{
+        display: block;
+    }
+}
+
 .title-with-buttons {
     &.teaser {
         margin-bottom: 24px;
