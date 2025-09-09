@@ -1,12 +1,20 @@
-<div class="banner-card">
-  <div class="banner-left">
-    <img src="${properties.hornIcon}" alt="horn icon" class="horn-icon">
-    <p class="banner-text"> ${properties.bannerText}
-    </p>
-  </div>
-  <div class="banner-right">
-    <img src="${properties.bannerImgDesktop}" alt="Family Banner" class="banner-img-desktop">
-    <img src="${properties.bannerImgMob}" alt="Family Banner" class="banner-img-mob">
-  </div>
+<div class="banner-container protect-term-slider">
+  <sly data-sly-list.item="${resource.children}">
+    <sly data-sly-test="${item.name =='banMul'}">
+      <sly data-sly-list.card="${item.children}">
+        <div class="banner-card">
+          <div class="banner-left">
+            <img src="${card.hornIcon}" alt="horn icon" class="horn-icon">
+            <p class="banner-text"> ${card.bannerText}
+            </p>
+          </div>
+          <div class="banner-right" data-video-link="${card.youtubelink}">
+            <img src="${card.bannerImgDesktop}" alt="Family Banner" class="banner-img-desktop">
+            <img src="${card.bannerImgMob}" alt="Family Banner" class="banner-img-mob">
+          </div>
+        </div>
+      </sly>
+    </sly>
+  </sly>
 </div>
 
