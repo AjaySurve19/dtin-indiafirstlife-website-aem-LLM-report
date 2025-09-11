@@ -1,7 +1,11 @@
-var bannerCount = $(".protect-term-slider").find(".banner-card").length;
+var $visibleContainer = $(".protect-term-insurance").filter(function () {
+    return $(this).is(":visible");
+});
+
+var bannerCount = $visibleContainer.find(".protect-term-slider .banner-card").length;
 
 if(bannerCount > 1){
-    $(".protect-term-slider").slick({
+    $visibleContainer.find(".protect-term-slider").slick({
         slidesToShow: 1,
         slidesToScroll: 1,
         infinite: false,
