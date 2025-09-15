@@ -1,32 +1,33 @@
 $(document).ready(function () {
-    if (window.matchMedia("(max-width: 767px)").matches) {
-        $(".why-choose-term-insurance .why-choose-term-insurance-container .cmp-container").slick({
-        slidesToShow: 4,
-        slidesToScroll: 1,
-        infinite: false,
-        dots: false,
-        arrows: false,
-        responsive: [
-          {
-            breakpoint: 1024,
-            settings: {
-              slidesToShow: 4,
-              slidesToScroll: 1,
-  
-            }
-          },
-          {
-            breakpoint: 768,
-            settings: {
-              slidesToShow: 1.4,
-              arrows: true,
-              dots: false,
-              slidesToScroll: 1
-            }
-          }]
-        });
 
-    }
+  const $sliderContainer = $(".why-choose-term-insurance .why-choose-term-insurance-container .cmp-container");
+  const teaserCount = $sliderContainer.find(".teaser").length;
+  if (window.matchMedia("(max-width: 767px)").matches) {
+    $sliderContainer.slick({
+      slidesToShow: 1.4,
+      slidesToScroll: 1,
+      infinite: false,
+      dots: false,
+      arrows: true
+    });
+  } else if (teaserCount > 4) {
+    $sliderContainer.slick({
+      slidesToShow: 4,
+      slidesToScroll: 1,
+      infinite: false,
+      dots: false,
+      arrows: true,
+      responsive: [
+        {
+          breakpoint: 1024,
+          settings: {
+            slidesToShow: 4,
+            slidesToScroll: 1
+          }
+        }
+      ]
+    });
+  }
     $(".supportSlider-section .supportSlider-container .cmp-container").slick({
         slidesToShow: 3.5,
         slidesToScroll: 1,

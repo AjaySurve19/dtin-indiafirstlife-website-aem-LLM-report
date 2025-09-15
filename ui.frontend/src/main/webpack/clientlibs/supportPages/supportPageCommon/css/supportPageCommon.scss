@@ -278,7 +278,7 @@
                 display: flex;
                 justify-content: space-between;
                 flex-direction: row-reverse;
-                align-items: center;
+                align-items: flex-start;
 
                 @include mobile {
                     flex-direction: column-reverse;
@@ -400,6 +400,18 @@
                         padding: 24px 16px;
                     }
                 }
+            }
+
+            &.img-padding{
+                .cmp-teaser {
+                    .cmp-teaser__image{
+                        padding: 90px 0px;
+                        @include mobile {
+                            padding: 24px 16px;
+                        }
+                    }
+                }
+
             }
         }
     }
@@ -1134,7 +1146,7 @@
 
             .slick-next {
                 position: absolute;
-                top: 95%;
+                top: -4%;
                 left: unset;
                 right: 25px;
                 z-index: 1;
@@ -1161,7 +1173,7 @@
 
             .slick-prev {
                 position: absolute;
-                top: 95%;
+                top: -4%;
                 left: unset;
                 right: 84px;
                 z-index: 1;
