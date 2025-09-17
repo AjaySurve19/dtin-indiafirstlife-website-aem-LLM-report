@@ -76,3 +76,32 @@
     // Use the window load event to keep the page load performant
     window.addEventListener("load", onLoad);
 }(document));
+
+let deferredPrompt;
+
+// Listen for the beforeinstallprompt event and store it
+window.addEventListener('beforeinstallprompt', (e) => {
+    // Prevent the automatic prompt
+    e.preventDefault();
+    deferredPrompt = e;
+
+    // Show the install button
+    document.querySelector('.registerPwaBtn').style.display = 'inline-block';
+});
+
+// Button click event to show the install prompt
+document.querySelector('.registerPwaBtn').addEventListener('click', async () => {
+    if (deferredPrompt) {
+        // Show the install prompt
+        deferredPrompt.prompt();
+
+        // Wait for the user to respond to the prompt
+        const { outcome } = await deferredPrompt.userChoice;
+        console.log(`User response to the install prompt: ${outcome}`);
+
+        // Clear the saved prompt
+        deferredPrompt = null;
+    } else {
+        alert('Install prompt not available (maybe already installed or not installable yet).');
+    }
+});
