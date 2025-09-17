@@ -11,11 +11,10 @@ export function generateGetCustomerDetailsRequest() {
 
     customerDetailsRequest = {
         "dob": dobValue,
-        "policyNumber": policyNumber,
         "mobileNumber": mobibleNo ? mobibleNo : "",
         "emailId": emailId ? emailId : "",
+        "policyNumber": policyNumber ? policyNumber : "",
         "clientType": clientType,
-        "clientId": policyNumber,
         "policySummary": "yes",
     }
 
